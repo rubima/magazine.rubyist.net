@@ -4,10 +4,13 @@
   {% include renewal_head.html %}
   <body>
     {% include renewal_header.html %}
-    {% if page.articles_in_volume %}
+    {% if page.tags contains 'index' %}
     <main class="wrap-wide volume">
-      <p class="volume-eyebrow">Rubyist Magazine</p>
+      <p class="volume-eyebrow">Rubyist Magazine{% if page.wip %} ・ 🚧 編集中{% endif %}</p>
       <h1 class="post-title">{{ page.title }}</h1>
+      {% if page.wip %}
+      <div class="wip-banner">🚧 <strong>この号は編集中です。</strong>記事は書き上がりしだい随時公開され、揃ったところで巻頭言とともに正式リリースされます。ダラダラ出るのがるびまです。</div>
+      {% endif %}
       <div class="post-body">
         {{ content }}
       </div>
@@ -88,7 +91,7 @@
           <ul class="side-list">
           {%- assign vols = site.tags.index | sort: "date" | reverse -%}
           {%- for vol in vols limit: 3 -%}
-            <li><a href="{{ base }}{{ vol.url }}">{{ vol.short_title | default: vol.title }}</a></li>
+            <li><a href="{{ base }}{{ vol.url }}">{% if vol.wip %}🚧 {% endif %}{{ vol.short_title | default: vol.title }}</a></li>
           {%- endfor -%}
           </ul>
           <p class="side-more"><a href="{{ base }}{{ site.baseurl }}/backnumbers.html">バックナンバー一覧 →</a></p>

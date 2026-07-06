@@ -27,7 +27,36 @@ articles_in_volume:
 【リニューアル試作】出力をリストからタイルグリッドに変更。
 - 記事本文の最初の画像をタイルのサムネイルに使う（title_mark.gif は除外）
 - comment 中の「(難易度：低)」等はバッジ化して本文からは取り除く
+
+【WIP 号の自動収集】articles_in_volume が無い（= wip の）号では、
+同じ号ディレクトリ配下の公開済み記事を新しい順に自動で並べる。
+著者は記事を push するだけでよく、目次のキュレーションは Ship 時に編集部が行う。
 {% endcomment %}
+{%- unless page.articles_in_volume -%}
+{%- assign vol_prefix = page.id | remove: 'index' -%}
+<div class="article-tiles">
+{%- for p in site.posts -%}
+{%- if p.id == page.id -%}{%- continue -%}{%- endif -%}
+{%- unless p.id contains vol_prefix -%}{%- continue -%}{%- endunless -%}
+{%- assign tile_img = '' -%}
+{%- assign parts = p.content | split: '/images/' -%}
+{%- for part in parts offset: 1 -%}
+{%- assign cand = part | split: ')' | first | split: '"' | first | split: ' ' | first | split: '#' | first -%}
+{%- unless cand contains 'title_mark' -%}{%- assign tile_img = cand -%}{%- break -%}{%- endunless -%}
+{%- endfor -%}
+<a class="tile" href="{{ base }}{{ p.url }}">
+{%- if tile_img != '' -%}
+<div class="tile-img"><img src="{{ base }}{{ site.baseurl }}/images/{{ tile_img }}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
+{%- endif -%}
+<div class="tile-body">
+<p class="tile-date">{{ p.date | date: "%Y-%m-%d" }} 公開</p>
+<p class="tile-title">{{ p.title }}</p>
+{%- if p.post_author -%}<p class="tile-authors">{{ p.post_author }}</p>{%- endif -%}
+</div>
+</a>
+{%- endfor -%}
+</div>
+{%- else -%}
 <div class="article-tiles">
 {%- for x in page.articles_in_volume -%}
 {%- if x.id -%}
@@ -72,3 +101,4 @@ articles_in_volume:
 {%- endif -%}
 {%- endfor -%}
 </div>
+{%- endunless -%}

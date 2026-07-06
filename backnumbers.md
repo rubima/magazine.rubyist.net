@@ -23,7 +23,8 @@ hide_title: true
     {%- endif -%}
     <a class="vol-tile" href="{{ base }}{{ vol.url }}">
       <span class="vol-num">{{ vol.title | remove: 'Rubyist Magazine ' | remove: ' 号' }}</span>
-      <span class="vol-date">{{ vol.date | date: "%Y-%m" }}</span>
+      {%- if vol.wip -%}<span class="vol-wip">🚧 編集中</span>
+      {%- else -%}<span class="vol-date">{{ vol.date | date: "%Y-%m" }}</span>{%- endif -%}
       {%- if vol.articles_in_volume -%}<span class="vol-count">記事 {{ vol.articles_in_volume | size }} 本</span>{%- endif -%}
     </a>
   {%- endfor -%}

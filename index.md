@@ -8,7 +8,8 @@ hide_title: true
 {% include base.html %}
 
 {% assign volumes = site.tags.index | sort: "date" | reverse %}
-{% assign latest = volumes | first %}
+{% assign latest = volumes | where_exp: "v", "v.wip != true" | first %}
+{% assign wip_vol = volumes | where_exp: "v", "v.wip" | first %}
 
 <section class="hero" id="latest">
   <p class="hero-eyebrow">最新号</p>
@@ -54,6 +55,7 @@ hide_title: true
 <section class="home-recent">
   <div class="section-head">
     <h2>新着記事</h2>
+    {% if wip_vol %}<a class="section-more" href="{{ base }}{{ wip_vol.url }}">🚧 これらは {{ wip_vol.title | remove: 'Rubyist Magazine ' }}（編集中）にまとめられます →</a>{% endif %}
   </div>
   <ul class="post-list">
   {%- assign recent = site.posts | where_exp: "p", "p.created_on" | sort: "created_on" | reverse -%}
@@ -76,7 +78,8 @@ hide_title: true
   {%- for vol in volumes limit: 6 -%}
     <a class="vol-tile" href="{{ base }}{{ vol.url }}">
       <span class="vol-num">{{ vol.title | remove: 'Rubyist Magazine ' | remove: ' 号' }}</span>
-      <span class="vol-date">{{ vol.date | date: "%Y-%m" }}</span>
+      {%- if vol.wip -%}<span class="vol-wip">🚧 編集中</span>
+      {%- else -%}<span class="vol-date">{{ vol.date | date: "%Y-%m" }}</span>{%- endif -%}
       {%- if vol.articles_in_volume -%}<span class="vol-count">記事 {{ vol.articles_in_volume | size }} 本</span>{%- endif -%}
     </a>
   {%- endfor -%}
