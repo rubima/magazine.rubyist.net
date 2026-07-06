@@ -27,8 +27,10 @@
           {%- endif -%}
         {%- endcapture -%}
         {%- assign avatar_src = avatar_src | strip -%}
+        {%- assign author_name = page.post_author -%}
+        {%- if ainfo.name -%}{%- assign author_name = ainfo.name -%}{%- endif -%}
         <p class="post-meta">
-          {% if page.post_author %}<span class="post-author">{% if avatar_src != '' %}<img class="author-avatar" src="{{ avatar_src }}" alt="" loading="lazy" onerror="this.remove()">{% endif %}{% if ainfo.name %}{{ ainfo.name }}{% else %}{{ page.post_author }}{% endif %}</span>{% endif %}
+          {% if page.post_author %}<span class="post-author">{% if avatar_src != '' %}<img class="author-avatar" src="{{ avatar_src }}" alt="" loading="lazy" onerror="this.remove()">{% else %}<span class="author-avatar author-fallback">{{ author_name | slice: 0 }}</span>{% endif %}{{ author_name }}</span>{% endif %}
           {% if page.created_on %}<span>初稿: {{ page.created_on }}</span>{% endif %}
           {% if page.updated_on %}<span>更新: {{ page.updated_on }}</span>{% endif %}
         </p>
@@ -38,10 +40,10 @@
         </div>
         {%- if page.post_author and ainfo -%}
         <div class="author-box">
-          {% if avatar_src != '' %}<img class="author-box-avatar" src="{{ avatar_src }}" alt="" loading="lazy" onerror="this.remove()">{% endif %}
+          {% if avatar_src != '' %}<img class="author-box-avatar" src="{{ avatar_src }}" alt="" loading="lazy" onerror="this.remove()">{% else %}<span class="author-box-avatar author-fallback">{{ author_name | slice: 0 }}</span>{% endif %}
           <div>
             <p class="author-box-label">書いた人</p>
-            <p class="author-box-name">{% if ainfo.name %}{{ ainfo.name }}{% else %}{{ page.post_author }}{% endif %}</p>
+            <p class="author-box-name">{{ author_name }}</p>
             {% if ainfo.bio %}<p class="author-box-bio">{{ ainfo.bio }}</p>{% endif %}
             {% if ainfo.github %}<p class="author-box-links"><a href="https://github.com/{{ ainfo.github }}">GitHub: @{{ ainfo.github }}</a></p>{% endif %}
           </div>
