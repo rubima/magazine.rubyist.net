@@ -28,7 +28,7 @@ articles_in_volume:
 - 記事本文の最初の画像をタイルのサムネイルに使う（title_mark.gif は除外）
 - comment 中の「(難易度：低)」等はバッジ化して本文からは取り除く
 {% endcomment %}
-<div class="article-tiles breakout">
+<div class="article-tiles">
 {%- for x in page.articles_in_volume -%}
 {%- if x.id -%}
 {%- assign target = site.posts | find: "id", x.id -%}

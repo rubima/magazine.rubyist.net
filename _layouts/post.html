@@ -5,7 +5,7 @@
   <body>
     {% include renewal_header.html %}
     {% if page.articles_in_volume %}
-    <main class="wrap-narrow volume">
+    <main class="wrap-wide volume">
       <p class="volume-eyebrow">Rubyist Magazine</p>
       <h1 class="post-title">{{ page.title }}</h1>
       <div class="post-body">
@@ -13,19 +13,69 @@
       </div>
     </main>
     {% else %}
-    <main class="wrap-narrow article">
-      <div class="post-hero" id="post-hero"></div>
-      <h1 class="post-title">{{ page.title }}</h1>
-      <p class="post-meta">
-        {% if page.post_author %}<span>著者: {{ page.post_author }}</span>{% endif %}
-        {% if page.created_on %}<span>初稿: {{ page.created_on }}</span>{% endif %}
-        {% if page.updated_on %}<span>更新: {{ page.updated_on }}</span>{% endif %}
-      </p>
-      <nav class="toc" id="toc" hidden><p class="toc-title">目次</p></nav>
-      <div class="post-body" id="post-body">
-        {{ content }}
-      </div>
-      <p class="post-source"><a href="https://github.com/rubima/magazine.rubyist.net/blob/master/{{ page.path }}">GitHub でこの記事のソースを見る / 修正を提案する</a></p>
+    <main class="wrap-article">
+      <article class="article-main">
+        <div class="post-hero" id="post-hero"></div>
+        <h1 class="post-title">{{ page.title }}</h1>
+        <p class="post-meta">
+          {% if page.post_author %}<span>著者: {{ page.post_author }}</span>{% endif %}
+          {% if page.created_on %}<span>初稿: {{ page.created_on }}</span>{% endif %}
+          {% if page.updated_on %}<span>更新: {{ page.updated_on }}</span>{% endif %}
+        </p>
+        <nav class="toc toc-inline" id="toc" hidden><p class="toc-title">目次</p></nav>
+        <div class="post-body" id="post-body">
+          {{ content }}
+        </div>
+        <p class="post-source"><a href="https://github.com/rubima/magazine.rubyist.net/blob/master/{{ page.path }}">GitHub でこの記事のソースを見る / 修正を提案する</a></p>
+      </article>
+      <aside class="article-side">
+        <nav class="toc side-block" id="side-toc" hidden><p class="side-label">目次</p></nav>
+        {%- assign my_series = nil -%}
+        {%- for s in site.data.series -%}
+          {%- if page.tags contains s.tag -%}{%- assign my_series = s -%}{%- break -%}{%- endif -%}
+        {%- endfor -%}
+        {%- if my_series -%}
+        {%- assign series_posts = site.tags[my_series.tag] -%}
+        <div class="side-block">
+          <p class="side-label">同じシリーズ</p>
+          <p class="side-series-title"><a href="{{ base }}{{ site.baseurl }}/series/{{ my_series.tag }}/">{{ my_series.title }}</a></p>
+          <ul class="side-list">
+          {%- assign shown = 0 -%}
+          {%- for p in series_posts -%}
+            {%- if shown >= 5 -%}{%- break -%}{%- endif -%}
+            {%- if p.id == page.id -%}{%- continue -%}{%- endif -%}
+            <li><a href="{{ base }}{{ p.url }}">{{ p.title }}</a></li>
+            {%- assign shown = shown | plus: 1 -%}
+          {%- endfor -%}
+          </ul>
+          <p class="side-more"><a href="{{ base }}{{ site.baseurl }}/series/{{ my_series.tag }}/">全 {{ series_posts | size }} 本を見る →</a></p>
+        </div>
+        {%- endif -%}
+        <div class="side-block">
+          <p class="side-label">新着記事</p>
+          <ul class="side-list">
+          {%- assign recent = site.posts | where_exp: "p", "p.created_on" | sort: "created_on" | reverse -%}
+          {%- assign shown = 0 -%}
+          {%- for p in recent -%}
+            {%- if shown >= 5 -%}{%- break -%}{%- endif -%}
+            {%- if p.tags contains 'index' -%}{%- continue -%}{%- endif -%}
+            {%- if p.id == page.id -%}{%- continue -%}{%- endif -%}
+            <li><a href="{{ base }}{{ p.url }}">{{ p.title }}</a></li>
+            {%- assign shown = shown | plus: 1 -%}
+          {%- endfor -%}
+          </ul>
+        </div>
+        <div class="side-block">
+          <p class="side-label">最新号</p>
+          <ul class="side-list">
+          {%- assign vols = site.tags.index | sort: "date" | reverse -%}
+          {%- for vol in vols limit: 3 -%}
+            <li><a href="{{ base }}{{ vol.url }}">{{ vol.short_title | default: vol.title }}</a></li>
+          {%- endfor -%}
+          </ul>
+          <p class="side-more"><a href="{{ base }}{{ site.baseurl }}/backnumbers.html">バックナンバー一覧 →</a></p>
+        </div>
+      </aside>
     </main>
     {% endif %}
     {% include renewal_footer.html %}

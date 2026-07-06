@@ -19,23 +19,25 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  var toc = document.getElementById('toc');
-  if (body && toc) {
+  var tocs = [document.getElementById('toc'), document.getElementById('side-toc')].filter(Boolean);
+  if (body && tocs.length) {
     var hs = body.querySelectorAll('h2, h3');
     if (hs.length >= 3) {
-      var ul = document.createElement('ul');
-      hs.forEach(function (h, i) {
-        if (!h.id) h.id = 'sec-' + i;
-        var li = document.createElement('li');
-        li.className = h.tagName.toLowerCase();
-        var a = document.createElement('a');
-        a.href = '#' + h.id;
-        a.textContent = h.textContent;
-        li.appendChild(a);
-        ul.appendChild(li);
+      hs.forEach(function (h, i) { if (!h.id) h.id = 'sec-' + i; });
+      tocs.forEach(function (toc) {
+        var ul = document.createElement('ul');
+        hs.forEach(function (h) {
+          var li = document.createElement('li');
+          li.className = h.tagName.toLowerCase();
+          var a = document.createElement('a');
+          a.href = '#' + h.id;
+          a.textContent = h.textContent;
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        toc.appendChild(ul);
+        toc.hidden = false;
       });
-      toc.appendChild(ul);
-      toc.hidden = false;
     }
   }
 });
