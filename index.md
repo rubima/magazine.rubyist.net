@@ -37,17 +37,49 @@ hide_title: true
   </div>
 </section>
 
+<section class="home-series" id="series">
+  <div class="section-head">
+    <h2>シリーズから読む</h2>
+    <a class="section-more" href="{{ base }}{{ site.baseurl }}/series/">すべてのシリーズ →</a>
+  </div>
+  <div class="series-cards featured">
+  {%- for s in site.data.series -%}
+  {%- if s.featured -%}
+  {%- assign posts = site.tags[s.tag] -%}
+  {%- assign newest = posts | first -%}
+  <a class="series-card" href="{{ base }}{{ site.baseurl }}/series/{{ s.tag }}/">
+  <p class="series-card-title">{{ s.title }}</p>
+  <p class="series-card-desc">{{ s.description }}</p>
+  <p class="series-card-count">{{ posts | size }} 本{% if newest %} ・ 最新: {{ newest.date | date: "%Y-%m" }}{% endif %}</p>
+  </a>
+  {%- endif -%}
+  {%- endfor -%}
+  </div>
+</section>
+
+<section class="home-recent">
+  <div class="section-head">
+    <h2>新着記事</h2>
+  </div>
+  <ul class="post-list">
+  {%- assign recent = site.posts | where_exp: "p", "p.created_on" | sort: "created_on" | reverse -%}
+  {%- assign shown = 0 -%}
+  {%- for p in recent -%}
+    {%- if shown >= 6 -%}{%- break -%}{%- endif -%}
+    {%- if p.tags contains 'index' -%}{%- continue -%}{%- endif -%}
+    <li><time>{{ p.created_on | date: "%Y-%m-%d" }}</time><a href="{{ base }}{{ p.url }}">{{ p.title }}</a></li>
+    {%- assign shown = shown | plus: 1 -%}
+  {%- endfor -%}
+  </ul>
+</section>
+
 <section class="backnumbers" id="backnumbers">
-  <h2>バックナンバー</h2>
-  {%- assign prev_year = '' -%}
-  {%- for vol in volumes -%}
-    {%- assign y = vol.date | date: "%Y" -%}
-    {%- if y != prev_year -%}
-      {%- unless forloop.first %}</div>{% endunless -%}
-      <h3 class="year-label">{{ y }}</h3>
-      <div class="volume-tiles">
-      {%- assign prev_year = y -%}
-    {%- endif -%}
+  <div class="section-head">
+    <h2>バックナンバー</h2>
+    <a class="section-more" href="{{ base }}{{ site.baseurl }}/backnumbers.html">すべての号を見る →</a>
+  </div>
+  <div class="volume-tiles">
+  {%- for vol in volumes limit: 6 -%}
     <a class="vol-tile" href="{{ base }}{{ vol.url }}">
       <span class="vol-num">{{ vol.title | remove: 'Rubyist Magazine ' | remove: ' 号' }}</span>
       <span class="vol-date">{{ vol.date | date: "%Y-%m" }}</span>

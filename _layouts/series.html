@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+  {% include base.html %}
+  {% include renewal_head.html %}
+  <body>
+    {% include renewal_header.html %}
+    <main class="wrap-narrow series">
+      {% assign posts = site.tags[page.series.tag] %}
+      <p class="volume-eyebrow">
+        {%- case page.series.group -%}
+        {%- when 'interview' -%}インタビュー
+        {%- when 'report' -%}レポート
+        {%- when 'serial' -%}連載
+        {%- else -%}コーナー
+        {%- endcase -%}
+      </p>
+      <h1 class="post-title">{{ page.title }}</h1>
+      <p class="series-desc">{{ page.series.description }}</p>
+      <p class="series-count">全 {{ posts | size }} 本</p>
+      <ul class="post-list">
+      {%- for p in posts -%}
+        <li><time>{{ p.date | date: "%Y-%m" }}</time><a href="{{ base }}{{ p.url }}">{{ p.title }}</a></li>
+      {%- endfor -%}
+      </ul>
+      <p class="post-source"><a href="{{ base }}{{ site.baseurl }}/series/">すべてのシリーズを見る</a></p>
+    </main>
+    {% include renewal_footer.html %}
+  </body>
+</html>
