@@ -17,8 +17,15 @@
       <article class="article-main">
         <div class="post-hero" id="post-hero"></div>
         <h1 class="post-title">{{ page.title }}</h1>
+        {%- assign ainfo = site.data.authors[page.post_author] -%}
+        {%- capture avatar_src -%}
+          {%- if ainfo.icon -%}{{ base }}{{ site.baseurl }}{{ ainfo.icon }}
+          {%- elsif ainfo.github -%}https://github.com/{{ ainfo.github }}.png?size=120
+          {%- endif -%}
+        {%- endcapture -%}
+        {%- assign avatar_src = avatar_src | strip -%}
         <p class="post-meta">
-          {% if page.post_author %}<span>著者: {{ page.post_author }}</span>{% endif %}
+          {% if page.post_author %}<span class="post-author">{% if avatar_src != '' %}<img class="author-avatar" src="{{ avatar_src }}" alt="" loading="lazy" onerror="this.remove()">{% endif %}{% if ainfo.name %}{{ ainfo.name }}{% else %}{{ page.post_author }}{% endif %}</span>{% endif %}
           {% if page.created_on %}<span>初稿: {{ page.created_on }}</span>{% endif %}
           {% if page.updated_on %}<span>更新: {{ page.updated_on }}</span>{% endif %}
         </p>
@@ -26,6 +33,17 @@
         <div class="post-body" id="post-body">
           {{ content }}
         </div>
+        {%- if page.post_author and ainfo -%}
+        <div class="author-box">
+          {% if avatar_src != '' %}<img class="author-box-avatar" src="{{ avatar_src }}" alt="" loading="lazy" onerror="this.remove()">{% endif %}
+          <div>
+            <p class="author-box-label">書いた人</p>
+            <p class="author-box-name">{% if ainfo.name %}{{ ainfo.name }}{% else %}{{ page.post_author }}{% endif %}</p>
+            {% if ainfo.bio %}<p class="author-box-bio">{{ ainfo.bio }}</p>{% endif %}
+            {% if ainfo.github %}<p class="author-box-links"><a href="https://github.com/{{ ainfo.github }}">GitHub: @{{ ainfo.github }}</a></p>{% endif %}
+          </div>
+        </div>
+        {%- endif -%}
         <p class="post-source"><a href="https://github.com/rubima/magazine.rubyist.net/blob/master/{{ page.path }}">GitHub でこの記事のソースを見る / 修正を提案する</a></p>
       </article>
       <aside class="article-side">
