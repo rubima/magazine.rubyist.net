@@ -1,5 +1,8 @@
 {% assign base = '' %}
 {% assign depth = page.url | split: '/' | size | minus: 1 %}
+{% comment %} ディレクトリURL（/series/ など末尾スラッシュ）は index.html ぶん1段深い {% endcomment %}
+{% assign last_char = page.url | slice: -1, 1 %}
+{% if last_char == '/' and page.url != '/' %}{% assign depth = depth | plus: 1 %}{% endif %}
 {% if    depth <= 1 %}{% assign base = '.' %}
 {% elsif depth == 2 %}{% assign base = '..' %}
 {% elsif depth == 3 %}{% assign base = '../..' %}
