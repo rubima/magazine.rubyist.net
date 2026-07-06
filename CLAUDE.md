@@ -1,0 +1,92 @@
+# CLAUDE.md — るびまリニューアル プロトタイプ
+
+Rubyist Magazine（るびま、magazine.rubyist.net）のリニューアル試作リポジトリ。
+本家 `rubima/magazine.rubyist.net` の private ミラー（`taea/rubima-proto`）で、taea がデザインリニューアルを担当している。
+
+## ブランチの家割り（重要）
+
+| ブランチ | 役割 | 掟 |
+|---|---|---|
+| `master` | **上流の鏡**（本家の写し） | 直接コミットしない。上流同期専用 |
+| `renewal` | **リニューアルの幹**。全成果はここ | 作業ブランチはここから切り、PR でここへ戻す |
+| feature 枝 | `renewal` から切る | 例: `tailwind-ka` |
+
+- 上流同期: `git fetch upstream && git checkout master && git merge --ff-only upstream/master && git checkout renewal && git merge master`
+- いつか本家に提案する際は `master..renewal` の差分が全貌になる。master を汚さないこと
+
+## ビルドと確認
+
+```bash
+bundle install
+bundle exec jekyll build          # _site/ に生成（約5秒）
+bundle exec jekyll serve --port 4001   # ローカル確認
+```
+
+- デプロイ: Cloudflare Workers Builds（Git 連携・push で自動）。Build command `bundle exec jekyll build` → `npx wrangler deploy`（`wrangler.jsonc` が `_site` を静的配信）
+- 本番: https://rubima-proto.igiari.workers.dev/ （production branch: `renewal`）
+- ブランチプレビュー: `https://<ブランチ名>-rubima-proto.igiari.workers.dev/`。PR には CF 公式 bot がプレビュー URL をコメントする
+
+## リポジトリ構造（リニューアルで触る場所）
+
+```
+_layouts/
+  default.html   … 汎用ページ（home, FAQ 等。page.wide で広幅 1080px）
+  post.html      … 記事 + 号 index の二役（tags に 'index' を含むと号モード）
+  series.html    … シリーズページ（プラグインが自動生成）
+_includes/
+  base.html      … 相対パス計算（下記「罠」参照）
+  renewal_head.html / renewal_header.html / renewal_footer.html
+  index_toc.md   … 号の目次タイル。articles_in_volume があれば編集部キュレーション版、
+                   無ければ同号ディレクトリの記事を自動収集（WIP号用）
+  series_card.html … シリーズカード共通部品
+_data/
+  series.yml     … シリーズ台帳（26本）。1件足すと /series/<tag>/ ページ・一覧・ナビに自動反映
+  authors.yml    … 著者台帳。キーは記事 frontmatter の post_author と完全一致。
+                   github: で GitHub アバター、icon: で手動上書き。各自 PR で育てる追記式
+_plugins/
+  series_pages.rb    … series.yml から /series/<tag>/ を生成
+  encoding_utf8.rb   … CI（LANG=C）対策。消すと CF ビルドが落ちる
+css/renewal.css  … リニューアルの全スタイル（旧 theme.css 等は未使用のまま残置）
+js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格
+tools/
+  generate_ogp.rb  … 仮 OGP 画像生成（ImageMagick + ヒラギノ。macOS ローカルで実行し、
+                     images/ogp/ をコミットする運用。--force で全焼き直し）
+  kaikan.rb        … 開巻: 記事はあるが index の無い号に WIP index を生成
+.github/workflows/
+  kaikan.yml       … 開巻の自動 PR（新しい号の最初の記事 push で発火）
+articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（*-index.md）
+```
+
+## 設計方針（変えないこと）
+
+1. **既存記事の md は無改造**。20年分の資産にレイアウトの服だけ着せ替える
+2. **本文は 640px、タイル面は 1080px** の二段構え（hibi = taea.kani.show 譲りの骨格）
+3. **編集部の運用を重くしない**。新機能は「yml に足すだけ」「マージするだけ」に寄せる
+4. デザイントークンは `css/renewal.css` の `:root` 変数（ダークモードは `prefers-color-scheme`）
+5. **WIP号方式**: 号 index の frontmatter `wip: true` で「🚧 編集中」表示 + noindex + 目次自動収集。
+   Ship = 巻頭言 + `articles_in_volume` を書いて `wip` を外す（詳細: taea.esa.io posts/1027）
+
+## 罠（先人が踏んだもの）
+
+- **base.html の相対パス**: このサイトは `{{base}}` で `../` を数える方式。ディレクトリ URL（`/series/` 等）は
+  index.html ぶん1段深く数える補正が入っている。新レイアウトでも必ず `{% include base.html %}` を先頭に
+- **CI は LANG 未設定**: 日本語ファイル名が ASCII-8BIT になり Jekyll が落ちる → `_plugins/encoding_utf8.rb` が対策。
+  ローカル再現は `LANG=C bundle exec jekyll build`
+- **Gemfile.lock の PLATFORMS**: `ruby` / `x86_64-linux`（CF 用）/ `arm64-darwin`（ローカル用）の3つが必要。
+  `bundle lock --add-platform` は既存プラットフォームを落とすことがあるので、実行後に3つ揃っているか確認
+- **同じブランチを複数 worktree で checkout できない**（git の掟）
+- 号レイアウトの判定は `page.tags contains 'index'`。`articles_in_volume` の有無で判定してはいけない（WIP号に無いため)
+
+## 関連ドキュメント（taea.esa.io）
+
+- posts/1026 … 事前調査（現状サイト・技術スタック・デザイン参考）
+- posts/1027 … リリースフロー提案: WIP号方式
+- posts/1028 … 進捗報告 2026-07-06（プロトタイプ一式の全容）
+- posts/1029 … git worktree 解説（番頭+職人方式の作業場について）
+
+## 現在の残課題
+
+- Tailwind 化（別ブランチ・見た目据え置きの土台引っ越し）
+- 「るびま」ロゴ作字・カラースキーム確定・OGP テンプレ本デザイン（taea のデザイン担当領域）
+- 検索 / 人気記事 / コミッター図鑑（本家 issue #613）
+- OGP 生成の CI 移行（現状は macOS ローカル生成 + コミット）
