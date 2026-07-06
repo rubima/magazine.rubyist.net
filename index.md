@@ -45,13 +45,7 @@ hide_title: true
   <div class="series-cards featured">
   {%- for s in site.data.series -%}
   {%- if s.featured -%}
-  {%- assign posts = site.tags[s.tag] -%}
-  {%- assign newest = posts | first -%}
-  <a class="series-card" href="{{ base }}{{ site.baseurl }}/series/{{ s.tag }}/">
-  <p class="series-card-title">{{ s.title }}</p>
-  <p class="series-card-desc">{{ s.description }}</p>
-  <p class="series-card-count">{{ posts | size }} 本{% if newest %} ・ 最新: {{ newest.date | date: "%Y-%m" }}{% endif %}</p>
-  </a>
+  {% include series_card.html s=s %}
   {%- endif -%}
   {%- endfor -%}
   </div>
