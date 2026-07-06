@@ -1,34 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   {% include base.html %}
-  {% include index_head.html %}
+  {% include renewal_head.html %}
   <body>
-    <div class="container-fluid">
-        <div class="row full">
-            <div class="col-md-2 hidden-xs sidebar">
-                {% include sidebar.html %}
-            </div>
-            <div class="col-md-10 main">
-                <div class="row">
-                    <div class="col-md-12">
-                        <img src="{{base}}{{ site.baseurl }}/images/rubima_logo_l.png">
-                        <h1>{{page.title}}</h1>
-                        <div class="social-buttons">
-                            {% include social-buttons.html %}
-                        </div>
-                        <div id="redirect_notice"></div>
-                        <div class="section">
-                           『るびま』は、Ruby に関する技術記事はもちろんのこと、Rubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。
-                        </div>
-                        {{ content }}
-                    </div>
-                </div>
-            </div>
-        </div>
-        <hr>
-        <footer class="footer">
-            {% include footer.html %}
-        </footer>
-    </div>
+    {% include renewal_header.html %}
+    <main class="{% if page.wide %}wrap-wide{% else %}wrap-narrow{% endif %}">
+      {% unless page.hide_title %}<h1 class="page-title">{{ page.title }}</h1>{% endunless %}
+      <div class="post-body">
+        {{ content }}
+      </div>
+    </main>
+    {% include renewal_footer.html %}
   </body>
 </html>

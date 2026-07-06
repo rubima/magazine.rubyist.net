@@ -24,39 +24,51 @@ articles_in_volume:
 - authors キーがある場合は目次に表示します
 - comment キーがある場合は目次に表示します
 
-対象の記事の ID に号数が含まれる場合は、_includes/sidebar.html によってその記事のサイドバーにその号の目次が表示されます。/articles/first_step_ruby/FirstStepRuby などには表示されません。
-
+【リニューアル試作】出力をリストからタイルグリッドに変更。
+- 記事本文の最初の画像をタイルのサムネイルに使う（title_mark.gif は除外）
+- comment 中の「(難易度：低)」等はバッジ化して本文からは取り除く
 {% endcomment %}
-{% for x in page.articles_in_volume %}
-
-{%   if x.id # idで指定された記事がこのレポジトリにある場合 %}
-{%     assign target = site.posts | find: "id", x.id %}
-{%     if target %}
-{%       if x.title %}
-{%         assign title = x.title %}
-{%       else %}
-{%         assign title = target.title %}
-{%       endif %}
-### ![title_mark.gif]({{ base }}{{ site.baseurl }}/images/title_mark.gif) [{{ title }}]({{ base }}{{ target.url }})
-{%     else %}
-### ![title_mark.gif]({{ base }}{{ site.baseurl }}/images/title_mark.gif) 目次原稿に問題があります
-⚠️ 目次原稿の `articles_in_volume` で `id` が {{ x.id }} の記事がありません…
-{%     endif %}
-
-{%     unless x.authors %}
-⚠️ 目次原稿の `articles_in_volume` で `id` が `{{ x.id }}` の記事の `authors` が指定されていません…
-{%     endunless %}
-
-{%   else # 記事が外部サイトにありurlで指定されている場合 %}
-### ![title_mark.gif]({{ base }}{{ site.baseurl }}/images/title_mark.gif) [{{ x.title }}]({{ x.url }})
-{%   endif %}
-
-{%   if x.authors and x.authors != "" %}
-書いた人：{{ x.authors }}
-{%   endif %}
-
-{%   if x.comment %}
-{{ x.comment }}
-{%   endif %}
-
-{% endfor %}
+<div class="article-tiles breakout">
+{%- for x in page.articles_in_volume -%}
+{%- if x.id -%}
+{%- assign target = site.posts | find: "id", x.id -%}
+{%- if target -%}
+{%- assign tile_title = x.title | default: target.title -%}
+{%- assign tile_img = '' -%}
+{%- assign parts = target.content | split: '/images/' -%}
+{%- for part in parts offset: 1 -%}
+{%- assign cand = part | split: ')' | first | split: '"' | first | split: ' ' | first | split: '#' | first -%}
+{%- unless cand contains 'title_mark' -%}{%- assign tile_img = cand -%}{%- break -%}{%- endunless -%}
+{%- endfor -%}
+{%- assign lv = '' -%}{%- assign lvc = '' -%}
+{%- if x.comment contains '難易度：超絶' -%}{%- assign lv = '超絶' -%}{%- assign lvc = 'lv-ultra' -%}
+{%- elsif x.comment contains '難易度：高' -%}{%- assign lv = '高' -%}{%- assign lvc = 'lv-high' -%}
+{%- elsif x.comment contains '難易度：中' -%}{%- assign lv = '中' -%}{%- assign lvc = 'lv-mid' -%}
+{%- elsif x.comment contains '難易度：低' -%}{%- assign lv = '低' -%}{%- assign lvc = 'lv-low' -%}
+{%- endif -%}
+{%- assign comment_clean = x.comment | split: '(難易度' | first | split: '（難易度' | first -%}
+<a class="tile" href="{{ base }}{{ target.url }}">
+{%- if tile_img != '' -%}
+<div class="tile-img"><img src="{{ base }}{{ site.baseurl }}/images/{{ tile_img }}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
+{%- endif -%}
+<div class="tile-body">
+{%- if lv != '' -%}<span class="badge {{ lvc }}">難易度 {{ lv }}</span>{%- endif -%}
+<p class="tile-title">{{ tile_title }}</p>
+{%- if x.authors and x.authors != "" -%}<p class="tile-authors">{{ x.authors }}</p>{%- endif -%}
+{%- if x.comment -%}<p class="tile-comment">{{ comment_clean }}</p>{%- endif -%}
+</div>
+</a>
+{%- else -%}
+<div class="tile"><div class="tile-body"><p class="tile-title">⚠️ 目次原稿の articles_in_volume で id が {{ x.id }} の記事がありません…</p></div></div>
+{%- endif -%}
+{%- else -%}
+<a class="tile" href="{{ x.url }}">
+<div class="tile-body">
+<p class="tile-title">{{ x.title }} ↗</p>
+{%- if x.authors and x.authors != "" -%}<p class="tile-authors">{{ x.authors }}</p>{%- endif -%}
+{%- if x.comment -%}<p class="tile-comment">{{ x.comment }}</p>{%- endif -%}
+</div>
+</a>
+{%- endif -%}
+{%- endfor -%}
+</div>

@@ -1,59 +1,63 @@
 ---
 layout: default
 title: るびま
+wide: true
+hide_title: true
 ---
 
 {% include base.html %}
 
-## Rubyist Magazine について
+{% assign volumes = site.tags.index | sort: "date" | reverse %}
+{% assign latest = volumes | first %}
 
-『Rubyist Magazine』、略して『るびま』は、Rubyist の Rubyist による、Rubyist とそうでない人のためのウェブ雑誌です。
+<section class="hero" id="latest">
+  <p class="hero-eyebrow">最新号</p>
+  <h1 class="hero-title">{{ latest.title }}</h1>
+  <p class="hero-meta">{{ latest.date | date: "%Y年%-m月" }}発行{% if latest.articles_in_volume %} ・ 記事 {{ latest.articles_in_volume | size }} 本{% endif %}</p>
+  <p class="hero-desc">『Rubyist Magazine』、略して『るびま』は、Rubyist の Rubyist による、Rubyist とそうでない人のためのウェブ雑誌です。</p>
+  <a class="hero-cta" href="{{ base }}{{ latest.url }}">この号を読む</a>
+  <div class="hero-photos">
+  {%- assign shown = 0 -%}
+  {%- for x in latest.articles_in_volume -%}
+    {%- if shown >= 4 -%}{%- break -%}{%- endif -%}
+    {%- unless x.id -%}{%- continue -%}{%- endunless -%}
+    {%- assign target = site.posts | find: "id", x.id -%}
+    {%- if target == nil -%}{%- continue -%}{%- endif -%}
+    {%- assign parts = target.content | split: '/images/' -%}
+    {%- assign img = '' -%}
+    {%- for part in parts offset: 1 -%}
+      {%- assign cand = part | split: ')' | first | split: '"' | first | split: ' ' | first | split: '#' | first -%}
+      {%- unless cand contains 'title_mark' -%}{%- assign img = cand -%}{%- break -%}{%- endunless -%}
+    {%- endfor -%}
+    {%- if img != '' -%}
+    <a href="{{ base }}{{ target.url }}"><img src="{{ base }}{{ site.baseurl }}/images/{{ img }}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></a>
+    {%- assign shown = shown | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  </div>
+</section>
 
-{% comment %}
-最新号のリリース日を最新の表紙のdateとする。
-最近の記事はcreated_on順に並べ、最新号のリリース日よりも新しいものを「最新記事」に列挙する。
-古い記事にはcreated_onが設定されていないものがある。そのような記事は「最新記事」には含めない。
-{% endcomment %}
-{% assign latest_volume_date = site.tags.index | sort: "date" | map: "date" | last | date: "%Y-%m-%d" %}
-{% assign articles = site.posts | sort: "created_on" | reverse %}
+<section class="backnumbers" id="backnumbers">
+  <h2>バックナンバー</h2>
+  {%- assign prev_year = '' -%}
+  {%- for vol in volumes -%}
+    {%- assign y = vol.date | date: "%Y" -%}
+    {%- if y != prev_year -%}
+      {%- unless forloop.first %}</div>{% endunless -%}
+      <h3 class="year-label">{{ y }}</h3>
+      <div class="volume-tiles">
+      {%- assign prev_year = y -%}
+    {%- endif -%}
+    <a class="vol-tile" href="{{ base }}{{ vol.url }}">
+      <span class="vol-num">{{ vol.title | remove: 'Rubyist Magazine ' | remove: ' 号' }}</span>
+      <span class="vol-date">{{ vol.date | date: "%Y-%m" }}</span>
+      {%- if vol.articles_in_volume -%}<span class="vol-count">記事 {{ vol.articles_in_volume | size }} 本</span>{%- endif -%}
+    </a>
+  {%- endfor -%}
+  </div>
+</section>
 
-{% for post in articles %}
-{%   unless post.created_on %}
-{%     continue %}
-{%   endunless %}
-{%   assign date = post.created_on | date: "%Y-%m-%d" %}
-{%   if date > latest_volume_date %}
-## 最新記事
-次号にまとめられます。
-{%   endif %}
-{%   break %}
-{% endfor %}
-
-{% for post in articles %}
-{%   unless post.created_on %}
-{%     continue %}
-{%   endunless %}
-{%   assign date = post.created_on | date: "%Y-%m-%d" %}
-{%   if date > latest_volume_date %}
-- [{{ post.title }}]({{base}}{{ post.url }})
-{%   else %}
-{%     break %}
-{%   endif %}
-{% endfor %}
-
-## 最新号
-
-{% for post in site.tags.index limit: 1 %}
-
-- [{{ post.title }}]({{base}}{{ post.url }})
-  {% endfor %}
-
-## バックナンバー
-
-{% for post in site.tags.index offset: 1 %}
-
-- [{{ post.title }}]({{base}}{{ post.url }})
-  {% endfor %}
+<div class="home-faq" markdown="1">
 
 ## FAQ
 
@@ -91,3 +95,5 @@ title: るびま
 
 - Q. 問い合わせはどこにすればいいの？
 - A. るびま編集部 にお願いします。
+
+</div>

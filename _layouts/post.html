@@ -1,33 +1,33 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   {% include base.html %}
-  {% include head.html %}
+  {% include renewal_head.html %}
   <body>
-    <div class="container-fluid">
-        <div class="row full">
-            <div class="col-md-2 hidden-xs sidebar">
-                {% include sidebar.html %}
-            </div>
-            <div class="col-md-10 main">
-                <div class="row">
-                    <div class="col-md-12">
-                        <img src="{{base}}{{ site.baseurl }}/images/rubima_logo_l.png">
-                        <h1>{{page.title}}</h1>
-                        <div class="social-buttons">
-                            {% include social-buttons.html %}
-                        </div>
-                        <div class="post_info">
-                            {% include post_info.html %}
-                        </div>
-                        {{ content }}
-                    </div>
-                </div>
-            </div>
-        </div>
-        <hr>
-        <footer class="footer">
-            {% include footer.html %}
-        </footer>
-    </div>
+    {% include renewal_header.html %}
+    {% if page.articles_in_volume %}
+    <main class="wrap-narrow volume">
+      <p class="volume-eyebrow">Rubyist Magazine</p>
+      <h1 class="post-title">{{ page.title }}</h1>
+      <div class="post-body">
+        {{ content }}
+      </div>
+    </main>
+    {% else %}
+    <main class="wrap-narrow article">
+      <div class="post-hero" id="post-hero"></div>
+      <h1 class="post-title">{{ page.title }}</h1>
+      <p class="post-meta">
+        {% if page.post_author %}<span>著者: {{ page.post_author }}</span>{% endif %}
+        {% if page.created_on %}<span>初稿: {{ page.created_on }}</span>{% endif %}
+        {% if page.updated_on %}<span>更新: {{ page.updated_on }}</span>{% endif %}
+      </p>
+      <nav class="toc" id="toc" hidden><p class="toc-title">目次</p></nav>
+      <div class="post-body" id="post-body">
+        {{ content }}
+      </div>
+      <p class="post-source"><a href="https://github.com/rubima/magazine.rubyist.net/blob/master/{{ page.path }}">GitHub でこの記事のソースを見る / 修正を提案する</a></p>
+    </main>
+    {% endif %}
+    {% include renewal_footer.html %}
   </body>
 </html>
