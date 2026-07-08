@@ -1,5 +1,7 @@
 # CLAUDE.md — るびまリニューアル プロトタイプ
 
+@~/.claude/nagaya.md
+
 Rubyist Magazine（るびま、magazine.rubyist.net）のリニューアル試作リポジトリ。
 本家 `rubima/magazine.rubyist.net` の private ミラー（`taea/rubima-proto`）で、taea がデザインリニューアルを担当している。
 
@@ -66,6 +68,22 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 5. **WIP号方式**: 号 index の frontmatter `wip: true` で「🚧 編集中」表示 + noindex + 目次自動収集。
    Ship = 巻頭言 + `articles_in_volume` を書いて `wip` を外す（詳細: taea.esa.io posts/1027）
 
+## スタイリングの掟（2026-07-08 制定・Tailwind v4 時代の書き方）
+
+1. **テンプレートの class は utility を第一候補に**。試行錯誤は utility でサッと当て、
+   同じ組み合わせが**3回繰り返されたら意味クラスに昇格**して `@layer components` に刻む
+2. **md（記事本文・号 index）から使う class は `@layer components` に手書きで温存**。
+   記事 md は Tailwind の走査対象外（`source(none)` + 明示 `@source`）なので、
+   components 層がそのまま「**md 語彙の台帳**」になる
+3. **記事本文のタイポグラフィは要素セレクタ**（`.article-body h2` 等）。md 無改造の掟の続き
+4. **原稿と焼き上がりは常にセットでコミット**: デザインは `css/renewal.src.css`（原稿）に書き、
+   `npm run css` で `css/renewal.css`（焼き上がり）を再生成して**両方コミット**。
+   src だけ直して焼き忘れてもビルドは通ってしまう（Codex 検分官の指摘・2026-07-07）——
+   検収時は `npm run css` 後に `git status` が clean なことを確認するのが番頭の作法
+5. **@source は現状 `_layouts` / `_includes` / index.md / backnumbers.md / series/index.md**。
+   旧テーマ用ファイル（footer.html 等）由来の「迷い玉」（.container / .truncate）が湧くが無害と検分済み。
+   同名クラスを新規に使う時だけ注意（Codex 指摘）。旧テーマ部品を掃除する時に @source も絞り直す
+
 ## 罠（先人が踏んだもの）
 
 - **base.html の相対パス**: このサイトは `{{base}}` で `../` を数える方式。ディレクトリ URL（`/series/` 等）は
@@ -86,7 +104,7 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 
 ## 現在の残課題
 
-- Tailwind 化（別ブランチ・見た目据え置きの土台引っ越し）
-- 「るびま」ロゴ作字・カラースキーム確定・OGP テンプレ本デザイン（taea のデザイン担当領域）
+- ~~Tailwind 化~~ ✅ PR #1 マージ済み（2026-07-07。renewal.src.css 原稿方式・見た目据え置き）
+- **漆塗り（進行中 2026-07-08〜）**: 「るびま」ロゴ作字・カラースキーム確定・OGP テンプレ本デザイン（taea のデザイン担当領域）
 - 検索 / 人気記事 / コミッター図鑑（本家 issue #613）
 - OGP 生成の CI 移行（現状は macOS ローカル生成 + コミット）
