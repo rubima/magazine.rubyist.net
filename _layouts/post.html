@@ -7,9 +7,9 @@
     {% if page.tags contains 'index' %}
     <main class="mx-auto max-w-wide pt-8 pb-16 volume">
       <p class="volume-eyebrow">Rubyist Magazine{% if page.wip %} ・ 🚧 編集中{% endif %}</p>
-      <h1 class="post-title">{{ page.title }}</h1>
+      <h1 class="mt-0 mb-2.5 text-[28px] leading-normal">{{ page.title }}</h1>
       {% if page.wip %}
-      <div class="wip-banner">🚧 <strong>この号は編集中です。</strong>記事は書き上がりしだい随時公開され、揃ったところで巻頭言とともに正式リリースされます。ダラダラ出るのがるびまです。</div>
+      <div class="mt-1 mb-5 max-w-narrow rounded-xl border border-dashed border-text-sub bg-bg-soft px-[18px] py-3.5 text-[14.5px] leading-[1.8]">🚧 <strong>この号は編集中です。</strong>記事は書き上がりしだい随時公開され、揃ったところで巻頭言とともに正式リリースされます。ダラダラ出るのがるびまです。</div>
       {% endif %}
       <div class="post-body">
         {{ content }}
@@ -17,9 +17,9 @@
     </main>
     {% else %}
     <main class="wrap-article">
-      <article class="article-main">
+      <article class="min-w-0">
         <div class="post-hero" id="post-hero"></div>
-        <h1 class="post-title">{{ page.title }}</h1>
+        <h1 class="mt-0 mb-2.5 text-[28px] leading-normal">{{ page.title }}</h1>
         {%- assign ainfo = site.data.authors[page.post_author] -%}
         {%- capture avatar_src -%}
           {%- if ainfo.icon -%}{{ base }}{{ site.baseurl }}{{ ainfo.icon }}
@@ -29,27 +29,27 @@
         {%- assign avatar_src = avatar_src | strip -%}
         {%- assign author_name = page.post_author -%}
         {%- if ainfo.name -%}{%- assign author_name = ainfo.name -%}{%- endif -%}
-        <p class="post-meta">
-          {% if page.post_author %}<span class="post-author">{% if avatar_src != '' %}<img class="author-avatar" src="{{ avatar_src }}" alt="" loading="lazy" onerror="this.remove()">{% else %}<span class="author-avatar author-fallback">{{ author_name | slice: 0 }}</span>{% endif %}{{ author_name }}</span>{% endif %}
+        <p class="mt-0 mb-7 flex flex-wrap gap-4 text-[13.5px] text-text-sub">
+          {% if page.post_author %}<span class="inline-flex items-center gap-2">{% if avatar_src != '' %}<img class="size-[22px] rounded-full object-cover" src="{{ avatar_src }}" alt="" loading="lazy" onerror="this.remove()">{% else %}<span class="inline-flex size-[22px] shrink-0 items-center justify-center rounded-full bg-accent-soft text-[12px] font-bold text-accent">{{ author_name | slice: 0 }}</span>{% endif %}{{ author_name }}</span>{% endif %}
           {% if page.created_on %}<span>初稿: {{ page.created_on }}</span>{% endif %}
           {% if page.updated_on %}<span>更新: {{ page.updated_on }}</span>{% endif %}
         </p>
-        <nav class="toc toc-inline" id="toc" hidden><p class="toc-title">目次</p></nav>
+        <nav class="toc toc-inline" id="toc" hidden><p class="mt-0 mb-1.5 text-[13px] font-bold tracking-[0.1em] text-text-sub">目次</p></nav>
         <div class="post-body" id="post-body">
           {{ content }}
         </div>
         {%- if page.post_author and ainfo -%}
-        <div class="author-box">
-          {% if avatar_src != '' %}<img class="author-box-avatar" src="{{ avatar_src }}" alt="" loading="lazy" onerror="this.remove()">{% else %}<span class="author-box-avatar author-fallback">{{ author_name | slice: 0 }}</span>{% endif %}
+        <div class="mt-14 flex items-start gap-4 rounded-xl bg-bg-soft px-[22px] py-5">
+          {% if avatar_src != '' %}<img class="size-14 shrink-0 rounded-full object-cover" src="{{ avatar_src }}" alt="" loading="lazy" onerror="this.remove()">{% else %}<span class="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[24px] font-bold text-accent">{{ author_name | slice: 0 }}</span>{% endif %}
           <div>
-            <p class="author-box-label">書いた人</p>
-            <p class="author-box-name">{{ author_name }}</p>
-            {% if ainfo.bio %}<p class="author-box-bio">{{ ainfo.bio }}</p>{% endif %}
-            {% if ainfo.github %}<p class="author-box-links"><a href="https://github.com/{{ ainfo.github }}">GitHub: @{{ ainfo.github }}</a></p>{% endif %}
+            <p class="mt-0 mb-0.5 text-[11px] font-bold tracking-[0.12em] text-text-sub">書いた人</p>
+            <p class="mt-0 mb-1 text-[16px] font-bold">{{ author_name }}</p>
+            {% if ainfo.bio %}<p class="mt-0 mb-1 text-[13.5px] leading-[1.8] text-text-sub">{{ ainfo.bio }}</p>{% endif %}
+            {% if ainfo.github %}<p class="my-0 text-[12.5px]"><a class="text-text-sub hover:text-accent" href="https://github.com/{{ ainfo.github }}">GitHub: @{{ ainfo.github }}</a></p>{% endif %}
           </div>
         </div>
         {%- endif -%}
-        <p class="post-source"><a href="https://github.com/rubima/magazine.rubyist.net/blob/master/{{ page.path }}">GitHub でこの記事のソースを見る / 修正を提案する</a></p>
+        <p class="mt-12 text-[13px]"><a class="text-text-sub hover:text-accent" href="https://github.com/rubima/magazine.rubyist.net/blob/master/{{ page.path }}">GitHub でこの記事のソースを見る / 修正を提案する</a></p>
       </article>
       <aside class="article-side">
         <nav class="toc side-block" id="side-toc" hidden><p class="side-label">目次</p></nav>
