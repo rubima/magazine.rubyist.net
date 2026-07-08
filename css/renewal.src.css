@@ -19,6 +19,11 @@
 @source "../backnumbers.md";
 @source "../series/index.md";
 
+/* hover: variant は従来 CSS の :hover と同じ挙動にする。
+   Tailwind v4 既定の hover は @media (hover: hover) でゲートされるが、
+   旧 CSS の :hover はタッチ端末でも効いていた（見た目・挙動据え置きのため外す） */
+@custom-variant hover (&:hover);
+
 /* --- デザイントークン（旧 :root 変数を @theme へ移植。名前は温存し
        Tailwind の名前空間 --color-* / --container-* に載せた） --- */
 @theme {
@@ -69,22 +74,9 @@
 }
 
 @layer components {
-  /* --- ヘッダ --- */
-  .site-header {
-    border-bottom: 1px solid var(--color-border);
-    padding: 0 20px;
-  }
-  .site-header-inner {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 18px 0;
-    flex-wrap: wrap;
-  }
-  .site-logo { text-decoration: none; display: flex; align-items: baseline; gap: 10px; }
+  /* --- ヘッダ ---
+     箱まわり（罫線・幅・flex 配置）は utility 化済み（renewal_header.html）。
+     ::after とモバイル override を持つ .logo-mark、a のホバー一式を持つ .site-nav は温存 */
   .logo-mark {
     font-size: 26px;
     font-weight: 800;
@@ -92,19 +84,13 @@
     color: var(--color-text);
   }
   .logo-mark::after { content: "。"; color: var(--color-accent); margin-left: -0.12em; }
-  .logo-sub {
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--color-text-sub);
-  }
   .site-nav { display: flex; gap: 20px; font-size: 14px; }
   .site-nav a { color: var(--color-text-sub); text-decoration: none; }
   .site-nav a:hover { color: var(--color-accent); }
 
-  /* --- コンテナ --- */
-  .wrap-narrow { max-width: var(--container-narrow); margin: 0 auto; padding-top: 32px; padding-bottom: 64px; }
-  .wrap-wide { max-width: var(--container-wide); margin: 0 auto; padding-top: 32px; padding-bottom: 64px; }
+  /* --- コンテナ ---
+     旧 .wrap-narrow / .wrap-wide は utility 化（max-w-narrow / max-w-wide + mx-auto pt-8 pb-16）。
+     二段組の .wrap-article（media query 持ち）だけ下に温存 */
 
   /* 号ページ: 器は広幅、文章は 640px に留める（タイルだけ広がる） */
   .volume .post-body > p,
@@ -196,17 +182,7 @@
   .vol-wip { color: #9a6b00; font-size: 12.5px; font-weight: 700; }
   @media (prefers-color-scheme: dark) { .vol-wip { color: #e0b95c; } }
 
-  /* 編集中バナー */
-  .wip-banner {
-    background: var(--color-bg-soft);
-    border: 1px dashed var(--color-text-sub);
-    border-radius: 12px;
-    padding: 14px 18px;
-    font-size: 14.5px;
-    line-height: 1.8;
-    margin: 4px 0 20px;
-    max-width: var(--container-narrow);
-  }
+  /* 編集中バナー（wip-banner）は utility 化済み（post.html 号モード） */
 
   /* --- 号 index: 記事タイル --- */
   .article-tiles {
@@ -248,15 +224,7 @@
     overflow: hidden;
   }
 
-  /* 難易度バッジ */
-  .badge {
-    align-self: flex-start;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 10px;
-    border-radius: 999px;
-    letter-spacing: 0.05em;
-  }
+  /* 難易度バッジ: 形は utility 化済み（index_toc.md）。色ペア（ダーク対応）は温存 */
   .lv-low   { background: #e6f4ea; color: #1e7e34; }
   .lv-mid   { background: #fdf3d7; color: #9a6b00; }
   .lv-high  { background: #fdeaea; color: #b02a37; }
@@ -279,7 +247,6 @@
     gap: 64px;
     justify-content: center;
   }
-  .article-main { min-width: 0; }
   .article-side { font-size: 13.5px; }
   .side-block { margin-bottom: 36px; }
   .side-block.toc { position: sticky; top: 24px; background: none; border-radius: 0; padding: 0; margin-bottom: 36px; }
@@ -317,7 +284,10 @@
     .toc-inline { display: none; }
   }
 
-  /* --- 記事ページ --- */
+  /* --- 記事ページ ---
+     post-title / post-meta / post-author / author-avatar / author-box 系 /
+     toc-title / post-source は utility 化済み（post.html）。
+     JS が触る .post-hero（:not(.has-img)）は温存 */
   .post-hero { margin: 8px 0 24px; }
   .post-hero img {
     width: 100%;
@@ -327,15 +297,6 @@
     display: block;
   }
   .post-hero:not(.has-img) { display: none; }
-  .post-title { font-size: 28px; line-height: 1.5; margin: 0 0 10px; }
-  .post-meta {
-    color: var(--color-text-sub);
-    font-size: 13.5px;
-    margin: 0 0 28px;
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
   .volume-eyebrow {
     color: var(--color-accent);
     font-size: 13px;
@@ -352,7 +313,6 @@
     margin: 0 0 32px;
     font-size: 14px;
   }
-  .toc-title { font-weight: 700; margin: 0 0 6px; font-size: 13px; letter-spacing: 0.1em; color: var(--color-text-sub); }
   .toc ul { list-style: none; margin: 0; padding: 0; }
   .toc li { line-height: 2; }
   .toc li.h3 { padding-left: 1.2em; }
@@ -392,10 +352,6 @@
   .post-body iframe { max-width: 100%; }
   .post-body table { border-collapse: collapse; display: block; overflow-x: auto; }
   .post-body th, .post-body td { border: 1px solid var(--color-border); padding: 6px 12px; font-size: 14.5px; }
-
-  .post-source { margin-top: 48px; font-size: 13px; }
-  .post-source a { color: var(--color-text-sub); }
-  .post-source a:hover { color: var(--color-accent); }
 
   /* --- セクション見出し + シリーズカード --- */
   .section-head {
@@ -459,39 +415,10 @@
   }
   .series-title { font-size: 36px; line-height: 1.35; margin: 0 0 10px; letter-spacing: 0.01em; }
   .series-desc { color: var(--color-text-sub); margin: 0 0 6px; max-width: 640px; }
-  .series-count { color: var(--color-accent); font-size: 13px; font-weight: 700; margin: 0; }
   .tile-date { color: var(--color-text-sub); font-size: 12px; font-variant-numeric: tabular-nums; margin: 0; }
 
-  /* 著者表示 */
-  .post-author { display: inline-flex; align-items: center; gap: 8px; }
-  .author-avatar { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
-  .author-fallback {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--color-accent-soft);
-    color: var(--color-accent);
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  span.author-avatar.author-fallback { font-size: 12px; }
-  span.author-box-avatar.author-fallback { font-size: 24px; }
-  .author-box {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    margin-top: 56px;
-    padding: 20px 22px;
-    background: var(--color-bg-soft);
-    border-radius: 12px;
-  }
-  .author-box-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-  .author-box-label { font-size: 11px; letter-spacing: 0.12em; color: var(--color-text-sub); font-weight: 700; margin: 0 0 2px; }
-  .author-box-name { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
-  .author-box-bio { font-size: 13.5px; color: var(--color-text-sub); line-height: 1.8; margin: 0 0 4px; }
-  .author-box-links { font-size: 12.5px; margin: 0; }
-  .author-box-links a { color: var(--color-text-sub); }
-  .author-box-links a:hover { color: var(--color-accent); }
+  /* 著者表示（post-author / author-avatar / author-fallback / author-box 系）は
+     utility 化済み（post.html） */
 
   /* 記事リスト（hibi 移植） */
   .post-list { list-style: none; margin: 12px 0 0; padding: 0; }
@@ -514,12 +441,9 @@
   .home-faq li { margin: 0.2em 0; }
   .home-faq a { color: var(--color-link); }
 
-  /* --- フッタ --- */
-  .site-footer {
-    border-top: 1px solid var(--color-border);
-    padding: 32px 20px 56px;
-    margin-top: 32px;
-  }
+  /* --- フッタ ---
+     箱（罫線・余白）と .footer-links は utility 化済み（renewal_footer.html）。
+     a のホバー一式を持つ .site-footer-inner は温存 */
   .site-footer-inner {
     max-width: var(--container-wide);
     margin: 0 auto;
@@ -528,7 +452,6 @@
   }
   .site-footer-inner a { color: var(--color-text-sub); }
   .site-footer-inner a:hover { color: var(--color-accent); }
-  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin: 10px 0 0; padding: 0; list-style: none; }
 
   @media (max-width: 640px) {
     .hero-title { font-size: 30px; }
