@@ -69,22 +69,9 @@
 }
 
 @layer components {
-  /* --- ヘッダ --- */
-  .site-header {
-    border-bottom: 1px solid var(--color-border);
-    padding: 0 20px;
-  }
-  .site-header-inner {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 18px 0;
-    flex-wrap: wrap;
-  }
-  .site-logo { text-decoration: none; display: flex; align-items: baseline; gap: 10px; }
+  /* --- ヘッダ ---
+     箱まわり（罫線・幅・flex 配置）は utility 化済み（renewal_header.html）。
+     ::after とモバイル override を持つ .logo-mark、a のホバー一式を持つ .site-nav は温存 */
   .logo-mark {
     font-size: 26px;
     font-weight: 800;
@@ -92,19 +79,13 @@
     color: var(--color-text);
   }
   .logo-mark::after { content: "。"; color: var(--color-accent); margin-left: -0.12em; }
-  .logo-sub {
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--color-text-sub);
-  }
   .site-nav { display: flex; gap: 20px; font-size: 14px; }
   .site-nav a { color: var(--color-text-sub); text-decoration: none; }
   .site-nav a:hover { color: var(--color-accent); }
 
-  /* --- コンテナ --- */
-  .wrap-narrow { max-width: var(--container-narrow); margin: 0 auto; padding-top: 32px; padding-bottom: 64px; }
-  .wrap-wide { max-width: var(--container-wide); margin: 0 auto; padding-top: 32px; padding-bottom: 64px; }
+  /* --- コンテナ ---
+     旧 .wrap-narrow / .wrap-wide は utility 化（max-w-narrow / max-w-wide + mx-auto pt-8 pb-16）。
+     二段組の .wrap-article（media query 持ち）だけ下に温存 */
 
   /* 号ページ: 器は広幅、文章は 640px に留める（タイルだけ広がる） */
   .volume .post-body > p,
@@ -514,12 +495,9 @@
   .home-faq li { margin: 0.2em 0; }
   .home-faq a { color: var(--color-link); }
 
-  /* --- フッタ --- */
-  .site-footer {
-    border-top: 1px solid var(--color-border);
-    padding: 32px 20px 56px;
-    margin-top: 32px;
-  }
+  /* --- フッタ ---
+     箱（罫線・余白）と .footer-links は utility 化済み（renewal_footer.html）。
+     a のホバー一式を持つ .site-footer-inner は温存 */
   .site-footer-inner {
     max-width: var(--container-wide);
     margin: 0 auto;
@@ -528,7 +506,6 @@
   }
   .site-footer-inner a { color: var(--color-text-sub); }
   .site-footer-inner a:hover { color: var(--color-accent); }
-  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin: 10px 0 0; padding: 0; list-style: none; }
 
   @media (max-width: 640px) {
     .hero-title { font-size: 30px; }

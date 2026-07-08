@@ -1,8 +1,10 @@
 /*! tailwindcss v4.3.2 | MIT License | https://tailwindcss.com */
+@layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
   :root, :host {
     --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --spacing: 0.25rem;
     --color-text: #37352f;
     --color-text-sub: #9b9a97;
     --color-bg: #ffffff;
@@ -34,10 +36,97 @@
       max-width: 96rem;
     }
   }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .mt-2\.5 {
+    margin-top: calc(var(--spacing) * 2.5);
+  }
+  .mt-8 {
+    margin-top: calc(var(--spacing) * 8);
+  }
+  .mb-0 {
+    margin-bottom: 0;
+  }
+  .flex {
+    display: flex;
+  }
+  .max-w-narrow {
+    max-width: var(--container-narrow);
+  }
+  .max-w-wide {
+    max-width: var(--container-wide);
+  }
+  .list-none {
+    list-style-type: none;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-baseline {
+    align-items: baseline;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  .gap-\[18px\] {
+    gap: 18px;
+  }
   .truncate {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-border {
+    border-color: var(--color-border);
+  }
+  .p-0 {
+    padding: 0;
+  }
+  .px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
+  .py-\[18px\] {
+    padding-block: 18px;
+  }
+  .pt-8 {
+    padding-top: calc(var(--spacing) * 8);
+  }
+  .pb-14 {
+    padding-bottom: calc(var(--spacing) * 14);
+  }
+  .pb-16 {
+    padding-bottom: calc(var(--spacing) * 16);
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .tracking-\[0\.18em\] {
+    --tw-tracking: 0.18em;
+    letter-spacing: 0.18em;
+  }
+  .text-text-sub {
+    color: var(--color-text-sub);
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .no-underline {
+    text-decoration-line: none;
   }
 }
 @media (prefers-color-scheme: dark) {
@@ -74,26 +163,6 @@
   }
 }
 @layer components {
-  .site-header {
-    border-bottom: 1px solid var(--color-border);
-    padding: 0 20px;
-  }
-  .site-header-inner {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 18px 0;
-    flex-wrap: wrap;
-  }
-  .site-logo {
-    text-decoration: none;
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-  }
   .logo-mark {
     font-size: 26px;
     font-weight: 800;
@@ -104,12 +173,6 @@
     content: "。";
     color: var(--color-accent);
     margin-left: -0.12em;
-  }
-  .logo-sub {
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--color-text-sub);
   }
   .site-nav {
     display: flex;
@@ -122,18 +185,6 @@
   }
   .site-nav a:hover {
     color: var(--color-accent);
-  }
-  .wrap-narrow {
-    max-width: var(--container-narrow);
-    margin: 0 auto;
-    padding-top: 32px;
-    padding-bottom: 64px;
-  }
-  .wrap-wide {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding-top: 32px;
-    padding-bottom: 64px;
   }
   .volume .post-body > p, .volume .post-body > ul, .volume .post-body > ol, .volume .post-body > blockquote, .volume .post-body > h2, .volume .post-body > h3 {
     max-width: var(--container-narrow);
@@ -863,11 +914,6 @@
   .home-faq a {
     color: var(--color-link);
   }
-  .site-footer {
-    border-top: 1px solid var(--color-border);
-    padding: 32px 20px 56px;
-    margin-top: 32px;
-  }
   .site-footer-inner {
     max-width: var(--container-wide);
     margin: 0 auto;
@@ -880,14 +926,6 @@
   .site-footer-inner a:hover {
     color: var(--color-accent);
   }
-  .footer-links {
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin: 10px 0 0;
-    padding: 0;
-    list-style: none;
-  }
   @media (max-width: 640px) {
     .hero-title {
       font-size: 30px;
@@ -898,6 +936,23 @@
     .site-nav {
       gap: 14px;
       font-size: 13px;
+    }
+  }
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-border-style: solid;
+      --tw-tracking: initial;
     }
   }
 }
