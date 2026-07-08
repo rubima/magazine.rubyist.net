@@ -94,6 +94,12 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
   `bundle lock --add-platform` は既存プラットフォームを落とすことがあるので、実行後に3つ揃っているか確認
 - **同じブランチを複数 worktree で checkout できない**（git の掟）
 - 号レイアウトの判定は `page.tags contains 'index'`。`articles_in_volume` の有無で判定してはいけない（WIP号に無いため)
+- **Tailwind v4 の名前付き `text-*` は line-height 同梱**（`text-base` = font-size + line-height）。既存の見た目を
+  据え置きたい時は arbitrary（`text-[13.5px]`）を使う
+- **Tailwind v4 既定の `hover:` は `@media (hover:hover)` でゲートされる**（タッチ端末で旧 CSS と挙動が変わる）。
+  当リポジトリは `@custom-variant hover (&:hover);` でゲートを外し従来挙動に統一済み（renewal.src.css）
+- 「描画据え置き」工事（HTML の class が変わるリファクタ）の検収は `tools/shot-compare.sh`
+  （Chrome headless 決定論スクショ + ImageMagick 画素比較。使い方はスクリプト冒頭）
 
 ## 関連ドキュメント（taea.esa.io）
 
