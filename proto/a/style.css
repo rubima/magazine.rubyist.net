@@ -1,0 +1,714 @@
+/* ============================================================
+   案A「静けさ」 — るびまデザインプロトタイプ Phase 1
+   Claude オフィシャルサイト寄りのミニマル。余白最大・遊び最少。
+   ゴシック主体 + 見出しにのみ明朝（Claude の serif display の写し）
+   ============================================================ */
+
+:root {
+  /* 色は必ずカスタムプロパティで（夜の書斎版を後で作れるように） */
+  --paper: #FAF9F5;        /* 生成り: 明るい紙の地色 */
+  --paper-2: #F1EFE7;      /* 一段深い紙: セクション地・カード地 */
+  --ink: #1F1E1B;          /* 墨 */
+  --ink-2: #726E64;        /* 墨のうすいの: 日付・補足 */
+  --ruby: #AE1A2F;         /* Ruby 赤: 差し色。面で塗らない */
+  --line: #E4E1D6;         /* 罫線 */
+  --tint-sakura: #EADAD1;  /* 写真の無い記事のタイル地 その一 */
+  --tint-matcha: #DBDfC8;  /* その二 */
+  --tint-fuji: #D9DBE7;    /* その三 */
+  --radius: 14px;
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-serif: "Zen Old Mincho", "Hiragino Mincho ProN", serif;
+  --measure: 680px;        /* 本文の幅 */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.95;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- ヘッダ ---------- */
+
+.site-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 28px 48px;
+}
+
+.brand { display: flex; align-items: baseline; gap: 14px; }
+
+.brand-logo {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 0.06em;
+}
+
+.brand-sub {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--ink-2);
+  text-transform: uppercase;
+}
+
+.site-nav { display: flex; gap: 30px; font-size: 13.5px; }
+
+.site-nav a {
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid transparent;
+  transition: border-color 0.2s ease;
+}
+.site-nav a:hover { border-color: var(--ruby); }
+
+/* ---------- 枠 ---------- */
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.section { padding: 110px 0 0; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 44px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 27px;
+  letter-spacing: 0.04em;
+}
+
+.section-more {
+  font-size: 13px;
+  color: var(--ink-2);
+  transition: color 0.2s ease;
+}
+.section-more:hover { color: var(--ruby); }
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--ruby);
+  margin-bottom: 18px;
+}
+
+/* ---------- ヒーロー: 最新号がドン ---------- */
+
+.hero { padding: 70px 0 0; }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 46px;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  margin-bottom: 26px;
+}
+
+.hero-title .num { font-size: 58px; }
+
+.hero-desc {
+  font-size: 15px;
+  color: var(--ink-2);
+  margin-bottom: 30px;
+}
+
+.hero-contents {
+  list-style: none;
+  border-top: 1px solid var(--line);
+  margin-bottom: 38px;
+}
+
+.hero-contents li {
+  border-bottom: 1px solid var(--line);
+  padding: 11px 2px;
+  font-size: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.hero-contents .tag {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--ruby);
+  letter-spacing: 0.08em;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  padding: 13px 30px;
+  border-radius: 999px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.btn:hover { background: var(--ruby); transform: translateY(-1px); }
+
+.hero-photo {
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.hero-credit {
+  font-size: 11px;
+  color: var(--ink-2);
+  margin-top: 10px;
+  text-align: right;
+}
+
+/* ---------- 最新記事カード ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+}
+
+.card { display: block; }
+
+.card-visual {
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 16px;
+}
+
+.card-visual img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.card:hover .card-visual img { transform: scale(1.03); }
+
+/* 写真の無い記事: 色面 + 大きな明朝（Claude のイラストタイルの代わり） */
+.card-visual.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 34px;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  transition: transform 0.35s ease;
+}
+.card:hover .card-visual.tile { transform: scale(1.015); }
+.tile-sakura { background: var(--tint-sakura); }
+.tile-matcha { background: var(--tint-matcha); }
+.tile-fuji   { background: var(--tint-fuji); }
+
+.card-date { font-size: 12px; color: var(--ink-2); margin-bottom: 6px; }
+
+.card-title {
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.65;
+  margin-bottom: 10px;
+  transition: color 0.2s ease;
+}
+.card:hover .card-title { color: var(--ruby); }
+
+.author-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.author-chip img {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--paper-2);
+}
+
+/* ---------- 人気コンテンツ index（Hotlinks / 地域Ruby会議） ---------- */
+
+.index-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+}
+
+.index-list { list-style: none; border-top: 1px solid var(--line); }
+
+.index-list li { border-bottom: 1px solid var(--line); }
+
+.index-list a {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 16px 2px;
+}
+
+.index-thumb {
+  flex-shrink: 0;
+  width: 88px; height: 62px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.index-thumb img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.index-list a:hover .index-thumb img { transform: scale(1.05); }
+
+.index-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  transition: color 0.2s ease;
+}
+.index-list a:hover .index-title { color: var(--ruby); }
+
+.index-meta { font-size: 12px; color: var(--ink-2); margin-top: 3px; }
+
+.index-foot { margin-top: 22px; font-size: 13px; }
+.index-foot a { color: var(--ink-2); transition: color 0.2s ease; }
+.index-foot a:hover { color: var(--ruby); }
+
+/* ---------- 二十年の本棚（ちら見せ） ---------- */
+
+.shelf-band { background: var(--paper-2); margin-top: 110px; padding: 84px 0; }
+
+.shelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 150px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, #000 78%, transparent);
+          mask-image: linear-gradient(to right, #000 78%, transparent);
+}
+
+.spine {
+  flex: 0 0 26px;
+  border-radius: 3px 3px 0 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-bottom: none;
+  writing-mode: vertical-rl;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+  padding-top: 10px;
+  text-align: left;
+  height: 128px;
+  transition: transform 0.2s ease;
+}
+.spine:nth-child(3n)  { height: 140px; }
+.spine:nth-child(4n)  { height: 122px; background: #F6F4EC; }
+.spine:nth-child(7n)  { border-top: 3px solid var(--ruby); }
+.spine:hover { transform: translateY(-8px); }
+
+.shelf-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  margin-top: -1px;
+  padding-top: 16px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* ---------- るびまとは ---------- */
+
+.about { padding: 130px 0; text-align: center; }
+
+.about-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 30px;
+  margin-bottom: 30px;
+}
+
+.about-body {
+  max-width: 560px;
+  margin: 0 auto 34px;
+  font-size: 15px;
+  line-height: 2.2;
+  color: var(--ink);
+  text-align: left;
+}
+
+.about-quote {
+  max-width: 460px;
+  margin: 0 auto;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 2;
+}
+
+/* ---------- 共通フッタ ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 64px 48px 40px;
+}
+
+.footer-grid {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-call { max-width: 440px; }
+
+.footer-call h3 {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.footer-call p { font-size: 13.5px; color: var(--ink-2); margin-bottom: 18px; }
+
+.btn-ghost {
+  display: inline-block;
+  font-size: 13px;
+  padding: 10px 24px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover { border-color: var(--ruby); color: var(--ruby); }
+
+.footer-links { display: flex; gap: 56px; font-size: 13px; }
+.footer-links h4 {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--ink-2);
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+.footer-links ul { list-style: none; }
+.footer-links li { margin-bottom: 9px; }
+.footer-links a:hover { color: var(--ruby); }
+
+.footer-bottom {
+  max-width: 1080px;
+  margin: 52px auto 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* 案Aの遊びは唯一これ: 奥付の隅で小さな紅玉がゆっくり呼吸している */
+.ruby-dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 2px;
+  background: var(--ruby);
+  transform: rotate(45deg);
+  margin-left: 8px;
+  animation: breathe 4s ease-in-out infinite;
+}
+@keyframes breathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .ruby-dot { animation: none; }
+}
+
+/* ============================================================
+   記事ページ
+   ============================================================ */
+
+.article-page { position: relative; }
+
+.article-header {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 80px 24px 0;
+}
+
+.article-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 38px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  margin-bottom: 26px;
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  font-size: 13px;
+  color: var(--ink-2);
+  padding-bottom: 34px;
+}
+
+.article-hero-img { border-radius: var(--radius); overflow: hidden; }
+.article-hero-img figcaption {
+  font-size: 12px; color: var(--ink-2); padding-top: 10px;
+}
+
+/* 本文: 画面の中央、一段組、ゆったり */
+.article-body {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 34px 24px 0;
+  font-size: 16px;
+  line-height: 2.1;
+}
+
+.article-body h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 26px;
+  margin: 74px 0 26px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+
+.article-body h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 20px;
+  margin: 56px 0 20px;
+}
+
+.article-body p { margin-bottom: 28px; }
+
+.article-body figure { margin: 40px 0; }
+.article-body figure img { border-radius: var(--radius); }
+.article-body figcaption { font-size: 12px; color: var(--ink-2); padding-top: 10px; }
+
+.article-body a { color: var(--ruby); border-bottom: 1px solid transparent; }
+.article-body a:hover { border-bottom-color: var(--ruby); }
+
+/* インタビューの対話（dl 定義リスト） */
+.dialogue dt {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
+  margin-bottom: 4px;
+}
+.dialogue dd { margin: 0 0 26px; }
+
+/* 収録メモ（聞き手・語り手・日にち） */
+.rec-note {
+  background: var(--paper-2);
+  border-radius: var(--radius);
+  padding: 26px 30px;
+  font-size: 14px;
+  margin: 36px 0;
+}
+.rec-note dt { font-weight: 700; font-size: 12px; color: var(--ink-2); margin-top: 12px; }
+.rec-note dt:first-child { margin-top: 0; }
+.rec-note dd { margin: 0; }
+
+/* 署名 + あとがき風 */
+.article-close {
+  max-width: var(--measure);
+  margin: 90px auto 0;
+  padding: 0 24px;
+}
+
+.article-sign {
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.article-sign img { width: 52px; height: 52px; border-radius: 50%; background: var(--paper-2); }
+.article-sign .name { font-weight: 700; font-size: 14px; }
+.article-sign .note { font-size: 13px; color: var(--ink-2); line-height: 1.9; }
+
+.afterword {
+  margin-top: 34px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 2.1;
+}
+.afterword::before {
+  content: "編集後記";
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ruby);
+  margin-bottom: 8px;
+}
+
+/* ---------- 右サイドバー（画面右端・sticky 常駐） ---------- */
+
+.article-rail {
+  position: fixed;
+  top: 110px;
+  right: 34px;
+  width: 232px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  font-size: 12.5px;
+  max-height: calc(100vh - 150px);
+}
+
+.rail-author { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.rail-author .who { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.rail-author img { width: 40px; height: 40px; border-radius: 50%; background: var(--paper-2); }
+.rail-author .role { font-size: 10.5px; color: var(--ink-2); letter-spacing: 0.1em; }
+.rail-author .name { font-weight: 700; font-size: 13px; }
+.rail-author .bio { color: var(--ink-2); line-height: 1.8; font-size: 12px; }
+
+.rail-toc { padding: 20px 0; border-bottom: 1px solid var(--line); overflow-y: auto; min-height: 0; }
+.rail-toc h4 { font-size: 10.5px; letter-spacing: 0.22em; color: var(--ink-2); font-weight: 500; margin-bottom: 12px; }
+.rail-toc ol { list-style: none; }
+.rail-toc li { margin-bottom: 8px; line-height: 1.6; }
+.rail-toc li.sub { padding-left: 14px; }
+.rail-toc a { color: var(--ink-2); transition: color 0.15s ease; }
+.rail-toc a:hover { color: var(--ruby); }
+
+.rail-share { padding-top: 18px; display: flex; gap: 10px; align-items: center; }
+.rail-share .lbl { font-size: 10.5px; letter-spacing: 0.18em; color: var(--ink-2); margin-right: 2px; }
+.share-icon {
+  width: 30px; height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  transition: all 0.2s ease;
+}
+.share-icon:hover { border-color: var(--ruby); color: var(--ruby); transform: translateY(-2px); }
+
+/* 幅が狭いときは本文カラム内に toggle で畳む */
+.mobile-rail { display: none; }
+
+@media (max-width: 1180px) {
+  .article-rail { display: none; }
+  .mobile-rail {
+    display: block;
+    max-width: var(--measure);
+    margin: 26px auto 0;
+    padding: 0 24px;
+  }
+  .mobile-rail details {
+    background: var(--paper-2);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    font-size: 13px;
+  }
+  .mobile-rail summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+  .mobile-rail .rail-author { border: none; padding: 16px 0 0; }
+  .mobile-rail .rail-toc { border: none; padding: 10px 0 0; }
+  .mobile-rail .rail-share { padding-top: 14px; }
+}
+
+/* ---------- レコメンド（一呼吸空けて） ---------- */
+
+.recommend {
+  margin-top: 130px;
+  border-top: 1px solid var(--line);
+  padding: 90px 0 110px;
+}
+
+.recommend-grid {
+  display: grid;
+  grid-template-columns: 5fr 4fr 4fr;
+  gap: 48px;
+}
+
+.reco-latest { display: block; }
+.reco-latest .visual {
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 18px;
+}
+.reco-latest .visual img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+.reco-latest:hover .visual img { transform: scale(1.03); }
+.reco-latest .t {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.reco-latest .d { font-size: 13px; color: var(--ink-2); }
+
+.reco-col h4 {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ink-2);
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+.reco-col ul { list-style: none; border-top: 1px solid var(--line); }
+.reco-col li { border-bottom: 1px solid var(--line); }
+.reco-col a { display: block; padding: 13px 2px; font-size: 13.5px; line-height: 1.7; }
+.reco-col a:hover { color: var(--ruby); }
+.reco-col .m { display: block; font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+
+/* ---------- レスポンシブ ---------- */
+
+@media (max-width: 900px) {
+  .site-header { padding: 20px 24px; }
+  .site-nav { display: none; }
+  .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .hero-title { font-size: 34px; }
+  .cards { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .index-grid { grid-template-columns: 1fr; gap: 70px; }
+  .section { padding-top: 80px; }
+  .recommend-grid { grid-template-columns: 1fr; gap: 44px; }
+  .article-title { font-size: 28px; }
+  .footer-grid { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .cards { grid-template-columns: 1fr; }
+  .hero-title { font-size: 29px; }
+}
+
+/* GitHub アバターが無い著者の頭文字フォールバック */
+.noface {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--tint-fuji);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
