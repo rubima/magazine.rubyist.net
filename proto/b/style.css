@@ -1,0 +1,883 @@
+/* ============================================================
+   案B「誌面」 — るびまデザインプロトタイプ Phase 1
+   エディトリアル最強化。明朝の大見出し・ジャンプ率MAX・罫線・
+   縦書き題箋・雑誌の目次感。紙の誌面をブラウザに再現する。
+   ============================================================ */
+
+:root {
+  --paper: #F6F2E7;        /* 生成り: 黄みの強い紙 */
+  --paper-2: #EFEADB;      /* 一段深い紙 */
+  --ink: #211E18;          /* 濃い墨 */
+  --ink-2: #7A7466;        /* うすい墨 */
+  --ruby: #A31126;         /* 朱: 題箋・番号・差し色 */
+  --line: #CFC8B6;         /* 罫線 */
+  --line-strong: #211E18;  /* 太罫 */
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", serif; /* 墨だまりの明朝 */
+  --font-body: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  --measure: 660px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 2.05;
+  letter-spacing: 0.03em;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- 折丁の枠: 画面の上下に細い朱の帯 ---------- */
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--ruby);
+  z-index: 10;
+}
+
+/* ---------- ヘッダ: 奥付の欄外風 ---------- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 44px 18px;
+  border-bottom: 1px solid var(--line-strong);
+  margin: 4px 0 0;
+}
+
+.brand { display: flex; align-items: center; gap: 16px; }
+
+.brand-logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 27px;
+  letter-spacing: 0.34em;
+}
+
+.brand-sub {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--ink-2);
+  text-transform: uppercase;
+}
+
+.site-nav {
+  display: flex;
+  gap: 26px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+}
+.site-nav a { padding-bottom: 2px; border-bottom: 1px solid transparent; transition: all 0.2s; }
+.site-nav a:hover { border-color: var(--ruby); color: var(--ruby); }
+
+/* ---------- 枠 ---------- */
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* 欄外の号数（誌面のノンブル風・四隅の要素） */
+.folio {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  letter-spacing: 0.26em;
+  color: var(--ink-2);
+  padding: 14px 44px;
+}
+
+/* ---------- ヒーロー: 表紙 ---------- */
+
+.cover { position: relative; padding: 60px 0 90px; }
+
+/* 朱の縦書き題箋 — 案Bの署名 */
+.daisen {
+  position: absolute;
+  top: 0;
+  left: 44px;
+  writing-mode: vertical-rl;
+  background: var(--ruby);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.42em;
+  padding: 22px 9px 26px;
+  border-radius: 0 0 3px 3px;
+}
+
+.cover-grid {
+  display: grid;
+  grid-template-columns: 11fr 9fr;
+  gap: 56px;
+  align-items: end;
+  padding-left: 120px;
+}
+
+.cover-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--ruby);
+  margin-bottom: 22px;
+}
+
+.cover-issue {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 108px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+}
+
+.cover-issue .go { font-size: 30px; letter-spacing: 0.2em; margin-left: 6px; }
+
+.cover-date {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--ink-2);
+  margin-bottom: 40px;
+}
+
+.cover-headline {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  margin-bottom: 22px;
+}
+.cover-headline em {
+  font-style: normal;
+  background: linear-gradient(transparent 72%, rgba(163, 17, 38, 0.22) 72%);
+}
+
+.cover-lede {
+  font-size: 14.5px;
+  color: var(--ink-2);
+  line-height: 2.2;
+  max-width: 30em;
+}
+
+.cover-photo { position: relative; }
+.cover-photo .ph {
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  box-shadow: -14px 14px 0 var(--paper-2);
+}
+.cover-photo img { width: 100%; height: 100%; object-fit: cover; }
+.cover-photo figcaption {
+  position: absolute;
+  right: -12px;
+  top: 8px;
+  writing-mode: vertical-rl;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--ink-2);
+}
+
+/* ---------- 目次（最新記事 4件・eventi 風） ---------- */
+
+.section { padding: 90px 0 0; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  border-bottom: 3px double var(--line-strong);
+  padding-bottom: 14px;
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: 0.14em;
+}
+
+.section-sub {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  letter-spacing: 0.3em;
+  color: var(--ink-2);
+  text-transform: uppercase;
+}
+
+.section-more {
+  margin-left: auto;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--ruby);
+}
+.section-more:hover { border-bottom: 1px solid var(--ruby); }
+
+.toc-list { list-style: none; }
+
+.toc-list > li { border-bottom: 1px solid var(--line); }
+
+.toc-item {
+  display: grid;
+  grid-template-columns: 120px 1fr 300px;
+  gap: 36px;
+  align-items: center;
+  padding: 34px 4px;
+}
+
+.toc-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--ruby);
+  font-feature-settings: "lnum";
+}
+.toc-num small {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--ink-2);
+  margin-top: 10px;
+}
+
+.toc-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.75;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+  transition: color 0.2s;
+}
+.toc-item:hover .toc-title { color: var(--ruby); }
+
+.toc-excerpt {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 2;
+  margin-bottom: 12px;
+}
+
+.author-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+.author-chip img { width: 26px; height: 26px; border-radius: 50%; background: var(--paper-2); }
+
+.toc-photo {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.toc-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.toc-item:hover .toc-photo img { transform: scale(1.04); }
+
+/* 写真の無い記事: 紙地に文字組の版面（写真を借りない） */
+.toc-photo.tile {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.toc-photo.tile .tate {
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.3em;
+  color: var(--ruby);
+}
+.toc-photo.tile .yoko {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+/* 難易度は小さなラベル（無くても成立する大きさ） */
+.grade {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 1px 8px;
+  margin-left: 12px;
+  vertical-align: 2px;
+}
+
+/* ---------- 連載 index 2段組（GINZA 目次風） ---------- */
+
+.index-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.index-col { padding-top: 0; }
+.index-col + .index-col { border-left: 1px solid var(--line); padding-left: 56px; }
+.index-col:first-child { padding-right: 56px; }
+
+.index-col .section-head { border-bottom: 1px solid var(--line-strong); }
+.index-col .section-title { font-size: 22px; }
+
+.mag-list { list-style: none; }
+
+.mag-list li { border-bottom: 1px dotted var(--line); }
+
+.mag-list a {
+  display: grid;
+  grid-template-columns: 44px 1fr 92px;
+  gap: 16px;
+  align-items: center;
+  padding: 17px 2px;
+}
+
+.mag-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--ruby);
+  text-align: right;
+  line-height: 1;
+}
+
+.mag-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.7;
+  transition: color 0.2s;
+}
+.mag-list a:hover .mag-title { color: var(--ruby); }
+
+.mag-meta {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  margin-top: 3px;
+}
+
+.mag-thumb { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 2px; }
+.mag-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.index-foot {
+  padding-top: 20px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+}
+.index-foot a { color: var(--ruby); }
+.index-foot a:hover { border-bottom: 1px solid var(--ruby); }
+
+/* ---------- 二十年の本棚 ---------- */
+
+.shelf-band { margin-top: 110px; border-top: 1px solid var(--line-strong); padding: 70px 0 0; }
+
+.shelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 170px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, #000 80%, transparent);
+          mask-image: linear-gradient(to right, #000 80%, transparent);
+}
+
+.spine {
+  flex: 0 0 30px;
+  height: 148px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-bottom: none;
+  border-radius: 2px 2px 0 0;
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+  padding-top: 12px;
+  transition: transform 0.2s;
+}
+.spine:nth-child(2n) { background: #E9E2CF; }
+.spine:nth-child(5n) { height: 158px; background: #E2D9C2; }
+.spine:nth-child(7n) { border-top: 4px solid var(--ruby); }
+.spine:hover { transform: translateY(-10px); }
+
+.shelf-caption {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+  border-top: 1px solid var(--line-strong);
+  padding: 14px 0 0;
+}
+
+/* ---------- るびまとは（巻頭言の縦書き引用つき） ---------- */
+
+.about { padding: 120px 0; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: 0.18em;
+  margin-bottom: 28px;
+}
+
+.about-body { font-size: 15px; line-height: 2.3; max-width: 36em; }
+.about-body p { margin-bottom: 1.5em; }
+
+/* 巻頭言は縦書きで引く — 紙の誌面の記憶 */
+.tategaki-quote {
+  writing-mode: vertical-rl;
+  height: 300px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 2.6;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  border-right: 1px solid var(--line-strong);
+  padding-right: 26px;
+  margin-top: 8px;
+}
+.tategaki-quote cite {
+  display: block;
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--ink-2);
+  margin-left: 20px;
+}
+
+/* ---------- 共通フッタ ---------- */
+
+.site-footer { border-top: 3px double var(--line-strong); padding: 60px 44px 36px; }
+
+.footer-grid {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-call { max-width: 430px; }
+.footer-call h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+.footer-call p { font-size: 13.5px; color: var(--ink-2); line-height: 2.1; margin-bottom: 18px; }
+
+.btn-ghost {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  padding: 10px 26px;
+  border: 1px solid var(--ink);
+  transition: all 0.2s;
+}
+.btn-ghost:hover { background: var(--ruby); border-color: var(--ruby); color: var(--paper); }
+
+.footer-links { display: flex; gap: 56px; font-family: var(--font-sans); font-size: 13px; }
+.footer-links h4 {
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  color: var(--ink-2);
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+.footer-links ul { list-style: none; }
+.footer-links li { margin-bottom: 9px; }
+.footer-links a:hover { color: var(--ruby); }
+
+.footer-bottom {
+  max-width: 1080px;
+  margin: 48px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+}
+
+/* ============================================================
+   記事ページ
+   ============================================================ */
+
+/* 記事ヘッダ: 丹藤川方式 — 左縦罫 + 明朝大見出し + 右端の写真 */
+
+.article-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 34vw);
+  gap: 60px;
+  align-items: center;
+  padding: 70px 0 90px 120px;
+  position: relative;
+}
+
+.article-hero .daisen { top: 0; }
+
+.article-hero-text { border-left: 1px solid var(--line-strong); padding-left: 44px; }
+
+.article-cat {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 3px 16px;
+  margin-right: 14px;
+}
+
+.article-date {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  color: var(--ink-2);
+}
+
+.article-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 1.65;
+  letter-spacing: 0.05em;
+  margin: 28px 0 34px;
+}
+
+.article-lede {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 2.2;
+}
+
+.article-hero-photo {
+  border-radius: 6px 0 0 6px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  justify-self: end;
+  width: 100%;
+}
+.article-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 本文 */
+
+.article-body {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 24px;
+  font-size: 16px;
+  line-height: 2.15;
+}
+
+.article-body h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: 0.1em;
+  margin: 90px 0 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+/* 見出しの後ろに罫線を流す — 誌面の小見出し */
+.article-body h2::after { content: ""; flex: 1; height: 1px; background: var(--line-strong); }
+
+.article-body h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: 0.08em;
+  margin: 64px 0 24px;
+  padding-left: 16px;
+  border-left: 3px solid var(--ruby);
+}
+
+.article-body p { margin-bottom: 28px; }
+
+.article-body figure { margin: 44px 0; }
+.article-body figure img { border-radius: 3px; }
+.article-body figcaption {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
+  padding-top: 10px;
+}
+
+.article-body a { color: var(--ruby); }
+.article-body a:hover { border-bottom: 1px solid var(--ruby); }
+
+/* 対話: 発言者は小さなゴシック・ワイドトラッキング */
+.dialogue dt {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  color: var(--ruby);
+  margin-bottom: 5px;
+}
+.dialogue dd { margin: 0 0 26px; }
+
+.rec-note {
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  padding: 24px 6px;
+  font-size: 14px;
+  margin: 40px 0;
+}
+.rec-note dt {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--ink-2);
+  margin-top: 14px;
+}
+.rec-note dt:first-child { margin-top: 0; }
+.rec-note dd { margin: 0; }
+
+/* 署名 + あとがき */
+.article-close { max-width: var(--measure); margin: 90px auto 0; padding: 0 24px; }
+
+.article-sign {
+  border-top: 3px double var(--line-strong);
+  padding-top: 30px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.article-sign img { width: 52px; height: 52px; border-radius: 50%; background: var(--paper-2); }
+.article-sign .name { font-family: var(--font-sans); font-weight: 700; font-size: 13.5px; letter-spacing: 0.08em; }
+.article-sign .note { font-size: 13px; color: var(--ink-2); line-height: 2; }
+
+.afterword { margin-top: 34px; font-size: 13.5px; color: var(--ink-2); line-height: 2.2; }
+.afterword::before {
+  content: "編集後記";
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  letter-spacing: 0.3em;
+  color: var(--ruby);
+  margin-bottom: 8px;
+}
+
+/* ---------- 右サイドバー ---------- */
+
+/* 本文は画面中央・サイドバーは右端。ヒーローの下から始まる sticky */
+.article-cols {
+  display: grid;
+  grid-template-columns: 1fr min(var(--measure), 100%) minmax(0, 1fr);
+  align-items: start;
+}
+.article-cols > * { grid-row: 1; } /* 自動配置で本文が2行目に落ちるのを防ぐ */
+.article-cols > .article-body { grid-column: 2; }
+
+.article-rail {
+  grid-column: 3;
+  justify-self: end;
+  position: sticky;
+  top: 40px;
+  width: 230px;
+  margin-right: 30px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  max-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  border-top: 3px double var(--line-strong);
+}
+
+.rail-author { padding: 16px 0 18px; border-bottom: 1px solid var(--line); }
+.rail-author .who { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.rail-author img { width: 40px; height: 40px; border-radius: 50%; background: var(--paper-2); }
+.rail-author .role { font-size: 10px; letter-spacing: 0.2em; color: var(--ruby); }
+.rail-author .name { font-family: var(--font-display); font-weight: 700; font-size: 14px; }
+.rail-author .bio { color: var(--ink-2); line-height: 1.9; font-size: 11.5px; }
+
+.rail-toc { padding: 16px 0; border-bottom: 1px solid var(--line); overflow-y: auto; min-height: 0; }
+.rail-toc h4 { font-size: 10px; letter-spacing: 0.32em; color: var(--ink-2); font-weight: 500; margin-bottom: 12px; }
+.rail-toc ol { list-style: none; counter-reset: toc; }
+.rail-toc li { margin-bottom: 8px; line-height: 1.6; }
+.rail-toc li.sub { padding-left: 16px; }
+.rail-toc li.sub::before {
+  counter-increment: toc;
+  content: counter(toc, decimal-leading-zero);
+  font-family: var(--font-display);
+  color: var(--ruby);
+  font-size: 11px;
+  margin-right: 7px;
+}
+.rail-toc a { color: var(--ink); }
+.rail-toc a:hover { color: var(--ruby); }
+
+.rail-share { padding-top: 16px; display: flex; gap: 9px; align-items: center; }
+.rail-share .lbl { font-size: 10px; letter-spacing: 0.24em; color: var(--ink-2); }
+.share-icon {
+  width: 30px; height: 30px;
+  border: 1px solid var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  transition: all 0.2s;
+}
+.share-icon:hover { background: var(--ruby); border-color: var(--ruby); color: var(--paper); }
+
+.mobile-rail { display: none; }
+
+@media (max-width: 1180px) {
+  .article-rail { display: none; }
+  .mobile-rail {
+    display: block;
+    max-width: var(--measure);
+    margin: 0 auto 26px;
+    padding: 0 24px;
+  }
+  .mobile-rail details {
+    border-top: 3px double var(--line-strong);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 4px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+  }
+  .mobile-rail summary { cursor: pointer; font-weight: 700; letter-spacing: 0.1em; }
+  .mobile-rail .rail-author { border-bottom: none; padding-bottom: 0; }
+  .mobile-rail .rail-toc { border-bottom: none; }
+}
+
+/* ---------- レコメンド ---------- */
+
+.recommend { margin-top: 130px; border-top: 3px double var(--line-strong); padding: 80px 0 100px; }
+
+.recommend-head {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--ink-2);
+  margin-bottom: 40px;
+}
+
+.recommend-grid { display: grid; grid-template-columns: 5fr 4fr 4fr; gap: 52px; }
+
+.reco-latest { display: block; }
+.reco-latest .visual { overflow: hidden; border-radius: 3px; aspect-ratio: 16 / 10; margin-bottom: 18px; }
+.reco-latest .visual img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.reco-latest:hover .visual img { transform: scale(1.04); }
+.reco-latest .t { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: 0.06em; margin-bottom: 8px; display: block; }
+.reco-latest .d { font-size: 13px; color: var(--ink-2); line-height: 2; }
+
+.reco-col h4 {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  letter-spacing: 0.26em;
+  color: var(--ink-2);
+  font-weight: 500;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 10px;
+  margin-bottom: 6px;
+}
+.reco-col ul { list-style: none; }
+.reco-col li { border-bottom: 1px dotted var(--line); }
+.reco-col a { display: block; padding: 13px 2px; font-family: var(--font-display); font-weight: 600; font-size: 14.5px; line-height: 1.8; }
+.reco-col a:hover { color: var(--ruby); }
+.reco-col .m { display: block; font-family: var(--font-sans); font-weight: 400; font-size: 11px; letter-spacing: 0.06em; color: var(--ink-2); margin-top: 2px; }
+
+/* ---------- レスポンシブ ---------- */
+
+@media (max-width: 980px) {
+  .site-header { padding: 20px 24px 14px; }
+  .site-nav { display: none; }
+  .folio { padding: 12px 24px; }
+  .daisen { left: 20px; }
+  .cover { padding: 46px 0 70px; }
+  .cover-grid { grid-template-columns: 1fr; padding-left: 70px; gap: 40px; }
+  .cover-issue { font-size: 72px; }
+  .cover-headline { font-size: 26px; }
+  .cover-photo .ph { aspect-ratio: 4 / 3; }
+  .toc-item { grid-template-columns: 64px 1fr; gap: 20px; }
+  .toc-num { font-size: 36px; }
+  .toc-photo { grid-column: 2; }
+  .index-grid { grid-template-columns: 1fr; }
+  .index-col + .index-col { border-left: none; padding-left: 0; border-top: 1px solid var(--line-strong); margin-top: 60px; padding-top: 40px; }
+  .index-col:first-child { padding-right: 0; }
+  .about-grid { grid-template-columns: 1fr; gap: 50px; }
+  .tategaki-quote { height: 240px; }
+  .article-hero { grid-template-columns: 1fr; padding: 50px 24px 50px 70px; gap: 36px; }
+  .article-hero-text { padding-left: 24px; }
+  .article-title { font-size: 30px; }
+  .article-hero-photo { aspect-ratio: 3 / 2; border-radius: 4px; }
+  .recommend-grid { grid-template-columns: 1fr; gap: 44px; }
+  .footer-grid { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .cover-grid { padding-left: 50px; }
+  .cover-issue { font-size: 56px; }
+  .cover-headline { font-size: 22px; }
+  .article-hero { padding-left: 50px; }
+}
+
+/* GitHub アバターが無い著者の頭文字フォールバック */
+.noface {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
