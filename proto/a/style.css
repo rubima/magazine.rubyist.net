@@ -94,22 +94,100 @@ a { color: inherit; text-decoration: none; }
 }
 
 .section-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
   font-size: 13px;
   color: var(--ink-2);
   transition: color 0.2s ease;
 }
 .section-more:hover { color: var(--ruby); }
+.section-more svg {
+  width: 17px; height: 17px;
+  fill: currentColor;
+  transition: transform 0.2s ease;
+}
+.section-more:hover svg { transform: translateX(3px); }
+
+/* 見出し自体がリンク。chevron（Material Icons: chevron_right のインライン SVG）で明示。
+   既定はグレー、hover で赤くなって右へ動く */
+.title-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: color 0.2s ease;
+}
+.title-link:hover { color: var(--ruby); }
+.title-link svg {
+  width: 24px; height: 24px;
+  fill: var(--ink-2);
+  margin-top: 4px;
+  transition: transform 0.2s ease, fill 0.2s ease;
+}
+.title-link:hover svg { fill: var(--ruby); transform: translateX(3px); }
+
+/* セクション末尾の「すべての記事」導線。上に横罫線 */
+.section-foot {
+  border-top: 1px solid var(--line);
+  margin-top: 44px;
+  padding-top: 18px;
+  text-align: right;
+}
+
+/* 案b: カードの下に続くテキスト行（ヒーローの号内一覧と同じ型 + 日付） */
+.article-lines {
+  list-style: none;
+  margin-top: 44px;
+  border-top: 1px solid var(--line);
+}
+.article-lines li { border-bottom: 1px solid var(--line); }
+.article-lines li:last-child { border-bottom: none; }
+.article-lines a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 2px;
+  font-size: 13.5px;
+}
+.article-lines a:hover .hc-title { color: var(--ruby); }
+.al-meta {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.al-date { font-size: 11px; color: var(--ink-2); letter-spacing: 0.02em; }
 
 .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   font-size: 12px;
   letter-spacing: 0.2em;
   color: var(--ruby);
   margin-bottom: 18px;
 }
 
+/* 「最新号」ラベル: 墨ベタのチップ */
+.label-badge {
+  background: var(--ink);
+  border-radius: 4px;
+  padding: 4px 13px 5px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--paper);
+}
+
+.eyebrow-date { color: var(--ink-2); letter-spacing: 0.14em; }
+
 /* ---------- ヒーロー: 最新号がドン ---------- */
 
-.hero { padding: 70px 0 0; }
+/* 本棚（.shelf-band）と同じ地色の帯。トップページの「顔」を面で示す
+   （純白 #FFF も試したが、ヘッダとの差が僅かで面の切り替えが弱く生成りに戻した。2026-08-08） */
+.hero-band { background: var(--paper-2); padding: 64px 0 78px; }
+
+.hero { padding: 0; }
 
 .hero-grid {
   display: grid;
@@ -127,13 +205,11 @@ a { color: inherit; text-decoration: none; }
   margin-bottom: 26px;
 }
 
-.hero-title .num { font-size: 58px; }
+/* 号数の文字サイズは Rubyist Magazine と同格（揃える） */
+.hero-title .num { font-size: 1em; }
 
-.hero-desc {
-  font-size: 15px;
-  color: var(--ink-2);
-  margin-bottom: 30px;
-}
+.hero-title a { transition: color 0.2s ease; }
+.hero-title a:hover { color: var(--ruby); }
 
 .hero-contents {
   list-style: none;
@@ -141,39 +217,68 @@ a { color: inherit; text-decoration: none; }
   margin-bottom: 38px;
 }
 
-.hero-contents li {
-  border-bottom: 1px solid var(--line);
-  padding: 11px 2px;
-  font-size: 14px;
+.hero-contents li { border-bottom: 1px solid var(--line); }
+
+.hero-contents a {
   display: flex;
-  gap: 12px;
-  align-items: baseline;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 2px;
+  font-size: 13.5px;
 }
 
-.hero-contents .tag {
+.hc-title { font-weight: 700; line-height: 1.65; transition: color 0.2s ease; }
+.hero-contents a:hover .hc-title { color: var(--ruby); }
+
+.hc-author {
   flex-shrink: 0;
-  font-size: 11px;
-  color: var(--ruby);
-  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  color: var(--ink-2);
 }
+
+.hc-author img,
+.hc-author .noface {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+}
+.hc-author img { background: var(--paper); }
+.hc-author .noface { font-size: 9.5px; }
 
 .btn {
-  display: inline-block;
-  background: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--ruby);
   color: var(--paper);
   font-size: 14px;
-  padding: 13px 30px;
+  font-weight: 700;
+  padding: 13px 24px 13px 30px;
   border-radius: 999px;
   transition: transform 0.2s ease, background 0.2s ease;
 }
-.btn:hover { background: var(--ruby); transform: translateY(-1px); }
+.btn svg {
+  width: 18px; height: 18px;
+  fill: currentColor;
+  transition: transform 0.2s ease;
+}
+.btn:hover { background: #8E1526; transform: translateY(-1px); }
+.btn:hover svg { transform: translateX(3px); }
 
 .hero-photo {
   border-radius: var(--radius);
   overflow: hidden;
   aspect-ratio: 4 / 3;
 }
-.hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+.hero-photo a { display: block; height: 100%; }
+.hero-photo img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.hero-photo a:hover img { transform: scale(1.02); }
 
 .hero-credit {
   font-size: 11px;
@@ -184,13 +289,33 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- 最新記事カード ---------- */
 
+/* 罫線グリッド: カードは gap で等幅を保ち、罫線は擬似要素でガター中央に引く。
+   縦罫線は記事間のみ（左右端には引かない）、段の折り返しには全幅の横罫線 */
 .cards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 26px;
+  gap: 60px 48px;
 }
 
-.card { display: block; }
+.card { display: block; position: relative; }
+
+/* 縦罫線: 列間ガターの中央。行頭のカードには引かない */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: -24px;
+  border-left: 1px solid var(--line);
+}
+.card:nth-child(4n+1)::before { content: none; }
+
+/* 横罫線: 2段目以降、行間ガターの中央を全幅で貫く */
+.card:nth-child(n+5)::after {
+  content: "";
+  position: absolute;
+  left: -48px; right: 0; top: -30px;
+  border-top: 1px solid var(--line);
+}
+.card:nth-child(4n+1)::after { left: 0; }
 
 .card-visual {
   border-radius: var(--radius);
@@ -205,7 +330,8 @@ a { color: inherit; text-decoration: none; }
 }
 .card:hover .card-visual img { transform: scale(1.03); }
 
-/* 写真の無い記事: 色面 + 大きな明朝（Claude のイラストタイルの代わり） */
+/* 写真の無い記事: 色面 + 大きな明朝（Claude のイラストタイルの代わり）。
+   地色は桜鼠の一色に統一（「画像なし」の記号として立たせる。3色ローテは 2026-08-08 に引き算） */
 .card-visual.tile {
   display: flex;
   align-items: center;
@@ -215,18 +341,16 @@ a { color: inherit; text-decoration: none; }
   font-size: 34px;
   letter-spacing: 0.05em;
   color: var(--ink);
+  background: var(--tint-sakura);
   transition: transform 0.35s ease;
 }
 .card:hover .card-visual.tile { transform: scale(1.015); }
-.tile-sakura { background: var(--tint-sakura); }
-.tile-matcha { background: var(--tint-matcha); }
-.tile-fuji   { background: var(--tint-fuji); }
 
 .card-date { font-size: 12px; color: var(--ink-2); margin-bottom: 6px; }
 
 .card-title {
   font-size: 15.5px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.65;
   margin-bottom: 10px;
   transition: color 0.2s ease;
@@ -247,12 +371,27 @@ a { color: inherit; text-decoration: none; }
   background: var(--paper-2);
 }
 
+/* 共著（2名）: アイコンを少し重ねて両方の顔を出す（RULES.md 3 参照） */
+.chip-stack { display: inline-flex; flex-shrink: 0; }
+.chip-stack .noface,
+.chip-stack img { box-shadow: 0 0 0 2px var(--paper); }
+.chip-stack :nth-child(2) { margin-left: -7px; }
+
 /* ---------- 人気コンテンツ index（Hotlinks / 地域Ruby会議） ---------- */
 
 .index-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 64px;
+  gap: 200px;  /* コンテンツが異なる者同士なので、記事間(48px)よりだいぶ広く取る */
+}
+
+/* コンテンツ間の区切り罫線: ガター中央。grid の子は丈が揃うので高い方に合う */
+.index-grid > div { position: relative; }
+.index-grid > div + div::before {
+  content: "";
+  position: absolute;
+  left: -100px; top: 0; bottom: 0;
+  border-left: 1px solid var(--line);
 }
 
 .index-list { list-style: none; border-top: 1px solid var(--line); }
@@ -280,7 +419,7 @@ a { color: inherit; text-decoration: none; }
 
 .index-title {
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.6;
   transition: color 0.2s ease;
 }
@@ -288,7 +427,7 @@ a { color: inherit; text-decoration: none; }
 
 .index-meta { font-size: 12px; color: var(--ink-2); margin-top: 3px; }
 
-.index-foot { margin-top: 22px; font-size: 13px; }
+.index-foot { margin-top: 22px; font-size: 13px; text-align: right; }
 .index-foot a { color: var(--ink-2); transition: color 0.2s ease; }
 .index-foot a:hover { color: var(--ruby); }
 
@@ -296,45 +435,197 @@ a { color: inherit; text-decoration: none; }
 
 .shelf-band { background: var(--paper-2); margin-top: 110px; padding: 84px 0; }
 
+/* 全幅スクローラ: wrap を破って画面いっぱいに。端のフェードが「まだ続く」の合図
+   （横スクロール・← → ボタンの振る舞いは次段の工事） */
+.shelf-stage { position: relative; }
+
+.shelf-scroller {
+  overflow-x: auto;
+  scrollbar-width: none;             /* スクロールバーは隠す（ボタン+フェードが合図） */
+  padding: 0 48px;
+  /* 端フェードはスクロール位置で出し入れ（JS が is-scrolled / at-end を付け外し） */
+  -webkit-mask-image: linear-gradient(to right, #000 90%, transparent);
+          mask-image: linear-gradient(to right, #000 90%, transparent);
+}
+.shelf-scroller::-webkit-scrollbar { display: none; }
+
+.shelf-scroller.is-scrolled {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 90%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 6%, #000 90%, transparent);
+}
+.shelf-scroller.at-end {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 100%);
+          mask-image: linear-gradient(to right, transparent, #000 6%, #000 100%);
+}
+
+/* ← → ボタン: 棚の左右端に浮かぶ。端に着いたら消える */
+.shelf-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(31, 30, 27, 0.10);
+  transition: color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+.shelf-btn svg { width: 22px; height: 22px; fill: currentColor; }
+.shelf-btn:hover { color: var(--ruby); border-color: var(--ruby); }
+.shelf-btn-prev { left: 16px; }
+.shelf-btn-next { right: 16px; }
+.shelf-btn[disabled] { opacity: 0; pointer-events: none; }
+
+/* hover の号概要ポップオーバー */
+.shelf-pop {
+  position: fixed;
+  z-index: 50;
+  width: 380px;
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(31, 30, 27, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+.shelf-pop.show { opacity: 1; }
+.shelf-pop .pop-photo {
+  flex: 0 0 92px;
+  width: 92px; height: 92px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.shelf-pop .pop-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shelf-pop .pop-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tint-sakura);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--ink);
+}
+.shelf-pop .pop-body { display: block; min-width: 0; }
+.shelf-pop .pop-date { display: block; font-size: 11px; color: var(--ink-2); margin-bottom: 3px; }
+.shelf-pop .pop-title { display: block; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.shelf-pop .pop-articles { display: block; font-size: 11.5px; color: var(--ink-2); line-height: 1.75; }
+
 .shelf {
+  position: relative;
   display: flex;
   align-items: flex-end;
   gap: 5px;
-  height: 150px;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, #000 78%, transparent);
-          mask-image: linear-gradient(to right, #000 78%, transparent);
+  height: 174px;        /* 年ラベルの頭上ぶんを含む */
+  width: max-content;   /* 全 65 冊 + 特集号 + 年ゲージが横に伸びる */
 }
 
+/* 棚板: 背表紙が並ぶ下辺の線。着地中の本の下辺線とちょうど重なって一本に同化する */
+.shelf::after {
+  content: "";
+  position: absolute;
+  left: -48px; right: -48px; bottom: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* ---- 背表紙の装丁: ①号数ラベル箱 ②天地の箔押し線 ③丸背の陰 ---- */
 .spine {
-  flex: 0 0 26px;
+  position: relative;
+  flex: 0 0 27px;
+  height: 128px;
   border-radius: 3px 3px 0 0;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-bottom: none;
+  border: 1px solid var(--line);  /* 下辺も引く: hover で浮いた時に本の裾が抜けないように */
   writing-mode: vertical-rl;
   font-size: 10px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
+  line-height: 25px;   /* 背の内幅(27-枠2)と同値にして行箱を背幅いっぱいに = 号数が X センターに */
   color: var(--ink-2);
-  padding-top: 10px;
-  text-align: left;
-  height: 128px;
+  padding-top: 10px;   /* Y は上寄り（本の題箋らしさ） */
   transition: transform 0.2s ease;
+  --foil: rgba(160, 140, 90, 0.5);
+  /* 丸背の陰はごくさりげなく（両端にうっすら影が落ちる程度。ハイライトは入れない） */
+  background-image:
+    linear-gradient(var(--foil), var(--foil)),
+    linear-gradient(var(--foil), var(--foil)),
+    linear-gradient(to right, rgba(31,30,27,0.04), rgba(31,30,27,0) 25%, rgba(31,30,27,0) 70%, rgba(31,30,27,0.05));
+  background-size: calc(100% - 10px) 1px, calc(100% - 10px) 1px, 100% 100%;
+  background-position: 5px 4px, 5px calc(100% - 4px), 0 0;
+  background-repeat: no-repeat;
 }
-.spine:nth-child(3n)  { height: 140px; }
-.spine:nth-child(4n)  { height: 122px; background: #F6F4EC; }
-.spine:nth-child(7n)  { border-top: 3px solid var(--ruby); }
 .spine:hover { transform: translateY(-8px); }
 
-.shelf-caption {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  border-top: 1px solid var(--line);
-  margin-top: -1px;
-  padding-top: 16px;
-  font-size: 13px;
-  color: var(--ink-2);
+/* 号数（ラベル箱は付けない。素の数字で静かに） */
+.spine b { font-weight: 700; }
+
+/* 装丁の地色ローテ（生成り・薄茶・白）+ 判型の揺らぎ */
+.sp-a { background-color: #F8F6ED; }
+.sp-b { background-color: #EFE8D8; }
+.sp-c { background-color: #FCFBF7; }
+.h1 { height: 128px; }
+.h2 { height: 137px; }
+.h3 { height: 121px; }
+.h4 { height: 131px; }
+
+/* 節目の号（創刊号・10号毎）だけ Ruby 赤の装丁 */
+.sp-red {
+  background-color: #A31D30;
+  border-color: #8A1727;
+  color: #F3E3DC;
+  --foil: rgba(243, 227, 220, 0.55);
+}
+
+/* 数字じゃない号（特集号）: 厚さは他と同じ・別装丁。号名は1行に収め「…」で字切り */
+.sp-wide {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  padding: 10px 0 12px;
+  background-color: #E3D7BE;
+  color: #5D5748;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 刊行年ゲージ: うっすらグレーの目盛（5年毎）。刊行ペースの疎密がそのまま歴史になる */
+.year-mark {
+  position: relative;
+  flex: 0 0 1px;
+  height: 168px;
+  margin: 0 8px;
+  border-left: 1px dashed rgba(140, 135, 120, 0.4);
+}
+.year-mark::before {
+  content: attr(data-year);
+  position: absolute;
+  top: -2px;
+  left: 5px;
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  color: rgba(140, 135, 120, 0.85);
+}
+
+/* 本棚の見出し: 見出しとコピーを2行・センター揃え */
+.shelf-head { text-align: center; margin-bottom: 44px; }
+
+/* 創刊キャプション（「22 年前」「通算 65 号」は動的） */
+.shelf-caption-top { font-size: 13px; color: var(--ink-2); margin-top: 10px; }
+
+/* 本棚下の導線: 棚板の下・画面右端寄せ */
+.shelf-foot {
+  margin-top: 24px;
+  padding: 0 48px;
+  text-align: right;
 }
 
 /* ---------- るびまとは ---------- */
@@ -684,10 +975,22 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 900px) {
   .site-header { padding: 20px 24px; }
   .site-nav { display: none; }
+  .hero-band { padding: 40px 0 56px; }
   .hero-grid { grid-template-columns: 1fr; gap: 36px; }
   .hero-title { font-size: 34px; }
-  .cards { grid-template-columns: 1fr 1fr; gap: 20px; }
+  /* 2列: 罫線の敷き直し（4列用の nth 指定を打ち消してから 2列用を引く） */
+  .cards { grid-template-columns: 1fr 1fr; gap: 46px 36px; }
+  .card:nth-child(n)::before  { content: ""; left: -18px; }
+  .card:nth-child(2n+1)::before { content: none; }
+  .card:nth-child(n)::after   { content: none; }
+  .card:nth-child(n+3)::after {
+    content: "";
+    left: -36px; right: 0; top: -23px;
+    border-top: 1px solid var(--line);
+  }
+  .card:nth-child(2n+1)::after { left: 0; }
   .index-grid { grid-template-columns: 1fr; gap: 70px; }
+  .index-grid > div + div::before { content: none; }
   .section { padding-top: 80px; }
   .recommend-grid { grid-template-columns: 1fr; gap: 44px; }
   .article-title { font-size: 28px; }
@@ -695,15 +998,23 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 480px) {
-  .cards { grid-template-columns: 1fr; }
+  /* 1列: 縦罫線は無し、記事間は横罫線のみ */
+  .cards { grid-template-columns: 1fr; gap: 36px; }
+  .card:nth-child(n)::before { content: none; }
+  .card:nth-child(n)::after  { content: none; }
+  .card:nth-child(n+2)::after {
+    content: "";
+    left: 0; right: 0; top: -18px;
+    border-top: 1px solid var(--line);
+  }
   .hero-title { font-size: 29px; }
 }
 
-/* GitHub アバターが無い著者の頭文字フォールバック */
+/* GitHub アバターが無い著者の頭文字フォールバック（地色はタイルと同じ桜鼠に統一） */
 .noface {
   width: 24px; height: 24px;
   border-radius: 50%;
-  background: var(--tint-fuji);
+  background: var(--tint-sakura);
   color: var(--ink);
   display: inline-flex;
   align-items: center;
