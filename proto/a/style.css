@@ -664,11 +664,15 @@ a { color: inherit; text-decoration: none; }
 /* FAQ への導線: section-more と同じ作法でセンター揃え */
 .about-foot { margin-top: 34px; }
 
-/* ---------- 共通フッタ ---------- */
+/* ---------- 共通フッタ: Ruby 赤の面。差し色に堪えてきた赤が〆で面になる遊び場 ----------
+   （将来: 背景にマウス連動の波・ゆるいイラストの構想あり。issue #18） */
 
 .site-footer {
-  border-top: 1px solid var(--line);
-  padding: 64px 48px 40px;
+  background: var(--ruby);
+  color: var(--paper);
+  padding: 76px 48px 0;
+  --fline: rgba(250, 249, 245, 0.3);   /* 赤地の上の罫線 */
+  --fsub:  rgba(250, 249, 245, 0.72);  /* 赤地の上のうすい文字 */
 }
 
 .footer-grid {
@@ -676,7 +680,7 @@ a { color: inherit; text-decoration: none; }
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
-  gap: 40px;
+  gap: 48px;
   flex-wrap: wrap;
 }
 
@@ -689,42 +693,72 @@ a { color: inherit; text-decoration: none; }
   margin-bottom: 12px;
 }
 
-.footer-call p { font-size: 13.5px; color: var(--ink-2); margin-bottom: 18px; }
+.footer-call p { font-size: 13.5px; color: var(--fsub); margin-bottom: 22px; line-height: 2.1; }
 
 .btn-ghost {
   display: inline-block;
   font-size: 13px;
   padding: 10px 24px;
-  border: 1px solid var(--ink);
+  border: 1px solid rgba(250, 249, 245, 0.65);
   border-radius: 999px;
   transition: all 0.2s ease;
 }
-.btn-ghost:hover { border-color: var(--ruby); color: var(--ruby); }
+.btn-ghost:hover { background: var(--paper); color: var(--ruby); border-color: var(--paper); }
 
 .footer-links { display: flex; gap: 56px; font-size: 13px; }
+.footer-links > div + div { border-left: 1px solid var(--fline); padding-left: 56px; }
 .footer-links h4 {
   font-size: 11px;
   letter-spacing: 0.18em;
-  color: var(--ink-2);
+  color: var(--fsub);
   font-weight: 500;
   margin-bottom: 14px;
 }
 .footer-links ul { list-style: none; }
 .footer-links li { margin-bottom: 9px; }
-.footer-links a:hover { color: var(--ruby); }
+.footer-links a { transition: opacity 0.2s ease; }
+.footer-links a:hover { opacity: 0.7; }
 
-.footer-bottom {
-  max-width: 1080px;
-  margin: 52px auto 0;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: var(--ink-2);
+/* SHARE: article サイドバーの share-icon を赤地用に色替え */
+.footer-share { display: flex; gap: 10px; margin-bottom: 26px; }
+.site-footer .share-icon { border-color: rgba(250, 249, 245, 0.5); color: var(--paper); }
+.site-footer .share-icon:hover {
+  background: var(--paper);
+  color: var(--ruby);
+  border-color: var(--paper);
+  transform: translateY(-2px);
 }
 
-/* 案Aの遊びは唯一これ: 奥付の隅で小さな紅玉がゆっくり呼吸している */
+/* CONTACT: SHARE との間に罫線 */
+.footer-h4-ruled { border-top: 1px solid var(--fline); padding-top: 22px; }
+.footer-contact a { display: inline-flex; align-items: center; gap: 3px; transition: opacity 0.2s ease; }
+.footer-contact a:hover { opacity: 0.7; }
+.footer-contact svg { width: 13px; height: 13px; fill: currentColor; }
+
+/* RSS: 見出しなし・罫線区切りの最下段 */
+.footer-rss {
+  border-top: 1px solid var(--fline);
+  margin-top: 22px;
+  padding-top: 22px;
+}
+.footer-rss a { display: inline-flex; align-items: center; gap: 6px; transition: opacity 0.2s ease; }
+.footer-rss a:hover { opacity: 0.7; }
+.footer-rss svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* bottom 枠: 画面横幅に合わせて左右へ（フッタの 48px padding が左右マージン） */
+.footer-bottom {
+  margin-top: 72px;
+  border-top: 1px solid var(--fline);
+  padding: 26px 0 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-brand { display: flex; align-items: baseline; gap: 14px; }
+.site-footer .brand-sub { color: var(--fsub); }
+.footer-rnk { height: 34px; width: auto; }
+
+/* 案Aの遊びの紅玉: 赤地の上では白玉になって呼吸を続ける */
 .ruby-dot {
   display: inline-block;
   width: 7px; height: 7px;
@@ -734,6 +768,7 @@ a { color: inherit; text-decoration: none; }
   margin-left: 8px;
   animation: breathe 4s ease-in-out infinite;
 }
+.site-footer .ruby-dot { background: var(--paper); align-self: center; }
 @keyframes breathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .ruby-dot { animation: none; }
