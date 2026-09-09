@@ -3,7 +3,7 @@
 @~/.claude/nagaya.md
 
 Rubyist Magazine（るびま、magazine.rubyist.net）のリニューアル試作リポジトリ。
-本家 `rubima/magazine.rubyist.net` の private ミラー（`taea/rubima-proto`）で、taea がデザインリニューアルを担当している。
+本家 `rubima/magazine.rubyist.net` の private ミラー（`rubima/rubima-renewal`）で、taea がデザインリニューアルを担当している。
 
 ## ブランチの家割り（重要）
 
@@ -25,8 +25,8 @@ bundle exec jekyll serve --port 4001   # ローカル確認
 ```
 
 - デプロイ: Cloudflare Workers Builds（Git 連携・push で自動）。Build command `bundle exec jekyll build` → `npx wrangler deploy`（`wrangler.jsonc` が `_site` を静的配信）
-- 本番: https://rubima-proto.igiari.workers.dev/ （production branch: `renewal`）
-- ブランチプレビュー: `https://<ブランチ名>-rubima-proto.igiari.workers.dev/`。PR には CF 公式 bot がプレビュー URL をコメントする
+- 本番: https://rubima-renewal.igiari.workers.dev/ （production branch: `renewal`。GitHub の default branch も `renewal`）
+- ブランチプレビュー: `https://<ブランチ名>-rubima-renewal.igiari.workers.dev/`。PR には CF 公式 bot がプレビュー URL をコメントする
 
 ## リポジトリ構造（リニューアルで触る場所）
 
