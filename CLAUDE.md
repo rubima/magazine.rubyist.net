@@ -98,6 +98,13 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
   ASCII-8BIT のパスを直接 `Jekyll::URL.unescape_path` に渡す
 - **CF の「Retry deployment」は同じコミットを焼き直すだけ**。push した修正を取りに行かないので、
   直したのに同じエラーが出続ける時はまずビルド対象のコミットハッシュを疑う
+- **CF の production branch は Worker 作成ウィザードで指定できない**（リポジトリの default branch が
+  自動採用される）。作成後に Settings → Build → Branch control で設定する。ここが `renewal` に
+  なっていないと、非production 用の `npx wrangler versions upload` が走る。これは **version を
+  置くだけでルートを張らない**ので、ビルドが緑になってもサイトが更新されない（`workers.dev` は
+  error 1042 の 404）。切り分けは `npx wrangler deployments list --name rubima-renewal` と
+  `versions list` の比較——version だけ増えて deployment が増えていなければこの症状
+  （2026-09-09 の org 移管でプロジェクトを作り直した際に踏んだ）
 - **Gemfile.lock の PLATFORMS**: `ruby` / `x86_64-linux`（CF 用）/ `arm64-darwin`（ローカル用）の3つが必要。
   `bundle lock --add-platform` は既存プラットフォームを落とすことがあるので、実行後に3つ揃っているか確認
 - **同じブランチを複数 worktree で checkout できない**（git の掟）
