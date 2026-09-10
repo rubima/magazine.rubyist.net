@@ -89,7 +89,15 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 - **base.html の相対パス**: このサイトは `{{base}}` で `../` を数える方式。ディレクトリ URL（`/series/` 等）は
   index.html ぶん1段深く数える補正が入っている。新レイアウトでも必ず `{% include base.html %}` を先頭に
 - **CI は LANG 未設定**: 日本語ファイル名が ASCII-8BIT になり Jekyll が落ちる → `_plugins/encoding_utf8.rb` が対策。
-  ローカル再現は `LANG=C bundle exec jekyll build`
+  対策の本体は `Jekyll::URL.unescape_path` へのパッチ（`path.encode("utf-8")` が傷口）。
+  `Encoding.default_external` の設定だけでは**原理的に足りない**——Ruby はファイルシステムの
+  エンコーディングを初回アクセス時に確定してキャッシュするが、Jekyll は「_config.yml を読む →
+  プラグインを読む」の順なので、プラグインが動く頃には手遅れ（2026-09-09 に CF で再発して判明）
+- **この罠は macOS ローカルでは再現しない**: APFS が常に UTF-8 でファイル名を返すため、
+  `LANG=C bundle exec jekyll build` は通ってしまう（Linux 専用の罠）。再現するには
+  ASCII-8BIT のパスを直接 `Jekyll::URL.unescape_path` に渡す
+- **CF の「Retry deployment」は同じコミットを焼き直すだけ**。push した修正を取りに行かないので、
+  直したのに同じエラーが出続ける時はまずビルド対象のコミットハッシュを疑う
 - **Gemfile.lock の PLATFORMS**: `ruby` / `x86_64-linux`（CF 用）/ `arm64-darwin`（ローカル用）の3つが必要。
   `bundle lock --add-platform` は既存プラットフォームを落とすことがあるので、実行後に3つ揃っているか確認
 - **同じブランチを複数 worktree で checkout できない**（git の掟）
