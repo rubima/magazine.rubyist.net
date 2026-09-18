@@ -41,3 +41,99 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 });
+
+// 3) トップの本棚（proto/a/shelf.js の移植）
+//    ① 横スクロール: ← → ボタン + 端フェードの出し入れ（自動流しはしない——静けさの掟）
+//    ② 背表紙 hover / focus で号の概要ポップ。データは Liquid が焼いた #shelf-data（_plugins/home_data.rb 由来）
+(function () {
+  var scroller = document.querySelector('.shelf-scroller');
+  if (!scroller) return;
+  var shelf = scroller.querySelector('.shelf');
+  var prev = document.querySelector('.shelf-btn-prev');
+  var next = document.querySelector('.shelf-btn-next');
+  var imagesBase = scroller.getAttribute('data-images') || '';
+  var issues = {};
+  try { issues = JSON.parse(document.getElementById('shelf-data').textContent); } catch (e) {}
+
+  function update() {
+    var max = scroller.scrollWidth - scroller.clientWidth;
+    var x = scroller.scrollLeft;
+    scroller.classList.toggle('is-short', max <= 4);
+    scroller.classList.toggle('is-scrolled', x > 4);
+    scroller.classList.toggle('at-end', x >= max - 4);
+    prev.disabled = x <= 4;
+    next.disabled = x >= max - 4;
+  }
+  scroller.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  function step() { return Math.max(scroller.clientWidth * 0.7, 300); }
+  prev.addEventListener('click', function () { scroller.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  next.addEventListener('click', function () { scroller.scrollBy({ left: step(), behavior: 'smooth' }); });
+
+  var pop = document.createElement('div');
+  pop.className = 'shelf-pop';
+  pop.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(pop);
+  var hideTimer;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  function show(spine) {
+    var d = issues[spine.getAttribute('data-key')];
+    if (!d) return;
+    clearTimeout(hideTimer);
+    pop.textContent = '';
+    var photo = el('span', 'pop-photo' + (d.photo ? '' : ' pop-tile'), d.photo ? '' : d.tile);
+    if (d.photo) {
+      // 写真はポップを開いた瞬間に src を差す（棚ぜんぶの写真を先読みしない）
+      var img = document.createElement('img');
+      img.alt = '';
+      img.src = imagesBase + d.photo;
+      photo.appendChild(img);
+    }
+    var body = el('span', 'pop-body');
+    body.appendChild(el('span', 'pop-date', d.date));
+    body.appendChild(el('span', 'pop-title', d.title));
+    if (d.articles) body.appendChild(el('span', 'pop-articles', d.articles));
+    pop.appendChild(photo);
+    pop.appendChild(body);
+    pop.classList.add('show');
+    var r = spine.getBoundingClientRect();
+    var w = pop.offsetWidth;
+    var h = pop.offsetHeight;
+    var left = Math.min(Math.max(r.left + r.width / 2 - w / 2, 16), window.innerWidth - w - 16);
+    var top = r.top - h - 14;
+    if (top < 8) top = r.bottom + 14;   // 上に収まらない時は下へ
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  }
+  function hide() { hideTimer = setTimeout(function () { pop.classList.remove('show'); }, 120); }
+
+  ['mouseover', 'focusin'].forEach(function (ev) {
+    shelf.addEventListener(ev, function (e) {
+      var spine = e.target.closest('.spine');
+      if (spine) show(spine);
+    });
+  });
+  ['mouseout', 'focusout'].forEach(function (ev) {
+    shelf.addEventListener(ev, function (e) { if (e.target.closest('.spine')) hide(); });
+  });
+  var pinned = false;   // 検分用の裏口でポップを開いたままにする時だけ true
+  scroller.addEventListener('scroll', function () { if (!pinned) pop.classList.remove('show'); }, { passive: true });
+
+  // 検分用の裏口（ヘッドレススクショ用）: ?scroll=800 で棚を送った状態に / ?pop=0053 でその号のポップを開いたまま
+  var ms = location.search.match(/scroll=(\d+)/);
+  if (ms) scroller.scrollLeft = +ms[1];
+  var mp = location.search.match(/pop=([\w-]+)/);
+  if (mp) {
+    var target = shelf.querySelector('.spine[data-key="' + mp[1] + '"]');
+    if (target) { pinned = true; show(target); clearTimeout(hideTimer); }
+  }
+})();

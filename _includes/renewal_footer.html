@@ -1,12 +1,46 @@
-<footer class="mt-8 border-t border-border px-5 pt-8 pb-14">
-  <div class="site-footer-inner">
-    <p>『Rubyist Magazine』、略して『るびま』は、Rubyist の Rubyist による、Rubyist とそうでない人のためのウェブ雑誌です。<br>
-    記事へのご意見・ご感想やるびまへのご要望などありましたら、<a href="mailto:{{ site.email }}">るびま編集部</a>までお気軽にご連絡ください。編集に参加したい、記事を寄稿したいという申し出も歓迎しています。</p>
-    <ul class="mt-2.5 mb-0 flex list-none flex-wrap gap-[18px] p-0">
-      <li><a href="https://github.com/rubima/magazine.rubyist.net">るびまリポジトリ</a></li>
-      <li><a href="https://www.ruby-lang.org/ja/">ruby-lang.org</a></li>
-      <li><a href="https://github.com/ruby/ruby">Ruby リポジトリ</a></li>
-      <li><a href="https://ruby-no-kai.org/">日本 Ruby の会</a></li>
-    </ul>
+{%- comment -%} 共通フッタ: Ruby 赤の面（RULES 10）。差し色に堪えてきた赤が〆で面になる遊び場。
+    SHARE は今見ているページの共有 {%- endcomment -%}
+{%- capture share_url %}{{ page.url | prepend: site.baseurl | prepend: site.url }}{% endcapture -%}
+{%- capture share_text %}{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}{% endcapture -%}
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-call">
+      <h3>記事を書いてみませんか</h3>
+      <p>るびまでは、記事を書いてくださる Rubyist を随時募集しています。開催レポート、技術解説、エッセイ——あなたの言葉をお待ちしています。</p>
+      <a class="btn-ghost" href="https://github.com/rubima/magazine.rubyist.net/blob/master/CONTRIBUTING.md">寄稿のご案内</a>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h4>MAGAZINE</h4>
+        <ul>
+          <li><a href="{{base}}{{ site.baseurl }}/">トップページ</a></li>
+          <li><a href="{{base}}{{ site.baseurl }}/#latest">最新号</a></li>
+          <li><a href="{{base}}{{ site.baseurl }}/backnumbers.html">バックナンバー</a></li>
+          <li><a href="{{base}}{{ site.baseurl }}/series/">連載一覧</a></li>
+          <li><a href="{{base}}{{ site.baseurl }}/series/Hotlinks/">Rubyist Hotlinks</a></li>
+          <li><a href="{{base}}{{ site.baseurl }}/series/regionalRubyKaigi/">地域 Ruby 会議レポート</a></li>
+          <li><a href="{{base}}{{ site.baseurl }}/faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>SHARE</h4>
+        <div class="footer-share">
+          <a class="share-icon" href="https://twitter.com/intent/tweet?url={{ share_url | url_encode }}&amp;text={{ share_text | url_encode }}" target="_blank" rel="noopener" aria-label="X で共有">𝕏</a>
+          <a class="share-icon" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url | url_encode }}" target="_blank" rel="noopener" aria-label="Facebook で共有">f</a>
+          <a class="share-icon" href="https://b.hatena.ne.jp/entry/panel/?url={{ share_url | url_encode }}" target="_blank" rel="noopener" aria-label="はてなブックマークに追加">B!</a>
+        </div>
+        <h4 class="footer-h4-ruled">CONTACT</h4>
+        <p class="footer-contact"><a href="mailto:{{ site.email }}">るびま編集部<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 18 5 16.6 14.6 7H6V5h12v12h-2V8.4z"/></svg></a></p>
+        <p class="footer-rss"><a href="{{base}}{{ site.baseurl }}/feed.xml"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.18" cy="17.82" r="2.18"/><path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z"/></svg>RSS フィード</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <a class="brand footer-brand" href="{{base}}{{ site.baseurl }}/">
+      <span class="brand-logo">るびま</span>
+      <span class="brand-sub">Rubyist Magazine</span>
+      <span class="ruby-dot" title="ここにいるよ"></span>
+    </a>
+    <a class="footer-rnk-link" href="https://ruby-no-kai.org/" target="_blank" rel="noopener"><img class="footer-rnk" src="{{base}}{{ site.baseurl }}/images/ruby-no-kai.svg" alt="一般社団法人 日本 Ruby の会"></a>
   </div>
 </footer>

@@ -1,0 +1,178 @@
+# トップページ（案A）のデータ供給。編集部の手間ゼロが合格条件（proto/IMPLEMENT.md §1）。
+# 既存の frontmatter・ファイル配置・本文だけから機械で引く。新しい台帳は作らない。
+#
+# 記事（post.data）に足すもの:
+#   published_on … 公開日 "YYYY-MM-DD"（created_on、無ければファイル名の日付）
+#   first_image  … 本文冒頭の画像（/images/ からの相対パス。実在確認済み。無ければ nil）
+#   volume_num   … 所属号 "0065"（articles/NNNN/ 配下の記事だけ）
+#   author_list  … post_author をカンマで割って authors.yml と突き合わせた配列
+#
+# site.data.home に足すもの:
+#   latest   … 最新号（wip でない一番新しい号 index）+ 号内記事 + 代表写真
+#   recent   … 最新記事（号 index・巻頭言・編集後記を除く新しい順）
+#   hotlinks / regional … タグで絞った新しい順
+#   shelf    … 本棚の背表紙（新しい順。装丁は号数の剰余で機械決定・RULES 7）
+#   shelf_pop … 背表紙 hover のポップ用データ（key → 概要）
+#   years_since / issue_count … 「(NN 年前)」「通算 NN 号」
+#
+# 任意の frontmatter（無くても全部フォールバックが効く）:
+#   号 index: hero_image（/images/ からの相対パス）, hero_caption（その写真の添え書き）, special_title（特集号の背表紙の題）
+#   記事:     thumbnail_text（画像なしタイルの短語）
+
+module Rubima
+  class HomeData < Jekyll::Generator
+    safe true
+    priority :low
+
+    IMAGE_RE = %r{/images/([^\s)"'#?]+\.(?:jpe?g|png|gif|webp))}i
+    IMAGE_NAME_RE = %r{([^\s/()"'#?]+\.(?:jpe?g|png|gif|webp))}i
+    VOLUME_DIR_RE = %r{\Aarticles/([^/]+)/_posts/}
+    NUMBERED_TITLE_RE = /\ARubyist Magazine (\d{4}) 号\z/
+    # 定型枠（毎号入る）。トップの一覧からは外す（RULES 2）
+    BOILERPLATE_TAGS = %w[index ForeWord EditorsNote].freeze
+    # 個人でない著者には「さん」を付けない
+    NO_HONORIFIC_RE = /編集部|編集長|委員会|みなさま|一同|チーム/
+    FOUNDED = [2004, 9].freeze
+
+    def generate(site)
+      @site = site
+      site.posts.docs.each { |p| decorate(p) }
+      # 「新しい順」は公開日（created_on）で数える。ファイル名の日付は地域会議レポートだと
+      # 開催日に寄せてあることが多く、公開順とずれる（例: 0066 ながらRuby会議01 = 2025-09 / 公開 2026-05）
+      posts = @posts = site.posts.docs.sort_by { |p| [p.data["published_on"], p.date] }.reverse
+
+      by_dir = posts.group_by { |p| p.relative_path[VOLUME_DIR_RE, 1] }
+      volumes = posts.select { |p| tags_of(p).include?("index") }
+                     .sort_by { |idx| idx.date }.reverse   # 号の順は号 index の日付（記事の公開日順とは別）
+                     .map { |idx| build_volume(idx, by_dir) }
+
+      published = volumes.reject { |v| v["wip"] }
+      articles = posts.reject { |p| (tags_of(p) & BOILERPLATE_TAGS).any? }
+
+      site.data["home"] = {
+        "latest" => published.first,
+        "recent" => articles.first(8),
+        "hotlinks" => articles.select { |p| tags_of(p).include?("Hotlinks") }.first(5),
+        "regional" => articles.select { |p| tags_of(p).include?("regionalRubyKaigi") }.first(5),
+        "shelf" => with_year_marks(published),
+        "shelf_pop" => published.to_h { |v| [v["key"], pop_of(v)] },
+        "issue_count" => published.count { |v| v["num"] },
+        "years_since" => ((site.time.year * 12 + site.time.month) - (FOUNDED[0] * 12 + FOUNDED[1])) / 12,
+      }
+    end
+
+    private
+
+    def tags_of(post)
+      Array(post.data["tags"])
+    end
+
+    def decorate(post)
+      post.data["first_image"] = first_image(post)
+      post.data["published_on"] = published_on(post)
+      dir = post.relative_path[VOLUME_DIR_RE, 1]
+      post.data["volume_num"] = dir if dir =~ /\A\d{4}\z/
+      post.data["author_list"] = author_list(post.data["post_author"])
+    end
+
+    # created_on は 20 年ぶんの揺れがある（Date / 文字列 / 無し）。読めなければファイル名の日付に倒す
+    def published_on(post)
+      raw = post.data["created_on"]
+      day = if raw.respond_to?(:strftime)
+              raw
+            else
+              ymd = raw.to_s.scan(/\d+/).first(3).map(&:to_i)   # "2013年2月24日" "2013/02/24"
+              ymd.size == 3 ? (Date.new(*ymd) rescue nil) : nil   # 引数なしの Date.new は紀元前を返すので数を確かめる
+            end
+      (day || post.date).strftime("%Y-%m-%d")
+    end
+
+    # 本文の最初の画像。リンク切れを掴まないよう実在を確かめる
+    def first_image(post)
+      post.content.to_s.scan(IMAGE_RE) do |(path)|
+        next if path.include?("title_mark")
+        return path if File.exist?(File.join(@site.source, "images", path))
+      end
+      # 古い記事は本文が外部 URL（消えた Dropbox 等）を指したまま、実物は images/<記事名>/ に居ることがある
+      slug = post.data["slug"].to_s
+      post.content.to_s.scan(IMAGE_NAME_RE) do |(name)|
+        return "#{slug}/#{name}" if File.exist?(File.join(@site.source, "images", slug, name))
+      end
+      nil
+    end
+
+    def author_list(raw)
+      return [] if raw.to_s.strip.empty?
+      ledger = @site.data["authors"] || {}
+      raw.to_s.split(/\s*[,、]\s*/).reject(&:empty?).map do |key|
+        info = ledger[key] || {}
+        name = (info["name"] || key).tr("　", " ")   # 全角スペースは誌面で間延びするので半角に
+        {
+          "name" => name,
+          "san" => !(name =~ NO_HONORIFIC_RE),
+          "initial" => name[0],
+          "icon" => info["icon"],
+          "github" => info["github"],
+        }
+      end
+    end
+
+    def build_volume(idx, by_dir)
+      dir = idx.relative_path[VOLUME_DIR_RE, 1]
+      num = idx.data["title"].to_s[NUMBERED_TITLE_RE, 1]
+      # 編集部キュレーション（articles_in_volume）がある号はそこに載っている記事（特集号は記事が
+      # 別ディレクトリに住んでいるので id で辿る）。無い WIP 号は同じディレクトリの記事を自動収集
+      curated = Array(idx.data["articles_in_volume"]).map { |x| x["id"] }.compact
+      members = curated.empty? ? (by_dir[dir] || []) : @posts.select { |p| curated.include?(p.id) }
+      members = members.reject do |p|
+        (tags_of(p) & BOILERPLATE_TAGS).any? || p.relative_path.start_with?("articles/first_step_ruby/")
+      end
+
+      photo_post = members.find { |p| p.data["first_image"] }
+      n = num.to_i
+      {
+        "key" => dir,
+        "num" => num,
+        "title" => idx.data["title"],
+        "spine_label" => num || idx.data["special_title"] || idx.data["title"],
+        "url" => idx.url,
+        "wip" => idx.data["wip"] == true,
+        "year" => idx.date.year,
+        "date_label" => "#{idx.date.year} 年 #{idx.date.month} 月発行",
+        "posts" => members,
+        "photo" => idx.data["hero_image"] || (photo_post && photo_post.data["first_image"]),
+        "photo_credit" => if idx.data["hero_image"] then idx.data["hero_caption"]
+                          elsif photo_post then "#{photo_post.data["title"]} より"
+                          end,
+        # 装丁（RULES 7）: 地色 = 号数 % 3、節目（創刊号 + 10号毎）は赤、判型 = 号数 % 4
+        "bind" => if num.nil? then "wide"
+                  elsif n == 1 || (n % 10).zero? then "red"
+                  else %w[a b c][n % 3]
+                  end,
+        "height" => num ? (n % 4) + 1 : 2,
+      }
+    end
+
+    # 年ゲージ: 新しい順に並べ、5年境界をまたぐ手前に目盛りを挟む
+    def with_year_marks(volumes)
+      prev_year = nil
+      volumes.map do |v|
+        mark = prev_year && (prev_year / 5 > v["year"] / 5) ? (prev_year / 5) * 5 : nil
+        prev_year = v["year"]
+        v.merge("year_mark" => mark)
+      end
+    end
+
+    def pop_of(volume)
+      titles = volume["posts"].first(3).map { |p| p.data["title"] }
+      titles << "ほか…" if volume["posts"].size > 3
+      {
+        "title" => volume["title"],
+        "date" => volume["date_label"],
+        "photo" => volume["photo"],
+        "tile" => volume["num"] || "特集",
+        "articles" => titles.join(" / "),
+      }
+    end
+  end
+end
