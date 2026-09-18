@@ -33,8 +33,11 @@
   --color-text-sub: #726e64;      /* 墨のうすいの: 日付・補足 */
   --color-bg: #faf9f5;            /* 生成り: 明るい紙の地色 */
   --color-bg-soft: #f1efe7;       /* 一段深い紙: 帯・カード地 */
-  --color-accent: #ae1a2f;        /* Ruby 赤: 差し色 */
-  --color-accent-deep: #8e1526;   /* 赤ボタンの hover */
+  --color-accent: #ae1a2f;        /* Ruby 赤: 差し色（文字・線。ダークでは読みやすさのためピンクへ振れる） */
+  /* 面で塗る赤。差し色と違ってダークでも赤のまま（ボタン。ピンクの面は別物に見える・taea 判 2026-09-19） */
+  --color-ruby: #ae1a2f;
+  --color-ruby-deep: #8e1526;     /* 赤ボタンの hover */
+  --color-on-ruby: #faf9f5;       /* 赤い面の上の文字（反転させない） */
   --color-accent-soft: #f8e9ec;
   --color-link: #ae1a2f;
   --color-border: #e4e1d6;        /* 罫線 */
@@ -68,7 +71,7 @@
     --color-bg: #1b1a17;
     --color-bg-soft: #24221e;
     --color-accent: #ef8396;
-    --color-accent-deep: #f6a5b3;
+    --color-ruby-deep: #c22a41;     /* 暗がりでは hover を沈めず、一段明るく起こす */
     --color-accent-soft: #3a2429;
     --color-link: #ef8396;
     --color-border: #35322b;
@@ -569,8 +572,8 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    background: var(--color-accent);
-    color: var(--color-bg);
+    background: var(--color-ruby);
+    color: var(--color-on-ruby);
     font-size: 14px;
     font-weight: 700;
     padding: 13px 24px 13px 30px;
@@ -578,7 +581,7 @@
     transition: transform 0.2s ease, background 0.2s ease;
   }
   .btn svg { width: 18px; height: 18px; fill: currentColor; transition: transform 0.2s ease; }
-  .btn:hover { background: var(--color-accent-deep); transform: translateY(-1px); }
+  .btn:hover { background: var(--color-ruby-deep); transform: translateY(-1px); }
   .btn:hover svg { transform: translateX(3px); }
 
   .hero-photo { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 4 / 3; }
