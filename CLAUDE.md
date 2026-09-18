@@ -16,6 +16,23 @@ Rubyist Magazine（るびま、magazine.rubyist.net）のリニューアル試�
 - 上流同期: `git fetch upstream && git checkout master && git merge --ff-only upstream/master && git checkout renewal && git merge master`
 - いつか本家に提案する際は `master..renewal` の差分が全貌になる。master を汚さないこと
 
+## 進行表（GitHub Project）
+
+**https://github.com/orgs/rubima/projects/1** 「るびま 2026 リニューアル」（rubima org・非公開・2026-09-19 開設）
+
+- 列: **Backlog**（いつか）→ **Todo**（次やる）→ **In Progress** → **Review**（PR が出ている / ねこさん・編集部の返事待ち）→ **Done**
+- 札 `Area`: デザイン（taea の手仕事・並走可）/ 実装 / 運用・相談
+- 自動化: このリポジトリの open な Issue・PR は**自動で追加**される。新しい Issue は Backlog に落ちる。
+  PR が Issue に紐づくとその Issue は Review へ、close / merge で Done へ
+- **PR は列なしで入ってくる**（「追加時の初期列」は1種類にしか効かせられず、Issue 用の Backlog に使ったため）。
+  PR を出したら Review に置く:
+  `gh project item-list 1 --owner rubima --format json` で item id を引いて `gh project item-edit`（Status の field / option id は `gh project field-list 1 --owner rubima --format json`）
+- PR 本文に `closes #N` / `refs #N` を書いて Issue と紐づけること（カンバンの自動化がこれで動く）
+- 罠: **Status の選択肢を API（`updateProjectV2Field`）で入れ替えると option id が全部振り直され、既定のワークフローが
+  「A value is required」で黙って止まる**。列を足し引きしたら Workflows 画面で赤い「！」を見て値を入れ直す。
+  ビューの layout（Board）と Auto-add ワークフローは API に口が無く、画面操作でしか設定できない
+- 「Auto-close issue」（カードを Done へ動かすと Issue が閉じる）は切ってある
+
 ## ビルドと確認
 
 ```bash
