@@ -16,89 +16,80 @@
       </div>
     </main>
     {% else %}
-    <main class="wrap-article">
-      <article class="min-w-0">
-        <div class="post-hero" id="post-hero"></div>
-        <h1 class="mt-0 mb-2.5 font-serif text-[42px] font-medium leading-tight">{{ page.title }}</h1>
-        {%- assign ainfo = site.data.authors[page.post_author] -%}
-        {%- capture avatar_src -%}
-          {%- if ainfo.icon -%}{{ base }}{{ site.baseurl }}{{ ainfo.icon }}
-          {%- elsif ainfo.github -%}https://github.com/{{ ainfo.github }}.png?size=120
-          {%- endif -%}
-        {%- endcapture -%}
-        {%- assign avatar_src = avatar_src | strip -%}
-        {%- assign author_name = page.post_author -%}
-        {%- if ainfo.name -%}{%- assign author_name = ainfo.name -%}{%- endif -%}
-        <p class="mt-0 mb-7 flex flex-wrap gap-4 text-[13.5px] text-text-sub">
-          {% if page.post_author %}<span class="inline-flex items-center gap-2">{% if avatar_src != '' %}<img class="size-[22px] rounded-full object-cover" src="{{ avatar_src }}" alt="" loading="lazy" onerror="this.remove()">{% else %}<span class="inline-flex size-[22px] shrink-0 items-center justify-center rounded-full bg-accent-soft text-[12px] font-bold text-accent">{{ author_name | slice: 0 }}</span>{% endif %}{{ author_name }}</span>{% endif %}
-          {% if page.created_on %}<span>初稿: {{ page.created_on }}</span>{% endif %}
-          {% if page.updated_on %}<span>更新: {{ page.updated_on }}</span>{% endif %}
-        </p>
-        <nav class="toc toc-inline" id="toc" hidden><p class="mt-0 mb-1.5 text-[13px] font-bold tracking-[0.1em] text-text-sub">目次</p></nav>
-        <div class="post-body" id="post-body">
+    {%- comment -%} 記事ページ（proto/a/article.html の翻訳・issue #23）。
+        記事の箱（.article-shell）の右端に柱を立て、サイドバーはその中で sticky。
+        1300px 以下ではサイドバーを本文の上の三枠（著者・目次・共有）に畳む {%- endcomment -%}
+    {%- assign my_series = nil -%}
+    {%- for s in site.data.series -%}
+      {%- if page.tags contains s.tag -%}{%- assign my_series = s -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    <main class="article-page">
+      <div class="article-shell">
+        <header class="article-header article-chrome">
+          {%- if my_series or page.volume_num %}
+          <p class="article-eyebrow">
+            {%- if my_series %}<a href="{{ base }}{{ site.baseurl }}/series/{{ my_series.tag }}/">{{ my_series.title }}</a>{% endif -%}
+            {%- if my_series and page.volume_num %} · {% endif -%}
+            {%- if page.volume_num %}{{ page.volume_num }} 号{% endif -%}
+          </p>
+          {%- endif %}
+          <h1 class="article-title">{{ page.title }}</h1>
+          <p class="article-meta">
+            {%- if page.author_list.size > 0 %}<span>{% for a in page.author_list %}{{ a.name }}{% if a.san %} さん{% endif %}{% unless forloop.last %}・{% endunless %}{% endfor %}</span>{% endif %}
+            <span>{{ page.published_on }} 掲載</span>
+            {%- if page.updated_on %}<span>{{ page.updated_on }} 更新</span>{% endif %}
+          </p>
+          {%- comment -%} 本文冒頭の画像を JS が昇格させる受け皿（js/renewal.js） {%- endcomment %}
+          <figure class="post-hero article-hero-img" id="post-hero"></figure>
+        </header>
+
+        {%- comment -%} 狭い画面だけ: 著者（開いたまま）・目次（畳む）・共有（画面下に浮かぶ） {%- endcomment %}
+        <div class="mobile-rail article-chrome">
+          {%- if page.author_list.size > 0 %}
+          <div class="mr-box">{% include article/rail_author.html %}</div>
+          {%- endif %}
+          <details class="mr-box mr-toc" id="toc-box" hidden>
+            <summary>目次</summary>
+            <nav class="rail-toc" id="toc"></nav>
+          </details>
+          <div class="mr-box rail-share" id="share-bar"><span class="lbl">SHARE</span>{% include share_links.html %}</div>
+        </div>
+
+        <div class="article-rail-col article-chrome">
+          <aside class="article-rail">
+            {%- if page.author_list.size > 0 %}
+            {% include article/rail_author.html %}
+            {%- endif %}
+            <nav class="rail-toc" id="side-toc" hidden><h4>目次</h4></nav>
+            <div class="rail-share"><span class="lbl">SHARE</span>{% include share_links.html %}</div>
+          </aside>
+        </div>
+
+        <article class="article-body post-body" id="post-body">
           {{ content }}
-        </div>
-        {%- if page.post_author and ainfo -%}
-        <div class="mt-14 flex items-start gap-4 rounded-xl bg-bg-soft px-[22px] py-5">
-          {% if avatar_src != '' %}<img class="size-14 shrink-0 rounded-full object-cover" src="{{ avatar_src }}" alt="" loading="lazy" onerror="this.remove()">{% else %}<span class="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[24px] font-bold text-accent">{{ author_name | slice: 0 }}</span>{% endif %}
-          <div>
-            <p class="mt-0 mb-0.5 text-[11px] font-bold tracking-[0.12em] text-text-sub">書いた人</p>
-            <p class="mt-0 mb-1 text-[16px] font-bold">{{ author_name }}</p>
-            {% if ainfo.bio %}<p class="mt-0 mb-1 text-[13.5px] leading-[1.8] text-text-sub">{{ ainfo.bio }}</p>{% endif %}
-            {% if ainfo.github %}<p class="my-0 text-[12.5px]"><a class="text-text-sub hover:text-accent" href="https://github.com/{{ ainfo.github }}">GitHub: @{{ ainfo.github }}</a></p>{% endif %}
+        </article>
+
+        <div class="article-close article-chrome">
+          {%- if page.author_list.size > 0 or page.afterword %}
+          <div class="close-box">
+            {%- for a in page.author_list %}
+            <div class="article-sign">
+              {% include author_face.html a=a %}
+              <div>
+                <p class="name">{{ a.name }}{% if a.san %} さん{% endif %}</p>
+                {%- if a.bio %}<p class="note">{{ a.bio }}</p>{% endif %}
+              </div>
+            </div>
+            {%- endfor %}
+            {%- comment -%} 任意の frontmatter afterword:（編集部のひとこと）。無ければ出さない {%- endcomment %}
+            {%- if page.afterword %}<p class="afterword">{{ page.afterword }}</p>{% endif %}
           </div>
+          {%- endif %}
+          <p class="article-source"><a href="https://github.com/rubima/magazine.rubyist.net/blob/master/{{ page.path }}">GitHub でこの記事のソースを見る / 修正を提案する</a></p>
         </div>
-        {%- endif -%}
-        <p class="mt-12 text-[13px]"><a class="text-text-sub hover:text-accent" href="https://github.com/rubima/magazine.rubyist.net/blob/master/{{ page.path }}">GitHub でこの記事のソースを見る / 修正を提案する</a></p>
-      </article>
-      <aside class="article-side">
-        <nav class="toc side-block" id="side-toc" hidden><p class="side-label">目次</p></nav>
-        {%- assign my_series = nil -%}
-        {%- for s in site.data.series -%}
-          {%- if page.tags contains s.tag -%}{%- assign my_series = s -%}{%- break -%}{%- endif -%}
-        {%- endfor -%}
-        {%- if my_series -%}
-        {%- assign series_posts = site.tags[my_series.tag] -%}
-        <div class="side-block">
-          <p class="side-label">同じシリーズ</p>
-          <p class="side-series-title"><a href="{{ base }}{{ site.baseurl }}/series/{{ my_series.tag }}/">{{ my_series.title }}</a></p>
-          <ul class="side-list">
-          {%- assign shown = 0 -%}
-          {%- for p in series_posts -%}
-            {%- if shown >= 5 -%}{%- break -%}{%- endif -%}
-            {%- if p.id == page.id -%}{%- continue -%}{%- endif -%}
-            <li><a href="{{ base }}{{ p.url }}">{{ p.title }}</a></li>
-            {%- assign shown = shown | plus: 1 -%}
-          {%- endfor -%}
-          </ul>
-          <p class="side-more"><a href="{{ base }}{{ site.baseurl }}/series/{{ my_series.tag }}/">全 {{ series_posts | size }} 本を見る →</a></p>
-        </div>
-        {%- endif -%}
-        <div class="side-block">
-          <p class="side-label">新着記事</p>
-          <ul class="side-list">
-          {%- assign recent = site.posts | where_exp: "p", "p.created_on" | sort: "created_on" | reverse -%}
-          {%- assign shown = 0 -%}
-          {%- for p in recent -%}
-            {%- if shown >= 5 -%}{%- break -%}{%- endif -%}
-            {%- if p.tags contains 'index' -%}{%- continue -%}{%- endif -%}
-            {%- if p.id == page.id -%}{%- continue -%}{%- endif -%}
-            <li><a href="{{ base }}{{ p.url }}">{{ p.title }}</a></li>
-            {%- assign shown = shown | plus: 1 -%}
-          {%- endfor -%}
-          </ul>
-        </div>
-        <div class="side-block">
-          <p class="side-label">最新号</p>
-          <ul class="side-list">
-          {%- assign vols = site.tags.index | sort: "date" | reverse -%}
-          {%- for vol in vols limit: 3 -%}
-            <li><a href="{{ base }}{{ vol.url }}">{% if vol.wip %}🚧 {% endif %}{{ vol.short_title | default: vol.title }}</a></li>
-          {%- endfor -%}
-          </ul>
-          <p class="side-more"><a href="{{ base }}{{ site.baseurl }}/backnumbers.html">バックナンバー一覧 →</a></p>
-        </div>
-      </aside>
+      </div>
+
+      {% include article/recommend.html series=my_series %}
     </main>
     {% endif %}
     {% include renewal_footer.html %}

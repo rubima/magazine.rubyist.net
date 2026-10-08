@@ -1,0 +1,51 @@
+{%- comment -%} 記事の後ろのレコメンド（一呼吸空けて）: 最新号 / 同じシリーズ（無ければ同じ号）/ るびまの最新記事。
+    include.series = 記事の属するシリーズ（_data/series.yml の1件。無ければ nil） {%- endcomment -%}
+{%- assign latest = site.data.home.latest -%}
+{%- assign col_title = nil -%}
+{%- assign col_posts = '' | split: '' -%}
+{%- if include.series -%}
+  {%- assign col_title = include.series.title -%}
+  {%- assign col_src = site.tags[include.series.tag] -%}
+{%- elsif page.volume_num -%}
+  {%- assign col_title = page.volume_num | append: ' 号の記事' -%}
+  {%- assign col_src = site.posts | where: "volume_num", page.volume_num -%}
+{%- endif -%}
+{%- for p in col_src -%}
+  {%- if col_posts.size >= 3 -%}{%- break -%}{%- endif -%}
+  {%- if p.id == page.id or p.tags contains 'index' -%}{%- continue -%}{%- endif -%}
+  {%- assign col_posts = col_posts | push: p -%}
+{%- endfor -%}
+<section class="recommend article-chrome">
+  <div class="recommend-grid">
+    {%- if latest %}
+    <a class="reco-latest" href="{{ base }}{{ latest.url }}">
+      {%- if latest.photo %}<div class="visual"><img src="{{ base }}{{ site.baseurl }}/images/{{ latest.photo }}" alt="" loading="lazy"></div>{% endif %}
+      <p class="t">最新号{% if latest.num %} {{ latest.num }}{% endif %} を読む</p>
+      <p class="d">{% for p in latest.posts limit: 2 %}{{ p.title }}{% unless forloop.last %}、{% endunless %}{% endfor %}{% if latest.posts.size > 2 %}、ほか全 {{ latest.posts.size }} 篇{% endif %}</p>
+    </a>
+    {%- endif %}
+    {%- if col_posts.size > 0 %}
+    <div class="reco-col">
+      <h4>{{ col_title }}</h4>
+      <ul>
+        {%- for p in col_posts %}
+        <li><a href="{{ base }}{{ p.url }}">{{ p.title }}<span class="m">{% if p.volume_num %}{{ p.volume_num }} 号 · {% endif %}{{ p.published_on | slice: 0, 7 }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+    <div class="reco-col">
+      <h4>るびまの最新記事</h4>
+      <ul>
+        {%- assign shown = 0 -%}
+        {%- for p in site.data.home.recent -%}
+          {%- if shown >= 3 -%}{%- break -%}{%- endif -%}
+          {%- if p.id == page.id -%}{%- continue -%}{%- endif -%}
+          {%- assign first = p.author_list | first %}
+        <li><a href="{{ base }}{{ p.url }}">{{ p.title }}<span class="m">{% if first %}{{ first.name }}{% if first.san %} さん{% endif %}{% if p.author_list.size > 1 %}ほか{% endif %} · {% endif %}{{ p.published_on | slice: 0, 7 }}</span></a></li>
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

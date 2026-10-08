@@ -1,7 +1,5 @@
 {%- comment -%} 共通フッタ: Ruby 赤の面（RULES 10）。差し色に堪えてきた赤が〆で面になる遊び場。
-    SHARE は今見ているページの共有 {%- endcomment -%}
-{%- capture share_url %}{{ page.url | prepend: site.baseurl | prepend: site.url }}{% endcapture -%}
-{%- capture share_text %}{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}{% endcapture -%}
+    SHARE は今見ているページの共有（share_links.html） {%- endcomment -%}
 <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-call">
@@ -25,9 +23,7 @@
       <div>
         <h4>SHARE</h4>
         <div class="footer-share">
-          <a class="share-icon" href="https://twitter.com/intent/tweet?url={{ share_url | url_encode }}&amp;text={{ share_text | url_encode }}" target="_blank" rel="noopener" aria-label="X で共有">𝕏</a>
-          <a class="share-icon" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url | url_encode }}" target="_blank" rel="noopener" aria-label="Facebook で共有">f</a>
-          <a class="share-icon" href="https://b.hatena.ne.jp/entry/panel/?url={{ share_url | url_encode }}" target="_blank" rel="noopener" aria-label="はてなブックマークに追加">B!</a>
+          {% include share_links.html %}
         </div>
         <h4 class="footer-h4-ruled">CONTACT</h4>
         <p class="footer-contact"><a href="mailto:{{ site.email }}">るびま編集部<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 18 5 16.6 14.6 7H6V5h12v12h-2V8.4z"/></svg></a></p>

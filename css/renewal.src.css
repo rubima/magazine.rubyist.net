@@ -46,6 +46,7 @@
   --radius-card: 14px;
   --container-narrow: 640px;
   --container-wide: 1080px;
+  --container-article: 740px;   /* 記事本文の幅（padding 込み。本文 18px で一行約 38 字・issue #23 で 640 → 740） */
   /* フォント設計（Issue #6）: 英数優先 → 日本語 webfont → 各デバイスの日本語フォント
      - 英数は ruby-lang.org に合わせて Plus Jakarta Sans（ゴシック）
      - 日本語ゴシックは Noto Sans JP（Zen Kaku Gothic New を試着→ヒラギノ比で読み味が
@@ -106,8 +107,8 @@
      （罫線グリッドの擬似要素・棚の line-height の技など、utility に割ると読めなくなる細工が多いため）。
      preflight を入れていないので、案A の面の中だけ余白とリンクを素に戻す
      ============================================================ */
-  :where(.site-header, .home, .site-footer) :where(h1, h2, h3, h4, p, ul, ol, li, figure, blockquote) { margin: 0; padding: 0; }
-  :where(.site-header, .home, .site-footer) :where(a) { color: inherit; text-decoration: none; }
+  :where(.site-header, .home, .site-footer, .article-chrome) :where(h1, h2, h3, h4, p, ul, ol, li, figure, blockquote, details, summary) { margin: 0; padding: 0; }
+  :where(.site-header, .home, .site-footer, .article-chrome) :where(a) { color: inherit; text-decoration: none; }
   :where(.home, .site-footer) :where(img) { max-width: 100%; display: block; }
   .site-header, .home, .site-footer { letter-spacing: 0.02em; line-height: 1.95; }
 
@@ -256,67 +257,7 @@
     .lv-ultra { background: #2c2440; color: #b39ddb; }
   }
 
-  /* --- 記事ページ: 二段組 --- */
-  .wrap-article {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding-top: 32px;
-    padding-bottom: 64px;
-    display: grid;
-    grid-template-columns: minmax(0, var(--container-narrow)) 300px;
-    gap: 64px;
-    justify-content: center;
-  }
-  .article-side { font-size: 13.5px; }
-  .side-block { margin-bottom: 36px; }
-  .side-block.toc { position: sticky; top: 24px; background: none; border-radius: 0; padding: 0; margin-bottom: 36px; }
-  .side-label {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--color-text-sub);
-    border-bottom: 1px solid var(--color-border);
-    padding-bottom: 6px;
-    margin: 0 0 10px;
-  }
-  .side-series-title { font-weight: 700; margin: 0 0 6px; }
-  .side-series-title a { color: var(--color-text); text-decoration: none; }
-  .side-series-title a:hover { color: var(--color-accent); }
-  .side-list { list-style: none; margin: 0; padding: 0; }
-  .side-list li { padding: 5px 0; line-height: 1.6; }
-  .side-list a { color: var(--color-text); text-decoration: none; }
-  .side-list a:hover { color: var(--color-accent); }
-  .side-more { margin: 8px 0 0; }
-  .side-more a { color: var(--color-text-sub); text-decoration: none; font-size: 12.5px; }
-  .side-more a:hover { color: var(--color-accent); }
-  #side-toc ul { list-style: none; margin: 0; padding: 0; }
-  #side-toc li { line-height: 1.9; }
-  #side-toc li.h3 { padding-left: 1.1em; }
-  #side-toc a { color: var(--color-text); text-decoration: none; }
-  #side-toc a:hover { color: var(--color-accent); }
-
-  @media (max-width: 1023px) {
-    .wrap-article { grid-template-columns: minmax(0, 1fr); max-width: var(--container-narrow); gap: 0; }
-    .article-side { border-top: 1px solid var(--color-border); padding-top: 28px; margin-top: 16px; }
-    #side-toc { display: none; }
-  }
-  @media (min-width: 1024px) {
-    .toc-inline { display: none; }
-  }
-
-  /* --- 記事ページ ---
-     post-title / post-meta / post-author / author-avatar / author-box 系 /
-     toc-title / post-source は utility 化済み（post.html）。
-     JS が触る .post-hero（:not(.has-img)）は温存 */
-  .post-hero { margin: 8px 0 24px; }
-  .post-hero img {
-    width: 100%;
-    max-height: 420px;
-    object-fit: cover;
-    border-radius: 12px;
-    display: block;
-  }
-  .post-hero:not(.has-img) { display: none; }
+  /* --- 号 index の肩書き --- */
   .volume-eyebrow {
     color: var(--color-accent);
     font-size: 13px;
@@ -324,20 +265,6 @@
     letter-spacing: 0.15em;
     margin: 0 0 2px;
   }
-
-  /* 目次 */
-  .toc {
-    background: var(--color-bg-soft);
-    border-radius: 12px;
-    padding: 16px 22px;
-    margin: 0 0 32px;
-    font-size: 14px;
-  }
-  .toc ul { list-style: none; margin: 0; padding: 0; }
-  .toc li { line-height: 2; }
-  .toc li.h3 { padding-left: 1.2em; }
-  .toc a { color: var(--color-text); text-decoration: none; }
-  .toc a:hover { color: var(--color-accent); }
 
   /* 本文（hibi 移植） */
   .post-body h1, .post-body h2 { font-size: 22px; margin: 2.2em 0 0.6em; line-height: 1.5; }
@@ -372,6 +299,258 @@
   .post-body iframe { max-width: 100%; }
   .post-body table { border-collapse: collapse; display: block; overflow-x: auto; }
   .post-body th, .post-body td { border: 1px solid var(--color-border); padding: 6px 12px; font-size: 14.5px; }
+
+  /* ============================================================
+     記事ページ（proto/a/article.html の翻訳・issue #23 / #9）
+     見た目の正は proto。class も proto の名前を温存。
+     本文は .post-body（号 index と共用の素地）の上に .article-body で記事だけ上書きする。
+     飾り部分（見出し・サイドバー・文末・レコメンド）は .article-chrome で余白とリンクを素に戻す
+     ============================================================ */
+  .article-page { padding: 0; }   /* base の main { padding: 0 20px } を外す（各部が自前のガターを持つ） */
+
+  /* 記事の箱: 見出し〜文末。サイドバーの柱の基準 */
+  .article-shell { position: relative; }
+
+  .article-header {
+    max-width: var(--container-article);
+    margin: 0 auto;
+    padding: 80px 24px 0;
+  }
+  .article-eyebrow {
+    margin: 0 0 18px;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--color-accent);
+  }
+  .article-eyebrow a { color: inherit; text-decoration: none; }
+  .article-eyebrow a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .article-title {
+    margin: 0 0 26px;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin: 0;
+    padding-bottom: 34px;
+    font-size: 14px;
+    color: var(--color-text-sub);
+  }
+
+  /* 冒頭写真（JS が本文の最初の画像を昇格させる）。角丸は写真そのものに——
+     figure に掛けるとキャプションぶん枠が縦に伸び、写真の下だけ角が立って切れて見える */
+  .article-hero-img { margin: 0; }
+  .article-hero-img:not(.has-img) { display: none; }
+  .article-hero-img img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
+  .article-hero-img figcaption { padding-top: 10px; font-size: 13.5px; color: var(--color-text-sub); }
+
+  /* 本文: 画面の中央、一段組。2026-10-08 に 16px → 18px、行間は字が大きいぶん締めた（2.1 → 1.95） */
+  .article-body {
+    max-width: var(--container-article);
+    margin: 0 auto;
+    padding: 0 24px;
+    font-size: 18px;
+    line-height: 1.95;
+  }
+  .article-body h2 {
+    margin: 80px 0 28px;
+    padding-top: 34px;
+    border-top: 1px solid var(--color-border);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 29px;
+    line-height: 1.5;
+  }
+  /* 記事の頭の h2 は冒頭写真の直後なので、区切りの罫線と上 padding は要らない */
+  .article-body > h2:first-child { border-top: none; padding-top: 0; }
+  .article-body h3 {
+    margin: 60px 0 20px;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.6;
+  }
+  .article-body h4 { margin: 44px 0 14px; font-size: 18px; line-height: 1.7; }
+  .article-body p { margin: 0 0 30px; }
+  .article-body img { margin: 44px auto; border-radius: var(--radius-card); }
+  .article-body a { text-decoration: none; border-bottom: 1px solid transparent; }
+  .article-body a:hover { border-bottom-color: currentColor; }
+  .article-body pre { font-size: 14.5px; }
+  .article-body th, .article-body td { font-size: 15.5px; }
+  /* インタビューの対話: md の定義リスト（話者\n: 発言）をそのまま受ける。md 無改造の掟 */
+  .article-body dl { margin: 0 0 30px; }
+  .article-body dt {
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+  }
+  .article-body dd { margin: 0 0 30px; }
+  .article-body dd > p:last-child { margin-bottom: 0; }
+
+  /* 文末: 書いた人 + 任意の afterword を、色面の箱に。文字は灰色にせず墨で */
+  .article-close {
+    max-width: var(--container-article);
+    margin: 72px auto 0;
+    padding: 0 24px;
+  }
+  .close-box {
+    padding: 30px 32px;
+    border-radius: var(--radius-card);
+    background: var(--color-bg-soft);
+  }
+  .article-sign { display: flex; gap: 18px; align-items: center; }
+  .article-sign + .article-sign { margin-top: 20px; }
+  .article-sign > img, .article-sign > .noface { width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; background: var(--color-bg); }
+  .article-sign > .noface { font-size: 20px; background: var(--color-tint); }
+  .article-sign .name { font-weight: 700; font-size: 15.5px; }
+  .article-sign .note { font-size: 15px; line-height: 1.9; }
+  .afterword { margin-top: 26px; font-size: 15.5px; line-height: 1.95; }
+  .afterword::before {
+    content: "編集後記";
+    display: block;
+    margin-bottom: 8px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--color-accent);
+  }
+  .article-source { margin-top: 22px; font-size: 13px; }
+  .article-source a { color: var(--color-text-sub); }
+  .article-source a:hover { color: var(--color-accent); }
+
+  /* ---------- 右サイドバー: 記事の箱の右端に箱と同じ高さの柱を立て、その中で sticky。
+     箱が尽きる（＝レコメンドに入る）とサイドバーも一緒に流れて重ならない ---------- */
+  .article-rail-col {
+    position: absolute;
+    top: 80px;          /* 初期位置は記事見出しの肩（.article-header の padding-top と揃える） */
+    bottom: 0;
+    right: 34px;
+    width: 232px;
+  }
+  .article-rail {
+    position: sticky;
+    top: 40px;          /* スクロール中は画面上端から 40px で止まる */
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 80px);
+    font-size: 12.5px;
+    line-height: 1.8;
+  }
+  .rail-author { padding-bottom: 20px; border-bottom: 1px solid var(--color-border); }
+  .rail-author .role { margin-bottom: 8px; font-size: 10.5px; letter-spacing: 0.1em; color: var(--color-text-sub); }
+  .rail-author .who { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .rail-author .who > img, .rail-author .who > .noface { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: var(--color-bg-soft); }
+  .rail-author .who > .noface { font-size: 16px; background: var(--color-tint); }
+  .rail-author .name { font-weight: 700; font-size: 13px; }
+  .rail-author .bio { margin-bottom: 10px; font-size: 12px; line-height: 1.8; color: var(--color-text-sub); }
+  .rail-author .bio:last-child { margin-bottom: 0; }
+
+  .rail-toc { min-height: 0; padding: 20px 0; overflow-y: auto; border-bottom: 1px solid var(--color-border); }
+  .rail-toc h4 { margin-bottom: 12px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.22em; color: var(--color-text-sub); }
+  .rail-toc ul { list-style: none; }
+  .rail-toc li { margin-bottom: 8px; line-height: 1.6; }
+  .rail-toc li.h3 { padding-left: 14px; }
+  .rail-toc a { color: var(--color-text-sub); transition: color 0.15s ease; }
+  .rail-toc a:hover { color: var(--color-accent); }
+
+  .rail-share { display: flex; gap: 10px; align-items: center; padding-top: 18px; }
+  .rail-share .lbl { margin-right: 2px; font-size: 10.5px; letter-spacing: 0.18em; color: var(--color-text-sub); }
+
+  /* 狭い画面だけ現れる三枠（著者・目次・共有） */
+  .mobile-rail { display: none; }
+
+  /* ---------- レコメンド（一呼吸空けて） ---------- */
+  .recommend {
+    margin-top: 80px;
+    padding: 90px 24px 110px;
+    border-top: 1px solid var(--color-border);
+  }
+  .recommend-grid {
+    display: grid;
+    grid-template-columns: 5fr 4fr 4fr;
+    gap: 48px;
+    max-width: var(--container-wide);
+    margin: 0 auto;
+  }
+  .reco-latest { display: block; }
+  .reco-latest .visual {
+    margin-bottom: 18px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-card);
+  }
+  .reco-latest .visual img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+  .reco-latest:hover .visual img { transform: scale(1.03); }
+  .reco-latest .t { margin-bottom: 8px; font-family: var(--font-serif); font-size: 21px; font-weight: 600; }
+  .reco-latest .d { font-size: 13px; line-height: 1.9; color: var(--color-text-sub); }
+  .reco-col h4 { margin-bottom: 18px; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; color: var(--color-text-sub); }
+  .reco-col ul { list-style: none; border-top: 1px solid var(--color-border); }
+  .reco-col li { border-bottom: 1px solid var(--color-border); }
+  .reco-col a { display: block; padding: 13px 2px; font-size: 13.5px; line-height: 1.7; }
+  .reco-col a:hover { color: var(--color-accent); }
+  .reco-col .m { display: block; margin-top: 2px; font-size: 11.5px; color: var(--color-text-sub); }
+
+  /* 畳む境目: 本文の右端（50vw + 346px）とサイドバーの左端（100vw - 266px）が 40px 以上離れる幅から下 */
+  @media (max-width: 1300px) {
+    .article-rail-col { display: none; }
+    .mobile-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      max-width: var(--container-article);
+      margin: 52px auto 0;
+      padding: 0 24px;
+    }
+    .mobile-rail .mr-box {
+      padding: 16px 22px;
+      border-radius: var(--radius-card);
+      background: var(--color-bg-soft);
+      font-size: 13px;
+    }
+    .mobile-rail .mr-box[hidden] { display: none; }
+    .mobile-rail .rail-author { padding: 0; border: none; }
+    .mobile-rail .rail-author .who { margin-bottom: 8px; }
+    .mobile-rail .mr-toc summary { cursor: pointer; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; }
+    .mobile-rail .mr-toc .rail-toc { padding: 12px 0 0; border: none; }
+    .mobile-rail .mr-toc li:last-child { margin-bottom: 0; }
+    /* SHARE: 画面下に浮かせる。下へ読み進めている間は沈んで隠れ、上へ戻ると浮かぶ（js: .is-hidden） */
+    .mobile-rail .rail-share {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      z-index: 20;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--color-bg);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12), 0 0 0 1px var(--color-border);
+      transform: translateX(-50%);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .mobile-rail .rail-share.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, calc(100% + 24px));
+    }
+  }
+  @media (max-width: 900px) {
+    .article-title { font-size: 30px; }
+    .recommend-grid { grid-template-columns: 1fr; gap: 44px; }
+  }
+  /* スマホ幅では 18px だと一行 20 字を切るので 16px に落とす */
+  @media (max-width: 480px) {
+    .article-body { font-size: 16px; }
+    .article-body h2 { font-size: 25px; }
+    .article-body h3 { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-rail .rail-share { transition: none; }
+  }
 
   /* --- シリーズカード --- */
   .series-group { margin-bottom: 20px; }
