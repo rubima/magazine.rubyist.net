@@ -830,8 +830,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .article-body h3 {
-  font-family: var(--font-serif);
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: 20px;
   margin: 56px 0 20px;
 }
@@ -850,7 +850,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--ink-2);
+  color: var(--ruby);
   margin-bottom: 4px;
 }
 .dialogue dd { margin: 0 0 26px; }
@@ -902,16 +902,27 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- 右サイドバー（画面右端・sticky 常駐） ---------- */
 
-.article-rail {
-  position: fixed;
-  top: 110px;
+/* 記事の箱（見出し〜編集後記）。サイドバーの柱の基準 */
+.article-shell { position: relative; }
+
+/* 柱: 記事の箱の右端に、箱と同じ高さで立てる。sticky はこの柱の中でしか効かないので、
+   箱が尽きる（＝レコメンドに入る）とサイドバーも一緒に流れて重ならない */
+.article-rail-col {
+  position: absolute;
+  top: 80px;          /* 初期位置は記事見出しの肩（.article-header の padding-top と揃える） */
+  bottom: 0;
   right: 34px;
   width: 232px;
+}
+
+.article-rail {
+  position: sticky;
+  top: 40px;          /* スクロール中は画面上端から 40px で止まる */
   display: flex;
   flex-direction: column;
   gap: 0;
   font-size: 12.5px;
-  max-height: calc(100vh - 150px);
+  max-height: calc(100vh - 80px);
 }
 
 .rail-author { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
@@ -945,7 +956,7 @@ a { color: inherit; text-decoration: none; }
 .mobile-rail { display: none; }
 
 @media (max-width: 1180px) {
-  .article-rail { display: none; }
+  .article-rail-col { display: none; }
   .mobile-rail {
     display: block;
     max-width: var(--measure);
