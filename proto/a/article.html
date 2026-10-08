@@ -26,6 +26,9 @@
 
 <main>
 
+  <!-- 記事の箱: 見出し〜編集後記。サイドバーはこの箱の中でだけ sticky（レコメンドに入ったら一緒に流れる） -->
+  <div class="article-shell">
+
   <header class="article-header">
     <p class="eyebrow">連載 · Rubyist Hotlinks · 0064 号</p>
     <h1 class="article-title">Rubyist Hotlinks<br>【第 39 回】古橋貞之 さん</h1>
@@ -40,19 +43,20 @@
     </figure>
   </header>
 
-  <!-- 幅が狭いときだけ現れる: サイドバーの畳み込み -->
+  <!-- 幅が狭いときだけ現れる: サイドバーの三枠（著者・目次・共有）。目次だけ畳む -->
   <div class="mobile-rail">
-    <details>
-      <summary>この記事について — 著者・目次・共有</summary>
-      <div class="rail-author">
-        <div class="who">
-          <img src="https://github.com/frsyuki.png" alt="">
-          <span><span class="role">語り手</span><br><span class="name">古橋貞之 さん</span></span>
-        </div>
-        <p class="bio">MessagePack、Fluentd、Embulk などの開発者。トレジャーデータ所属。</p>
+    <!-- 著者: 開いたまま -->
+    <div class="mr-box rail-author">
+      <div class="who">
+        <img src="https://github.com/frsyuki.png" alt="">
+        <span><span class="role">語り手</span><br><span class="name">古橋貞之 さん</span></span>
       </div>
+      <p class="bio">MessagePack、Fluentd、Embulk などの開発者。トレジャーデータ所属。</p>
+    </div>
+    <!-- 目次: これだけ畳む（長くなりがちなので） -->
+    <details class="mr-box mr-toc">
+      <summary>目次</summary>
       <nav class="rail-toc">
-        <h4>目次</h4>
         <ol>
           <li><a href="#intro">はじめに</a></li>
           <li><a href="#interview">インタビュー</a></li>
@@ -63,17 +67,19 @@
           <li class="sub"><a href="#now">今何をやっているか</a></li>
         </ol>
       </nav>
-      <div class="rail-share">
-        <span class="lbl">SHARE</span>
-        <a class="share-icon" href="#" aria-label="X で共有">𝕏</a>
-        <a class="share-icon" href="#" aria-label="Facebook で共有">f</a>
-        <a class="share-icon" href="#" aria-label="はてなブックマークに追加">B!</a>
-        <a class="share-icon" href="#" aria-label="Mastodon で共有">m</a>
-      </div>
     </details>
+    <!-- 共有: 画面下に浮かせ、下スクロール中は隠す -->
+    <div class="mr-box rail-share">
+      <span class="lbl">SHARE</span>
+      <a class="share-icon" href="#" aria-label="X で共有">𝕏</a>
+      <a class="share-icon" href="#" aria-label="Facebook で共有">f</a>
+      <a class="share-icon" href="#" aria-label="はてなブックマークに追加">B!</a>
+      <a class="share-icon" href="#" aria-label="Mastodon で共有">m</a>
+    </div>
   </div>
 
-  <!-- 画面右端に sticky 常駐するサイドバー -->
+  <!-- 画面右端のサイドバー: 記事の箱の高さぶんの柱を立て、その中で sticky -->
+  <div class="article-rail-col">
   <aside class="article-rail">
     <div class="rail-author">
       <div class="who">
@@ -102,6 +108,7 @@
       <a class="share-icon" href="#" aria-label="Mastodon で共有">m</a>
     </div>
   </aside>
+  </div>
 
   <article class="article-body">
 
@@ -200,26 +207,30 @@
 
   </article>
 
-  <!-- 文末: 署名 + あとがき風 -->
+  <!-- 文末: 署名 + あとがき風（収録メモと同じ色面の箱） -->
   <div class="article-close">
-    <div class="article-sign">
-      <img src="https://github.com/rubima.png" alt="">
-      <div>
-        <p class="name">るびま編集部</p>
-        <p class="note">このインタビューは 2023 年 5 月 11 日に収録されました。テープ起こしと編集を経てお届けしています。</p>
+    <div class="close-box">
+      <div class="article-sign">
+        <img src="https://github.com/rubima.png" alt="">
+        <div>
+          <p class="name">るびま編集部</p>
+          <p class="note">このインタビューは 2023 年 5 月 11 日に収録されました。テープ起こしと編集を経てお届けしています。</p>
+        </div>
       </div>
+      <p class="afterword">「迂闊なことを言ってもらわないと楽しい会話にならない」——るびまのインタビューが二十年間ポッドキャストにならない理由が、冒頭のひとことに詰まっています。第 40 回もどうぞお楽しみに。</p>
     </div>
-    <p class="afterword">「迂闊なことを言ってもらわないと楽しい会話にならない」——るびまのインタビューが二十年間ポッドキャストにならない理由が、冒頭のひとことに詰まっています。第 40 回もどうぞお楽しみに。</p>
   </div>
+
+  </div><!-- /.article-shell -->
 
   <!-- 一呼吸空けて、レコメンド -->
   <section class="recommend">
     <div class="wrap">
       <div class="recommend-grid">
         <a class="reco-latest" href="#">
-          <span class="visual"><img src="../../images/0065-MatsueRubyKaigi11Report/01_all.jpg" alt="" loading="lazy"></span>
-          <span class="t">最新号 0065 を読む</span>
-          <span class="d">巻頭言「地域 Ruby 会議の変遷」、Ruby リリース 30 周年に寄せて、ほか全 16 篇</span>
+          <div class="visual"><img src="../../images/0065-MatsueRubyKaigi11Report/01_all.jpg" alt="" loading="lazy"></div>
+          <p class="t">最新号 0065 を読む</p>
+          <p class="d">巻頭言「地域 Ruby 会議の変遷」、Ruby リリース 30 周年に寄せて、ほか全 16 篇</p>
         </a>
         <div class="reco-col">
           <h4>RUBYIST HOTLINKS</h4>
@@ -289,5 +300,27 @@
   </div>
 </footer>
 
+<script>
+// 狭い画面の SHARE: 下へ読み進めている間は隠し、上へ戻ったら出す。ページ先頭付近では常に出す
+(() => {
+  const bar = document.querySelector('.mobile-rail .rail-share');
+  if (!bar) return;
+  let lastY = scrollY;
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = scrollY;
+      const dy = y - lastY;
+      if (Math.abs(dy) > 6) {           // 指のブレ程度では切り替えない
+        bar.classList.toggle('is-hidden', dy > 0 && y > 120);
+        lastY = y;
+      }
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
