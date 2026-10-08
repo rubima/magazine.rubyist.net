@@ -1,10 +1,10 @@
-{%- comment -%} 最新記事のカード。画像なしは桜鼠の色面タイル + 短語（thumbnail_text、無ければ号数・RULES 4） {%- endcomment -%}
+{%- comment -%} 最新記事のカード。画像なしは桜鼠の色面タイル + 短語（thumbnail_text。無ければ素の色面・RULES 4） {%- endcomment -%}
 {%- assign p = include.post -%}
 <a class="card" href="{{ base }}{{ p.url }}">
   {%- if p.first_image %}
   <div class="card-visual"><img src="{{ base }}{{ site.baseurl }}/images/{{ p.first_image }}" alt="" loading="lazy"></div>
   {%- else %}
-  <div class="card-visual card-tile">{{ p.thumbnail_text | default: p.volume_num | default: "るびま" }}</div>
+  <div class="card-visual card-tile">{{ p.thumbnail_text }}</div>
   {%- endif %}
   <p class="card-date">{{ p.published_on }}{% if p.volume_num %} · {{ p.volume_num }} 号{% endif %}</p>
   <h3 class="card-title">{{ p.title }}</h3>
