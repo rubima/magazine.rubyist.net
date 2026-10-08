@@ -68,7 +68,7 @@
         </ol>
       </nav>
     </details>
-    <!-- 共有: 開いたまま -->
+    <!-- 共有: 画面下に浮かせ、下スクロール中は隠す -->
     <div class="mr-box rail-share">
       <span class="lbl">SHARE</span>
       <a class="share-icon" href="#" aria-label="X で共有">𝕏</a>
@@ -298,5 +298,27 @@
   </div>
 </footer>
 
+<script>
+// 狭い画面の SHARE: 下へ読み進めている間は隠し、上へ戻ったら出す。ページ先頭付近では常に出す
+(() => {
+  const bar = document.querySelector('.mobile-rail .rail-share');
+  if (!bar) return;
+  let lastY = scrollY;
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = scrollY;
+      const dy = y - lastY;
+      if (Math.abs(dy) > 6) {           // 指のブレ程度では切り替えない
+        bar.classList.toggle('is-hidden', dy > 0 && y > 120);
+        lastY = y;
+      }
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
