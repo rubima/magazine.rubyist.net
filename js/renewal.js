@@ -12,6 +12,9 @@ document.addEventListener('DOMContentLoaded', function () {
     for (var i = 0; i < blocks.length; i++) {
       var b = blocks[i];
       var img = b.querySelector && b.querySelector('img');
+      // 見出しの中のアイコンや、width 指定の小さい画像（アバター等）は冒頭写真にしない
+      var small = img && parseInt(img.getAttribute('width'), 10) < 320;
+      if (img && (/^H[1-6]$/.test(b.tagName) || small)) continue;
       if (img && img.src.indexOf('title_mark') === -1) {
         hero.appendChild(img);
         hero.classList.add('has-img');

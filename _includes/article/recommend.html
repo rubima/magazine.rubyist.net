@@ -8,11 +8,16 @@
   {%- assign col_src = site.tags[include.series.tag] -%}
 {%- elsif page.volume_num -%}
   {%- assign col_title = page.volume_num | append: ' 号の記事' -%}
-  {%- assign col_src = site.posts | where: "volume_num", page.volume_num -%}
+  {%- comment -%} where は plugin が後付けした volume_num を拾えない（0 件になる）ので where_exp で {%- endcomment -%}
+  {%- assign vnum = page.volume_num -%}
+  {%- assign col_src = site.posts | where_exp: "p", "p.volume_num == vnum" -%}
 {%- endif -%}
 {%- for p in col_src -%}
   {%- if col_posts.size >= 3 -%}{%- break -%}{%- endif -%}
   {%- if p.id == page.id or p.tags contains 'index' -%}{%- continue -%}{%- endif -%}
+  {%- unless include.series -%}{%- comment -%} 同じ号の列は毎号入る定型枠（巻頭言・編集後記）を外す（トップの一覧と同じ） {%- endcomment -%}
+    {%- if p.tags contains 'ForeWord' or p.tags contains 'EditorsNote' -%}{%- continue -%}{%- endif -%}
+  {%- endunless -%}
   {%- assign col_posts = col_posts | push: p -%}
 {%- endfor -%}
 <section class="recommend article-chrome">

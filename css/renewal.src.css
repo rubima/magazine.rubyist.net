@@ -337,14 +337,15 @@
     flex-wrap: wrap;
     gap: 6px 22px;
     margin: 0;
-    padding-bottom: 34px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--color-border);   /* 見出しまわりと本文の区切り */
     font-size: 14px;
     color: var(--color-text-sub);
   }
 
   /* 冒頭写真（JS が本文の最初の画像を昇格させる）。角丸は写真そのものに——
      figure に掛けるとキャプションぶん枠が縦に伸び、写真の下だけ角が立って切れて見える */
-  .article-hero-img { margin: 0; }
+  .article-hero-img { margin: 44px 0 0; }
   .article-hero-img:not(.has-img) { display: none; }
   .article-hero-img img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
   .article-hero-img figcaption { padding-top: 10px; font-size: 13.5px; color: var(--color-text-sub); }
@@ -366,8 +367,10 @@
     font-size: 29px;
     line-height: 1.5;
   }
-  /* 記事の頭の h2 は冒頭写真の直後なので、区切りの罫線と上 padding は要らない */
+  /* 記事の頭の h2 は冒頭写真（無ければメタ下の罫線）の直後なので、区切りの罫線と上 padding は要らない */
   .article-body > h2:first-child { border-top: none; padding-top: 0; }
+  /* 冒頭写真が無い記事は、メタ下の罫線から本文の頭までを詰める（写真がある時は h2 の上マージンのまま） */
+  .article-shell:not(:has(.article-hero-img.has-img)) .article-body > :first-child { margin-top: 48px; }
   .article-body h3 {
     margin: 60px 0 20px;
     font-family: var(--font-sans);
@@ -376,6 +379,15 @@
     line-height: 1.6;
   }
   .article-body h4 { margin: 44px 0 14px; font-size: 18px; line-height: 1.7; }
+  /* 見出しの中の画像（話者アイコン等）は文字と一行に並べる。本文の img（block・上下余白）を打ち消す */
+  .article-body :is(h2, h3, h4) img {
+    display: inline-block;
+    max-height: 1.8em;
+    width: auto;
+    margin: 0 0.4em 0 0;
+    vertical-align: middle;
+    border-radius: 8px;
+  }
   .article-body p { margin: 0 0 30px; }
   .article-body img { margin: 44px auto; border-radius: var(--radius-card); }
   .article-body a { text-decoration: none; border-bottom: 1px solid transparent; }
@@ -420,8 +432,9 @@
     letter-spacing: 0.2em;
     color: var(--color-accent);
   }
-  .article-source { margin-top: 22px; font-size: 13px; }
-  .article-source a { color: var(--color-text-sub); }
+  .article-source { margin-top: 66px; font-size: 13px; }
+  .article-source a { display: inline-flex; align-items: center; gap: 7px; color: var(--color-text-sub); }
+  .article-source svg { width: 16px; height: 16px; flex-shrink: 0; fill: currentColor; }
   .article-source a:hover { color: var(--color-accent); }
 
   /* ---------- 右サイドバー: 記事の箱の右端に箱と同じ高さの柱を立て、その中で sticky。
@@ -456,7 +469,7 @@
   .rail-toc ul { list-style: none; }
   .rail-toc li { margin-bottom: 8px; line-height: 1.6; }
   .rail-toc li.h3 { padding-left: 14px; }
-  .rail-toc a { color: var(--color-text-sub); transition: color 0.15s ease; }
+  .rail-toc a { color: var(--color-text); transition: color 0.15s ease; }
   .rail-toc a:hover { color: var(--color-accent); }
 
   .rail-share { display: flex; gap: 10px; align-items: center; padding-top: 18px; }
@@ -1141,6 +1154,8 @@
     transition: all 0.2s ease;
   }
   .share-icon:hover { border-color: var(--color-accent); color: var(--color-accent); transform: translateY(-2px); }
+  /* 𝕏 は字形の重心が低く、ほかの2つより下がって見えるので持ち上げる */
+  .share-x { display: block; transform: translateY(-1.5px); }
   .site-footer .share-icon { border-color: rgba(250, 249, 245, 0.5); color: var(--fpaper); }
   .site-footer .share-icon:hover {
     background: var(--fpaper);
