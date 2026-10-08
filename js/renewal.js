@@ -2,6 +2,7 @@
 // 1) 記事の最初の画像をヘッダ画像に昇格（本文冒頭付近にある場合のみ）
 // 2) 見出しが3つ以上ある記事に目次を生成（kramdown の自動 id を利用）
 //    サイドバー（#side-toc）と狭幅の畳み枠（#toc → 包む #toc-box）の両方へ
+//    + 本文の後始末: 効いていない md 自前目次を外す / インタビューの収録メモに .rec-note
 // 3) 狭幅の SHARE バー: 下へ読み進めている間は沈めて隠し、上へ戻ると浮かべる
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.getElementById('post-body');
@@ -40,6 +41,15 @@ document.addEventListener('DOMContentLoaded', function () {
       var prev = ul.previousElementSibling;
       if (prev && /^H[2-4]$/.test(prev.tagName) && prev.textContent.trim() === '目次') prev.remove();
       ul.remove();
+    });
+  }
+
+  // インタビューの収録メモ（聞き手 / 語り手 / 日にち…）を色箱に。md では対話と同じ素の定義リストなので、
+  // 「最初の dt が『聞き手』」を目印にする（約 47 記事。md は無改造のまま）
+  if (body) {
+    Array.prototype.forEach.call(body.querySelectorAll('dl'), function (dl) {
+      var dt = dl.querySelector('dt');
+      if (dt && dl.firstElementChild === dt && dt.textContent.trim().indexOf('聞き手') === 0) dl.classList.add('rec-note');
     });
   }
 
