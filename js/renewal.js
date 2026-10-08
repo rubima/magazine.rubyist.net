@@ -1,6 +1,9 @@
 // るびま リニューアル試作 JS
 // 1) 記事の最初の画像をヘッダ画像に昇格（本文冒頭付近にある場合のみ）
 // 2) 見出しが3つ以上ある記事に目次を生成（kramdown の自動 id を利用）
+//    サイドバー（#side-toc）と狭幅の畳み枠（#toc → 包む #toc-box）の両方へ
+//    + 本文の後始末: 効いていない md 自前目次を外す / コードの頭と尻の空行を削る / インタビューの収録メモに .rec-note
+// 3) 狭幅の SHARE バー: 下へ読み進めている間は沈めて隠し、上へ戻ると浮かべる
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.getElementById('post-body');
   var hero = document.getElementById('post-hero');
@@ -10,13 +13,54 @@ document.addEventListener('DOMContentLoaded', function () {
     for (var i = 0; i < blocks.length; i++) {
       var b = blocks[i];
       var img = b.querySelector && b.querySelector('img');
+      // 見出しの中のアイコンや、width 指定の小さい画像（アバター等）は冒頭写真にしない
+      var small = img && parseInt(img.getAttribute('width'), 10) < 320;
+      if (img && (/^H[1-6]$/.test(b.tagName) || small)) continue;
       if (img && img.src.indexOf('title_mark') === -1) {
         hero.appendChild(img);
         hero.classList.add('has-img');
+        // alt を添え書きに（ファイル名めいた alt は出さない）
+        var alt = (img.getAttribute('alt') || '').trim();
+        if (alt && !/\.(jpe?g|png|gif|webp)$/i.test(alt)) {
+          var cap = document.createElement('figcaption');
+          cap.textContent = alt;
+          hero.appendChild(cap);
+        }
         if (!b.textContent.trim() && b.children.length === 0) b.remove();
         break;
       }
     }
+  }
+
+  // md 自前の目次の残骸を片付ける: 「- Table of content\n  {:toc}」は {:toc} が字下げされていて
+  // kramdown に効かず、箇条書きの一行として出てしまう（約 200 記事）。目次はサイドに作るので、
+  // その一行と直前の「目次」見出しを本文から外す（md は無改造のまま）
+  if (body) {
+    Array.prototype.forEach.call(body.querySelectorAll('ul'), function (ul) {
+      if (ul.children.length !== 1 || !/^table of contents?$/i.test(ul.textContent.trim())) return;
+      var prev = ul.previousElementSibling;
+      if (prev && /^H[2-4]$/.test(prev.tagName) && prev.textContent.trim() === '目次') prev.remove();
+      ul.remove();
+    });
+  }
+
+  // コードブロックの頭と尻の空行を削る: 原稿のフェンス直後・直前に空行があると、<pre> がそのまま
+  // 1 行ぶんの空白として見せてしまう（約 70 記事・400 ブロック超）。中身のコードには触らない
+  if (body) {
+    Array.prototype.forEach.call(body.querySelectorAll('pre > code'), function (code) {
+      var first = code.firstChild, last = code.lastChild;
+      if (first && first.nodeType === 3) first.nodeValue = first.nodeValue.replace(/^(?:[ \t]*\n)+/, '');
+      if (last && last.nodeType === 3) last.nodeValue = last.nodeValue.replace(/\n(?:[ \t]*\n)+$/, '\n');
+    });
+  }
+
+  // インタビューの収録メモ（聞き手 / 語り手 / 日にち…）を色箱に。md では対話と同じ素の定義リストなので、
+  // 「最初の dt が『聞き手』」を目印にする（約 47 記事。md は無改造のまま）
+  if (body) {
+    Array.prototype.forEach.call(body.querySelectorAll('dl'), function (dl) {
+      var dt = dl.querySelector('dt');
+      if (dt && dl.firstElementChild === dt && dt.textContent.trim().indexOf('聞き手') === 0) dl.classList.add('rec-note');
+    });
   }
 
   var tocs = [document.getElementById('toc'), document.getElementById('side-toc')].filter(Boolean);
@@ -38,11 +82,32 @@ document.addEventListener('DOMContentLoaded', function () {
         toc.appendChild(ul);
         toc.hidden = false;
       });
+      var tocBox = document.getElementById('toc-box');
+      if (tocBox) tocBox.hidden = false;
     }
+  }
+
+  var bar = document.getElementById('share-bar');
+  if (bar) {
+    var lastY = window.scrollY;
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var y = window.scrollY;
+        var dy = y - lastY;
+        if (Math.abs(dy) > 6) {           // 指のブレ程度では切り替えない
+          bar.classList.toggle('is-hidden', dy > 0 && y > 120);   // ページ先頭付近では常に出す
+          lastY = y;
+        }
+        ticking = false;
+      });
+    }, { passive: true });
   }
 });
 
-// 3) トップの本棚（proto/a/shelf.js の移植）
+// 4) トップの本棚（proto/a/shelf.js の移植）
 //    ① 横スクロール: ← → ボタン + 端フェードの出し入れ（自動流しはしない——静けさの掟）
 //    ② 背表紙 hover / focus で号の概要ポップ。データは Liquid が焼いた #shelf-data（_plugins/home_data.rb 由来）
 (function () {

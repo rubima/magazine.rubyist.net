@@ -51,7 +51,9 @@ bundle exec jekyll serve --port 4001   # ローカル確認
 _layouts/
   home.html      … トップページ（案A）。_includes/home/ の5節を並べるだけ。帯を紙面いっぱいに敷くので幅の檻なし
   default.html   … 汎用ページ（FAQ・バックナンバー等。page.wide で広幅 1080px）
-  post.html      … 記事 + 号 index の二役（tags に 'index' を含むと号モード）
+  post.html      … 記事 + 号 index の二役（tags に 'index' を含むと号モード）。記事モードは proto/a/article.html の翻訳:
+                   記事の箱（.article-shell）の右端に柱を立て、サイドバー（著者・目次・共有）はその中で sticky。
+                   1300px 以下は本文の上の三枠に畳み、SHARE は画面下に浮かぶ
   series.html    … シリーズページ（プラグインが自動生成）
 _includes/
   base.html      … 相対パス計算（下記「罠」参照）
@@ -62,6 +64,8 @@ _includes/
   home/          … トップの5節（hero / recent / indexes / shelf / about）+ card / index_list
   author_chip.html / author_face.html … 著者表記（人数で丸める・アバター無しは頭文字の丸）
   icon_chevron.html … 矢印はこれ一本（Material Icons の chevron をインライン SVG）
+  share_links.html … 共有ボタン3つ（X / Facebook / はてブ）。フッタと記事サイドバーで共用
+  article/       … 記事ページの部品: rail_author（書いた人）/ recommend（最新号・同じシリーズ・最新記事）
 _data/
   series.yml     … シリーズ台帳（26本）。1件足すと /series/<tag>/ ページ・一覧・ナビに自動反映
   authors.yml    … 著者台帳。キーは記事 frontmatter の post_author と完全一致。
@@ -70,10 +74,12 @@ _plugins/
   series_pages.rb    … series.yml から /series/<tag>/ を生成
   home_data.rb       … トップのデータ供給（site.data.home）。記事に first_image / published_on /
                        author_list / volume_num を足す。任意 frontmatter: 号 index の hero_image /
-                       hero_caption / special_title、記事の thumbnail_text（全部無くても動く）
+                       hero_caption / special_title、記事の thumbnail_text・afterword（文末の「編集後記」。post.html が読む）
+                       （全部無くても動く）
   encoding_utf8.rb   … CI（LANG=C）対策。消すと CF ビルドが落ちる
 css/renewal.css  … リニューアルの全スタイル（旧 theme.css 等は未使用のまま残置）
-js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格 + トップの本棚（スクロール・ポップ）
+js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格 + md 自前目次の残骸掃除 + 狭幅 SHARE の出し入れ
+                   + トップの本棚（スクロール・ポップ）
 tools/
   generate_ogp.rb  … 仮 OGP 画像生成（ImageMagick + ヒラギノ。macOS ローカルで実行し、
                      images/ogp/ をコミットする運用。--force で全焼き直し）
@@ -86,7 +92,8 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 ## 設計方針（変えないこと）
 
 1. **既存記事の md は無改造**。20年分の資産にレイアウトの服だけ着せ替える
-2. **本文は 640px、タイル面は 1080px** の二段構え（hibi = taea.kani.show 譲りの骨格）
+2. **記事本文は 740px（本文 18px・スマホ 16px）、タイル面は 1080px** の二段構え（hibi = taea.kani.show 譲りの骨格。
+   記事本文は issue #23 で 640 → 740px / 16 → 18px に。トークンは `--container-article`）
 3. **編集部の運用を重くしない**。新機能は「yml に足すだけ」「マージするだけ」に寄せる
 4. デザイントークンは `css/renewal.css` の `:root` 変数（ダークモードは `prefers-color-scheme`）
 5. **WIP号方式**: 号 index の frontmatter `wip: true` で「🚧 編集中」表示 + noindex + 目次自動収集。
@@ -137,17 +144,23 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
   据え置きたい時は arbitrary（`text-[13.5px]`）を使う
 - **Tailwind v4 既定の `hover:` は `@media (hover:hover)` でゲートされる**（タッチ端末で旧 CSS と挙動が変わる）。
   当リポジトリは `@custom-variant hover (&:hover);` でゲートを外し従来挙動に統一済み（renewal.src.css）
+- **記事本文（.article-body）は reset の外**。20 年分の md が UA 既定の余白（ul の字下げ等）に頼っているので、
+  記事の飾り（見出し・サイドバー・文末・レコメンド）だけに `.article-chrome` を貼って素に戻している
+- **md 自前の目次 `- Table of content` + `{:toc}` は約 200 記事で効いていない**（`{:toc}` が字下げされていて kramdown が拾わない）。
+  サイドに目次を作るので、js/renewal.js がその一行と直前の「目次」見出しを本文から外している
 - 「描画据え置き」工事（HTML の class が変わるリファクタ）の検収は `tools/shot-compare.sh`
   （Chrome headless 決定論スクショ + ImageMagick 画素比較。使い方はスクリプト冒頭）
 - **「新しい順」は `created_on`（公開日）で数える**。ファイル名の日付は地域会議レポートだと開催日寄りで、
   公開順とずれる（例: 0066 ながらRuby会議01 = ファイル名 2025-09 / 公開 2026-05）。しかも `created_on` は
   20 年ぶん書式が揺れている（Date / `2019/03/26` / `2013年2月24日` / 無し）。`home_data.rb` の
   `published_on` が吸収済みなので、並べ替えはこれを使う
+- **Liquid の `where` は plugin が後付けした値（`volume_num` 等）を拾えず 0 件を返す**。`where_exp` なら拾える
+  （`site.posts | where_exp: "p", "p.volume_num == vnum"`）。エラーにならず黙って空になるので気づきにくい
 - **引数なしの `Date.new` は例外でなく紀元前 4712 年を返す**。読めない日付を rescue 頼みで倒すと、
   `created_on` の無い号が「大昔」扱いになり最新号が棚の奥へ飛ぶ（2026-09-19 に踏んだ）
 - **Chrome headless のスクショは OS のダークモードを拾う**。ライトで撮るなら
   `--blink-settings=preferredColorScheme=1`。本棚の検分は `?scroll=300&pop=0053` の裏口が使える
-- **案A の面（.site-header / .home / .site-footer）の中だけ余白とリンクを素に戻している**（preflight を
+- **案A の面（.site-header / .home / .site-footer / 記事の飾り .article-chrome）の中だけ余白とリンクを素に戻している**（preflight を
   入れていないため。renewal.src.css の `:where(...)` リセット）。この外に案A の部品を持ち出す時は余白に注意
 
 ## 関連ドキュメント（taea.esa.io）

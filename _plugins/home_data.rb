@@ -5,7 +5,7 @@
 #   published_on … 公開日 "YYYY-MM-DD"（created_on、無ければファイル名の日付）
 #   first_image  … 本文冒頭の画像（/images/ からの相対パス。実在確認済み。無ければ nil）
 #   volume_num   … 所属号 "0065"（articles/NNNN/ 配下の記事だけ）
-#   author_list  … post_author をカンマで割って authors.yml と突き合わせた配列
+#   author_list  … post_author をカンマで割って authors.yml と突き合わせた配列（name / san / initial / icon / github / bio）
 #
 # site.data.home に足すもの:
 #   latest   … 最新号（wip でない一番新しい号 index）+ 号内記事 + 代表写真
@@ -113,6 +113,7 @@ module Rubima
           "initial" => name[0],
           "icon" => info["icon"],
           "github" => info["github"],
+          "bio" => info["bio"],
         }
       end
     end
