@@ -16,6 +16,23 @@ Rubyist Magazine（るびま、magazine.rubyist.net）のリニューアル試�
 - 上流同期: `git fetch upstream && git checkout master && git merge --ff-only upstream/master && git checkout renewal && git merge master`
 - いつか本家に提案する際は `master..renewal` の差分が全貌になる。master を汚さないこと
 
+## 進行表（GitHub Project）
+
+**https://github.com/orgs/rubima/projects/1** 「るびま 2026 リニューアル」（rubima org・非公開・2026-09-19 開設）
+
+- 列: **Backlog**（いつか）→ **Todo**（次やる）→ **In Progress** → **Review**（PR が出ている / ねこさん・編集部の返事待ち）→ **Done**
+- 札 `Area`: デザイン（taea の手仕事・並走可）/ 実装 / 運用・相談
+- 自動化: このリポジトリの open な Issue・PR は**自動で追加**される。新しい Issue は Backlog に落ちる。
+  PR が Issue に紐づくとその Issue は Review へ、close / merge で Done へ
+- **PR は列なしで入ってくる**（「追加時の初期列」は1種類にしか効かせられず、Issue 用の Backlog に使ったため）。
+  PR を出したら Review に置く:
+  `gh project item-list 1 --owner rubima --format json` で item id を引いて `gh project item-edit`（Status の field / option id は `gh project field-list 1 --owner rubima --format json`）
+- PR 本文に `closes #N` / `refs #N` を書いて Issue と紐づけること（カンバンの自動化がこれで動く）
+- 罠: **Status の選択肢を API（`updateProjectV2Field`）で入れ替えると option id が全部振り直され、既定のワークフローが
+  「A value is required」で黙って止まる**。列を足し引きしたら Workflows 画面で赤い「！」を見て値を入れ直す。
+  ビューの layout（Board）と Auto-add ワークフローは API に口が無く、画面操作でしか設定できない
+- 「Auto-close issue」（カードを Done へ動かすと Issue が閉じる）は切ってある
+
 ## ビルドと確認
 
 ```bash
@@ -32,7 +49,8 @@ bundle exec jekyll serve --port 4001   # ローカル確認
 
 ```
 _layouts/
-  default.html   … 汎用ページ（home, FAQ 等。page.wide で広幅 1080px）
+  home.html      … トップページ（案A）。_includes/home/ の5節を並べるだけ。帯を紙面いっぱいに敷くので幅の檻なし
+  default.html   … 汎用ページ（FAQ・バックナンバー等。page.wide で広幅 1080px）
   post.html      … 記事 + 号 index の二役（tags に 'index' を含むと号モード）
   series.html    … シリーズページ（プラグインが自動生成）
 _includes/
@@ -41,15 +59,21 @@ _includes/
   index_toc.md   … 号の目次タイル。articles_in_volume があれば編集部キュレーション版、
                    無ければ同号ディレクトリの記事を自動収集（WIP号用）
   series_card.html … シリーズカード共通部品
+  home/          … トップの5節（hero / recent / indexes / shelf / about）+ card / index_list
+  author_chip.html / author_face.html … 著者表記（人数で丸める・アバター無しは頭文字の丸）
+  icon_chevron.html … 矢印はこれ一本（Material Icons の chevron をインライン SVG）
 _data/
   series.yml     … シリーズ台帳（26本）。1件足すと /series/<tag>/ ページ・一覧・ナビに自動反映
   authors.yml    … 著者台帳。キーは記事 frontmatter の post_author と完全一致。
                    github: で GitHub アバター、icon: で手動上書き。各自 PR で育てる追記式
 _plugins/
   series_pages.rb    … series.yml から /series/<tag>/ を生成
+  home_data.rb       … トップのデータ供給（site.data.home）。記事に first_image / published_on /
+                       author_list / volume_num を足す。任意 frontmatter: 号 index の hero_image /
+                       hero_caption / special_title、記事の thumbnail_text（全部無くても動く）
   encoding_utf8.rb   … CI（LANG=C）対策。消すと CF ビルドが落ちる
 css/renewal.css  … リニューアルの全スタイル（旧 theme.css 等は未使用のまま残置）
-js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格
+js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格 + トップの本棚（スクロール・ポップ）
 tools/
   generate_ogp.rb  … 仮 OGP 画像生成（ImageMagick + ヒラギノ。macOS ローカルで実行し、
                      images/ogp/ をコミットする運用。--force で全焼き直し）
@@ -115,6 +139,16 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
   当リポジトリは `@custom-variant hover (&:hover);` でゲートを外し従来挙動に統一済み（renewal.src.css）
 - 「描画据え置き」工事（HTML の class が変わるリファクタ）の検収は `tools/shot-compare.sh`
   （Chrome headless 決定論スクショ + ImageMagick 画素比較。使い方はスクリプト冒頭）
+- **「新しい順」は `created_on`（公開日）で数える**。ファイル名の日付は地域会議レポートだと開催日寄りで、
+  公開順とずれる（例: 0066 ながらRuby会議01 = ファイル名 2025-09 / 公開 2026-05）。しかも `created_on` は
+  20 年ぶん書式が揺れている（Date / `2019/03/26` / `2013年2月24日` / 無し）。`home_data.rb` の
+  `published_on` が吸収済みなので、並べ替えはこれを使う
+- **引数なしの `Date.new` は例外でなく紀元前 4712 年を返す**。読めない日付を rescue 頼みで倒すと、
+  `created_on` の無い号が「大昔」扱いになり最新号が棚の奥へ飛ぶ（2026-09-19 に踏んだ）
+- **Chrome headless のスクショは OS のダークモードを拾う**。ライトで撮るなら
+  `--blink-settings=preferredColorScheme=1`。本棚の検分は `?scroll=300&pop=0053` の裏口が使える
+- **案A の面（.site-header / .home / .site-footer）の中だけ余白とリンクを素に戻している**（preflight を
+  入れていないため。renewal.src.css の `:where(...)` リセット）。この外に案A の部品を持ち出す時は余白に注意
 
 ## 関連ドキュメント（taea.esa.io）
 
@@ -126,6 +160,9 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 ## 現在の残課題
 
 - ~~Tailwind 化~~ ✅ PR #1 マージ済み（2026-07-07。renewal.src.css 原稿方式・見た目据え置き）
+- **トップページ案A の本実装**（2026-09-19 着手・枝 `top-page-a`）: ねこさん相談 6 項目は proto/RULES.md の 🤝。
+  ダーク配色「夜の書斎」は仮仕立て。狭幅ヘッダのナビ（ハンバーガー）は未設計（Issue #20）。
+  SHARE の Mastodon は保留。次は記事ページ（Issue #9 / #23）
 - **漆塗り（進行中 2026-07-08〜）**: 「るびま」ロゴ作字・カラースキーム確定・OGP テンプレ本デザイン（taea のデザイン担当領域）
 - 検索 / 人気記事 / コミッター図鑑（本家 issue #613）
 - OGP 生成の CI 移行（現状は macOS ローカル生成 + コミット）

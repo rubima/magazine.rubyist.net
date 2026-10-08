@@ -1,0 +1,14 @@
+{%- comment -%} 著者表記（RULES 3）。場所の広さで丸め方を変える。
+    wide=true（カード）: 1名「A さん」/ 2名は顔2つ重ね「A さん・B さん」/ 3名以上「A さんほか」
+    wide=false（ヒーロー一覧）: 2名以上は「A さんほか」 {%- endcomment -%}
+{%- assign authors = include.post.author_list -%}
+{%- assign first = authors | first -%}
+{%- if first -%}
+  {%- if include.wide and authors.size == 2 -%}
+    <span class="chip-stack">{% for a in authors %}{% include author_face.html a=a %}{% endfor %}</span>
+    <span class="chip-name">{%- for a in authors -%}{{ a.name }}{% if a.san %} さん{% endif %}{% unless forloop.last %}・{% endunless %}{%- endfor -%}</span>
+  {%- else -%}
+    {%- include author_face.html a=first -%}
+    <span class="chip-name">{{ first.name }}{% if first.san %} さん{% endif %}{% if authors.size > 1 %}ほか{% endif %}</span>
+  {%- endif -%}
+{%- endif -%}

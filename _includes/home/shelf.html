@@ -1,0 +1,24 @@
+{%- comment -%} 4. 本棚（全バックナンバー）。装丁は _plugins/home_data.rb が号数の剰余で機械決定（RULES 7）。
+    振る舞い（← → / 端フェード / hover ポップ）は js/renewal.js。WIP 号は棚に並べない（未決・ねこさん相談） {%- endcomment -%}
+<div class="shelf-band" id="backnumbers">
+  <div class="home-wrap">
+    <div class="shelf-head">
+      <h2 class="section-title"><a class="title-link" href="{{ base }}{{ site.baseurl }}/backnumbers.html">Rubyist Magazine 全バックナンバー{% include icon_chevron.html %}</a></h2>
+      <p class="shelf-caption-top">2004 年 9 月創刊（{{ site.data.home.years_since }} 年前）— 通算 {{ site.data.home.issue_count }} 号</p>
+    </div>
+  </div>
+  <div class="shelf-stage">
+    <button class="shelf-btn shelf-btn-prev" type="button" aria-label="新しい号の方へ" disabled>{% include icon_chevron.html dir="left" %}</button>
+    <button class="shelf-btn shelf-btn-next" type="button" aria-label="古い号の方へ">{% include icon_chevron.html %}</button>
+    <div class="shelf-scroller" data-images="{{ base }}{{ site.baseurl }}/images/">
+      <div class="shelf">
+        {%- for v in site.data.home.shelf -%}
+          {%- if v.year_mark -%}<i class="year-mark" data-year="{{ v.year_mark }}"></i>{%- endif -%}
+          <a class="spine spine-{{ v.bind }} spine-h{{ v.height }}" href="{{ base }}{{ v.url }}" data-key="{{ v.key }}" aria-label="{{ v.title | escape }}（{{ v.date_label }}）">{% if v.num %}<b>{{ v.num }}</b>{% else %}{{ v.spine_label }}{% endif %}</a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+  <div class="shelf-foot"><a class="section-more" href="{{ base }}{{ site.baseurl }}/backnumbers.html">バックナンバー一覧{% include icon_chevron.html %}</a></div>
+  <script type="application/json" id="shelf-data">{{ site.data.home.shelf_pop | jsonify | replace: '</', '<\/' }}</script>
+</div>
