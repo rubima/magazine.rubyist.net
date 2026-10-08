@@ -286,6 +286,8 @@
     border-left: 3px solid var(--color-accent);
     color: var(--color-text-sub);
   }
+  /* コード枠（syntax.css は線の太さと種類だけ指定し色は currentColor＝墨）の線を、ほかの罫線と同じ色に */
+  pre.highlight, figure.highlight { border-color: var(--color-border); }
   .post-body pre {
     background: var(--color-bg-soft);
     padding: 14px 16px;
@@ -359,8 +361,8 @@
     line-height: 1.95;
   }
   .article-body h2 {
-    margin: 80px 0 30px;   /* 行間 1.5 → 1.4 で削れたハーフレディング（約 1.5px）を、文字に接する側（罫線の下・下マージン）に足し戻し */
-    padding-top: 36px;
+    margin: 60px 0 30px;   /* PC 幅。罫線の上を詰め、罫線の下（見出しの懐）を広く。スマホは下の 480px 以下で 80 / 36 のまま */
+    padding-top: 40px;
     border-top: 1px solid var(--color-border);
     font-family: var(--font-serif);
     font-weight: 600;
@@ -572,7 +574,7 @@
   /* スマホ幅では 18px だと一行 20 字を切るので 16px に落とす */
   @media (max-width: 480px) {
     .article-body { font-size: 16px; }
-    .article-body h2 { font-size: 25px; }
+    .article-body h2 { margin-top: 80px; padding-top: 36px; font-size: 25px; }
     .article-body h3 { font-size: 19px; }
   }
   @media (prefers-reduced-motion: reduce) {

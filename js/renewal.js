@@ -2,7 +2,7 @@
 // 1) 記事の最初の画像をヘッダ画像に昇格（本文冒頭付近にある場合のみ）
 // 2) 見出しが3つ以上ある記事に目次を生成（kramdown の自動 id を利用）
 //    サイドバー（#side-toc）と狭幅の畳み枠（#toc → 包む #toc-box）の両方へ
-//    + 本文の後始末: 効いていない md 自前目次を外す / インタビューの収録メモに .rec-note
+//    + 本文の後始末: 効いていない md 自前目次を外す / コードの頭と尻の空行を削る / インタビューの収録メモに .rec-note
 // 3) 狭幅の SHARE バー: 下へ読み進めている間は沈めて隠し、上へ戻ると浮かべる
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.getElementById('post-body');
@@ -41,6 +41,16 @@ document.addEventListener('DOMContentLoaded', function () {
       var prev = ul.previousElementSibling;
       if (prev && /^H[2-4]$/.test(prev.tagName) && prev.textContent.trim() === '目次') prev.remove();
       ul.remove();
+    });
+  }
+
+  // コードブロックの頭と尻の空行を削る: 原稿のフェンス直後・直前に空行があると、<pre> がそのまま
+  // 1 行ぶんの空白として見せてしまう（約 70 記事・400 ブロック超）。中身のコードには触らない
+  if (body) {
+    Array.prototype.forEach.call(body.querySelectorAll('pre > code'), function (code) {
+      var first = code.firstChild, last = code.lastChild;
+      if (first && first.nodeType === 3) first.nodeValue = first.nodeValue.replace(/^(?:[ \t]*\n)+/, '');
+      if (last && last.nodeType === 3) last.nodeValue = last.nodeValue.replace(/\n(?:[ \t]*\n)+$/, '\n');
     });
   }
 
