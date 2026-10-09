@@ -179,14 +179,33 @@
     line-height: 1;
   }
   .theme-seg {
+    position: relative;
     display: inline-flex;
     gap: 2px;
     padding: 3px;
     border-radius: 999px;
     border: 1px solid var(--color-border);
   }
+  /* 座布団は一枚だけ。ボタンの下を滑って、選んだものの下に止まる（案ロのスイッチの「パチッ」を移植）。
+     位置は <html data-theme> の有無と値から CSS だけで決める。一歩 = ボタン幅 28px + gap 2px */
+  .theme-seg::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 28px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--color-bg-soft);
+    transform: translateX(30px);   /* 既定 = 自動（真ん中） */
+    transition: transform 0.28s cubic-bezier(0.34, 1.32, 0.64, 1);   /* ほんの少し行き過ぎて戻る */
+    @variant dark { background: var(--color-border); }   /* 夜は bg-soft だと地に沈むので一段起こす */
+  }
+  :root[data-theme="light"] .theme-seg::before { transform: translateX(0); }
+  :root[data-theme="dark"] .theme-seg::before { transform: translateX(60px); }
   .theme-seg button {
     position: relative;
+    z-index: 1;   /* 座布団の上に乗る */
     display: grid;
     place-items: center;
     width: 28px;
@@ -199,7 +218,7 @@
     color: var(--color-text-sub);
     background: none;
     cursor: pointer;
-    transition: color 0.2s ease, background-color 0.2s ease;
+    transition: color 0.2s ease;
   }
   /* 押せる高さは見た目より広く取る（指で押しやすく） */
   .theme-seg button::after { content: ""; position: absolute; inset: -10px 0; }
@@ -207,16 +226,14 @@
   .theme-seg button:hover { color: var(--color-accent); }
   .theme-seg button:focus { outline: none; }
   .theme-seg button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
-  /* 座布団: <html data-theme> の有無と値から決める */
+  /* 選んでいるボタンのアイコンは墨で点ける */
   :root:not([data-theme]) .theme-seg [data-theme-set="system"],
   :root[data-theme="light"] .theme-seg [data-theme-set="light"],
   :root[data-theme="dark"] .theme-seg [data-theme-set="dark"] {
-    background: var(--color-bg-soft);
     color: var(--color-text);
-    @variant dark { background: var(--color-border); }   /* 夜は bg-soft だと地に沈むので一段起こす */
   }
   @media (prefers-reduced-motion: reduce) {
-    .theme-seg button { transition: none; }
+    .theme-seg::before, .theme-seg button { transition: none; }
   }
 
   /* --- コンテナ ---

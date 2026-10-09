@@ -567,14 +567,42 @@
     line-height: 1;
   }
   .theme-seg {
+    position: relative;
     display: inline-flex;
     gap: 2px;
     padding: 3px;
     border-radius: 999px;
     border: 1px solid var(--color-border);
   }
+  .theme-seg::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 28px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--color-bg-soft);
+    transform: translateX(30px);
+    transition: transform 0.28s cubic-bezier(0.34, 1.32, 0.64, 1);
+    &:where([data-theme="dark"], [data-theme="dark"] *) {
+      background: var(--color-border);
+    }
+    @media (prefers-color-scheme: dark) {
+      &:where(:not([data-theme="light"], [data-theme="light"] *)) {
+        background: var(--color-border);
+      }
+    }
+  }
+  :root[data-theme="light"] .theme-seg::before {
+    transform: translateX(0);
+  }
+  :root[data-theme="dark"] .theme-seg::before {
+    transform: translateX(60px);
+  }
   .theme-seg button {
     position: relative;
+    z-index: 1;
     display: grid;
     place-items: center;
     width: 28px;
@@ -587,7 +615,7 @@
     color: var(--color-text-sub);
     background: none;
     cursor: pointer;
-    transition: color 0.2s ease, background-color 0.2s ease;
+    transition: color 0.2s ease;
   }
   .theme-seg button::after {
     content: "";
@@ -610,19 +638,10 @@
     outline-offset: 1px;
   }
   :root:not([data-theme]) .theme-seg [data-theme-set="system"], :root[data-theme="light"] .theme-seg [data-theme-set="light"], :root[data-theme="dark"] .theme-seg [data-theme-set="dark"] {
-    background: var(--color-bg-soft);
     color: var(--color-text);
-    &:where([data-theme="dark"], [data-theme="dark"] *) {
-      background: var(--color-border);
-    }
-    @media (prefers-color-scheme: dark) {
-      &:where(:not([data-theme="light"], [data-theme="light"] *)) {
-        background: var(--color-border);
-      }
-    }
   }
   @media (prefers-reduced-motion: reduce) {
-    .theme-seg button {
+    .theme-seg::before, .theme-seg button {
       transition: none;
     }
   }
