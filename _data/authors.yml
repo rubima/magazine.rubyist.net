@@ -4,14 +4,16 @@
 #   （_plugins/home_data.rb の author_list がそう突き合わせる。「A, B」のような連名キーは照合に使われない）
 #   name:   表示名（省略時はキーをそのまま表示。キーに (@handle) 等が付いている時はここで素の名前に）
 #   github: GitHub ユーザー名。アバターは https://github.com/<github>.png を使う
-#   icon:   手動アイコン（github より優先。例: /images/authors/xxx.png）
+#   x:      X（旧 Twitter）のユーザー名。GitHub に顔が無い人はこっちの顔を使う
+#   icon:   手動アイコン（例: /images/authors/xxx.png）。書かなくても images/authors/<github>.webp か
+#           x-<x>.webp が実在すれば tools/fetch_avatars.rb が焼いたものとして自動で使う（_plugins/home_data.rb）
 #   bio:    一言プロフィール（あれば記事に表示）
 #
 # 凡例（Issue #30 の調査・2026-10-09）:
 #   ✅ 本人確認済み … 記事本文が GitHub を名乗っている / GitHub の twitter_username が記事の X と一致 / 本名一致
 #   🔶 要確認       … 状況証拠のみ（本名・所属・リポジトリの中身が合う）。間違っていたら消してください
-#   ⚪ identicon    … GitHub は本人だが既定の自動生成アイコンのまま。頭文字の丸のほうが見栄えがよいので github: は伏せてある
-#   ❌ 未発見       … X だけ分かっている。icon: で手動登録するなら本人の了解を取ってから
+#   ⚪ identicon    … GitHub は本人だが既定の自動生成アイコンのまま。github: は伏せて x: の顔を使う
+#   ❌ 未発見       … GitHub 不明。X が分かっていれば x: の顔を使う
 #
 # 各自 PR で育てる追記式です。間違いがあればここを直してください。
 
@@ -57,15 +59,18 @@
 
 "chobishiba":
   github: ksbmyk          # ✅ twitter_username=chobishiba（小柴美由紀さん）
+  x: chobishiba
 
 "alitaso345":
   github: alitaso345
 
 "alitaso346":              # ✅ X は @alitaso346、GitHub は alitaso345（同一人物・番号違い）
   github: alitaso345
+  x: alitaso346
 
 "motohiromm":
   github: motohiro-mm     # 🔶 X @motohiromm。FjordBootCamp 流の課題リポジトリが並ぶ（記事: FBC 卒業生）
+  x: motohiromm
 
 "udzura":
   github: udzura
@@ -75,6 +80,7 @@
 
 "katorie":
   github: katorie
+  x: katorie
 
 "kishima":
   github: kishima
@@ -84,6 +90,7 @@
 
 "cobachie":
   github: cobachie
+  x: co_bachie
 
 "halucaaya":
   github: halucaaya
@@ -91,10 +98,12 @@
 "chinatz_":
   # github: chinatz       # ⚪ Chinatsu Irei さん（本人らしいが identicon）。X @chinatz_
   github:
+  x: chinatz_
 
 "saku35":
   # github: saku35        # ⚪ identicon
   github:
+  x: saku35
 
 "publichtml":
   github: publichtml
@@ -108,9 +117,11 @@
 "nobu09_":
   name: "nobu09"
   github: nobu09          # ✅ Kaigi on Rails 2025 Team ページで X @nobu09_ ↔ GitHub nobu09
+  x: nobu09_
 
 "nobu09":
   github: nobu09          # ✅ 同上
+  x: nobu09_
 
 "noboru-i":
   github: noboru-i
@@ -118,14 +129,17 @@
 "noboru-i(toyama.rb)":
   name: "noboru-i"
   github: noboru-i        # ✅ 石倉 昇さん（記事の著者欄）
+  x: noboru_i
 
 "cotton(kanazawa.rb)":
   name: "cotton"
   github: cottondesu      # ✅ kanazawa.rb の meetup 用リポジトリ多数（kzrb2sheet 等）。X @cotton_desu
+  x: cotton_desu
 
 "taiju(fukui.rb)":
   name: "taiju"
   github: taiju           # ✅ twitter_username=taiju・福井在住（東 大樹さん）
+  x: taiju
 
 "m-nishijima":
   # github: m-nishijima   # ⚪ identicon
@@ -133,38 +147,49 @@
 
 "okuramasafumi":
   github: okuramasafumi
+  x: okuramasafumi
 
 "emorima":
   github: emorima
+  x: emorima
 
 "yadaita":
   # github: yadaita       # ⚪ 該当アカウントは中身が空で identicon。X @yadaita
   github:
+  x: yadaita
 
 "lime1024":
   github: lime1024        # ✅ twitter_username=lime1024（桐山 藍さん）
+  x: lime1024
 
 "kousy":
   # github: kousy         # ⚪ 中身が空で identicon。X @kou_sy
   github:
+  x: kou_sy
 
 "rllllho":
   github:                 # ❌ X https://x.com/rllllho（りほさん）。GitHub 不明
+  x: rllllho
 
 "_risacan_":
   github: risacan         # ✅ twitter_username=_risacan_
+  x: _risacan_
 
 "gadgdiler":
   github:                 # ❌ X @gadgdiler（toRuby）。GitHub 不明
+  x: gadgdiler
 
 "beta_chelsea":
   github: betachelsea     # ✅ 記事本文が github.com/betachelsea/trick2025 を自作として参照
+  x: beta_chelsea
 
 "mugi":
   github: mugitti9        # ✅ Kaigi on Rails 2025 Team ページで X @mugi_1359 ↔ GitHub mugitti9
+  x: mugi_1359
 
 "nissyi":
   github: nissyi-gh       # ✅ twitter_username=yuta_onishi_97（大西裕太さん）。※ GitHub の nissyi は別人
+  x: yuta_onishi_97
 
 "S.H.":
   github: S-H-GAMELINKS   # ✅ 記事の著者欄で GitHub を名乗っている（平岡 瞬さん）
@@ -176,37 +201,47 @@
 
 "大倉雅史":
   github: okuramasafumi
+  x: okuramasafumi
 
 "大倉雅史（@okuramasafumi）":
   name: "大倉雅史"
   github: okuramasafumi
+  x: okuramasafumi
 
 "松本拓也 (@upinetree)":
   name: "松本拓也"
   github: upinetree       # ✅ 本名一致（Takuya Matsumoto）
+  x: upinetree
 
 "島田浩二":
   github: snoozer05       # ✅ 記事の著者欄で @snoozer05 と名乗っている
+  x: snoozer05
 
 "かくたに":
   github: kakutani        # ✅ 記事の著者欄で名乗っている
+  x: kakutani
 
 "かくたに (訳)":
   name: "かくたに"
   github: kakutani
+  x: kakutani
 
 "Michelle Tan(著)":
   name: "Michelle Tan"
   github: mish-tan        # ✅ twitter_username=mishmashtan
+  x: mishmashtan
 
 "鹿野桂一郎":
   github: k16shikano      # ✅ 記事の著者欄で名乗っている
+  x: golden_lucky
 
 "えりりん":
   github: ericgpks        # ✅ 記事の著者欄で名乗っている
+  x: suuuuengch
 
 "はやぴ":
   github:                 # ❌ X @hayapi_ppb。GitHub の hayapi は中身が空の identicon で別人の可能性あり
+  x: hayapi_ppb
 
 "みよひで":
   github: miyohide        # ✅ 記事が github.com/miyohide/rubimahiki2md を自作として参照
@@ -215,23 +250,29 @@
   github: sylph01         # ✅ 記事本文で sylph01 と名乗っている（Ryo Kajiwara）
 
 "佐田 明弘":
-  github: sada            # 🔶 Akihiro Sada・松江在住・Ruby リポジトリ。X @sada4
+  github: sada            # ✅ X の表示名も Akihiro Sada
+  x: sada4
 
 "西田 雄也":
   # github: nishidayuya   # ⚪ ✅ 本人（twitter_username 一致）だが identicon
   github:
+  x: nishidayuya
 
 "原 悠":
   github: yhara           # ✅ 記事の著者欄で @yhara
+  x: yhara
 
 "野坂 秀和":
   github: hnozaka         # ✅ 本名一致（Hidekazu Nozaka・NaCl）。X @hnozaka
+  x: hnozaka
 
 "高田 芳和":
   github: teeta32         # ✅ 本名一致（Yoshikazu Takata）。X @teeta32
+  x: teeta32
 
 "伊東 亮":
   github: telegib         # ✅ 本名一致（Ryo Ito）。X @telegib
+  x: telegib
 
 "田中 健":
   github:                 # ❌ 手がかりなし
@@ -247,24 +288,30 @@
 
 "堀越　優希":
   github: yuki-snow1823   # ✅ twitter_username=yuki82511988（ほりゆうさん）
+  x: yuki82511988
 
 "大西　裕太":
   github: nissyi-gh       # ✅ twitter_username=yuta_onishi_97（nissyi さん）
+  x: yuta_onishi_97
 
 "五島 僚太郎":
   github:                 # ❌ X @510_five。GitHub 不明
+  x: 510_five
 
 "島袋 雄太":
   github:                 # ❌ X @shima_beee。GitHub 不明
+  x: shima_beee
 
 "仲座 李香":
   github:                 # ❌ X @The_Na_Ka。GitHub 不明
+  x: The_Na_Ka
 
 # ---- 団体 ----
 
 "東京 Ruby 会議 12 実行委員会 ＆ 参加者のみなさま":
   # github: tokyorubykaigi12  # ⚪ org アカウントはあるが identicon
   github:
+  x: tokyork12
 
 "ながらRuby会議 実行委員会":
   github:                 # 記事の著者欄は 湊さん（GitHub/X @ueferi）。団体名義なので顔は出さない。出すなら icon: でロゴを

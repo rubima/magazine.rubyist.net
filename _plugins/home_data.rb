@@ -5,7 +5,8 @@
 #   published_on … 公開日 "YYYY-MM-DD"（created_on、無ければファイル名の日付）
 #   first_image  … 本文冒頭の画像（/images/ からの相対パス。実在確認済み。無ければ nil）
 #   volume_num   … 所属号 "0065"（articles/NNNN/ 配下の記事だけ）
-#   author_list  … post_author をカンマで割って authors.yml と突き合わせた配列（name / san / initial / icon / github / bio）
+#   author_list  … post_author をカンマで割って authors.yml と突き合わせた配列（name / san / initial / icon / github / x / bio）
+#                   icon は yml の icon: か、tools/fetch_avatars.rb が images/authors/ に焼いた顔の実在で決まる
 #
 # site.data.home に足すもの:
 #   latest   … 最新号（wip でない一番新しい号 index）+ 号内記事 + 代表写真
@@ -111,11 +112,24 @@ module Rubima
           "name" => name,
           "san" => !(name =~ NO_HONORIFIC_RE),
           "initial" => name[0],
-          "icon" => info["icon"],
+          "icon" => info["icon"] || local_face(info["github"]) || local_face("x-#{info["x"]}", info["x"]),
           "github" => info["github"],
+          "x" => info["x"],
           "bio" => info["bio"],
         }
       end
+    end
+
+    # tools/fetch_avatars.rb が焼いた顔（images/authors/<github>.webp / x-<handle>.webp）が実在すればそれを icon に昇格。
+    # 手で置いた png / jpg も拾う。無ければ nil → author_face.html が GitHub 直リンク → 頭文字の丸へ倒す
+    FACE_EXTS = %w[webp png jpg jpeg].freeze
+    def local_face(stem, present = stem)
+      return nil if present.to_s.empty?
+      FACE_EXTS.each do |ext|
+        rel = "/images/authors/#{stem}.#{ext}"
+        return rel if File.exist?(File.join(@site.source, rel))
+      end
+      nil
     end
 
     def build_volume(idx, by_dir)
