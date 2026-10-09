@@ -39,12 +39,13 @@ layout: post
 title: タイトル名
 short_title: 短いタイトル名
 tags: 後述
-post_author: 書いた人の名前
+post_author: 書いた人（_data/authors.yml のキー。GitHub ユーザー名を推奨）
 created_on: リリース予定日
 ---
 {% include base.html %}
 ```
 
+- `post_author`については、下記の「著者台帳に自分を登録する」を参照してください。
 - tagsについては、`号数`の他に種別を記してください。
   - 種別は、記事名と同じですが、地域Ruby会議の場合は`regionalRubyKaigi`も指定してください。
   - このtagで指定した内容に応じてバックナンバーの記事一覧を生成しています。このため、大文字小文字も厳密に区別します。
@@ -56,7 +57,25 @@ created_on: リリース予定日
 - 見出し（HTMLでいうと`H1`や`H2`など、Makrdownでいうと`#`や`##`など）は、第一レベル（HTMLでいうと`H1`タグ、Markdownでは`#`）は使わず、第二レベル（HTMLでいうと`H2`タグ以降、Markdownでは`##`以降）を使ってください。
   - 上記のヘッダに書いた`title`を第一レベルの見出しにしているためです。
 - URLだけを記述しても自動リンクにはならないので、`<URL>`のようにURLを`<`と`>`で挟むようにしてください。
-- 記事の最後には`著者について`の見出しを作成して、書いた人がわかるようにしてください。
+- 著者紹介は`_data/authors.yml`の`bio`に書いてください（後述）。記事ページの「書いた人」欄に表示されます。本文末尾に`著者について`の見出しを作る必要はなくなりました（作っても構いません）。
 - GitHubのリンクを乗せる場合は`master`ではなく、該当バージョンへのリンクにするようにしてください。
   - `master`へのリンクは将来的に変更される可能性があるためです。
 - 適宜、るびまlintをかけて、原稿が[るびまの編集方針](https://github.com/rubima/magazine.rubyist.net/blob/master/doc/editing_policy.md)に従っているか確認してみてください。指摘事項の表示には`./editing_tools/rubima-lint.rb articles/号数/_posts/yyyy-mm-dd-号数-記事名.md`というコマンドラインを、自動的に修正する場合には`-a`オプションを追加して`./editing_tools/rubima-lint.rb -a articles/号数/_posts/yyyy-mm-dd-号数-記事名.md`というコマンドラインを、実行してください。
+
+## 著者台帳に自分を登録する
+
+記事ページやトップページの「書いた人」欄（名前・顔・一言プロフィール）は、記事の`post_author`をキーにして`_data/authors.yml`（著者台帳）を引いて表示します。はじめて記事を書く方は、記事と同じPull Requestで台帳に自分の行を足してください。
+
+```yaml
+"upinetree":
+  name: 松本拓也          # 誌面での表示名。省略するとキーをそのまま表示します
+  github: upinetree       # GitHubユーザー名。顔はGitHubのアバターを使います
+  x: upinetree            # X（旧Twitter）のユーザー名。GitHubに顔が無い場合はこちらの顔を使います（任意）
+  bio: 新潟県長岡市出身のプログラマ。……   # 一言プロフィール。記事ページの「書いた人」欄に出ます（任意）
+```
+
+- `post_author`には台帳のキーだけを書きます。肩書き・`(@handle)`・「さん」は付けません。
+- 連名の場合は`, `（カンマ）区切りで、一人ずつキーを書きます（例: `post_author: nobu09, mugi, nissyi`）。
+- 日本語名で名乗りたい方はキーを日本語名にして構いません（例: `"鹿野桂一郎"`）。
+- 顔を出したくない場合は`github`と`x`を書かないでください。名前の頭文字が表示されます。
+- 顔の画像は編集部が`images/authors/`に用意します。執筆者が画像を用意する必要はありません。自前の画像を使いたい場合は`images/authors/`に置いて`icon: /images/authors/ファイル名`を書いてください。
