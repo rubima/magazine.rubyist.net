@@ -79,7 +79,7 @@ _plugins/
   encoding_utf8.rb   … CI（LANG=C）対策。消すと CF ビルドが落ちる
 css/renewal.css  … リニューアルの全スタイル（旧 theme.css 等は未使用のまま残置）
 js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格 + md 自前目次の残骸掃除 + 狭幅 SHARE の出し入れ
-                   + トップの本棚（スクロール・ポップ）
+                   + トップの本棚（スクロール・ポップ）+ ヘッダ右端の配色スイッチ（Issue #7）
 tools/
   generate_ogp.rb  … 仮 OGP 画像生成（ImageMagick + ヒラギノ。macOS ローカルで実行し、
                      images/ogp/ をコミットする運用。--force で全焼き直し）
@@ -97,7 +97,9 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 2. **記事本文は 740px（本文 18px・スマホ 16px）、タイル面は 1080px** の二段構え（hibi = taea.kani.show 譲りの骨格。
    記事本文は issue #23 で 640 → 740px / 16 → 18px に。トークンは `--container-article`）
 3. **編集部の運用を重くしない**。新機能は「yml に足すだけ」「マージするだけ」に寄せる
-4. デザイントークンは `css/renewal.css` の `:root` 変数（ダークモードは `prefers-color-scheme`）
+4. デザイントークンは `css/renewal.css` の `:root` 変数。ダークは **OS 追従 + 配色スイッチで上書き**（Issue #7）:
+   `<html data-theme="light|dark">` があればそれ、無ければ `prefers-color-scheme`（= 自動）。
+   選んだ値は `localStorage` の `rubima-theme`、描画前に `renewal_head.html` のインラインスクリプトが当てる
 5. **WIP号方式**: 号 index の frontmatter `wip: true` で「🚧 編集中」表示 + noindex + 目次自動収集。
    Ship = 巻頭言 + `articles_in_volume` を書いて `wip` を外す（詳細: taea.esa.io posts/1027）
 
@@ -175,6 +177,9 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
   `created_on` の無い号が「大昔」扱いになり最新号が棚の奥へ飛ぶ（2026-09-19 に踏んだ）
 - **Chrome headless のスクショは OS のダークモードを拾う**。ライトで撮るなら
   `--blink-settings=preferredColorScheme=1`。本棚の検分は `?scroll=300&pop=0053` の裏口が使える
+- **ダークの上書きは `@variant dark { }` で書く**（renewal.src.css の `@custom-variant dark`）。素の
+  `@media (prefers-color-scheme: dark)` を書くと、OS がダークでスイッチを「ライト」にした人にだけ効いて配色が混ざる。
+  検分は Playwright の `emulateMedia({ colorScheme })` で OS を偽装し、スイッチと逆向きの組み合わせも必ず見る
 - **案A の面（.site-header / .home / .site-footer / 記事の飾り .article-chrome）の中だけ余白とリンクを素に戻している**（preflight を
   入れていないため。renewal.src.css の `:where(...)` リセット）。この外に案A の部品を持ち出す時は余白に注意
 
