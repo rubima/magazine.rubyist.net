@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', function () {
 (function () {
   var KEY = 'rubima-theme';
   var root = document.documentElement;
-  var radios = Array.prototype.slice.call(document.querySelectorAll('.theme-track [role="radio"]'));
+  var radios = Array.prototype.slice.call(document.querySelectorAll('.theme-seg [role="radio"]'));
   if (!radios.length) return;
   var ORDER = ['light', 'system', 'dark'];
 
@@ -238,10 +238,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (focus) radios[ORDER.indexOf(mode)].focus();
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll('.theme-switch [data-theme-set]'), function (b) {
-    b.addEventListener('click', function () { set(b.getAttribute('data-theme-set')); });
-  });
   radios.forEach(function (r) {
+    r.addEventListener('click', function () { set(r.getAttribute('data-theme-set')); });
     r.addEventListener('keydown', function (e) {
       var d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
       var i = ORDER.indexOf(current());

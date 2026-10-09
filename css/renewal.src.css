@@ -167,92 +167,56 @@
   .site-nav-rss { display: inline-flex; align-items: center; gap: 4px; }
   .site-nav-rss svg { width: 15px; height: 15px; fill: currentColor; }
 
-  /* --- 配色スイッチ（Issue #7・案ロ「三段スライダー」 proto/a/theme-switch.html）---
-     ☀ ─(●)─ ☾ のつまみが 左=ライト / 真ん中=自動（OS に合わせる）/ 右=ダーク に止まる。
-     状態の正は <html data-theme>（無し = 自動）。つまみの位置も両端アイコンの点灯も CSS だけで決まるので、
-     JS より先に描画されてもずれない。JS は aria-checked と押した時の付け替えだけ（js/renewal.js） */
+  /* --- 配色スイッチ（Issue #7・案ハ「三連ボタン」 見本帳 proto/a/theme-switch.html）---
+     ☀ ◐ ☾ = ライト / 自動（OS に合わせる）/ ダーク。選んでいる一つに紙色の座布団を敷く。
+     状態の正は <html data-theme>（無し = 自動）。座布団も CSS だけで決まるので、JS より先に描画されてもずれない。
+     JS は aria-checked と押した時の付け替えだけ（js/renewal.js） */
   .theme-switch {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
     padding-left: 22px;
     border-left: 1px solid var(--color-border);
-    color: var(--color-text-sub);
     line-height: 1;
   }
-  .theme-switch button {
-    font: inherit;
-    color: inherit;
-    background: none;
-    border: 0;
-    padding: 0;
-    margin: 0;
-    cursor: pointer;
-  }
-  /* 両端のアイコン: 押せば一発でそっちへ（キーボードは溝の radio で操作するので tab では止まらない） */
-  .theme-end { display: grid; place-items: center; width: 26px; height: 32px; transition: color 0.2s ease; }
-  .theme-end svg { width: 18px; height: 18px; fill: currentColor; }
-  .theme-end:hover { color: var(--color-accent); }
-  /* いま表示されている側を墨で点ける（自動中も OS の結果に合わせて点く） */
-  .theme-end-light { color: var(--color-text); @variant dark { color: inherit; } }
-  .theme-end-dark { @variant dark { color: var(--color-text); } }
-
-  .theme-track {
-    position: relative;
-    display: block;
-    width: 62px;
-    height: 24px;
+  .theme-seg {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
     border-radius: 999px;
     border: 1px solid var(--color-border);
-    background: var(--color-bg-soft);
   }
-  .theme-track:has(:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-  /* 止まり位置の目印: つまみの中心（11 / 30 / 49px）に点を三つ */
-  .theme-track::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 9.5px;
-    width: 3px;
-    height: 3px;
-    margin-top: -1.5px;
-    border-radius: 50%;
-    background: var(--color-text-sub);
-    box-shadow: 19px 0 var(--color-text-sub), 38px 0 var(--color-text-sub);
-    opacity: 0.5;
-  }
-  /* 溝を三つに割った透明の radio。押せる高さは見た目より広く取る（指で押しやすく） */
-  .theme-track button[role="radio"] {
-    position: absolute;
-    top: -10px;
-    bottom: -10px;
-    width: calc(100% / 3);
-    z-index: 1;
-  }
-  .theme-track button[data-theme-set="light"] { left: 0; }
-  .theme-track button[data-theme-set="system"] { left: calc(100% / 3); }
-  .theme-track button[data-theme-set="dark"] { right: 0; }
-  .theme-track button[role="radio"]:focus { outline: none; }
-  .theme-knob {
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--color-text);
+  .theme-seg button {
+    position: relative;
     display: grid;
     place-items: center;
-    transform: translateX(19px);   /* 既定 = 自動（真ん中） */
-    transition: transform 0.22s ease;
-    pointer-events: none;
+    width: 28px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    color: var(--color-text-sub);
+    background: none;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
   }
-  .theme-knob svg { width: 12px; height: 12px; fill: var(--color-bg); transition: opacity 0.2s ease; }
-  :root[data-theme="light"] .theme-knob { transform: translateX(0); }
-  :root[data-theme="dark"] .theme-knob { transform: translateX(38px); }
-  :root[data-theme] .theme-knob svg { opacity: 0; }   /* ◐ は自動の時だけ */
+  /* 押せる高さは見た目より広く取る（指で押しやすく） */
+  .theme-seg button::after { content: ""; position: absolute; inset: -10px 0; }
+  .theme-seg svg { width: 16px; height: 16px; fill: currentColor; }
+  .theme-seg button:hover { color: var(--color-accent); }
+  .theme-seg button:focus { outline: none; }
+  .theme-seg button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+  /* 座布団: <html data-theme> の有無と値から決める */
+  :root:not([data-theme]) .theme-seg [data-theme-set="system"],
+  :root[data-theme="light"] .theme-seg [data-theme-set="light"],
+  :root[data-theme="dark"] .theme-seg [data-theme-set="dark"] {
+    background: var(--color-bg-soft);
+    color: var(--color-text);
+    @variant dark { background: var(--color-border); }   /* 夜は bg-soft だと地に沈むので一段起こす */
+  }
   @media (prefers-reduced-motion: reduce) {
-    .theme-knob, .theme-knob svg, .theme-end { transition: none; }
+    .theme-seg button { transition: none; }
   }
 
   /* --- コンテナ ---
