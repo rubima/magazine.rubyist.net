@@ -73,7 +73,7 @@ module Rubima
       post.data["published_on"] = published_on(post)
       dir = post.relative_path[VOLUME_DIR_RE, 1]
       post.data["volume_num"] = dir if dir =~ /\A\d{4}\z/
-      post.data["author_list"] = author_list(post.data["post_author"])
+      post.data["author_list"] = author_list(post.data["post_author"], post)
     end
 
     # created_on は 20 年ぶんの揺れがある（Date / 文字列 / 無し）。読めなければファイル名の日付に倒す
@@ -102,11 +102,16 @@ module Rubima
       nil
     end
 
-    def author_list(raw)
+    def author_list(raw, post = nil)
       return [] if raw.to_s.strip.empty?
       ledger = @site.data["authors"] || {}
       raw.to_s.split(/\s*[,、]\s*/).reject(&:empty?).map do |key|
-        info = ledger[key] || {}
+        info = ledger[key]
+        unless info
+          # 台帳に無い著者は名前だけで出す（壊さない）。書き手が台帳に自分を足し忘れた合図なので警告する
+          Jekyll.logger.warn "Authors:", "_data/authors.yml に \"#{key}\" がありません（#{post ? post.relative_path : raw}）"
+          info = {}
+        end
         name = (info["name"] || key).tr("　", " ")   # 全角スペースは誌面で間延びするので半角に
         {
           "name" => name,

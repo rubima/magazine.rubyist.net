@@ -66,6 +66,10 @@ http://localhost:4000/articles/1234/1234-NewArticle.html
 
 フロントマターの`created_on`がリリース予定日になっていることを確認します。更新が必要で編集者がプルリクエスト元のレポジトリに書き込み権限を持っていない場合は、著者に更新を依頼する必要があります。
 
+## `post_author`と著者台帳を確認する
+
+フロントマターの`post_author`に書かれた名前 (連名なら一人ずつ) が`_data/authors.yml`にあることを確認します。無ければ著者に追記を依頼します (はじめて書く方は必ずここで引っかかります。[doc/writing_process.md](./writing_process.md)の「著者台帳に自分を登録する」を案内してください)。手元でビルドして記事ページの「書いた人」欄に名前と顔が出ていれば OK です。台帳に無い名前は`bundle exec jekyll build`が警告を出します。
+
 ## るびまlintをかける
 
 原稿がるびまの[編集方針](https://github.com/rubima/magazine.rubyist.net/blob/master/doc/editing_policy.md)に従っているか、基本的な確認やオートコレクトをすることができます。新しい記事について、下記のように懸念のある項目を指摘してもらったり、
@@ -96,6 +100,7 @@ $ bundle exec jekyll serve -I --future
 ## 個別の記事としてリリースする場合
 
 1. 受け付けたリリース対象の記事の Pull Request を merge します
+1. 新しい著者がいれば `ruby tools/fetch_avatars.rb` で顔の画像を `images/authors/` に焼いてコミットします (焼く前でも GitHub のアバターは直リンクで表示されます)
 1. 下記の「リリース時に新しい記事のURLを確認する」手順で対象の記事の URL を取得して表示内容を確認します
 
 ## 新しい号数としてリリースする場合
