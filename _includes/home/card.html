@@ -1,12 +1,12 @@
 {%- comment -%} 最新記事のカード。画像なしは桜鼠の色面タイル + 短語（thumbnail_text。無ければ素の色面・RULES 4） {%- endcomment -%}
 {%- assign p = include.post -%}
-<a class="card" href="{{ base }}{{ p.url }}">
+<a class="card group" href="{{ base }}{{ p.url }}">
   {%- if p.first_image %}
-  <div class="card-visual"><img src="{{ base }}{{ site.baseurl }}/images/{{ p.first_image }}" alt="" loading="lazy"></div>
+  <div class="mb-4 aspect-[4/3] overflow-hidden rounded-card"><img class="size-full object-cover transition-transform duration-[350ms] ease-[ease] group-hover:scale-[1.03]" src="{{ base }}{{ site.baseurl }}/images/{{ p.first_image }}" alt="" loading="lazy"></div>
   {%- else %}
-  <div class="card-visual card-tile">{{ p.thumbnail_text }}</div>
+  <div class="mb-4 aspect-[4/3] overflow-hidden rounded-card flex items-center justify-center bg-tint font-display text-[34px] font-semibold tracking-[0.05em] text-text transition-transform duration-[350ms] ease-[ease] group-hover:scale-[1.015]">{{ p.thumbnail_text }}</div>
   {%- endif %}
-  <p class="card-date">{{ p.published_on }}{% if p.volume_num %} · {{ p.volume_num }} 号{% endif %}</p>
-  <h3 class="card-title">{{ p.title }}</h3>
+  <p class="mb-1.5 text-[12px] text-text-sub">{{ p.published_on }}{% if p.volume_num %} · {{ p.volume_num }} 号{% endif %}</p>
+  <h3 class="mb-2.5 text-[15.5px] leading-[1.65] font-bold transition-[color] duration-200 ease-[ease] group-hover:text-accent">{{ p.title }}</h3>
   <p class="author-chip">{% include author_chip.html post=p wide=true %}</p>
 </a>
