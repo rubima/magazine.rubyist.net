@@ -196,10 +196,9 @@
     width: 28px;
     height: 24px;
     border-radius: 999px;
-    background: var(--color-bg-soft);
+    background: var(--color-text-sub);   /* アイコンと同じ色の座布団（上に乗ったアイコンは地の色で抜く＝反転） */
     transform: translateX(30px);   /* 既定 = 自動（真ん中） */
     transition: transform 0.28s cubic-bezier(0.34, 1.32, 0.64, 1);   /* ほんの少し行き過ぎて戻る */
-    @variant dark { background: var(--color-border); }   /* 夜は bg-soft だと地に沈むので一段起こす */
   }
   :root[data-theme="light"] .theme-seg::before { transform: translateX(0); }
   :root[data-theme="dark"] .theme-seg::before { transform: translateX(60px); }
@@ -226,11 +225,11 @@
   .theme-seg button:hover { color: var(--color-accent); }
   .theme-seg button:focus { outline: none; }
   .theme-seg button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
-  /* 選んでいるボタンのアイコンは墨で点ける */
+  /* 選んでいるボタンは座布団の上で地の色に抜く（hover でも赤くしない） */
   :root:not([data-theme]) .theme-seg [data-theme-set="system"],
   :root[data-theme="light"] .theme-seg [data-theme-set="light"],
   :root[data-theme="dark"] .theme-seg [data-theme-set="dark"] {
-    color: var(--color-text);
+    color: var(--color-bg);
   }
   @media (prefers-reduced-motion: reduce) {
     .theme-seg::before, .theme-seg button { transition: none; }
