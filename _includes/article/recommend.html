@@ -20,13 +20,13 @@
   {%- endunless -%}
   {%- assign col_posts = col_posts | push: p -%}
 {%- endfor -%}
-<section class="recommend article-chrome">
-  <div class="recommend-grid">
+<section class="article-chrome mt-20 border-t border-border px-6 pt-[90px] pb-[110px]">
+  <div class="mx-auto grid max-w-wide grid-cols-[5fr_4fr_4fr] gap-12 narrow:grid-cols-[1fr] narrow:gap-11">
     {%- if latest %}
-    <a class="reco-latest" href="{{ base }}{{ latest.url }}">
-      {%- if latest.photo %}<div class="visual"><img src="{{ base }}{{ site.baseurl }}/images/{{ latest.photo }}" alt="" loading="lazy"></div>{% endif %}
-      <p class="t">最新号{% if latest.num %} {{ latest.num }}{% endif %} を読む</p>
-      <p class="d">{% for p in latest.posts limit: 2 %}{{ p.title }}{% unless forloop.last %}、{% endunless %}{% endfor %}{% if latest.posts.size > 2 %}、ほか全 {{ latest.posts.size }} 篇{% endif %}</p>
+    <a class="group block" href="{{ base }}{{ latest.url }}">
+      {%- if latest.photo %}<div class="mb-[18px] aspect-[16/10] overflow-hidden rounded-card"><img class="block size-full object-cover transition-transform duration-[350ms] ease-[ease] group-hover:scale-[1.03]" src="{{ base }}{{ site.baseurl }}/images/{{ latest.photo }}" alt="" loading="lazy"></div>{% endif %}
+      <p class="mb-2 font-serif text-[21px] font-semibold tracking-[0]">最新号{% if latest.num %} {{ latest.num }}{% endif %} を読む</p>
+      <p class="text-[13px] leading-[1.9] text-text-sub">{% for p in latest.posts limit: 2 %}{{ p.title }}{% unless forloop.last %}、{% endunless %}{% endfor %}{% if latest.posts.size > 2 %}、ほか全 {{ latest.posts.size }} 篇{% endif %}</p>
     </a>
     {%- endif %}
     {%- if col_posts.size > 0 %}

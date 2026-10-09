@@ -13,6 +13,11 @@
 #   LANG=C bundle exec jekyll build
 #   tools/shot-compare.sh /tmp/before _site /tmp/shots
 #
+# 環境変数（どれも省略可）:
+#   SCHEMES="light dark"   撮る配色。headless は放っておくと OS のダークモードを拾うので必ず明示して撮る
+#   PAGES="a.html b.html"  1440px で撮るページ（既定は下の代表ページ）
+#   RESP_PAGES="a.html"    1000 / 375px でも撮るページ（既定は下の代表3枚。空文字なら撮らない）
+#
 # 判定: 全行 AE=0 なら画素一致。まれに画像デコード揺れで小さい AE が出る——
 #        同じ before 同士で撮り直して同値なら揺れ、増えるなら本物の差分。
 # 要: Google Chrome / ImageMagick（compare コマンド）
@@ -26,8 +31,8 @@ BEFORE="${BEFORE:A}"; AFTER="${AFTER:A}"   # 絶対パス化（file:// 用）
 mkdir -p "$OUT"
 echo "📸 out: $OUT"
 
-# ページ一覧: 代表7ページ（レイアウトの型を網羅）。工事に応じて足し引きしていい
-pages=(
+# ページ一覧: 代表ページ（レイアウトの型を網羅）。工事に応じて PAGES で差し替えていい
+pages=(${=PAGES-
   "index.html"
   "articles/0065/index.html"
   "articles/0066/index.html"
@@ -35,29 +40,38 @@ pages=(
   "series/index.html"
   "series/regionalRubyKaigi/index.html"
   "backnumbers.html"
-)
+})
+resp_pages=(${=RESP_PAGES-
+  "index.html"
+  "articles/0065/0065-KaigiOnRails2024Report.html"
+  "articles/0066/index.html"
+})
+schemes=(${=SCHEMES-light dark})
 
-shot() { # $1=root $2=page $3=width $4=outfile
+shot() { # $1=root $2=page $3=width $4=outfile $5=scheme
+  local pcs=1; [[ $5 == dark ]] && pcs=0   # blink の PreferredColorScheme: 0=dark / 1=light
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars \
     --force-device-scale-factor=1 \
     --host-resolver-rules="MAP * ~NOTFOUND" \
+    --blink-settings=preferredColorScheme=$pcs \
     --virtual-time-budget=8000 \
     --window-size=$3,12000 \
     --screenshot="$4" "file://$1/$2" >/dev/null 2>&1
 }
 
-cmp_page() { # $1=page $2=width
-  local name=$(echo $1 | tr '/' '_')
-  shot "$BEFORE" "$1" $2 "$OUT/before-$name-$2.png"
-  shot "$AFTER"  "$1" $2 "$OUT/after-$name-$2.png"
-  local ae=$(compare -metric AE "$OUT/before-$name-$2.png" "$OUT/after-$name-$2.png" "$OUT/diff-$name-$2.png" 2>&1)
-  echo "$1 @${2}px : AE=$ae"
+cmp_page() { # $1=page $2=width $3=scheme
+  local name=$(echo $1 | tr '/' '_')-$2-$3
+  shot "$BEFORE" "$1" $2 "$OUT/before-$name.png" $3
+  shot "$AFTER"  "$1" $2 "$OUT/after-$name.png" $3
+  local ae=$(compare -metric AE "$OUT/before-$name.png" "$OUT/after-$name.png" "$OUT/diff-$name.png" 2>&1)
+  echo "$1 @${2}px $3 : AE=$ae"
 }
 
-# 全ページ 1440px
-for p in $pages; do cmp_page "$p" 1440; done
-
-# 代表3枚はレスポンシブ幅（1000/375）も
-for p in "index.html" "articles/0065/0065-KaigiOnRails2024Report.html" "articles/0066/index.html"; do
-  for w in 1000 375; do cmp_page "$p" $w; done
+for s in $schemes; do
+  # 全ページ 1440px
+  for p in $pages; do cmp_page "$p" 1440 $s; done
+  # 代表ページはレスポンシブ幅（1000/375）も
+  for p in $resp_pages; do
+    for w in 1000 375; do cmp_page "$p" $w $s; done
+  done
 done
