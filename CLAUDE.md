@@ -113,7 +113,18 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
    `npm run css` で `css/renewal.css`（焼き上がり）を再生成して**両方コミット**。
    src だけ直して焼き忘れてもビルドは通ってしまう（Codex 検分官の指摘・2026-07-07）——
    検収時は `npm run css` 後に `git status` が clean なことを確認するのが番頭の作法
-5. **@source は現状 `_layouts` / `_includes` / index.md / backnumbers.md / series/index.md**。
+5. **class に残すのは次の 4 種だけ。それ以外の一度きりの見た目は utility に寄せる**（Issue #40・2026-10-09）
+   - **md から使うもの**: `.article-body h2` 等の要素セレクタ、`.post-body`、JS が md に付ける `.rec-note`（md は走査対象外で utility が効かない）
+   - **JS が付け外し・参照するもの**: `.is-hidden` / `.has-img` / 本棚の状態クラス / JS が生やす要素（`.shelf-pop` 一家・目次の `li.h3`）。
+     著者の顔（`author_face.html`）も読めないと `onerror` で `span.noface` に化けて class が飛ぶので、寸法は親の class から当てる
+   - **細工の塊**: サイドバーの柱と sticky、`:has()` の条件、罫線グリッドの擬似要素、1300px で丸ごと組み替わる三枠。utility に割ると読めなくなる
+   - **3 回以上出る部品**: `share-icon`、レコメンドの列（`.reco-col`）など（1. の昇格ルール）
+   - 注意: utility 層は components 層より常に強い。components 側の `@media` や子孫セレクタで上書きされている値を utility に
+     移すと上書きが負ける——そういう値は class に残すか、上書きごと utility（`narrow:` 等）に移す
+6. **狭幅の折り目は `narrow:`（≤900px）と `phone:`（≤480px）**（renewal.src.css の `@custom-variant`）。
+   Tailwind 既定の `max-[900px]:` は `width < 900px` を吐いて 900px ちょうどを含まず、components 層の
+   `@media (max-width: 900px)` と 1px ずれるので使わない
+7. **@source は現状 `_layouts` / `_includes` / index.md / backnumbers.md / series/index.md**。
    旧テーマ用ファイル（footer.html 等）由来の「迷い玉」（.container / .truncate）が湧くが無害と検分済み。
    同名クラスを新規に使う時だけ注意（Codex 指摘）。旧テーマ部品を掃除する時に @source も絞り直す
 
@@ -151,7 +162,9 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 - **md 自前の目次 `- Table of content` + `{:toc}` は約 200 記事で効いていない**（`{:toc}` が字下げされていて kramdown が拾わない）。
   サイドに目次を作るので、js/renewal.js がその一行と直前の「目次」見出しを本文から外している
 - 「描画据え置き」工事（HTML の class が変わるリファクタ）の検収は `tools/shot-compare.sh`
-  （Chrome headless 決定論スクショ + ImageMagick 画素比較。使い方はスクリプト冒頭）
+  （Chrome headless 決定論スクショ + ImageMagick 画素比較。使い方はスクリプト冒頭）。
+  既定でライト / ダーク両方撮る。`PAGES` / `RESP_PAGES` で撮るページを差し替えられる。
+  台帳に afterword・bio を持つ記事がまだ無いので、文末の箱を検分する時は before / after の両方に仮の値を差して焼く
 - **「新しい順」は `created_on`（公開日）で数える**。ファイル名の日付は地域会議レポートだと開催日寄りで、
   公開順とずれる（例: 0066 ながらRuby会議01 = ファイル名 2025-09 / 公開 2026-05）。しかも `created_on` は
   20 年ぶん書式が揺れている（Date / `2019/03/26` / `2013年2月24日` / 無し）。`home_data.rb` の

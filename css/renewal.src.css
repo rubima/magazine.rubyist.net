@@ -24,6 +24,13 @@
    旧 CSS の :hover はタッチ端末でも効いていた（見た目・挙動据え置きのため外す） */
 @custom-variant hover (&:hover);
 
+/* 狭幅の折り目。template の utility からはこの名前で使う（narrow:text-[30px] 等）。
+   Tailwind の max-[900px]: は (width < 900px) を吐き、900px ちょうどを含まない——
+   components 層の @media (max-width: 900px) と境目を揃えるため、「以下」で効く variant を自前で持つ。
+   phone を後に登録しているので、両方当たる幅では phone が勝つ */
+@custom-variant narrow (@media (max-width: 900px));
+@custom-variant phone (@media (max-width: 480px));
+
 /* --- デザイントークン（旧 :root 変数を @theme へ移植。名前は温存し
        Tailwind の名前空間 --color-* / --container-* に載せた） --- */
 @theme {
@@ -304,46 +311,17 @@
 
   /* ============================================================
      記事ページ（proto/a/article.html の翻訳・issue #23 / #9）
-     見た目の正は proto。class も proto の名前を温存。
-     本文は .post-body（号 index と共用の素地）の上に .article-body で記事だけ上書きする。
-     飾り部分（見出し・サイドバー・文末・レコメンド）は .article-chrome で余白とリンクを素に戻す
+     見た目の正は proto。本文は .post-body（号 index と共用の素地）の上に .article-body で記事だけ上書きする。
+     飾り部分（見出し・サイドバー・文末・レコメンド）は .article-chrome で余白とリンクを素に戻す。
+
+     class に残しているのは md・JS・細工・部品の 4 種だけ（Issue #40）。一度きりの見た目
+     （見出し・メタ・文末の箱・ソースリンク・レコメンドの枠と最新号）は post.html / article/*.html の utility にある。
+     メモ: 記事タイトルは行間 1.3（1.5 から削れたハーフレディング 4px を mb-[30px] で足し戻し）、
+     serif（Noto Serif）の見出しは字間 0。メタ下の罫線は見出しまわりと本文の区切りで、上下ともガッツリ空ける
      ============================================================ */
-  .article-page { padding: 0; }   /* base の main { padding: 0 20px } を外す（各部が自前のガターを持つ） */
 
-  /* 記事の箱: 見出し〜文末。サイドバーの柱の基準 */
+  /* 記事の箱: 見出し〜文末。サイドバーの柱の基準（:has() で冒頭写真の有無も見る） */
   .article-shell { position: relative; }
-
-  .article-header {
-    max-width: var(--container-article);
-    margin: 0 auto;
-    padding: 80px 24px 0;
-  }
-  .article-eyebrow {
-    margin: 0 0 22px;
-    font-size: 12px;
-    letter-spacing: 0.2em;
-    color: var(--color-accent);
-  }
-  .article-eyebrow a { color: inherit; text-decoration: none; }
-  .article-eyebrow a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .article-title {
-    margin: 0 0 30px;   /* 行間 1.5 → 1.3 で削れたハーフレディング（4px）を足し戻し */
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: 40px;
-    line-height: 1.3;
-    letter-spacing: 0;   /* serif（Noto Serif）の見出しは字間を詰めたまま */
-  }
-  .article-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 22px;
-    margin: 0;
-    padding-bottom: 56px;
-    border-bottom: 1px solid var(--color-border);   /* 見出しまわりと本文の区切り。上下ともガッツリ空ける */
-    font-size: 14px;
-    color: var(--color-text-sub);
-  }
 
   /* 冒頭写真（JS が本文の最初の画像を昇格させる）。角丸は写真そのものに——
      figure に掛けるとキャプションぶん枠が縦に伸び、写真の下だけ角が立って切れて見える */
@@ -422,36 +400,10 @@
   .article-body .rec-note dt:first-child { margin-top: 0; }
   .article-body .rec-note dd { margin: 0; }
 
-  /* 文末: 書いた人 + 任意の afterword を、色面の箱に。文字は灰色にせず墨で */
-  .article-close {
-    max-width: var(--container-article);
-    margin: 72px auto 0;
-    padding: 0 24px;
-  }
-  .close-box {
-    padding: 30px 32px;
-    border-radius: var(--radius-card);
-    background: var(--color-bg-soft);
-  }
-  .article-sign { display: flex; gap: 18px; align-items: center; }
-  .article-sign + .article-sign { margin-top: 20px; }
+  /* 文末の署名: 箱と文字は utility（post.html）。顔の寸法だけはここ——
+     author_face.html の img は読めないと onerror で span.noface に化けて class が飛ぶので、親から当てる */
   .article-sign > img, .article-sign > .noface { width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; background: var(--color-bg); }
   .article-sign > .noface { font-size: 20px; background: var(--color-tint); }
-  .article-sign .name { font-weight: 700; font-size: 15.5px; }
-  .article-sign .note { font-size: 15px; line-height: 1.9; }
-  .afterword { margin-top: 26px; font-size: 15.5px; line-height: 1.95; }
-  .afterword::before {
-    content: "編集後記";
-    display: block;
-    margin-bottom: 8px;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    color: var(--color-accent);
-  }
-  .article-source { margin-top: 66px; font-size: 13px; }
-  .article-source a { display: inline-flex; align-items: center; gap: 7px; color: var(--color-text-sub); }
-  .article-source svg { width: 16px; height: 16px; flex-shrink: 0; fill: currentColor; }
-  .article-source a:hover { color: var(--color-accent); }
 
   /* ---------- 右サイドバー: 記事の箱の右端に箱と同じ高さの柱を立て、その中で sticky。
      箱が尽きる（＝レコメンドに入る）とサイドバーも一緒に流れて重ならない ---------- */
@@ -471,14 +423,12 @@
     font-size: 12.5px;
     line-height: 1.8;
   }
+  /* 書いた人（柱と狭幅の枠で共用）。文字は utility（article/rail_author.html）。
+     枠と .who の余白は狭幅で組み替わり、顔は .article-sign と同じ事情で親から寸法を当てる */
   .rail-author { padding-bottom: 20px; border-bottom: 1px solid var(--color-border); }
-  .rail-author .role { margin-bottom: 8px; font-size: 10.5px; letter-spacing: 0.1em; color: var(--color-text-sub); }
   .rail-author .who { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
   .rail-author .who > img, .rail-author .who > .noface { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: var(--color-bg-soft); }
   .rail-author .who > .noface { font-size: 16px; background: var(--color-tint); }
-  .rail-author .name { font-weight: 700; font-size: 13px; }
-  .rail-author .bio { margin-bottom: 10px; font-size: 12px; line-height: 1.8; color: var(--color-text-sub); }
-  .rail-author .bio:last-child { margin-bottom: 0; }
 
   .rail-toc { min-height: 0; padding: 20px 0; overflow-y: auto; border-bottom: 1px solid var(--color-border); }
   .rail-toc h4 { margin-bottom: 12px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.22em; color: var(--color-text-sub); }
@@ -489,35 +439,12 @@
   .rail-toc a:hover { color: var(--color-accent); }
 
   .rail-share { display: flex; gap: 10px; align-items: center; padding-top: 18px; }
-  .rail-share .lbl { margin-right: 2px; font-size: 10.5px; letter-spacing: 0.18em; color: var(--color-text-sub); }
 
   /* 狭い画面だけ現れる三枠（著者・目次・共有） */
   .mobile-rail { display: none; }
 
-  /* ---------- レコメンド（一呼吸空けて） ---------- */
-  .recommend {
-    margin-top: 80px;
-    padding: 90px 24px 110px;
-    border-top: 1px solid var(--color-border);
-  }
-  .recommend-grid {
-    display: grid;
-    grid-template-columns: 5fr 4fr 4fr;
-    gap: 48px;
-    max-width: var(--container-wide);
-    margin: 0 auto;
-  }
-  .reco-latest { display: block; }
-  .reco-latest .visual {
-    margin-bottom: 18px;
-    overflow: hidden;
-    aspect-ratio: 16 / 10;
-    border-radius: var(--radius-card);
-  }
-  .reco-latest .visual img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
-  .reco-latest:hover .visual img { transform: scale(1.03); }
-  .reco-latest .t { margin-bottom: 8px; font-family: var(--font-serif); font-size: 21px; font-weight: 600; letter-spacing: 0; }
-  .reco-latest .d { font-size: 13px; line-height: 1.9; color: var(--color-text-sub); }
+  /* ---------- レコメンド（一呼吸空けて）: 枠・三段組・最新号は utility（article/recommend.html）。
+     列（.reco-col）は同じ行がループで並ぶ部品なので class ---------- */
   .reco-col h4 { margin-bottom: 18px; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; color: var(--color-text-sub); }
   .reco-col ul { list-style: none; border-top: 1px solid var(--color-border); }
   .reco-col li { border-bottom: 1px solid var(--color-border); }
@@ -566,10 +493,6 @@
       pointer-events: none;
       transform: translate(-50%, calc(100% + 24px));
     }
-  }
-  @media (max-width: 900px) {
-    .article-title { font-size: 30px; }
-    .recommend-grid { grid-template-columns: 1fr; gap: 44px; }
   }
   /* スマホ幅では 18px だと一行 20 字を切るので 16px に落とす */
   @media (max-width: 480px) {
