@@ -31,6 +31,17 @@
 @custom-variant narrow (@media (max-width: 900px));
 @custom-variant phone (@media (max-width: 480px));
 
+/* ダークの判定（Issue #7 の配色スイッチ）。<html data-theme> が付いていればそれに従い、
+   無ければ OS の prefers-color-scheme に従う（= 「自動」）。data-theme は head のインライン
+   スクリプトが localStorage から描画前に当てる。ダークの上書きは全部 @variant dark { } で書くこと——
+   素の @media (prefers-color-scheme: dark) を書くと、スイッチで「ライト」を選んだ人に効いてしまう */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:where(:not([data-theme="light"], [data-theme="light"] *)) { @slot; }
+  }
+}
+
 /* --- デザイントークン（旧 :root 変数を @theme へ移植。名前は温存し
        Tailwind の名前空間 --color-* / --container-* に載せた） --- */
 @theme {
@@ -70,9 +81,12 @@
   --font-display: "Zen Old Mincho", "Noto Serif JP", "Hiragino Mincho ProN", serif;
 }
 
-/* ダークモードは従来どおり prefers-color-scheme（class 切り替えにしない） */
-@media (prefers-color-scheme: dark) {
-  :root {
+/* ダークモード: OS 追従 + 配色スイッチで上書き（判定は上の @custom-variant dark）。
+   color-scheme はスクロールバー・フォーム部品など UA の色も合わせるため */
+:root { color-scheme: light; }
+:root {
+  @variant dark {
+    color-scheme: dark;
     /* 夜の書斎（仮仕立て 2026-09-19）: 生成りの紙をそのまま暗がりへ。無彩色の黒でなく、わずかに茶へ寄せる */
     --color-text: #e8e5dc;
     --color-text-sub: #a29d90;
@@ -144,6 +158,74 @@
   }
   .site-nav a:hover { border-color: var(--color-accent); }
 
+  /* --- 配色スイッチ（Issue #7・案ハ「三連ボタン」 見本帳 proto/a/theme-switch.html）---
+     ☀ ◐ ☾ = ライト / 自動（OS に合わせる）/ ダーク。選んでいる一つに紙色の座布団を敷く。
+     状態の正は <html data-theme>（無し = 自動）。座布団も CSS だけで決まるので、JS より先に描画されてもずれない。
+     JS は aria-checked と押した時の付け替えだけ（js/renewal.js） */
+  .theme-switch {
+    display: inline-flex;
+    align-items: center;
+    padding-left: 22px;
+    border-left: 1px solid var(--color-border);
+    line-height: 1;
+  }
+  .theme-seg {
+    position: relative;
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+  }
+  /* 座布団は一枚だけ。ボタンの下を滑って、選んだものの下に止まる（案ロのスイッチの「パチッ」を移植）。
+     位置は <html data-theme> の有無と値から CSS だけで決める。一歩 = ボタン幅 28px + gap 2px */
+  .theme-seg::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 28px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--color-text-sub);   /* アイコンと同じ色の座布団（上に乗ったアイコンは地の色で抜く＝反転） */
+    transform: translateX(30px);   /* 既定 = 自動（真ん中） */
+    transition: transform 0.28s cubic-bezier(0.34, 1.32, 0.64, 1);   /* ほんの少し行き過ぎて戻る */
+  }
+  :root[data-theme="light"] .theme-seg::before { transform: translateX(0); }
+  :root[data-theme="dark"] .theme-seg::before { transform: translateX(60px); }
+  .theme-seg button {
+    position: relative;
+    z-index: 1;   /* 座布団の上に乗る */
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    color: var(--color-text-sub);
+    background: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  /* 押せる高さは見た目より広く取る（指で押しやすく） */
+  .theme-seg button::after { content: ""; position: absolute; inset: -10px 0; }
+  .theme-seg svg { width: 16px; height: 16px; fill: currentColor; }
+  .theme-seg button:hover { color: var(--color-accent); }
+  .theme-seg button:focus { outline: none; }
+  .theme-seg button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+  /* 選んでいるボタンは座布団の上で地の色に抜く（hover でも赤くしない） */
+  :root:not([data-theme]) .theme-seg [data-theme-set="system"],
+  :root[data-theme="light"] .theme-seg [data-theme-set="light"],
+  :root[data-theme="dark"] .theme-seg [data-theme-set="dark"] {
+    color: var(--color-bg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .theme-seg::before, .theme-seg button { transition: none; }
+  }
+
   /* --- コンテナ ---
      旧 .wrap-narrow / .wrap-wide は utility 化（max-w-narrow / max-w-wide + mx-auto pt-8 pb-16）。
      二段組の .wrap-article（media query 持ち）だけ下に温存 */
@@ -199,7 +281,7 @@
   .vol-date { color: var(--color-text-sub); font-size: 12.5px; }
   .vol-count { color: var(--color-text-sub); font-size: 12.5px; }
   .vol-wip { color: #9a6b00; font-size: 12.5px; font-weight: 700; }
-  @media (prefers-color-scheme: dark) { .vol-wip { color: #e0b95c; } }
+  .vol-wip { @variant dark { color: #e0b95c; } }
 
   /* 編集中バナー（wip-banner）は utility 化済み（post.html 号モード） */
 
@@ -244,16 +326,10 @@
   }
 
   /* 難易度バッジ: 形は utility 化済み（index_toc.md）。色ペア（ダーク対応）は温存 */
-  .lv-low   { background: #e6f4ea; color: #1e7e34; }
-  .lv-mid   { background: #fdf3d7; color: #9a6b00; }
-  .lv-high  { background: #fdeaea; color: #b02a37; }
-  .lv-ultra { background: #ede7f6; color: #5e35b1; }
-  @media (prefers-color-scheme: dark) {
-    .lv-low   { background: #1d3524; color: #7fd196; }
-    .lv-mid   { background: #3a3018; color: #e0b95c; }
-    .lv-high  { background: #3d2124; color: #ef9aa2; }
-    .lv-ultra { background: #2c2440; color: #b39ddb; }
-  }
+  .lv-low   { background: #e6f4ea; color: #1e7e34; @variant dark { background: #1d3524; color: #7fd196; } }
+  .lv-mid   { background: #fdf3d7; color: #9a6b00; @variant dark { background: #3a3018; color: #e0b95c; } }
+  .lv-high  { background: #fdeaea; color: #b02a37; @variant dark { background: #3d2124; color: #ef9aa2; } }
+  .lv-ultra { background: #ede7f6; color: #5e35b1; @variant dark { background: #2c2440; color: #b39ddb; } }
 
   /* --- 号 index の肩書き --- */
   .volume-eyebrow {
@@ -723,8 +799,8 @@
     --spine-wide: #e3d7be;
     --spine-wide-ink: #5d5748;
   }
-  @media (prefers-color-scheme: dark) {
-    .shelf-band {
+  .shelf-band {
+    @variant dark {
       --spine-a: #3a372f;
       --spine-b: #2f2c26;
       --spine-c: #45413a;

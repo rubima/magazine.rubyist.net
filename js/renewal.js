@@ -4,6 +4,7 @@
 //    サイドバー（#side-toc）と狭幅の畳み枠（#toc → 包む #toc-box）の両方へ
 //    + 本文の後始末: 効いていない md 自前目次を外す / コードの頭と尻の空行を削る / インタビューの収録メモに .rec-note
 // 3) 狭幅の SHARE バー: 下へ読み進めている間は沈めて隠し、上へ戻ると浮かべる
+// 4) 配色スイッチ（ヘッダ右端・Issue #7）: ライト / 自動 / ダーク を <html data-theme> と localStorage へ
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.getElementById('post-body');
   var hero = document.getElementById('post-hero');
@@ -201,4 +202,61 @@ document.addEventListener('DOMContentLoaded', function () {
     var target = shelf.querySelector('.spine[data-key="' + mp[1] + '"]');
     if (target) { pinned = true; show(target); clearTimeout(hideTimer); }
   }
+})();
+
+// ---------- 配色スイッチ（Issue #7） ----------
+// 状態の正は <html data-theme>（'light' / 'dark'、無し = 自動 = OS に合わせる）。
+// 初回の当て込みは renewal_head.html のインラインスクリプト（描画前）。ここは押した時の付け替えと
+// radiogroup の作法（aria-checked・roving tabindex・矢印キー）だけを受け持つ
+(function () {
+  var KEY = 'rubima-theme';
+  var root = document.documentElement;
+  var radios = Array.prototype.slice.call(document.querySelectorAll('.theme-seg [role="radio"]'));
+  if (!radios.length) return;
+  var ORDER = ['light', 'system', 'dark'];
+
+  function current() {
+    var t = root.getAttribute('data-theme');
+    return t === 'light' || t === 'dark' ? t : 'system';
+  }
+  function sync() {
+    var mode = current();
+    radios.forEach(function (r) {
+      var on = r.getAttribute('data-theme-set') === mode;
+      r.setAttribute('aria-checked', on ? 'true' : 'false');
+      r.tabIndex = on ? 0 : -1;
+    });
+  }
+  function set(mode, focus) {
+    if (mode === 'system') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', mode);
+    try {
+      if (mode === 'system') localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, mode);
+    } catch (e) { /* 保存できない環境でもこのページの中では効く */ }
+    sync();
+    if (focus) radios[ORDER.indexOf(mode)].focus();
+  }
+
+  radios.forEach(function (r) {
+    r.addEventListener('click', function () { set(r.getAttribute('data-theme-set')); });
+    r.addEventListener('keydown', function (e) {
+      var d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+      var i = ORDER.indexOf(current());
+      if (d) i = Math.max(0, Math.min(ORDER.length - 1, i + d));
+      else if (e.key === 'Home') i = 0;
+      else if (e.key === 'End') i = ORDER.length - 1;
+      else return;
+      e.preventDefault();
+      set(ORDER[i], true);
+    });
+  });
+  // 別のタブで切り替えたら、こっちのタブも追いかける
+  window.addEventListener('storage', function (e) {
+    if (e.key !== KEY) return;
+    if (e.newValue === 'light' || e.newValue === 'dark') root.setAttribute('data-theme', e.newValue);
+    else root.removeAttribute('data-theme');
+    sync();
+  });
+  sync();
 })();
