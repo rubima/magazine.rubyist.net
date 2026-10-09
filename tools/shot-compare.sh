@@ -50,13 +50,23 @@ schemes=(${=SCHEMES-light dark})
 
 shot() { # $1=root $2=page $3=width $4=outfile $5=scheme
   local pcs=1; [[ $5 == dark ]] && pcs=0   # blink の PreferredColorScheme: 0=dark / 1=light
+  local url="file://$1/$2" win=$3
+  # headless の窓は 500px より狭くならない（--window-size=375 でも innerWidth は 500 のまま、
+  # 撮れるのは 500px 画面の左 375px）。狭い幅はその幅の iframe に入れて撮る——iframe の中の
+  # メディアクエリは iframe の幅で効く（2026-10-09 に判明。それまでの 375px 検分は 500px 相当だった）
+  if (( $3 < 500 )); then
+    local wrap="$OUT/.wrap-$3-${RANDOM}.html"
+    print -r -- "<!doctype html><html><body style=\"margin:0\"><iframe src=\"$url\" style=\"border:0;display:block;width:$3px;height:12000px\"></iframe></body></html>" > "$wrap"
+    url="file://$wrap"; win=500
+  fi
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars \
     --force-device-scale-factor=1 \
     --host-resolver-rules="MAP * ~NOTFOUND" \
     --blink-settings=preferredColorScheme=$pcs \
     --virtual-time-budget=8000 \
-    --window-size=$3,12000 \
-    --screenshot="$4" "file://$1/$2" >/dev/null 2>&1
+    --window-size=$win,12000 \
+    --screenshot="$4" "$url" >/dev/null 2>&1
+  (( $3 < 500 )) && magick "$4" -crop "$3x12000+0+0" +repage "$4"
 }
 
 cmp_page() { # $1=page $2=width $3=scheme

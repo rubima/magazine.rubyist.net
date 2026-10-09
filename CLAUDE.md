@@ -180,6 +180,12 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 - **ダークの上書きは `@variant dark { }` で書く**（renewal.src.css の `@custom-variant dark`）。素の
   `@media (prefers-color-scheme: dark)` を書くと、OS がダークでスイッチを「ライト」にした人にだけ効いて配色が混ざる。
   検分は Playwright の `emulateMedia({ colorScheme })` で OS を偽装し、スイッチと逆向きの組み合わせも必ず見る
+- **Chrome headless の窓は 500px より狭くならない**。`--window-size=375,…` でも innerWidth は 500 のままで、
+  撮れるのは 500px 画面の左 375px——`@media (max-width: 480px)` が一度も効かない。shot-compare.sh は
+  500px 未満の幅をその幅の iframe に入れて撮る（2026-10-09 に判明。それ以前の 375px 検分は 500px 相当だった）
+- **焼き上がりは `--optimize` で入れ子を平らにする**（package.json の `npm run css`）。Tailwind v4 は素のままだと
+  variant を CSS の入れ子（`.x { @media … { … } }`）で吐き、Safari / iOS 17.2 未満・Chrome 120 未満は
+  それを丸ごと読み飛ばす——`narrow:` / `phone:` の組み替えが古い iPhone で消える（2026-10-09）
 - **案A の面（.site-header / .home / .site-footer / 記事の飾り .article-chrome）の中だけ余白とリンクを素に戻している**（preflight を
   入れていないため。renewal.src.css の `:where(...)` リセット）。この外に案A の部品を持ち出す時は余白に注意
 

@@ -1,23 +1,23 @@
 {%- comment -%} 1. 最新号。号内記事は巻頭言・First Step Ruby・編集後記を抜いた新しい順 6 件（RULES 2）。
     写真は号内記事の冒頭画像から自動、号 index の hero_image: で上書き（RULES 1） {%- endcomment -%}
 {%- assign latest = site.data.home.latest -%}
-<div class="hero-band" id="latest">
+<div class="bg-bg-soft pt-16 pb-[78px] narrow:pt-10 narrow:pb-14" id="latest">
   <section class="home-wrap">
-    <div class="hero-grid">
+    <div class="grid grid-cols-[5fr_6fr] items-center gap-16 narrow:grid-cols-[minmax(0,1fr)] narrow:gap-9">
       <div>
-        <p class="eyebrow"><span class="label-badge">最新号</span><span class="eyebrow-date">{{ latest.date_label }}</span></p>
-        <h1 class="hero-title"><a href="{{ base }}{{ latest.url }}">{% if latest.num %}Rubyist Magazine<br>{{ latest.num }} 号{% else %}{{ latest.title }}{% endif %}</a></h1>
-        <ul class="hero-contents">
+        <p class="mb-[18px] flex items-center gap-3.5 text-[12px]"><span class="rounded-[4px] bg-text px-[13px] pt-1 pb-[5px] text-[11px] leading-[1.95] tracking-[0.18em] text-bg">最新号</span><span class="tracking-[0.14em] text-text-sub">{{ latest.date_label }}</span></p>
+        <h1 class="mb-[26px] font-display text-[46px] leading-[1.35] font-semibold tracking-[0.03em] narrow:text-[34px] phone:text-[29px]"><a class="transition-[color] duration-200 ease-[ease] hover:text-accent" href="{{ base }}{{ latest.url }}">{% if latest.num %}Rubyist Magazine<br>{{ latest.num }} 号{% else %}{{ latest.title }}{% endif %}</a></h1>
+        <ul class="mb-[38px] list-none border-t border-border">
         {%- for p in latest.posts limit: 6 %}
-          <li><a href="{{ base }}{{ p.url }}"><span class="hc-title">{{ p.title }}</span><span class="hc-author">{% include author_chip.html post=p %}</span></a></li>
+          <li class="border-b border-border"><a class="group flex items-center justify-between gap-4 px-0.5 py-2.5 text-[13.5px] phone:flex-col phone:items-start phone:gap-1" href="{{ base }}{{ p.url }}"><span class="font-bold leading-[1.65] transition-[color] duration-200 ease-[ease] group-hover:text-accent">{{ p.title }}</span><span class="hc-author">{% include author_chip.html post=p %}</span></a></li>
         {%- endfor %}
         </ul>
         <a class="btn" href="{{ base }}{{ latest.url }}">{% if latest.num %}{{ latest.num }} 号{% else %}この号{% endif %}を読む{% include icon_chevron.html %}</a>
       </div>
       {%- if latest.photo %}
       <div>
-        <figure class="hero-photo"><a href="{{ base }}{{ latest.url }}"><img src="{{ base }}{{ site.baseurl }}/images/{{ latest.photo }}" alt=""></a></figure>
-        {%- if latest.photo_credit %}<p class="hero-credit">{{ latest.photo_credit }}</p>{% endif %}
+        <figure class="aspect-[4/3] overflow-hidden rounded-card"><a class="group block h-full" href="{{ base }}{{ latest.url }}"><img class="size-full object-cover transition-transform duration-[350ms] ease-[ease] group-hover:scale-[1.02]" src="{{ base }}{{ site.baseurl }}/images/{{ latest.photo }}" alt=""></a></figure>
+        {%- if latest.photo_credit %}<p class="mt-2.5 text-right text-[11px] text-text-sub">{{ latest.photo_credit }}</p>{% endif %}
       </div>
       {%- endif %}
     </div>
