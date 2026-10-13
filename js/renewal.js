@@ -5,6 +5,7 @@
 //    + 本文の後始末: 効いていない md 自前目次を外す / コードの頭と尻の空行を削る / インタビューの収録メモに .rec-note
 // 3) 狭幅の SHARE バー: 下へ読み進めている間は沈めて隠し、上へ戻ると浮かべる
 // 4) 配色スイッチ（ヘッダ右端・Issue #7）: ライト / 自動 / ダーク を <html data-theme> と localStorage へ
+// 5) ヘッダのドロップダウン（Issue #3）: 狭幅だけタップで開閉（広い画面は CSS の hover / focus-within）
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.getElementById('post-body');
   var hero = document.getElementById('post-hero');
@@ -259,4 +260,45 @@ document.addEventListener('DOMContentLoaded', function () {
     sync();
   });
   sync();
+})();
+
+// ---------- ヘッダのドロップダウン（Issue #3） ----------
+// 広い画面は CSS だけ（hover / focus-within）。狭幅（≤900px）は hover が無いので、親リンクのタップで
+// .nav-drop に .is-open を付け外す。この時は親リンクで一覧へ飛ばない（パネル底の「一覧へ」が出口）。
+// パネルの外をタップ / Esc / 広い画面へ戻ったら閉じる
+(function () {
+  var drops = Array.prototype.slice.call(document.querySelectorAll('.nav-drop'));
+  if (!drops.length) return;
+  var mq = window.matchMedia('(max-width: 900px)');
+  function parent(d) { return d.firstElementChild; }
+
+  function closeAll() {
+    drops.forEach(function (d) {
+      d.classList.remove('is-open');
+      if (mq.matches) parent(d).setAttribute('aria-expanded', 'false');
+      else parent(d).removeAttribute('aria-expanded');   // 広い画面は hover 任せなので開閉状態を名乗らない
+    });
+  }
+
+  drops.forEach(function (d) {
+    parent(d).addEventListener('click', function (e) {
+      if (!mq.matches) return;
+      e.preventDefault();
+      var willOpen = !d.classList.contains('is-open');
+      closeAll();
+      if (willOpen) {
+        d.classList.add('is-open');
+        parent(d).setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.nav-drop')) closeAll();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAll();
+  });
+  if (mq.addEventListener) mq.addEventListener('change', closeAll);
+  else if (mq.addListener) mq.addListener(closeAll);   // Safari 13 以前
+  closeAll();
 })();

@@ -7,8 +7,45 @@
   </a>
   <nav class="site-nav">
     <a href="{{base}}{{ site.baseurl }}/#latest">最新号</a>
-    <a href="{{base}}{{ site.baseurl }}/series/">シリーズ</a>
-    <a href="{{base}}{{ site.baseurl }}/backnumbers.html">バックナンバー</a>
+    {%- comment -%} シリーズ / バックナンバーはドロップダウン（Issue #3）。親リンクは今まで通り一覧ページへ。
+        開くのは hover と focus-within（Tab で親に来たら開き、そのまま中へ進める）。CSS だけで動く。
+        狭幅（narrow）はハンバーガー未設計（Issue #20）なのでパネルを出さず、親リンクだけ残す {%- endcomment %}
+    <div class="nav-drop">
+      <a href="{{base}}{{ site.baseurl }}/series/" aria-haspopup="true">シリーズ{% include icon_chevron.html dir="down" %}</a>
+      <div class="nav-panel nav-panel-series">
+        {%- comment -%} 二段組: 左にインタビュー・レポート・コーナー、右に連載（15 本）。数がほぼ釣り合う {%- endcomment -%}
+        {%- assign nav_cols = "interview|インタビュー,report|レポート,corner|コーナー・常設;serial|連載" | split: ";" -%}
+        {%- for col in nav_cols %}
+        <div class="nav-col">
+          {%- assign nav_groups = col | split: "," -%}
+          {%- for g in nav_groups -%}
+          {%- assign gp = g | split: "|" %}
+          <div class="nav-group">
+            <p class="nav-group-label">{{ gp[1] }}</p>
+            <ul>
+              {%- for s in site.data.series -%}{%- if s.group == gp[0] %}
+              <li><a href="{{base}}{{ site.baseurl }}/series/{{ s.tag }}/">{{ s.title }}</a></li>
+              {%- endif -%}{%- endfor %}
+            </ul>
+          </div>
+          {%- endfor %}
+        </div>
+        {%- endfor %}
+        <a class="nav-panel-all" href="{{base}}{{ site.baseurl }}/series/">シリーズ一覧へ{% include icon_chevron.html %}</a>
+      </div>
+    </div>
+    <div class="nav-drop">
+      <a href="{{base}}{{ site.baseurl }}/backnumbers.html" aria-haspopup="true">バックナンバー{% include icon_chevron.html dir="down" %}</a>
+      <div class="nav-panel nav-panel-years">
+        {%- comment -%} 年は _plugins/home_data.rb の volume_years（backnumbers.md の年見出しと同じ数え方。アンカーは向こうで打つ） {%- endcomment %}
+        <ul>
+          {%- for y in site.data.home.volume_years %}
+          <li><a href="{{base}}{{ site.baseurl }}/backnumbers.html#{{ y }}">{{ y }}年</a></li>
+          {%- endfor %}
+        </ul>
+        <a class="nav-panel-all" href="{{base}}{{ site.baseurl }}/backnumbers.html">バックナンバー一覧へ{% include icon_chevron.html %}</a>
+      </div>
+    </div>
     <a href="{{base}}{{ site.baseurl }}/#about">るびまとは</a>
     <a class="inline-flex items-center gap-1" href="{{base}}{{ site.baseurl }}/feed.xml" title="RSS">
       {%- comment -%} Material Symbols Outlined: rss_feed（公式 SVG をインライン・Issue #8） {%- endcomment -%}

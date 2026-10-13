@@ -17,7 +17,7 @@ hide_title: true
     {%- assign y = vol.date | date: "%Y" -%}
     {%- if y != prev_year -%}
       {%- unless forloop.first %}</div>{% endunless -%}
-      <h3 class="year-label">{{ y }}</h3>
+      <h3 class="year-label" id="{{ y }}">{{ y }}</h3>
       <div class="volume-tiles">
       {%- assign prev_year = y -%}
     {%- endif -%}
