@@ -158,6 +158,88 @@
   }
   .site-nav a:hover { border-color: var(--color-accent); }
 
+  /* --- ナビのドロップダウン（Issue #3）: シリーズ / バックナンバー ---
+     親リンクは一覧ページへ飛ぶまま。:hover と :focus-within で開く（CSS だけ）。
+     閉じる時は visibility を 0.15s 遅らせて、親からパネルへ斜めに降りる間に消えないようにする。
+     狭幅はハンバーガー未設計（Issue #20）なのでパネルごと出さない（下のレスポンシブ節） */
+  .site-header { position: relative; z-index: 40; }   /* パネルを本文（トップの帯・記事の箱）より上に */
+  .nav-drop { position: relative; }
+  .nav-drop > a { display: inline-flex; align-items: center; gap: 2px; }
+  .nav-drop > a svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+    opacity: 0.55;
+    transition: transform 0.2s ease;
+  }
+  .nav-panel {
+    position: absolute;
+    top: 100%;
+    left: -22px;   /* パネルの文字頭（padding 22px）を親の文字頭に揃える。中央寄せだとヘッダが二段に折れた時に左へはみ出す */
+    min-width: 200px;
+    padding: 18px 22px 14px;
+    margin-top: 10px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: 0 12px 32px rgba(31, 30, 27, 0.14);
+    line-height: 1.6;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.15s;
+  }
+  /* 親とパネルの隙間（margin-top）を見えない橋で渡す */
+  .nav-panel::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px; }
+  .nav-drop:hover .nav-panel,
+  .nav-drop:focus-within .nav-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .nav-drop:hover > a svg,
+  .nav-drop:focus-within > a svg { transform: rotate(180deg); }
+  .nav-panel ul { list-style: none; margin: 0; padding: 0; }
+  /* .site-nav a の下線（親リンク用）をパネルの中では外す */
+  .site-nav .nav-panel a {
+    display: block;
+    padding: 4px 0;
+    border: 0;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+  }
+  .site-nav .nav-panel a:hover { color: var(--color-accent); }
+  .nav-group-label {
+    margin-bottom: 2px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--color-text-sub);
+  }
+  /* シリーズ: 二段組（左 = インタビュー・レポート・コーナー / 右 = 連載。段の割り振りは renewal_header.html） */
+  .nav-panel-series { display: grid; grid-template-columns: auto auto; gap: 0 40px; }
+  .nav-group + .nav-group { margin-top: 14px; }
+  /* バックナンバー: 年の碁盤 */
+  .nav-panel-years ul { display: grid; grid-template-columns: repeat(4, auto); gap: 0 22px; }
+  .site-nav .nav-panel-years a { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+  /* 一覧への出口: パネルの底に罫線で区切って */
+  .site-nav .nav-panel a.nav-panel-all {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
+    font-size: 12.5px;
+    color: var(--color-text-sub);
+    grid-column: 1 / -1;
+  }
+  .site-nav .nav-panel a.nav-panel-all:hover { color: var(--color-accent); }
+  .nav-panel-all svg { width: 15px; height: 15px; fill: currentColor; }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-panel, .nav-drop > a svg { transition: none; }
+  }
+
   /* --- 配色スイッチ（Issue #7・案ハ「三連ボタン」 見本帳 proto/a/theme-switch.html）---
      ☀ ◐ ☾ = ライト / 自動（OS に合わせる）/ ダーク。選んでいる一つに紙色の座布団を敷く。
      状態の正は <html data-theme>（無し = 自動）。座布団も CSS だけで決まるので、JS より先に描画されてもずれない。
@@ -251,6 +333,7 @@
     letter-spacing: 0.12em;
     margin: 28px 0 10px;
     font-variant-numeric: tabular-nums;
+    scroll-margin-top: 32px;   /* ヘッダのドロップダウンから #2008 等で飛んだ時、天井に貼り付かせない（Issue #3） */
   }
   .volume-tiles {
     display: grid;
@@ -1052,6 +1135,7 @@
   @media (max-width: 900px) {
     /* proto はナビを隠すが、ハンバーガーが未設計（Issue #20）なので折り返して残す */
     .site-nav { gap: 4px 18px; font-size: 12.5px; }
+    .nav-panel, .nav-drop > a svg { display: none; }   /* ドロップダウンは広い画面だけ（Issue #3 / #20） */
     /* 2列: 4列用の nth 指定を打ち消してから 2列用の罫線を引き直す */
     .cards { grid-template-columns: 1fr 1fr; gap: 46px 36px; }
     .card:nth-child(n)::before { content: ""; left: -18px; }

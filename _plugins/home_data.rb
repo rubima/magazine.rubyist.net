@@ -15,6 +15,8 @@
 #   shelf    … 本棚の背表紙（新しい順。装丁は号数の剰余で機械決定・RULES 7）
 #   shelf_pop … 背表紙 hover のポップ用データ（key → 概要）
 #   years_since / issue_count … 「(NN 年前)」「通算 NN 号」
+#   volume_years … 号のある年（新しい順・WIP号込み）。ヘッダのバックナンバー・ドロップダウン用（Issue #3）。
+#                   全ページのヘッダで使うので、Liquid で毎回並べ替えずここで一度だけ数える
 #
 # 任意の frontmatter（無くても全部フォールバックが効く）:
 #   号 index: hero_image（/images/ からの相対パス）, hero_caption（その写真の添え書き）, special_title（特集号の背表紙の題）
@@ -43,9 +45,9 @@ module Rubima
       posts = @posts = site.posts.docs.sort_by { |p| [p.data["published_on"], p.date] }.reverse
 
       by_dir = posts.group_by { |p| p.relative_path[VOLUME_DIR_RE, 1] }
-      volumes = posts.select { |p| tags_of(p).include?("index") }
+      indexes = posts.select { |p| tags_of(p).include?("index") }
                      .sort_by { |idx| idx.date }.reverse   # 号の順は号 index の日付（記事の公開日順とは別）
-                     .map { |idx| build_volume(idx, by_dir) }
+      volumes = indexes.map { |idx| build_volume(idx, by_dir) }
 
       published = volumes.reject { |v| v["wip"] }
       articles = posts.reject { |p| (tags_of(p) & BOILERPLATE_TAGS).any? }
@@ -58,6 +60,7 @@ module Rubima
         "shelf" => with_year_marks(published),
         "shelf_pop" => published.to_h { |v| [v["key"], pop_of(v)] },
         "issue_count" => published.count { |v| v["num"] },
+        "volume_years" => indexes.map { |idx| idx.date.year }.uniq,   # backnumbers.md の年見出しと同じ数え方
         "years_since" => ((site.time.year * 12 + site.time.month) - (FOUNDED[0] * 12 + FOUNDED[1])) / 12,
       }
     end
