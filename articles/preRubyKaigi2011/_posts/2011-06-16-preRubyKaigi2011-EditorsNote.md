@@ -3,7 +3,7 @@ layout: post
 title: ! お題：「会議」といえば
 short_title: ! お題：「会議」といえば
 tags: preRubyKaigi2011 EditorsNote
-post_author: るびま編集部
+post_author: rubima
 ---
 {% include base.html %}
 

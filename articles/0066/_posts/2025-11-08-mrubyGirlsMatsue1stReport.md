@@ -3,7 +3,7 @@ layout: post
 title: mruby Girls Matsue 1st 開催レポート
 short_title: mruby Girls Matsue 1st レポート
 tags: 0066 mrubyGirlsReport
-post_author: chobishiba
+post_author: ksbmyk
 created_on: 2026-06-05
 ---
 

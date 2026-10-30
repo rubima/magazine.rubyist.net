@@ -3,7 +3,7 @@ layout: post
 title: RegionalRubyKaigi レポート (92) 北陸 Ruby 会議 01 レポート
 short_title: RegionalRubyKaigi レポート (92) 北陸 Ruby 会議 01 レポート
 tags: 0066 regionalRubyKaigi
-post_author: noboru-i(toyama.rb), cotton(kanazawa.rb), taiju(fukui.rb)
+post_author: noboru-i, cottondesu, taiju
 created_on: 2026-04-06
 ---  
 {% include base.html %}

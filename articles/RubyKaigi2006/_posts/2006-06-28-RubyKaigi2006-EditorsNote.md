@@ -3,7 +3,7 @@ layout: post
 title: 編集後記
 short_title: 編集後記
 tags: RubyKaigi2006 EditorsNote
-post_author: るびま編集部
+post_author: rubima
 ---
 {% include base.html %}
 

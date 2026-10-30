@@ -3,7 +3,7 @@ layout: post
 title: ! お題：「週刊連載」といえば
 short_title: ! お題：「週刊連載」といえば
 tags: preRubyKaigi2010 EditorsNote
-post_author: るびま編集部
+post_author: rubima
 ---
 {% include base.html %}
 

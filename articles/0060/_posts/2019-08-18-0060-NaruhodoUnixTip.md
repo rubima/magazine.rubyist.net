@@ -3,7 +3,7 @@ layout: post
 title: 『なるほどUnixプロセス』を読む前にちょっとだけﾅﾙﾎﾄﾞとなる記事
 short_title: 『なるほどUnixプロセス』を読む前にちょっとだけﾅﾙﾎﾄﾞとなる記事
 tags: 0060
-post_author: 島田浩二
+post_author: snoozer05
 created_on: 2019-08-18
 ---
 {% include base.html %}

@@ -3,7 +3,7 @@ layout: post
 title: TokyoGirls.rb Meetup vol.2 開催レポート
 short_title: TokyoGirls.rb Meetup vol.2 開催レポート
 tags: 0061  regionalRubyKaigi
-post_author: nobu09_
+post_author: nobu09
 created_on: 2020-02-02
 ---
 {% include base.html %}

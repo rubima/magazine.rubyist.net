@@ -3,7 +3,7 @@ layout: post
 title: あなたもできる「超絶技巧 Ruby 意味不明コーディング」ことはじめ
 short_title: あなたもできる TRICK
 tags: 0065
-post_author: beta_chelsea
+post_author: betachelsea
 created_on: 2025-05-27
 ---
 {% include base.html %}
