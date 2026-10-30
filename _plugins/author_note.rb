@@ -2,7 +2,8 @@
 # md は無改造のまま、記事ごとの著者紹介が当時の肩書きで残る。
 #
 # 記事（post.data）に足すもの:
-#   author_note       … 切り出した節の HTML（見出しは除く。複数あれば連結）
+#   author_list[n]["note"] … その人の紹介文。節の人名見出しを台帳と照合して、著者ごとに割り振る
+#   author_note       … 誰にも割り振れなかった残り（「Special Thanx」等。照合できない節は丸ごと）
 #   author_note_title … 定型でない見出し（「筆者について というか 猫について」等）。定型なら nil
 #
 # 長すぎる節はエッセイに近いので本文に残す。Hotlinks の「プロフィール」はゲストの紹介なので対象外。
@@ -54,9 +55,58 @@ module Rubima
 
       found.reverse_each { |from, to, _, _| html = html[0...from] + html[to..] }
       post.content = html
-      post.data["author_note"] = found.map(&:last).join("\n")
+      post.data["author_note"] = assign(Array(post.data["author_list"]), found.map(&:last).join("\n"))
       title = found.first[2]
       post.data["author_note_title"] = PLAIN_TITLES.include?(title) ? nil : title
+    end
+
+    # 紹介文を著者ごとに割り振り、割り振れなかった残りの HTML を返す。
+    # 一人でも照合できない時は割らずに丸ごと返す（誤爆より塊のほうが安全）
+    def assign(authors, note)
+      return note if authors.empty?
+
+      segments = split_by_person(note)
+      owners = match_owners(segments, authors)
+      if owners.size < authors.size
+        return note unless authors.size == 1
+
+        authors.first["note"] = note
+        return nil
+      end
+
+      owners.each { |seg, author| author["note"] = [author["note"], seg[:body]].compact.join("\n") }
+      rest = segments.reject { |seg| owners.key?(seg) }.map { |seg| "#{seg[:head]}#{seg[:body]}" }.join("\n").strip
+      rest.empty? ? nil : rest
+    end
+
+    # 見出し（h2〜h4）で区切る。見出しより前の文章は head なしの塊になる
+    def split_by_person(note)
+      parts = note.split(%r{(?=<h[2-4]\b)})
+      parts.map do |part|
+        head = part[HEADING_RE]
+        { head: head, body: head ? part.sub(head, "").strip : part.strip }
+      end.reject { |seg| seg[:head].nil? && text_of(seg[:body]).empty? }
+    end
+
+    def normalize(text)
+      text.to_s.downcase.gsub(/[\s　@]/, "")
+    end
+
+    # { 節 => 著者 }。見出しに名前か ID が入っていれば照合し、残りが一人同士なら消去法で結ぶ
+    def match_owners(segments, authors)
+      heads = segments.select { |seg| seg[:head] }
+      owners = {}
+      heads.each do |seg|
+        text = normalize(text_of(seg[:head]))
+        owner = (authors - owners.values).find do |a|
+          a.values_at("key", "name", "fullname", "github", "x").compact.any? { |label| text.include?(normalize(label)) }
+        end
+        owners[seg] = owner if owner
+      end
+      left_heads = heads - owners.keys
+      left_authors = authors - owners.values
+      owners[left_heads.first] = left_authors.first if left_heads.size == 1 && left_authors.size == 1 && heads.size == authors.size
+      owners
     end
   end
 end

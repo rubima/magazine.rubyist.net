@@ -116,6 +116,7 @@ module Rubima
         name = (info["name"] || key).tr("　", " ")   # 全角スペースは誌面で間延びするので半角に
         fullname = info["fullname"]&.tr("　", " ")
         {
+          "key" => key,
           "name" => name,                     # 一覧に出す名前
           "fullname" => fullname,             # 著者枠で併記する本名（本人が名乗った人だけ）
           "display" => fullname || name,      # 著者枠の主役

@@ -842,44 +842,62 @@
     font-size: 20px;
   }
 
-  .article-sign + .author-note {
-    margin-top: 20px;
+  .author-note-title {
+    letter-spacing: .2em;
+    color: var(--color-accent);
+    margin: 0 0 18px;
+    font-size: 11px;
   }
 
-  .article-body.author-note {
+  .author-entry + .author-entry, .author-note-shared {
+    border-top: 1px solid var(--color-border);
+    margin-top: 24px;
+    padding-top: 24px;
+  }
+
+  .article-sign + .author-note {
+    margin-top: 12px;
+  }
+
+  .article-body:is(.author-note, .author-note-shared) {
     max-width: none;
-    padding: 0;
+    padding-left: 0;
+    padding-right: 0;
     font-size: 15px;
     line-height: 1.9;
   }
 
-  .article-body.author-note.is-solo {
+  .article-body.author-note {
     padding-left: 70px;
   }
 
-  .article-body.author-note ul {
+  .article-body:is(.author-note, .author-note-shared) ul {
     padding-left: 1.4em;
   }
 
-  .author-note > :last-child, .author-note dd:last-child {
+  :is(.author-note, .author-note-shared) > :last-child, :is(.author-note, .author-note-shared) dd:last-child {
     margin-bottom: 0;
   }
 
-  .article-body.author-note p, .article-body.author-note ul, .article-body.author-note dl, .article-body.author-note dd {
+  .article-body:is(.author-note, .author-note-shared) :is(p, ul, dl, dd) {
     margin-bottom: 12px;
   }
 
-  .article-body.author-note dt {
+  .article-body:is(.author-note, .author-note-shared) > :last-child {
+    margin-bottom: 0;
+  }
+
+  .article-body:is(.author-note, .author-note-shared) dt {
     font-size: inherit;
     margin: 0;
   }
 
-  .article-body.author-note img {
+  .article-body:is(.author-note, .author-note-shared) img {
     max-width: 160px;
     margin: 8px 0;
   }
 
-  .article-body.author-note :is(h2, h3, h4) {
+  .article-body:is(.author-note, .author-note-shared) :is(h2, h3, h4) {
     margin: 18px 0 4px;
     font-family: inherit;
     font-size: 15px;
@@ -887,18 +905,12 @@
     line-height: 1.6;
   }
 
-  .article-body.author-note :is(h2, h3, h4):first-child {
+  .article-body:is(.author-note, .author-note-shared) :is(h2, h3, h4):first-child {
     margin-top: 0;
   }
 
-  .author-note-title {
-    letter-spacing: .2em;
-    color: var(--color-accent);
-    font-size: 11px;
-  }
-
   @media (max-width: 480px) {
-    .article-body.author-note.is-solo {
+    .article-body.author-note {
       padding-left: 0;
     }
   }
@@ -2842,10 +2854,6 @@
   .ease-\[ease\] {
     --tw-ease: ease;
     transition-timing-function: ease;
-  }
-
-  .not-first\:mt-5:not(:first-child) {
-    margin-top: calc(var(--spacing) * 5);
   }
 
   .group-hover\:scale-\[1\.02\]:is(:where(.group):hover *) {
