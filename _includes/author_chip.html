@@ -1,6 +1,6 @@
 {%- comment -%} 著者表記（RULES 3）。場所の広さで丸め方を変える。
-    wide=true（カード）: 1名「A さん」/ 2名は顔2つ重ね「A さん・B さん」/ 3名以上は先頭2人の顔重ね「A さんほか」
-    wide=false（ヒーロー一覧）: 2名以上は「A さんほか」 {%- endcomment -%}
+    wide=true（カード）: 1名「A」/ 2名は顔2つ重ね「A・B」/ 3名以上は先頭2人の顔重ね「A ほか」
+    wide=false（ヒーロー一覧）: 2名以上は「A ほか」 {%- endcomment -%}
 {%- assign authors = include.post.author_list -%}
 {%- assign first = authors | first -%}
 {%- if first -%}
@@ -9,10 +9,10 @@
     {%- if authors.size == 2 %}
     <span class="chip-name">{%- include author_names.html authors=authors -%}</span>
     {%- else %}
-    <span class="chip-name">{{ first.name }}{% if first.san %} さん{% endif %}ほか</span>
+    <span class="chip-name">{{ first.name }} ほか</span>
     {%- endif -%}
   {%- else -%}
     {%- include author_face.html a=first -%}
-    <span class="chip-name">{{ first.name }}{% if first.san %} さん{% endif %}{% if authors.size > 1 %}ほか{% endif %}</span>
+    <span class="chip-name">{{ first.name }}{% if authors.size > 1 %} ほか{% endif %}</span>
   {%- endif -%}
 {%- endif -%}

@@ -63,7 +63,8 @@ _includes/
   series_card.html … シリーズカード共通部品
   home/          … トップの5節（hero / recent / indexes / shelf / about）+ card / index_list
   author_chip.html / author_face.html … 著者表記（人数で丸める・アバター無しは頭文字の丸）
-  author_names.html … 著者名を「A さん・B さん」と全員ならべる。post_author は台帳キーなので生で表示しない
+  author_names.html … 一覧の著者名を「A・B」と全員ならべる。post_author は台帳キーなので生で表示しない。敬称は付けない
+  author_byline.html … 著者枠の署名「本名 @ID」。ID がプロフィールへのリンク。本名の無い人は ID だけ
   icon_chevron.html … 矢印はこれ一本（Material Icons の chevron をインライン SVG）
   share_links.html … 共有ボタン3つ（X / Facebook / はてブ）。フッタと記事サイドバーで共用
   article/       … 記事ページの部品: rail_author（書いた人）/ recommend（最新号・同じシリーズ・最新記事）
