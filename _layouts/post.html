@@ -70,17 +70,24 @@
         </article>
 
         <div class="article-chrome mx-auto mt-[72px] max-w-article px-6">
-          {%- if page.author_list.size > 0 or page.afterword %}
+          {%- if page.author_list.size > 0 or page.afterword or page.author_note %}
           <div class="rounded-card bg-bg-soft px-8 py-[30px]">
             {%- for a in page.author_list %}
             <div class="article-sign flex items-center gap-[18px] not-first:mt-5">
               {% include author_face.html a=a %}
               <div>
                 <p class="text-[15.5px] font-bold">{% include author_byline.html a=a %}</p>
-                {%- if a.bio %}<p class="text-[15px] leading-[1.9]">{{ a.bio }}</p>{% endif %}
+                {%- if a.bio and page.author_note == nil %}<p class="text-[15px] leading-[1.9]">{{ a.bio }}</p>{% endif %}
               </div>
             </div>
             {%- endfor %}
+            {%- comment -%} 本文から切り出した著者紹介（_plugins/author_note.rb）。あれば台帳の bio より優先 {%- endcomment %}
+            {%- if page.author_note %}
+            <div class="article-body author-note{% if page.author_list.size == 1 %} is-solo{% endif %}">
+              {%- if page.author_note_title or page.author_list.size == 0 %}<p class="author-note-title">{{ page.author_note_title | default: '著者について' }}</p>{% endif %}
+              {{ page.author_note }}
+            </div>
+            {%- endif %}
             {%- comment -%} 任意の frontmatter afterword:（編集部のひとこと）。無ければ出さない {%- endcomment %}
             {%- if page.afterword %}<p class="mt-[26px] text-[15.5px] leading-[1.95] before:mb-2 before:block before:text-[11px] before:tracking-[0.2em] before:text-accent before:content-['編集後記']">{{ page.afterword }}</p>{% endif %}
           </div>

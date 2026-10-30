@@ -567,6 +567,22 @@
   .article-sign > img, .article-sign > .noface { width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; background: var(--color-bg); }
   .article-sign > .noface { font-size: 20px; background: var(--color-tint); }
 
+  /* 本文から切り出した著者紹介（_plugins/author_note.rb）。中身は md 由来なので .article-body の組版に乗せて小さくする */
+  .article-sign + .author-note { margin-top: 20px; }
+  .article-body.author-note { max-width: none; padding: 0; font-size: 15px; line-height: 1.9; }
+  .article-body.author-note.is-solo { padding-left: 70px; }
+  .article-body.author-note ul { padding-left: 1.4em; }
+  .author-note > :last-child, .author-note dd:last-child { margin-bottom: 0; }
+  .article-body.author-note p, .article-body.author-note ul, .article-body.author-note dl { margin-bottom: 12px; }
+  .article-body.author-note dd { margin-bottom: 12px; }
+  .article-body.author-note dt { margin: 0; font-size: inherit; }
+  .article-body.author-note img { max-width: 160px; margin: 8px 0; }
+  /* 連名の節は人名が h3 / h4 で並ぶ */
+  .article-body.author-note :is(h2, h3, h4) { margin: 18px 0 4px; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.6; }
+  .article-body.author-note :is(h2, h3, h4):first-child { margin-top: 0; }
+  .author-note-title { font-size: 11px; letter-spacing: 0.2em; color: var(--color-accent); }
+  @media (max-width: 480px) { .article-body.author-note.is-solo { padding-left: 0; } }
+
   /* ---------- 右サイドバー: 記事の箱の右端に箱と同じ高さの柱を立て、その中で sticky。
      箱が尽きる（＝レコメンドに入る）とサイドバーも一緒に流れて重ならない ---------- */
   .article-rail-col {
