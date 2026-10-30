@@ -1,7 +1,13 @@
 require 'erb'
 require 'pathname'
+require 'yaml'
+require 'date'
 
 class Article
+  AUTHORS = YAML.load_file(File.expand_path('../_data/authors.yml', __dir__))
+  # 個人でない著者には「さん」を付けない（_plugins/home_data.rb と同じ）
+  NO_HONORIFIC_RE = /編集部|編集長|委員会|みなさま|一同|チーム/
+
   attr_reader :path
 
   def initialize(file_path)
@@ -15,15 +21,18 @@ class Article
     @meta_data['title']
   end
 
+  # post_author（台帳キーのカンマ区切り）を「A さん, B さん」の表示名にする
   def author
-    @meta_data['post_author']
+    @meta_data['post_author'].to_s.split(/\s*[,、]\s*/).reject(&:empty?).map do |key|
+      name = ((AUTHORS[key] || {})['name'] || key).tr('　', ' ')
+      name =~ NO_HONORIFIC_RE ? name : "#{name} さん"
+    end.join(', ')
   end
 
   private
 
   def fetch_meta_data!
-    meta_data = File.readlines(@file_path).slice_after { |l| l.chomp == '---' }.to_a[1][0..-2]
-    meta_data.map! { |m| m.chomp.split(': ') }.to_h
+    YAML.safe_load(File.read(@file_path)[/\A---\s*\n(.*?)\n---\s*$/m, 1], permitted_classes: [Date])
   end
 end
 
