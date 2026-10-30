@@ -567,6 +567,24 @@
   .article-sign > img, .article-sign > .noface { width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; background: var(--color-bg); }
   .article-sign > .noface { font-size: 20px; background: var(--color-tint); }
 
+  /* 本文から切り出した著者紹介（_plugins/author_note.rb）。中身は md 由来なので .article-body の組版に乗せて小さくする */
+  .author-note-title { margin: 0 0 18px; font-size: 11px; letter-spacing: 0.2em; color: var(--color-accent); }
+  /* 著者ごとの塊。連名は人の間に罫線を引く */
+  .author-entry + .author-entry, .author-note-shared { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+  .article-sign + .author-note { margin-top: 0; }
+  .article-body:is(.author-note, .author-note-shared) { max-width: none; padding-right: 0; padding-left: 0; font-size: 15px; line-height: 1.9; }
+  .article-body.author-note { padding-left: 70px; }
+  .article-body:is(.author-note, .author-note-shared) ul { padding-left: 1.4em; }
+  :is(.author-note, .author-note-shared) > :last-child, :is(.author-note, .author-note-shared) dd:last-child { margin-bottom: 0; }
+  .article-body:is(.author-note, .author-note-shared) :is(p, ul, dl, dd) { margin-bottom: 12px; }
+  .article-body:is(.author-note, .author-note-shared) > :last-child { margin-bottom: 0; }
+  .article-body:is(.author-note, .author-note-shared) dt { margin: 0; font-size: inherit; }
+  .article-body:is(.author-note, .author-note-shared) img { max-width: 160px; margin: 8px 0; }
+  /* 照合できなかった節は人名が h3 / h4 のまま並ぶ */
+  .article-body:is(.author-note, .author-note-shared) :is(h2, h3, h4) { margin: 18px 0 4px; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.6; }
+  .article-body:is(.author-note, .author-note-shared) :is(h2, h3, h4):first-child { margin-top: 0; }
+  @media (max-width: 480px) { .article-body.author-note { padding-left: 0; } }
+
   /* ---------- 右サイドバー: 記事の箱の右端に箱と同じ高さの柱を立て、その中で sticky。
      箱が尽きる（＝レコメンドに入る）とサイドバーも一緒に流れて重ならない ---------- */
   .article-rail-col {

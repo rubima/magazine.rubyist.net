@@ -1,0 +1,116 @@
+# 本文の「著者について」節をビルド時に切り出し、記事末の著者枠へ移す（Issue #44）。
+# md は無改造のまま、記事ごとの著者紹介が当時の肩書きで残る。
+#
+# 記事（post.data）に足すもの:
+#   author_list[n]["note"] … その人の紹介文。節の人名見出しを台帳と照合して、著者ごとに割り振る
+#   author_note       … 誰にも割り振れなかった残り（「Special Thanx」等。照合できない節は丸ごと）
+#   author_note_title … 定型でない見出し（「筆者について というか 猫について」等）。定型なら nil
+#
+# 長すぎる節はエッセイに近いので本文に残す。Hotlinks の「プロフィール」はゲストの紹介なので対象外。
+
+module Rubima
+  module AuthorNote
+    PLAIN_TITLES = %w[著者について 著者紹介 筆者について 筆者紹介 著者 執筆者 執筆者紹介 著者プロフィール 書いた人 書いた人たち].freeze
+    TITLE_RE = /\A(?:#{PLAIN_TITLES.join("|")})(?:\z|[\s　（(:：]|というか)/
+    HEADING_RE = %r{<h([1-6])\b[^>]*>(.*?)</h\1>}m
+    # 節はここで終わる（見出し以外の境界）。kramdown の脚注は本文の末尾に付き、古い連載は文末にページ送りがある
+    STOP_RE = %r{<div class="footnotes"|<hr\s*/?>|<p>(?:(?!</p>).)*(?:前|次)ページへ}m
+    SKIP_TAGS = %w[index Hotlinks].freeze
+    MAX_CHARS = 1200
+
+    module_function
+
+    def text_of(html)
+      html.gsub(/<[^>]+>/, "").strip
+    end
+
+    # [[開始, 終了, 見出し, 中身], ...] を返す
+    def sections(html)
+      heads = html.to_enum(:scan, HEADING_RE).map { Regexp.last_match }
+      heads.each_with_index.filter_map do |m, i|
+        title = text_of(m[2])
+        next unless title.match?(TITLE_RE)
+
+        following = heads[(i + 1)..]
+        finish = section_end(html, m, following)
+        # 紹介文まで見出しになっている md がある（## 著者について の次の行も ##）。中身が空なら次の見出しも節に含める
+        finish = section_end(html, m, following[1..] || []) if text_of(html[m.end(0)...finish]).empty?
+        [m.begin(0), finish, title, html[m.end(0)...finish].strip]
+      end
+    end
+
+    def section_end(html, heading, following)
+      nxt = following.find { |h| h[1].to_i <= heading[1].to_i }
+      finish = nxt ? nxt.begin(0) : html.size
+      stop = html.index(STOP_RE, heading.end(0))
+      stop && stop < finish ? stop : finish
+    end
+
+    def extract(post)
+      return if (Array(post.data["tags"]) & SKIP_TAGS).any?
+
+      html = post.content.to_s
+      found = sections(html).reject { |_, _, _, inner| text_of(inner).empty? || text_of(inner).size > MAX_CHARS }
+      return if found.empty?
+
+      found.reverse_each { |from, to, _, _| html = html[0...from] + html[to..] }
+      post.content = html
+      post.data["author_note"] = assign(Array(post.data["author_list"]), found.map(&:last).join("\n"))
+      title = found.first[2]
+      post.data["author_note_title"] = PLAIN_TITLES.include?(title) ? nil : title
+    end
+
+    # 紹介文を著者ごとに割り振り、割り振れなかった残りの HTML を返す。
+    # 一人でも照合できない時は割らずに丸ごと返す（誤爆より塊のほうが安全）
+    def assign(authors, note)
+      return note if authors.empty?
+
+      segments = split_by_person(note)
+      owners = match_owners(segments, authors)
+      if owners.size < authors.size
+        return note unless authors.size == 1
+
+        authors.first["note"] = note
+        return nil
+      end
+
+      owners.each { |seg, author| author["note"] = [author["note"], seg[:body]].compact.join("\n") }
+      rest = segments.reject { |seg| owners.key?(seg) }.map { |seg| "#{seg[:head]}#{seg[:body]}" }.join("\n").strip
+      rest.empty? ? nil : rest
+    end
+
+    # 見出し（h2〜h4）で区切る。見出しより前の文章は head なしの塊になる
+    def split_by_person(note)
+      parts = note.split(%r{(?=<h[2-4]\b)})
+      parts.map do |part|
+        head = part[HEADING_RE]
+        { head: head, body: head ? part.sub(head, "").strip : part.strip }
+      end.reject { |seg| seg[:head].nil? && text_of(seg[:body]).empty? }
+    end
+
+    def normalize(text)
+      text.to_s.downcase.gsub(/[\s　@]/, "")
+    end
+
+    # { 節 => 著者 }。見出しに名前か ID が入っていれば照合し、残りが一人同士なら消去法で結ぶ
+    def match_owners(segments, authors)
+      heads = segments.select { |seg| seg[:head] }
+      owners = {}
+      heads.each do |seg|
+        text = normalize(text_of(seg[:head]))
+        owner = (authors - owners.values).find do |a|
+          a.values_at("key", "name", "fullname", "github", "x").compact.any? { |label| text.include?(normalize(label)) }
+        end
+        owners[seg] = owner if owner
+      end
+      left_heads = heads - owners.keys
+      left_authors = authors - owners.values
+      owners[left_heads.first] = left_authors.first if left_heads.size == 1 && left_authors.size == 1 && heads.size == authors.size
+      owners
+    end
+  end
+end
+
+Jekyll::Hooks.register :posts, :post_convert do |post|
+  Rubima::AuthorNote.extract(post)
+end

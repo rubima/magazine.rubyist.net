@@ -78,6 +78,9 @@ _plugins/
                        author_list / volume_num を足す。任意 frontmatter: 号 index の hero_image /
                        hero_caption / special_title、記事の thumbnail_text・afterword（文末の「編集後記」。post.html が読む）
                        （全部無くても動く）
+  author_note.rb     … 本文の「著者について」節をビルド時に切り出し、文末の著者枠へ移す（Issue #44）。md は無改造。
+                       連名は人名見出しを台帳と照合して著者ごとに割り振る（a.note）。一人でも照合できなければ塊のまま。
+                       台帳の bio より優先。長い節と Hotlinks（ゲスト紹介）は本文に残す
   encoding_utf8.rb   … CI（LANG=C）対策。消すと CF ビルドが落ちる
 css/renewal.css  … リニューアルの全スタイル（旧 theme.css 等は未使用のまま残置）
 js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格 + md 自前目次の残骸掃除 + 狭幅 SHARE の出し入れ
