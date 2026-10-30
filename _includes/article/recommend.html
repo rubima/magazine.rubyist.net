@@ -47,7 +47,7 @@
           {%- if shown >= 3 -%}{%- break -%}{%- endif -%}
           {%- if p.id == page.id -%}{%- continue -%}{%- endif -%}
           {%- assign first = p.author_list | first %}
-        <li><a href="{{ base }}{{ p.url }}">{{ p.title }}<span class="m">{% if first %}{{ first.name }}{% if first.san %} さん{% endif %}{% if p.author_list.size > 1 %}ほか{% endif %} · {% endif %}{{ p.published_on | slice: 0, 7 }}</span></a></li>
+        <li><a href="{{ base }}{{ p.url }}">{{ p.title }}<span class="m">{% if first %}{{ first.name }}{% if p.author_list.size > 1 %} ほか{% endif %} ·{% endif %}{{ p.published_on | slice: 0, 7 }}</span></a></li>
           {%- assign shown = shown | plus: 1 -%}
         {%- endfor %}
       </ul>

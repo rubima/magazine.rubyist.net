@@ -1,0 +1,10 @@
+{%- comment -%} 著者枠の署名。本名があれば「本名 @ID」と併記し、ID がプロフィールへのリンクになる。
+    a = author_list の要素。名前と ID が同じ人（ydah 等）は名前そのものをリンクにする。
+    stack=true で ID を次の行へ（サイドバーなど狭い場所用） {%- endcomment -%}
+{%- assign a = include.a -%}
+{%- if a.handle and a.handle == a.display -%}
+<a class="hover:text-accent" href="{{ a.profile_url }}" target="_blank" rel="noopener">{{ a.display }}</a>
+{%- else -%}
+{{ a.display }}
+{%- if a.handle %} <a class="font-normal text-text-sub hover:text-accent{% if include.stack %} block{% endif %}" href="{{ a.profile_url }}" target="_blank" rel="noopener">@{{ a.handle }}</a>{% endif -%}
+{%- endif -%}

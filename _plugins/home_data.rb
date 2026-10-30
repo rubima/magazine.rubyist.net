@@ -5,7 +5,7 @@
 #   published_on … 公開日 "YYYY-MM-DD"（created_on、無ければファイル名の日付）
 #   first_image  … 本文冒頭の画像（/images/ からの相対パス。実在確認済み。無ければ nil）
 #   volume_num   … 所属号 "0065"（articles/NNNN/ 配下の記事だけ）
-#   author_list  … post_author をカンマで割って authors.yml と突き合わせた配列（name / san / initial / icon / github / x / bio）
+#   author_list  … post_author をカンマで割って authors.yml と突き合わせた配列（name / fullname / display / handle / profile_url / initial / icon / github / x / bio）
 #                   icon は yml の icon: か、tools/fetch_avatars.rb が images/authors/ に焼いた顔の実在で決まる
 #
 # site.data.home に足すもの:
@@ -33,8 +33,6 @@ module Rubima
     NUMBERED_TITLE_RE = /\ARubyist Magazine (\d{4}) 号\z/
     # 定型枠（毎号入る）。トップの一覧からは外す（RULES 2）
     BOILERPLATE_TAGS = %w[index ForeWord EditorsNote].freeze
-    # 個人でない著者には「さん」を付けない
-    NO_HONORIFIC_RE = /編集部|編集長|委員会|みなさま|一同|チーム/
     FOUNDED = [2004, 9].freeze
 
     def generate(site)
@@ -116,16 +114,26 @@ module Rubima
           info = {}
         end
         name = (info["name"] || key).tr("　", " ")   # 全角スペースは誌面で間延びするので半角に
+        fullname = info["fullname"]&.tr("　", " ")
         {
-          "name" => name,
-          "san" => !(name =~ NO_HONORIFIC_RE),
-          "initial" => name[0],
+          "name" => name,                     # 一覧に出す名前
+          "fullname" => fullname,             # 著者枠で併記する本名（本人が名乗った人だけ）
+          "display" => fullname || name,      # 著者枠の主役
+          "handle" => info["github"] || info["x"],
+          "profile_url" => profile_url(info),
+          "initial" => (fullname || name)[0],
           "icon" => info["icon"] || local_face(info["github"]) || local_face("x-#{info["x"]}", info["x"]),
           "github" => info["github"],
           "x" => info["x"],
           "bio" => info["bio"],
         }
       end
+    end
+
+    def profile_url(info)
+      return "https://github.com/#{info["github"]}" if info["github"]
+      return "https://x.com/#{info["x"]}" if info["x"]
+      nil
     end
 
     # tools/fetch_avatars.rb が焼いた顔（images/authors/<github>.webp / x-<handle>.webp）が実在すればそれを icon に昇格。
