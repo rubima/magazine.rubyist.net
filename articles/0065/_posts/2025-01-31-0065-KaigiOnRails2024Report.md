@@ -3,7 +3,7 @@ layout: post
 title: Kaigi on Rails 2024 開催レポート
 short_title: Kaigi on Rails 2024 開催レポート
 tags: KaigiOnRails2024Report KaigiOnRails
-post_author: 堀越　優希, 大西　裕太
+post_author: yuki-snow1823, nissyi-gh
 created_on: 2025-01-31
 ---
 {% include base.html %}

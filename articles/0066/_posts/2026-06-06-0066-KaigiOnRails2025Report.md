@@ -3,7 +3,7 @@ layout: post
 title: Kaigi on Rails 2025 開催レポート
 short_title: Kaigi on Rails 2025 開催レポート
 tags: 0066 KaigiOnRails2025Report KaigiOnRails
-post_author: nobu09, mugi, nissyi
+post_author: nobu09, mugitti9, nissyi-gh
 created_on: 2026-06-15
 ---
 {% include base.html %}

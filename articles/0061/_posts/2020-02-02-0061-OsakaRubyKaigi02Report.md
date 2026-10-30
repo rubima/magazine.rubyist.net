@@ -2,7 +2,7 @@
 layout: post
 title: RegionalRubyKaigi レポート (77) 大阪Ruby会議02
 short_title: 大阪Ruby会議02
-post_author: 五島 僚太郎
+post_author: 510_five
 tags: 0061 regionalRubyKaigi
 created_on: 2020-02-02
 ---

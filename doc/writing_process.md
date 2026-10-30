@@ -39,7 +39,7 @@ layout: post
 title: タイトル名
 short_title: 短いタイトル名
 tags: 後述
-post_author: 書いた人（_data/authors.yml のキー。GitHub ユーザー名を推奨）
+post_author: 書いた人（_data/authors.yml のキー。GitHub ユーザー名）
 created_on: リリース予定日
 ---
 {% include base.html %}
@@ -74,8 +74,9 @@ created_on: リリース予定日
   bio: 新潟県長岡市出身のプログラマ。……   # 一言プロフィール。記事ページの「書いた人」欄に出ます（任意）
 ```
 
+- キーは1人1つで、英数字のものにします。GitHubユーザー名を使い、GitHubを使っていない方はXのユーザー名を使ってください。
 - `post_author`には台帳のキーだけを書きます。肩書き・`(@handle)`・「さん」は付けません。
-- 連名の場合は`, `（カンマ）区切りで、一人ずつキーを書きます（例: `post_author: nobu09, mugi, nissyi`）。
-- 日本語名で名乗りたい方はキーを日本語名にして構いません（例: `"鹿野桂一郎"`）。
+- 連名の場合は`, `（カンマ）区切りで、一人ずつキーを書きます（例: `post_author: nobu09, mugitti9, nissyi-gh`）。
+- 誌面に日本語名やハンドルで載せたい方は、キーではなく`name`に書いてください（例: `name: 鹿野桂一郎`）。
 - 顔を出したくない場合は`github`と`x`を書かないでください。名前の頭文字が表示されます。
 - 顔の画像は編集部が`images/authors/`に用意します。執筆者が画像を用意する必要はありません。自前の画像を使いたい場合は`images/authors/`に置いて`icon: /images/authors/ファイル名`を書いてください。

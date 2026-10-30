@@ -3,7 +3,7 @@ layout: post
 title: RejectKaigi 2019 のお知らせ
 short_title: RejectKaigi 2019
 tags: preRubyKaigi2019
-post_author: alitaso346
+post_author: alitaso345
 created_on: 2019/03/29
 updated_on: 2019/04/09
 ---
