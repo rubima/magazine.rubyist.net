@@ -28,6 +28,15 @@ ACCENT = '#b8273f'
 
 FileUtils.mkdir_p(OUT)
 
+AUTHORS = YAML.load_file(File.join(ROOT, '_data', 'authors.yml'))
+
+# post_author（台帳キーのカンマ区切り）を表示名にする。台帳に無ければキーのまま
+def author_names(raw)
+  raw.to_s.split(/\s*[,、]\s*/).reject(&:empty?).map do |key|
+    ((AUTHORS[key] || {})['name'] || key).tr('　', ' ')
+  end.join('・')
+end
+
 def first_image(body)
   body.scan(%r{/images/([^\s\)"'#\?]+)}) do |m|
     cand = m[0]
@@ -61,7 +70,7 @@ posts.each do |path|
   end
 
   title  = fm['title'].to_s
-  author = fm['post_author'].to_s
+  author = author_names(fm['post_author'])
   photo  = first_image(body)
 
   footer = author.empty? ? 'Rubyist Magazine' : "#{author} ・ Rubyist Magazine"
