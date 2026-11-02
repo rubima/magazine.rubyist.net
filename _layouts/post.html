@@ -66,17 +66,19 @@
         </div>
 
         <article class="article-body post-body" id="post-body">
-          {{ content }}
+          {% if page.article_content != nil %}{{ page.article_content }}{% else %}{{ content }}{% endif %}
         </article>
 
         <div class="article-chrome mx-auto mt-[72px] max-w-article px-6">
           {%- if page.author_list.size > 0 or page.afterword or page.author_note %}
           <div class="rounded-card bg-bg-soft px-8 py-[30px]">
+            {%- for anchor in page.author_note_anchors %}<span id="{{ anchor | escape }}"></span>{% endfor %}
             {%- if page.author_list.size > 0 or page.author_note %}
             <p class="author-note-title">{{ page.author_note_title | default: '著者について' }}</p>
             {%- endif %}
             {%- for a in page.author_list %}
             <div class="author-entry">
+              {%- for anchor in a.note_anchors %}<span id="{{ anchor | escape }}"></span>{% endfor %}
               <div class="article-sign flex items-center gap-[18px]">
                 {% include author_face.html a=a %}
                 <div>

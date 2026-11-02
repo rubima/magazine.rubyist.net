@@ -1,0 +1,126 @@
+#!/usr/bin/env ruby
+# リニューアルの退行検査。実記事を一時ビルドして、アンカー・RSS・日付・サムネイル・複数号の開巻を確かめる
+#   bundle exec ruby tools/check_renewal.rb
+# 図版とアイコンの寸法・画像リンクの移動はブラウザでも確認すること
+
+require 'jekyll'
+require 'nokogiri'
+require 'tmpdir'
+require 'fileutils'
+require 'open3'
+require 'uri'
+require 'yaml'
+
+ROOT = File.expand_path('..', __dir__)
+Dir.chdir(ROOT)
+Jekyll.logger.log_level = :error
+
+failures = []
+checks = 0
+check = lambda do |ok, message|
+  checks += 1
+  failures << message unless ok
+end
+
+# レイアウト用の加工より前の HTML を確保して、元からあった id と全文を比較する
+originals = {}
+Jekyll::Hooks.register :posts, :post_convert, priority: :high do |post|
+  originals[post.url] = post.content.dup
+end
+
+Dir.mktmpdir('rubima-renewal-check-') do |dest|
+  site = Jekyll::Site.new(Jekyll.configuration('source' => ROOT, 'destination' => dest, 'quiet' => true))
+  site.process
+
+  document = lambda do |url|
+    path = File.join(dest, URI::DEFAULT_PARSER.unescape(url))
+    path = File.join(path, 'index.html') if url.end_with?('/')
+    Nokogiri::HTML(File.read(path))
+  end
+  link_path = ->(url, href) { URI::DEFAULT_PARSER.unescape(URI.join("https://example.test#{url}", href).path) }
+
+  site.posts.docs.each do |post|
+    next unless post.data['author_note'] || post.data['author_list'].any? { |author| author['note'] }
+
+    original = Nokogiri::HTML.fragment(originals.fetch(post.url))
+    page = document.call(post.url)
+    ids = page.css('[id]').map { |node| node['id'] }
+    original.css('[id]').map { |node| node['id'] }.uniq.each do |id|
+      check.call(ids.include?(id), "#{post.url}: 元の id=#{id} が欠落")
+    end
+    moved_ids = Array(post.data['author_note_anchors']) + post.data['author_list'].flat_map { |a| Array(a['note_anchors']) }
+    moved_ids.each do |id|
+      check.call(page.css('#post-body [id]').none? { |node| node['id'] == id }, "#{post.url}: 紹介が本文にも残っている（#{id}）")
+      check.call(ids.count(id) == 1, "#{post.url}: 移設した id=#{id} が重複")
+    end
+  end
+
+  feed = Nokogiri::XML(File.read(File.join(dest, 'feed-articles.xml')))
+  feed.xpath('//item').each do |item|
+    url = URI::DEFAULT_PARSER.unescape(URI(item.at_xpath('link').text).path)
+    next unless originals.key?(url)
+
+    expected = Nokogiri::HTML.fragment(originals.fetch(url)).text
+    actual = Nokogiri::HTML.fragment(item.at_xpath('description').text).text
+    check.call(actual == expected, "#{url}: 全文 RSS に内容の欠落")
+  end
+
+  site.data['series'].each do |series|
+    url = "/series/#{series['tag']}/"
+    tiles = document.call(url).css('a.tile')
+    posts = Array(site.tags[series['tag']]).sort_by { |post| post.data['published_on'] }.reverse
+    check.call(tiles.map { |tile| link_path.call(url, tile['href']) } == posts.map(&:url), "#{url}: 公開日順になっていない")
+    tiles.zip(posts).each do |tile, post|
+      check.call(tile.at_css('.tile-date').text == post.data['published_on'][0, 7], "#{url}: 公開日の誤表示（#{post.url}）")
+    end
+  end
+
+  site.posts.docs.select { |post| post.data['wip'] }.each do |index|
+    tiles = document.call(index.url).css('a.tile')
+    by_url = site.posts.docs.to_h { |post| [post.url, post] }
+    days = tiles.map do |tile|
+      post = by_url.fetch(link_path.call(index.url, tile['href']))
+      day = post.data['published_on']
+      check.call(tile.at_css('.tile-date').text == "#{day} 公開", "#{index.url}: 公開日の誤表示（#{post.url}）")
+      day
+    end
+    check.call(days == days.sort.reverse, "#{index.url}: 公開日順になっていない")
+  end
+
+  Dir.glob(File.join(dest, '{articles,series}', '**', '*.html')).each do |path|
+    Nokogiri::HTML(File.read(path)).css('.tile-img img, .series-card-img img').each do |img|
+      asset = URI::DEFAULT_PARSER.unescape(img['src'].split(/[?#]/).first)
+      target = File.expand_path(asset, File.dirname(path))
+      check.call(target.match?(/\.(jpe?g|png|gif|webp)\z/i) && File.file?(target), "#{path.delete_prefix(dest)}: 画像でない／存在しないサムネイル #{asset}")
+    end
+  end
+end
+
+# 実リポジトリには原稿を追加せず、複数号の検出・生成・再実行と PR の枝名を検証する
+Dir.mktmpdir('rubima-kaikan-check-') do |root|
+  FileUtils.mkdir_p(File.join(root, 'tools'))
+  script = File.join(root, 'tools', 'kaikan.rb')
+  FileUtils.cp(File.join(ROOT, 'tools', 'kaikan.rb'), script)
+  %w[0067 0068].each do |volume|
+    posts = File.join(root, 'articles', volume, '_posts')
+    FileUtils.mkdir_p(posts)
+    File.write(File.join(posts, '2026-01-01-Report.md'), "---\ntitle: Report\n---\n本文\n")
+  end
+  missing, status = Open3.capture2('ruby', script, '--check')
+  check.call(status.success? && missing.strip == '0067 0068', '開巻: 複数号を検出できない')
+  workflow = YAML.load_file(File.join(ROOT, '.github', 'workflows', 'kaikan.yml'))
+  pr = workflow.fetch('jobs').fetch('kaikan').fetch('steps').find { |step| step['uses'].to_s.start_with?('peter-evans/create-pull-request@') }
+  %w[master renewal].each do |base|
+    branch = pr.fetch('with').fetch('branch').gsub('${{ github.ref_name }}', base)
+               .gsub('${{ steps.kaikan.outputs.missing }}', missing.strip)
+    _, status = Open3.capture2e('git', 'check-ref-format', '--branch', branch)
+    check.call(status.success?, "開巻: 無効な PR ブランチ #{branch}")
+  end
+  _, status = Open3.capture2('ruby', script)
+  check.call(status.success? && Dir.glob(File.join(root, 'articles', '*', '_posts', '*-index.md')).size == 2, '開巻: 2号分の index を生成できない')
+  missing, status = Open3.capture2('ruby', script, '--check')
+  check.call(status.success? && missing.strip.empty?, '開巻: 生成済みの号を再検出している')
+end
+
+abort failures.join("\n") unless failures.empty?
+puts "OK: #{checks} checks（アンカー・RSS・公開日・サムネイル・複数号の開巻）"

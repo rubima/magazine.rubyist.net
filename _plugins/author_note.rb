@@ -2,11 +2,15 @@
 # md は無改造のまま、記事ごとの著者紹介が当時の肩書きで残る。
 #
 # 記事（post.data）に足すもの:
+#   article_content   … 記事レイアウト用の本文（紹介を除いた HTML）。post.content は RSS 用に全文のまま残す
+#   author_note_anchors / author_list[n]["note_anchors"] … 移設した見出しの元の id
 #   author_list[n]["note"] … その人の紹介文。節の人名見出しを台帳と照合して、著者ごとに割り振る
 #   author_note       … 誰にも割り振れなかった残り（「Special Thanx」等。照合できない節は丸ごと）
 #   author_note_title … 定型でない見出し（「筆者について というか 猫について」等）。定型なら nil
 #
 # 長すぎる節はエッセイに近いので本文に残す。Hotlinks の「プロフィール」はゲストの紹介なので対象外。
+
+require 'cgi'
 
 module Rubima
   module AuthorNote
@@ -22,6 +26,14 @@ module Rubima
 
     def text_of(html)
       html.gsub(/<[^>]+>/, "").strip
+    end
+
+    def heading_ids(html)
+      html.to_enum(:scan, HEADING_RE).filter_map do
+        head = Regexp.last_match[0]
+        id = head[/\bid\s*=\s*(["'])(.*?)\1/m, 2]
+        CGI.unescapeHTML(id) if id
+      end
     end
 
     # [[開始, 終了, 見出し, 中身], ...] を返す
@@ -53,8 +65,11 @@ module Rubima
       found = sections(html).reject { |_, _, _, inner| text_of(inner).empty? || text_of(inner).size > MAX_CHARS }
       return if found.empty?
 
+      post.data["author_note_anchors"] = found.flat_map do |from, to, _, _|
+        heading_ids(html[from...to][HEADING_RE])
+      end
       found.reverse_each { |from, to, _, _| html = html[0...from] + html[to..] }
-      post.content = html
+      post.data["article_content"] = html
       post.data["author_note"] = assign(Array(post.data["author_list"]), found.map(&:last).join("\n"))
       title = found.first[2]
       post.data["author_note_title"] = PLAIN_TITLES.include?(title) ? nil : title
@@ -74,7 +89,10 @@ module Rubima
         return nil
       end
 
-      owners.each { |seg, author| author["note"] = [author["note"], seg[:body]].compact.join("\n") }
+      owners.each do |seg, author|
+        author["note_anchors"] = Array(author["note_anchors"]) + heading_ids(seg[:head])
+        author["note"] = [author["note"], seg[:body]].compact.join("\n")
+      end
       rest = segments.reject { |seg| owners.key?(seg) }.map { |seg| "#{seg[:head]}#{seg[:body]}" }.join("\n").strip
       rest.empty? ? nil : rest
     end

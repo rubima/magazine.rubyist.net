@@ -80,7 +80,8 @@ _plugins/
                        （全部無くても動く）
   author_note.rb     … 本文の「著者について」節をビルド時に切り出し、文末の著者枠へ移す（Issue #44）。md は無改造。
                        連名は人名見出しを台帳と照合して著者ごとに割り振る（a.note）。一人でも照合できなければ塊のまま。
-                       台帳の bio より優先。長い節と Hotlinks（ゲスト紹介）は本文に残す
+                       台帳の bio より優先。長い節と Hotlinks（ゲスト紹介）は本文に残す。
+                       article_content だけを加工し、post.content は RSS 用に全文を保持。元の見出し id は移設先に引き継ぐ
   encoding_utf8.rb   … CI（LANG=C）対策。消すと CF ビルドが落ちる
 css/renewal.css  … リニューアルの全スタイル（旧 theme.css 等は未使用のまま残置）
 js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格 + md 自前目次の残骸掃除 + 狭幅 SHARE の出し入れ
@@ -89,6 +90,7 @@ tools/
   generate_ogp.rb  … 仮 OGP 画像生成（ImageMagick + ヒラギノ。macOS ローカルで実行し、
                      images/ogp/ をコミットする運用。--force で全焼き直し）
   kaikan.rb        … 開巻: 記事はあるが index の無い号に WIP index を生成
+  check_renewal.rb … 実記事の一時ビルドでアンカー・RSS・公開日・サムネイル・複数号の開巻を検査（bundle exec ruby tools/check_renewal.rb）
 .github/workflows/
   kaikan.yml       … 開巻の自動 PR（新しい号の最初の記事 push で発火）
 articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（*-index.md）

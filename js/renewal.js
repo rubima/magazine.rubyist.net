@@ -10,6 +10,14 @@ document.addEventListener('DOMContentLoaded', function () {
   var body = document.getElementById('post-body');
   var hero = document.getElementById('post-hero');
 
+  // 文字を伴う見出しの画像だけを話者アイコンにする。画像だけの見出しはスライドや画面写真なので本文の寸法を保つ
+  if (body) {
+    body.querySelectorAll('h2, h3, h4').forEach(function (h) {
+      if (!h.textContent.trim()) return;
+      h.querySelectorAll('img').forEach(function (img) { img.classList.add('heading-icon'); });
+    });
+  }
+
   if (body && hero) {
     var blocks = Array.prototype.slice.call(body.children, 0, 8);
     for (var i = 0; i < blocks.length; i++) {
@@ -19,7 +27,10 @@ document.addEventListener('DOMContentLoaded', function () {
       var small = img && parseInt(img.getAttribute('width'), 10) < 320;
       if (img && (/^H[1-6]$/.test(b.tagName) || small)) continue;
       if (img && img.src.indexOf('title_mark') === -1) {
-        hero.appendChild(img);
+        // 書影などのリンクを保つ。画像以外の内容を含むリンクは本文に残す
+        var link = img.closest('a');
+        if (link && (link.textContent.trim() || link.querySelectorAll('img').length !== 1)) continue;
+        hero.appendChild(link || img);
         hero.classList.add('has-img');
         // alt を添え書きに（ファイル名めいた alt は出さない）
         var alt = (img.getAttribute('alt') || '').trim();
