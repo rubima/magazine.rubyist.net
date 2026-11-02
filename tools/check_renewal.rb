@@ -8,6 +8,7 @@ require 'nokogiri'
 require 'tmpdir'
 require 'fileutils'
 require 'open3'
+require 'time'
 require 'uri'
 require 'yaml'
 
@@ -65,14 +66,35 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     check.call(actual == expected, "#{url}: 全文 RSS に内容の欠落")
   end
 
+  # Liquid 側の並びとは別に、公開日 → ファイル名の日付 → パスの正解を作って比べる
+  newest = site.posts.docs.sort_by { |post| [post.data['published_on'], post.date, post.relative_path] }.reverse
+
   site.data['series'].each do |series|
     url = "/series/#{series['tag']}/"
     tiles = document.call(url).css('a.tile')
-    posts = Array(site.tags[series['tag']]).sort_by { |post| post.data['published_on'] }.reverse
+    posts = newest.select { |post| post.data['tags'].include?(series['tag']) }
     check.call(tiles.map { |tile| link_path.call(url, tile['href']) } == posts.map(&:url), "#{url}: 公開日順になっていない")
     tiles.zip(posts).each do |tile, post|
       check.call(tile.at_css('.tile-date').text == post.data['published_on'][0, 7], "#{url}: 公開日の誤表示（#{post.url}）")
     end
+
+    # 記事末のレコメンドも一覧と同じ順で出す
+    sample = posts.reject { |post| post.data['tags'].include?('index') }.first
+    next unless sample
+
+    column = document.call(sample.url).at_css('.reco-col')
+    next unless column && column.at_css('h4').text == series['title']   # 複数シリーズに属す記事は別の列が出る
+
+    shown = column.css('a').map { |a| link_path.call(sample.url, a['href']) }
+    expected = posts.reject { |post| post == sample || post.data['tags'].include?('index') }.first(3).map(&:url)
+    check.call(shown == expected, "#{sample.url}: レコメンドが一覧と同じ順になっていない")
+  end
+
+  items = feed.xpath('//item')
+  expected_feed = newest.first(20).reject { |post| post.data['tags'].include?('index') }
+  check.call(items.map { |item| URI::DEFAULT_PARSER.unescape(URI(item.at_xpath('link').text).path) } == expected_feed.map(&:url), 'RSS: 公開日の新しい順になっていない')
+  items.zip(expected_feed).each do |item, post|
+    check.call(Time.parse(item.at_xpath('pubDate').text).strftime('%F') == post.data['published_on'], "RSS: 公開日の誤表示（#{post.url}）")
   end
 
   site.posts.docs.select { |post| post.data['wip'] }.each do |index|

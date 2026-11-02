@@ -35,8 +35,7 @@ articles_in_volume:
 {%- unless page.articles_in_volume -%}
 {%- assign vol_prefix = page.id | remove: 'index' -%}
 <div class="article-tiles">
-{%- assign volume_posts = site.posts | sort: "published_on" | reverse -%}
-{%- for p in volume_posts -%}
+{%- for p in site.data.home.posts -%}
 {%- if p.id == page.id -%}{%- continue -%}{%- endif -%}
 {%- unless p.id contains vol_prefix -%}{%- continue -%}{%- endunless -%}
 {%- assign tile_img = p.first_image -%}

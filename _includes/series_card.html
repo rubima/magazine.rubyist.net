@@ -2,7 +2,7 @@
 シリーズカード共通部品。include.s に _data/series.yml の1エントリを渡す。
 そのシリーズの直近8本から最初の写真を探してカードのバナーにする。
 {%- endcomment -%}
-{%- assign sc_posts = site.tags[include.s.tag] | sort: "published_on" | reverse -%}
+{%- assign sc_posts = site.data.home.series_posts[include.s.tag] -%}
 {%- assign sc_img = nil -%}
 {%- for p in sc_posts limit: 8 -%}
 {%- if p.first_image -%}{%- assign sc_img = p.first_image -%}{%- break -%}{%- endif -%}

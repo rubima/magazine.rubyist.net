@@ -9,6 +9,9 @@
 #                   icon は yml の icon: か、tools/fetch_avatars.rb が images/authors/ に焼いた顔の実在で決まる
 #
 # site.data.home に足すもの:
+#   posts    … 全記事の新しい順。一覧・レコメンド・RSS の並びはここから取る
+#                （Liquid の sort は1キーで同日の順が崩れるので、公開日 → ファイル名の日付 → パスの3段で一度だけ数える）
+#   series_posts … シリーズ台帳の tag → そのシリーズの記事（posts と同じ順）
 #   latest   … 最新号（wip でない一番新しい号 index）+ 号内記事 + 代表写真
 #   recent   … 最新記事（号 index・巻頭言・編集後記を除く新しい順）
 #   hotlinks / regional … タグで絞った新しい順
@@ -40,7 +43,8 @@ module Rubima
       site.posts.docs.each { |p| decorate(p) }
       # 「新しい順」は公開日（created_on）で数える。ファイル名の日付は地域会議レポートだと
       # 開催日に寄せてあることが多く、公開順とずれる（例: 0066 ながらRuby会議01 = 2025-09 / 公開 2026-05）
-      posts = @posts = site.posts.docs.sort_by { |p| [p.data["published_on"], p.date] }.reverse
+      # パスまで見ると、同じ日の連載は本編が先頭、続きはページ番号の大きい順に決まる
+      posts = @posts = site.posts.docs.sort_by { |p| [p.data["published_on"], p.date, p.relative_path] }.reverse
 
       by_dir = posts.group_by { |p| p.relative_path[VOLUME_DIR_RE, 1] }
       indexes = posts.select { |p| tags_of(p).include?("index") }
@@ -51,6 +55,8 @@ module Rubima
       articles = posts.reject { |p| (tags_of(p) & BOILERPLATE_TAGS).any? }
 
       site.data["home"] = {
+        "posts" => posts,
+        "series_posts" => series_posts(site, posts),
         "latest" => published.first,
         "recent" => articles.first(8),
         "hotlinks" => articles.select { |p| tags_of(p).include?("Hotlinks") }.first(5),
@@ -64,6 +70,12 @@ module Rubima
     end
 
     private
+
+    def series_posts(site, posts)
+      Array(site.data["series"]).to_h do |series|
+        [series["tag"], posts.select { |p| tags_of(p).include?(series["tag"]) }]
+      end
+    end
 
     def tags_of(post)
       Array(post.data["tags"])
