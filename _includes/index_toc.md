@@ -35,21 +35,16 @@ articles_in_volume:
 {%- unless page.articles_in_volume -%}
 {%- assign vol_prefix = page.id | remove: 'index' -%}
 <div class="article-tiles">
-{%- for p in site.posts -%}
+{%- for p in site.data.home.posts -%}
 {%- if p.id == page.id -%}{%- continue -%}{%- endif -%}
 {%- unless p.id contains vol_prefix -%}{%- continue -%}{%- endunless -%}
-{%- assign tile_img = '' -%}
-{%- assign parts = p.content | split: '/images/' -%}
-{%- for part in parts offset: 1 -%}
-{%- assign cand = part | split: ')' | first | split: '"' | first | split: ' ' | first | split: '#' | first -%}
-{%- unless cand contains 'title_mark' -%}{%- assign tile_img = cand -%}{%- break -%}{%- endunless -%}
-{%- endfor -%}
+{%- assign tile_img = p.first_image -%}
 <a class="tile" href="{{ base }}{{ p.url }}">
-{%- if tile_img != '' -%}
+{%- if tile_img -%}
 <div class="tile-img"><img src="{{ base }}{{ site.baseurl }}/images/{{ tile_img }}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
 {%- endif -%}
 <div class="tile-body">
-<p class="tile-date">{{ p.date | date: "%Y-%m-%d" }} 公開</p>
+<p class="tile-date">{{ p.published_on }} 公開</p>
 <p class="tile-title">{{ p.title }}</p>
 {%- if p.author_list.size > 0 -%}<p class="tile-authors">{%- include author_names.html authors=p.author_list -%}</p>{%- endif -%}
 </div>
@@ -63,12 +58,7 @@ articles_in_volume:
 {%- assign target = site.posts | find: "id", x.id -%}
 {%- if target -%}
 {%- assign tile_title = x.title | default: target.title -%}
-{%- assign tile_img = '' -%}
-{%- assign parts = target.content | split: '/images/' -%}
-{%- for part in parts offset: 1 -%}
-{%- assign cand = part | split: ')' | first | split: '"' | first | split: ' ' | first | split: '#' | first -%}
-{%- unless cand contains 'title_mark' -%}{%- assign tile_img = cand -%}{%- break -%}{%- endunless -%}
-{%- endfor -%}
+{%- assign tile_img = target.first_image -%}
 {%- assign lv = '' -%}{%- assign lvc = '' -%}
 {%- if x.comment contains '難易度：超絶' -%}{%- assign lv = '超絶' -%}{%- assign lvc = 'lv-ultra' -%}
 {%- elsif x.comment contains '難易度：高' -%}{%- assign lv = '高' -%}{%- assign lvc = 'lv-high' -%}
@@ -77,7 +67,7 @@ articles_in_volume:
 {%- endif -%}
 {%- assign comment_clean = x.comment | split: '(難易度' | first | split: '（難易度' | first -%}
 <a class="tile" href="{{ base }}{{ target.url }}">
-{%- if tile_img != '' -%}
+{%- if tile_img -%}
 <div class="tile-img"><img src="{{ base }}{{ site.baseurl }}/images/{{ tile_img }}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
 {%- endif -%}
 <div class="tile-body">

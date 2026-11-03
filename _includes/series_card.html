@@ -2,24 +2,19 @@
 シリーズカード共通部品。include.s に _data/series.yml の1エントリを渡す。
 そのシリーズの直近8本から最初の写真を探してカードのバナーにする。
 {%- endcomment -%}
-{%- assign sc_posts = site.tags[include.s.tag] -%}
-{%- assign sc_img = '' -%}
+{%- assign sc_posts = site.data.home.series_posts[include.s.tag] -%}
+{%- assign sc_img = nil -%}
 {%- for p in sc_posts limit: 8 -%}
-{%- assign parts = p.content | split: '/images/' -%}
-{%- for part in parts offset: 1 -%}
-{%- assign cand = part | split: ')' | first | split: '"' | first | split: ' ' | first | split: '#' | first -%}
-{%- unless cand contains 'title_mark' -%}{%- assign sc_img = cand -%}{%- break -%}{%- endunless -%}
-{%- endfor -%}
-{%- if sc_img != '' -%}{%- break -%}{%- endif -%}
+{%- if p.first_image -%}{%- assign sc_img = p.first_image -%}{%- break -%}{%- endif -%}
 {%- endfor -%}
 {%- assign sc_new = sc_posts | first -%}
 <a class="series-card" href="{{ base }}{{ site.baseurl }}/series/{{ include.s.tag }}/">
-{%- if sc_img != '' -%}
+{%- if sc_img -%}
 <div class="series-card-img"><img src="{{ base }}{{ site.baseurl }}/images/{{ sc_img }}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
 {%- endif -%}
 <div class="series-card-body">
 <p class="series-card-title">{{ include.s.title }}</p>
 <p class="series-card-desc">{{ include.s.description }}</p>
-<p class="series-card-count">{{ sc_posts | size }} 本{% if sc_new %} ・ 最新: {{ sc_new.date | date: "%Y-%m" }}{% endif %}</p>
+<p class="series-card-count">{{ sc_posts | size }} 本{% if sc_new %} ・ 最新: {{ sc_new.published_on | date: "%Y-%m" }}{% endif %}</p>
 </div>
 </a>

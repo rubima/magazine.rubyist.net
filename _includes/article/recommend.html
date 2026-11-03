@@ -5,12 +5,12 @@
 {%- assign col_posts = '' | split: '' -%}
 {%- if include.series -%}
   {%- assign col_title = include.series.title -%}
-  {%- assign col_src = site.tags[include.series.tag] -%}
+  {%- assign col_src = site.data.home.series_posts[include.series.tag] -%}
 {%- elsif page.volume_num -%}
   {%- assign col_title = page.volume_num | append: ' 号の記事' -%}
   {%- comment -%} where は plugin が後付けした volume_num を拾えない（0 件になる）ので where_exp で {%- endcomment -%}
   {%- assign vnum = page.volume_num -%}
-  {%- assign col_src = site.posts | where_exp: "p", "p.volume_num == vnum" -%}
+  {%- assign col_src = site.data.home.posts | where_exp: "p", "p.volume_num == vnum" -%}
 {%- endif -%}
 {%- for p in col_src -%}
   {%- if col_posts.size >= 3 -%}{%- break -%}{%- endif -%}

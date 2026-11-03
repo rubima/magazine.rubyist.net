@@ -80,7 +80,8 @@ _plugins/
                        （全部無くても動く）
   author_note.rb     … 本文の「著者について」節をビルド時に切り出し、文末の著者枠へ移す（Issue #44）。md は無改造。
                        連名は人名見出しを台帳と照合して著者ごとに割り振る（a.note）。一人でも照合できなければ塊のまま。
-                       台帳の bio より優先。長い節と Hotlinks（ゲスト紹介）は本文に残す
+                       台帳の bio より優先。長い節と Hotlinks（ゲスト紹介）は本文に残す。
+                       article_content だけを加工し、post.content は RSS 用に全文を保持。元の見出し id は移設先に引き継ぐ
   encoding_utf8.rb   … CI（LANG=C）対策。消すと CF ビルドが落ちる
 css/renewal.css  … リニューアルの全スタイル（旧 theme.css 等は未使用のまま残置）
 js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格 + md 自前目次の残骸掃除 + 狭幅 SHARE の出し入れ
@@ -89,6 +90,7 @@ tools/
   generate_ogp.rb  … 仮 OGP 画像生成（ImageMagick + ヒラギノ。macOS ローカルで実行し、
                      images/ogp/ をコミットする運用。--force で全焼き直し）
   kaikan.rb        … 開巻: 記事はあるが index の無い号に WIP index を生成
+  check_renewal.rb … 実記事の一時ビルドでアンカー・RSS・公開日・サムネイル・複数号の開巻を検査（bundle exec ruby tools/check_renewal.rb）
 .github/workflows/
   kaikan.yml       … 開巻の自動 PR（新しい号の最初の記事 push で発火）
 articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（*-index.md）
@@ -175,7 +177,8 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 - **「新しい順」は `created_on`（公開日）で数える**。ファイル名の日付は地域会議レポートだと開催日寄りで、
   公開順とずれる（例: 0066 ながらRuby会議01 = ファイル名 2025-09 / 公開 2026-05）。しかも `created_on` は
   20 年ぶん書式が揺れている（Date / `2019/03/26` / `2013年2月24日` / 無し）。`home_data.rb` の
-  `published_on` が吸収済みなので、並べ替えはこれを使う
+  `published_on` が吸収済み。**並べ替えは Liquid でやらず `site.data.home.posts` / `series_posts` を使う**。
+  Liquid の `sort` は1キーで同日の順が保証されず、連載の本編が付録ページの後ろへ沈む（PR #67 で踏んだ）
 - **Liquid の `where` は plugin が後付けした値（`volume_num` 等）を拾えず 0 件を返す**。`where_exp` なら拾える
   （`site.posts | where_exp: "p", "p.volume_num == vnum"`）。エラーにならず黙って空になるので気づきにくい
 - **引数なしの `Date.new` は例外でなく紀元前 4712 年を返す**。読めない日付を rescue 頼みで倒すと、

@@ -21,6 +21,11 @@ permissions:
   contents: write
   pull-requests: write
 
+# 同じベースの保留中 PR を更新する。push が重なっても同じ枝を同時に書き換えない
+concurrency:
+  group: kaikan-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   kaikan:
     runs-on: ubuntu-latest
@@ -40,13 +45,14 @@ jobs:
         if: steps.kaikan.outputs.missing != ''
         uses: peter-evans/create-pull-request@v7
         with:
-          branch: kaikan/${{ steps.kaikan.outputs.missing }}
+          branch: kaikan/${{ github.ref_name }}-wip-indexes
           title: "🚧 開巻: ${{ steps.kaikan.outputs.missing }} 号の WIP index を追加"
           commit-message: "🚧 開巻: ${{ steps.kaikan.outputs.missing }} 号の WIP index を追加"
           body: |
             新しい号の最初の記事が公開されたので、編集中の号ページ（WIP index）を用意しました。
 
-            - マージすると `articles/${{ steps.kaikan.outputs.missing }}/index.html` が「🚧 編集中」の号ページとして公開されます
+            - 対象号: ${{ steps.kaikan.outputs.missing }}
+            - マージすると対象号ごとの `articles/<号数>/index.html` が「🚧 編集中」の号ページとして公開されます
             - 公開済みの記事は自動で目次に並びます（著者の追加作業はありません)
             - 記事が揃ったら、巻頭言と `articles_in_volume`（紹介文・難易度）を書いて `wip: true` を外せば正式リリースです
 

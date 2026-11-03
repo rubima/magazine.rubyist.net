@@ -10,13 +10,12 @@ layout: null
     <pubDate>{{ site.time | date_to_rfc822 }}</pubDate>
     <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
     <generator>Jekyll v{{ jekyll.version }}</generator>
-    {% assign posts = site.posts | sort: "date" | reverse %}
-    {% for post in posts limit:20 %}
+    {% for post in site.data.home.posts limit:20 %}
       {% unless post.tags contains "index" %}
         <item>
           <title>{{ post.title | xml_escape }}</title>
           <description>{{ post.content | xml_escape }}</description>
-          <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+          <pubDate>{{ post.published_on | date_to_rfc822 }}</pubDate>
           <link>{{ post.url | prepend: site.baseurl | prepend: site.url }}</link>
           <guid isPermaLink="true">{{ post.url | prepend: site.baseurl | prepend: site.url }}</guid>
         </item>

@@ -5,7 +5,7 @@
   <body>
     {% include renewal_header.html %}
     <main class="mx-auto max-w-wide pt-8 pb-16 series">
-      {% assign posts = site.tags[page.series.tag] %}
+      {% assign posts = site.data.home.series_posts[page.series.tag] %}
       <header class="series-head">
         <p class="volume-eyebrow">
           {%- case page.series.group -%}
@@ -21,18 +21,13 @@
       </header>
       <div class="article-tiles">
       {%- for p in posts -%}
-        {%- assign tile_img = '' -%}
-        {%- assign parts = p.content | split: '/images/' -%}
-        {%- for part in parts offset: 1 -%}
-          {%- assign cand = part | split: ')' | first | split: '"' | first | split: ' ' | first | split: '#' | first -%}
-          {%- unless cand contains 'title_mark' -%}{%- assign tile_img = cand -%}{%- break -%}{%- endunless -%}
-        {%- endfor -%}
+        {%- assign tile_img = p.first_image -%}
         <a class="tile" href="{{ base }}{{ p.url }}">
-        {%- if tile_img != '' -%}
+        {%- if tile_img -%}
         <div class="tile-img"><img src="{{ base }}{{ site.baseurl }}/images/{{ tile_img }}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
         {%- endif -%}
         <div class="tile-body">
-        <p class="tile-date">{{ p.date | date: "%Y-%m" }}</p>
+        <p class="tile-date">{{ p.published_on | date: "%Y-%m" }}</p>
         <p class="tile-title">{{ p.title }}</p>
         {%- if p.author_list.size > 0 -%}<p class="tile-authors">{%- include author_names.html authors=p.author_list -%}</p>{%- endif -%}
         </div>
