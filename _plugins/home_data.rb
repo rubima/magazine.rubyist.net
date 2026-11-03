@@ -23,7 +23,7 @@
 #
 # 任意の frontmatter（無くても全部フォールバックが効く）:
 #   号 index: hero_image（/images/ からの相対パス）, hero_caption（その写真の添え書き）, special_title（特集号の背表紙の題）
-#   記事:     thumbnail_text（画像なしタイルの短語）
+#   記事:     thumbnail_text（画像なしタイルの短語）, pickup（true で号内の先頭へ。トップの最新号の一覧に効く。写真の順には効かない）
 
 module Rubima
   class HomeData < Jekyll::Generator
@@ -178,8 +178,13 @@ module Rubima
       members = members.reject do |p|
         (tags_of(p) & BOILERPLATE_TAGS).any? || p.relative_path.start_with?("articles/first_step_ruby/")
       end
+      # 編集部が推したい記事（frontmatter に pickup: true）は号内の先頭へ（RULES 2・2026-11-03 ねこさんと合意）。
+      # レポートを後ろへ回す自動の並べ替えはしない——イベントレポートもるびまの大事な柱なので、推す時だけ手で上げる
+      # 写真は pickup と切り離して新しい順のまま選ぶ（映えるのはイベントレポートの写真なので。2026-11-03 taea）
+      photo_order = members
+      members = members.partition { |p| p.data["pickup"] == true }.flatten
 
-      photo_post = members.find { |p| p.data["first_image"] }
+      photo_post = photo_order.find { |p| p.data["first_image"] }
       n = num.to_i
       {
         "key" => dir,
@@ -195,7 +200,7 @@ module Rubima
         "photo_credit" => if idx.data["hero_image"] then idx.data["hero_caption"]
                           elsif photo_post then "#{photo_post.data["title"]} より"
                           end,
-        "slides" => slides_of(idx, members),
+        "slides" => slides_of(idx, photo_order),
         # 装丁（RULES 7）: 地色 = 号数 % 3、節目（創刊号 + 10号毎）は赤、判型 = 号数 % 4
         "bind" => if num.nil? then "wide"
                   elsif n == 1 || (n % 10).zero? then "red"
