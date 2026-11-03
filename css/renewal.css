@@ -1388,6 +1388,92 @@
     font-size: 9.5px;
   }
 
+  .hero-slide {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .9s, visibility .9s;
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .hero-cap > p {
+    line-height: 1.7;
+    display: none;
+  }
+
+  .hero-cap > p.is-active {
+    display: block;
+  }
+
+  .hero-toggle {
+    border: 1px solid var(--color-border);
+    width: 26px;
+    height: 26px;
+    color: var(--color-text-sub);
+    cursor: pointer;
+    background: none;
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    margin-right: 2px;
+    padding: 0;
+    transition: color .2s, border-color .2s;
+    display: inline-flex;
+  }
+
+  .hero-toggle:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .hero-toggle svg {
+    fill: currentColor;
+    width: 12px;
+    height: 12px;
+  }
+
+  .hero-toggle .i-play, .hero-show.is-paused .hero-toggle .i-pause {
+    display: none;
+  }
+
+  .hero-show.is-paused .hero-toggle .i-play {
+    display: block;
+  }
+
+  .hero-dot {
+    background: var(--color-text-sub);
+    opacity: .3;
+    cursor: pointer;
+    border: 0;
+    border-radius: 50%;
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    transition: background .2s, opacity .2s, transform .2s;
+  }
+
+  .hero-dot:hover {
+    opacity: .6;
+  }
+
+  .hero-dot.is-active {
+    background: var(--color-accent);
+    opacity: 1;
+    transform: scale(1.2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide {
+      transition: none;
+    }
+  }
+
   .btn {
     background: var(--color-ruby);
     color: var(--color-on-ruby);
@@ -2223,6 +2309,10 @@
     margin-left: var(--spacing);
   }
 
+  .ml-auto {
+    margin-left: auto;
+  }
+
   .block {
     display: block;
   }
@@ -2280,10 +2370,6 @@
     height: 62px;
   }
 
-  .h-full {
-    height: 100%;
-  }
-
   .w-\[88px\] {
     width: 88px;
   }
@@ -2316,6 +2402,10 @@
     max-width: var(--container-wide);
   }
 
+  .min-w-0 {
+    min-width: 0;
+  }
+
   .shrink-0 {
     flex-shrink: 0;
   }
@@ -2344,6 +2434,10 @@
     align-items: center;
   }
 
+  .items-start {
+    align-items: flex-start;
+  }
+
   .justify-between {
     justify-content: space-between;
   }
@@ -2358,6 +2452,10 @@
 
   .gap-1\.5 {
     gap: calc(var(--spacing) * 1.5);
+  }
+
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
   }
 
   .gap-2\.5 {

@@ -6,6 +6,7 @@
 // 3) 狭幅の SHARE バー: 下へ読み進めている間は沈めて隠し、上へ戻ると浮かべる
 // 4) 配色スイッチ（ヘッダ右端・Issue #7）: ライト / 自動 / ダーク を <html data-theme> と localStorage へ
 // 5) ヘッダのドロップダウン（Issue #3）: 狭幅だけタップで開閉（広い画面は CSS の hover / focus-within）
+// 6) トップのヒーローのスライドショー（Issue #29-1）: 冒頭写真を 6 秒ごとに入れ替え。一時停止・ドット付き
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.getElementById('post-body');
   var hero = document.getElementById('post-hero');
@@ -312,4 +313,62 @@ document.addEventListener('DOMContentLoaded', function () {
   if (mq.addEventListener) mq.addEventListener('change', closeAll);
   else if (mq.addListener) mq.addListener(closeAll);   // Safari 13 以前
   closeAll();
+})();
+
+// 6) トップのヒーローのスライドショー（Issue #29-1）
+//    号内記事の冒頭写真（hero_image があれば表紙を 1 枚目）を 6 秒ごとにふわっと入れ替える。
+//    5 秒を超えて勝手に動くものには止める手段が要る（WCAG 2.2.2）ので一時停止ボタンを付け、
+//    マウスを乗せている間・キーボードで中に居る間・タブが裏にある間も止める。
+//    OS の「視差効果を減らす」の人には最初から止めて出す（再生ボタンで回せる）
+(function () {
+  var show = document.querySelector('.hero-show');
+  if (!show) return;
+  var slides = show.querySelectorAll('.hero-slide');
+  var controls = show.querySelector('.hero-controls');
+  if (slides.length < 2 || !controls) return;
+  var caps = show.querySelectorAll('.hero-cap > p');
+  var dots = show.querySelectorAll('.hero-dot');
+  var toggle = show.querySelector('.hero-toggle');
+  var INTERVAL = 6000;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = 0, timer = null, userPaused = reduce, hovering = false;
+
+  function go(n) {
+    [slides, caps, dots].forEach(function (list) {
+      if (list[cur]) list[cur].classList.remove('is-active');
+      if (list[n]) list[n].classList.add('is-active');
+    });
+    slides[cur].setAttribute('tabindex', '-1');
+    slides[cur].setAttribute('aria-hidden', 'true');
+    slides[n].removeAttribute('tabindex');
+    slides[n].removeAttribute('aria-hidden');
+    dots[cur].removeAttribute('aria-current');
+    dots[n].setAttribute('aria-current', 'true');
+    cur = n;
+  }
+
+  function sync() {
+    clearInterval(timer);
+    timer = null;
+    if (!userPaused && !hovering && !document.hidden) {
+      timer = setInterval(function () { go((cur + 1) % slides.length); }, INTERVAL);
+    }
+    show.classList.toggle('is-paused', userPaused);
+    toggle.setAttribute('aria-label', userPaused ? '再生' : '一時停止');
+  }
+
+  toggle.addEventListener('click', function () { userPaused = !userPaused; sync(); });
+  Array.prototype.forEach.call(dots, function (dot, n) {
+    dot.addEventListener('click', function () { go(n); sync(); });   // 選んだ 1 枚から数え直す
+  });
+  var fig = show.querySelector('figure');
+  fig.addEventListener('mouseenter', function () { hovering = true; sync(); });
+  fig.addEventListener('mouseleave', function () { hovering = false; sync(); });
+  // キーボードで写真のリンクに居る間だけ止める（再生ボタンを押した直後にフォーカスで止まらないように、操作部は除く）
+  fig.addEventListener('focusin', function () { hovering = true; sync(); });
+  fig.addEventListener('focusout', function () { hovering = false; sync(); });
+  document.addEventListener('visibilitychange', sync);
+
+  controls.hidden = false;
+  sync();
 })();
