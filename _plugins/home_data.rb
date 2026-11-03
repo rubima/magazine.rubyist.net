@@ -207,17 +207,18 @@ module Rubima
 
     # トップのヒーローのスライドショー（Issue #29-1・2026-11-03 ねこさんと合意）。
     # 号内記事の冒頭画像を最大 SLIDE_MAX 枚。hero_image（＝この号の表紙）があれば 1 枚目に固定して、
-    # 残りを後ろで回す。表紙は号へ、ほかは記事へリンクする。静止 1 枚で出す場所（号の一覧など）は photo を使う
+    # 残りを後ろで回す。リンク先はどの写真も号（Magazine ページ）——記事へは号の目次から辿る（2026-11-03 taea）。
+    # 静止 1 枚で出す場所（号の一覧など）は photo を使う
     SLIDE_MAX = 5
     def slides_of(idx, members)
       slides = []
       if (cover = idx.data["hero_image"])
-        slides << { "image" => cover, "url" => idx.url, "caption" => idx.data["hero_caption"] }
+        slides << { "image" => cover, "caption" => idx.data["hero_caption"] }
       end
       members.each do |p|
         img = p.data["first_image"]
         next if img.nil? || slides.any? { |s| s["image"] == img }
-        slides << { "image" => img, "url" => p.url, "caption" => "#{p.data["title"]} より" }
+        slides << { "image" => img, "caption" => "#{p.data["title"]} より" }
       end
       slides.first(SLIDE_MAX)
     end
