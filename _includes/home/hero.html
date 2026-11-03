@@ -1,5 +1,6 @@
 {%- comment -%} 1. 最新号。号内記事は巻頭言・First Step Ruby・編集後記を抜いた新しい順 6 件（RULES 2）。
-    写真は号内記事の冒頭画像から自動、号 index の hero_image: で上書き（RULES 1） {%- endcomment -%}
+    写真は号内記事の冒頭画像を最大 5 枚のスライドショー。号 index の hero_image:（＝号の表紙）があれば 1 枚目に固定（RULES 1）。
+    JS が無い・1 枚だけ・「視差効果を減らす」の人には 1 枚目だけが静かに出る。動きは js/renewal.js の 6) {%- endcomment -%}
 {%- assign latest = site.data.home.latest -%}
 <div class="bg-bg-soft pt-16 pb-[78px] narrow:pt-10 narrow:pb-14" id="latest">
   <section class="home-wrap">
@@ -14,10 +15,29 @@
         </ul>
         <a class="btn" href="{{ base }}{{ latest.url }}">{% if latest.num %}{{ latest.num }} 号{% else %}この号{% endif %}を読む{% include icon_chevron.html %}</a>
       </div>
-      {%- if latest.photo %}
-      <div>
-        <figure class="aspect-[4/3] overflow-hidden rounded-card"><a class="group block h-full" href="{{ base }}{{ latest.url }}"><img class="size-full object-cover transition-transform duration-[350ms] ease-[ease] group-hover:scale-[1.02]" src="{{ base }}{{ site.baseurl }}/images/{{ latest.photo }}" alt=""></a></figure>
-        {%- if latest.photo_credit %}<p class="mt-2.5 text-right text-[11px] text-text-sub">{{ latest.photo_credit }}</p>{% endif %}
+      {%- assign slides = latest.slides -%}
+      {%- if slides.size > 0 %}
+      <div class="hero-show" role="region" aria-roledescription="carousel" aria-label="{% if latest.num %}{{ latest.num }} 号{% else %}この号{% endif %}の写真">
+        <figure class="relative aspect-[4/3] overflow-hidden rounded-card">
+        {%- for s in slides %}
+          <a class="hero-slide group{% if forloop.first %} is-active{% endif %}" href="{{ base }}{{ s.url }}"{% unless forloop.first %} tabindex="-1" aria-hidden="true"{% endunless %}><img class="size-full object-cover transition-transform duration-[350ms] ease-[ease] group-hover:scale-[1.02]" src="{{ base }}{{ site.baseurl }}/images/{{ s.image }}" alt="{{ s.caption | remove: ' より' | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async"></a>
+        {%- endfor %}
+        </figure>
+        <div class="mt-2.5 flex items-start justify-between gap-4">
+          {%- if slides.size > 1 %}
+          <div class="hero-controls flex shrink-0 items-center gap-2" hidden>
+            <button class="hero-toggle" type="button" aria-label="一時停止"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            {%- for s in slides %}
+            <button class="hero-dot{% if forloop.first %} is-active{% endif %}" type="button" aria-label="{{ forloop.index }} 枚目"{% if forloop.first %} aria-current="true"{% endif %}></button>
+            {%- endfor %}
+          </div>
+          {%- endif %}
+          <div class="hero-cap ml-auto min-w-0 text-right text-[11px] text-text-sub">
+          {%- for s in slides %}
+            <p{% if forloop.first %} class="is-active"{% endif %}>{{ s.caption }}</p>
+          {%- endfor %}
+          </div>
+        </div>
       </div>
       {%- endif %}
     </div>

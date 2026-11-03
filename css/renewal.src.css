@@ -823,6 +823,56 @@
   .hc-author img { background: var(--color-bg); }
   .hc-author .noface { font-size: 9.5px; }
 
+  /* ヒーローのスライドショー（Issue #29-1）。どの 1 枚が出ているかは JS が is-active を付け替えるので class。
+     重ねた写真をふわっと入れ替えるだけで、横へは流さない。「視差効果を減らす」の人は切り替えも一瞬に */
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.9s ease, visibility 0.9s ease;
+  }
+  .hero-slide.is-active { opacity: 1; visibility: visible; }
+  .hero-cap > p { display: none; line-height: 1.7; }
+  .hero-cap > p.is-active { display: block; }
+  .hero-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin-right: 2px;
+    border-radius: 50%;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text-sub);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .hero-toggle:hover { color: var(--color-accent); border-color: var(--color-accent); }
+  .hero-toggle svg { width: 12px; height: 12px; fill: currentColor; }
+  .hero-toggle .i-play,
+  .hero-show.is-paused .hero-toggle .i-pause { display: none; }
+  .hero-show.is-paused .hero-toggle .i-play { display: block; }
+  .hero-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-text-sub);
+    opacity: 0.3;
+    cursor: pointer;
+    transition: background 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+  }
+  .hero-dot:hover { opacity: 0.6; }
+  .hero-dot.is-active { background: var(--color-accent); opacity: 1; transform: scale(1.2); }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide { transition: none; }
+  }
+
   .btn {
     display: inline-flex;
     align-items: center;
