@@ -3,7 +3,7 @@ layout: post
 title: RegionalRubyKaigi レポート (89) 大阪 Ruby 会議 04
 short_title: RegionalRubyKaigi レポート (89) 大阪 Ruby 会議 04
 post_author: ydah
-tags: OsakaRubyKaigi04Report regionalRubyKaigi
+tags: "0065 OsakaRubyKaigi04Report regionalRubyKaigi"
 created_on: 2025-01-22
 ---
 {% include base.html %}

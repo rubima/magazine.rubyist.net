@@ -2,7 +2,7 @@
 layout: post
 title: Rails Girls Sendai 1st 開催レポート
 short_title: Rails Girls Sendai 1st 開催レポート
-tags: 0058 RailsGirlsReport
+tags: "0059 RailsGirlsReport"
 post_author: okuramasafumi
 created_on: 2019-01-27
 ---

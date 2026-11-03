@@ -2,7 +2,7 @@
 layout: post
 title: RegionalRubyKaigi レポート (86) 福岡 Rubyist 会議 04
 short_title: RegionalRubyKaigi レポート (86) 福岡 Rubyist 会議 04
-tags: regionalRubyKaigi
+tags: "0065 regionalRubyKaigi"
 post_author: nagachika
 created_on: 2024-12-08
 ---

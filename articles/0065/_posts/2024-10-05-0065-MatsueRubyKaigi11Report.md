@@ -2,7 +2,7 @@
 layout: post
 title: RegionalRubyKaigi レポート (85) 松江 Ruby 会議 11
 short_title: RegionalRubyKaigi レポート (85) 松江 Ruby 会議 11
-tags: MatsueRubyKaigi11Report regionalRubyKaigi
+tags: "0065 MatsueRubyKaigi11Report regionalRubyKaigi"
 post_author: sada, nishidayuya, teeta32, telegib, 藤井 貴
 created_on: 2024-11-22
 ---

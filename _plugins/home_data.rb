@@ -85,7 +85,14 @@ module Rubima
       post.data["first_image"] = first_image(post)
       post.data["published_on"] = published_on(post)
       dir = post.relative_path[VOLUME_DIR_RE, 1]
-      post.data["volume_num"] = dir if dir =~ /\A\d{4}\z/
+      if dir =~ /\A\d{4}\z/
+        post.data["volume_num"] = dir
+        # 号数タグの抜け・取り違えに気づく合図（Issue #47）。囲まない `tags: 0067` は YAML が 8 進数の
+        # 整数に読み、Jekyll が捨てて tags が空になる。表示は壊れないので、警告しないと誰も気づかない
+        unless tags_of(post).include?(dir)
+          Jekyll.logger.warn "Tags:", "号数タグ \"#{dir}\" がありません（#{post.relative_path}）。tags: \"#{dir} 種別\" のように \" で囲んでください"
+        end
+      end
       post.data["author_list"] = author_list(post.data["post_author"], post)
     end
 

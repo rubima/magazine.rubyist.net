@@ -2,7 +2,7 @@
 layout: post
 title: RedAmber のドキュメントを整備する際に見つけた YARD の tips
 short_title: Yard tips with RedAmber
-tags: 0063
+tags: "0063"
 post_author: heronshoes
 created_on: 2023-06-23
 ---

@@ -2,7 +2,7 @@
 layout: post
 title: Yokohama.rbの紹介と第100回レポート
 short_title: Yokohama.rb第100回
-tags: 0060
+tags: "0060"
 post_author: publichtml 
 created_on: 2019-08-18
 ---
