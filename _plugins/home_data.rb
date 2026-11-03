@@ -23,7 +23,7 @@
 #
 # 任意の frontmatter（無くても全部フォールバックが効く）:
 #   号 index: hero_image（/images/ からの相対パス）, hero_caption（その写真の添え書き）, special_title（特集号の背表紙の題）
-#   記事:     thumbnail_text（画像なしタイルの短語）
+#   記事:     thumbnail_text（画像なしタイルの短語）, pickup（true で号内の先頭へ。トップの最新号の一覧・写真の順に効く）
 
 module Rubima
   class HomeData < Jekyll::Generator
@@ -178,6 +178,9 @@ module Rubima
       members = members.reject do |p|
         (tags_of(p) & BOILERPLATE_TAGS).any? || p.relative_path.start_with?("articles/first_step_ruby/")
       end
+      # 編集部が推したい記事（frontmatter に pickup: true）は号内の先頭へ（RULES 2・2026-11-03 ねこさんと合意）。
+      # レポートを後ろへ回す自動の並べ替えはしない——イベントレポートもるびまの大事な柱なので、推す時だけ手で上げる
+      members = members.partition { |p| p.data["pickup"] == true }.flatten
 
       photo_post = members.find { |p| p.data["first_image"] }
       n = num.to_i
