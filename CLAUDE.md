@@ -83,6 +83,8 @@ _plugins/
                        台帳の bio より優先。長い節と Hotlinks（ゲスト紹介）は本文に残す。
                        article_content だけを加工し、post.content は RSS 用に全文を保持。元の見出し id は移設先に引き継ぐ
   encoding_utf8.rb   … CI（LANG=C）対策。消すと CF ビルドが落ちる
+  staging_noindex.rb … CF のビルド（環境変数 WORKERS_CI）の時だけ全ページ noindex + _headers の X-Robots-Tag +
+                       robots.txt を出す。本家・ローカルでは何もしない（手元で試すなら RUBIMA_STAGING=1）
 css/renewal.css  … リニューアルの全スタイル（旧 theme.css 等は未使用のまま残置）
 js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格 + md 自前目次の残骸掃除 + 狭幅 SHARE の出し入れ
                    + トップの本棚（スクロール・ポップ）+ ヘッダ右端の配色スイッチ（Issue #7）

@@ -5,7 +5,7 @@
   <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description | strip_newlines | truncate: 160 }}{% endif %}">
   <meta property="og:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}">
   <meta property="og:site_name" content="{{ site.title }}">
-  {% if page.wip %}<meta name="robots" content="noindex">
+  {% if page.wip or site.staging %}<meta name="robots" content="noindex">
   {% endif %}<meta property="og:type" content="{% if page.id %}article{% else %}website{% endif %}">
   {% if page.id %}{% assign ogp_slug = page.id | remove_first: '/' | replace: '/', '-' %}<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/images/ogp/{{ ogp_slug }}.jpg">
   <meta name="twitter:card" content="summary_large_image">
