@@ -2,6 +2,7 @@
 layout: post
 title: Red Dot Ruby Conference 2024 参加レポート
 short_title: Red Dot Ruby Conference 2024
+tags: "0066"
 post_author: ericgpks
 created_on: 2026-09-21
 ---

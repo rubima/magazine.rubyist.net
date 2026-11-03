@@ -3,7 +3,7 @@
 layout: post
 title: 書籍紹介『シンプリシティ―持続可能かつ人間的で効果的なソフトウェア開発』
 short_title: 書籍紹介『シンプリシティ―持続可能かつ人間的で効果的なソフトウェア開発』
-tags: 0066
+tags: "0066"
 post_author: snoozer05
 created_on: 2026-05-29
 ---
