@@ -82,7 +82,10 @@ _plugins/
                        連名は人名見出しを台帳と照合して著者ごとに割り振る（a.note）。一人でも照合できなければ塊のまま。
                        台帳の bio より優先。長い節と Hotlinks（ゲスト紹介）は本文に残す。
                        article_content だけを加工し、post.content は RSS 用に全文を保持。元の見出し id は移設先に引き継ぐ
-  difficulty.rb      … 号の目次（本文の節 / articles_in_volume）から過去の難易度を引き、その号の記事に difficulty を配る（Issue #36）。
+  volume_index.rb    … 号の目次（本文の節 / articles_in_volume）から「この号の記事と目次の紹介」を引く部品。difficulty / summary が使う
+  summary.rb         … 記事の説明文 summary を決める（Issue #47-3）。目次の一言紹介 → 本文の冒頭の地の文 → 無し（head がサイトの説明に倒す）。
+                       新しく文は作らない・frontmatter の欄も足さない。meta description / og:description と WIP 号の目次タイルが使う
+  difficulty.rb      … 号の目次から過去の難易度を引き、その号の記事に difficulty を配る（Issue #36）。
                        記事ページの「掲載」の並びに出る。常設記事（FirstStepRuby）には配らない。難易度は 0066 号から廃止
   published_on.rb    … 記事の公開日（published_on）を一か所で決める（Issue #47-6）。0067 号からは git のマージ日
                        （HEAD の first-parent でファイルが足された日）、0066 号までは created_on、取れなければファイル名の日付。

@@ -31,6 +31,7 @@ articles_in_volume:
 【WIP 号の自動収集】articles_in_volume が無い（= wip の）号では、
 同じ号ディレクトリ配下の公開済み記事を新しい順に自動で並べる。
 著者は記事を push するだけでよく、目次のキュレーションは Ship 時に編集部が行う。
+紹介文は _plugins/summary.rb が本文の冒頭から切り出したもの（Issue #47-3）。
 {% endcomment %}
 {%- unless page.articles_in_volume -%}
 {%- assign vol_prefix = page.id | remove: 'index' -%}
@@ -47,6 +48,7 @@ articles_in_volume:
 <p class="tile-date">{{ p.published_on }} 公開</p>
 <p class="tile-title">{{ p.title }}</p>
 {%- if p.author_list.size > 0 -%}<p class="tile-authors">{%- include author_names.html authors=p.author_list -%}</p>{%- endif -%}
+{%- if p.summary -%}<p class="tile-comment">{{ p.summary | escape }}</p>{%- endif -%}
 </div>
 </a>
 {%- endfor -%}
