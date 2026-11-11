@@ -7,7 +7,7 @@ articles_in_volume:
 - id: /articles/9999/9999-Liquid-on-Jekyll
   title: Liquid タグを使ってみた
   authors: liquid さん
-  comment: るびまで Jekyll の Liquid タグを勉強する記事です。(難易度：例)
+  comment: るびまで Jekyll の Liquid タグを勉強する記事です。
 - url: https://www.example.com
   title: 例示用のサイト
   comment: 目次に例示用のサイトを含める例です。
@@ -26,7 +26,7 @@ articles_in_volume:
 
 【リニューアル試作】出力をリストからタイルグリッドに変更。
 - 記事本文の最初の画像をタイルのサムネイルに使う（title_mark.gif は除外）
-- comment 中の「(難易度：低)」等はバッジ化して本文からは取り除く
+- comment 中の「(難易度：低)」等はバッジ化して本文からは取り除く（難易度は 0065 号まで。0066 号から廃止・Issue #36）
 
 【WIP 号の自動収集】articles_in_volume が無い（= wip の）号では、
 同じ号ディレクトリ配下の公開済み記事を新しい順に自動で並べる。
