@@ -4,7 +4,7 @@ title: RegionalRubyKaigi レポート (84) 松江 Ruby 会議 10
 short_title: RegionalRubyKaigi レポート (84) 松江 Ruby 会議 10
 tags: 0063 MatsueRubyKaigi10Report regionalRubyKaigi
 post_author: sada, nishidayuya, yhara, hnozaka, 田中 健, teeta32
-created_on: 2023-11-15
+created_on: 2023-11-17
 ---
 {% include base.html %}
 

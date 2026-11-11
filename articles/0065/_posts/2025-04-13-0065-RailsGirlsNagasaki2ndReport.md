@@ -4,7 +4,7 @@ title: Rails Girls Nagasaki 2nd 開催レポート
 short_title: Rails Girls Nagasaki 2nd レポート
 tags: 0065 RailsGirlsReport
 post_author: siroemk
-created_on: 2025-04-13
+created_on: 2025-04-26
 ---
 {% include base.html %}
 

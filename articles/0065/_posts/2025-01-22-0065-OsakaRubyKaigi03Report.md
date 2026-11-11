@@ -4,7 +4,7 @@ title: RegionalRubyKaigi レポート (88) 大阪 Ruby 会議 03
 short_title: RegionalRubyKaigi レポート (88) 大阪 Ruby 会議 03
 post_author: ydah
 tags: "0065 OsakaRubyKaigi03Report regionalRubyKaigi"
-created_on: 2025-01-22
+created_on: 2025-02-15
 ---
 {% include base.html %}
 

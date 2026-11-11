@@ -4,7 +4,7 @@ title: 日報が面倒なので、RubyとGoogle Geminiを使って生成する�
 short_title: Generating Report Tool With Ruby and Gemini
 tags: "0065"
 post_author: BlazingRockStorm
-created_on: 2024-10-21
+created_on: 2025-02-15
 ---
 {% include base.html %}
 

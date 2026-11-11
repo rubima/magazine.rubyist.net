@@ -4,7 +4,7 @@ title: Rails Girls Kagoshima 2nd 開催レポート
 short_title: Rails Girls Kagoshima 2nd
 tags: 0063 RailsGirlsReport
 post_author: hayapi_ppb
-created_on: 2023-09-15
+created_on: 2023-10-17
 ---
 {% include base.html %}
 

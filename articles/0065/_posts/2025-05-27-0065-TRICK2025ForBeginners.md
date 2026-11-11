@@ -4,7 +4,7 @@ title: あなたもできる「超絶技巧 Ruby 意味不明コーディング�
 short_title: あなたもできる TRICK
 tags: "0065"
 post_author: betachelsea
-created_on: 2025-05-27
+created_on: 2025-07-14
 ---
 {% include base.html %}
 

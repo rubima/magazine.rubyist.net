@@ -4,7 +4,7 @@ title: RubyKaigi 2024 のトーク "Adding Security to Microcontroller Ruby" の
 short_title: Adding Security to Microcontroller Ruby Ja
 tags: "0064"
 post_author: sylph01
-created_on: 2024-05-25
+created_on: 2024-05-30
 ---
 
 {% include base.html %}

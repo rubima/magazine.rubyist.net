@@ -4,7 +4,7 @@ title: Kaigi on Rails 2024 開催レポート
 short_title: Kaigi on Rails 2024 開催レポート
 tags: "0065 KaigiOnRails2024Report KaigiOnRails"
 post_author: yuki-snow1823, nissyi-gh
-created_on: 2025-01-31
+created_on: 2025-03-23
 ---
 {% include base.html %}
 

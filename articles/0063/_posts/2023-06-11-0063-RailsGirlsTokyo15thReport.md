@@ -4,7 +4,7 @@ title: Rails Girls Tokyo 15th 開催レポート
 short_title: Rails Girls Tokyo 15th
 tags: 0063 RailsGirlsReport
 post_author: ericgpks
-created_on: 2023-06-11
+created_on: 2023-06-21
 ---
 {% include base.html %}
 

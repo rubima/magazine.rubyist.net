@@ -4,7 +4,7 @@ title: RubyKaigi 2025 スピーカーからのメッセージ
 short_title: RubyKaigi 2025 スピーカーからのメッセージ
 tags: "0065"
 post_author: rubima
-created_on: 2025-03-23
+created_on: 2025-03-29
 ---
 {% include base.html %}
 

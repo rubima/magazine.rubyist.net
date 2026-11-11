@@ -4,7 +4,7 @@ title: RedAmber のドキュメントを整備する際に見つけた YARD の 
 short_title: Yard tips with RedAmber
 tags: "0063"
 post_author: heronshoes
-created_on: 2023-06-23
+created_on: 2023-10-31
 ---
 {% include base.html %}
 
