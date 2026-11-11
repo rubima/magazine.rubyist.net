@@ -82,6 +82,8 @@ _plugins/
                        連名は人名見出しを台帳と照合して著者ごとに割り振る（a.note）。一人でも照合できなければ塊のまま。
                        台帳の bio より優先。長い節と Hotlinks（ゲスト紹介）は本文に残す。
                        article_content だけを加工し、post.content は RSS 用に全文を保持。元の見出し id は移設先に引き継ぐ
+  difficulty.rb      … 号の目次（本文の節 / articles_in_volume）から過去の難易度を引き、その号の記事に difficulty を配る（Issue #36）。
+                       記事ページの「掲載」の並びに出る。常設記事（FirstStepRuby）には配らない。難易度は 0066 号から廃止
   encoding_utf8.rb   … CI（LANG=C）対策。消すと CF ビルドが落ちる
   staging_noindex.rb … CF のビルド（環境変数 WORKERS_CI）の時だけ全ページ noindex + _headers の X-Robots-Tag +
                        robots.txt を出す。本家・ローカルでは何もしない（手元で試すなら RUBIMA_STAGING=1）
