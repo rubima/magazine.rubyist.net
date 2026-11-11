@@ -2,7 +2,7 @@
 # 既存の frontmatter・ファイル配置・本文だけから機械で引く。新しい台帳は作らない。
 #
 # 記事（post.data）に足すもの:
-#   published_on … 公開日 "YYYY-MM-DD"（created_on、無ければファイル名の日付）
+#   published_on … 公開日 "YYYY-MM-DD"（_plugins/published_on.rb が決める。0067 号から git のマージ日、それより前は created_on）
 #   first_image  … 本文冒頭の画像（/images/ からの相対パス。実在確認済み。無ければ nil）
 #   volume_num   … 所属号 "0065"（articles/NNNN/ 配下の記事だけ）
 #   author_list  … post_author をカンマで割って authors.yml と突き合わせた配列（name / fullname / display / handle / profile_url / initial / icon / github / x / bio）
@@ -83,7 +83,7 @@ module Rubima
 
     def decorate(post)
       post.data["first_image"] = first_image(post)
-      post.data["published_on"] = published_on(post)
+      post.data["published_on"] ||= published_on(post) # 本体は _plugins/published_on.rb（post_read で決まる）
       dir = post.relative_path[VOLUME_DIR_RE, 1]
       if dir =~ /\A\d{4}\z/
         post.data["volume_num"] = dir
@@ -96,16 +96,9 @@ module Rubima
       post.data["author_list"] = author_list(post.data["post_author"], post)
     end
 
-    # created_on は 20 年ぶんの揺れがある（Date / 文字列 / 無し）。読めなければファイル名の日付に倒す
+    # 保険（published_on.rb が先に決めているので普段は通らない）
     def published_on(post)
-      raw = post.data["created_on"]
-      day = if raw.respond_to?(:strftime)
-              raw
-            else
-              ymd = raw.to_s.scan(/\d+/).first(3).map(&:to_i)   # "2013年2月24日" "2013/02/24"
-              ymd.size == 3 ? (Date.new(*ymd) rescue nil) : nil   # 引数なしの Date.new は紀元前を返すので数を確かめる
-            end
-      (day || post.date).strftime("%Y-%m-%d")
+      (Rubima::PublishedOn.parse_created_on(post.data["created_on"]) || post.date).strftime("%Y-%m-%d")
     end
 
     # 本文の最初の画像。リンク切れを掴まないよう実在を確かめる

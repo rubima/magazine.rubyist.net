@@ -4,6 +4,8 @@ require 'date'
 class Checker
   # post_author や created_on を求め始めた号
   NEW_HEADER_SINCE = 59
+  # この号からは公開日を git のマージ日から引くので created_on を求めない（_plugins/published_on.rb）
+  GIT_PUBLISHED_SINCE = 67
 
   # 号数なしのファイル名で公開済みの記事。名前を変えると URL が変わるので、この 3 本だけ見逃す
   LEGACY_FILENAMES = %w[
@@ -86,7 +88,7 @@ class Checker
     end
   end
 
-  # 59 号以降の記事に post_author / created_on があるかを見る（目次と編集後記は除く）
+  # 59 号以降の記事に post_author / created_on があるかを見る（目次と編集後記は除く。created_on は 0066 号まで）
   def check_new_header
     return unless volume && volume.to_i >= NEW_HEADER_SINCE
     return if index_or_editors_note?
@@ -114,6 +116,8 @@ class Checker
   end
 
   def check_created_on
+    return if volume.to_i >= GIT_PUBLISHED_SINCE
+
     raw = @header['created_on']
     if raw.nil?
       @errors << "#{fname}のヘッダに「created_on:」が存在しません。追加してください。"

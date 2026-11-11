@@ -84,6 +84,9 @@ _plugins/
                        article_content だけを加工し、post.content は RSS 用に全文を保持。元の見出し id は移設先に引き継ぐ
   difficulty.rb      … 号の目次（本文の節 / articles_in_volume）から過去の難易度を引き、その号の記事に difficulty を配る（Issue #36）。
                        記事ページの「掲載」の並びに出る。常設記事（FirstStepRuby）には配らない。難易度は 0066 号から廃止
+  published_on.rb    … 記事の公開日（published_on）を一か所で決める（Issue #47-6）。0067 号からは git のマージ日
+                       （HEAD の first-parent でファイルが足された日）、0066 号までは created_on、取れなければファイル名の日付。
+                       トップの並び・記事の「掲載」・地域 Ruby 会議の採番が全部これを見る。staging では _site/build-info.txt に出所を書く
   encoding_utf8.rb   … CI（LANG=C）対策。消すと CF ビルドが落ちる
   staging_noindex.rb … CF のビルド（環境変数 WORKERS_CI）の時だけ全ページ noindex + _headers の X-Robots-Tag +
                        robots.txt を出す。本家・ローカルでは何もしない（手元で試すなら RUBIMA_STAGING=1）
@@ -179,6 +182,9 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
   （Chrome headless 決定論スクショ + ImageMagick 画素比較。使い方はスクリプト冒頭）。
   既定でライト / ダーク両方撮る。`PAGES` / `RESP_PAGES` で撮るページを差し替えられる。
   台帳に afterword・bio を持つ記事がまだ無いので、文末の箱を検分する時は before / after の両方に仮の値を差して焼く
+- **公開日は git の履歴が無いと 0067 号以降が狂う**: `_plugins/published_on.rb` はマージ日を git から引く。
+  履歴の浅い clone（`actions/checkout` の既定 depth 1 など）だと、それを見分けてファイル名の日付に倒し、警告を出す。
+  本家の GitHub Actions は `fetch-depth: 0` を入れてある。0066 号までは created_on なので履歴が無くても変わらない
 - **「新しい順」は `created_on`（公開日）で数える**。ファイル名の日付は地域会議レポートだと開催日寄りで、
   公開順とずれる（例: 0066 ながらRuby会議01 = ファイル名 2025-09 / 公開 2026-05）。しかも `created_on` は
   20 年ぶん書式が揺れている（Date / `2019/03/26` / `2013年2月24日` / 無し）。`home_data.rb` の
