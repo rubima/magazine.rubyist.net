@@ -1,5 +1,5 @@
 # 「RegionalRubyKaigi レポート (NN) ...」というタイトルの (NN) を
-# 全 RegionalRubyKaigi 記事を created_on 順に並べて自動採番する。
+# 全 RegionalRubyKaigi 記事を公開日（published_on）順に並べて自動採番する。
 #
 # ソース側の番号は (NUM) のようなプレースホルダでも、既存の (12) のような
 # 数字でも構わない。ビルド時に正しい連番に書き換える。
@@ -23,7 +23,8 @@ module Jekyll
         # 既存番号がある場合は created_on 内での順序保存に使う。
         # プレースホルダ (NUM) は無限大扱いで末尾へ。
         num_key = current =~ DIGIT_PATTERN ? current.to_i : Float::INFINITY
-        date_key = post.data["created_on"].to_s
+        # 公開日（_plugins/published_on.rb）。0067 号からは git のマージ日、それより前は created_on
+        date_key = (post.data["published_on"] || post.data["created_on"]).to_s
         [date_key, num_key, post.path]
       end
 
