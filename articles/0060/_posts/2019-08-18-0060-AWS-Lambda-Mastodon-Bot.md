@@ -4,7 +4,7 @@ title: AWS Lambdaで作るサーバーレス Mastodon Bot
 short_title: AWS Lambdaで作るサーバーレス Mastodon Bot
 tags: "0060"
 post_author: S-H-GAMELINKS
-created_on: 2019年8月18日
+created_on: 2019-08-18
 ---
 {% include base.html %}
 
