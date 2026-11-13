@@ -612,8 +612,8 @@
     min-width: 1.6em;
     padding: 2.5px 4px 3.5px;   /* 数字は字面が下に寄って見えるので、上下の余白を 0.5px ずつ振って目の中央へ（1px だと上へ行き過ぎた） */
     border-radius: 4px;
-    background: var(--color-ruby);      /* 題箋: Ruby 赤の地に白抜き。ダークでも赤のまま（--color-ruby は反転させない） */
-    color: var(--color-on-ruby);
+    background: var(--color-text-sub);  /* 題箋: 墨のうすいの地に紙色で抜く（ダークでは反転して明るい地に暗い字）。赤は触れた時と飛んだ先だけ */
+    color: var(--color-bg);
     font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 700;
@@ -622,9 +622,10 @@
     text-align: center;
   }
   .article-body a.footnote { border-bottom: none; transition: background-color .15s, color .15s; }
-  .article-body a.footnote:hover { background: var(--color-ruby-deep); }
-  /* 注から ↩ で戻ってきた番号: 地はもう赤なので、まわりに赤の輪を掛けて示す */
-  .article-body sup[role="doc-noteref"]:target a.footnote { outline: 1.5px solid var(--color-accent); outline-offset: 1.5px; }
+  /* 触れた時・注から ↩ で戻ってきた番号・飛んだ先の注の番号は Ruby 赤に灯す（赤はダークでも暗くしない） */
+  .article-body a.footnote:hover,
+  .article-body sup[role="doc-noteref"]:target a.footnote,
+  .article-body .footnotes li:target::before { background: var(--color-ruby); color: var(--color-on-ruby); }
 
   .article-body .footnotes {
     margin: 72px 0 0;
@@ -658,6 +659,7 @@
   }
   .article-body .footnotes li::before { content: counter(fn); justify-self: start; }
   .article-body .footnotes li:target { background: var(--color-bg-soft); }
+  .article-body .footnotes li::before { transition: background-color .15s, color .15s; }
   .article-body .footnotes li > * { grid-column: 2; }   /* 段落が二つ以上ある注も右の列に積む */
   .article-body .footnotes li > p { margin: 0; }
   .article-body .footnotes li > p + p { margin-top: 8px; }
