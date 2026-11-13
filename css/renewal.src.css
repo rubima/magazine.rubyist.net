@@ -562,6 +562,74 @@
   .article-body .rec-note dt:first-child { margin-top: 0; }
   .article-body .rec-note dd { margin: 0; }
 
+  /* 注（Issue #41）: md の脚注 [^1] を kramdown が sup.a.footnote / div.footnotes に焼いたものをそのまま受ける。
+     本文が主賓なので、本文中の番号は小さな「題箋」にして声を落とし、文末の注は一段小さい字で罫の下にまとめる。
+     番号の札は本文側と注側で同じ形にして「この 2 と、あの 2」が目で結べるようにする。
+     飛んだ先（:target）はうすく色を敷いて、どこへ来たか分かるように（動きは色が引くだけ） */
+  .article-body sup[role="doc-noteref"] {
+    vertical-align: 0.4em;   /* super だと行が押し広がるので、ずらすだけにする */
+    line-height: 0;
+    margin: 0 0.15em 0 0.25em;   /* 戻ってきた時の輪が前後の字に掛からない間合い */
+    scroll-margin-top: 30vh;
+  }
+  .article-body a.footnote,
+  .article-body .footnotes li::before {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 2.5px 4px 3.5px;   /* 数字は字面が下に寄って見えるので、上下の余白を 0.5px ずつ振って目の中央へ（1px だと上へ行き過ぎた） */
+    border-radius: 4px;
+    background: var(--color-ruby);      /* 題箋: Ruby 赤の地に白抜き。ダークでも赤のまま（--color-ruby は反転させない） */
+    color: var(--color-on-ruby);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-align: center;
+  }
+  .article-body a.footnote { border-bottom: none; transition: background-color .15s, color .15s; }
+  .article-body a.footnote:hover { background: var(--color-ruby-deep); }
+  /* 注から ↩ で戻ってきた番号: 地はもう赤なので、まわりに赤の輪を掛けて示す */
+  .article-body sup[role="doc-noteref"]:target a.footnote { outline: 1.5px solid var(--color-accent); outline-offset: 1.5px; }
+
+  .article-body .footnotes {
+    margin: 72px 0 0;
+    padding-top: 28px;
+    border-top: 1px solid var(--color-border);
+    font-size: 14.5px;
+    line-height: 1.85;
+  }
+  .article-body .footnotes::before {
+    content: "注";
+    display: block;
+    margin-bottom: 16px;
+    font-family: var(--font-sans);   /* 明朝より、文末の「著者について」と同じゴシックの札書きに揃える */
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--color-accent);
+  }
+  .article-body .footnotes ol { margin: 0; padding: 0; list-style: none; counter-reset: fn; }   /* li を grid にすると list-item の連番が消えるので自前で数える */
+  .article-body .footnotes li {
+    display: grid;
+    grid-template-columns: 2.4em 1fr;
+    align-items: baseline;
+    margin: 0 -10px 6px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;   /* 生の URL をそのまま書いた注が箱を突き破らないように */
+    counter-increment: fn;
+    scroll-margin-top: 30vh;
+    transition: background-color .6s;
+  }
+  .article-body .footnotes li::before { content: counter(fn); justify-self: start; }
+  .article-body .footnotes li:target { background: var(--color-bg-soft); }
+  .article-body .footnotes li > * { grid-column: 2; }   /* 段落が二つ以上ある注も右の列に積む */
+  .article-body .footnotes li > p { margin: 0; }
+  .article-body .footnotes li > p + p { margin-top: 8px; }
+  .article-body a.reversefootnote { margin-left: 0.2em; color: var(--color-text-sub); font-size: 0.9em; }
+  .article-body a.reversefootnote:hover { color: var(--color-accent); border-bottom-color: transparent; }
+
   /* 文末の署名: 箱と文字は utility（post.html）。顔の寸法だけはここ——
      author_face.html の img は読めないと onerror で span.noface に化けて class が飛ぶので、親から当てる */
   .article-sign > img, .article-sign > .noface { width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; background: var(--color-bg); }
@@ -679,9 +747,11 @@
     .article-body { font-size: 16px; }
     .article-body h2 { margin-top: 80px; padding-top: 36px; font-size: 25px; }
     .article-body h3 { font-size: 19px; }
+    .article-body .footnotes { margin-top: 56px; font-size: 13.5px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .mobile-rail .rail-share { transition: none; }
+    .article-body :is(a.footnote, .footnotes li) { transition: none; }
   }
 
   /* --- シリーズカード --- */
@@ -1057,7 +1127,7 @@
   }
   .spine:hover,
   .spine:focus-visible { transform: translateY(-8px); }
-  .spine:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .spine:focus-visible { outline: 1.5px solid var(--color-accent); outline-offset: 1.5px; }
   .spine b { font-weight: 700; }
 
   /* 装丁（RULES 7）: 地色 = 号数 % 3、判型 = 号数 % 4、節目の号は Ruby 赤。
