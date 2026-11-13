@@ -553,6 +553,8 @@
     font-size: 22px;
     line-height: 1.4;
   }
+  /* 目次から飛んだ見出しを画面の天井に貼り付かせない（柱の sticky の位置 40px と揃える） */
+  .article-body :is(h2, h3) { scroll-margin-top: 40px; }
   .article-body h4 { margin: 47px 0 17px; font-size: 18px; line-height: 1.4; }   /* 1.7 → 1.4 の削れ（約 3px）を足し戻し */
   /* 文字を伴う見出しの話者アイコン（JS が判定）だけを一行に並べる。画像だけの見出しは図版のまま */
   .article-body img.heading-icon {
@@ -742,10 +744,27 @@
   .rail-toc { min-height: 0; padding: 20px 0; overflow-y: auto; border-bottom: 1px solid var(--color-border); }
   .rail-toc h4 { margin-bottom: 12px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.22em; color: var(--color-text-sub); }
   .rail-toc ul { list-style: none; }
-  .rail-toc li { margin-bottom: 8px; line-height: 1.6; }
-  .rail-toc li.h3 { padding-left: 14px; }
+  /* 項目の頭にグレーの点（Issue #93）。点は一行目の字の真ん中（行の高さ 1.6em の半分）に置く。h3 は一段下げて点も小さく */
+  .rail-toc li { position: relative; margin-bottom: 8px; padding-left: 13px; line-height: 1.6; }
+  .rail-toc li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(0.8em - 2px);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-text-sub);
+    opacity: 0.5;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+  }
+  .rail-toc li.h3 { margin-left: 14px; }
+  .rail-toc li.h3::before { top: calc(0.8em - 1.5px); width: 3px; height: 3px; }
   .rail-toc a { color: var(--color-text); transition: color 0.15s ease; }
   .rail-toc a:hover { color: var(--color-accent); }
+  /* いま読んでいる節（JS が li に .is-current。押した時もスクロールで読み進めた時も付け替わる） */
+  .rail-toc li.is-current::before { background: var(--color-accent); opacity: 1; }
+  .rail-toc li.is-current > a { color: var(--color-accent); }
 
   .rail-share { display: flex; gap: 10px; align-items: center; padding-top: 18px; }
 

@@ -99,7 +99,42 @@ document.addEventListener('DOMContentLoaded', function () {
       });
       var tocBox = document.getElementById('toc-box');
       if (tocBox) tocBox.hidden = false;
+      watchCurrent(hs, tocs);
     }
+  }
+
+  // いま読んでいる節を目次で示す（Issue #93）。画面の上から 120px の線より上に頭が来た最後の見出しを「いま」とし、
+  // 両方の目次の li に .is-current を付け替える。目次の項目を押した時もスクロールで飛ぶので同じ道筋で付く。
+  // 柱の目次が長くて枠の中で転がる時は、いまの項目が枠の外に出ないよう枠だけ転がす（窓は動かさない）
+  function watchCurrent(hs, tocs) {
+    var LINE = 120;
+    var items = tocs.map(function (toc) { return toc.querySelectorAll('li'); });
+    var current = -1;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var idx = -1;
+      for (var i = 0; i < hs.length; i++) {
+        if (hs[i].getBoundingClientRect().top <= LINE) idx = i; else break;
+      }
+      if (idx === current) return;
+      current = idx;
+      items.forEach(function (lis, t) {
+        lis.forEach(function (li, i) { li.classList.toggle('is-current', i === idx); });
+        var li = lis[idx];
+        var box = tocs[t];
+        if (li && box.scrollHeight > box.clientHeight) {
+          var top = li.offsetTop - box.offsetTop;
+          if (top < box.scrollTop) box.scrollTop = top - 20;
+          else if (top + li.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = top + li.offsetHeight - box.clientHeight + 20;
+        }
+      });
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   }
 
   var bar = document.getElementById('share-bar');
