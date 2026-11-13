@@ -686,21 +686,30 @@
   @media (max-width: 480px) { .article-body.author-note { padding-left: 0; } }
 
   /* ---------- 記事の頭の肩書きとメタ（Issue #93）: 項目の間に短い縦罫。肩書き（号 | シリーズ）とメタで共用 ---------- */
-  .meta-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 6px; }
-  .meta-row > * { display: inline-flex; align-items: center; padding: 0 16px; }
-  .meta-row > * + * { border-left: 1px solid var(--color-border); }
-  .meta-row > :first-child { padding-left: 0; }
-  .meta-row > :last-child { padding-right: 0; }
+  /* 罫は項目の枠線でなく、項目の前に置く 1px の棒（::before）。枠線だと罫の長さが行の高さ（line-height）に
+     縛られるが、棒なら行の高さ＝題との間合いはそのままに、罫だけ字の高さほど（0.9em）に詰められる。左右の間合いは 16px ずつ */
+  .meta-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 6px; list-style: none; }
+  /* 項目そのものは flex にしない（flex の中では「0064 号」「日付 掲載」の空白が詰まる）。棒は行の中の inline-block で、
+     字面の真ん中に来るよう少し沈める */
+  .meta-row > * + *::before {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 0.9em;
+    margin: 0 16px;
+    vertical-align: -0.1em;
+    background: var(--color-border);
+  }
   /* 著者の小さな顔。共著は少し重ねる。縁取りは帯の地色で抜く。寸法は親から（onerror で img が span.noface に化けるため） */
-  .meta-author { gap: 8px; }
+  .meta-author { display: inline-flex; align-items: center; gap: 8px; }
   .meta-faces { display: inline-flex; }
   .meta-faces > img, .meta-faces > .noface { width: 22px; height: 22px; border-radius: 50%; background: var(--color-bg); box-shadow: 0 0 0 2px var(--color-bg-soft); }
   .meta-faces > .noface { font-size: 10px; background: var(--color-tint); }
   .meta-faces > * + * { margin-left: -6px; }
   /* スマホ幅は著者名で行が折れやすい。折れた行の頭に罫が残らないよう、著者は一行に独り立ちさせて次の罫を外す */
   @media (max-width: 480px) {
-    .meta-row > .meta-author { flex-basis: 100%; justify-content: center; padding: 0; }
-    .meta-row > .meta-author + * { border-left: 0; padding-left: 0; }
+    .meta-row > .meta-author { flex-basis: 100%; justify-content: center; }
+    .meta-row > .meta-author + *::before { content: none; }
   }
 
   /* ---------- 右サイドバー: 本文の列（.article-main）の右に列と同じ高さの柱を立て、その中で sticky。
