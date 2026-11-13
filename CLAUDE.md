@@ -52,8 +52,8 @@ _layouts/
   home.html      … トップページ（案A）。_includes/home/ の5節を並べるだけ。帯を紙面いっぱいに敷くので幅の檻なし
   default.html   … 汎用ページ（FAQ・バックナンバー等。page.wide で広幅 1080px）
   post.html      … 記事 + 号 index の二役（tags に 'index' を含むと号モード）。記事モードは proto/a/article.html の翻訳:
-                   記事の箱（.article-shell）の右端に柱を立て、サイドバー（著者・目次・共有）はその中で sticky。
-                   1300px 以下は本文の上の三枠に畳み、SHARE は画面下に浮かぶ
+                   記事の頭の下の本文の列（.article-main）の右に柱を立て、サイドバー（著者・目次・共有）はその中で sticky。
+                   本文と柱は一組で画面の中央、記事の頭はその上に窓幅いっぱいの帯（Issue #90）。1120px 以下は本文の上の三枠に畳み、SHARE は画面下に浮かぶ
   series.html    … シリーズページ（プラグインが自動生成）
 _includes/
   base.html      … 相対パス計算（下記「罠」参照）
@@ -137,7 +137,7 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
    - **md から使うもの**: `.article-body h2` 等の要素セレクタ、`.post-body`、JS が md に付ける `.rec-note`（md は走査対象外で utility が効かない）
    - **JS が付け外し・参照するもの**: `.is-hidden` / `.has-img` / 本棚の状態クラス / JS が生やす要素（`.shelf-pop` 一家・目次の `li.h3`）。
      著者の顔（`author_face.html`）も読めないと `onerror` で `span.noface` に化けて class が飛ぶので、寸法は親の class から当てる
-   - **細工の塊**: サイドバーの柱と sticky、`:has()` の条件、罫線グリッドの擬似要素、1300px で丸ごと組み替わる三枠。utility に割ると読めなくなる
+   - **細工の塊**: サイドバーの柱と sticky、`:has()` の条件、罫線グリッドの擬似要素、1120px で丸ごと組み替わる三枠。utility に割ると読めなくなる
    - **3 回以上出る部品**: `share-icon`、レコメンドの列（`.reco-col`）など（1. の昇格ルール）
    - 注意: utility 層は components 層より常に強い。components 側の `@media` や子孫セレクタで上書きされている値を utility に
      移すと上書きが負ける——そういう値は class に残すか、上書きごと utility（`narrow:` 等）に移す
