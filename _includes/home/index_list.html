@@ -3,17 +3,17 @@
   <div class="section-head">
     <h2 class="section-title"><a class="title-link" href="{{ include.href }}">{{ include.title }}{% include icon_chevron.html %}</a></h2>
   </div>
-  <ul class="list-none border-t border-border">
+  <ul class="index-list">
   {%- for p in include.posts %}
-    <li class="border-b border-border"><a class="group flex items-center gap-[18px] px-0.5 py-4" href="{{ base }}{{ p.url }}">
+    <li><a href="{{ base }}{{ p.url }}">
       {%- if p.first_image %}
-      <span class="h-[62px] w-[88px] shrink-0 overflow-hidden rounded-[8px]"><img class="size-full object-cover transition-transform duration-[350ms] ease-[ease] group-hover:scale-[1.05]" src="{{ base }}{{ site.baseurl }}/images/{{ p.first_image }}" alt="" loading="lazy"></span>
+      <span class="index-thumb"><img src="{{ base }}{{ site.baseurl }}/images/{{ p.first_image }}" alt="" loading="lazy"></span>
       {%- else %}
-      <span class="h-[62px] w-[88px] shrink-0 overflow-hidden rounded-[8px] bg-tint"></span>
+      <span class="index-thumb index-thumb-none"></span>
       {%- endif %}
-      <span><span class="text-[14px] leading-[1.6] font-bold transition-[color] duration-200 ease-[ease] group-hover:text-accent">{{ p.title | remove_first: include.trim | strip }}</span><br><span class="text-[12px] text-text-sub">{% if p.volume_num %}{{ p.volume_num }} 号 · {% endif %}{{ p.published_on | slice: 0, 7 }}</span></span>
+      <span><span class="index-title">{{ p.title | remove_first: include.trim | strip }}</span><br><span class="index-meta">{% if p.volume_num %}{{ p.volume_num }} 号 · {% endif %}{{ p.published_on | slice: 0, 7 }}</span></span>
     </a></li>
   {%- endfor %}
   </ul>
-  <p class="mt-[22px] text-right"><a class="section-more" href="{{ include.href }}">{{ include.title }}一覧{% include icon_chevron.html %}</a></p>
+  <p class="index-more"><a class="section-more" href="{{ include.href }}">{{ include.title }}一覧{% include icon_chevron.html %}</a></p>
 </div>

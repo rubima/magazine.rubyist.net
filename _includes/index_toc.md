@@ -73,7 +73,7 @@ articles_in_volume:
 <div class="tile-img"><img src="{{ base }}{{ site.baseurl }}/images/{{ tile_img }}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
 {%- endif -%}
 <div class="tile-body">
-{%- if lv != '' -%}<span class="self-start rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-[0.05em] {{ lvc }}">難易度 {{ lv }}</span>{%- endif -%}
+{%- if lv != '' -%}<span class="lv-badge {{ lvc }}">難易度 {{ lv }}</span>{%- endif -%}
 <p class="tile-title">{{ tile_title }}</p>
 {%- if x.authors and x.authors != "" -%}<p class="tile-authors">{{ x.authors }}</p>{%- endif -%}
 {%- if x.comment -%}<p class="tile-comment">{{ comment_clean }}</p>{%- endif -%}
