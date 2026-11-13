@@ -7,7 +7,7 @@
 # 編集者がマージ直前に書き換える手間も要る（書き手の組織のフォークには書き込めないこともある）。
 # そこで 0067 号からは、記事が master に入った日を git から引いて公開日にする。書き手も編集者も何もしなくてよい。
 #
-#   0067 号以降の記事 … git のマージ日（HEAD の first-parent で、そのファイルが足されたコミットの日付）
+#   0067 号以降の記事 … git のマージ日（HEAD の first-parent で、そのファイルが足されたコミットの日付。日本時間で切る）
 #                        created_on が書いてあっても使わない（書き手の仮の日付に引きずられないため）
 #   それより前の記事   … created_on（20 年ぶんの正本。git の日付は 2017-09 の Jekyll 移行で一括に入った日でしかない）
 #   どちらも取れない   … ファイル名の日付（マージ前のプレビュー、履歴の浅い clone など）
@@ -26,6 +26,9 @@ require "date"
 module Rubima
   module PublishedOn
     GIT_SINCE_VOLUME = 67
+    # 日付は日本時間で切る。git の %cs はコミッターのタイムゾーンのままで、GitHub のマージボタンは UTC で記録するため、
+    # 日本時間 0〜9 時のマージが前日になってしまう（PR #84 で zunda さんの指摘）。時刻（%ct）を取って JST に直す
+    JST = "+09:00"
     VOLUME_DIR_RE = %r{\Aarticles/(\d{4})/_posts/}
 
     class << self
@@ -75,7 +78,7 @@ module Rubima
         end
 
         out, ok = git(root, "log", "HEAD", "--first-parent", "--diff-filter=A", "--name-only",
-                      "--format=@%cs", "--", "articles")
+                      "--format=@%ct", "--", "articles")
         return nil unless ok
 
         dates = {}
@@ -86,7 +89,7 @@ module Rubima
           next if line.empty?
 
           if line.start_with?("@")
-            day = line[1..]
+            day = Time.at(line[1..].to_i).getlocal(JST).strftime("%Y-%m-%d")
           else
             dates[line] = day
           end
