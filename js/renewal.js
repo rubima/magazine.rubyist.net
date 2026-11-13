@@ -6,6 +6,7 @@
 // 3) 狭幅の SHARE バー: 下へ読み進めている間は沈めて隠し、上へ戻ると浮かべる
 // 4) 配色スイッチ（ヘッダ右端・Issue #7）: ライト / 自動 / ダーク を <html data-theme> と localStorage へ
 // 5) ヘッダのドロップダウン（Issue #3）: 狭幅だけタップで開閉（広い画面は CSS の hover / focus-within）
+//    + 狭幅のメニュー（Issue #20）: ボタンでナビのパネルを開閉
 // 6) トップのヒーローのスライドショー（Issue #29-1）: 冒頭写真を 6 秒ごとに入れ替え。一時停止・ドット付き
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.getElementById('post-body');
@@ -313,6 +314,37 @@ document.addEventListener('DOMContentLoaded', function () {
   if (mq.addEventListener) mq.addEventListener('change', closeAll);
   else if (mq.addListener) mq.addListener(closeAll);   // Safari 13 以前
   closeAll();
+})();
+
+// ---------- 狭幅のメニュー（Issue #20） ----------
+// ≤900px はナビをヘッダ下のパネルに畳み、ボタンで .site-header に .is-menu-open を付け外す。
+// パネルの外をタップ / Esc / 広い画面へ戻ったら閉じる。Esc で閉じた時はボタンへ焦点を戻す
+(function () {
+  var header = document.querySelector('.site-header');
+  var btn = header && header.querySelector('.nav-toggle');
+  if (!btn) return;
+  var mq = window.matchMedia('(max-width: 900px)');
+
+  function setOpen(open) {
+    header.classList.toggle('is-menu-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  }
+  btn.addEventListener('click', function () {
+    setOpen(!header.classList.contains('is-menu-open'));
+  });
+  document.addEventListener('click', function (e) {
+    if (header.classList.contains('is-menu-open') && !header.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && header.classList.contains('is-menu-open')) {
+      setOpen(false);
+      btn.focus();
+    }
+  });
+  function onChange() { if (!mq.matches) setOpen(false); }
+  if (mq.addEventListener) mq.addEventListener('change', onChange);
+  else if (mq.addListener) mq.addListener(onChange);   // Safari 13 以前
 })();
 
 // 6) トップのヒーローのスライドショー（Issue #29-1）
