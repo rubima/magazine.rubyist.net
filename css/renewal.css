@@ -1371,13 +1371,12 @@
 
   .rail-title > a {
     min-height: 0;
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     color: var(--color-text);
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
+    flex-direction: column;
+    gap: 2px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.55;
     transition: color .15s;
     display: flex;
@@ -1390,11 +1389,19 @@
 
   .rail-title svg {
     fill: currentColor;
-    opacity: .6;
+    opacity: 0;
     flex-shrink: 0;
-    width: 18px;
-    height: 18px;
-    margin-top: 1px;
+    order: -1;
+    align-self: center;
+    width: 20px;
+    height: 20px;
+    transition: opacity .2s, transform .2s;
+    transform: translateY(3px);
+  }
+
+  .rail-title > a:is(:hover, :focus-visible) svg {
+    opacity: .8;
+    transform: none;
   }
 
   .article-rail.is-stuck .rail-title {
@@ -1409,7 +1416,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .rail-title {
+    .rail-title, .rail-title svg {
       transition: none;
     }
   }

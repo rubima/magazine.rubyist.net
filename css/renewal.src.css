@@ -856,26 +856,28 @@
     opacity: 0;
     transition: grid-template-rows 0.3s ease, opacity 0.3s ease;
   }
+  /* 上向きの矢印を題の上の真ん中に乗せ、題は柱の幅いっぱいに使う（矢印は HTML では題の後ろ。order で上へ）。
+     矢印は普段は隠し、触れた時（キーボードで焦点が来た時も）だけ浮かべる。場所は取ったままなので題は動かない */
   .rail-title > a {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
+    flex-direction: column;
+    gap: 2px;
     min-height: 0;
     overflow: hidden;
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);   /* 柱の他の字（著者・目次）と同じゴシックで、柱の中で浮かせない */
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.55;
     color: var(--color-text);
     transition: color 0.15s ease;
   }
   .rail-title > a:hover { color: var(--color-accent); }
-  .rail-title svg { flex-shrink: 0; width: 18px; height: 18px; margin-top: 1px; fill: currentColor; opacity: 0.6; }
+  .rail-title svg { order: -1; flex-shrink: 0; align-self: center; width: 20px; height: 20px; fill: currentColor; opacity: 0; transform: translateY(3px); transition: opacity 0.2s ease, transform 0.2s ease; }
+  .rail-title > a:is(:hover, :focus-visible) svg { opacity: 0.8; transform: none; }
   .article-rail.is-stuck .rail-title { grid-template-rows: 1fr; opacity: 1; }
   /* 開いた時だけ、題の下に罫線と余白（畳んでいる間は高さ 0 なので付けない） */
   .article-rail.is-stuck .rail-title > a { padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--color-border); }
-  @media (prefers-reduced-motion: reduce) { .rail-title { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .rail-title, .rail-title svg { transition: none; } }
 
   /* 狭い画面だけ現れる三枠（著者・目次・共有） */
   .mobile-rail { display: none; }
