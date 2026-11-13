@@ -347,6 +347,31 @@ document.addEventListener('DOMContentLoaded', function () {
   else if (mq.addListener) mq.addListener(onChange);   // Safari 13 以前
 })();
 
+// ---------- 柱の一番上の題（Issue #93） ----------
+// 柱（.article-rail）は top: 40px で sticky。本文の列（#article-main）の頭が 40px の線より上へ去ったら
+// 「貼り付いた」とみなして .is-stuck を付け、題を出す。題を押すとページの先頭へ（動きを減らす設定なら一瞬で）
+(function () {
+  var rail = document.querySelector('.article-rail');
+  var main = document.getElementById('article-main');
+  var link = rail && rail.querySelector('.rail-title > a');
+  if (!rail || !main || !link || !('IntersectionObserver' in window)) return;
+  var sentinel = document.createElement('div');
+  sentinel.setAttribute('aria-hidden', 'true');
+  sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none';
+  main.prepend(sentinel);
+  new IntersectionObserver(function (entries) {
+    var e = entries[0];
+    var stuck = !e.isIntersecting && e.boundingClientRect.top < 40;
+    rail.classList.toggle('is-stuck', stuck);
+    link.tabIndex = stuck ? 0 : -1;   // 畳んでいる間は Tab で止まらない
+  }, { rootMargin: '-40px 0px 0px 0px' }).observe(sentinel);
+  link.addEventListener('click', function (e) {
+    e.preventDefault();
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+})();
+
 // 6) トップのヒーローのスライドショー（Issue #29-1）
 //    号内記事の冒頭写真（hero_image があれば表紙を 1 枚目）を 6 秒ごとにふわっと入れ替える。
 //    5 秒を超えて勝手に動くものには止める手段が要る（WCAG 2.2.2）ので一時停止ボタンを付け、

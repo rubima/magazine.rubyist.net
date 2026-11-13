@@ -1071,6 +1071,70 @@
     }
   }
 
+  .meta-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    row-gap: 6px;
+    display: flex;
+  }
+
+  .meta-row > * {
+    align-items: center;
+    padding: 0 16px;
+    display: inline-flex;
+  }
+
+  .meta-row > * + * {
+    border-left: 1px solid var(--color-border);
+  }
+
+  .meta-row > :first-child {
+    padding-left: 0;
+  }
+
+  .meta-row > :last-child {
+    padding-right: 0;
+  }
+
+  .meta-author {
+    gap: 8px;
+  }
+
+  .meta-faces {
+    display: inline-flex;
+  }
+
+  .meta-faces > img, .meta-faces > .noface {
+    background: var(--color-bg);
+    width: 22px;
+    height: 22px;
+    box-shadow: 0 0 0 2px var(--color-bg-soft);
+    border-radius: 50%;
+  }
+
+  .meta-faces > .noface {
+    background: var(--color-tint);
+    font-size: 10px;
+  }
+
+  .meta-faces > * + * {
+    margin-left: -6px;
+  }
+
+  @media (max-width: 480px) {
+    .meta-row > .meta-author {
+      flex-basis: 100%;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .meta-row > .meta-author + * {
+      border-left: 0;
+      padding-left: 0;
+    }
+  }
+
   .article-rail-col {
     width: 264px;
     padding-left: 32px;
@@ -1157,6 +1221,58 @@
     gap: 10px;
     padding-top: 18px;
     display: flex;
+  }
+
+  .rail-title {
+    opacity: 0;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .3s, opacity .3s;
+    display: grid;
+  }
+
+  .rail-title > a {
+    min-height: 0;
+    font-family: var(--font-serif);
+    color: var(--color-text);
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.55;
+    transition: color .15s;
+    display: flex;
+    overflow: hidden;
+  }
+
+  .rail-title > a:hover {
+    color: var(--color-accent);
+  }
+
+  .rail-title svg {
+    fill: currentColor;
+    opacity: .6;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+  }
+
+  .article-rail.is-stuck .rail-title {
+    opacity: 1;
+    grid-template-rows: 1fr;
+  }
+
+  .article-rail.is-stuck .rail-title > a {
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rail-title {
+      transition: none;
+    }
   }
 
   .mobile-rail {
@@ -2759,14 +2875,6 @@
 
   .gap-x-6 {
     column-gap: calc(var(--spacing) * 6);
-  }
-
-  .gap-x-\[22px\] {
-    column-gap: 22px;
-  }
-
-  .gap-y-1\.5 {
-    row-gap: calc(var(--spacing) * 1.5);
   }
 
   .gap-y-2\.5 {

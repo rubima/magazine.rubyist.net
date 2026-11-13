@@ -685,6 +685,24 @@
   .article-body:is(.author-note, .author-note-shared) :is(h2, h3, h4):first-child { margin-top: 0; }
   @media (max-width: 480px) { .article-body.author-note { padding-left: 0; } }
 
+  /* ---------- 記事の頭の肩書きとメタ（Issue #93）: 項目の間に短い縦罫。肩書き（号 | シリーズ）とメタで共用 ---------- */
+  .meta-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 6px; }
+  .meta-row > * { display: inline-flex; align-items: center; padding: 0 16px; }
+  .meta-row > * + * { border-left: 1px solid var(--color-border); }
+  .meta-row > :first-child { padding-left: 0; }
+  .meta-row > :last-child { padding-right: 0; }
+  /* 著者の小さな顔。共著は少し重ねる。縁取りは帯の地色で抜く。寸法は親から（onerror で img が span.noface に化けるため） */
+  .meta-author { gap: 8px; }
+  .meta-faces { display: inline-flex; }
+  .meta-faces > img, .meta-faces > .noface { width: 22px; height: 22px; border-radius: 50%; background: var(--color-bg); box-shadow: 0 0 0 2px var(--color-bg-soft); }
+  .meta-faces > .noface { font-size: 10px; background: var(--color-tint); }
+  .meta-faces > * + * { margin-left: -6px; }
+  /* スマホ幅は著者名で行が折れやすい。折れた行の頭に罫が残らないよう、著者は一行に独り立ちさせて次の罫を外す */
+  @media (max-width: 480px) {
+    .meta-row > .meta-author { flex-basis: 100%; justify-content: center; padding: 0; }
+    .meta-row > .meta-author + * { border-left: 0; padding-left: 0; }
+  }
+
   /* ---------- 右サイドバー: 本文の列（.article-main）の右に列と同じ高さの柱を立て、その中で sticky。
      箱が尽きる（＝レコメンドに入る）とサイドバーも一緒に流れて重ならない。
      本文との仕切りは余白だけ（Issue #90 で罫線を試したが、無い方が静かで良い判） ---------- */
@@ -721,6 +739,35 @@
   .rail-toc a:hover { color: var(--color-accent); }
 
   .rail-share { display: flex; gap: 10px; align-items: center; padding-top: 18px; }
+
+  /* 柱の一番上の題（Issue #93）: 柱が貼り付いた時（JS が .article-rail に .is-stuck）だけ、上からすっと開く。
+     grid の 0fr → 1fr で高さを畳んだまま持たせ、開く時に下の著者たちが滑らかに押し下がるようにする */
+  .rail-title {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.3s ease, opacity 0.3s ease;
+  }
+  .rail-title > a {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 0;
+    overflow: hidden;
+    font-family: var(--font-serif);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--color-text);
+    transition: color 0.15s ease;
+  }
+  .rail-title > a:hover { color: var(--color-accent); }
+  .rail-title svg { flex-shrink: 0; width: 18px; height: 18px; margin-top: 1px; fill: currentColor; opacity: 0.6; }
+  .article-rail.is-stuck .rail-title { grid-template-rows: 1fr; opacity: 1; }
+  /* 開いた時だけ、題の下に罫線と余白（畳んでいる間は高さ 0 なので付けない） */
+  .article-rail.is-stuck .rail-title > a { padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--color-border); }
+  @media (prefers-reduced-motion: reduce) { .rail-title { transition: none; } }
 
   /* 狭い画面だけ現れる三枠（著者・目次・共有） */
   .mobile-rail { display: none; }

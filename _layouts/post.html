@@ -30,16 +30,18 @@
         （左右の余白はサイトヘッダと同じ 48px / 狭幅 24px）。折り返す時は text-wrap: balance で行の長さを揃える {%- endcomment %}
     <header class="article-chrome bg-bg-soft px-12 pt-[72px] pb-16 text-center narrow:px-6 narrow:pt-14 narrow:pb-12">
       <div>
+        {%- comment -%} 肩書き「号 | シリーズ」（Issue #93）。号はその号の目次（articles/NNNN/index.html）へ、シリーズはシリーズページへ。
+            区切りの縦罫は下のメタと同じ .meta-row {%- endcomment %}
         {%- if my_series or page.volume_num %}
-        <p class="mb-[22px] text-[12px] tracking-[0.2em] text-accent">
+        <p class="meta-row mb-[22px] text-[12px] tracking-[0.2em] text-accent">
+          {%- if page.volume_num %}<a class="underline-offset-3 hover:underline" href="{{ base }}{{ site.baseurl }}/articles/{{ page.volume_num }}/index.html">{{ page.volume_num }} 号</a>{% endif -%}
           {%- if my_series %}<a class="underline-offset-3 hover:underline" href="{{ base }}{{ site.baseurl }}/series/{{ my_series.tag }}/">{{ my_series.title }}</a>{% endif -%}
-          {%- if my_series and page.volume_num %} · {% endif -%}
-          {%- if page.volume_num %}{{ page.volume_num }} 号{% endif -%}
         </p>
         {%- endif %}
         <h1 class="mb-[30px] font-serif text-[40px] leading-[1.3] font-semibold tracking-[0] text-balance narrow:text-[30px]">{{ page.title }}</h1>
-        <p class="flex flex-wrap justify-center gap-x-[22px] gap-y-1.5 text-[14px] text-text-sub">
-          {%- if page.author_list.size > 0 %}<span>{% include author_names.html authors=page.author_list %}</span>{% endif %}
+        {%- comment -%} メタ: 著者（小さな顔つき）| 掲載日 | 難易度。顔は最大 3 人まで重ねる（Issue #93） {%- endcomment %}
+        <p class="meta-row text-[14px] text-text-sub">
+          {%- if page.author_list.size > 0 %}<span class="meta-author"><span class="meta-faces">{% for a in page.author_list limit:3 %}{% include author_face.html a=a %}{% endfor %}</span>{% include author_names.html authors=page.author_list %}</span>{% endif %}
           <span>{{ page.published_on }} 掲載</span>
           {%- if page.updated_on %}<span>{{ page.updated_on }} 更新</span>{% endif %}
           {%- comment -%} 過去の号の目次から引いた難易度（_plugins/difficulty.rb・Issue #36）。0066 号から廃止 {%- endcomment %}
@@ -50,7 +52,7 @@
       <div class="article-shell">
 
         {%- comment -%} 記事の頭から下: 本文の列。右の柱はこの箱の高さに立つので、柱の頭は冒頭写真（無ければ本文）の頭と揃う {%- endcomment %}
-        <div class="article-main">
+        <div class="article-main" id="article-main">
         {%- comment -%} 本文冒頭の画像を JS が昇格させる受け皿（js/renewal.js） {%- endcomment %}
         <div class="article-chrome mx-auto max-w-article px-6">
           <figure class="post-hero article-hero-img" id="post-hero"></figure>
@@ -70,6 +72,8 @@
 
         <div class="article-rail-col article-chrome">
           <aside class="article-rail">
+            {%- comment -%} 柱が貼り付いたら（＝記事の頭が画面から去ったら）一番上に題を出す。押すとページの先頭へ（Issue #93・js/renewal.js） {%- endcomment %}
+            <div class="rail-title"><a href="#" tabindex="-1">{{ page.title }}{% include icon_chevron.html dir="up" %}</a></div>
             {%- if page.author_list.size > 0 %}
             {% include article/rail_author.html %}
             {%- endif %}
