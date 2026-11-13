@@ -506,8 +506,19 @@
      serif（Noto Serif）の見出しは字間 0。メタ下の罫線は見出しまわりと本文の区切りで、上下ともガッツリ空ける
      ============================================================ */
 
-  /* 記事の箱: 見出し〜文末。サイドバーの柱の基準（:has() で冒頭写真の有無も見る） */
+  /* 記事の箱: 見出し〜文末。:has() で冒頭写真の有無も見る。
+     広い画面では「本文 740 + 間 40 + 柱 264 + 右の余白 24」= 1068px を一組にして画面の真ん中へ（Issue #90）。
+     本文は 740px の中で左右 24px 引いて組むので、右にも 24px 空けて字面の左右を揃える。
+     中の見出し・本文・文末は mx-auto のまま、右の padding で 740px の幅に押し込める */
   .article-shell { position: relative; }
+  /* 記事の頭は本文と同じ 740px の列。広い画面では右の padding（柱のぶん）へはみ出して一組の幅いっぱいに */
+  .article-head { max-width: var(--container-article); margin: 0 auto; }
+  /* 本文の列: 柱の基準。柱の頭は冒頭写真 / 本文の頭（の上マージンが外へ抜けた位置）に揃う */
+  .article-main { position: relative; }
+  @media (min-width: 1121px) {
+    .article-shell { max-width: 1068px; margin: 0 auto; padding-right: 328px; }
+    .article-head { max-width: none; margin-right: -328px; }
+  }
 
   /* 冒頭写真（JS が本文の最初の画像を昇格させる）。角丸は写真そのものに——
      figure に掛けるとキャプションぶん枠が縦に伸び、写真の下だけ角が立って切れて見える */
@@ -677,14 +688,16 @@
   .article-body:is(.author-note, .author-note-shared) :is(h2, h3, h4):first-child { margin-top: 0; }
   @media (max-width: 480px) { .article-body.author-note { padding-left: 0; } }
 
-  /* ---------- 右サイドバー: 記事の箱の右端に箱と同じ高さの柱を立て、その中で sticky。
-     箱が尽きる（＝レコメンドに入る）とサイドバーも一緒に流れて重ならない ---------- */
+  /* ---------- 右サイドバー: 本文の列（.article-main）の右に列と同じ高さの柱を立て、その中で sticky。
+     箱が尽きる（＝レコメンドに入る）とサイドバーも一緒に流れて重ならない。
+     本文との仕切りは余白だけ（Issue #90 で罫線を試したが、無い方が静かで良い判） ---------- */
   .article-rail-col {
     position: absolute;
-    top: 80px;          /* 初期位置は記事見出しの肩（.article-header の padding-top と揃える） */
+    top: 0;             /* 本文の列（.article-main）の頭 = 冒頭写真 / 本文の頭 */
     bottom: 0;
-    right: 34px;
-    width: 232px;
+    right: -304px;      /* 列（740）の右へ 304 はみ出す ＝ 柱の右端が一組（1068）の右端から 24px 内側（本文の字の左と対称） */
+    width: 264px;       /* 本文との間の余白 32px + 中身 232px */
+    padding-left: 32px;
   }
   .article-rail {
     position: sticky;
@@ -724,8 +737,8 @@
   .reco-col a:hover { color: var(--color-accent); }
   .reco-col .m { display: block; margin-top: 2px; font-size: 11.5px; color: var(--color-text-sub); }
 
-  /* 畳む境目: 本文の右端（50vw + 346px）とサイドバーの左端（100vw - 266px）が 40px 以上離れる幅から下 */
-  @media (max-width: 1300px) {
+  /* 畳む境目: 本文と柱の一組（1068px）の外に、ヘッダと同じくらいの余白（左右 24px 以上）が取れなくなる幅から下 */
+  @media (max-width: 1120px) {
     .article-rail-col { display: none; }
     .mobile-rail {
       display: flex;
