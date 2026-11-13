@@ -18,64 +18,27 @@ module Rubima
     safe true
     priority :high
 
-    VOLUME_DIR_RE = %r{\Aarticles/([^/]+)/_posts/}
-    SECTION_RE = /^(?=\#{2,4}\s)/
-    POST_URL_RE = %r{post_url\s+articles/([^/\s]+)/(\S+)\s*%\}}
     # 「(難易度：低)」「（難易度：高。一言）」。閉じ括弧の無い書き方にも倒れる
     PAREN_RE = /[（(]\s*難易度\s*[：:]\s*(.+?)\s*[)）]\s*$/
     LOOSE_RE = /難易度\s*[：:]\s*([^\n)）]+)/
 
+    # 目次の読み方は volume_index.rb（説明文の summary.rb と共用）
     def generate(site)
-      by_path = {}
-      by_id = {}
-      site.posts.docs.each do |post|
-        by_path[post.relative_path] = post
-        by_id[post.id] = post
-      end
+      VolumeIndex.each_entry(site) do |post, text|
+        next if post.data.key?("difficulty")
 
-      site.posts.docs.each do |index|
-        tags = Array(index.data["tags"])
-        next unless tags.include?("index")
-
-        volume = index.relative_path[VOLUME_DIR_RE, 1] or next
-
-        sections(index.content).each do |dir, name, value|
-          give(by_path["articles/#{dir}/_posts/#{name}.md"], volume, value)
-        end
-
-        Array(index.data["articles_in_volume"]).each do |entry|
-          next unless entry.is_a?(Hash)
-
-          value = extract(entry["comment"].to_s) or next
-          give(by_id[entry["id"].to_s], volume, value)
-        end
+        value = extract(text) or next
+        post.data["difficulty"] = value
       end
     end
 
     private
-
-    # 目次の本文を見出しで割り、[記事のディレクトリ, 記事のファイル名, 難易度] を返す
-    def sections(content)
-      content.to_s.split(SECTION_RE).filter_map do |sec|
-        m = sec.lines.first.to_s.match(POST_URL_RE) or next
-        value = extract(sec) or next
-        [m[1], m[2], value]
-      end
-    end
 
     def extract(text)
       m = text.match(PAREN_RE) || text.match(LOOSE_RE) or return nil
       # 値に md のリンクが混じることがある（0033 号「[ktkr](http://…)」）。文字だけ残す
       value = m[1].gsub(/\[([^\]]*)\]\([^)]*\)/, '\1').strip
       value.empty? ? nil : value
-    end
-
-    def give(post, volume, value)
-      return unless post
-      return unless post.relative_path[VOLUME_DIR_RE, 1] == volume # その号の記事だけ
-      return if post.data.key?("difficulty")
-
-      post.data["difficulty"] = value
     end
   end
 end
