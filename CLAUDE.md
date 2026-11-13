@@ -53,7 +53,7 @@ _layouts/
   default.html   … 汎用ページ（FAQ・バックナンバー等。page.wide で広幅 1080px）
   post.html      … 記事 + 号 index の二役（tags に 'index' を含むと号モード）。記事モードは proto/a/article.html の翻訳:
                    記事の頭の下の本文の列（.article-main）の右に柱を立て、サイドバー（著者・目次・共有）はその中で sticky。
-                   本文と柱は一組で画面の中央、記事の頭はその幅いっぱい（Issue #90）。1120px 以下は本文の上の三枠に畳み、SHARE は画面下に浮かぶ
+                   本文と柱は一組で画面の中央、記事の頭はその上に窓幅いっぱいの帯（Issue #90）。1120px 以下は本文の上の三枠に畳み、SHARE は画面下に浮かぶ
   series.html    … シリーズページ（プラグインが自動生成）
 _includes/
   base.html      … 相対パス計算（下記「罠」参照）
