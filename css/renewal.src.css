@@ -133,8 +133,9 @@
   :where(.home, .site-footer) :where(img) { max-width: 100%; display: block; }
   .site-header, .home, .site-footer { letter-spacing: 0.02em; line-height: 1.95; }
 
-  /* --- ヘッダ（全ページ共通）: 罫線なし・紙面いっぱい。枠と RSS は utility（renewal_header.html）。
-     ロゴ（.brand）はフッタと共用、ナビの a は 5 本並ぶ部品なので class --- */
+  /* --- ヘッダ（全ページ共通）: 紙面いっぱい、下に罫線を一本（Issue #20 で足した。見出しまわりが締まる）。
+     枠と RSS は utility（renewal_header.html）。ロゴ（.brand）はフッタと共用、ナビの a は 5 本並ぶ部品なので class --- */
+  .site-header { border-bottom: 1px solid var(--color-border); }
   .brand { display: flex; align-items: baseline; gap: 14px; }
   /* 仮ロゴ。作字（Issue #22）が入ったらこの節ごと差し替える */
   .brand-logo {
@@ -150,6 +151,11 @@
     color: var(--color-text-sub);
     text-transform: uppercase;
   }
+  /* ヘッダを一列に組むには約 952px 要る（ロゴ 238 + ナビ 594 + 余白 120）。メニューボタンに畳む 900px までの間は
+     飾りの英字（副題）を先に引っ込めて一列を保つ（Issue #20）。フッタのロゴは別なので .site-header に限る */
+  @media (min-width: 901px) and (max-width: 1000px) {
+    .site-header .brand-sub { display: none; }
+  }
   .site-nav { display: flex; flex-wrap: wrap; gap: 6px 30px; font-size: 13.5px; }
   .site-nav a {
     padding-bottom: 3px;
@@ -161,7 +167,7 @@
   /* --- ナビのドロップダウン（Issue #3）: シリーズ / バックナンバー ---
      親リンクは一覧ページへ飛ぶまま。:hover と :focus-within で開く（CSS だけ）。
      閉じる時は visibility を 0.15s 遅らせて、親からパネルへ斜めに降りる間に消えないようにする。
-     狭幅はハンバーガー未設計（Issue #20）なのでパネルごと出さない（下のレスポンシブ節） */
+     狭幅はメニュー（Issue #20）の中の畳み物になる（下のレスポンシブ節） */
   .site-header { position: relative; z-index: 40; }   /* パネルを本文（トップの帯・記事の箱）より上に */
   .nav-drop { position: relative; }
   .nav-drop > a { display: inline-flex; align-items: center; gap: 2px; }
@@ -252,6 +258,25 @@
     .nav-panel, .nav-drop > a svg { transition: none; }
   }
 
+  /* --- 狭幅のメニューボタン（Issue #20）: 広い画面では出さない。開くと ≡ が × に替わる --- */
+  .nav-toggle {
+    display: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: 0 -8px 0 0;   /* 押せる面は広く、見た目の右端はロゴの左端と同じ 24px に揃える */
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .nav-toggle svg { width: 24px; height: 24px; fill: currentColor; }
+  .nav-toggle-close, .site-header.is-menu-open .nav-toggle-open { display: none; }
+  .site-header.is-menu-open .nav-toggle-close { display: block; }
+  .nav-toggle:hover { background: var(--color-bg-soft); }
+
   /* --- 配色スイッチ（Issue #7・案ハ「三連ボタン」 見本帳 proto/a/theme-switch.html）---
      ☀ ◐ ☾ = ライト / 自動（OS に合わせる）/ ダーク。選んでいる一つに紙色の座布団を敷く。
      状態の正は <html data-theme>（無し = 自動）。座布団も CSS だけで決まるので、JS より先に描画されてもずれない。
@@ -259,8 +284,7 @@
   .theme-switch {
     display: inline-flex;
     align-items: center;
-    padding-left: 22px;
-    border-left: 1px solid var(--color-border);
+    margin-left: 6px;   /* 区切りの縦罫は Issue #20 で外した。ナビの字面から少しだけ離す */
     line-height: 1;
   }
   .theme-seg {
@@ -1283,14 +1307,76 @@
 
   /* ---------- レスポンシブ ---------- */
   @media (max-width: 900px) {
-    /* proto はナビを隠すが、ハンバーガーが未設計（Issue #20）なので折り返して残す */
-    .site-nav { gap: 4px 18px; font-size: 12.5px; }
-    /* ドロップダウン（Issue #3）: 親の下ではなくヘッダ幅いっぱいに敷く（.site-header が基準）。シリーズは二段 */
+    /* --- 狭幅のメニュー（Issue #20）: ヘッダはロゴとボタンの一列。ナビはヘッダの真下に敷くパネルに畳み、
+       ボタン（.nav-toggle）で .site-header に .is-menu-open を付け外す（js/renewal.js）。
+       行は指で押せる高さ（約 50px）に、罫線で区切る。シリーズ / バックナンバーはパネルの中の畳み物 */
+    .nav-toggle { display: grid; }
+    .site-nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      display: none;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 0;
+      max-height: calc(100dvh - 84px);   /* ヘッダの高さぶん引いて、長くなったらパネルの中だけ転がす */
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 4px 24px 28px;
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: 0 18px 32px -18px rgba(31, 30, 27, 0.22);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .site-header.is-menu-open .site-nav { display: flex; }
+    .site-nav > a,
+    .nav-drop > a {
+      display: flex;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .site-nav > a:hover, .nav-drop > a:hover { border-color: var(--color-border); color: var(--color-accent); }
+    .nav-drop > a { justify-content: space-between; }
+    .nav-drop > a svg { width: 20px; height: 20px; }
+    /* 畳み物: 浮かせず流れの中に開く。枠も影も外して、字下げだけで親との親子を見せる */
     .nav-drop { position: static; }
-    .nav-panel { left: 24px; right: 24px; min-width: 0; margin-top: -8px; }
+    .nav-panel {
+      position: static;
+      display: none;
+      min-width: 0;
+      margin: 0;
+      padding: 12px 0 18px 14px;
+      border: 0;
+      border-bottom: 1px solid var(--color-border);
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      font-size: 14px;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: none;
+    }
+    .nav-drop.is-open .nav-panel { display: grid; }
+    .nav-drop.is-open > a { border-bottom-color: transparent; color: var(--color-accent); }
     .nav-panel::before { content: none; }
-    .nav-panel-series { grid-template-columns: 1fr 1fr; gap: 0 24px; }
+    .nav-panel-series { grid-template-columns: 1fr 1fr; gap: 0 24px; padding-top: 12px; }
     .site-nav .nav-panel a { white-space: normal; }
+    .nav-panel-years ul { grid-template-columns: repeat(4, max-content); gap: 0 32px; }   /* タブレット幅で年が間延びしないよう、字の幅で詰める */
+    .site-nav .nav-panel a.nav-panel-all { margin-top: 12px; }
+    /* 配色スイッチはパネルの底、行の頭（左端）に揃えて置く。指で押すので一回り大きく:
+       ボタン 28×24 → 36×30、アイコン 16 → 18（押せる高さは広い画面と同じく ::after で上下に水増し）。
+       座布団の一歩も ボタン幅 36 + gap 3 = 39px に掛け直す */
+    .theme-switch { margin: 22px 0 0; }
+    .theme-seg { gap: 3px; }
+    .theme-seg button { width: 36px; height: 30px; }
+    .theme-seg svg { width: 18px; height: 18px; }
+    .theme-seg::before { width: 36px; height: 30px; transform: translateX(39px); }
+    :root[data-theme="light"] .theme-seg::before { transform: translateX(0); }
+    :root[data-theme="dark"] .theme-seg::before { transform: translateX(78px); }
     /* 2列: 4列用の nth 指定を打ち消してから 2列用の罫線を引き直す */
     .cards { grid-template-columns: 1fr 1fr; gap: 46px 36px; }
     .card:nth-child(n)::before { content: ""; left: -18px; }

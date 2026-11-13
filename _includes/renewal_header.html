@@ -1,15 +1,21 @@
-<header class="site-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2.5 px-12 py-7 narrow:px-6 narrow:py-5">
-  {%- comment -%} 案A: 罫線なし・紙面いっぱいに左右へ開く（Issue #8）。ロゴは仮（作字は Issue #22）。
-      右端は配色スイッチ（Issue #7） {%- endcomment -%}
+<header class="site-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2.5 px-12 py-7 narrow:items-center narrow:px-6 narrow:py-4">
+  {%- comment -%} 案A: 紙面いっぱいに左右へ開き、下に罫線を一本（Issue #8 / #20）。ロゴは仮（作字は Issue #22）。
+      右端は配色スイッチ（Issue #7）。狭幅（≤900px）はロゴとメニューボタンだけの一列にして、
+      ナビはボタンで開くパネルに畳む（Issue #20。開閉は js/renewal.js） {%- endcomment -%}
   <a class="brand" href="{{base}}{{ site.baseurl }}/">
     <span class="brand-logo">るびま</span>
     <span class="brand-sub">Rubyist Magazine</span>
   </a>
-  <nav class="site-nav">
+  {%- comment -%} Material Symbols Outlined: menu / close（公式 SVG をインライン） {%- endcomment %}
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
+    <svg class="nav-toggle-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg>
+    <svg class="nav-toggle-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+  </button>
+  <nav class="site-nav" id="site-nav" aria-label="サイト">
     <a href="{{base}}{{ site.baseurl }}/#latest">最新号</a>
     {%- comment -%} シリーズ / バックナンバーはドロップダウン（Issue #3）。親リンクは今まで通り一覧ページへ。
         開くのは hover と focus-within（Tab で親に来たら開き、そのまま中へ進める）。CSS だけで動く。
-        狭幅（narrow）はハンバーガー未設計（Issue #20）なのでパネルを出さず、親リンクだけ残す {%- endcomment %}
+        狭幅（narrow）はメニューの中で畳み物（アコーディオン）になり、親リンクのタップで開閉する（js/renewal.js） {%- endcomment %}
     <div class="nav-drop">
       <a href="{{base}}{{ site.baseurl }}/series/" aria-haspopup="true">シリーズ{% include icon_chevron.html dir="down" %}</a>
       <div class="nav-panel nav-panel-series">
