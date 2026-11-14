@@ -99,7 +99,42 @@ document.addEventListener('DOMContentLoaded', function () {
       });
       var tocBox = document.getElementById('toc-box');
       if (tocBox) tocBox.hidden = false;
+      watchCurrent(hs, tocs);
     }
+  }
+
+  // いま読んでいる節を目次で示す（Issue #93）。画面の上から 120px の線より上に頭が来た最後の見出しを「いま」とし、
+  // 両方の目次の li に .is-current を付け替える。目次の項目を押した時もスクロールで飛ぶので同じ道筋で付く。
+  // 柱の目次が長くて枠の中で転がる時は、いまの項目が枠の外に出ないよう枠だけ転がす（窓は動かさない）
+  function watchCurrent(hs, tocs) {
+    var LINE = 120;
+    var items = tocs.map(function (toc) { return toc.querySelectorAll('li'); });
+    var current = -1;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var idx = -1;
+      for (var i = 0; i < hs.length; i++) {
+        if (hs[i].getBoundingClientRect().top <= LINE) idx = i; else break;
+      }
+      if (idx === current) return;
+      current = idx;
+      items.forEach(function (lis, t) {
+        lis.forEach(function (li, i) { li.classList.toggle('is-current', i === idx); });
+        var li = lis[idx];
+        var box = tocs[t];
+        if (li && box.scrollHeight > box.clientHeight) {
+          var top = li.offsetTop - box.offsetTop;
+          if (top < box.scrollTop) box.scrollTop = top - 20;
+          else if (top + li.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = top + li.offsetHeight - box.clientHeight + 20;
+        }
+      });
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   }
 
   var bar = document.getElementById('share-bar');
@@ -345,6 +380,31 @@ document.addEventListener('DOMContentLoaded', function () {
   function onChange() { if (!mq.matches) setOpen(false); }
   if (mq.addEventListener) mq.addEventListener('change', onChange);
   else if (mq.addListener) mq.addListener(onChange);   // Safari 13 以前
+})();
+
+// ---------- 柱の一番上の題（Issue #93） ----------
+// 柱（.article-rail）は top: 40px で sticky。本文の列（#article-main）の頭が 40px の線より上へ去ったら
+// 「貼り付いた」とみなして .is-stuck を付け、題を出す。題を押すとページの先頭へ（動きを減らす設定なら一瞬で）
+(function () {
+  var rail = document.querySelector('.article-rail');
+  var main = document.getElementById('article-main');
+  var link = rail && rail.querySelector('.rail-title > a');
+  if (!rail || !main || !link || !('IntersectionObserver' in window)) return;
+  var sentinel = document.createElement('div');
+  sentinel.setAttribute('aria-hidden', 'true');
+  sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none';
+  main.prepend(sentinel);
+  new IntersectionObserver(function (entries) {
+    var e = entries[0];
+    var stuck = !e.isIntersecting && e.boundingClientRect.top < 40;
+    rail.classList.toggle('is-stuck', stuck);
+    link.tabIndex = stuck ? 0 : -1;   // 畳んでいる間は Tab で止まらない
+  }, { rootMargin: '-40px 0px 0px 0px' }).observe(sentinel);
+  link.addEventListener('click', function (e) {
+    e.preventDefault();
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
 })();
 
 // 6) トップのヒーローのスライドショー（Issue #29-1）

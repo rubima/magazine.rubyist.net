@@ -102,6 +102,44 @@
   }
 }
 
+/* --- コードの色（Issue #93 の続き）: 本家の css/syntax.css（colorful・白地固定）の代わりに、紙と墨に合わせて仕立てる。
+   ハイライトの色は語の種類ごとに一つずつ。ライトは白っぽい紙の上で 4.5:1 以上、ダーク「夜の書斎」は地より一段明るい
+   墨色の板に、彩度を落とした色で。Ruby の予約語は Ruby 赤（ダークはピンク）で、るびまらしさをここにも --- */
+:root {
+  --code-bg: #fffefb;           /* コードの板: 地（生成り）より一段白い紙 */
+  --code-border: #e4e1d6;
+  --code-inline-bg: #ece8dc;    /* 文中の code: 地より二段深い紙。地との差で拾えるように */
+  --code-inline-border: #ddd8ca;
+  --code-text: #2b2a26;
+  --code-comment: #736e62;
+  --code-keyword: #ae1a2f;
+  --code-string: #3f6e2a;
+  --code-number: #9a5200;
+  --code-constant: #1d5b85;
+  --code-function: #6b3a96;
+  --code-symbol: #8a3c80;
+  --code-variable: #2a6870;
+  --code-regex: #9a5200;
+  --code-line-hl: #fbf3d9;
+  @variant dark {
+    --code-bg: #23211d;
+    --code-border: #35322b;
+    --code-inline-bg: #2f2c26;
+    --code-inline-border: #403c34;
+    --code-text: #e3dfd4;
+    --code-comment: #8f8a7e;
+    --code-keyword: #ef8396;
+    --code-string: #a9c98b;
+    --code-number: #e2b072;
+    --code-constant: #8fbedd;
+    --code-function: #c6a8ea;
+    --code-symbol: #e0a3d6;
+    --code-variable: #86c6c9;
+    --code-regex: #e2b072;
+    --code-line-hl: #3a3424;
+  }
+}
+
 @layer base {
   * { box-sizing: border-box; }
 
@@ -479,10 +517,12 @@
     border-left: 3px solid var(--color-accent);
     color: var(--color-text-sub);
   }
-  /* コード枠（syntax.css は線の太さと種類だけ指定し色は currentColor＝墨）の線を、ほかの罫線と同じ色に */
-  pre.highlight, figure.highlight { border-color: var(--color-border); }
+  /* コード（Issue #93 の続き）: 本家の syntax.css は読まず（renewal_head.html）、色はすべて上の --code-* から。
+     板は地より一段白い紙に細い罫。ハイライトの有無（pre.highlight / 素の pre）で見た目を変えない */
   .post-body pre {
-    background: var(--color-bg-soft);
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    color: var(--code-text);
     padding: 14px 16px;
     border-radius: 8px;
     overflow-x: auto;
@@ -490,7 +530,36 @@
     line-height: 1.6;
   }
   .post-body code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; }
-  .post-body p > code, .post-body li > code { background: var(--color-bg-soft); padding: 1px 5px; border-radius: 4px; }
+  /* 文中の code: 地より二段深い紙に細い罫で、地から浮かせる。p / li だけでなく対談の dd や表の中も */
+  .post-body :not(pre) > code {
+    padding: 1px 5px;
+    border: 1px solid var(--code-inline-border);
+    border-radius: 4px;
+    background: var(--code-inline-bg);
+    color: var(--code-text);
+  }
+  /* ハイライトの色分け（rouge のクラス）。語の種類ごとにまとめる。.err は rouge が読めない字に付けるだけなので色を付けない */
+  .highlight .hll { display: block; background: var(--code-line-hl); }
+  .highlight :is(.c, .c1, .cm, .cd, .ch, .cpf, .cs) { color: var(--code-comment); font-style: italic; }
+  .highlight .cp { color: var(--code-comment); }
+  .highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kv, .ow, .nt) { color: var(--code-keyword); }
+  .highlight .kt { color: var(--code-constant); }
+  .highlight :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .sh, .dl, .sx) { color: var(--code-string); }
+  .highlight :is(.se, .si) { color: var(--code-number); }
+  .highlight :is(.sr) { color: var(--code-regex); }
+  .highlight :is(.ss) { color: var(--code-symbol); }
+  .highlight :is(.m, .mb, .mf, .mh, .mi, .mo, .mx, .il) { color: var(--code-number); }
+  .highlight :is(.nc, .nn, .no, .ne, .nb, .bp, .vc) { color: var(--code-constant); }
+  .highlight :is(.nf, .fm, .nd) { color: var(--code-function); }
+  .highlight :is(.nv, .vi, .vg, .na, .nl) { color: var(--code-variable); }
+  .highlight :is(.n, .o, .p, .w, .nx, .py) { color: inherit; }
+  .highlight .err { color: inherit; background: none; }
+  .highlight .gd { color: var(--code-keyword); }
+  .highlight .gi { color: var(--code-string); }
+  .highlight :is(.gh, .gu, .gs) { font-weight: 700; }
+  .highlight .ge { font-style: italic; }
+  .highlight :is(.gp, .go) { color: var(--code-comment); }
+  .highlight .gp { font-weight: 700; }
   .post-body iframe { max-width: 100%; }
   .post-body table { border-collapse: collapse; display: block; overflow-x: auto; }
   .post-body th, .post-body td { border: 1px solid var(--color-border); padding: 6px 12px; font-size: 14.5px; }
@@ -553,6 +622,8 @@
     font-size: 22px;
     line-height: 1.4;
   }
+  /* 目次から飛んだ見出しを画面の天井に貼り付かせない（柱の sticky の位置 40px と揃える） */
+  .article-body :is(h2, h3) { scroll-margin-top: 40px; }
   .article-body h4 { margin: 47px 0 17px; font-size: 18px; line-height: 1.4; }   /* 1.7 → 1.4 の削れ（約 3px）を足し戻し */
   /* 文字を伴う見出しの話者アイコン（JS が判定）だけを一行に並べる。画像だけの見出しは図版のまま */
   .article-body img.heading-icon {
@@ -567,7 +638,7 @@
   .article-body img { margin: 44px auto; border-radius: var(--radius-card); }
   .article-body a { text-decoration: none; border-bottom: 1px solid transparent; }
   .article-body a:hover { border-bottom-color: currentColor; }
-  .article-body pre { font-size: 14.5px; }
+  .article-body pre { margin: 0 0 30px; font-size: 14.5px; }   /* 下の空きを段落と同じ 30px に（UA 既定の 1em だと次の段落に詰まる） */
   .article-body th, .article-body td { font-size: 15.5px; }
   /* インタビューの対話: md の定義リスト（話者\n: 発言）をそのまま受ける。md 無改造の掟 */
   .article-body dl { margin: 0 0 30px; }
@@ -601,7 +672,7 @@
   .article-body sup[role="doc-noteref"] {
     vertical-align: 0.4em;   /* super だと行が押し広がるので、ずらすだけにする */
     line-height: 0;
-    margin: 0 0.15em 0 0.25em;   /* 戻ってきた時の輪が前後の字に掛からない間合い */
+    margin: 0 0.35em;   /* 前後の字との間合い（左右とも約 5px）。札が字に貼り付いて見えないように */
     scroll-margin-top: 30vh;
   }
   .article-body a.footnote,
@@ -610,8 +681,8 @@
     min-width: 1.6em;
     padding: 2.5px 4px 3.5px;   /* 数字は字面が下に寄って見えるので、上下の余白を 0.5px ずつ振って目の中央へ（1px だと上へ行き過ぎた） */
     border-radius: 4px;
-    background: var(--color-ruby);      /* 題箋: Ruby 赤の地に白抜き。ダークでも赤のまま（--color-ruby は反転させない） */
-    color: var(--color-on-ruby);
+    background: var(--color-text-sub);  /* 題箋: 墨のうすいの地に紙色で抜く（ダークでは反転して明るい地に暗い字）。赤は触れた時と飛んだ先だけ */
+    color: var(--color-bg);
     font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 700;
@@ -620,9 +691,19 @@
     text-align: center;
   }
   .article-body a.footnote { border-bottom: none; transition: background-color .15s, color .15s; }
-  .article-body a.footnote:hover { background: var(--color-ruby-deep); }
-  /* 注から ↩ で戻ってきた番号: 地はもう赤なので、まわりに赤の輪を掛けて示す */
-  .article-body sup[role="doc-noteref"]:target a.footnote { outline: 1.5px solid var(--color-accent); outline-offset: 1.5px; }
+  /* 触れた時・注から ↩ で戻ってきた番号・飛んだ先の注の番号は Ruby 赤に灯す。
+     ダークは差し色（ピンク）の地に暗い字で抜き、リンクや目次のいまの節と同じトーンに揃える */
+  .article-body a.footnote:hover,
+  .article-body sup[role="doc-noteref"]:target a.footnote,
+  .article-body .footnotes li:target::before { background: var(--color-ruby); color: var(--color-on-ruby); }
+  /* ダークの上書きは要素と ::before で分けて書く（@variant dark は :is() で包むので、::before を混ぜると黙って落ちる） */
+  .article-body a.footnote:hover,
+  .article-body sup[role="doc-noteref"]:target a.footnote {
+    @variant dark { background: var(--color-accent); color: var(--color-bg); }
+  }
+  .article-body .footnotes li:target {
+    @variant dark { &::before { background: var(--color-accent); color: var(--color-bg); } }
+  }
 
   .article-body .footnotes {
     margin: 72px 0 0;
@@ -632,19 +713,19 @@
     line-height: 1.85;
   }
   .article-body .footnotes::before {
-    content: "注";
+    content: "脚注";
     display: block;
     margin-bottom: 16px;
     font-family: var(--font-sans);   /* 明朝より、文末の「著者について」と同じゴシックの札書きに揃える */
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.2em;
-    color: var(--color-accent);
+    color: var(--color-text-sub);   /* 注は本文の従者なので差し色を使わず墨のうすいので */
   }
   .article-body .footnotes ol { margin: 0; padding: 0; list-style: none; counter-reset: fn; }   /* li を grid にすると list-item の連番が消えるので自前で数える */
   .article-body .footnotes li {
     display: grid;
-    grid-template-columns: 2.4em 1fr;
+    grid-template-columns: 2.8em 1fr;   /* 番号の札と注の本文の間合い（札の右に約 23px。2.4em の約 17px から一呼吸ぶん広げた） */
     align-items: baseline;
     margin: 0 -10px 6px;
     padding: 4px 10px;
@@ -656,6 +737,7 @@
   }
   .article-body .footnotes li::before { content: counter(fn); justify-self: start; }
   .article-body .footnotes li:target { background: var(--color-bg-soft); }
+  .article-body .footnotes li::before { transition: background-color .15s, color .15s; }
   .article-body .footnotes li > * { grid-column: 2; }   /* 段落が二つ以上ある注も右の列に積む */
   .article-body .footnotes li > p { margin: 0; }
   .article-body .footnotes li > p + p { margin-top: 8px; }
@@ -684,6 +766,33 @@
   .article-body:is(.author-note, .author-note-shared) :is(h2, h3, h4) { margin: 18px 0 4px; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.6; }
   .article-body:is(.author-note, .author-note-shared) :is(h2, h3, h4):first-child { margin-top: 0; }
   @media (max-width: 480px) { .article-body.author-note { padding-left: 0; } }
+
+  /* ---------- 記事の頭の肩書きとメタ（Issue #93）: 項目の間に短い縦罫。肩書き（号 | シリーズ）とメタで共用 ---------- */
+  /* 罫は項目の枠線でなく、項目の前に置く 1px の棒（::before）。枠線だと罫の長さが行の高さ（line-height）に
+     縛られるが、棒なら行の高さ＝題との間合いはそのままに、罫だけ字の高さほど（0.9em）に詰められる。左右の間合いは 16px ずつ */
+  .meta-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 6px; list-style: none; }
+  /* 項目そのものは flex にしない（flex の中では「0064 号」「日付 掲載」の空白が詰まる）。棒は行の中の inline-block で、
+     字面の真ん中に来るよう少し沈める */
+  .meta-row > * + *::before {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 0.9em;
+    margin: 0 16px;
+    vertical-align: -0.1em;
+    background: var(--color-border);
+  }
+  /* 著者の小さな顔。共著は少し重ねる。縁取りは帯の地色で抜く。寸法は親から（onerror で img が span.noface に化けるため） */
+  .meta-author { display: inline-flex; align-items: center; gap: 8px; }
+  .meta-faces { display: inline-flex; }
+  .meta-faces > img, .meta-faces > .noface { width: 22px; height: 22px; border-radius: 50%; background: var(--color-bg); box-shadow: 0 0 0 2px var(--color-bg-soft); }
+  .meta-faces > .noface { font-size: 10px; background: var(--color-tint); }
+  .meta-faces > * + * { margin-left: -6px; }
+  /* スマホ幅は著者名で行が折れやすい。折れた行の頭に罫が残らないよう、著者は一行に独り立ちさせて次の罫を外す */
+  @media (max-width: 480px) {
+    .meta-row > .meta-author { flex-basis: 100%; justify-content: center; }
+    .meta-row > .meta-author + *::before { content: none; }
+  }
 
   /* ---------- 右サイドバー: 本文の列（.article-main）の右に列と同じ高さの柱を立て、その中で sticky。
      箱が尽きる（＝レコメンドに入る）とサイドバーも一緒に流れて重ならない。
@@ -715,12 +824,60 @@
   .rail-toc { min-height: 0; padding: 20px 0; overflow-y: auto; border-bottom: 1px solid var(--color-border); }
   .rail-toc h4 { margin-bottom: 12px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.22em; color: var(--color-text-sub); }
   .rail-toc ul { list-style: none; }
-  .rail-toc li { margin-bottom: 8px; line-height: 1.6; }
-  .rail-toc li.h3 { padding-left: 14px; }
+  /* 項目の頭にグレーの点（Issue #93）。点は一行目の字の真ん中（行の高さ 1.6em の半分）に置く。h3 は一段下げて点も小さく */
+  .rail-toc li { position: relative; margin-bottom: 8px; padding-left: 13px; line-height: 1.6; }
+  .rail-toc li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(0.8em - 2px);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-text-sub);
+    opacity: 0.5;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+  }
+  .rail-toc li.h3 { margin-left: 14px; }
+  .rail-toc li.h3::before { top: calc(0.8em - 1.5px); width: 3px; height: 3px; }
   .rail-toc a { color: var(--color-text); transition: color 0.15s ease; }
   .rail-toc a:hover { color: var(--color-accent); }
+  /* いま読んでいる節（JS が li に .is-current。押した時もスクロールで読み進めた時も付け替わる） */
+  .rail-toc li.is-current::before { background: var(--color-accent); opacity: 1; }
+  .rail-toc li.is-current > a { color: var(--color-accent); }
 
   .rail-share { display: flex; gap: 10px; align-items: center; padding-top: 18px; }
+
+  /* 柱の一番上の題（Issue #93）: 柱が貼り付いた時（JS が .article-rail に .is-stuck）だけ、上からすっと開く。
+     grid の 0fr → 1fr で高さを畳んだまま持たせ、開く時に下の著者たちが滑らかに押し下がるようにする */
+  .rail-title {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.3s ease, opacity 0.3s ease;
+  }
+  /* 上向きの矢印を題の上の真ん中に乗せ、題は柱の幅いっぱいに使う（矢印は HTML では題の後ろ。order で上へ）。
+     矢印は普段は隠し、触れた時（キーボードで焦点が来た時も）だけ浮かべる。場所は取ったままなので題は動かない */
+  .rail-title > a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);   /* 柱の他の字（著者・目次）と同じゴシックで、柱の中で浮かせない */
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.55;
+    color: var(--color-text);
+    transition: color 0.15s ease;
+  }
+  .rail-title > a:hover { color: var(--color-accent); }
+  .rail-title svg { order: -1; flex-shrink: 0; align-self: center; width: 20px; height: 20px; fill: currentColor; opacity: 0; transform: translateY(3px); transition: opacity 0.2s ease, transform 0.2s ease; }
+  .rail-title > a:is(:hover, :focus-visible) svg { opacity: 0.8; transform: none; }
+  .article-rail.is-stuck .rail-title { grid-template-rows: 1fr; opacity: 1; }
+  /* 開いた時だけ、題の下に罫線と余白（畳んでいる間は高さ 0 なので付けない） */
+  .article-rail.is-stuck .rail-title > a { padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--color-border); }
+  @media (prefers-reduced-motion: reduce) { .rail-title, .rail-title svg { transition: none; } }
 
   /* 狭い画面だけ現れる三枠（著者・目次・共有） */
   .mobile-rail { display: none; }
