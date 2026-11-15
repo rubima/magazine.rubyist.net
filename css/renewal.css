@@ -1094,7 +1094,10 @@
      数字と「号」の大きさは置き場所が決める。頭の 0 は薄墨（墨のうすいのを半分に。ダークでも地に沈む） */
   .vol-num { display: inline-flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
   .vol-num-digits { line-height: 1; }
-  .vol-num-zero { color: var(--color-text-sub); opacity: 0.45; }
+  .vol-num-zero { color: var(--color-text-sub); opacity: 0.45; transition: color 0.2s ease, opacity 0.2s ease; }
+  /* リンクに触れた時は、頭の 0 も薄墨をやめて号数ぜんぶ（0065）がリンクの赤に染まる */
+  a:hover .vol-num-zero,
+  a:focus-visible .vol-num-zero { color: inherit; opacity: 1; }
 
   /* ---------- 最新記事カード ---------- */
   /* 罫線グリッド: カードは gap で等幅を保ち、罫線は擬似要素でガター中央に引く。
