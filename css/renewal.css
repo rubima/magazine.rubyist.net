@@ -1895,49 +1895,43 @@
   }
 
   /* ---------- _includes/series_row.html（左にシリーズの名乗り、右に最新 3 本のカード） ---------- */
-  /* 一シリーズを一枚の板に: 一段深い紙を敷いて角を丸め、名乗りとカードを一つの塊に見せる（区切りの罫は引かない・taea 案） */
-  .series-row {
-    display: grid;
-    grid-template-columns: 340px minmax(0, 1fr);
-    gap: 44px;
-    padding: 40px 44px;
-    border-radius: var(--radius-card);
-    background: var(--color-bg-soft);
-  }
+  /* 一シリーズを一枚の板に: 一段深い紙を敷いて角を丸め、名乗りとタイルを一つの塊に見せる（区切りの罫は引かない・taea 案）。
+     板の中は上から一行ずつ: シリーズ名 → 紹介と本数 → タイル 4 本 → すべて読む */
+  .series-row { padding: 36px 44px 28px; border-radius: var(--radius-card); background: var(--color-bg-soft); }
   .series-row + .series-row { margin-top: 20px; }
   .series-group-head + .series-row { margin-top: 32px; }
-  .series-row-head { display: flex; flex-direction: column; align-items: flex-start; }
   /* シリーズ名がこのページの看板（一番押してほしい所）: 明朝を大きく。hover で赤くなり矢印が右へ */
   .series-row-title { font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1.35; letter-spacing: var(--tracking-serif); }
-  /* 題が折り返しても矢印が最後の字に付いてくるよう、行内に流す */
   .series-row-title .title-link { display: inline; }
   .series-row-title .nobr { white-space: nowrap; }
   .series-row-title .title-link svg { display: inline-block; width: 28px; height: 28px; margin: 0 0 0 2px; vertical-align: -5px; }
-  .series-row-desc { margin-top: 14px; font-size: 14px; line-height: 1.85; color: var(--color-text-sub); }
-  .series-row-meta { margin-top: 10px; font-size: 12px; letter-spacing: 0.04em; color: var(--color-text-sub); }
-  .series-row-head .section-more { margin-top: auto; padding-top: 18px; }
-  /* カードは三つ並べるだけ。トップの罫線グリッド（.cards の擬似要素）はここでは引かない */
-  .series-row-posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-content: start; }
+  .series-row-sub { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-top: 10px; }
+  .series-row-desc { min-width: 0; font-size: 14px; line-height: 1.85; color: var(--color-text-sub); }
+  .series-row-meta { flex-shrink: 0; font-size: 12px; letter-spacing: 0.04em; color: var(--color-text-sub); }
+  /* タイルは 4 本並べるだけ。トップの罫線グリッド（.cards の擬似要素）はここでは引かない */
+  .series-row-posts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
   .series-row-posts .card::before,
   .series-row-posts .card::after { content: none; }
   .series-row-posts .card-thumb { margin-bottom: 12px; }
-  .series-row-posts .card-heading { font-size: 14px; }
+  .series-row-posts .card-heading { margin-bottom: 0; font-size: 14px; }
   /* 写真抜きのカード: 本の目次のように上に罫を一本 */
   .series-row-text .card { padding-top: 14px; border-top: 1px solid var(--color-border); }
+  .series-row-text .card-heading { margin-bottom: 10px; }
+  .series-row-more { margin-top: 20px; text-align: right; }
   @media (max-width: 900px) {
-    .series-row { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 32px 28px; }
+    .series-row { padding: 30px 28px 22px; }
     .series-row-title { font-size: 30px; }
-    .series-row-head .section-more { padding-top: 10px; }
+    .series-row-sub { flex-direction: column; }
+    .series-row-posts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
   }
   @media (max-width: 480px) {
-    /* スマホは横に流して覗かせる（3 本目が少し見切れて、指で送れると分かる） */
-    .series-row { padding: 28px 20px; }
-    /* 板の右の縁まで流して覗かせる（板の padding ぶん食い込む） */
+    .series-row { padding: 26px 20px 18px; }
+    .series-row-title { font-size: 26px; }
+    .series-row-title .title-link svg { width: 24px; height: 24px; vertical-align: -4px; }
+    /* スマホは横に流して覗かせる（板の右の縁まで食い込み、次のタイルが少し見切れて指で送れると分かる） */
     .series-row-posts { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; }
     .series-row-posts::-webkit-scrollbar { display: none; }
     .series-row-posts .card { flex: 0 0 64%; }
-    .series-row-title { font-size: 26px; }
-    .series-row-title .title-link svg { width: 24px; height: 24px; vertical-align: -4px; }
   }
 
   /* ---------- _includes/home/card.html の説明文（シリーズページで summary=true の時だけ） ---------- */

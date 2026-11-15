@@ -1,28 +1,29 @@
 {%- comment -%}
-シリーズ一覧の一行（Issue #37・PR #98 の taea の指摘でカードから組み替え）。include.s に _data/series.yml の1エントリ。
-左 = シリーズ名・紹介・本数と最新・「すべて読む」、右 = 最新記事 3 本（トップの最新記事カード home/card.html。題の頭のシリーズ名は畳む）
+シリーズ一覧の一枚（Issue #37・PR #98）。include.s に _data/series.yml の1エントリ。
+板の中を上から一行ずつ: シリーズ名 → 紹介（左）と本数・最新（右）→ 最新 4 本のタイル（著者欄は省く）→ すべて読む。
+タイルはトップの最新記事カード（home/card.html）。題の頭のシリーズ名は畳む
 {%- endcomment -%}
 {%- assign sr_posts = site.data.home.series_posts[include.s.tag] -%}
 {%- assign sr_new = sr_posts | first -%}
-{%- comment -%} 最新 3 本に写真が 2 枚未満のシリーズ（古い連載に多い）は、空の色面を並べず写真抜きのカードに説明文を添える {%- endcomment -%}
-{%- assign sr_shown = sr_posts | slice: 0, 3 -%}
+{%- comment -%} 最新 4 本に写真が 3 枚未満のシリーズ（古い連載に多い）は、空の色面を並べず写真抜きのカードに説明文を添える {%- endcomment -%}
+{%- assign sr_shown = sr_posts | slice: 0, 4 -%}
 {%- assign sr_photos = sr_shown | where_exp: "p", "p.first_image" -%}
-{%- if sr_photos.size < 2 %}{% assign sr_text = true %}{% else %}{% assign sr_text = false %}{% endif -%}
-{%- comment -%} 題が折り返しても矢印が一字だけ次の行へ落ちないよう、最後の一字と矢印を一つの塊に {%- endcomment -%}
+{%- if sr_photos.size < 3 %}{% assign sr_text = true %}{% else %}{% assign sr_text = false %}{% endif -%}
+{%- comment -%} 狭い画面で題が折り返しても矢印が一字だけ次の行へ落ちないよう、最後の一字と矢印を一つの塊に {%- endcomment -%}
 {%- assign sr_len = include.s.title | size | minus: 1 -%}
 {%- assign sr_head = include.s.title | slice: 0, sr_len -%}
 {%- assign sr_tail = include.s.title | slice: sr_len, 1 -%}
 {%- capture sr_href %}{{ base }}{{ site.baseurl }}/series/{{ include.s.tag }}/{% endcapture -%}
 <section class="series-row">
-  <div class="series-row-head">
-    <h3 class="series-row-title"><a class="title-link" href="{{ sr_href }}">{{ sr_head }}<span class="nobr">{{ sr_tail }}{% include icon_chevron.html %}</span></a></h3>
+  <h3 class="series-row-title"><a class="title-link" href="{{ sr_href }}">{{ sr_head }}<span class="nobr">{{ sr_tail }}{% include icon_chevron.html %}</span></a></h3>
+  <div class="series-row-sub">
     <p class="series-row-desc">{{ include.s.description }}</p>
     <p class="series-row-meta">{{ sr_posts | size }} 本{% if sr_new %} · 最新 {{ sr_new.published_on | slice: 0, 7 }}{% endif %}</p>
-    <a class="section-more" href="{{ sr_href }}">すべて読む{% include icon_chevron.html %}</a>
   </div>
   <div class="series-row-posts{% if sr_text %} series-row-text{% endif %}">
   {%- for p in sr_shown %}
-    {% include home/card.html post=p trim=include.s.title nothumb=sr_text summary=sr_text %}
+    {% include home/card.html post=p trim=include.s.title nothumb=sr_text summary=sr_text noauthor=true %}
   {%- endfor %}
   </div>
+  <div class="series-row-more"><a class="section-more" href="{{ sr_href }}">すべて読む{% include icon_chevron.html %}</a></div>
 </section>
