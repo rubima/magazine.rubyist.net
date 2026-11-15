@@ -1,6 +1,7 @@
 {%- comment -%}
 シリーズカード共通部品。include.s に _data/series.yml の1エントリを渡す。
-そのシリーズの直近8本から最初の写真を探してカードのバナーにする。
+トップの最新記事カード（home/card.html）と同じ作法: 写真 → 件数と最新 → 題 → 一行紹介。
+写真はそのシリーズの直近8本から最初の一枚。無ければ桜鼠の色面にシリーズ名を明朝で
 {%- endcomment -%}
 {%- assign sc_posts = site.data.home.series_posts[include.s.tag] -%}
 {%- assign sc_img = nil -%}
@@ -8,13 +9,13 @@
 {%- if p.first_image -%}{%- assign sc_img = p.first_image -%}{%- break -%}{%- endif -%}
 {%- endfor -%}
 {%- assign sc_new = sc_posts | first -%}
-<a class="series-card" href="{{ base }}{{ site.baseurl }}/series/{{ include.s.tag }}/">
-{%- if sc_img -%}
-<div class="series-card-img"><img src="{{ base }}{{ site.baseurl }}/images/{{ sc_img }}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
-{%- endif -%}
-<div class="series-card-body">
-<p class="series-card-title">{{ include.s.title }}</p>
-<p class="series-card-desc">{{ include.s.description }}</p>
-<p class="series-card-count">{{ sc_posts | size }} 本{% if sc_new %} ・ 最新: {{ sc_new.published_on | date: "%Y-%m" }}{% endif %}</p>
-</div>
+<a class="card series-card" href="{{ base }}{{ site.baseurl }}/series/{{ include.s.tag }}/">
+  {%- if sc_img %}
+  <div class="card-thumb"><img src="{{ base }}{{ site.baseurl }}/images/{{ sc_img }}" alt="" loading="lazy"></div>
+  {%- else %}
+  <div class="card-thumb card-word series-card-word">{{ include.s.title }}</div>
+  {%- endif %}
+  <p class="card-date">{{ sc_posts | size }} 本{% if sc_new %} · 最新 {{ sc_new.published_on | slice: 0, 7 }}{% endif %}</p>
+  <h3 class="card-heading">{{ include.s.title }}</h3>
+  <p class="series-card-desc">{{ include.s.description }}</p>
 </a>

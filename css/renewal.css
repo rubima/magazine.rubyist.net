@@ -210,9 +210,9 @@
      見た目の正は proto。class は proto の名前を温存して components 層に刻んだ。
      preflight を入れていないので、案A の面の中だけ余白とリンクを素に戻す
      ============================================================ */
-  :where(.site-header, .home, .site-footer, .article-chrome) :where(h1, h2, h3, h4, p, ul, ol, li, figure, blockquote, details, summary) { margin: 0; padding: 0; }
-  :where(.site-header, .home, .site-footer, .article-chrome) :where(a) { color: inherit; text-decoration: none; }
-  :where(.home, .site-footer) :where(img) { max-width: 100%; display: block; }
+  :where(.site-header, .home, .listing, .site-footer, .article-chrome) :where(h1, h2, h3, h4, p, ul, ol, li, figure, blockquote, details, summary) { margin: 0; padding: 0; }
+  :where(.site-header, .home, .listing, .site-footer, .article-chrome) :where(a) { color: inherit; text-decoration: none; }
+  :where(.home, .listing, .site-footer) :where(img) { max-width: 100%; display: block; }
   .site-header, .home, .site-footer { letter-spacing: 0.02em; line-height: 1.95; }
 
   /* --- ヘッダ（全ページ共通）: 紙面いっぱい、下に罫線を一本（Issue #20 で足した。見出しまわりが締まる）。
@@ -437,47 +437,6 @@
   }
 
   .page-title { font-size: 28px; line-height: 1.5; }
-
-  /* --- バックナンバー一覧（backnumbers.md） --- */
-  .backnumbers { padding: 40px 0; }
-  .backnumbers h2 { font-size: 22px; }
-  .year-label {
-    font-size: 14px;
-    color: var(--color-text-sub);
-    letter-spacing: 0.12em;
-    margin: 28px 0 10px;
-    font-variant-numeric: tabular-nums;
-    scroll-margin-top: 32px;   /* ヘッダのドロップダウンから #2008 等で飛んだ時、天井に貼り付かせない（Issue #3） */
-  }
-  .volume-tiles {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 12px;
-  }
-  .vol-tile {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 16px 18px;
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    text-decoration: none;
-    color: var(--color-text);
-    background: var(--color-bg);
-    transition: border-color 0.15s ease, transform 0.15s ease;
-  }
-  .vol-tile:hover { border-color: var(--color-accent); transform: translateY(-2px); }
-  .vol-num {
-    font-size: 26px;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.04em;
-    color: var(--color-accent);
-    line-height: 1.2;
-  }
-  .vol-date { color: var(--color-text-sub); font-size: 12.5px; }
-  .vol-count { color: var(--color-text-sub); font-size: 12.5px; }
-  .vol-wip { color: var(--wip-ink); font-size: 12.5px; font-weight: 700; }
 
   /* 編集中バナー（.wip-banner）は templates 層（post.html の節） */
 
@@ -975,56 +934,7 @@
     .article-body :is(a.footnote, .footnotes li) { transition: none; }
   }
 
-  /* --- シリーズカード --- */
-  .series-group { margin-bottom: 20px; }
-  .series-group-label { font-size: 20px; margin: 32px 0 2px; }
-  .series-group-desc { color: var(--color-text-sub); font-size: 13.5px; margin: 0 0 4px; }
-  .series-lead { color: var(--color-text-sub); margin: -8px 0 8px; }
-  .series-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 14px;
-    margin: 14px 0 8px;
-  }
-  .series-card {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    overflow: hidden;
-    text-decoration: none;
-    color: var(--color-text);
-    background: var(--color-bg);
-    transition: border-color 0.15s ease, transform 0.15s ease;
-  }
-  .series-card:hover { border-color: var(--color-accent); transform: translateY(-2px); }
-  .series-card-img { background: var(--color-bg-soft); }
-  .series-card-img img {
-    width: 100%;
-    aspect-ratio: 21 / 9;
-    object-fit: cover;
-    display: block;
-  }
-  .series-card-body {
-    padding: 14px 18px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    flex: 1;
-  }
-  .series-card-title { font-size: 16.5px; font-weight: 700; margin: 0; line-height: 1.5; }
-  .series-card-desc { color: var(--color-text-sub); font-size: 13px; line-height: 1.7; margin: 0; }
-  .series-card-count { color: var(--color-accent); font-size: 12.5px; font-weight: 600; margin: auto 0 0; padding-top: 4px; }
-  .series-cards.featured .series-card-title { font-size: 18px; }
-
-  /* シリーズページ */
-  .series-head {
-    padding: 28px 0 28px;
-    margin-bottom: 24px;
-    border-bottom: 1px solid var(--color-border);
-  }
-  .series-title { font-size: 36px; line-height: 1.35; margin: 0 0 10px; letter-spacing: 0.01em; }
-  .series-desc { color: var(--color-text-sub); margin: 0 0 6px; max-width: 640px; }
+  /* 号 index の目次タイルの日付（_includes/index_toc.md） */
   .tile-date { color: var(--color-text-sub); font-size: 12px; font-variant-numeric: tabular-nums; margin: 0; }
 
   /* 記事リスト（hibi 移植） */
@@ -1753,11 +1663,170 @@
     .recommend-grid { grid-template-columns: 1fr; gap: 44px; }
   }
 
-  /* ---------- _layouts/series.html ---------- */
-  .series-count { margin: 0; font-size: 13px; font-weight: 700; color: var(--color-accent); }
-  .series-more { margin-top: 48px; font-size: 13px; }
-  .series-more a { color: var(--color-text-sub); }
-  .series-more a:hover { color: var(--color-accent); }
+  /* ---------- _includes/listing_head.html（一覧ページの頭: バックナンバー・シリーズ一覧・シリーズページ。Issue #37） ---------- */
+  .listing-head { padding: 32px 0 36px; margin-bottom: 64px; border-bottom: 1px solid var(--color-border); }
+  .listing-eyebrow { margin-bottom: 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: var(--color-accent); }
+  .listing-title {
+    font-family: var(--font-display);
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+  }
+  .listing-lead { max-width: 640px; margin-top: 16px; font-size: 14.5px; line-height: 1.9; color: var(--color-text-sub); }
+  .listing-lead a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+  .listing-meta { margin-top: 10px; font-size: 13px; letter-spacing: 0.06em; color: var(--color-text-sub); }
+  /* 一覧の底の出口（右寄せの「すべての〜 ›」。トップの .recent-more と同じ罫線の上に） */
+  .listing-more { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--color-border); text-align: right; }
+  @media (max-width: 900px) {
+    .listing-head { padding-top: 16px; margin-bottom: 48px; }
+    .listing-title { font-size: 34px; }
+  }
+  @media (max-width: 480px) {
+    .listing-title { font-size: 28px; }
+    .listing-lead { font-size: 14px; }
+  }
+
+  /* ---------- backnumbers.md（年ごとの段: 左に年、右に号の表紙の格子。Issue #37） ---------- */
+  .bn-year {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: 32px;
+    padding: 48px 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .bn-year:first-child { padding-top: 0; border-top: 0; }
+  /* 年は段の頭に貼り付いて、表紙の格子を読み進めても何年の棚かが見えている */
+  .bn-year-label {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    scroll-margin-top: 32px;   /* ヘッダのドロップダウンから #2008 等で飛んだ時、天井に貼り付かせない（Issue #3） */
+  }
+  .bn-covers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 20px; }   /* 一年に最多 6 号。一年がひと棚に収まる */
+  @media (max-width: 900px) {
+    .bn-year { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 40px 0; }
+    .bn-year-label { position: static; font-size: 26px; }
+    .bn-covers { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; }
+  }
+  @media (max-width: 480px) {
+    .bn-covers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  }
+
+  /* ---------- _includes/volume_cover.html（号の表紙） ---------- */
+  /* 判型 3:4 の一冊。地色は本棚の背表紙と同じ装丁（bind: a / b / c / red / wide）、左端に綴じの陰。
+     誌名の下に箔押しの細罫、号数は明朝。写真は下半分を断ち落としで敷く */
+  .vol-cover-link { display: block; min-width: 0; }
+  .vol-cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    padding: 12px 12px 0;
+    border: 1px solid var(--color-border);
+    border-radius: 2px 6px 6px 2px;
+    background-color: var(--spine-a);
+    background-image: linear-gradient(to right, rgba(31, 30, 27, 0.07), rgba(31, 30, 27, 0) 7%);
+    color: var(--color-text);
+    box-shadow: 0 1px 2px rgba(31, 30, 27, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    --foil: rgba(160, 140, 90, 0.55);
+  }
+  .vol-cover-link:hover .vol-cover,
+  .vol-cover-link:focus-visible .vol-cover { transform: translateY(-4px); box-shadow: 0 14px 24px -14px rgba(31, 30, 27, 0.35); }
+  .vol-cover-link:focus-visible { outline: none; }
+  .vol-cover-link:focus-visible .vol-cover { outline: 1.5px solid var(--color-accent); outline-offset: 2px; }
+  .vol-cover-a { background-color: var(--spine-a); }
+  .vol-cover-b { background-color: var(--spine-b); }
+  .vol-cover-c { background-color: var(--spine-c); }
+  .vol-cover-wide { background-color: var(--spine-wide); color: var(--spine-wide-ink); }
+  /* 節目の号（創刊号 + 10 号毎）は Ruby 赤の装丁。面の赤なのでダークでも赤のまま */
+  .vol-cover-red {
+    background-color: var(--color-ruby);
+    border-color: var(--color-ruby-deep);
+    color: var(--color-on-ruby);
+    --foil: rgba(243, 227, 220, 0.55);
+  }
+  .vol-cover-mast {
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--foil);
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0.7;
+  }
+  .vol-cover-num {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  /* 特集号: 号数の代わりに号名（長いので明朝の小さめを 3 行まで） */
+  .vol-cover-special {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-top: 10px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+  .vol-cover-photo { flex: 1 1 0; min-height: 0; margin: 12px -12px 0; overflow: hidden; }
+  .vol-cover-photo img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s ease; }
+  .vol-cover-link:hover .vol-cover-photo img { scale: 1.04; }
+  /* 写真の無い号: 題箋だけの表紙。号数を表紙の下に大きく据える */
+  .vol-cover-plain .vol-cover-num,
+  .vol-cover-plain .vol-cover-special { margin-top: auto; margin-bottom: 14px; }
+  .vol-cover-plain .vol-cover-num { font-size: 52px; }
+  .vol-cover-wip {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--color-bg);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--wip-ink);
+  }
+  .vol-cover-date { margin-top: 12px; font-size: 12.5px; font-variant-numeric: tabular-nums; transition: color 0.2s ease; }
+  .vol-cover-link:hover .vol-cover-date { color: var(--color-accent); }
+  .vol-cover-count { margin-top: 2px; font-size: 12px; color: var(--color-text-sub); }
+  @media (prefers-reduced-motion: reduce) {
+    .vol-cover, .vol-cover-photo img { transition: none; }
+  }
+  @media (max-width: 480px) {
+    .vol-cover-num { font-size: 30px; }
+    .vol-cover-plain .vol-cover-num { font-size: 44px; }
+  }
+
+  /* ---------- series/index.md（シリーズ一覧: 分類ごとの段。カードの罫線グリッドは components 層の .cards） ---------- */
+  .series-group + .series-group { margin-top: 110px; }
+  .series-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin-bottom: 44px; }
+  .series-group-desc { font-size: 13px; color: var(--color-text-sub); }
+  @media (max-width: 900px) {
+    .series-group + .series-group { margin-top: 80px; }
+  }
+
+  /* ---------- _includes/series_card.html（中身は home/card.html と同じ .card-* に乗る） ---------- */
+  .card-word.series-card-word { padding: 16px; font-size: 22px; line-height: 1.5; text-align: center; }
+  .series-card-desc { font-size: 13px; line-height: 1.75; color: var(--color-text-sub); }
 
   /* ---------- _includes/index_toc.md（号の目次タイル） ---------- */
   /* 難易度バッジの形。色は components 層の .lv-low 等 */

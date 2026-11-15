@@ -3,30 +3,32 @@ layout: default
 title: バックナンバー
 wide: true
 hide_title: true
+listing: true
 ---
 
 {% include base.html %}
 
-<h1 class="page-title">バックナンバー</h1>
-<p class="series-lead">2004 年の創刊号から全号を年ごとに一覧できます。シリーズ・連載単位で読みたい方は<a href="{{ base }}{{ site.baseurl }}/series/">シリーズ一覧</a>へ。</p>
+{%- capture bn_lead -%}
+2004 年の創刊号から全号を年ごとに並べています。シリーズ・連載単位で読みたい方は<a href="{{ base }}{{ site.baseurl }}/series/">シリーズ一覧</a>へ。
+{%- endcapture -%}
+{%- capture bn_meta -%}
+{{ site.data.home.years_since }} 年・通算 {{ site.data.home.issue_count }} 号
+{%- endcapture -%}
+{% include listing_head.html eyebrow="Back Numbers" title="バックナンバー" lead=bn_lead meta=bn_meta %}
 
-<section class="backnumbers">
-  {%- assign volumes = site.tags.index | sort: "date" | reverse -%}
-  {%- assign prev_year = '' -%}
-  {%- for vol in volumes -%}
-    {%- assign y = vol.date | date: "%Y" -%}
-    {%- if y != prev_year -%}
-      {%- unless forloop.first %}</div>{% endunless -%}
-      <h3 class="year-label" id="{{ y }}">{{ y }}</h3>
-      <div class="volume-tiles">
-      {%- assign prev_year = y -%}
-    {%- endif -%}
-    <a class="vol-tile" href="{{ base }}{{ vol.url }}">
-      <span class="vol-num">{{ vol.title | remove: 'Rubyist Magazine ' | remove: ' 号' }}</span>
-      {%- if vol.wip -%}<span class="vol-wip">🚧 編集中</span>
-      {%- else -%}<span class="vol-date">{{ vol.date | date: "%Y-%m" }}</span>{%- endif -%}
-      {%- if vol.articles_in_volume -%}<span class="vol-count">記事 {{ vol.articles_in_volume | size }} 本</span>{%- endif -%}
-    </a>
-  {%- endfor -%}
-  </div>
-</section>
+{%- comment -%} 年ごとの段（Issue #37）。号の順と年の数え方は site.data.home.volumes（号 index の日付）。
+    年の id はヘッダのドロップダウン（#2008 等）の飛び先 {%- endcomment -%}
+<div class="backnumbers">
+  {%- assign prev_year = nil -%}
+  {%- for v in site.data.home.volumes -%}
+    {%- if v.year != prev_year -%}
+      {%- unless forloop.first %}</div></section>{% endunless %}
+  <section class="bn-year">
+    <h2 class="bn-year-label" id="{{ v.year }}">{{ v.year }}</h2>
+    <div class="bn-covers">
+      {%- assign prev_year = v.year -%}
+    {%- endif %}
+      {% include volume_cover.html v=v %}
+  {%- endfor %}
+  </div></section>
+</div>

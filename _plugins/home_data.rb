@@ -15,6 +15,7 @@
 #   latest   … 最新号（wip でない一番新しい号 index）+ 号内記事 + 代表写真
 #   recent   … 最新記事（号 index・巻頭言・編集後記を除く新しい順）
 #   hotlinks / regional … タグで絞った新しい順
+#   volumes  … 全号（新しい順・WIP号込み）。バックナンバー一覧の表紙の格子（Issue #37）
 #   shelf    … 本棚の背表紙（新しい順。装丁は号数の剰余で機械決定・RULES 7）
 #   shelf_pop … 背表紙 hover のポップ用データ（key → 概要）
 #   years_since / issue_count … 「(NN 年前)」「通算 NN 号」
@@ -61,6 +62,7 @@ module Rubima
         "recent" => articles.first(8),
         "hotlinks" => articles.select { |p| tags_of(p).include?("Hotlinks") }.first(5),
         "regional" => articles.select { |p| tags_of(p).include?("regionalRubyKaigi") }.first(5),
+        "volumes" => volumes,   # WIP 号も含む全号（新しい順）。backnumbers.md の表紙の格子が使う
         "shelf" => with_year_marks(published),
         "shelf_pop" => published.to_h { |v| [v["key"], pop_of(v)] },
         "issue_count" => published.count { |v| v["num"] },

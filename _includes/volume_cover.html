@@ -1,0 +1,22 @@
+{%- comment -%}
+バックナンバー一覧の号の表紙（Issue #37）。include.v に site.data.home.volumes の1件を渡す。
+表紙 = 装丁の地色（本棚の背表紙と同じ bind）の上に誌名・号数・代表写真。写真は号の hero_image、
+無ければ号内記事の冒頭写真（_plugins/home_data.rb の photo）。それも無い号は題箋だけの表紙に倒す
+{%- endcomment -%}
+{%- assign v = include.v -%}
+<a class="vol-cover-link" href="{{ base }}{{ v.url }}">
+  <div class="vol-cover vol-cover-{{ v.bind }}{% unless v.photo %} vol-cover-plain{% endunless %}">
+    <p class="vol-cover-mast">Rubyist Magazine</p>
+    {%- if v.num %}
+    <p class="vol-cover-num">{{ v.num }}</p>
+    {%- else %}
+    <p class="vol-cover-special">{{ v.title | remove: 'Rubyist Magazine ' }}</p>
+    {%- endif %}
+    {%- if v.photo %}
+    <div class="vol-cover-photo"><img src="{{ base }}{{ site.baseurl }}/images/{{ v.photo }}" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>
+    {%- endif %}
+    {%- if v.wip %}<span class="vol-cover-wip">🚧 編集中</span>{% endif %}
+  </div>
+  <p class="vol-cover-date">{{ v.date_label }}</p>
+  {%- if v.posts.size > 0 %}<p class="vol-cover-count">記事 {{ v.posts.size }} 本</p>{% endif %}
+</a>

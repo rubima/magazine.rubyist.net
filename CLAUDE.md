@@ -50,7 +50,8 @@ bundle exec jekyll serve --port 4001   # ローカル確認
 ```
 _layouts/
   home.html      … トップページ（案A）。_includes/home/ の5節を並べるだけ。帯を紙面いっぱいに敷くので幅の檻なし
-  default.html   … 汎用ページ（FAQ・バックナンバー等。page.wide で広幅 1080px）
+  default.html   … 汎用ページ（FAQ・バックナンバー等。page.wide で広幅 1080px。
+                   page.listing で一覧モード: .post-body の組版を着せず、案A の面として素に戻す）
   post.html      … 記事 + 号 index の二役（tags に 'index' を含むと号モード）。記事モードは proto/a/article.html の翻訳:
                    記事の頭の下の本文の列（.article-main）の右に柱を立て、サイドバー（著者・目次・共有）はその中で sticky。
                    本文と柱は一組で画面の中央、記事の頭はその上に窓幅いっぱいの帯（Issue #90）。1120px 以下は本文の上の三枠に畳み、SHARE は画面下に浮かぶ
@@ -60,7 +61,9 @@ _includes/
   renewal_head.html / renewal_header.html / renewal_footer.html
   index_toc.md   … 号の目次タイル。articles_in_volume があれば編集部キュレーション版、
                    無ければ同号ディレクトリの記事を自動収集（WIP号用）
-  series_card.html … シリーズカード共通部品
+  series_card.html … シリーズカード共通部品（中身はトップの最新記事カード .card-* に乗る）
+  listing_head.html … 一覧ページの頭（バックナンバー・シリーズ一覧・シリーズページ。Issue #37）
+  volume_cover.html … バックナンバー一覧の号の表紙（装丁は本棚の背表紙と同じ bind・写真は号の photo）
   home/          … トップの5節（hero / recent / indexes / shelf / about）+ card / index_list
   author_chip.html / author_face.html … 著者表記（人数で丸める・アバター無しは頭文字の丸）
   author_names.html … 一覧の著者名を「A・B」と全員ならべる。post_author は台帳キーなので生で表示しない。敬称は付けない

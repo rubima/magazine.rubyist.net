@@ -71,11 +71,11 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
 
   site.data['series'].each do |series|
     url = "/series/#{series['tag']}/"
-    tiles = document.call(url).css('a.tile')
+    tiles = document.call(url).css('.cards > a.card')   # シリーズページの記事はトップと同じカード（Issue #37）
     posts = newest.select { |post| post.data['tags'].include?(series['tag']) }
     check.call(tiles.map { |tile| link_path.call(url, tile['href']) } == posts.map(&:url), "#{url}: 公開日順になっていない")
     tiles.zip(posts).each do |tile, post|
-      check.call(tile.at_css('.tile-date').text == post.data['published_on'][0, 7], "#{url}: 公開日の誤表示（#{post.url}）")
+      check.call(tile.at_css('.card-date').text.split(' · ').first == post.data['published_on'], "#{url}: 公開日の誤表示（#{post.url}）")
     end
 
     # 記事末のレコメンドも一覧と同じ順で出す
@@ -109,8 +109,8 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     check.call(days == days.sort.reverse, "#{index.url}: 公開日順になっていない")
   end
 
-  Dir.glob(File.join(dest, '{articles,series}', '**', '*.html')).each do |path|
-    Nokogiri::HTML(File.read(path)).css('.tile-img img, .series-card-img img').each do |img|
+  Dir.glob([File.join(dest, '{articles,series}', '**', '*.html'), File.join(dest, 'backnumbers.html')]).each do |path|
+    Nokogiri::HTML(File.read(path)).css('.tile-img img, .card-thumb img, .vol-cover-photo img').each do |img|
       asset = URI::DEFAULT_PARSER.unescape(img['src'].split(/[?#]/).first)
       target = File.expand_path(asset, File.dirname(path))
       check.call(target.match?(/\.(jpe?g|png|gif|webp)\z/i) && File.file?(target), "#{path.delete_prefix(dest)}: 画像でない／存在しないサムネイル #{asset}")

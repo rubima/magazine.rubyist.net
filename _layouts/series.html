@@ -4,37 +4,23 @@
   {% include renewal_head.html %}
   <body>
     {% include renewal_header.html %}
-    <main class="wrap-wide series">
-      {% assign posts = site.data.home.series_posts[page.series.tag] %}
-      <header class="series-head">
-        <p class="volume-eyebrow">
-          {%- case page.series.group -%}
-          {%- when 'interview' -%}インタビュー
-          {%- when 'report' -%}レポート
-          {%- when 'serial' -%}連載
-          {%- else -%}コーナー
-          {%- endcase -%}
-        </p>
-        <h1 class="series-title">{{ page.title }}</h1>
-        <p class="series-desc">{{ page.series.description }}</p>
-        <p class="series-count">全 {{ posts | size }} 本</p>
-      </header>
-      <div class="article-tiles">
-      {%- for p in posts -%}
-        {%- assign tile_img = p.first_image -%}
-        <a class="tile" href="{{ base }}{{ p.url }}">
-        {%- if tile_img -%}
-        <div class="tile-img"><img src="{{ base }}{{ site.baseurl }}/images/{{ tile_img }}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
-        {%- endif -%}
-        <div class="tile-body">
-        <p class="tile-date">{{ p.published_on | date: "%Y-%m" }}</p>
-        <p class="tile-title">{{ p.title }}</p>
-        {%- if p.author_list.size > 0 -%}<p class="tile-authors">{%- include author_names.html authors=p.author_list -%}</p>{%- endif -%}
-        </div>
-        </a>
-      {%- endfor -%}
+    <main class="wrap-wide listing series">
+      {%- assign posts = site.data.home.series_posts[page.series.tag] -%}
+      {%- case page.series.group -%}
+      {%- when 'interview' -%}{%- assign eyebrow = 'インタビュー' -%}
+      {%- when 'report' -%}{%- assign eyebrow = 'レポート' -%}
+      {%- when 'serial' -%}{%- assign eyebrow = '連載' -%}
+      {%- else -%}{%- assign eyebrow = 'コーナー' -%}
+      {%- endcase -%}
+      {%- capture count_label %}全 {{ posts | size }} 本{% endcapture %}
+      {% include listing_head.html eyebrow=eyebrow title=page.title lead=page.series.description meta=count_label %}
+      {%- comment -%} 記事はトップの最新記事と同じカード（home/card.html）。題の頭のシリーズ名は畳む（Issue #37） {%- endcomment %}
+      <div class="cards">
+      {%- for p in posts %}
+        {% include home/card.html post=p trim=page.title %}
+      {%- endfor %}
       </div>
-      <p class="series-more"><a href="{{ base }}{{ site.baseurl }}/series/">すべてのシリーズを見る →</a></p>
+      <div class="listing-more"><a class="section-more" href="{{ base }}{{ site.baseurl }}/series/">すべてのシリーズ{% include icon_chevron.html %}</a></div>
     </main>
     {% include renewal_footer.html %}
   </body>
