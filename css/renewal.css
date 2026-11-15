@@ -1703,7 +1703,7 @@
     max-height: calc(100vh - 64px);
     overflow-y: auto;
     scrollbar-width: none;
-    --tl-dot: 9px;    /* 点の直径 */
+    --tl-dot: 7px;    /* 点の直径 */
     --tl-x: 5px;      /* 線の中心の位置（点の中心と同じ） */
   }
   .bn-years::-webkit-scrollbar { display: none; }
@@ -1753,8 +1753,26 @@
     background: var(--color-accent);
     transform: translateY(-50%) scale(1.3);
   }
+  /* 灯った年だけ、赤い点から年の字へ赤い短い線が伸びる（点の右の縁 → 字の手前 4px） */
+  .bn-years a::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--tl-x) + var(--tl-dot) * 0.65 + 1px);
+    right: calc(100% - 20px);
+    top: 50%;
+    border-top: 1px solid var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.25s ease;
+  }
+  .bn-years li.is-current a::after { transform: scaleX(1); }
   @media (prefers-reduced-motion: reduce) {
-    .bn-years a, .bn-years a::before { transition: none; }
+    .bn-years a, .bn-years a::before, .bn-years a::after { transition: none; }
+  }
+  /* 年表の点を押した時は、なめらかに流れて年を遡る（灯りが年ごとに順に下っていく）。
+     効かせるのはこのページだけ（記事の柱の目次は即座に飛ぶまま）。動きを減らす設定の人には流さない */
+  @media (prefers-reduced-motion: no-preference) {
+    html:has(.bn-years) { scroll-behavior: smooth; }
   }
 
   /* 年の段: 頭に年の札（明朝の年 + 右へ伸びる細い罫） */
@@ -1788,6 +1806,7 @@
     .bn-years a::before { left: 0; }
     .bn-years li.is-current a { color: var(--color-text-sub); }
     .bn-years li.is-current a::before { border-color: var(--color-border); background: var(--color-bg); transform: translateY(-50%); }
+    .bn-years a::after { content: none; }
     .bn-year + .bn-year { margin-top: 56px; }
   }
 
