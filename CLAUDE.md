@@ -196,8 +196,9 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
   500px 未満の幅をその幅の iframe に入れて撮る（2026-10-09 に判明。それ以前の 375px 検分は 500px 相当だった）
 - **CSS の入れ子は古いブラウザが丸ごと読み飛ばす**。Safari / iOS 17.2 未満・Chrome 120 未満は `.x { @media … { … } }` を
   無視する——Tailwind 時代に狭幅の組み替えが古い iPhone で消えて判明（2026-10-09）。平らに書くこと
-- **ヒーローのスライド操作（.hero-controls）は `hidden` 属性付きで出るが、`display: flex` が UA の `[hidden]` に勝つので
-  JS が無くても見えている**（Tailwind 時代からそう。素の CSS 化では据え置いた）
+- **`hidden` 属性は CSS の `display` に負ける**。UA の `[hidden] { display: none }` は一番弱いので、`display: flex` 等を当てた要素は
+  `hidden` を付けても見えたまま。`hidden` で出し入れする要素には `.x[hidden] { display: none; }` を添える
+  （ヒーローのスライド操作が JS 無しでも見えていた。Tailwind 時代からの見落とし・2026-11-15 に直した）
 - **案A の面（.site-header / .home / .site-footer / 記事の飾り .article-chrome）の中だけ余白とリンクを素に戻している**（preflight を
   入れていないため。renewal.css の components 層の `:where(...)` リセット）。この外に案A の部品を持ち出す時は余白に注意
 
