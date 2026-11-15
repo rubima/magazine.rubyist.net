@@ -1,7 +1,7 @@
 {%- comment -%}
 バックナンバー一覧の号の見開き（Issue #37・PR #98 の taea の指摘で表紙から組み替え）。include.v に site.data.home.volumes の1件。
 左のページ = 号の写真（slides の頭 3 枚: hero_image → 号内記事の冒頭写真）。写真の無い号は装丁の色面に号数。
-右のページ = 号数・発行年月と目次の抜粋（号内の記事の頭 toc_max 本。pickup が先頭）→「ほか N 本」。
+右のページ = 号数・発行年月と目次の抜粋（題は左、著者の顔と名前は右寄せ。トップの最新号の目次と同じ author_chip）（号内の記事の頭 toc_max 本。pickup が先頭）→「ほか N 本」。
 トップの本棚の hover ポップ（shelf-pop）を大きくした体裁
 {%- endcomment -%}
 {%- assign v = include.v -%}
@@ -26,7 +26,7 @@
     <ol class="bn-list">
       {%- for p in v.posts limit: toc_max %}
       <li><a href="{{ base }}{{ p.url }}"><span class="bn-item-title">{{ p.title }}</span>
-        {%- if p.author_list.size > 0 %}<span class="bn-item-author">{% include author_names.html authors=p.author_list %}</span>{% endif %}</a></li>
+        {%- if p.author_list.size > 0 %}<span class="hc-author bn-item-author">{% include author_chip.html post=p wide=true %}</span>{% endif %}</a></li>
       {%- endfor %}
     </ol>
     {%- endif %}

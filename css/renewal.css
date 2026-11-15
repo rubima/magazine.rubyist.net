@@ -1780,7 +1780,7 @@
   .bn-name a:hover { color: var(--color-accent); }
   .bn-list { margin-top: 14px; list-style: none; border-top: 1px solid var(--color-border); }
   .bn-list > li { border-bottom: 1px solid var(--color-border); }
-  .bn-list a { display: block; padding: 8px 0; }
+  .bn-list a { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 9px 0; }
   .bn-item-title {
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -1792,7 +1792,8 @@
     transition: color 0.2s ease;
   }
   .bn-list a:hover .bn-item-title { color: var(--color-accent); }
-  .bn-item-author { display: block; margin-top: 1px; font-size: 11.5px; color: var(--color-text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* 著者の顔と名前（.hc-author の部品）を右寄せ。名前が長い時は … で切る */
+  .bn-item-author { max-width: 40%; font-size: 11.5px; }
   .bn-more { align-self: flex-end; margin-top: 12px; }
   @media (prefers-reduced-motion: reduce) {
     .bn-photo img { transition: none; }
@@ -1800,6 +1801,8 @@
   @media (max-width: 480px) {
     .bn-spread { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .bn-name { font-size: 26px; }
+    .bn-list a { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .bn-item-author { max-width: 100%; }
   }
 
   /* ---------- series/index.md（シリーズ一覧: 分類ごとの段に、一シリーズ一行を積む） ---------- */
