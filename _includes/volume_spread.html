@@ -1,5 +1,5 @@
 {%- comment -%}
-バックナンバー一覧の号の見開き（Issue #37・PR #98 の taea の指摘で表紙から組み替え）。include.v に site.data.home.volumes の1件。
+バックナンバー一覧の号の見開き（Issue #37・PR #98 の taea の指摘で表紙から組み替え）。include.v に site.data.home.volumes の1件（Ship 済みの号だけ。WIP 号は一覧に出さない）。
 左のページ = 号の写真（slides の頭 3 枚: hero_image → 号内記事の冒頭写真）。写真の無い号（特集号に多い）は写真の列ごと外し、目次を左に寄せる（taea 判）。
 右のページ = 号数・発行年月と目次の抜粋（題は左、著者の顔と名前は右寄せ。トップの最新号の目次と同じ author_chip）（号内の記事の頭 toc_max 本。pickup が先頭）→「ほか N 本」。
 トップの本棚の hover ポップ（shelf-pop）を大きくした体裁
@@ -14,12 +14,10 @@
     {%- for s in shots %}
     <span class="bn-photo"><img src="{{ base }}{{ site.baseurl }}/images/{{ s.image }}" alt="" loading="lazy"></span>
     {%- endfor %}
-    {%- if v.wip %}<span class="bn-wip">🚧 編集中</span>{% endif %}
   </a>
   {%- endif %}
   <div class="bn-toc">
     <p class="bn-mast"><span class="bn-mast-name">Rubyist Magazine</span><span class="bn-date">{{ v.date_label }}</span>
-      {%- if v.wip and shots.size == 0 %}<span class="bn-wip-inline">🚧 編集中</span>{% endif %}
       {%- if v.bind == 'red' %}<span class="bn-milestone">節目の号</span>{% endif %}</p>
     {%- if v.num %}
     {%- comment -%} 号数: 数字は大きく「号」は小さく。頭の 0 は薄墨にして、実際の号数（66）に重心を置く {%- endcomment -%}
