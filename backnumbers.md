@@ -22,8 +22,13 @@ listing: true
 <div class="bn-layout">
   <nav class="bn-years" aria-label="年で探す">
     <ol>
+      {%- comment -%} 年表の目盛り: 号の無い年をまたぐ所（2020 → 2023 等）は間を少し空けて、時間の飛びを見せる {%- endcomment -%}
+      {%- assign prev_y = nil -%}
       {%- for y in site.data.home.volume_years %}
-      <li><a href="#{{ y }}">{{ y }}</a></li>
+      {%- assign gap = false -%}
+      {%- if prev_y %}{% assign step = prev_y | minus: y %}{% if step > 1 %}{% assign gap = true %}{% endif %}{% endif %}
+      <li{% if gap %} class="bn-gap"{% endif %}><a href="#{{ y }}">{{ y }}</a></li>
+      {%- assign prev_y = y -%}
       {%- endfor %}
     </ol>
   </nav>
