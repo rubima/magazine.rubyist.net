@@ -1692,34 +1692,71 @@
     .listing-lead { font-size: 14px; }
   }
 
-  /* ---------- backnumbers.md（年ごとの段: 左に年の列、右に号の見開きを一号一行で積む。Issue #37） ---------- */
-  .bn-year {
-    display: grid;
-    grid-template-columns: 132px minmax(0, 1fr);
-    gap: 32px;
-    padding: 56px 0;
-    border-top: 1px solid var(--color-border);
-  }
-  .bn-year:first-child { padding-top: 0; border-top: 0; }
-  /* 年は段の頭に貼り付いて、号を読み進めても何年の段かが見えている */
-  .bn-year-label {
+  /* ---------- backnumbers.md（左の柱に年の目次、右に年ごとの段。Issue #37） ---------- */
+  .bn-layout { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 32px; }
+  /* 年の目次: 画面の脇に貼り付く。読んでいる年（JS が li に .is-current）は Ruby 赤の細い棒と墨の字で灯す */
+  .bn-years {
     position: sticky;
-    top: 24px;
+    top: 32px;
     align-self: start;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .bn-years::-webkit-scrollbar { display: none; }
+  .bn-years ol { list-style: none; border-left: 1px solid var(--color-border); }
+  .bn-years a {
+    position: relative;
+    display: block;
+    padding: 3px 0 3px 16px;
     font-family: var(--font-display);
-    font-size: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+    letter-spacing: var(--tracking-serif);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-sub);
+    transition: color 0.2s ease;
+  }
+  .bn-years a:hover { color: var(--color-accent); }
+  .bn-years a::before {
+    content: "";
+    position: absolute;
+    left: -1px; top: 6px; bottom: 6px;
+    border-left: 2px solid transparent;
+    transition: border-color 0.2s ease;
+  }
+  .bn-years li.is-current a { color: var(--color-text); }
+  .bn-years li.is-current a::before { border-left-color: var(--color-accent); }
+
+  /* 年の段: 頭に年の札（明朝の年 + 右へ伸びる細い罫） */
+  .bn-year + .bn-year { margin-top: 72px; }
+  .bn-year-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    font-family: var(--font-display);
+    font-size: 22px;
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: var(--tracking-serif);
     font-variant-numeric: tabular-nums;
-    scroll-margin-top: 32px;   /* ヘッダのドロップダウンから #2008 等で飛んだ時、天井に貼り付かせない（Issue #3） */
+    scroll-margin-top: 32px;   /* ヘッダのドロップダウン・年の目次から #2008 等で飛んだ時、天井に貼り付かせない（Issue #3） */
   }
+  .bn-year-label::after { content: ""; flex: 1; border-top: 1px solid var(--color-border); }
   .bn-spreads { display: grid; grid-template-columns: minmax(0, 1fr); }
   /* 同じ年の号の間は細い罫で区切る */
   .bn-spreads > .bn-spread + .bn-spread { margin-top: 44px; padding-top: 44px; border-top: 1px solid var(--color-border); }
+  /* 狭幅: 柱を立てる幅が無いので、年の目次は頭に一列（折り返す）で畳む。灯しはしない */
   @media (max-width: 900px) {
-    .bn-year { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 44px 0; }
-    .bn-year-label { position: static; font-size: 26px; }
+    .bn-layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .bn-years { position: static; max-height: none; overflow: visible; }
+    .bn-years ol { display: flex; flex-wrap: wrap; gap: 4px 18px; border-left: 0; }
+    .bn-years a { padding: 2px 0; font-size: 14px; }
+    .bn-years a::before { content: none; }
+    .bn-years li.is-current a { color: var(--color-text-sub); }
+    .bn-year + .bn-year { margin-top: 56px; }
   }
 
   /* ---------- _includes/volume_spread.html（号の見開き: 左に写真、右に目次の抜粋） ---------- */
