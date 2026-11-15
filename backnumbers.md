@@ -16,7 +16,7 @@ listing: true
 {%- endcapture -%}
 {% include listing_head.html eyebrow="Back Numbers" title="バックナンバー" lead=bn_lead meta=bn_meta %}
 
-{%- comment -%} 年ごとの段（Issue #37）。号は目次の見開き（volume_spread.html）を二つずつ並べる。号の順と年の数え方は site.data.home.volumes（号 index の日付）。
+{%- comment -%} 年ごとの段（Issue #37）。左に年の列、右に号の見開き（volume_spread.html）を一号一行で積む。号の順と年の数え方は site.data.home.volumes（号 index の日付）。
     年の id はヘッダのドロップダウン（#2008 等）の飛び先 {%- endcomment -%}
 <div class="backnumbers">
   {%- assign prev_year = nil -%}
