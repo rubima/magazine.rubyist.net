@@ -110,7 +110,7 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
   end
 
   Dir.glob([File.join(dest, '{articles,series}', '**', '*.html'), File.join(dest, 'backnumbers.html')]).each do |path|
-    Nokogiri::HTML(File.read(path)).css('.tile-img img, .card-thumb img, .vol-cover-photo img').each do |img|
+    Nokogiri::HTML(File.read(path)).css('.tile-img img, .card-thumb img, .bn-photo img').each do |img|
       asset = URI::DEFAULT_PARSER.unescape(img['src'].split(/[?#]/).first)
       target = File.expand_path(asset, File.dirname(path))
       check.call(target.match?(/\.(jpe?g|png|gif|webp)\z/i) && File.file?(target), "#{path.delete_prefix(dest)}: 画像でない／存在しないサムネイル #{asset}")

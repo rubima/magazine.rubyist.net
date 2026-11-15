@@ -18,12 +18,10 @@ listing: true
     <h2 class="section-title">{{ gparts[1] }}</h2>
     <p class="series-group-desc">{{ gparts[2] }}</p>
   </div>
-  <div class="cards">
   {%- for s in site.data.series -%}
-  {%- if s.group == gparts[0] -%}
-  {% include series_card.html s=s %}
+  {%- if s.group == gparts[0] %}
+  {% include series_row.html s=s %}
   {%- endif -%}
-  {%- endfor -%}
-  </div>
+  {%- endfor %}
 </section>
 {% endfor %}

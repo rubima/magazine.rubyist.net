@@ -16,7 +16,7 @@ listing: true
 {%- endcapture -%}
 {% include listing_head.html eyebrow="Back Numbers" title="バックナンバー" lead=bn_lead meta=bn_meta %}
 
-{%- comment -%} 年ごとの段（Issue #37）。号の順と年の数え方は site.data.home.volumes（号 index の日付）。
+{%- comment -%} 年ごとの段（Issue #37）。号は目次の見開き（volume_spread.html）を二つずつ並べる。号の順と年の数え方は site.data.home.volumes（号 index の日付）。
     年の id はヘッダのドロップダウン（#2008 等）の飛び先 {%- endcomment -%}
 <div class="backnumbers">
   {%- assign prev_year = nil -%}
@@ -25,10 +25,10 @@ listing: true
       {%- unless forloop.first %}</div></section>{% endunless %}
   <section class="bn-year">
     <h2 class="bn-year-label" id="{{ v.year }}">{{ v.year }}</h2>
-    <div class="bn-covers">
+    <div class="bn-spreads">
       {%- assign prev_year = v.year -%}
     {%- endif %}
-      {% include volume_cover.html v=v %}
+      {% include volume_spread.html v=v %}
   {%- endfor %}
   </div></section>
 </div>

@@ -1,0 +1,36 @@
+{%- comment -%}
+バックナンバー一覧の号の見開き（Issue #37・PR #98 の taea の指摘で表紙から組み替え）。include.v に site.data.home.volumes の1件。
+左のページ = 号の写真（slides の頭 3 枚: hero_image → 号内記事の冒頭写真）。写真の無い号は装丁の色面に号数。
+右のページ = 号数・発行年月と目次の抜粋（号内の記事の頭 TOC_MAX 本。pickup が先頭）→「ほか N 本」。
+トップの本棚の hover ポップ（shelf-pop）を大きくした体裁
+{%- endcomment -%}
+{%- assign v = include.v -%}
+{%- assign toc_max = 5 -%}
+{%- assign shots = v.slides | slice: 0, 3 -%}
+{%- capture vol_name %}{% if v.num %}{{ v.num }} 号{% else %}{{ v.title | remove: 'Rubyist Magazine ' }}{% endif %}{% endcapture -%}
+<article class="bn-spread">
+  <a class="bn-photos bn-photos-{{ shots.size }}" href="{{ base }}{{ v.url }}" tabindex="-1" aria-hidden="true">
+    {%- if shots.size > 0 %}
+    {%- for s in shots %}
+    <span class="bn-photo"><img src="{{ base }}{{ site.baseurl }}/images/{{ s.image }}" alt="" loading="lazy"></span>
+    {%- endfor %}
+    {%- else %}
+    <span class="bn-photo bn-photo-none bn-bind-{{ v.bind }}">{% if v.num %}{{ v.num }}{% else %}特集{% endif %}</span>
+    {%- endif %}
+    {%- if v.wip %}<span class="bn-wip">🚧 編集中</span>{% endif %}
+  </a>
+  <div class="bn-toc">
+    <p class="bn-date">{{ v.date_label }}{% if v.bind == 'red' %}<span class="bn-milestone">節目の号</span>{% endif %}</p>
+    <h3 class="bn-name"><a href="{{ base }}{{ v.url }}">{{ vol_name }}</a></h3>
+    {%- if v.posts.size > 0 %}
+    <ol class="bn-list">
+      {%- for p in v.posts limit: toc_max %}
+      <li><a href="{{ base }}{{ p.url }}"><span class="bn-item-title">{{ p.title }}</span>
+        {%- if p.author_list.size > 0 %}<span class="bn-item-author">{% include author_names.html authors=p.author_list %}</span>{% endif %}</a></li>
+      {%- endfor %}
+    </ol>
+    {%- endif %}
+    {%- assign rest = v.posts.size | minus: toc_max %}
+    <a class="section-more bn-more" href="{{ base }}{{ v.url }}">{% if rest > 0 %}ほか {{ rest }} 本・{% endif %}目次を見る{% include icon_chevron.html %}</a>
+  </div>
+</article>

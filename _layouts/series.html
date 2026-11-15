@@ -14,10 +14,10 @@
       {%- endcase -%}
       {%- capture count_label %}全 {{ posts | size }} 本{% endcapture %}
       {% include listing_head.html eyebrow=eyebrow title=page.title lead=page.series.description meta=count_label %}
-      {%- comment -%} 記事はトップの最新記事と同じカード（home/card.html）。題の頭のシリーズ名は畳む（Issue #37） {%- endcomment %}
+      {%- comment -%} 記事はトップの最新記事と同じカード（home/card.html）。題の頭のシリーズ名は畳み、説明文を添える（Issue #37） {%- endcomment %}
       <div class="cards">
       {%- for p in posts %}
-        {% include home/card.html post=p trim=page.title %}
+        {% include home/card.html post=p trim=page.title summary=true %}
       {%- endfor %}
       </div>
       <div class="listing-more"><a class="section-more" href="{{ base }}{{ site.baseurl }}/series/">すべてのシリーズ{% include icon_chevron.html %}</a></div>

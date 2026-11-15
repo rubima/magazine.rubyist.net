@@ -61,10 +61,11 @@ _includes/
   renewal_head.html / renewal_header.html / renewal_footer.html
   index_toc.md   … 号の目次タイル。articles_in_volume があれば編集部キュレーション版、
                    無ければ同号ディレクトリの記事を自動収集（WIP号用）
-  series_card.html … シリーズカード共通部品（中身はトップの最新記事カード .card-* に乗る）
+  series_row.html … シリーズ一覧の一行（左に名乗り、右に最新 3 本のカード。写真が 2 枚未満なら文字のカード）
   listing_head.html … 一覧ページの頭（バックナンバー・シリーズ一覧・シリーズページ。Issue #37）
-  volume_cover.html … バックナンバー一覧の号の表紙（装丁は本棚の背表紙と同じ bind・写真は号の photo）
+  volume_spread.html … バックナンバー一覧の号の見開き（左に号の写真 3 枚、右に号数と目次の抜粋 5 本）
   home/          … トップの5節（hero / recent / indexes / shelf / about）+ card / index_list
+                   card は trim（題の頭のシリーズ名を畳む）/ summary（説明文）/ nothumb を受ける
   author_chip.html / author_face.html … 著者表記（人数で丸める・アバター無しは頭文字の丸）
   author_names.html … 一覧の著者名を「A・B」と全員ならべる。post_author は台帳キーなので生で表示しない。敬称は付けない
   author_byline.html … 著者枠の署名「本名 @ID」。ID がプロフィールへのリンク。本名の無い人は ID だけ
