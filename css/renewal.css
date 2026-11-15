@@ -1800,9 +1800,8 @@
     scroll-margin-top: 32px;   /* ヘッダのドロップダウン・年の目次から #2008 等で飛んだ時、天井に貼り付かせない（Issue #3） */
   }
   .bn-year-label::after { content: ""; flex: 1; border-top: 1px solid var(--color-border); }
-  .bn-spreads { display: grid; grid-template-columns: minmax(0, 1fr); }
-  /* 同じ年の号の間は細い罫で区切る */
-  .bn-spreads > .bn-spread + .bn-spread { margin-top: 44px; padding-top: 44px; border-top: 1px solid var(--color-border); }
+  /* 同じ年の号は板を積むだけ（罫は引かず、板の間の余白で分ける。シリーズ一覧の板と同じ） */
+  .bn-spreads { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
   /* 狭幅: 柱を立てる幅が無いので、年の目次は頭に一列（折り返す）で畳む。灯しはしない */
   @media (max-width: 900px) {
     .bn-layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
@@ -1820,8 +1819,18 @@
   }
 
   /* ---------- _includes/volume_spread.html（号の見開き: 左に写真、右に目次の抜粋） ---------- */
-  /* トップの本棚のポップ（shelf-pop）を大きくした体裁。写真と目次の間は余白だけで分ける（縦罫は引かない・taea 判） */
-  .bn-spread { display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: 0 48px; position: relative; min-width: 0; }
+  /* トップの本棚のポップ（shelf-pop）を大きくした体裁。写真と目次の間は余白だけで分ける（縦罫は引かない・taea 判）。
+     一号を一枚の板に: シリーズ一覧の板（series_row.html）と同じく一段深い紙を敷いて角を丸める（taea 案） */
+  .bn-spread {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    gap: 0 44px;
+    position: relative;
+    min-width: 0;
+    padding: 36px 40px;
+    border-radius: var(--radius-card);
+    background: var(--color-bg-soft);
+  }
   /* 写真: 1 枚なら全面、2〜3 枚なら大きい 1 枚の下に小さいのを並べる */
   /* 写真のセットは一枚の角丸の窓: 外側の四隅だけカードと同じ角丸（--radius-card）、写真どうしが接する内側の角は直角（taea 判） */
   .bn-photos { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-self: start; overflow: hidden; border-radius: var(--radius-card); }
@@ -1872,8 +1881,11 @@
   @media (prefers-reduced-motion: reduce) {
     .bn-photo img { transition: none; }
   }
+  @media (max-width: 900px) {
+    .bn-spread { gap: 0 32px; padding: 30px 28px; }
+  }
   @media (max-width: 480px) {
-    .bn-spread { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .bn-spread { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 24px 20px; }
     .bn-name { font-size: 26px; }
     .bn-name .vol-num-digits { font-size: 64px; }
     .bn-list a { flex-direction: column; align-items: flex-start; gap: 4px; }
