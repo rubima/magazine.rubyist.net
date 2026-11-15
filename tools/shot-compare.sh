@@ -1,7 +1,7 @@
 #!/bin/zsh
 # shot-compare.sh — before/after の _site を Chrome headless でスクショして画素比較する
 #
-# 「描画据え置き」工事（Tailwind utility 寄せ等、HTML が変わるリファクタ）の定番検収道具。
+# 「描画据え置き」工事（class の付け替え等、HTML や CSS の書き方が変わるリファクタ）の定番検収道具。
 # ネットワーク遮断（--host-resolver-rules）+ scale 固定で決定論スクショにしてある。
 # 初出: 2026-07-08 utility 寄せ工事の職人が発明、番頭が tools/ に収蔵。
 #

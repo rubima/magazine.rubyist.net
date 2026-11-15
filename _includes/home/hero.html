@@ -2,15 +2,15 @@
     写真は号内記事の冒頭画像を最大 5 枚のスライドショー。号 index の hero_image:（＝号の表紙）があれば 1 枚目に固定（RULES 1）。
     JS が無い・1 枚だけ・「視差効果を減らす」の人には 1 枚目だけが静かに出る。動きは js/renewal.js の 6) {%- endcomment -%}
 {%- assign latest = site.data.home.latest -%}
-<div class="bg-bg-soft pt-16 pb-[78px] narrow:pt-10 narrow:pb-14" id="latest">
+<div class="hero-band" id="latest">
   <section class="home-wrap">
-    <div class="grid grid-cols-[5fr_6fr] items-center gap-16 narrow:grid-cols-[minmax(0,1fr)] narrow:gap-9">
+    <div class="hero-grid">
       <div>
-        <p class="mb-[18px] flex items-center gap-3.5 text-[12px]"><span class="rounded-[4px] bg-text px-[13px] pt-1 pb-[5px] text-[11px] leading-[1.95] tracking-[0.18em] text-bg">最新号</span><span class="tracking-[0.14em] text-text-sub">{{ latest.date_label }}</span></p>
-        <h1 class="mb-[26px] font-display text-[46px] leading-[1.35] font-semibold tracking-[0.03em] narrow:text-[34px] phone:text-[29px]"><a class="transition-[color] duration-200 ease-[ease] hover:text-accent" href="{{ base }}{{ latest.url }}">{% if latest.num %}Rubyist Magazine<br>{{ latest.num }} 号{% else %}{{ latest.title }}{% endif %}</a></h1>
-        <ul class="mb-[38px] list-none border-t border-border">
+        <p class="hero-eyebrow"><span class="hero-badge">最新号</span><span class="hero-date">{{ latest.date_label }}</span></p>
+        <h1 class="hero-title"><a href="{{ base }}{{ latest.url }}">{% if latest.num %}Rubyist Magazine<br>{{ latest.num }} 号{% else %}{{ latest.title }}{% endif %}</a></h1>
+        <ul class="hero-list">
         {%- for p in latest.posts limit: 6 %}
-          <li class="border-b border-border"><a class="group flex items-center justify-between gap-4 px-0.5 py-2.5 text-[13.5px] phone:flex-col phone:items-start phone:gap-1" href="{{ base }}{{ p.url }}"><span class="font-bold leading-[1.65] transition-[color] duration-200 ease-[ease] group-hover:text-accent">{{ p.title }}</span><span class="hc-author">{% include author_chip.html post=p %}</span></a></li>
+          <li><a href="{{ base }}{{ p.url }}"><span class="hero-item-title">{{ p.title }}</span><span class="hc-author">{% include author_chip.html post=p %}</span></a></li>
         {%- endfor %}
         </ul>
         <a class="btn" href="{{ base }}{{ latest.url }}">{% if latest.num %}{{ latest.num }} 号{% else %}この号{% endif %}を読む{% include icon_chevron.html %}</a>
@@ -18,21 +18,21 @@
       {%- assign slides = latest.slides -%}
       {%- if slides.size > 0 %}
       <div class="hero-show" role="region" aria-roledescription="carousel" aria-label="{% if latest.num %}{{ latest.num }} 号{% else %}この号{% endif %}の写真">
-        <figure class="relative aspect-[4/3] overflow-hidden rounded-card">
+        <figure class="hero-frame">
         {%- for s in slides %}
-          <a class="hero-slide group{% if forloop.first %} is-active{% endif %}" href="{{ base }}{{ latest.url }}"{% unless forloop.first %} tabindex="-1" aria-hidden="true"{% endunless %}><img class="size-full object-cover transition-transform duration-[350ms] ease-[ease] group-hover:scale-[1.02]" src="{{ base }}{{ site.baseurl }}/images/{{ s.image }}" alt="{{ s.caption | remove: ' より' | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async"></a>
+          <a class="hero-slide{% if forloop.first %} is-active{% endif %}" href="{{ base }}{{ latest.url }}"{% unless forloop.first %} tabindex="-1" aria-hidden="true"{% endunless %}><img src="{{ base }}{{ site.baseurl }}/images/{{ s.image }}" alt="{{ s.caption | remove: ' より' | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async"></a>
         {%- endfor %}
         </figure>
-        <div class="mt-2.5 flex items-start justify-between gap-4">
+        <div class="hero-foot">
           {%- if slides.size > 1 %}
-          <div class="hero-controls flex shrink-0 items-center gap-2" hidden>
+          <div class="hero-controls" hidden>
             <button class="hero-toggle" type="button" aria-label="一時停止"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
             {%- for s in slides %}
             <button class="hero-dot{% if forloop.first %} is-active{% endif %}" type="button" aria-label="{{ forloop.index }} 枚目"{% if forloop.first %} aria-current="true"{% endif %}></button>
             {%- endfor %}
           </div>
           {%- endif %}
-          <div class="hero-cap ml-auto min-w-0 text-right text-[11px] text-text-sub">
+          <div class="hero-cap">
           {%- for s in slides %}
             <p{% if forloop.first %} class="is-active"{% endif %}>{{ s.caption }}</p>
           {%- endfor %}

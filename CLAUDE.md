@@ -93,7 +93,7 @@ _plugins/
   encoding_utf8.rb   … CI（LANG=C）対策。消すと CF ビルドが落ちる
   staging_noindex.rb … CF のビルド（環境変数 WORKERS_CI）の時だけ全ページ noindex + _headers の X-Robots-Tag +
                        robots.txt を出す。本家・ローカルでは何もしない（手元で試すなら RUBIMA_STAGING=1）
-css/renewal.css  … リニューアルの全スタイル（旧 theme.css 等は未使用のまま残置）
+css/renewal.css  … リニューアルの全スタイル。素の CSS 一本・ビルド無し（旧 theme.css 等は未使用のまま残置）
 js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格 + md 自前目次の残骸掃除 + 狭幅 SHARE の出し入れ
                    + トップの本棚（スクロール・ポップ）+ ヘッダ右端の配色スイッチ（Issue #7）
                    + トップのヒーローのスライドショー（Issue #29-1。最大 5 枚・hero_image は 1 枚目に固定）
@@ -121,32 +121,26 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 5. **WIP号方式**: 号 index の frontmatter `wip: true` で「🚧 編集中」表示 + noindex + 目次自動収集。
    Ship = 巻頭言 + `articles_in_volume` を書いて `wip` を外す（詳細: taea.esa.io posts/1027）
 
-## スタイリングの掟（2026-07-08 制定・Tailwind v4 時代の書き方）
+## スタイリングの掟（2026-11-14 改定・素の CSS に戻した。Issue #66）
 
-1. **テンプレートの class は utility を第一候補に**。試行錯誤は utility でサッと当て、
-   同じ組み合わせが**3回繰り返されたら意味クラスに昇格**して `@layer components` に刻む
-2. **md（記事本文・号 index）から使う class は `@layer components` に手書きで温存**。
-   記事 md は Tailwind の走査対象外（`source(none)` + 明示 `@source`）なので、
-   components 層がそのまま「**md 語彙の台帳**」になる
+`css/renewal.css` 一本を手で書く。ビルドも Node も要らない（直せばそのまま配信される）。
+2026-07〜11 は Tailwind v4 で書いていたが（PR #1）、使い方が軽く、罠と工程の重さ（原稿と焼き上がりの二重コミット等）が
+見合わないので戻した。戻す工事は画素比較で据え置き確認済み
+
+1. **層は三つ**（`@layer base, components, templates;`。後ろほど強く、詳細度より層の順が先に効く）
+   - `base` … 要素の素地（body / a / main）
+   - `components` … 部品・md 語彙・JS が付け外しする状態・細工（柱と sticky、`:has()`、罫線グリッドの擬似要素、本棚 等）
+   - `templates` … テンプレの一点物。**_layouts / _includes のファイルごとに節を切って**置く。components の部品より常に勝つ
+2. **md（記事本文・号 index）から使う class は components 層**。components 層がそのまま「**md 語彙の台帳**」になる
 3. **記事本文のタイポグラフィは要素セレクタ**（`.article-body h2` 等）。md 無改造の掟の続き
-4. **原稿と焼き上がりは常にセットでコミット**: デザインは `css/renewal.src.css`（原稿）に書き、
-   `npm run css` で `css/renewal.css`（焼き上がり）を再生成して**両方コミット**。
-   src だけ直して焼き忘れてもビルドは通ってしまう（Codex 検分官の指摘・2026-07-07）——
-   検収時は `npm run css` 後に `git status` が clean なことを確認するのが番頭の作法
-5. **class に残すのは次の 4 種だけ。それ以外の一度きりの見た目は utility に寄せる**（Issue #40・2026-10-09）
-   - **md から使うもの**: `.article-body h2` 等の要素セレクタ、`.post-body`、JS が md に付ける `.rec-note`（md は走査対象外で utility が効かない）
-   - **JS が付け外し・参照するもの**: `.is-hidden` / `.has-img` / 本棚の状態クラス / JS が生やす要素（`.shelf-pop` 一家・目次の `li.h3`）。
-     著者の顔（`author_face.html`）も読めないと `onerror` で `span.noface` に化けて class が飛ぶので、寸法は親の class から当てる
-   - **細工の塊**: サイドバーの柱と sticky、`:has()` の条件、罫線グリッドの擬似要素、1120px で丸ごと組み替わる三枠。utility に割ると読めなくなる
-   - **3 回以上出る部品**: `share-icon`、レコメンドの列（`.reco-col`）など（1. の昇格ルール）
-   - 注意: utility 層は components 層より常に強い。components 側の `@media` や子孫セレクタで上書きされている値を utility に
-     移すと上書きが負ける——そういう値は class に残すか、上書きごと utility（`narrow:` 等）に移す
-6. **狭幅の折り目は `narrow:`（≤900px）と `phone:`（≤480px）**（renewal.src.css の `@custom-variant`）。
-   Tailwind 既定の `max-[900px]:` は `width < 900px` を吐いて 900px ちょうどを含まず、components 層の
-   `@media (max-width: 900px)` と 1px ずれるので使わない
-7. **@source は現状 `_layouts` / `_includes` / index.md / backnumbers.md / series/index.md**。
-   旧テーマ用ファイル（footer.html 等）由来の「迷い玉」（.container / .truncate）が湧くが無害と検分済み。
-   同名クラスを新規に使う時だけ注意（Codex 指摘）。旧テーマ部品を掃除する時に @source も絞り直す
+4. **class 名は意味で付ける**（`.hero-title` / `.card-date` 等）。見た目の名前（`.mt-4` `.red`）は付けない。
+   同じ組み合わせが 3 回出たら components 層の部品に昇格させる
+5. **狭幅の折り目は 900px（narrow）と 480px（phone）の二つ**。`@media (max-width: 900px)` / `(max-width: 480px)` と「以下」で書き、
+   同じ要素なら phone を narrow より後に置く
+6. **CSS の入れ子（`&`・ルールの中の `@media`）は使わない**。Safari / iOS 17.2 未満・Chrome 120 未満は入れ子を丸ごと読み飛ばす
+7. **ダークは `:root` のトークンを差し替えるだけ**。部品ごとの色が要る時もトークン（`--lv-low-bg` 等）を立てて `:root` 側で切り替える。
+   ダークの `:root` は「`[data-theme="dark"]`」と「`@media (prefers-color-scheme: dark)` の `:not([data-theme="light"])`」の
+   **二か所に同じ中身**がある。片方だけ直すと「自動」と「ダーク固定」で色が割れる
 
 ## 罠（先人が踏んだもの）
 
@@ -173,15 +167,11 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
   `bundle lock --add-platform` は既存プラットフォームを落とすことがあるので、実行後に3つ揃っているか確認
 - **同じブランチを複数 worktree で checkout できない**（git の掟）
 - 号レイアウトの判定は `page.tags contains 'index'`。`articles_in_volume` の有無で判定してはいけない（WIP号に無いため)
-- **Tailwind v4 の名前付き `text-*` は line-height 同梱**（`text-base` = font-size + line-height）。既存の見た目を
-  据え置きたい時は arbitrary（`text-[13.5px]`）を使う
-- **Tailwind v4 既定の `hover:` は `@media (hover:hover)` でゲートされる**（タッチ端末で旧 CSS と挙動が変わる）。
-  当リポジトリは `@custom-variant hover (&:hover);` でゲートを外し従来挙動に統一済み（renewal.src.css）
 - **記事本文（.article-body）は reset の外**。20 年分の md が UA 既定の余白（ul の字下げ等）に頼っているので、
   記事の飾り（見出し・サイドバー・文末・レコメンド）だけに `.article-chrome` を貼って素に戻している
 - **md 自前の目次 `- Table of content` + `{:toc}` は約 200 記事で効いていない**（`{:toc}` が字下げされていて kramdown が拾わない）。
   サイドに目次を作るので、js/renewal.js がその一行と直前の「目次」見出しを本文から外している
-- 「描画据え置き」工事（HTML の class が変わるリファクタ）の検収は `tools/shot-compare.sh`
+- 「描画据え置き」工事（HTML の class や CSS の書き方が変わるリファクタ）の検収は `tools/shot-compare.sh`
   （Chrome headless 決定論スクショ + ImageMagick 画素比較。使い方はスクリプト冒頭）。
   既定でライト / ダーク両方撮る。`PAGES` / `RESP_PAGES` で撮るページを差し替えられる。
   台帳に afterword・bio を持つ記事がまだ無いので、文末の箱を検分する時は before / after の両方に仮の値を差して焼く
@@ -199,17 +189,17 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
   `created_on` の無い号が「大昔」扱いになり最新号が棚の奥へ飛ぶ（2026-09-19 に踏んだ）
 - **Chrome headless のスクショは OS のダークモードを拾う**。ライトで撮るなら
   `--blink-settings=preferredColorScheme=1`。本棚の検分は `?scroll=300&pop=0053` の裏口が使える
-- **ダークの上書きは `@variant dark { }` で書く**（renewal.src.css の `@custom-variant dark`）。素の
-  `@media (prefers-color-scheme: dark)` を書くと、OS がダークでスイッチを「ライト」にした人にだけ効いて配色が混ざる。
+- **部品の側に素の `@media (prefers-color-scheme: dark)` を書かない**（ダークは `:root` のトークンで切り替える）。部品に直接書くと、OS がダークでスイッチを「ライト」にした人にだけ効いて配色が混ざる。
   検分は Playwright の `emulateMedia({ colorScheme })` で OS を偽装し、スイッチと逆向きの組み合わせも必ず見る
 - **Chrome headless の窓は 500px より狭くならない**。`--window-size=375,…` でも innerWidth は 500 のままで、
   撮れるのは 500px 画面の左 375px——`@media (max-width: 480px)` が一度も効かない。shot-compare.sh は
   500px 未満の幅をその幅の iframe に入れて撮る（2026-10-09 に判明。それ以前の 375px 検分は 500px 相当だった）
-- **焼き上がりは `--optimize` で入れ子を平らにする**（package.json の `npm run css`）。Tailwind v4 は素のままだと
-  variant を CSS の入れ子（`.x { @media … { … } }`）で吐き、Safari / iOS 17.2 未満・Chrome 120 未満は
-  それを丸ごと読み飛ばす——`narrow:` / `phone:` の組み替えが古い iPhone で消える（2026-10-09）
+- **CSS の入れ子は古いブラウザが丸ごと読み飛ばす**。Safari / iOS 17.2 未満・Chrome 120 未満は `.x { @media … { … } }` を
+  無視する——Tailwind 時代に狭幅の組み替えが古い iPhone で消えて判明（2026-10-09）。平らに書くこと
+- **ヒーローのスライド操作（.hero-controls）は `hidden` 属性付きで出るが、`display: flex` が UA の `[hidden]` に勝つので
+  JS が無くても見えている**（Tailwind 時代からそう。素の CSS 化では据え置いた）
 - **案A の面（.site-header / .home / .site-footer / 記事の飾り .article-chrome）の中だけ余白とリンクを素に戻している**（preflight を
-  入れていないため。renewal.src.css の `:where(...)` リセット）。この外に案A の部品を持ち出す時は余白に注意
+  入れていないため。renewal.css の components 層の `:where(...)` リセット）。この外に案A の部品を持ち出す時は余白に注意
 
 ## 関連ドキュメント（taea.esa.io）
 
@@ -220,7 +210,7 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 
 ## 現在の残課題
 
-- ~~Tailwind 化~~ ✅ PR #1 マージ済み（2026-07-07。renewal.src.css 原稿方式・見た目据え置き）
+- ~~Tailwind 化~~ ✅ PR #1（2026-07-07）→ ~~Tailwind やめ~~ ✅ Issue #66（2026-11-14。素の CSS 一本に戻した・見た目据え置き）
 - **トップページ案A の本実装**（2026-09-19 着手・枝 `top-page-a`）: ねこさん相談 6 項目は proto/RULES.md の 🤝。
   ダーク配色「夜の書斎」は仮仕立て。狭幅ヘッダはメニューボタンで開くパネルに畳んだ（Issue #20）。
   SHARE の Mastodon は保留。次は記事ページ（Issue #9 / #23）
