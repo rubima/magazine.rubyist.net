@@ -1712,22 +1712,14 @@
   .bn-spreads { display: grid; grid-template-columns: minmax(0, 1fr); }
   /* 同じ年の号の間は細い罫で区切る */
   .bn-spreads > .bn-spread + .bn-spread { margin-top: 44px; padding-top: 44px; border-top: 1px solid var(--color-border); }
-  .bn-spreads > .bn-spread + .bn-spread::before { top: 44px; }
   @media (max-width: 900px) {
     .bn-year { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 44px 0; }
     .bn-year-label { position: static; font-size: 26px; }
   }
 
   /* ---------- _includes/volume_spread.html（号の見開き: 左に写真、右に目次の抜粋） ---------- */
-  /* 見開きの綴じ目は二つのページの間の細い縦罫。トップの本棚のポップ（shelf-pop）を大きくした体裁 */
+  /* トップの本棚のポップ（shelf-pop）を大きくした体裁。写真と目次の間は余白だけで分ける（縦罫は引かない・taea 判） */
   .bn-spread { display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: 0 48px; position: relative; min-width: 0; }
-  .bn-spread::before {
-    content: "";
-    position: absolute;
-    top: 0; bottom: 0;
-    left: calc(40% + 24px);
-    border-left: 1px solid var(--color-border);
-  }
   /* 写真: 1 枚なら全面、2〜3 枚なら大きい 1 枚の下に小さいのを並べる */
   .bn-photos { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; }
   .bn-photo { display: block; overflow: hidden; border-radius: 6px; aspect-ratio: 4 / 3; background: var(--color-bg-soft); }
@@ -1807,8 +1799,6 @@
   }
   @media (max-width: 480px) {
     .bn-spread { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-    .bn-spread::before,
-    .bn-spreads > .bn-spread + .bn-spread::before { content: none; }
     .bn-name { font-size: 26px; }
   }
 
