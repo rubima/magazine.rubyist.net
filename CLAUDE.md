@@ -61,7 +61,7 @@ _includes/
   renewal_head.html / renewal_header.html / renewal_footer.html
   index_toc.md   … 号の目次タイル。articles_in_volume があれば編集部キュレーション版、
                    無ければ同号ディレクトリの記事を自動収集（WIP号用）
-  series_row.html … シリーズ一覧の一枚（地色の板。名前 → 紹介と本数 → 最新 4 本のタイル → すべて読む。写真の無い記事は題と説明文だけ）
+  series_row.html … シリーズ一覧の一枚（地色の板。名前 → 紹介 → 最新 4 本のタイル → 本数とすべて読む。写真の無い記事は題と説明文だけ）
   listing_head.html … 一覧ページの頭（バックナンバー・シリーズ一覧・シリーズページ。Issue #37）
   volume_spread.html … バックナンバー一覧の号の見開き（一号一行。左に号の写真 3 枚、右に号数と目次の抜粋 6 本）
   volume_num.html … 号数の組み（頭の 0 は薄墨・大きな数字・小さな「号」）。ヒーローと見開きで共用
