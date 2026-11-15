@@ -5,10 +5,7 @@
 {%- endcomment -%}
 {%- assign sr_posts = site.data.home.series_posts[include.s.tag] -%}
 {%- assign sr_new = sr_posts | first -%}
-{%- comment -%} 最新 4 本に写真が 3 枚未満のシリーズ（古い連載に多い）は、空の色面を並べず写真抜きのカードに説明文を添える {%- endcomment -%}
 {%- assign sr_shown = sr_posts | slice: 0, 4 -%}
-{%- assign sr_photos = sr_shown | where_exp: "p", "p.first_image" -%}
-{%- if sr_photos.size < 3 %}{% assign sr_text = true %}{% else %}{% assign sr_text = false %}{% endif -%}
 {%- comment -%} 狭い画面で題が折り返しても矢印が一字だけ次の行へ落ちないよう、最後の一字と矢印を一つの塊に {%- endcomment -%}
 {%- assign sr_len = include.s.title | size | minus: 1 -%}
 {%- assign sr_head = include.s.title | slice: 0, sr_len -%}
@@ -20,8 +17,10 @@
     <p class="series-row-desc">{{ include.s.description }}</p>
     <p class="series-row-meta">{{ sr_posts | size }} 本{% if sr_new %} · 最新 {{ sr_new.published_on | slice: 0, 7 }}{% endif %}</p>
   </div>
-  <div class="series-row-posts{% if sr_text %} series-row-text{% endif %}">
+  <div class="series-row-posts">
+  {%- comment -%} 写真の無い記事は空の色面を出さず、題と説明文だけのテキストに（記事ごとに決める・taea 判） {%- endcomment %}
   {%- for p in sr_shown %}
+    {%- if p.first_image %}{% assign sr_text = false %}{% else %}{% assign sr_text = true %}{% endif %}
     {% include home/card.html post=p trim=include.s.title nothumb=sr_text summary=sr_text noauthor=true %}
   {%- endfor %}
   </div>
