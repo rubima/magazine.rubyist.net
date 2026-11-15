@@ -64,6 +64,7 @@ _includes/
   series_row.html … シリーズ一覧の一行（左に名乗り、右に最新 3 本のカード。写真が 2 枚未満なら文字のカード）
   listing_head.html … 一覧ページの頭（バックナンバー・シリーズ一覧・シリーズページ。Issue #37）
   volume_spread.html … バックナンバー一覧の号の見開き（一号一行。左に号の写真 3 枚、右に号数と目次の抜粋 6 本）
+  volume_num.html … 号数の組み（頭の 0 は薄墨・大きな数字・小さな「号」）。ヒーローと見開きで共用
   home/          … トップの5節（hero / recent / indexes / shelf / about）+ card / index_list
                    card は trim（題の頭のシリーズ名を畳む）/ summary（説明文）/ nothumb を受ける
   author_chip.html / author_face.html … 著者表記（人数で丸める・アバター無しは頭文字の丸）

@@ -1090,6 +1090,12 @@
   .btn:hover { background: var(--color-ruby-deep); transform: translateY(-1px); }
   .btn:hover svg { transform: translateX(3px); }
 
+  /* ---------- 号数の組み（_includes/volume_num.html。ヒーローとバックナンバー一覧の見開きで共用） ----------
+     数字と「号」の大きさは置き場所が決める。頭の 0 は薄墨（墨のうすいのを半分に。ダークでも地に沈む） */
+  .vol-num { display: inline-flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
+  .vol-num-digits { line-height: 1; }
+  .vol-num-zero { color: var(--color-text-sub); opacity: 0.45; }
+
   /* ---------- 最新記事カード ---------- */
   /* 罫線グリッド: カードは gap で等幅を保ち、罫線は擬似要素でガター中央に引く。
      縦罫線は記事間のみ（左右端には引かない）、段の折り返しには全幅の横罫線 */
@@ -1668,7 +1674,7 @@
   }
 
   /* ---------- _includes/listing_head.html（一覧ページの頭: バックナンバー・シリーズ一覧・シリーズページ。Issue #37） ---------- */
-  .listing-head { padding: 32px 0 36px; margin-bottom: 64px; border-bottom: 1px solid var(--color-border); }
+  .listing-head { padding: 32px 0 0; margin-bottom: 72px; }
   .listing-eyebrow { margin-bottom: 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: var(--color-accent); }
   .listing-title {
     font-family: var(--font-display);
@@ -1847,12 +1853,8 @@
     letter-spacing: var(--tracking-serif);
     font-variant-numeric: tabular-nums;
   }
-  .bn-name a { display: inline-flex; align-items: baseline; gap: 8px; }
-  .bn-name-special a { display: inline; }
-  .bn-num { font-size: 84px; line-height: 1; }
-  /* 頭の 0 は薄墨（ダークでも地に沈む同じ墨のうすいのを半分に） */
-  .bn-num-zero { color: var(--color-text-sub); opacity: 0.45; transition: opacity 0.2s ease; }
-  .bn-go { font-size: 20px; }
+  .bn-name .vol-num-digits { font-size: 84px; }
+  .bn-name .vol-num-go { font-size: 20px; }
   .bn-name a { transition: color 0.2s ease; }
   .bn-name a:hover { color: var(--color-accent); }
   .bn-list { margin-top: 18px; list-style: none; border-top: 1px solid var(--color-border); }
@@ -1878,14 +1880,15 @@
   @media (max-width: 480px) {
     .bn-spread { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .bn-name { font-size: 26px; }
-    .bn-num { font-size: 64px; }
+    .bn-name .vol-num-digits { font-size: 64px; }
     .bn-list a { flex-direction: column; align-items: flex-start; gap: 4px; }
     .bn-item-author { max-width: 100%; }
   }
 
   /* ---------- series/index.md（シリーズ一覧: 分類ごとの段に、一シリーズ一行を積む） ---------- */
   .series-group + .series-group { margin-top: 110px; }
-  .series-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin-bottom: 8px; }
+  /* 分類の見出し: 下に罫を一本（taea 判）。その下にシリーズの行が続く */
+  .series-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; padding-bottom: 18px; border-bottom: 1px solid var(--color-border); }
   .series-group-desc { font-size: 13px; color: var(--color-text-sub); }
   @media (max-width: 900px) {
     .series-group + .series-group { margin-top: 80px; }
@@ -1894,18 +1897,19 @@
   /* ---------- _includes/series_row.html（左にシリーズの名乗り、右に最新 3 本のカード） ---------- */
   .series-row {
     display: grid;
-    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-columns: 360px minmax(0, 1fr);
     gap: 48px;
-    padding: 40px 0;
+    padding: 48px 0;
     border-bottom: 1px solid var(--color-border);
   }
   .series-row-head { display: flex; flex-direction: column; align-items: flex-start; }
-  .series-row-title { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.45; letter-spacing: var(--tracking-serif); }
+  /* シリーズ名がこのページの看板（一番押してほしい所）: 明朝を大きく。hover で赤くなり矢印が右へ */
+  .series-row-title { font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1.35; letter-spacing: var(--tracking-serif); }
   /* 題が折り返しても矢印が最後の字に付いてくるよう、行内に流す */
   .series-row-title .title-link { display: inline; }
   .series-row-title .nobr { white-space: nowrap; }
-  .series-row-title .title-link svg { display: inline-block; width: 20px; height: 20px; margin: 0 0 0 2px; vertical-align: -3px; }
-  .series-row-desc { margin-top: 10px; font-size: 13.5px; line-height: 1.85; color: var(--color-text-sub); }
+  .series-row-title .title-link svg { display: inline-block; width: 28px; height: 28px; margin: 0 0 0 2px; vertical-align: -5px; }
+  .series-row-desc { margin-top: 14px; font-size: 14px; line-height: 1.85; color: var(--color-text-sub); }
   .series-row-meta { margin-top: 10px; font-size: 12px; letter-spacing: 0.04em; color: var(--color-text-sub); }
   .series-row-head .section-more { margin-top: auto; padding-top: 18px; }
   /* カードは三つ並べるだけ。トップの罫線グリッド（.cards の擬似要素）はここでは引かない */
@@ -1917,7 +1921,8 @@
   /* 写真抜きのカード: 本の目次のように上に罫を一本 */
   .series-row-text .card { padding-top: 14px; border-top: 1px solid var(--color-border); }
   @media (max-width: 900px) {
-    .series-row { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 32px 0; }
+    .series-row { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 36px 0; }
+    .series-row-title { font-size: 30px; }
     .series-row-head .section-more { padding-top: 10px; }
   }
   @media (max-width: 480px) {
@@ -1925,6 +1930,8 @@
     .series-row-posts { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; }
     .series-row-posts::-webkit-scrollbar { display: none; }
     .series-row-posts .card { flex: 0 0 64%; }
+    .series-row-title { font-size: 26px; }
+    .series-row-title .title-link svg { width: 24px; height: 24px; vertical-align: -4px; }
   }
 
   /* ---------- _includes/home/card.html の説明文（シリーズページで summary=true の時だけ） ---------- */
@@ -1963,7 +1970,10 @@
     letter-spacing: 0.18em;
     color: var(--color-bg);
   }
-  .hero-date { letter-spacing: 0.14em; color: var(--color-text-sub); }
+  /* 誌名と発行年月はバックナンバー一覧の見開きの題字（.bn-mast）と同じ組み */
+  .hero-mast { font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+  .hero-date { letter-spacing: 0.08em; color: var(--color-text-sub); }
+  .hero-date::before { content: "—"; margin-right: 14px; color: var(--color-border); }
   .hero-title {
     margin-bottom: 26px;
     font-family: var(--font-display);
@@ -1973,6 +1983,8 @@
     letter-spacing: var(--tracking-serif);
   }
   .hero-title a { transition: color 0.2s ease; }
+  .hero-title .vol-num-digits { font-size: 104px; }
+  .hero-title .vol-num-go { font-size: 24px; }
   .hero-title a:hover { color: var(--color-accent); }
   .hero-list { margin-bottom: 38px; list-style: none; border-top: 1px solid var(--color-border); }
   .hero-list > li { border-bottom: 1px solid var(--color-border); }
@@ -1999,9 +2011,12 @@
     .hero-band { padding-top: 40px; padding-bottom: 56px; }
     .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
     .hero-title { font-size: 34px; }
+    .hero-title .vol-num-digits { font-size: 88px; }
   }
   @media (max-width: 480px) {
     .hero-title { font-size: 29px; }
+    .hero-title .vol-num-digits { font-size: 72px; }
+    .hero-title .vol-num-go { font-size: 20px; }
     .hero-list > li > a { flex-direction: column; align-items: flex-start; gap: 4px; }
   }
 
