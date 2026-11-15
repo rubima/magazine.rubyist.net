@@ -1748,7 +1748,11 @@
   }
   /* 目次の抜粋 */
   .bn-toc { display: flex; flex-direction: column; min-width: 0; }
-  .bn-date { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.08em; color: var(--color-text-sub); }
+  /* 題字: 小さな誌名と発行年月を一列 → 大きな号数（案A。PR #98） */
+  .bn-mast { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12px; color: var(--color-text-sub); }
+  .bn-mast-name { font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-text); }
+  .bn-date { letter-spacing: 0.08em; }
+  .bn-date::before { content: "—"; margin-right: 12px; color: var(--color-border); }
   .bn-milestone {
     padding: 1px 7px;
     border-radius: 3px;
@@ -1758,7 +1762,7 @@
     color: var(--color-on-ruby);
   }
   .bn-name {
-    margin-top: 4px;
+    margin-top: 6px;
     font-family: var(--font-display);
     font-size: 30px;
     font-weight: 600;
@@ -1766,9 +1770,15 @@
     letter-spacing: var(--tracking-serif);
     font-variant-numeric: tabular-nums;
   }
+  .bn-name a { display: inline-flex; align-items: baseline; gap: 8px; }
+  .bn-name-special a { display: inline; }
+  .bn-num { font-size: 84px; line-height: 1; }
+  /* 頭の 0 は薄墨（ダークでも地に沈む同じ墨のうすいのを半分に） */
+  .bn-num-zero { color: var(--color-text-sub); opacity: 0.45; transition: opacity 0.2s ease; }
+  .bn-go { font-size: 20px; }
   .bn-name a { transition: color 0.2s ease; }
   .bn-name a:hover { color: var(--color-accent); }
-  .bn-list { margin-top: 14px; list-style: none; border-top: 1px solid var(--color-border); }
+  .bn-list { margin-top: 18px; list-style: none; border-top: 1px solid var(--color-border); }
   .bn-list > li { border-bottom: 1px solid var(--color-border); }
   .bn-list a { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 9px 0; }
   .bn-item-title {
@@ -1791,6 +1801,7 @@
   @media (max-width: 480px) {
     .bn-spread { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .bn-name { font-size: 26px; }
+    .bn-num { font-size: 64px; }
     .bn-list a { flex-direction: column; align-items: flex-start; gap: 4px; }
     .bn-item-author { max-width: 100%; }
   }

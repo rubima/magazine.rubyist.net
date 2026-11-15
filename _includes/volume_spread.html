@@ -18,8 +18,17 @@
   </a>
   {%- endif %}
   <div class="bn-toc">
-    <p class="bn-date">{{ v.date_label }}{% if v.wip and shots.size == 0 %}<span class="bn-wip-inline">🚧 編集中</span>{% endif %}{% if v.bind == 'red' %}<span class="bn-milestone">節目の号</span>{% endif %}</p>
-    <h3 class="bn-name"><a href="{{ base }}{{ v.url }}">{{ vol_name }}</a></h3>
+    <p class="bn-mast"><span class="bn-mast-name">Rubyist Magazine</span><span class="bn-date">{{ v.date_label }}</span>
+      {%- if v.wip and shots.size == 0 %}<span class="bn-wip-inline">🚧 編集中</span>{% endif %}
+      {%- if v.bind == 'red' %}<span class="bn-milestone">節目の号</span>{% endif %}</p>
+    {%- if v.num %}
+    {%- comment -%} 号数: 数字は大きく「号」は小さく。頭の 0 は薄墨にして、実際の号数（66）に重心を置く {%- endcomment -%}
+    {%- assign num_n = v.num | plus: 0 | append: "" -%}
+    {%- assign zero_len = v.num.size | minus: num_n.size -%}
+    <h3 class="bn-name"><a href="{{ base }}{{ v.url }}" aria-label="{{ v.num }} 号"><span class="bn-num">{% if zero_len > 0 %}<span class="bn-num-zero">{{ v.num | slice: 0, zero_len }}</span>{% endif %}{{ num_n }}</span><span class="bn-go">号</span></a></h3>
+    {%- else %}
+    <h3 class="bn-name bn-name-special"><a href="{{ base }}{{ v.url }}">{{ vol_name }}</a></h3>
+    {%- endif %}
     {%- if v.posts.size > 0 %}
     <ol class="bn-list">
       {%- for p in v.posts limit: toc_max %}
