@@ -89,7 +89,7 @@
         </article>
 
         <div class="article-chrome article-col article-end">
-          {%- if page.author_list.size > 0 or page.afterword or page.author_note %}
+          {%- if page.author_list.size > 0 or page.guest_list.size > 0 or page.afterword or page.author_note %}
           <div class="end-box">
             {%- for anchor in page.author_note_anchors %}<span id="{{ anchor | escape }}"></span>{% endfor %}
             {%- if page.author_list.size > 0 or page.author_note %}
@@ -109,6 +109,29 @@
               {%- if a.note %}<div class="article-body author-note">{{ a.note }}</div>{% endif %}
             </div>
             {%- endfor %}
+            {%- comment -%} 登場する人（Hotlinks のインタビューの相手など。Issue #80 / #101）。紹介文は frontmatter の profiles か台帳の bio {%- endcomment %}
+            {%- if page.guest_list.size > 0 %}
+            <p class="author-note-title">登場する人</p>
+            {%- for a in page.guest_list %}
+            <div class="author-entry">
+              <div class="article-sign">
+                {% include author_face.html a=a %}
+                <div>
+                  <p class="sign-name">{% include author_byline.html a=a %}</p>
+                  {%- if a.bio and a.note == nil %}<p class="sign-bio">{{ a.bio }}</p>{% endif %}
+                </div>
+              </div>
+              {%- if a.note %}<div class="article-body author-note">{{ a.note }}</div>{% endif %}
+            </div>
+            {%- endfor %}
+            {%- endif %}
+            {%- comment -%} 聞き手・訳・編集は名前の札だけ {%- endcomment %}
+            {%- if page.interviewer_list.size > 0 or page.editor_list.size > 0 %}
+            <p class="credit-line">
+              {%- if page.interviewer_list.size > 0 %}<span class="credit">聞き手 {% include author_names.html authors=page.interviewer_list %}</span>{% endif %}
+              {%- if page.editor_list.size > 0 %}<span class="credit">訳・編集 {% include author_names.html authors=page.editor_list %}</span>{% endif %}
+            </p>
+            {%- endif %}
             {%- comment -%} 人に割り振れなかった残り（Special Thanx 等。照合できない節は丸ごと） {%- endcomment %}
             {%- if page.author_note %}
             <div class="article-body author-note-shared">{{ page.author_note }}</div>

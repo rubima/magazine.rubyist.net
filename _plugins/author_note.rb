@@ -9,6 +9,9 @@
 #   author_note_title … 定型でない見出し（「筆者について というか 猫について」等）。定型なら nil
 #
 # 長すぎる節はエッセイに近いので本文に残す。Hotlinks の「プロフィール」はゲストの紹介なので対象外。
+#
+# frontmatter の profiles:（台帳キー → その記事の時点の紹介文。tools/people_flow.rb が本文から移したもの）があれば、
+# それを書いた人・登場する人の note にする（Issue #101）。本文に残った節は、profiles に無い人の分だけ今までどおり切り出す。
 
 require 'cgi'
 
@@ -58,7 +61,19 @@ module Rubima
       stop && stop < finish ? stop : finish
     end
 
+    def from_profiles(post)
+      profiles = post.data["profiles"]
+      return unless profiles.is_a?(Hash) && profiles.any?
+
+      md = post.site.find_converter_instance(Jekyll::Converters::Markdown)
+      (Array(post.data["author_list"]) + Array(post.data["guest_list"])).each do |a|
+        text = profiles[a["key"]]
+        a["note"] = md.convert(text.to_s).strip if text && !text.to_s.strip.empty?
+      end
+    end
+
     def extract(post)
+      from_profiles(post)
       return if (Array(post.data["tags"]) & SKIP_TAGS).any?
 
       html = post.content.to_s
@@ -70,7 +85,8 @@ module Rubima
       end
       found.reverse_each { |from, to, _, _| html = html[0...from] + html[to..] }
       post.data["article_content"] = html
-      post.data["author_note"] = assign(Array(post.data["author_list"]), found.map(&:last).join("\n"))
+      # profiles で紹介が決まった人には割り振らない
+      post.data["author_note"] = assign(Array(post.data["author_list"]).reject { |a| a["note"] }, found.map(&:last).join("\n"))
       title = found.first[2]
       post.data["author_note_title"] = PLAIN_TITLES.include?(title) ? nil : title
     end

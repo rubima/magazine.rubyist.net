@@ -6,6 +6,7 @@
 #   first_image  … 本文冒頭の画像（/images/ からの相対パス。実在確認済み。無ければ nil）
 #   volume_num   … 所属号 "0065"（articles/NNNN/ 配下の記事だけ）
 #   author_list  … post_author をカンマで割って authors.yml と突き合わせた配列（name / fullname / display / handle / profile_url / initial / icon / github / x / bio）
+#   guest_list / interviewer_list / editor_list … guest（登場する人）・interviewer（聞き手）・editors（訳・編集）を同じ形で（Issue #80 / #101）
 #                   icon は yml の icon: か、tools/fetch_avatars.rb が images/authors/ に焼いた顔の実在で決まる
 #
 # site.data.home に足すもの:
@@ -96,6 +97,10 @@ module Rubima
         end
       end
       post.data["author_list"] = author_list(post.data["post_author"], post)
+      # 書いた人とは別の役割の人（Issue #80 / #101）。台帳は同じ authors.yml を使う
+      post.data["guest_list"] = author_list(post.data["guest"], post)
+      post.data["interviewer_list"] = author_list(post.data["interviewer"], post)
+      post.data["editor_list"] = author_list(post.data["editors"], post)
     end
 
     # 保険（published_on.rb が先に決めているので普段は通らない）

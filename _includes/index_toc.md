@@ -75,7 +75,9 @@ articles_in_volume:
 <div class="tile-body">
 {%- if lv != '' -%}<span class="lv-badge {{ lvc }}">難易度 {{ lv }}</span>{%- endif -%}
 <p class="tile-title">{{ tile_title }}</p>
-{%- if x.authors and x.authors != "" -%}<p class="tile-authors">{{ x.authors }}</p>{%- endif -%}
+{%- comment -%} authors を書かない号（Issue #101 で過去の号を移した分）は記事の post_author（台帳）から引く。名義（実行委員会 等）だけ authors に残る {%- endcomment -%}
+{%- if x.authors and x.authors != "" -%}<p class="tile-authors">{{ x.authors }}</p>
+{%- elsif x.authors == nil and target.author_list.size > 0 -%}<p class="tile-authors">{%- include author_names.html authors=target.author_list -%}</p>{%- endif -%}
 {%- if x.comment -%}<p class="tile-comment">{{ comment_clean }}</p>{%- endif -%}
 </div>
 </a>
@@ -86,7 +88,9 @@ articles_in_volume:
 <a class="tile" href="{{ x.url }}">
 <div class="tile-body">
 <p class="tile-title">{{ x.title }} ↗</p>
-{%- if x.authors and x.authors != "" -%}<p class="tile-authors">{{ x.authors }}</p>{%- endif -%}
+{%- comment -%} authors を書かない号（Issue #101 で過去の号を移した分）は記事の post_author（台帳）から引く。名義（実行委員会 等）だけ authors に残る {%- endcomment -%}
+{%- if x.authors and x.authors != "" -%}<p class="tile-authors">{{ x.authors }}</p>
+{%- elsif x.authors == nil and target.author_list.size > 0 -%}<p class="tile-authors">{%- include author_names.html authors=target.author_list -%}</p>{%- endif -%}
 {%- if x.comment -%}<p class="tile-comment">{{ x.comment }}</p>{%- endif -%}
 </div>
 </a>
