@@ -412,7 +412,9 @@ module PeopleCensus
         articles: articles.size, first: vols.first, last: vols.last, sources: sources.join(" "),
         json: {
           slug: slug, confidence: confidence, ledger: keys,
-          variants: variants, handles: handles, roles: ms.map(&:role).tally, first: vols.first, last: vols.last,
+          variants: variants, handles: handles,
+          # X の URL（twitter.com / x.com）から取れたハンドル。ID 集めで X の候補にする
+          x_handles: ms.flat_map(&:handles).select { |k, _| k == :x }.map(&:last).uniq, roles: ms.map(&:role).tally, first: vols.first, last: vols.last,
           why: @why_of_root[root].uniq,
           links: ms.flat_map { |m| Array(m.links) }.tally.sort_by { |_, c| -c }.map(&:first),
           articles: ms.group_by(&:path).map do |path, xs|

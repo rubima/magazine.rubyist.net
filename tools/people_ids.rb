@@ -60,7 +60,7 @@ plans = targets.map do |p|
   m = merges.find { |r| r["sure"].to_s != "no" && r["sure"] != false && (Array(r["names"]) & names).any? || (r["key"] && r["key"].to_s.downcase == p["slug"].to_s.downcase) } || {}
   led = p["ledger"].map { |k| ledger[k] || {} }
   links = p["links"]
-  x = (links.flat_map { |u| u.scan(%r{(?:twitter|x)\.com/(?:#!/)?@?([A-Za-z0-9_]{1,15})}i).flatten } +
+  x = (Array(p["x_handles"]) + links.flat_map { |u| u.scan(%r{(?:twitter|x)\.com/(?:#!/)?@?([A-Za-z0-9_]{1,15})}i).flatten } +
        [m["x"]] + led.map { |l| l["x"] }).compact.map { |i| norm(i) }.reject { |i| %w[intent share home search hashtag].include?(i) }.uniq
   gh_link = links.flat_map { |u| u.scan(%r{github\.com/([A-Za-z0-9-]{1,39})}i).flatten }.map { |i| norm(i) }.reject { |i| NOT_PEOPLE.include?(i) }.uniq
   gh_given = ([m["github"]] + led.map { |l| l["github"] }).compact.map { |i| norm(i) }.uniq
