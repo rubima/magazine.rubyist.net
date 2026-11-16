@@ -141,9 +141,7 @@ details.arts summary { cursor: pointer; font-size: 13px; color: var(--ink-sub); 
   const noId = p => inScope(p) && !p.l.length && !p.i?.g && !(p.i?.x || []).length && isWriter(p);
   const CONF = [
     ["idcheck", "GitHub が合っているか見る", p => inScope(p) && p.i?.gs === "likely" && !p.l.length],
-    ["clue", "ID 未定・手がかりがある人", p => noId(p) && !p.i?.none && ((p.i?.cl || []).length || (p.i?.u || []).length)],
-    ["noid", "ID 未定・手がかりなし", p => noId(p) && !p.i?.none && !(p.i?.cl || []).length && !(p.i?.u || []).length],
-    ["decided", "ID なしで確定（判定済み）", p => noId(p) && p.i?.none],
+    ["noid", "ID・手がかりなし", p => noId(p)],
     ["xonly", "X だけ分かる人（GitHub 未定）", p => inScope(p) && !p.i?.g && (p.i?.x || []).length],
     ["review", "束ね方を見る（前回の残り）", p => ["merged_mid", "variants", "conflict", "merged_high", "ledger+variants"].includes(p.c)],
     ["confirmed", "確認済み（前回 OK）"],
@@ -165,7 +163,7 @@ details.arts summary { cursor: pointer; font-size: 13px; color: var(--ink-sub); 
   const VERDICTS = [["ok", "これで OK"], ["split", "別の人が混ざってる"], ["wrongid", "ID が違う"], ["ask", "ねこさんに聞く"]];
   const VFILTER = [["any", "すべて"], ["none", "まだ"], ["ok", "OK"], ["split", "混ざってる"], ["wrongid", "ID が違う"], ["ask", "ねこさんに聞く"]];
 
-  const state = { conf: "clue", verdict: "any", q: "", shown: 60 };
+  const state = { conf: "confirmed", verdict: "any", q: "", shown: 60 };
   let verdicts = {};      // doc id -> {verdict, key, memo}
   let db = null;
   const $ = s => document.querySelector(s);
