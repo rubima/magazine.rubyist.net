@@ -7,6 +7,12 @@
 #   - その人の著者節・プロフィール節・名前の横に書かれたリンクとハンドル（本人が書いたもの）
 #   - taea の判定（tools/people_merges.yml の x / github）
 #   - GitHub のプロフィールに登録された X（twitter_username）
+# HP（url）は個人のサイト・ブログだけに絞る（2026-11-16 taea 判: 勤務先・団体・SNS は載せない）:
+#   - X / GitHub の URL は HP から外して、それぞれの欄へ回す
+#   - 生きていない URL（404・410・名前が引けない）は落とす（結果は tmp/people/url_cache.json）
+#   - 残すのは GitHub のプロフィールの blog 欄（本人の申告）か、ブログの場所（はてな・tDiary 等）か、
+#     ホスト名やパスに本人の ID が入っているものだけ。それ以外（会社・団体・イベント）は落とす
+# 判定（people_merges.yml の x / github / url）があればそれが最優先。"-" は「無い」
 # 確度:
 #   sure    … 判定済み / GitHub の twitter_username が本人の X と一致 / 著者節の github.com/<id> がそのユーザー
 #   likely  … 本人の X と同じ綴りの GitHub ユーザーがいる（twitter 欄は空）。別人の可能性あり
@@ -24,6 +30,19 @@ people = JSON.parse(File.read(File.join(OUT, "people.json")))
 merges = YAML.safe_load(File.read(File.join(ROOT, "tools/people_merges.yml"))) || []
 ledger = YAML.safe_load(File.read(File.join(ROOT, "_data/authors.yml"))) || {}
 cache = File.exist?(CACHE) ? JSON.parse(File.read(CACHE)) : {}
+URL_CACHE = File.join(OUT, "url_cache.json")
+url_cache = File.exist?(URL_CACHE) ? JSON.parse(File.read(URL_CACHE)) : {}
+BLOG_HOST_RE = /hatena|tdiary|diary|blog|wordpress|medium\.com|note\.(?:com|mu)|zenn\.dev|qiita\.com|github\.io|fc2\.com|jugem|livedoor|ameblo|exblog|seesaa|cocolog|tumblr|hateblo|sakura\.ne\.jp|~/i
+NOT_PERSONAL_RE = %r{facebook\.com|instagram\.com|linkedin\.com|(?:twitter|x)\.com|github\.com|geocities}i
+
+# 200 番台・300 番台・403（ロボットよけ）は生きている扱い。404・410・つながらないは死んでいる
+def alive?(url, cache)
+  return cache[url] unless cache[url].nil?
+
+  out, _e, _s = Open3.capture3("curl", "-s", "-L", "-o", "/dev/null", "-w", "%{http_code}", "--max-time", "8", "-A", "Mozilla/5.0", url)
+  code = out.to_i
+  cache[url] = code.between?(200, 399) || [401, 403, 405, 429].include?(code)
+end
 
 def gh_user(id, cache)
   key = id.downcase
@@ -47,10 +66,15 @@ plans = targets.map do |p|
   gh_given = ([m["github"]] + led.map { |l| l["github"] }).compact.map { |i| norm(i) }.uniq
   handles = p["handles"].map { |h| norm(h) }
   urls = links.reject { |u| u.match?(%r{(?:twitter|x|github)\.com|wikipedia|google\.|youtube|slideshare|speakerdeck|connpass|doorkeeper|atnd|rubykaigi|ruby-lang|rubyist|amazon}i) }
-  { p: p, x: x, gh_link: gh_link, gh_given: gh_given, handles: handles, urls: urls.first(3), merge: m }
+  # 判定の上書き（"-" は無し）
+  over = ->(k) { v = m[k].to_s; v.empty? ? nil : v }
+  x = over.("x") == "-" ? [] : ([over.("x")].compact.map { |i| norm(i) } + x).uniq
+  gh_given = [over.("github")].compact.map { |i| norm(i) } if over.("github")
+  { p: p, x: x, gh_link: over.("github") ? [] : gh_link, gh_given: gh_given, gh_none: over.("github") == "-",
+    handles: handles, urls: urls, url_over: over.("url"), merge: m }
 end
 
-lookups = plans.flat_map { |pl| pl[:gh_link] + pl[:gh_given] + pl[:x] + pl[:handles] }.uniq.reject { |i| cache.key?(i) }
+lookups = plans.flat_map { |pl| pl[:gh_link] + pl[:gh_given] + pl[:x] + pl[:handles] }.uniq.reject { |i| i == "-" || cache.key?(i) }
 warn "GitHub に問い合わせる: #{lookups.size} 件（キャッシュ済み #{cache.size}）"
 lookups.each_slice(8) do |batch|
   batch.map { |id| Thread.new { gh_user(id, cache) } }.each(&:join)
@@ -61,6 +85,7 @@ result = plans.map do |pl|
   p = pl[:p]
   xs = pl[:x].dup
   github = nil
+
   # 1. 判定済み・台帳
   pl[:gh_given].each { |id| (u = cache[id]) && github ||= { id: u["login"], sure: "sure", by: "判定・台帳" } }
   # 2. GitHub の twitter_username が本人の X と一致
@@ -84,13 +109,33 @@ result = plans.map do |pl|
       github ||= { id: u["login"], sure: "likely", by: "@#{id} と同じ綴りの GitHub ユーザー（#{u['name'] || '名前なし'}）" }
     end
   end
+  github = nil if pl[:gh_none]
+  # 二回目の判定（ID の確認）で OK が出た「たぶん」は確定に上げる
+  github = github.merge(sure: "sure", by: "#{github[:by]} → taea 確認済み") if github && github[:sure] == "likely" && pl[:merge]["id_ok"]
   gh_user = github && cache[github[:id].downcase]
+  blog = gh_user&.dig("blog").to_s.strip
+  blog = "https://#{blog}" unless blog.empty? || blog.match?(%r{\Ahttps?://})
+  ids = (xs + pl[:handles] + [github&.dig(:id), pl[:merge]["key"]]).compact.map(&:downcase).select { |i| i.size >= 3 }.uniq
+  # SNS の URL は HP にせず X の欄へ
+  ([blog] + pl[:urls]).each do |u|
+    if (t = u.to_s[%r{(?:twitter|x)\.com/(?:#!/)?@?([A-Za-z0-9_]{1,15})}i, 1]) && !%w[intent share home search].include?(t.downcase)
+      xs |= [norm(t)] unless pl[:merge]["x"] == "-"
+    end
+  end
+  personal = pl[:urls].select { |u| u.match?(BLOG_HOST_RE) || ids.any? { |i| u.downcase.include?(i) } }
+  candidates = ([blog].reject(&:empty?) + personal).reject { |u| u.match?(NOT_PERSONAL_RE) }.uniq
+  urls =
+    if pl[:url_over] == "-" then []
+    elsif pl[:url_over] then [pl[:url_over]]
+    else candidates.select { |u| alive?(u, url_cache) }.first(2)
+    end
   {
-    slug: p["slug"], x: xs, github: github, urls: (pl[:urls] + [gh_user&.dig("blog")]).compact.reject(&:empty?).uniq.first(3),
+    slug: p["slug"], x: xs, github: github, urls: urls,
     key: pl[:merge]["key"] || p["ledger"].first || github&.dig(:id) || xs.first,
   }
 end
 
+File.write(URL_CACHE, JSON.pretty_generate(url_cache))
 File.write(File.join(OUT, "ids.json"), JSON.pretty_generate(result))
 sure = result.count { |r| r[:github]&.dig(:sure) == "sure" }
 likely = result.count { |r| r[:github]&.dig(:sure) == "likely" }

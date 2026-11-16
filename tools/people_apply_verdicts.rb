@@ -15,7 +15,8 @@ require "json"
 require "yaml"
 
 ROOT = File.expand_path("..", __dir__)
-DIR = ARGV[0] or abort "使い方: ruby tools/people_apply_verdicts.rb <verdicts の JSON があるディレクトリ>"
+DIR = ARGV[0] or abort "使い方: ruby tools/people_apply_verdicts.rb <verdicts の JSON があるディレクトリ> [ids]"
+ID_ROUND = ARGV[1] == "ids"   # 二回目（ID の確認）の判定なら、OK は「ID も確かめた」（id_ok: true）
 YML = File.join(ROOT, "tools/people_merges.yml")
 
 HEADER = File.read(YML)[/\A(?:#.*\n|\n)*/]
@@ -30,14 +31,19 @@ end
 
 verdicts.each do |v|
   names = Array(v["names"])
-  row = rows.find { |r| (Array(r["names"]) & names).any? }
+  key = (v["key"].to_s.empty? ? v["slug"] : v["key"]).to_s.downcase
+  row = rows.find { |r| (Array(r["names"]) & names).any? } ||
+        (names.empty? && rows.find { |r| Array(r["names"]).empty? && r["key"].to_s.downcase == key })   # 名前の無い束（ハンドルだけの人）はキーで
   unless row
     row = { "names" => names }
     rows << row
   end
   row["names"] = (Array(row["names"]) + names).uniq
   case v["verdict"]
-  when "ok" then row["sure"] = "ok"
+  when "ok"
+    row["sure"] = "ok"
+    row["id_ok"] = true if ID_ROUND
+  when "wrongid" then row["sure"] = "ok"; row["id_ok"] = true   # 正しい ID はメモから x / github / url に入る
   when "split" then row["sure"] = "split"
   when "ask" then row["ask"] = true
   end
@@ -52,7 +58,10 @@ verdicts.each do |v|
   row["memo"] = v["memo"] unless v["memo"].to_s.empty?
 end
 
-ORDER = %w[names key sure ask x github url why memo].freeze
+# 名前の無い同じキーの行が重なっていたら一つにまとめる
+rows = rows.group_by { |r| Array(r["names"]).empty? ? "key:#{r['key'].to_s.downcase}" : r.object_id }.values.map { |rs| rs.reduce { |a, b| a.merge(b) } }
+
+ORDER = %w[names key sure ask id_ok x github url why memo].freeze
 def flow(v)
   case v
   when Array then "[" + v.map { |x| flow(x) }.join(", ") + "]"
