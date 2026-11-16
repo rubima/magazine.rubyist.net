@@ -65,6 +65,8 @@ plans = targets.map do |p|
   gh_link = links.flat_map { |u| u.scan(%r{github\.com/([A-Za-z0-9-]{1,39})}i).flatten }.map { |i| norm(i) }.reject { |i| NOT_PEOPLE.include?(i) }.uniq
   gh_given = ([m["github"]] + led.map { |l| l["github"] }).compact.map { |i| norm(i) }.uniq
   handles = p["handles"].map { |h| norm(h) }
+  # 名前の揺れの中の英数の表記（ko1・sughimsi・takkanm）と台帳キーも ID の候補にする（2026-11-16 漏れていた）
+  handles |= (names + [m["key"]] + p["ledger"]).compact.map(&:to_s).select { |n| n.match?(/\A@?[A-Za-z0-9][A-Za-z0-9_-]{1,38}\z/) }.map { |n| norm(n) }
   urls = links.reject { |u| u.match?(%r{(?:twitter|x|github)\.com|wikipedia|google\.|youtube|slideshare|speakerdeck|connpass|doorkeeper|atnd|rubykaigi|ruby-lang|rubyist|amazon}i) }
   # 判定の上書き（"-" は無し）
   over = ->(k) { v = m[k].to_s; v.empty? ? nil : v }
