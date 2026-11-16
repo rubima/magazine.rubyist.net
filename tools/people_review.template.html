@@ -82,6 +82,10 @@ details.arts summary { cursor: pointer; font-size: 13px; color: var(--ink-sub); 
 .vbtn:hover { border-color: var(--ink-sub); }
 .vbtn[aria-pressed="true"][data-v="ok"] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 600; }
 .vbtn[aria-pressed="true"][data-v="split"] { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); font-weight: 600; }
+.vbtn[aria-pressed="true"][data-v="wrongid"] { background: var(--ruby-soft); border-color: var(--ruby); color: var(--ruby); font-weight: 600; }
+.ids { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; align-items: baseline; }
+.ids .lbl { color: var(--ink-sub); font-size: 12px; }
+.ids .likely { color: var(--warn); }
 .vbtn[aria-pressed="true"][data-v="ask"] { background: var(--ask-soft); border-color: var(--ask); color: var(--ask); font-weight: 600; }
 .vbtn:disabled { opacity: 0.5; cursor: default; }
 .fields { display: grid; grid-template-columns: 12em minmax(0, 1fr); gap: 8px; }
@@ -103,7 +107,7 @@ details.arts summary { cursor: pointer; font-size: 13px; color: var(--ink-sub); 
 <div class="page">
   <header class="top">
     <h1>るびま 人の名寄せ帳</h1>
-    <p class="lead">記事・号の目次・編集後記・Hotlinks に出てくる名前を集めて、機械が「たぶん同じ人」と束ねた一覧（Issue #101）。札ごとに判定を付けてくれ。「別の人が混ざってる」「ねこさんに聞く」はメモに一言あると助かる。台帳キーは、決まっていれば書く（空なら Claude が案を出す）。</p>
+    <p class="lead">記事・号の目次・Hotlinks に出てくる名前を、同じ人ごとに束ねた一覧（Issue #101）。二回目は ID の確認。本文のリンクと GitHub の登録から拾った GitHub / X / HP が合っているか見てくれ。違えば「ID が違う」を押して、分かればメモに正しい ID を。野次馬と編集後記にしか出てこない人は名寄せしないので外してある。</p>
     <div class="progress">
       <div class="bar" aria-hidden="true"><span class="b-ok"></span><span class="b-split"></span><span class="b-ask"></span></div>
       <span class="counts" id="counts">—</span>
@@ -132,8 +136,14 @@ details.arts summary { cursor: pointer; font-size: 13px; color: var(--ink-sub); 
   const PEOPLE = JSON.parse(document.getElementById("people-data").textContent);
   const NEW = "https://rubima-renewal.igiari.workers.dev";
   const OLD = "https://magazine.rubyist.net";
+  const inScope = p => !["out_of_scope", "collective"].includes(p.c);
+  const isWriter = p => ["author", "guest", "interviewer", "editor"].some(r => p.r[r]);
   const CONF = [
-    ["review", "まず見るもの", c => ["merged_mid", "variants", "conflict", "merged_high", "ledger+variants"].includes(c)],
+    ["idcheck", "GitHub が合っているか見る", p => inScope(p) && p.i?.gs === "likely" && !p.l.length],
+    ["noid", "ID が分からない人", p => inScope(p) && !p.l.length && !p.i?.g && !(p.i?.x || []).length && isWriter(p)],
+    ["xonly", "X だけ分かる人", p => inScope(p) && !p.l.length && !p.i?.g && (p.i?.x || []).length],
+    ["review", "束ね方を見る（前回の残り）", p => ["merged_mid", "variants", "conflict", "merged_high", "ledger+variants"].includes(p.c)],
+    ["confirmed", "確認済み（前回 OK）"],
     ["merged_mid", "推測で束ねた（弱め）"],
     ["variants", "表記が割れている"],
     ["conflict", "台帳の二人がぶつかった"],
@@ -143,14 +153,15 @@ details.arts summary { cursor: pointer; font-size: 13px; color: var(--ink-sub); 
     ["name_only", "名前だけ"],
     ["ledger", "台帳どおり"],
     ["collective", "団体名義"],
+    ["out_of_scope", "名寄せしない（野次馬・編集後記だけ）"],
     ["all", "ぜんぶ", () => true],
   ];
   const CONF_LABEL = Object.fromEntries(CONF.map(([k, l]) => [k, l]));
-  const ROLE = { author: "書いた", guest: "登場", interviewer: "聞き手", onlooker: "野次馬", editor_note: "編集後記" };
-  const VERDICTS = [["ok", "同じ人で OK"], ["split", "別の人が混ざってる"], ["ask", "ねこさんに聞く"]];
-  const VFILTER = [["any", "すべて"], ["none", "まだ"], ["ok", "OK"], ["split", "混ざってる"], ["ask", "ねこさんに聞く"]];
+  const ROLE = { author: "書いた", guest: "登場", interviewer: "聞き手", editor: "訳・編集", onlooker: "野次馬", editor_note: "編集後記" };
+  const VERDICTS = [["ok", "これで OK"], ["split", "別の人が混ざってる"], ["wrongid", "ID が違う"], ["ask", "ねこさんに聞く"]];
+  const VFILTER = [["any", "すべて"], ["none", "まだ"], ["ok", "OK"], ["split", "混ざってる"], ["wrongid", "ID が違う"], ["ask", "ねこさんに聞く"]];
 
-  const state = { conf: "review", verdict: "any", q: "", shown: 60 };
+  const state = { conf: "idcheck", verdict: "any", q: "", shown: 60 };
   let verdicts = {};      // doc id -> {verdict, key, memo}
   let db = null;
   const $ = s => document.querySelector(s);
@@ -158,7 +169,7 @@ details.arts summary { cursor: pointer; font-size: 13px; color: var(--ink-sub); 
 
   function matchConf(p, key) {
     const def = CONF.find(([k]) => k === key);
-    return def && def[2] ? def[2](p.c) : p.c === key;
+    return def && def[2] ? def[2](p) : p.c === key;
   }
   function matchVerdict(p, key) {
     const v = verdicts[p.d]?.verdict || "none";
@@ -188,13 +199,13 @@ details.arts summary { cursor: pointer; font-size: 13px; color: var(--ink-sub); 
 
   function renderProgress() {
     const total = PEOPLE.length;
-    const tally = { ok: 0, split: 0, ask: 0 };
+    const tally = { ok: 0, split: 0, ask: 0, wrongid: 0 };
     PEOPLE.forEach(p => { const v = verdicts[p.d]?.verdict; if (v in tally) tally[v]++; });
-    const done = tally.ok + tally.split + tally.ask;
+    const done = tally.ok + tally.split + tally.ask + tally.wrongid;
     $(".b-ok").style.width = (tally.ok / total * 100) + "%";
     $(".b-split").style.width = (tally.split / total * 100) + "%";
     $(".b-ask").style.width = (tally.ask / total * 100) + "%";
-    $("#counts").textContent = `${done} / ${total} 人 判定済み（OK ${tally.ok}・混ざってる ${tally.split}・ねこさんに聞く ${tally.ask}）`;
+    $("#counts").textContent = `この版で ${done} 人 判定済み（OK ${tally.ok}・混ざってる ${tally.split}・ID が違う ${tally.wrongid}・ねこさんに聞く ${tally.ask}）`;
   }
 
   function cardHTML(p) {
@@ -203,21 +214,28 @@ details.arts summary { cursor: pointer; font-size: 13px; color: var(--ink-sub); 
     const names = `${esc(main[0])}<span class="cnt">×${main[1]}</span>` +
       alts.map(([n, c]) => ` <span class="alt">/ ${esc(n)}<span class="cnt">×${c}</span></span>`).join("");
     const roles = Object.entries(p.r).sort((a, b) => b[1] - a[1]).map(([r, n]) => `<span class="chip">${ROLE[r] || r} ${n}</span>`).join("");
-    const handles = p.h.map(h => `<a class="handle" href="https://github.com/${encodeURIComponent(h)}" target="_blank" rel="noopener">@${esc(h)}</a>`).join(" ");
+    const handles = "";
     const span = p.f ? (p.f === p.t ? `${p.f} 号` : `${p.f}〜${p.t} 号`) : "号の外";
     const ledger = p.l.length ? p.l.map(k => `<span class="chip ledger">台帳: ${esc(k)}</span>`).join("") : "";
     const why = p.w.length ? `<p class="why">${p.w.map(esc).join("<br>")}</p>` : "";
+    const i = p.i || {};
+    const idParts = [];
+    if (i.g) idParts.push(`<span><span class="lbl">GitHub</span> <a class="handle" href="https://github.com/${encodeURIComponent(i.g)}" target="_blank" rel="noopener">${esc(i.g)}</a>${i.gn ? `（${esc(i.gn)}）` : ""} <span class="${i.gs === "likely" ? "likely" : "lbl"}">${i.gs === "likely" ? "たぶん: " : ""}${esc(i.gb || "")}</span></span>`);
+    (i.x || []).forEach(x => idParts.push(`<span><span class="lbl">X</span> <a class="handle" href="https://x.com/${encodeURIComponent(x)}" target="_blank" rel="noopener">${esc(x)}</a></span>`));
+    (i.u || []).forEach(u => idParts.push(`<span><span class="lbl">HP</span> <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//, "").slice(0, 40))}</a></span>`));
+    const ids = idParts.length ? `<div class="ids">${idParts.join("")}</div>` : `<div class="ids"><span class="lbl">ID の手がかりなし</span></div>`;
     const disabled = db ? "" : "disabled";
     return `<article class="card ${v.verdict ? "v-" + v.verdict : ""}" data-doc="${p.d}">
       <div class="head"><h3 class="names">${names}</h3></div>
       <div class="meta"><span class="chip conf">${esc(CONF_LABEL[p.c] || p.c)}</span>${ledger}<span>${span}・記事 ${p.a.length} 本</span>${roles}${handles}</div>
+      ${ids}
       ${why}
       <details class="arts"><summary>出てくる記事を見る（新しいサイト / 本家で見比べ）</summary><ol></ol></details>
       <div class="verdict" role="group" aria-label="判定">
         ${VERDICTS.map(([k, l]) => `<button class="vbtn" data-v="${k}" aria-pressed="${v.verdict === k}" ${disabled}>${l}</button>`).join("")}
       </div>
       <div class="fields">
-        <input class="key" id="key-${p.d}" placeholder="台帳キー（例: ${esc(p.l[0] || p.h[0] || "ko1")}）" value="${esc(v.key || "")}" aria-label="台帳キー" ${disabled}>
+        <input class="key" id="key-${p.d}" placeholder="台帳キー（案: ${esc(p.l[0] || i.k || p.h[0] || "未定")}）" value="${esc(v.key || "")}" aria-label="台帳キー" ${disabled}>
         <input class="memo" id="memo-${p.d}" placeholder="メモ（誰と誰が混ざってる、など）" value="${esc(v.memo || "")}" aria-label="メモ" ${disabled}>
       </div>
     </article>`;
@@ -294,7 +312,7 @@ details.arts summary { cursor: pointer; font-size: 13px; color: var(--ink-sub); 
     renderProgress(); renderFilters();
     // 同じ札への書き込みは一度に一つ
     pending[doc] = (pending[doc] || Promise.resolve()).then(() =>
-      db.doc("verdicts/" + doc).set({
+      db.doc("round2/" + doc).set({
         slug: p.s, names: p.v.map(x => x[0]), verdict: merged.verdict || "", key: merged.key || "", memo: merged.memo || "",
         updatedAt: new Date().toISOString(),
       })
@@ -319,7 +337,7 @@ details.arts summary { cursor: pointer; font-size: 13px; color: var(--ink-sub); 
       setStatus("判定の保存先につながらない。見るだけはできる（ボタンは押せない）", true);
       return;
     }
-    db.collection("verdicts").onSnapshot(snap => {
+    db.collection("round2").onSnapshot(snap => {
       clearTimeout(timer);
       const next = {};
       snap.docs.forEach(d => { next[d.id] = d.data(); });

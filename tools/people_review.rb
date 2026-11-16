@@ -3,7 +3,7 @@
 #   bundle exec ruby tools/people_census.rb    # 先に tmp/people/people.json を作る
 #   bundle exec ruby tools/people_review.rb    # → tmp/people/review.html（Artifact として公開して taea が判定を付ける）
 #
-# 判定は公開した Artifact の db（collection: verdicts / doc id: 下の doc_id）に貯まる。
+# 判定は公開した Artifact の db に貯まる（doc id: 下の doc_id）。一回目（束ね方）は collection: verdicts、二回目（ID の確認）は round2。
 # doc id は束の slug（台帳キー・ハンドル・名前）から作るので、束ね直しても同じ人なら判定が付いたまま残る。
 
 require "json"
@@ -15,8 +15,17 @@ abort "#{src} がない。先に tools/people_census.rb を回してくれ" unle
 
 def doc_id(slug) = "p-" + Digest::SHA1.hexdigest(slug)[0, 16]
 
+ids_path = File.join(ROOT, "tmp/people/ids.json")
+ids = File.exist?(ids_path) ? JSON.parse(File.read(ids_path)).to_h { |r| [r["slug"], r] } : {}
+cache_path = File.join(ROOT, "tmp/people/github_cache.json")
+gh = File.exist?(cache_path) ? JSON.parse(File.read(cache_path)) : {}
+
 rows = JSON.parse(File.read(src)).map do |p|
+  id = ids[p["slug"]]
+  g = id && id["github"]
   {
+    i: id && { g: g&.dig("id"), gs: g&.dig("sure"), gb: g&.dig("by"), gn: g && gh[g["id"].downcase]&.dig("name"),
+               x: id["x"], u: id["urls"], k: id["key"] },
     d: doc_id(p["slug"]), s: p["slug"], c: p["confidence"], l: p["ledger"], v: p["variants"],
     h: p["handles"], r: p["roles"], f: p["first"], t: p["last"], w: p["why"],
     a: p["articles"].map { |a| [a["vol"], a["title"], a["url"], a["mentions"].map { |m| [m["role"], m["source"], m["raw"]] }] },

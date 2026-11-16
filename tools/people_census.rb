@@ -39,7 +39,7 @@ module PeopleCensus
   COLLECTIVE_KEYS = %w[rubima].freeze
   HONORIFIC_RE = /(?:さん|氏|様|君|くん|ちゃん)\z/
 
-  Mention = Struct.new(:source, :path, :volume, :role, :raw, :name, :handles, :note, :cluster, keyword_init: true)
+  Mention = Struct.new(:source, :path, :volume, :role, :raw, :name, :handles, :note, :links, :cluster, keyword_init: true)
 
   module_function
 
@@ -59,6 +59,7 @@ module PeopleCensus
         from_hotlinks(post) if post[:tags].include?("Hotlinks")
         from_editors_note(post) if post[:tags].include?("EditorsNote")
         from_note_section(post) unless post[:tags].include?("Hotlinks")
+        from_credit(post)
       end
     end
 
@@ -77,7 +78,7 @@ module PeopleCensus
     slug = File.basename(path, ".md").sub(/\A\d{4}-\d{2}-\d{2}-/, "")
     dir = path[%r{\Aarticles/([^/]+)/}, 1]
     { path: path, fm: fm, body: m[2], tags: tags, volume: dir, id: "/articles/#{dir}/#{slug}", title: fm["title"].to_s,
-      url: "/articles/#{dir}/#{slug}.html" }
+      url: "/articles/#{dir.downcase}/#{slug}.html" }   # Jekyll は URL のディレクトリ（カテゴリ）を小文字にする
   end
 
   # 人名でない見出し・語（著者節の小見出しに混ざる）
@@ -85,9 +86,18 @@ module PeopleCensus
   # 団体名義（人ではない。台帳には「名義」として載せるか、記事ごとに予備の authors で書く）
   COLLECTIVE_RE = /実行委員|レポート班|レポートスタッフ|チーム|スタッフ|参加者|一同|有志|メンバー|方々|夫妻|兄弟|株式会社|担当者|編集部\z|\Aるびま/
 
-  def add(post, source, role, raw, note: nil, path: nil)
+  # 「編集: babie」「和訳・編集: 立石 孝彰」「Chad Fowler  編集・訳した人：babie」= 訳・編集の役割
+  # 担当編集の署名も同じ欄（記事の頭の「編集: ささだ」）。taea 判 2026-11-16: 「訳・編集」の欄を一本立てる
+  CREDIT_RE = /\A(.*?)\s*(?:和訳・編集|訳・編|編集・訳した人|翻訳|編訳|編集|訳)\s*[:：]\s*(.+)\z/
+
+  def add(post, source, role, raw, note: nil, path: nil, links: [])
     raw = raw.to_s.gsub(%r{<br\s*/?>}i, "").strip
     return if raw.empty?
+    if (c = raw.match(CREDIT_RE)) && !c[2].match?(/\A[\s　]*\z/)
+      add(post, source, role, c[1], note: note, path: path, links: links) unless c[1].strip.empty?
+      split_names(c[2]).each { |n| add(post, source, "editor", n, note: note, path: path) }
+      return
+    end
     return if clean_name(raw).match?(NOT_A_NAME_RE)
 
     handles = extract_handles(raw)
@@ -95,7 +105,7 @@ module PeopleCensus
     return if name.empty? && handles.empty?
 
     @mentions << Mention.new(source: source, path: path || post[:path], volume: post[:volume],
-                             role: role, raw: raw, name: name, handles: handles, note: note)
+                             role: role, raw: raw, name: name, handles: handles, note: note, links: links)
   end
 
   def extract_handles(text)
@@ -112,7 +122,7 @@ module PeopleCensus
     s = s.gsub(/(?<![A-Za-z0-9_])@[A-Za-z0-9_-]+/, "")
     s = s.gsub(/\\_/, "_").gsub(/__|\*\*|[*`]/, "")
     s = s.sub(/\A\s*[-+]\s+/, "")                          # 箇条書きの印
-    s = s.sub(/\A.*?(?:翻訳|監修|文|写真|絵|イラスト|編集|構成|司会|訳・編|訳した人)\s*[:：]\s*/, "")   # 役割の前置き（「和訳・編集: 」「Chad Fowler 編集・訳した人：」）
+    s = s.sub(/\A.*?(?:監修|文|写真|絵|イラスト|構成|司会)\s*[:：]\s*/, "")   # 役割の前置き（「和訳・編集: 」「Chad Fowler 編集・訳した人：」）
     s = s.sub(/\A日本 ?Ruby ?の会\s+/, "")
     s = s.gsub(/[()（）\[\]]/, "")                           # 閉じ損ねた括弧の残り
     s = s.sub(/\s*(?:さん)?(?:他|ほか)\z/, "").sub(/先生\z/, "")
@@ -174,7 +184,8 @@ module PeopleCensus
     lines = post[:body].lines.map(&:chomp)
     lines.each_with_index do |line, i|
       if (h = line.match(HEADING_RE)) && (pm = h[2].match(/\A(.+?)(?:さん|氏)?の?プロフィール\z/))
-        add(post, "hotlinks_profile", "guest", pm[1])
+        finish = ((i + 1)...lines.size).find { |j| (x = lines[j].match(HEADING_RE)) && x[1].size <= h[1].size } || lines.size
+        add(post, "hotlinks_profile", "guest", pm[1], links: links_in(lines[(i + 1)...finish]))
       end
       role = HOTLINKS_ROLES[line.strip.gsub(/[\s　]/, "")]
       next unless role && lines[i + 1].to_s.start_with?(":")
@@ -185,6 +196,22 @@ module PeopleCensus
         add(post, "hotlinks_dl", role, n)
       end
     end
+  end
+
+  # 本文の冒頭の「編集: babie」のような署名（訳・編集の役割）
+  def from_credit(post)
+    post[:body].lines.first(15).each do |line|
+      s = line.strip
+      next unless s.match?(/\A(?:和訳・編集|訳・編|編集・訳した人|翻訳|編訳|編集|訳)\s*[:：]/)
+
+      add(post, "body_credit", "editor", s)
+    end
+  end
+
+  URL_RE = %r{https?://[^\s)<>"'\]]+}
+  def links_in(lines)
+    lines.join("\n").scan(URL_RE).map { |u| u.sub(/[.,。、]+\z/, "") }
+         .reject { |u| u.match?(%r{rubyist\.net|\.(?:png|jpe?g|gif)\z|amazon\.|\{\{}i) }.uniq
   end
 
   # ---- ⑥ 編集後記 ----
@@ -213,7 +240,12 @@ module PeopleCensus
         (x = lines[j].match(HEADING_RE)) && x[1].size <= level || lines[j] =~ /\A(?:-{4,}|\*{3,}|\[\^[^\]]+\]:)/
       end || lines.size
       section = lines[(i + 1)...finish]
-      names_in_section(section).each { |raw, note| add(post, "note_section", "author", raw, note: note) }
+      found = names_in_section(section)
+      found.each_with_index do |(raw, note, at), n|
+        # その人の分の行: 自分の行から次の人の行まで（一人なら節ぜんぶ）
+        seg = found.size == 1 ? section : section[(at || 0)...(found[n + 1]&.last || section.size)]
+        add(post, "note_section", "author", raw, note: note, links: links_in(seg))
+      end
     end
   end
 
@@ -225,11 +257,11 @@ module PeopleCensus
       next if s.empty?
 
       if (h = s.match(HEADING_RE)) && h[1].size >= 2
-        found << [h[2], "subheading"]
+        found << [h[2], "subheading", k]
       elsif section[k + 1].to_s =~ /\A:\s+\S/ && s.size <= 40 && !s.start_with?(":")
-        found << [s, "dl_term"]
+        found << [s, "dl_term", k]
       elsif s =~ /\A\*\*([^*]{1,40})\*\*/ && !s.match?(/。/)
-        found << [Regexp.last_match(1), "bold"]
+        found << [Regexp.last_match(1), "bold", k]
       end
     end
     if found.empty?
@@ -307,9 +339,13 @@ module PeopleCensus
     @merge_why = {}
     merges = YAML.safe_load(File.read(File.join(ROOT, "tools/people_merges.yml"))) rescue []
     Array(merges).each do |g|
-      next if g["sure"] == false || g["sure"].to_s == "no"   # YAML は素の no を false と読む
+      next if g["sure"] == false || %w[no split].include?(g["sure"].to_s)   # YAML は素の no を false と読む
 
       ns = Array(g["names"]).map { |n| [:name, normalize(clean_name(n.to_s))] }.select { |n| parent.key?(n) }
+      # 台帳キー（key:）で、別の束（台帳の人・同じハンドルの人）とも結ぶ
+      if (key = g["key"].to_s.downcase).length.positive?
+        ns += [[:ledger, @ledger.keys.find { |k| k.downcase == key }], [:handle, key], [:name, key]].select { |n| n[1] && parent.key?(n) }
+      end
       ns.each_cons(2) { |a, b| union.(a, b) }
       ns.each { |n| (@merge_sure[n] ||= []) << g["sure"].to_s }
       ns.each { |n| (@merge_why[n] ||= []) << "#{Array(g['names']).join(' = ')}（#{g['sure']}）: #{g['why']}" }
@@ -355,9 +391,12 @@ module PeopleCensus
       sources = ms.map(&:source).uniq
       sures = @sure_of_root[root]
       top = variants.first&.first.to_s
+      roles = ms.map(&:role).uniq
       confidence =
-        if keys.size > 1 then "conflict"       # 台帳の二人が一つに束なった。人の目で割る
+        if keys.empty? && (roles - %w[onlooker editor_note]).empty? then "out_of_scope"   # 野次馬・編集後記だけの人は名寄せしない（2026-11-16 taea 判）
+        elsif keys.size > 1 then "conflict"       # 台帳の二人が一つに束なった。人の目で割る
         elsif keys.empty? && top.match?(COLLECTIVE_RE) then "collective"
+        elsif sures.include?("ok") && !sures.include?("mid") || sures.include?("ok") && sures.count("ok") >= sures.count("mid") then "confirmed"
         elsif sures.include?("mid") then "merged_mid"
         elsif keys.empty? && sures.include?("high") then "merged_high"
         elsif keys.size == 1 then variants.size <= 2 ? "ledger" : "ledger+variants"
@@ -375,6 +414,7 @@ module PeopleCensus
           slug: slug, confidence: confidence, ledger: keys,
           variants: variants, handles: handles, roles: ms.map(&:role).tally, first: vols.first, last: vols.last,
           why: @why_of_root[root].uniq,
+          links: ms.flat_map { |m| Array(m.links) }.tally.sort_by { |_, c| -c }.map(&:first),
           articles: ms.group_by(&:path).map do |path, xs|
             post = @by_path[path]
             { vol: post && post[:volume], title: post && post[:title], url: post && post[:url],
