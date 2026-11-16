@@ -19,6 +19,7 @@
 require "yaml"
 require "date"
 require "fileutils"
+require "json"
 
 module PeopleCensus
   ROOT = File.expand_path("..", __dir__)
@@ -48,6 +49,7 @@ module PeopleCensus
     @posts = Dir.glob("articles/**/_posts/*.md", base: ROOT).sort.map { |path| load_post(path) }.compact
     @by_slug = @posts.to_h { |p| [p[:path].sub(%r{\Aarticles/([^/]+)/_posts/(.+)\.md\z}, '\1/\2'), p] }
     @by_id = @posts.to_h { |p| [p[:id], p] }
+    @by_path = @posts.to_h { |p| [p[:path], p] }
 
     @posts.each do |post|
       if post[:tags].include?("index")
@@ -74,11 +76,14 @@ module PeopleCensus
     tags = fm["tags"].is_a?(Array) ? fm["tags"].map(&:to_s) : fm["tags"].to_s.split
     slug = File.basename(path, ".md").sub(/\A\d{4}-\d{2}-\d{2}-/, "")
     dir = path[%r{\Aarticles/([^/]+)/}, 1]
-    { path: path, fm: fm, body: m[2], tags: tags, volume: dir, id: "/articles/#{dir}/#{slug}", title: fm["title"].to_s }
+    { path: path, fm: fm, body: m[2], tags: tags, volume: dir, id: "/articles/#{dir}/#{slug}", title: fm["title"].to_s,
+      url: "/articles/#{dir}/#{slug}.html" }
   end
 
   # 人名でない見出し・語（著者節の小見出しに混ざる）
-  NOT_A_NAME_RE = /[、。]|\A(?:写真提供|Special Thanx|謝辞|参考|関連|連絡先|Rubyist|プロフィール|略歴|経歴)\z/i
+  NOT_A_NAME_RE = /[、。]|\A(?:写真提供|Special Thanx|謝辞|参考|関連|連絡先|Rubyist|プロフィール|略歴|経歴|尊敬する人物?|好きな言葉|編集|記述|ほか|@+|インタビューイントロ)\z|インタビューイントロ|さんの奥/i
+  # 団体名義（人ではない。台帳には「名義」として載せるか、記事ごとに予備の authors で書く）
+  COLLECTIVE_RE = /実行委員|レポート班|レポートスタッフ|チーム|スタッフ|参加者|一同|有志|メンバー|方々|夫妻|兄弟|株式会社|担当者|編集部\z|\Aるびま/
 
   def add(post, source, role, raw, note: nil, path: nil)
     raw = raw.to_s.gsub(%r{<br\s*/?>}i, "").strip
@@ -102,11 +107,16 @@ module PeopleCensus
     s = raw.dup
     s = s.gsub(/\[([^\]]*)\]\([^)]*\)/, '\1')           # [text](url) → text
     s = s.gsub(%r{https?://\S+}, "")
+    s = s.gsub(/\[\^[^\]]*\]/, "")                        # 脚注 [^1]
     s = s.gsub(/[(（][^)）]*[)）]/, "")                    # (…) （…）
     s = s.gsub(/(?<![A-Za-z0-9_])@[A-Za-z0-9_-]+/, "")
     s = s.gsub(/\\_/, "_").gsub(/__|\*\*|[*`]/, "")
     s = s.sub(/\A\s*[-+]\s+/, "")                          # 箇条書きの印
-    s = s.sub(/\A(?:翻訳|監修|文|写真|絵|イラスト|編集|構成|司会)\s*[:：]\s*/, "")   # 役割の前置き
+    s = s.sub(/\A.*?(?:翻訳|監修|文|写真|絵|イラスト|編集|構成|司会|訳・編|訳した人)\s*[:：]\s*/, "")   # 役割の前置き（「和訳・編集: 」「Chad Fowler 編集・訳した人：」）
+    s = s.sub(/\A日本 ?Ruby ?の会\s+/, "")
+    s = s.gsub(/[()（）\[\]]/, "")                           # 閉じ損ねた括弧の残り
+    s = s.sub(/\s*(?:さん)?(?:他|ほか)\z/, "").sub(/先生\z/, "")
+    s = s.sub(/\s+は\z/, "")
     s = s.sub(/\s+[:：].*\z/, "")                          # 「五十嵐邦明  : 株式会社万葉」の後ろ
     s = s.strip.sub(/[:：]\z/, "").strip
     s = s.sub(HONORIFIC_RE, "").strip
@@ -257,8 +267,11 @@ module PeopleCensus
 
     nodes = ->(m) do
       ns = []
-      ns << [:name, normalize(m.name)] unless m.name.empty?
-      m.handles.each { |_, h| ns << [:handle, h] }
+      # 名字だけ（漢字 2 字以下など）の表記はぶつかりやすい（前田修吾さんと前田智範さん）。ハンドルがあればハンドルだけで結ぶ
+      short = normalize(m.name).size <= 2 && !m.handles.empty?
+      ns << [:name, normalize(m.name)] unless m.name.empty? || short
+      # 団体名義に添えられたハンドルは書いた個人のもの。団体と個人を束ねない
+      m.handles.each { |_, h| ns << [:handle, h] } unless m.name.match?(COLLECTIVE_RE)
       ns
     end
 
@@ -269,6 +282,10 @@ module PeopleCensus
       ns.each { |n| (key = ledger_index[n]) && union.(n, [:ledger, key].tap { |l| parent[l] ||= l }) }
     end
     @ledger.each_key { |k| parent[[:ledger, k]] ||= [:ledger, k] }
+
+    # 英数の名前（muryoimpl）と同じ綴りのハンドルは同じ人
+    parent.keys.select { |kind, v| kind == :name && v.match?(/\A[a-z0-9_-]+\z/) && parent.key?([:handle, v]) }
+          .each { |n| union.(n, [:handle, n[1]]) }
 
     # 共起: 同じ記事で post_author が一人・別の出どころの名前も一人なら同じ人（編集部名義は除く）
     @mentions.group_by(&:path).each_value do |ms|
@@ -285,10 +302,27 @@ module PeopleCensus
       end
     end
 
+    # 人の目で（または推測で）束ねた組: tools/people_merges.yml
+    @merge_sure = {}
+    @merge_why = {}
+    merges = YAML.safe_load(File.read(File.join(ROOT, "tools/people_merges.yml"))) rescue []
+    Array(merges).each do |g|
+      next if g["sure"] == false || g["sure"].to_s == "no"   # YAML は素の no を false と読む
+
+      ns = Array(g["names"]).map { |n| [:name, normalize(clean_name(n.to_s))] }.select { |n| parent.key?(n) }
+      ns.each_cons(2) { |a, b| union.(a, b) }
+      ns.each { |n| (@merge_sure[n] ||= []) << g["sure"].to_s }
+      ns.each { |n| (@merge_why[n] ||= []) << "#{Array(g['names']).join(' = ')}（#{g['sure']}）: #{g['why']}" }
+    end
+
     @mentions.each do |m|
       n = nodes.(m).first
       m.cluster = n ? find.(n) : nil
     end
+    @sure_of_root = Hash.new { |h, k| h[k] = [] }
+    @merge_sure.each { |n, sures| @sure_of_root[find.(n)].concat(sures) }
+    @why_of_root = Hash.new { |h, k| h[k] = [] }
+    @merge_why.each { |n, whys| @why_of_root[find.(n)].concat(whys) }
     @ledger_of_root = {}
     @ledger.each_key { |k| (@ledger_of_root[find.([:ledger, k])] ||= []) << k }
   end
@@ -319,25 +353,43 @@ module PeopleCensus
       vols = ms.map(&:volume).select { |v| v =~ /\A\d{4}\z/ }.sort
       articles = ms.map(&:path).uniq
       sources = ms.map(&:source).uniq
+      sures = @sure_of_root[root]
+      top = variants.first&.first.to_s
       confidence =
         if keys.size > 1 then "conflict"       # 台帳の二人が一つに束なった。人の目で割る
+        elsif keys.empty? && top.match?(COLLECTIVE_RE) then "collective"
+        elsif sures.include?("mid") then "merged_mid"
+        elsif keys.empty? && sures.include?("high") then "merged_high"
         elsif keys.size == 1 then variants.size <= 2 ? "ledger" : "ledger+variants"
         elsif !handles.empty? then "handle"
         elsif variants.size == 1 then "name_only"
         else "variants"
         end
+      slug = confidence == "collective" ? normalize(top) : (keys.first || handles.first || normalize(top))
       {
-        id: ids[root], ledger: keys.join(","), confidence: confidence,
+        id: ids[root], slug: slug, ledger: keys.join(","), confidence: confidence,
         variants: variants.map { |n, c| "#{n}(#{c})" }.join(" / "), handles: handles.join(" "),
         roles: ms.map(&:role).tally.map { |r, c| "#{r}:#{c}" }.join(" "),
         articles: articles.size, first: vols.first, last: vols.last, sources: sources.join(" "),
+        json: {
+          slug: slug, confidence: confidence, ledger: keys,
+          variants: variants, handles: handles, roles: ms.map(&:role).tally, first: vols.first, last: vols.last,
+          why: @why_of_root[root].uniq,
+          articles: ms.group_by(&:path).map do |path, xs|
+            post = @by_path[path]
+            { vol: post && post[:volume], title: post && post[:title], url: post && post[:url],
+              mentions: xs.map { |x| { role: x.role, source: x.source, raw: x.raw } } }
+          end.sort_by { |a| a[:vol].to_s },
+        },
       }
     end.sort_by { |r| -r[:articles] }
 
     File.open(File.join(OUT, "people.tsv"), "w") do |f|
-      f.puts %w[id ledger confidence articles first last variants handles roles sources].join("\t")
-      rows.each { |r| f.puts r.values_at(:id, :ledger, :confidence, :articles, :first, :last, :variants, :handles, :roles, :sources).join("\t") }
+      f.puts %w[id slug ledger confidence articles first last variants handles roles sources].join("\t")
+      rows.each { |r| f.puts r.values_at(:id, :slug, :ledger, :confidence, :articles, :first, :last, :variants, :handles, :roles, :sources).join("\t") }
     end
+
+    File.write(File.join(OUT, "people.json"), JSON.pretty_generate(rows.map { |r| r[:json] }))
 
     no_name = @mentions.reject(&:cluster)
     summary = []
