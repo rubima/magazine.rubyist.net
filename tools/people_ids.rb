@@ -57,7 +57,7 @@ def norm(id) = id.to_s.downcase.sub(/\A@/, "")
 targets = people.reject { |p| %w[out_of_scope collective].include?(p["confidence"]) }
 plans = targets.map do |p|
   names = p["variants"].map(&:first)
-  m = merges.find { |r| (Array(r["names"]) & names).any? || (r["key"] && r["key"].to_s.downcase == p["slug"].to_s.downcase) } || {}
+  m = merges.find { |r| r["sure"].to_s != "no" && r["sure"] != false && (Array(r["names"]) & names).any? || (r["key"] && r["key"].to_s.downcase == p["slug"].to_s.downcase) } || {}
   led = p["ledger"].map { |k| ledger[k] || {} }
   links = p["links"]
   x = (links.flat_map { |u| u.scan(%r{(?:twitter|x)\.com/(?:#!/)?@?([A-Za-z0-9_]{1,15})}i).flatten } +
