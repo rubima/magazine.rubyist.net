@@ -28,7 +28,7 @@ rows = JSON.parse(File.read(src)).map do |p|
   g = id && id["github"]
   {
     i: id && { g: g&.dig("id"), gs: g&.dig("sure"), gb: g&.dig("by"), gn: g && gh[g["id"].downcase]&.dig("name"),
-               x: id["x"], u: id["urls"], k: id["key"], hint: hints[p["slug"]] },
+               x: id["x"], u: id["urls"], k: id["key"], hint: hints[p["slug"]], cl: id["clues"], none: id["decided_none"] },
     d: doc_id(p["slug"]), s: p["slug"], c: p["confidence"], l: p["ledger"], v: p["variants"],
     h: p["handles"], r: p["roles"], f: p["first"], t: p["last"], w: p["why"],
     a: p["articles"].map { |a| [a["vol"], a["title"], a["url"], a["mentions"].map { |m| [m["role"], m["source"], m["raw"]] }] },

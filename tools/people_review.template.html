@@ -138,9 +138,12 @@ details.arts summary { cursor: pointer; font-size: 13px; color: var(--ink-sub); 
   const OLD = "https://magazine.rubyist.net";
   const inScope = p => !["out_of_scope", "collective"].includes(p.c);
   const isWriter = p => ["author", "guest", "interviewer", "editor"].some(r => p.r[r]);
+  const noId = p => inScope(p) && !p.l.length && !p.i?.g && !(p.i?.x || []).length && isWriter(p);
   const CONF = [
     ["idcheck", "GitHub が合っているか見る", p => inScope(p) && p.i?.gs === "likely" && !p.l.length],
-    ["noid", "ID が分からない人", p => inScope(p) && !p.l.length && !p.i?.g && !(p.i?.x || []).length && isWriter(p)],
+    ["clue", "ID 未定・手がかりがある人", p => noId(p) && !p.i?.none && ((p.i?.cl || []).length || (p.i?.u || []).length)],
+    ["noid", "ID 未定・手がかりなし", p => noId(p) && !p.i?.none && !(p.i?.cl || []).length && !(p.i?.u || []).length],
+    ["decided", "ID なしで確定（判定済み）", p => noId(p) && p.i?.none],
     ["xonly", "X だけ分かる人（GitHub 未定）", p => inScope(p) && !p.i?.g && (p.i?.x || []).length],
     ["review", "束ね方を見る（前回の残り）", p => ["merged_mid", "variants", "conflict", "merged_high", "ledger+variants"].includes(p.c)],
     ["confirmed", "確認済み（前回 OK）"],
@@ -161,7 +164,7 @@ details.arts summary { cursor: pointer; font-size: 13px; color: var(--ink-sub); 
   const VERDICTS = [["ok", "これで OK"], ["split", "別の人が混ざってる"], ["wrongid", "ID が違う"], ["ask", "ねこさんに聞く"]];
   const VFILTER = [["any", "すべて"], ["none", "まだ"], ["ok", "OK"], ["split", "混ざってる"], ["wrongid", "ID が違う"], ["ask", "ねこさんに聞く"]];
 
-  const state = { conf: "xonly", verdict: "any", q: "", shown: 60 };
+  const state = { conf: "clue", verdict: "any", q: "", shown: 60 };
   let verdicts = {};      // doc id -> {verdict, key, memo}
   let db = null;
   const $ = s => document.querySelector(s);
@@ -223,6 +226,8 @@ details.arts summary { cursor: pointer; font-size: 13px; color: var(--ink-sub); 
     if (i.g) idParts.push(`<span><span class="lbl">GitHub</span> <a class="handle" href="https://github.com/${encodeURIComponent(i.g)}" target="_blank" rel="noopener">${esc(i.g)}</a>${i.gn ? `（${esc(i.gn)}）` : ""} <span class="${i.gs === "likely" ? "likely" : "lbl"}">${i.gs === "likely" ? "たぶん: " : ""}${esc(i.gb || "")}</span></span>`);
     (i.x || []).forEach(x => idParts.push(`<span><span class="lbl">X</span> <a class="handle" href="https://x.com/${encodeURIComponent(x)}" target="_blank" rel="noopener">${esc(x)}</a></span>`));
     (i.u || []).forEach(u => idParts.push(`<span><span class="lbl">HP</span> <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//, "").slice(0, 40))}</a></span>`));
+    if (!i.g && !(i.x || []).length && (i.cl || []).length) idParts.push(`<span><span class="lbl">手がかり</span> ${(i.cl || []).map(c => c.startsWith("@") ? `<span class="handle">${esc(c)}</span>` : `<a href="${esc(c)}" target="_blank" rel="noopener">${esc(c.replace(/^https?:\/\//, "").slice(0, 40))}</a>`).join(" ")}</span>`);
+    if (i.none) idParts.push(`<span class="lbl">ID なしで確定（判定済み）</span>`);
     if (i.hint) idParts.push(`<span><span class="lbl">GitHub の候補（Claude）</span> ${esc(i.hint)}</span>`);
     const ids = idParts.length ? `<div class="ids">${idParts.join("")}</div>` : `<div class="ids"><span class="lbl">ID の手がかりなし</span></div>`;
     const disabled = db ? "" : "disabled";

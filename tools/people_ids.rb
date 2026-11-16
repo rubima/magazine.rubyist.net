@@ -65,6 +65,11 @@ plans = targets.map do |p|
   gh_link = links.flat_map { |u| u.scan(%r{github\.com/([A-Za-z0-9-]{1,39})}i).flatten }.map { |i| norm(i) }.reject { |i| NOT_PEOPLE.include?(i) }.uniq
   gh_given = ([m["github"]] + led.map { |l| l["github"] }).compact.map { |i| norm(i) }.uniq
   handles = p["handles"].map { |h| norm(h) }
+  # ブログ・プロフィールの URL に入っている ID（d.hatena.ne.jp/<id>・<id>.hatenablog・<id>.tdiary.net・coderwall.com/<id>）も GitHub の候補
+  handles |= links.flat_map { |u|
+    [u[%r{d\.hatena\.ne\.jp/([A-Za-z0-9_-]{3,})}i, 1], u[%r{//([A-Za-z0-9-]{3,})\.(?:hatenablog|hateblo|hatenadiary|tdiary)\.}i, 1],
+     u[%r{coderwall\.com/([A-Za-z0-9_-]{3,})}i, 1]]
+  }.compact.map { |i| norm(i).tr("_", "-") }
   # 名前の揺れの中の英数の表記（ko1・sughimsi・takkanm）と台帳キーも ID の候補にする（2026-11-16 漏れていた）
   handles |= (names + [m["key"]] + p["ledger"]).compact.map(&:to_s).select { |n| n.match?(/\A@?[A-Za-z0-9][A-Za-z0-9_-]{1,38}\z/) }.map { |n| norm(n) }
   urls = links.reject { |u| u.match?(%r{(?:twitter|x|github)\.com|wikipedia|google\.|youtube|slideshare|speakerdeck|connpass|doorkeeper|atnd|rubykaigi|ruby-lang|rubyist|amazon}i) }
@@ -132,6 +137,9 @@ result = plans.map do |pl|
     else candidates.select { |u| alive?(u, url_cache) }.first(2)
     end
   {
+    # 名寄せ帳に見せる手がかり（ID には紐づいていないもの）: @ハンドル・本文のリンク
+    clues: (p["handles"].map { |h| "@#{h}" } + p["links"].first(3)).uniq,
+    decided_none: pl[:merge]["x"] == "-" || pl[:merge]["github"] == "-",
     slug: p["slug"], x: xs, github: github, urls: urls,
     key: pl[:merge]["key"] || p["ledger"].first || github&.dig(:id) || xs.first,
   }
