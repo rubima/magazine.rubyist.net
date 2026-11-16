@@ -50,7 +50,8 @@ bundle exec jekyll serve --port 4001   # ローカル確認
 ```
 _layouts/
   home.html      … トップページ（案A）。_includes/home/ の5節を並べるだけ。帯を紙面いっぱいに敷くので幅の檻なし
-  default.html   … 汎用ページ（FAQ・バックナンバー等。page.wide で広幅 1080px）
+  default.html   … 汎用ページ（FAQ・バックナンバー等。page.wide で広幅 1080px。
+                   page.listing で一覧モード: .post-body の組版を着せず、案A の面として素に戻す）
   post.html      … 記事 + 号 index の二役（tags に 'index' を含むと号モード）。記事モードは proto/a/article.html の翻訳:
                    記事の頭の下の本文の列（.article-main）の右に柱を立て、サイドバー（著者・目次・共有）はその中で sticky。
                    本文と柱は一組で画面の中央、記事の頭はその上に窓幅いっぱいの帯（Issue #90）。1120px 以下は本文の上の三枠に畳み、SHARE は画面下に浮かぶ
@@ -60,8 +61,12 @@ _includes/
   renewal_head.html / renewal_header.html / renewal_footer.html
   index_toc.md   … 号の目次タイル。articles_in_volume があれば編集部キュレーション版、
                    無ければ同号ディレクトリの記事を自動収集（WIP号用）
-  series_card.html … シリーズカード共通部品
+  series_row.html … シリーズ一覧の一枚（地色の板。名前 → 紹介 → 最新 4 本のタイル → 本数とすべて読む。写真の無い記事は題と説明文だけ）
+  listing_head.html … 一覧ページの頭（バックナンバー・シリーズ一覧・シリーズページ。Issue #37）
+  volume_spread.html … バックナンバー一覧の号の見開き（一号一行。左に号の写真 3 枚、右に号数と目次の抜粋 6 本）
+  volume_num.html … 号数の組み（頭の 0 は薄墨・大きな数字・小さな「号」）。ヒーローと見開きで共用
   home/          … トップの5節（hero / recent / indexes / shelf / about）+ card / index_list
+                   card は trim（題の頭のシリーズ名を畳む）/ summary（説明文）/ nothumb / noauthor を受ける
   author_chip.html / author_face.html … 著者表記（人数で丸める・アバター無しは頭文字の丸）
   author_names.html … 一覧の著者名を「A・B」と全員ならべる。post_author は台帳キーなので生で表示しない。敬称は付けない
   author_byline.html … 著者枠の署名「本名 @ID」。ID がプロフィールへのリンク。本名の無い人は ID だけ
@@ -97,6 +102,7 @@ css/renewal.css  … リニューアルの全スタイル。素の CSS 一本・
 js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格 + md 自前目次の残骸掃除 + 狭幅 SHARE の出し入れ
                    + トップの本棚（スクロール・ポップ）+ ヘッダ右端の配色スイッチ（Issue #7）
                    + トップのヒーローのスライドショー（Issue #29-1。最大 5 枚・hero_image は 1 枚目に固定）
+                   + バックナンバー一覧の年の目次で、読んでいる年を灯す（Issue #37）
 tools/
   generate_ogp.rb  … 仮 OGP 画像生成（ImageMagick + ヒラギノ。macOS ローカルで実行し、
                      images/ogp/ をコミットする運用。--force で全焼き直し）
@@ -141,6 +147,9 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 7. **ダークは `:root` のトークンを差し替えるだけ**。部品ごとの色が要る時もトークン（`--lv-low-bg` 等）を立てて `:root` 側で切り替える。
    ダークの `:root` は「`[data-theme="dark"]`」と「`@media (prefers-color-scheme: dark)` の `:not([data-theme="light"])`」の
    **二か所に同じ中身**がある。片方だけ直すと「自動」と「ダーク固定」で色が割れる
+8. **明朝（`--font-serif` / `--font-display`）の字間は `letter-spacing: var(--tracking-serif)`**（値は 0。記事タイトルに揃えた・2026-11-15）。
+   明朝を使う見出しを足したら必ずこれを書く（`.site-header` / `.home` / `.site-footer` が 0.02em を配るので、書かないと継いで開く）。仮ロゴ `.brand-logo` だけ除外。
+   あわせて **`font-feature-settings: var(--feature-serif)`（= `"palt"`）も必ず添える**（明朝は全部プロポーショナル詰め・2026-11-16。こちらは仮ロゴにも当てる）
 
 ## 罠（先人が踏んだもの）
 

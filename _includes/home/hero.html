@@ -6,8 +6,9 @@
   <section class="home-wrap">
     <div class="hero-grid">
       <div>
-        <p class="hero-eyebrow"><span class="hero-badge">最新号</span><span class="hero-date">{{ latest.date_label }}</span></p>
-        <h1 class="hero-title"><a href="{{ base }}{{ latest.url }}">{% if latest.num %}Rubyist Magazine<br>{{ latest.num }} 号{% else %}{{ latest.title }}{% endif %}</a></h1>
+        {%- comment -%} 題字はバックナンバー一覧の見開きと同じ組み（小さな誌名と発行年月 → 大きな号数。PR #98） {%- endcomment %}
+        <p class="hero-eyebrow"><span class="hero-badge">最新号</span><span class="hero-mast">Rubyist Magazine</span><span class="hero-date">{{ latest.date_label }}</span></p>
+        <h1 class="hero-title"><a href="{{ base }}{{ latest.url }}"{% if latest.num %} aria-label="Rubyist Magazine {{ latest.num }} 号"{% endif %}>{% if latest.num %}{% include volume_num.html num=latest.num %}{% else %}{{ latest.title }}{% endif %}</a></h1>
         <ul class="hero-list">
         {%- for p in latest.posts limit: 6 %}
           <li><a href="{{ base }}{{ p.url }}"><span class="hero-item-title">{{ p.title }}</span><span class="hc-author">{% include author_chip.html post=p %}</span></a></li>

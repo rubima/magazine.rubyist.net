@@ -15,10 +15,11 @@
 #   latest   … 最新号（wip でない一番新しい号 index）+ 号内記事 + 代表写真
 #   recent   … 最新記事（号 index・巻頭言・編集後記を除く新しい順）
 #   hotlinks / regional … タグで絞った新しい順
+#   volumes  … Ship 済みの号（新しい順・WIP 号は除く）。バックナンバー一覧の見開き（Issue #37）
 #   shelf    … 本棚の背表紙（新しい順。装丁は号数の剰余で機械決定・RULES 7）
 #   shelf_pop … 背表紙 hover のポップ用データ（key → 概要）
 #   years_since / issue_count … 「(NN 年前)」「通算 NN 号」
-#   volume_years … 号のある年（新しい順・WIP号込み）。ヘッダのバックナンバー・ドロップダウン用（Issue #3）。
+#   volume_years … Ship 済みの号のある年（新しい順・WIP 号だけの年は除く）。ヘッダのバックナンバー・ドロップダウン用（Issue #3）。
 #                   全ページのヘッダで使うので、Liquid で毎回並べ替えずここで一度だけ数える
 #
 # 任意の frontmatter（無くても全部フォールバックが効く）:
@@ -61,10 +62,11 @@ module Rubima
         "recent" => articles.first(8),
         "hotlinks" => articles.select { |p| tags_of(p).include?("Hotlinks") }.first(5),
         "regional" => articles.select { |p| tags_of(p).include?("regionalRubyKaigi") }.first(5),
+        "volumes" => published,   # Ship 済みの号（新しい順）。backnumbers.md の見開きが使う。WIP 号は Ship されてから出す（taea 判）
         "shelf" => with_year_marks(published),
         "shelf_pop" => published.to_h { |v| [v["key"], pop_of(v)] },
         "issue_count" => published.count { |v| v["num"] },
-        "volume_years" => indexes.map { |idx| idx.date.year }.uniq,   # backnumbers.md の年見出しと同じ数え方
+        "volume_years" => published.map { |v| v["year"] }.uniq,   # backnumbers.md の年見出しと同じ数え方（WIP 号だけの年は出さない）
         "years_since" => ((site.time.year * 12 + site.time.month) - (FOUNDED[0] * 12 + FOUNDED[1])) / 12,
       }
     end

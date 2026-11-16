@@ -8,6 +8,7 @@
 // 5) ヘッダのドロップダウン（Issue #3）: 狭幅だけタップで開閉（広い画面は CSS の hover / focus-within）
 //    + 狭幅のメニュー（Issue #20）: ボタンでナビのパネルを開閉
 // 6) トップのヒーローのスライドショー（Issue #29-1）: 冒頭写真を 6 秒ごとに入れ替え。一時停止・ドット付き
+// 7) バックナンバー一覧の年の目次（Issue #37）: 読んでいる年を灯す
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.getElementById('post-body');
   var hero = document.getElementById('post-hero');
@@ -463,4 +464,43 @@ document.addEventListener('DOMContentLoaded', function () {
 
   controls.hidden = false;
   sync();
+})();
+
+// 7) バックナンバー一覧の年の目次（Issue #37）
+// 記事の柱の目次（2 の watchCurrent）と同じ数え方: 画面の上から 120px の線より上に頭が来た最後の年の段を「いま」とし、
+// 柱の li に .is-current を付ける。一番上ではまだどの段も線を越えないので、最初の年を灯しておく。
+// 狭幅では目次が頭の一列に畳まれ、灯しは CSS で消える（付け替え自体は害が無いので止めない）
+(function () {
+  var nav = document.querySelector('.bn-years');
+  if (!nav) return;
+  var LINE = 120;
+  var heads = Array.prototype.slice.call(document.querySelectorAll('.bn-year-label'));
+  var lis = nav.querySelectorAll('li');
+  if (!heads.length || heads.length !== lis.length) return;
+  var current = -1;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var idx = 0;
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].getBoundingClientRect().top <= LINE) idx = i; else break;
+    }
+    // 一番下まで来たら最後の年（段が短くて線まで上がり切らない年を取りこぼさない）
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) idx = heads.length - 1;
+    if (idx === current) return;
+    current = idx;
+    lis.forEach(function (li, i) { li.classList.toggle('is-current', i === idx); });
+    // 柱が枠の中で転がる時は、いまの年が枠の外に出ないよう枠だけ転がす
+    var li = lis[idx];
+    if (nav.scrollHeight > nav.clientHeight) {
+      var top = li.offsetTop;
+      if (top < nav.scrollTop) nav.scrollTop = top - 20;
+      else if (top + li.offsetHeight > nav.scrollTop + nav.clientHeight) nav.scrollTop = top + li.offsetHeight - nav.clientHeight + 20;
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();

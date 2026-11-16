@@ -1,0 +1,37 @@
+{%- comment -%}
+バックナンバー一覧の号の見開き（Issue #37・PR #98 の taea の指摘で表紙から組み替え）。include.v に site.data.home.volumes の1件（Ship 済みの号だけ。WIP 号は一覧に出さない）。
+左のページ = 号の写真（slides の頭 3 枚: hero_image → 号内記事の冒頭写真）。写真の無い号（特集号に多い）は写真の列ごと外し、目次を左に寄せる（taea 判）。
+右のページ = 号数・発行年月と目次の抜粋（題は左、著者の顔と名前は右寄せ。トップの最新号の目次と同じ author_chip）（号内の記事の頭 toc_max 本。pickup が先頭）→「ほか N 本」。
+トップの本棚の hover ポップ（shelf-pop）を大きくした体裁
+{%- endcomment -%}
+{%- assign v = include.v -%}
+{%- assign toc_max = 6 -%}
+{%- assign shots = v.slides | slice: 0, 3 -%}
+{%- capture vol_name %}{% if v.num %}{{ v.num }} 号{% else %}{{ v.title | remove: 'Rubyist Magazine ' }}{% endif %}{% endcapture -%}
+<article class="bn-spread{% if shots.size == 0 %} bn-spread-nophoto{% endif %}">
+  {%- if shots.size > 0 %}
+  <a class="bn-photos bn-photos-{{ shots.size }}" href="{{ base }}{{ v.url }}" tabindex="-1" aria-hidden="true">
+    {%- for s in shots %}
+    <span class="bn-photo"><img src="{{ base }}{{ site.baseurl }}/images/{{ s.image }}" alt="" loading="lazy"></span>
+    {%- endfor %}
+  </a>
+  {%- endif %}
+  <div class="bn-toc">
+    <p class="bn-mast"><span class="bn-mast-name">Rubyist Magazine</span><span class="bn-date">{{ v.date_label }}</span></p>
+    {%- if v.num %}
+    <h3 class="bn-name"><a href="{{ base }}{{ v.url }}" aria-label="{{ v.num }} 号">{% include volume_num.html num=v.num %}</a></h3>
+    {%- else %}
+    <h3 class="bn-name bn-name-special"><a href="{{ base }}{{ v.url }}">{{ vol_name }}</a></h3>
+    {%- endif %}
+    {%- if v.posts.size > 0 %}
+    <ol class="bn-list">
+      {%- for p in v.posts limit: toc_max %}
+      <li><a href="{{ base }}{{ p.url }}"><span class="bn-item-title">{{ p.title }}</span>
+        {%- if p.author_list.size > 0 %}<span class="hc-author bn-item-author">{% include author_chip.html post=p wide=true %}</span>{% endif %}</a></li>
+      {%- endfor %}
+    </ol>
+    {%- endif %}
+    {%- assign rest = v.posts.size | minus: toc_max %}
+    <a class="section-more bn-more" href="{{ base }}{{ v.url }}">{% if rest > 0 %}ほか {{ rest }} 本・{% endif %}目次を見る{% include icon_chevron.html %}</a>
+  </div>
+</article>
