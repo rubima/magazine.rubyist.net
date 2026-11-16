@@ -45,6 +45,11 @@ module PeopleCensus
 
   def run
     @ledger = YAML.safe_load(File.read(File.join(ROOT, "_data/authors.yml"))) || {}
+    @merges = (YAML.safe_load(File.read(File.join(ROOT, "tools/people_merges.yml"))) rescue []) || []
+    # 夫妻・兄弟などの連名を一人ずつに開く（expands: [名前, 名前]。2026-11-17 taea 判: 二人とも紹介欄に出す）
+    @expand = @merges.select { |g| g["expands"] }.flat_map { |g| Array(g["names"]).map { |n| [normalize(clean_name(n)), Array(g["expands"])] } }.to_h
+    # その記事の中だけの名前（only_in: 記事のファイル名の一部）。名字だけの名前が別の記事の同姓の人と束にならないように
+    @scoped = @merges.select { |g| g["only_in"] }.flat_map { |g| Array(g["names"]).map { |n| [normalize(clean_name(n)), g["only_in"].to_s] } }
     @mentions = []
     @posts = Dir.glob("articles/**/_posts/*.md", base: ROOT).sort.map { |path| load_post(path) }.compact
     @by_slug = @posts.to_h { |p| [p[:path].sub(%r{\Aarticles/([^/]+)/_posts/(.+)\.md\z}, '\1/\2'), p] }
@@ -103,6 +108,11 @@ module PeopleCensus
     handles = extract_handles(raw)
     name = clean_name(raw)
     return if name.empty? && handles.empty?
+
+    if (members = @expand[normalize(name)])
+      members.each { |n| add(post, source, role, n, note: note, path: path) }
+      return
+    end
 
     @mentions << Mention.new(source: source, path: path || post[:path], volume: post[:volume],
                              role: role, raw: raw, name: name, handles: handles, note: note, links: links)
@@ -301,7 +311,9 @@ module PeopleCensus
       ns = []
       # 名字だけ（漢字 2 字以下など）の表記はぶつかりやすい（前田修吾さんと前田智範さん）。ハンドルがあればハンドルだけで結ぶ
       short = normalize(m.name).size <= 2 && !m.handles.empty?
-      ns << [:name, normalize(m.name)] unless m.name.empty? || short
+      nm = normalize(m.name)
+      nm = "#{nm}@#{m.path}" if @scoped.any? { |n, art| n == nm && m.path.include?(art) }   # その記事の中だけの名前
+      ns << [:name, nm] unless m.name.empty? || short
       # 団体名義に添えられたハンドルは書いた個人のもの。団体と個人を束ねない
       m.handles.each { |_, h| ns << [:handle, h] } unless m.name.match?(COLLECTIVE_RE)
       ns
@@ -341,7 +353,13 @@ module PeopleCensus
     Array(merges).each do |g|
       next if g["sure"] == false || %w[no split].include?(g["sure"].to_s)   # YAML は素の no を false と読む
 
-      ns = Array(g["names"]).flat_map { |n| [[:name, normalize(clean_name(n.to_s))], [:handle, n.to_s.downcase.sub(/\A@/, "")]] }.select { |n| parent.key?(n) }   # 英数の名前はハンドルだけの束（ゆっき = yucky_sun）とも結ぶ
+      next if g["expands"]
+      names_n = Array(g["names"]).map { |n| normalize(clean_name(n.to_s)) }
+      ns = if g["only_in"]
+             names_n.flat_map { |n| parent.keys.select { |k, v| k == :name && v.start_with?("#{n}@") && v.include?(g["only_in"].to_s) } }
+           else
+             Array(g["names"]).flat_map { |n| [[:name, normalize(clean_name(n.to_s))], [:handle, n.to_s.downcase.sub(/\A@/, "")]] }.select { |n| parent.key?(n) }
+           end   # 英数の名前はハンドルだけの束（ゆっき = yucky_sun）とも結ぶ
       # 台帳キー（key:）で、別の束（台帳の人・同じハンドルの人）とも結ぶ
       if (key = g["key"].to_s.downcase).length.positive?
         ns += [[:ledger, @ledger.keys.find { |k| k.downcase == key }], [:handle, key], [:name, key]].select { |n| n[1] && parent.key?(n) }

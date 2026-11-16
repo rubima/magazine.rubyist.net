@@ -33,7 +33,7 @@ verdicts.each do |v|
   names = Array(v["names"])
   key = (v["key"].to_s.empty? ? v["slug"] : v["key"]).to_s.downcase
   # 「別人」の印の行（sure: no）には当てない。当てると別人どうしが束になる
-  row = rows.find { |r| r["sure"].to_s != "no" && (Array(r["names"]) & names).any? } ||
+  row = rows.find { |r| r["sure"].to_s != "no" && !r["only_in"] && !r["expands"] && (Array(r["names"]) & names).any? } ||   # 記事限りの名前・連名の行には当てない
         (names.empty? && rows.find { |r| Array(r["names"]).empty? && r["key"].to_s.downcase == key })   # 名前の無い束（ハンドルだけの人）はキーで
   unless row
     row = { "names" => names }
@@ -64,7 +64,7 @@ end
 # 名前の無い同じキーの行が重なっていたら一つにまとめる
 rows = rows.group_by { |r| Array(r["names"]).empty? ? "key:#{r['key'].to_s.downcase}" : r.object_id }.values.map { |rs| rs.reduce { |a, b| a.merge(b) } }
 
-ORDER = %w[names key sure skip ask id_ok unsure fullname x github url why memo].freeze   # unsure: 確証は無いが紐づけておく（taea 判）
+ORDER = %w[names key sure skip only_in expands ask id_ok unsure fullname x github url why memo].freeze   # unsure: 確証は無いが紐づけておく（taea 判）
 def flow(v)
   case v
   when Array then "[" + v.map { |x| flow(x) }.join(", ") + "]"
