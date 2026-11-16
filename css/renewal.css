@@ -1900,11 +1900,24 @@
   @media (prefers-reduced-motion: reduce) {
     .bn-photo img { transition: none; }
   }
+  /* 狭幅（900px 以下）で写真の上・目次の下の一列に畳む。二列のままだと目次の列が細り、題も著者も … で切れる（taea 判 PR #98）。
+     一列だと写真の窓が横に広すぎるので、3 枚は大きい 1 枚の右に小さい 2 枚を縦に、2 枚は横に並べ、1 枚は横長に切る */
   @media (max-width: 900px) {
-    .bn-spread { gap: 0 32px; padding: 30px 28px; }
+    .bn-spread { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 30px 28px; }
+    .bn-photos { grid-template-columns: 2fr 1fr; }
+    .bn-photos .bn-photo:first-child { grid-column: auto; grid-row: span 2; aspect-ratio: auto; }
+    .bn-photos-1 { grid-template-columns: minmax(0, 1fr); }
+    .bn-photos-1 .bn-photo:first-child { grid-row: auto; aspect-ratio: 2 / 1; }
+    .bn-photos-2 { grid-template-columns: 1fr 1fr; }
+    .bn-photos-2 .bn-photo:first-child { grid-row: auto; aspect-ratio: 4 / 3; }
+    .bn-photos-2 .bn-photo:nth-child(2) { grid-column: auto; aspect-ratio: 4 / 3; }
   }
+  /* スマホは写真の組みを広い画面の形（大きい 1 枚の下に小さいのを並べる）に戻す */
   @media (max-width: 480px) {
-    .bn-spread { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 24px 20px; }
+    .bn-spread { gap: 32px; padding: 24px 20px; }
+    .bn-photos { grid-template-columns: 1fr 1fr; }
+    .bn-photos .bn-photo:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
+    .bn-photos-2 .bn-photo:nth-child(2) { grid-column: 1 / -1; aspect-ratio: 8 / 3; }
     .bn-name { font-size: 26px; }
     .bn-name .vol-num-digits { font-size: 64px; }
     .bn-list a { flex-direction: column; align-items: flex-start; gap: 4px; }
