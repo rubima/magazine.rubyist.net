@@ -148,7 +148,8 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
    ダークの `:root` は「`[data-theme="dark"]`」と「`@media (prefers-color-scheme: dark)` の `:not([data-theme="light"])`」の
    **二か所に同じ中身**がある。片方だけ直すと「自動」と「ダーク固定」で色が割れる
 8. **明朝（`--font-serif` / `--font-display`）の字間は `letter-spacing: var(--tracking-serif)`**（値は 0。記事タイトルに揃えた・2026-11-15）。
-   明朝を使う見出しを足したら必ずこれを書く（`.site-header` / `.home` / `.site-footer` が 0.02em を配るので、書かないと継いで開く）。仮ロゴ `.brand-logo` だけ除外
+   明朝を使う見出しを足したら必ずこれを書く（`.site-header` / `.home` / `.site-footer` が 0.02em を配るので、書かないと継いで開く）。仮ロゴ `.brand-logo` だけ除外。
+   あわせて **`font-feature-settings: var(--feature-serif)`（= `"palt"`）も必ず添える**（明朝は全部プロポーショナル詰め・2026-11-16。こちらは仮ロゴにも当てる）
 
 ## 罠（先人が踏んだもの）
 
