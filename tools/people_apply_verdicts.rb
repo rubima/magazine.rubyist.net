@@ -64,7 +64,7 @@ end
 # 名前の無い同じキーの行が重なっていたら一つにまとめる
 rows = rows.group_by { |r| Array(r["names"]).empty? ? "key:#{r['key'].to_s.downcase}" : r.object_id }.values.map { |rs| rs.reduce { |a, b| a.merge(b) } }
 
-ORDER = %w[names key sure ask id_ok unsure x github url why memo].freeze   # unsure: 確証は無いが紐づけておく（taea 判）
+ORDER = %w[names key sure skip ask id_ok unsure fullname x github url why memo].freeze   # unsure: 確証は無いが紐づけておく（taea 判）
 def flow(v)
   case v
   when Array then "[" + v.map { |x| flow(x) }.join(", ") + "]"

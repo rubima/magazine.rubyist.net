@@ -54,7 +54,7 @@ end
 
 def norm(id) = id.to_s.downcase.sub(/\A@/, "")
 
-targets = people.reject { |p| %w[out_of_scope collective].include?(p["confidence"]) }
+targets = people.reject { |p| %w[out_of_scope collective skipped].include?(p["confidence"]) }
 plans = targets.map do |p|
   names = p["variants"].map(&:first)
   m = merges.find { |r| r["sure"].to_s != "no" && r["sure"] != false && (Array(r["names"]) & names).any? || (r["key"] && r["key"].to_s.downcase == p["slug"].to_s.downcase) } || {}

@@ -136,7 +136,7 @@ details.arts summary { cursor: pointer; font-size: 13px; color: var(--ink-sub); 
   const PEOPLE = JSON.parse(document.getElementById("people-data").textContent);
   const NEW = "https://rubima-renewal.igiari.workers.dev";
   const OLD = "https://magazine.rubyist.net";
-  const inScope = p => !["out_of_scope", "collective"].includes(p.c);
+  const inScope = p => !["out_of_scope", "collective", "skipped"].includes(p.c);
   const isWriter = p => ["author", "guest", "interviewer", "editor"].some(r => p.r[r]);
   const noId = p => inScope(p) && !p.l.length && !p.i?.g && !(p.i?.x || []).length && isWriter(p);
   const CONF = [
@@ -157,6 +157,7 @@ details.arts summary { cursor: pointer; font-size: 13px; color: var(--ink-sub); 
     ["ledger", "台帳どおり"],
     ["collective", "団体名義"],
     ["out_of_scope", "名寄せしない（野次馬・編集後記だけ）"],
+    ["skipped", "名寄せしない（架空の人・RBC など）"],
     ["all", "ぜんぶ", () => true],
   ];
   const CONF_LABEL = Object.fromEntries(CONF.map(([k, l]) => [k, l]));

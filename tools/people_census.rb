@@ -348,6 +348,8 @@ module PeopleCensus
       end
       ns.each_cons(2) { |a, b| union.(a, b) }
       ns.each { |n| (@merge_sure[n] ||= []) << g["sure"].to_s }
+      ns.each { |n| (@skip_of ||= {})[n] = g["skip"].to_s } if g["skip"]
+      ns.each { |n| (@fullname_of ||= {})[n] = g["fullname"].to_s } if g["fullname"]
       ns.each { |n| (@merge_why[n] ||= []) << "#{Array(g['names']).join(' = ')}（#{g['sure']}）: #{g['why']}" }
     end
 
@@ -357,6 +359,8 @@ module PeopleCensus
     end
     @sure_of_root = Hash.new { |h, k| h[k] = [] }
     @merge_sure.each { |n, sures| @sure_of_root[find.(n)].concat(sures) }
+    @skip_of_root = (@skip_of || {}).to_h { |n, v| [find.(n), v] }
+    @fullname_of_root = (@fullname_of || {}).to_h { |n, v| [find.(n), v] }
     @why_of_root = Hash.new { |h, k| h[k] = [] }
     @merge_why.each { |n, whys| @why_of_root[find.(n)].concat(whys) }
     @ledger_of_root = {}
@@ -393,7 +397,8 @@ module PeopleCensus
       top = variants.first&.first.to_s
       roles = ms.map(&:role).uniq
       confidence =
-        if keys.empty? && (roles - %w[onlooker editor_note]).empty? then "out_of_scope"   # 野次馬・編集後記だけの人は名寄せしない（2026-11-16 taea 判）
+        if keys.empty? && @skip_of_root[root] then "skipped"   # 架空の人・RBC の書き手など、名寄せしないと決めた人（taea 判）
+        elsif keys.empty? && (roles - %w[onlooker editor_note]).empty? then "out_of_scope"   # 野次馬・編集後記だけの人は名寄せしない（2026-11-16 taea 判）
         elsif keys.size > 1 then "conflict"       # 台帳の二人が一つに束なった。人の目で割る
         elsif keys.empty? && top.match?(COLLECTIVE_RE) then "collective"
         elsif sures.include?("ok") && !sures.include?("mid") || sures.include?("ok") && sures.count("ok") >= sures.count("mid") then "confirmed"
@@ -416,6 +421,7 @@ module PeopleCensus
           # X の URL（twitter.com / x.com）から取れたハンドル。ID 集めで X の候補にする
           x_handles: ms.flat_map(&:handles).select { |k, _| k == :x }.map(&:last).uniq, roles: ms.map(&:role).tally, first: vols.first, last: vols.last,
           why: @why_of_root[root].uniq,
+          fullname: @fullname_of_root[root],
           links: ms.flat_map { |m| Array(m.links) }.tally.sort_by { |_, c| -c }.map(&:first),
           articles: ms.group_by(&:path).map do |path, xs|
             post = @by_path[path]
