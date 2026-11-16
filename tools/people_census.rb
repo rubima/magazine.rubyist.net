@@ -341,7 +341,7 @@ module PeopleCensus
     Array(merges).each do |g|
       next if g["sure"] == false || %w[no split].include?(g["sure"].to_s)   # YAML は素の no を false と読む
 
-      ns = Array(g["names"]).map { |n| [:name, normalize(clean_name(n.to_s))] }.select { |n| parent.key?(n) }
+      ns = Array(g["names"]).flat_map { |n| [[:name, normalize(clean_name(n.to_s))], [:handle, n.to_s.downcase.sub(/\A@/, "")]] }.select { |n| parent.key?(n) }   # 英数の名前はハンドルだけの束（ゆっき = yucky_sun）とも結ぶ
       # 台帳キー（key:）で、別の束（台帳の人・同じハンドルの人）とも結ぶ
       if (key = g["key"].to_s.downcase).length.positive?
         ns += [[:ledger, @ledger.keys.find { |k| k.downcase == key }], [:handle, key], [:name, key]].select { |n| n[1] && parent.key?(n) }
