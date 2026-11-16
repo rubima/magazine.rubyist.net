@@ -70,7 +70,7 @@ plans = targets.map do |p|
   urls = links.reject { |u| u.match?(%r{(?:twitter|x|github)\.com|wikipedia|google\.|youtube|slideshare|speakerdeck|connpass|doorkeeper|atnd|rubykaigi|ruby-lang|rubyist|amazon}i) }
   # 判定の上書き（"-" は無し）
   over = ->(k) { v = m[k].to_s; v.empty? ? nil : v }
-  x = over.("x") == "-" ? [] : ([over.("x")].compact.map { |i| norm(i) } + x).uniq
+  x = over.("x") == "-" ? [] : over.("x") ? [norm(over.("x"))] : x   # 判定の X があればそれだけ（候補の別アカウントは捨てる）
   gh_given = [over.("github")].compact.map { |i| norm(i) } if over.("github")
   { p: p, x: x, gh_link: over.("github") ? [] : gh_link, gh_given: gh_given, gh_none: over.("github") == "-",
     handles: handles, urls: urls, url_over: over.("url"), merge: m }
