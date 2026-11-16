@@ -20,12 +20,15 @@ ids = File.exist?(ids_path) ? JSON.parse(File.read(ids_path)).to_h { |r| [r["slu
 cache_path = File.join(ROOT, "tmp/people/github_cache.json")
 gh = File.exist?(cache_path) ? JSON.parse(File.read(cache_path)) : {}
 
+hints_path = File.join(ROOT, "tmp/people/github_hints.json")   # Claude が見つけた GitHub の候補（紐づけるかは taea が決める）
+hints = File.exist?(hints_path) ? JSON.parse(File.read(hints_path)) : {}
+
 rows = JSON.parse(File.read(src)).map do |p|
   id = ids[p["slug"]]
   g = id && id["github"]
   {
     i: id && { g: g&.dig("id"), gs: g&.dig("sure"), gb: g&.dig("by"), gn: g && gh[g["id"].downcase]&.dig("name"),
-               x: id["x"], u: id["urls"], k: id["key"] },
+               x: id["x"], u: id["urls"], k: id["key"], hint: hints[p["slug"]] },
     d: doc_id(p["slug"]), s: p["slug"], c: p["confidence"], l: p["ledger"], v: p["variants"],
     h: p["handles"], r: p["roles"], f: p["first"], t: p["last"], w: p["why"],
     a: p["articles"].map { |a| [a["vol"], a["title"], a["url"], a["mentions"].map { |m| [m["role"], m["source"], m["raw"]] }] },

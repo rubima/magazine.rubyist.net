@@ -56,6 +56,8 @@ verdicts.each do |v|
   row["x"] = x.first if x.any?
   row["github"] = gh.first if gh.any?
   row["url"] = other.first if other.any?
+  row["github"] = v["github"] unless v["github"].to_s.empty?   # 三回目: taea が知っている人の GitHub ID
+  row["id_ok"] = true unless v["github"].to_s.empty?
   row["memo"] = v["memo"] unless v["memo"].to_s.empty?
 end
 
