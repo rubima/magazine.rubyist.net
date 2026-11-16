@@ -619,7 +619,7 @@
   /* 記事の頭の h2 は冒頭写真（無ければメタ下の罫線）の直後なので、区切りの罫線と上 padding は要らない */
   .article-body > h2:first-child { border-top: none; padding-top: 0; }
   /* 冒頭写真が無い記事は、メタ下の罫線から本文の頭までを詰める（写真がある時は h2 の上マージンのまま） */
-  .article-shell:not(:has(.article-hero-img.has-img)) .article-body > :first-child { margin-top: 64px; }
+  .article-shell:not(:has(.article-hero-img.has-img)) .article-body:not(.author-note, .author-note-shared) > :first-child { margin-top: 64px; }   /* 文末の著者紹介（同じ .article-body）には効かせない */
   .article-body h3 {
     margin: 62px 0 22px;   /* 行間 1.6 → 1.4 で削れたハーフレディング（約 2px）を足し戻し */
     font-family: var(--font-sans);
@@ -755,6 +755,12 @@
   /* 聞き手・訳・編集は名前の札だけ */
   .credit-line { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 24px; font-size: 13px; color: var(--color-text-sub); }
   .credit-line .credit { white-space: nowrap; }
+  /* 著者枠の名前の横の X / GitHub / HP（媒体ごとに ID を出す。Issue #78 / #101） */
+  .sign-name { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; row-gap: 2px; }
+  .sign-links { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; font-weight: 400; }
+  .sign-links a { display: inline-flex; align-items: center; gap: 5px; color: var(--color-text-sub); }
+  .sign-links a:hover { color: var(--color-accent); }
+  .sign-links svg { width: 13px; height: 13px; flex-shrink: 0; fill: currentColor; }
   .article-sign + .author-note { margin-top: 0; }
   .article-body:is(.author-note, .author-note-shared) { max-width: none; padding-right: 0; padding-left: 0; font-size: 15px; line-height: 1.9; }
   .article-body.author-note { padding-left: 70px; }

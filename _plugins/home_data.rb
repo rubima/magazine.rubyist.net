@@ -146,6 +146,7 @@ module Rubima
           "github" => info["github"],
           "x" => info["x"],
           "bio" => info["bio"],
+          "url" => info["url"],               # HP・ブログ（個人のサイト。Issue #101）
         }
       end
     end

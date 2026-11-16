@@ -68,8 +68,34 @@ module Rubima
       md = post.site.find_converter_instance(Jekyll::Converters::Markdown)
       (Array(post.data["author_list"]) + Array(post.data["guest_list"])).each do |a|
         text = profiles[a["key"]]
-        a["note"] = md.convert(text.to_s).strip if text && !text.to_s.strip.empty?
+        next if text.nil? || text.to_s.strip.empty?
+
+        # 「[a](…) | [b](…)」の縦棒を kramdown が表の区切りに読むので、表示する時だけ文字にする（紹介文そのものは変えない）
+        text = text.to_s.lines.map { |l| l.start_with?("|") ? l : l.gsub(/(?<!\\)\|/, "\\|") }.join
+        a["note"] = md.convert(text).strip
       end
+      post.data["profiles_used"] = true
+    end
+
+    # 顔が出る人は、紹介文の頭の本人の画像を外す（著者枠の顔と二重になる）
+    def drop_leading_face(post)
+      (Array(post.data["author_list"]) + Array(post.data["guest_list"])).each do |a|
+        next unless a["note"] && (a["icon"] || a["github"])
+
+        a["note"] = a["note"].sub(%r{\A(\s*<p>)\s*<img\b[^>]*>\s*(?:<br\s*/?>\s*)?}, '\1')
+      end
+    end
+
+    # profiles に移した紹介文は本文に無いので、RSS（post.content）の末尾に足し直す。記事ページは article_content を出す
+    def append_profiles_to_feed(post)
+      return unless post.data["profiles_used"]
+
+      people = (Array(post.data["author_list"]) + Array(post.data["guest_list"])).select { |a| a["note"] }
+      return if people.empty?
+
+      post.data["article_content"] ||= post.content.to_s
+      post.content = post.content.to_s + "\n<h2>著者について</h2>\n" +
+                     people.map { |a| "<p><strong>#{CGI.escapeHTML(a['display'].to_s)}</strong></p>\n#{a['note']}" }.join("\n")
     end
 
     def extract(post)
@@ -147,4 +173,6 @@ end
 
 Jekyll::Hooks.register :posts, :post_convert do |post|
   Rubima::AuthorNote.extract(post)
+  Rubima::AuthorNote.drop_leading_face(post)
+  Rubima::AuthorNote.append_profiles_to_feed(post)
 end
