@@ -4,7 +4,11 @@ title: CRuby Committers Who's Who in 2013
 short_title: CRuby Committers Who's Who in 2013
 created_on: 2013-09-30
 tags: 0044 CRubyCommittersWhosWho2013
-post_author: nagachika
+authors:
+  - name: 近永智之
+    github: nagachika
+    x: nagachika
+    url: https://d.hatena.ne.jp/nagachika
 ---
 {% include base.html %}
 

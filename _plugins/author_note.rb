@@ -10,8 +10,8 @@
 #
 # 長すぎる節はエッセイに近いので本文に残す。Hotlinks の「プロフィール」はゲストの紹介なので対象外。
 #
-# frontmatter の profiles:（台帳キー → その記事の時点の紹介文。tools/people_flow.rb が本文から移したもの）があれば、
-# それを書いた人・登場する人の note にする（Issue #101）。本文に残った節は、profiles に無い人の分だけ今までどおり切り出す。
+# frontmatter の authors: / guests: の profile:（その記事の時点の紹介文）があれば、それを note にする（Issue #101）。
+# 本文に残った「著者について」節は、profile の無い人の分だけ今までどおり切り出す。
 
 require 'cgi'
 
@@ -62,12 +62,12 @@ module Rubima
     end
 
     def from_profiles(post)
-      profiles = post.data["profiles"]
-      return unless profiles.is_a?(Hash) && profiles.any?
+      people = Array(post.data["author_list"]) + Array(post.data["guest_list"])
+      return unless people.any? { |a| a["profile"] && !a["profile"].to_s.strip.empty? }
 
       md = post.site.find_converter_instance(Jekyll::Converters::Markdown)
-      (Array(post.data["author_list"]) + Array(post.data["guest_list"])).each do |a|
-        text = profiles[a["key"]]
+      people.each do |a|
+        text = a["profile"]
         next if text.nil? || text.to_s.strip.empty?
 
         # 「[a](…) | [b](…)」の縦棒を kramdown が表の区切りに読むので、表示する時だけ文字にする（紹介文そのものは変えない）

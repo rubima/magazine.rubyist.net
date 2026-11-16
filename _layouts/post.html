@@ -125,11 +125,10 @@
             </div>
             {%- endfor %}
             {%- endif %}
-            {%- comment -%} 聞き手・訳・編集は名前の札だけ {%- endcomment %}
-            {%- if page.interviewer_list.size > 0 or page.editor_list.size > 0 %}
+            {%- comment -%} 聞き手・訳・編集など役割つきの人は名前の札だけ（authors: の role:） {%- endcomment %}
+            {%- if page.credit_list.size > 0 %}
             <p class="credit-line">
-              {%- if page.interviewer_list.size > 0 %}<span class="credit">聞き手 {% include author_names.html authors=page.interviewer_list %}</span>{% endif %}
-              {%- if page.editor_list.size > 0 %}<span class="credit">訳・編集 {% include author_names.html authors=page.editor_list %}</span>{% endif %}
+              {%- for c in page.credit_list %}<span class="credit">{{ c.role }} {{ c.display }}</span>{% endfor %}
             </p>
             {%- endif %}
             {%- comment -%} 人に割り振れなかった残り（Special Thanx 等。照合できない節は丸ごと） {%- endcomment %}

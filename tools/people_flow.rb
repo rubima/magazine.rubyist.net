@@ -5,13 +5,13 @@
 #   bundle exec ruby tools/people_flow.rb 0044 --dry-run  # 書き換えずに予定だけ出す
 #
 # やること（本文の中身は変えない。frontmatter に足すのと、著者節を frontmatter へ移すだけ）:
-#   - 記事の frontmatter に post_author（書いた人）・guest（登場する人）・interviewer（聞き手）・editors（訳・編集）を足す。
-#     すでに post_author がある記事はそれを尊重する（巻頭言・編集後記・Hotlinks の編集部名義など）
-#   - 本文の「著者について」節を profiles:（台帳キー → その記事の時点の紹介文）へ移し、本文から外す。
+#   - 記事の frontmatter に authors:（書いた人。聞き手・訳・編集は role: 付き）と guests:（登場する人）を書き、post_author を外す。
+#     一人ぶんは name（その記事での名乗り）・github・x・url・profile。顔は GitHub だけ（Issue #101 で台帳と X の顔をやめた）。
+#     すでに post_author がある記事（巻頭言・編集後記・Hotlinks の編集部名義など）は、その人を _data/authors.yml から写す
+#   - 本文の「著者について」節を、その人の profile: へ移し、本文から外す。
 #     画像・Liquid・HTML を含む節と、誰の紹介か割り振れない節は本文に残す（_plugins/author_note.rb が今までどおり切り出す）
 #   - 号の目次（本文の ### 見出しの並び）を frontmatter の articles_in_volume に移し、本文には {% include index_toc.md %} を置く。
 #     authors は持たない（記事の post_author から引く）。台帳に載らない名義（〇〇実行委員会 等）だけ authors に残す
-#   - 台帳（_data/authors.yml）に、この号で新しく出てきた人を足す
 # 野次馬・編集後記の一言・架空の人・RBC の書き手は流し込まない（Issue #101 の決め）。
 
 require "json"
@@ -124,53 +124,104 @@ abort "articles/#{VOL}/_posts が無い" if posts.empty?
 report = []
 new_people = {}
 
+# この記事での名乗り: この記事に書かれた呼び名のうち一番長いもの（英数だけのハンドルは最後の手段）
+def byline_in(p, url)
+  names = p["articles"].select { |a| a["url"] == url }.flat_map { |a| a["mentions"] }.map { |m| m["raw"].to_s }
+  names = names.map { |r| clean(r) }.reject(&:empty?)
+  ja = names.reject { |n| n.match?(/\A[\x21-\x7e]+\z/) }
+  (ja.empty? ? [] : [ja.max_by(&:size)]).first || display_name(p)
+end
+
+def clean(raw)
+  s = raw.gsub(/\[([^\]]*)\]\([^)]*\)/, '\\1').gsub(%r{https?://\S+}, "").gsub(/[(（][^)）]*[)）]/, "")
+  s = s.gsub(/(?<![A-Za-z0-9_])@[A-Za-z0-9_-]+/, "").gsub(/__|\*\*|[*`]/, "").sub(/\A.*?(?:和訳・編集|訳・編|編集・訳した人|翻訳|編訳|編集|訳)\s*[:：]\s*/, "")
+  s.strip.sub(/(?:さん|氏)\z/, "").strip
+end
+
+# 一人ぶんの authors: の項目
+def entry_for(p, url, ids, role: nil)
+  r = ids[p["slug"]] || {}
+  e = { "name" => byline_in(p, url) }
+  e["github"] = r.dig("github", "id") if r.dig("github", "sure") == "sure"
+  e["x"] = r["x"].first if Array(r["x"]).any?
+  e["url"] = r["urls"].first if Array(r["urls"]).any?
+  e["role"] = role if role
+  e
+end
+
+# 台帳（_data/authors.yml）にいる人の項目（巻頭言・編集後記・Hotlinks の編集部名義など、すでに post_author がある記事）
+def entry_from_ledger(key, ledger)
+  info = ledger[key] || {}
+  e = { "name" => (info["name"] || key).tr("　", " ") }
+  e["github"] = info["github"] if info["github"]
+  e["x"] = info["x"] if info["x"]
+  e
+end
+
+def yaml_value(v)
+  s = v.to_s
+  s.match?(/\A[^\s\-?:,\[\]{}#&*!|>'"%@`]/) && !s.match?(/: |\s#|\A(?:yes|no|true|false|null|~|on|off|\d[\d.]*)\z/i) ? s : s.to_json
+end
+
+def emit_people(field, list)
+  return "" if list.empty?
+
+  "#{field}:\n" + list.map do |e|
+    lines = []
+    %w[name github x url role].each { |k| lines << "#{k}: #{yaml_value(e[k])}" if e[k] }
+    out = lines.each_with_index.map { |l, i| "#{i.zero? ? '  - ' : '    '}#{l}\n" }.join
+    if e["profile"]
+      out << "    profile: |\n" + e["profile"].lines.map { |l| l.strip.empty? ? "\n" : "      #{l.rstrip}\n" }.join
+    end
+    out
+  end.join
+end
+
 posts.each do |path|
   rel = path.sub("#{ROOT}/", "")
   text = File.read(path)
   fm, body = split_fm(text)
   data = YAML.safe_load(fm, permitted_classes: [Date, Time]) || {}
   next if Array(data["tags"].to_s.split).include?("index")
+  next if data["authors"]   # もう移した記事
 
   slug = File.basename(path, ".md").sub(/\A\d{4}-\d{2}-\d{2}-/, "")
   url = "/articles/#{VOL.downcase}/#{slug}.html"
   rs = roles_by_url[url]
-  pick = ->(role, sources = nil) { rs.select { |r, _, s| r == role && (sources.nil? || sources.include?(s)) }.map { |_, p, _| p }.uniq }
+  pick = ->(role) { rs.select { |r, _, _| r == role }.map { |_, p, _| p }.uniq }
 
-  add = {}
   existing = data["post_author"].to_s.split(/\s*,\s*/).reject(&:empty?)
-  authors = pick.("author").reject { |p| p["confidence"] == "collective" }
-  if existing.empty? && authors.any?
-    add["post_author"] = authors.map { |p| key_of(p, ids) }.uniq
-  end
-  { "guest" => "guest", "interviewer" => "interviewer", "editors" => "editor" }.each do |field, role|
-    ps = pick.(role)
-    add[field] = ps.map { |p| key_of(p, ids) }.uniq if ps.any? && !data.key?(field)
-  end
-  (add.values.flatten.uniq).each do |k|
-    p = people.find { |q| key_of(q, ids) == k } or next
-    new_people[k] = p unless ledger.key?(k)
-  end
+  authors =
+    if existing.any?
+      existing.map { |k| entry_from_ledger(k, ledger) }
+    else
+      pick.("author").reject { |p| p["confidence"] == "collective" }.map { |p| entry_for(p, url, ids) }
+    end
+  credits = pick.("interviewer").map { |p| entry_for(p, url, ids, role: "聞き手") } +
+            pick.("editor").map { |p| entry_for(p, url, ids, role: "訳・編集") }
+  guests = pick.("guest").map { |p| entry_for(p, url, ids) }
+  next if authors.empty? && credits.empty? && guests.empty?
 
-  # 著者節 → profiles
-  author_keys = (add["post_author"] || existing)
-  names_of = author_keys.to_h do |k|
-    p = people.find { |q| key_of(q, ids) == k }
-    ns = (p ? p["variants"].map(&:first) : []) + [k, ledger.dig(k, "name"), ledger.dig(k, "fullname")].compact
-    [k, ns.uniq.select { |n| n.size >= 2 }]
-  end
+  # 著者節 → 一人ずつの profile（画像・Liquid・HTML を含む節と、割り振れない節は本文に残す）
   moved = nil
-  if !data.key?("profiles") && author_keys.any? && !%w[rubima].include?(author_keys.first)
-    moved = profiles_from(body, author_keys, names_of)
+  unless authors.empty? || existing.include?("rubima")
+    keys = authors.map { |e| e["name"] }
+    names_of = authors.to_h do |e|
+      p = people.find { |q| q["articles"].any? { |a| a["url"] == url } && (q["variants"].map(&:first).include?(e["name"]) || ids.dig(q["slug"], "github", "id") == e["github"]) }
+      [e["name"], ((p ? p["variants"].map(&:first) : []) + [e["name"], e["github"], e["x"]].compact).uniq.select { |n| n.size >= 2 }]
+    end
+    moved = profiles_from(body, keys, names_of)
+    if moved
+      assigned, body = moved
+      authors.each { |e| e["profile"] = assigned[e["name"]] if assigned[e["name"]] }
+    end
   end
 
-  next if add.empty? && moved.nil?
-
-  extra = add.map { |k, v| fm_line(k, v) }.join
-  if moved
-    assigned, body = moved
-    extra << "profiles:\n" + assigned.map { |k, t| "  #{k.to_s.match?(/\A[\w-]+\z/) ? k : k.to_json}: |\n" + t.lines.map { |l| l.strip.empty? ? "\n" : "    #{l.rstrip}\n" }.join }.join
-  end
-  report << "#{rel}: " + add.map { |k, v| "#{k}=#{v.join(',')}" }.join(" ") + (moved ? " profiles=#{moved[0].keys.join(',')}（本文から移した）" : "")
+  # post_author は authors: に置き換える（Issue #101: 台帳をやめ、記事に全部持つ）
+  fm = fm.lines.reject { |l| l.start_with?("post_author:") }.join
+  extra = emit_people("authors", authors + credits) + emit_people("guests", guests)
+  report << "#{rel}: authors=#{(authors + credits).map { |e| e['name'] + (e['role'] ? "(#{e['role']})" : '') }.join(',')}" +
+            (guests.any? ? " guests=#{guests.map { |e| e['name'] }.join(',')}" : "") + (moved ? " profile=本文から移した" : "")
   File.write(path, "---\n#{fm}#{extra}---\n#{body}") unless DRY
 end
 
@@ -217,30 +268,6 @@ if index_path
       report << "#{index_path.sub("#{ROOT}/", '')}: 目次 #{entries.size} 本を articles_in_volume へ"
       File.write(index_path, "---\n#{fm}#{aiv}---\n#{new_body}") unless DRY
     end
-  end
-end
-
-# ---- 台帳に新しい人 ----
-unless new_people.empty?
-  merged = merges
-  block = new_people.sort_by { |k, _| k.downcase }.map do |k, p|
-    r = ids[p["slug"]] || {}
-    m = merged.find { |g| g["sure"].to_s != "no" && (Array(g["names"]) & p["variants"].map(&:first)).any? } || {}
-    name = display_name(p)
-    lines = ["#{k.to_json}:"]
-    lines << "  name: #{name.to_json}" if name && name != k
-    lines << "  github: #{r.dig('github', 'id')}" if r.dig("github", "sure") == "sure"
-    lines << "  x: #{r['x'].first}" if Array(r["x"]).any?
-    lines << "  url: #{r['urls'].first}" if Array(r["urls"]).any?
-    lines << "  # 確証なし（名寄せ #101 で taea が「たぶん」とした）" if m["unsure"]
-    lines.join("\n")
-  end
-  report << "_data/authors.yml: #{new_people.size} 人を足す（#{new_people.keys.join(', ')}）"
-  unless DRY
-    src = File.read(ledger_path)
-    header = "\n# ---- 過去の号から（名寄せ Issue #101。tools/people_flow.rb が足した）----\n"
-    src += header unless src.include?(header.strip)
-    File.write(ledger_path, src.rstrip + "\n\n" + block.join("\n\n") + "\n")
   end
 end
 

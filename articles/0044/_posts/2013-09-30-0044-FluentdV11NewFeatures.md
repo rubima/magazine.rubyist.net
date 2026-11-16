@@ -4,10 +4,12 @@ title: Fluentd v11 の噂
 short_title: Fluentd v11 の噂
 created_on: 2013-09-30
 tags: 0044 FluentdV11NewFeatures
-post_author: sonots
-profiles:
-  sonots: |
-    株式会社ディー・エヌ・エー所属。インフラアプリケーションエンジニア。Ruby で Fluentd クラスタ管理ツール [Haikanko](https://github.com/sonots/haikanko) やグラフツール [Yohoushi](http://yohoushi.github.io/yohoushi/jp/) などの開発をしている。このたび Fluentd コミッターの一員となりました。
+authors:
+  - name: 瀬尾 直利
+    github: sonots
+    x: sonots
+    profile: |
+      株式会社ディー・エヌ・エー所属。インフラアプリケーションエンジニア。Ruby で Fluentd クラスタ管理ツール [Haikanko](https://github.com/sonots/haikanko) やグラフツール [Yohoushi](http://yohoushi.github.io/yohoushi/jp/) などの開発をしている。このたび Fluentd コミッターの一員となりました。
 ---
 {% include base.html %}
 
