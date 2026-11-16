@@ -65,6 +65,7 @@ plans = targets.map do |p|
   gh_link = links.flat_map { |u| u.scan(%r{github\.com/([A-Za-z0-9-]{1,39})}i).flatten }.map { |i| norm(i) }.reject { |i| NOT_PEOPLE.include?(i) }.uniq
   gh_given = ([m["github"]] + led.map { |l| l["github"] }).compact.map { |i| norm(i) }.uniq
   handles = p["handles"].map { |h| norm(h) }
+  evidence = handles.dup   # 本文に @ 付きで書かれたハンドル（名前そのものではない手がかり）
   # ブログ・プロフィールの URL に入っている ID（d.hatena.ne.jp/<id>・<id>.hatenablog・<id>.tdiary.net・coderwall.com/<id>）も GitHub の候補
   handles |= links.flat_map { |u|
     [u[%r{d\.hatena\.ne\.jp/([A-Za-z0-9_-]{3,})}i, 1], u[%r{//([A-Za-z0-9-]{3,})\.(?:hatenablog|hateblo|hatenadiary|tdiary)\.}i, 1],
@@ -78,6 +79,7 @@ plans = targets.map do |p|
   x = over.("x") == "-" ? [] : over.("x") ? [norm(over.("x"))] : x   # 判定の X があればそれだけ（候補の別アカウントは捨てる）
   gh_given = [over.("github")].compact.map { |i| norm(i) } if over.("github")
   { p: p, x: x, gh_link: over.("github") ? [] : gh_link, gh_given: gh_given, gh_none: over.("github") == "-",
+    evidence: evidence, x_over: over.("x"),
     handles: handles, urls: urls, url_over: over.("url"), merge: m }
 end
 
@@ -96,12 +98,14 @@ result = plans.map do |pl|
   # 1. 判定済み・台帳
   pl[:gh_given].each { |id| (u = cache[id]) && github ||= { id: u["login"], sure: "sure", by: "判定・台帳" } }
   # 2. GitHub の twitter_username が本人の X と一致
+  #    本人の X は本文のリンク・@ 付きのハンドル・判定・台帳から来たものに限る。名前そのもの（babie）から作った候補では
+  #    「同じ綴りを二回見ているだけ」で裏付けにならないので使わない（4 の「たぶん」に回る。2026-11-17 直し）
   (pl[:gh_link] + pl[:handles] + xs).uniq.each do |id|
     u = cache[id] or next
-    next unless u["type"] == "User" && u["twitter_username"] && (xs + pl[:handles]).include?(norm(u["twitter_username"]))
+    next unless u["type"] == "User" && u["twitter_username"] && (xs + pl[:evidence]).include?(norm(u["twitter_username"]))
 
     github ||= { id: u["login"], sure: "sure", by: "GitHub の X 欄が @#{u['twitter_username']}" }
-    xs |= [norm(u["twitter_username"])]
+    xs |= [norm(u["twitter_username"])] unless pl[:x_over]   # 判定で X が決まっていれば足さない（江渡さん）
   end
   # 3. 著者節に github.com/<id> がある（リポジトリの持ち主が本人とは限らないので、一つだけの時に限る）
   if !github && pl[:gh_link].size == 1 && (u = cache[pl[:gh_link].first]) && u["type"] == "User"
@@ -120,6 +124,10 @@ result = plans.map do |pl|
   # 二回目の判定（ID の確認）で OK が出た「たぶん」は確定に上げる
   github = github.merge(sure: "sure", by: "#{github[:by]} → taea 確認済み") if github && github[:sure] == "likely" && pl[:merge]["id_ok"]
   gh_user = github && cache[github[:id].downcase]
+  # 確定した GitHub のプロフィールに本人が書いた X は、本人の X（判定で X が決まっていればそちらが優先）
+  if github && github[:sure] == "sure" && gh_user&.dig("twitter_username") && !pl[:x_over] && !pl[:merge]["x"].to_s.start_with?("-")
+    xs |= [norm(gh_user["twitter_username"])]
+  end
   blog = gh_user&.dig("blog").to_s.strip
   blog = "https://#{blog}" unless blog.empty? || blog.match?(%r{\Ahttps?://})
   ids = (xs + pl[:handles] + [github&.dig(:id), pl[:merge]["key"]]).compact.map(&:downcase).select { |i| i.size >= 3 }.uniq
