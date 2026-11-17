@@ -1,0 +1,26 @@
+{%- comment -%}
+号の目次の記事一枚（Issue #4）。トップの最新記事と同じカード（.card）を、段ごとの大きさで着る。
+include.e に page.volume_toc の一件（post / title / summary / authors_text / no_authors）。
+include.summary: 説明文を出す（小さい段では写真の無い記事にだけ出して、写真の代わりにする）。
+写真の無い記事は写真の枠ごと出さない（新聞の文字だけの記事のように、題と説明文で立つ）。
+難易度は日付の隣に小さな字で（0066 号から廃止なので目立たせない・Issue #36 / #82）。
+改行を出さない（index_toc.md は Markdown の中に置かれる）
+{%- endcomment -%}
+{%- assign e = include.e -%}
+{%- assign p = e.post -%}
+{%- assign e_summary = e.summary | default: p.summary -%}
+{%- assign show_summary = include.summary -%}
+{%- unless p.first_image -%}{%- assign show_summary = true -%}{%- endunless -%}
+<a class="card vol-card{% unless p.first_image %} vol-card-nophoto{% endunless %}" href="{{ base }}{{ p.url }}">
+{%- if p.first_image -%}<div class="card-thumb"><img src="{{ base }}{{ site.baseurl }}/images/{{ p.first_image }}" alt="" loading="lazy"></div>{%- endif -%}
+<p class="card-date"><time datetime="{{ p.published_on }}">{{ p.published_on }}</time>{%- if p.difficulty %} · 難易度：{{ p.difficulty | escape }}{% endif -%}</p>
+<h3 class="card-heading">{{ e.title }}</h3>
+{%- if show_summary and e_summary -%}<p class="card-summary">{{ e_summary | escape }}</p>{%- endif -%}
+{%- comment -%} 著者: 目次原稿に authors が書いてあればその字のまま（顔は記事の著者から添える）、"" なら出さない、無ければ記事の著者（Issue #101） {%- endcomment -%}
+{%- if e.authors_text -%}
+<p class="tile-authors">{%- if p.author_list.size > 0 -%}<span class="chip-stack">{%- for a in p.author_list limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span>{%- endif -%}<span class="chip-name">{{ e.authors_text }}</span></p>
+{%- elsif e.no_authors -%}
+{%- else -%}
+{%- include tile_authors.html authors=p.author_list -%}
+{%- endif -%}
+</a>

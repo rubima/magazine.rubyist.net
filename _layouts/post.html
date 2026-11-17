@@ -5,14 +5,14 @@
   <body>
     {% include renewal_header.html %}
     {% if page.tags contains 'index' %}
-    <main class="wrap-wide volume">
-      <p class="volume-eyebrow">Rubyist Magazine{% if page.wip %} ・ 🚧 編集中{% endif %}</p>
-      <h1 class="volume-title">{{ page.title }}</h1>
-      {% if page.wip %}
-      <div class="wip-banner">🚧 <strong>この号は編集中です。</strong>記事は書き上がりしだい随時公開され、揃ったところで巻頭言とともに正式リリースされます。ダラダラ出るのがるびまです。</div>
-      {% endif %}
-      <div class="post-body">
-        {{ content }}
+    {%- comment -%} 号のページ（Issue #4）: 窓幅いっぱいの頭（題字と号の写真）の下に、目次原稿の本文を 1080px の紙面で流す。
+        目次そのものは本文の中の {% raw %}{% include index_toc.md %}{% endraw %} が組む（本文に目次を書いている古い号はそのまま出る） {%- endcomment %}
+    <main class="volume">
+      {% include volume/hero.html v=page.volume %}
+      <div class="volume-main">
+        <div class="post-body">
+          {{ content }}
+        </div>
       </div>
     </main>
     {% else %}

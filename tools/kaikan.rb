@@ -39,8 +39,6 @@ missing.each do |vol|
     ---
     {% include base.html %}
 
-    この号は現在**編集中**です。記事は書き上がりしだい随時公開されており、記事が揃ったところで巻頭言とともに正式リリースされます。
-
     ## 公開済みの記事
 
     {% include index_toc.md %}

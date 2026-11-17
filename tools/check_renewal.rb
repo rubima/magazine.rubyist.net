@@ -98,19 +98,20 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
   end
 
   site.posts.docs.select { |post| post.data['wip'] }.each do |index|
-    tiles = document.call(index.url).css('a.tile')
+    tiles = document.call(index.url).css('.vol-toc a.vol-card')   # 号の目次のカード（Issue #4）
+    check.call(!tiles.empty?, "#{index.url}: 目次のカードが一枚も無い")   # class が変わって空振りしていないかの番
     by_url = site.posts.docs.to_h { |post| [post.url, post] }
     days = tiles.map do |tile|
       post = by_url.fetch(link_path.call(index.url, tile['href']))
       day = post.data['published_on']
-      check.call(tile.at_css('.tile-date').text == "#{day} 公開", "#{index.url}: 公開日の誤表示（#{post.url}）")
+      check.call(tile.at_css('.card-date time').text == day, "#{index.url}: 公開日の誤表示（#{post.url}）")
       day
     end
     check.call(days == days.sort.reverse, "#{index.url}: 公開日順になっていない")
   end
 
   Dir.glob([File.join(dest, '{articles,series}', '**', '*.html'), File.join(dest, 'backnumbers.html')]).each do |path|
-    Nokogiri::HTML(File.read(path)).css('.tile-img img, .card-thumb img, .bn-photo img').each do |img|
+    Nokogiri::HTML(File.read(path)).css('.card-thumb img, .bn-photo img, .vol-photo img').each do |img|
       asset = URI::DEFAULT_PARSER.unescape(img['src'].split(/[?#]/).first)
       target = File.expand_path(asset, File.dirname(path))
       check.call(target.match?(/\.(jpe?g|png|gif|webp)\z/i) && File.file?(target), "#{path.delete_prefix(dest)}: 画像でない／存在しないサムネイル #{asset}")

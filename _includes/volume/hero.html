@@ -1,0 +1,35 @@
+{%- comment -%}
+号のページの頭（Issue #4）。include.v に page.volume（_plugins/home_data.rb が号 index に配る概要）。
+窓幅いっぱいの帯に、バックナンバー一覧の見開き・トップの最新号と同じ題字（小さな誌名と発行年月 → 大きな号数）を組み、
+その下に号の写真を紙面の端から端まで敷く（最大 5 枚: hero_image → 号内記事の冒頭写真。トップのスライドショーと同じ顔ぶれ）。
+写真は動かさない（号のページは静止・RULES 1）。写真はその記事へ飛ぶ（hero_image は記事に紐づかないので飛ばない）。
+写真の無い号（特集号・古い号に多い）は題字だけの帯。編集中の号（wip）は題字の頭に「編集中」の札を付け、発行年月は出さない
+{%- endcomment -%}
+{%- assign v = include.v -%}
+{%- assign shots = v.slides -%}
+<header class="vol-hero{% if shots.size == 0 %} vol-hero-nophoto{% endif %}">
+  <div class="vol-hero-head">
+    <p class="vol-mast">
+      {%- if v.wip %}<span class="wip-badge">{% include icon_wip.html %}編集中</span>{% endif -%}
+      <span class="vol-mast-name">Rubyist Magazine</span>
+      {%- unless v.wip %}<span class="vol-mast-date">{{ v.date_label }}</span>{% endunless -%}
+    </p>
+    {%- if v.num %}
+    <h1 class="vol-title" aria-label="Rubyist Magazine {{ v.num }} 号">{% include volume_num.html num=v.num %}</h1>
+    {%- else %}
+    <h1 class="vol-title vol-title-special">{{ v.title | remove: 'Rubyist Magazine ' }}</h1>
+    {%- endif %}
+  </div>
+  {%- if shots.size > 0 %}
+  <div class="vol-photos vol-photos-{{ shots.size }}">
+    {%- for s in shots %}
+    {%- assign cap = s.caption | remove: ' より' -%}
+    {%- if s.url %}
+    <a class="vol-photo" href="{{ base }}{{ s.url }}"><img src="{{ base }}{{ site.baseurl }}/images/{{ s.image }}" alt="{{ cap | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async"><span class="vol-photo-cap" aria-hidden="true">{{ cap }}</span></a>
+    {%- else %}
+    <span class="vol-photo"><img src="{{ base }}{{ site.baseurl }}/images/{{ s.image }}" alt="{{ cap | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async">{% if cap and cap != "" %}<span class="vol-photo-cap" aria-hidden="true">{{ cap }}</span>{% endif %}</span>
+    {%- endif %}
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</header>
