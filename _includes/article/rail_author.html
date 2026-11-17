@@ -1,8 +1,9 @@
-{%- comment -%} 記事の書き手（サイドバー / 狭幅の枠で共用）。page.author_list は _plugins/home_data.rb 由来 {%- endcomment -%}
+{%- comment -%} 記事の書き手（サイドバー / 狭幅の枠で共用）。page.author_list / credit_list（聞き手・訳・編集。札を付けて続ける）は _plugins/home_data.rb 由来 {%- endcomment -%}
 <div class="rail-author">
   <p class="rail-author-label">書いた人</p>
-  {%- for a in page.author_list %}
-  <div class="who">{% include author_face.html a=a %}<span class="who-name">{% include author_byline.html a=a %}</span></div>
+  {%- assign byline = page.author_list | concat: page.credit_list -%}
+  {%- for a in byline %}
+  <div class="who">{% include author_face.html a=a %}<span class="who-name">{% if a.role %}<span class="sign-role">{{ a.role }}</span>{% endif %}{% include author_byline.html a=a %}</span></div>
   {%- if a.bio %}<p class="who-bio">{{ a.bio }}</p>{% endif %}
   {%- endfor %}
   {%- if page.guest_list.size > 0 %}

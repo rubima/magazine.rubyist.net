@@ -62,7 +62,7 @@ module Rubima
     end
 
     def from_profiles(post)
-      people = Array(post.data["author_list"]) + Array(post.data["guest_list"])
+      people = Array(post.data["author_list"]) + Array(post.data["credit_list"]) + Array(post.data["guest_list"])
       return unless people.any? { |a| a["profile"] && !a["profile"].to_s.strip.empty? }
 
       md = post.site.find_converter_instance(Jekyll::Converters::Markdown)
@@ -94,7 +94,7 @@ module Rubima
 
     # 顔が出る人は、紹介文の頭の本人の画像を外す（著者枠の顔と二重になる）
     def drop_leading_face(post)
-      (Array(post.data["author_list"]) + Array(post.data["guest_list"])).each do |a|
+      (Array(post.data["author_list"]) + Array(post.data["credit_list"]) + Array(post.data["guest_list"])).each do |a|
         next unless a["note"] && (a["icon"] || a["github"])
 
         a["note"] = a["note"].sub(%r{\A(\s*<p>)\s*<img\b[^>]*>\s*(?:<br\s*/?>\s*)?}, '\1')
@@ -105,7 +105,7 @@ module Rubima
     def append_profiles_to_feed(post)
       return unless post.data["profiles_used"]
 
-      people = (Array(post.data["author_list"]) + Array(post.data["guest_list"])).select { |a| a["note"] }
+      people = (Array(post.data["author_list"]) + Array(post.data["credit_list"]) + Array(post.data["guest_list"])).select { |a| a["note"] }
       return if people.empty?
 
       post.data["article_content"] ||= post.content.to_s

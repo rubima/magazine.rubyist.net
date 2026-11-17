@@ -89,19 +89,21 @@
         </article>
 
         <div class="article-chrome article-col article-end">
-          {%- if page.author_list.size > 0 or page.guest_list.size > 0 or page.afterword or page.author_note %}
+          {%- comment -%} 書いた人の並びに、聞き手・訳・編集（authors: の role 付き）を札を付けて続ける（2026-11-17 taea 判） {%- endcomment %}
+          {%- assign byline = page.author_list | concat: page.credit_list -%}
+          {%- if byline.size > 0 or page.guest_list.size > 0 or page.afterword or page.author_note %}
           <div class="end-box">
             {%- for anchor in page.author_note_anchors %}<span id="{{ anchor | escape }}"></span>{% endfor %}
-            {%- if page.author_list.size > 0 or page.author_note %}
+            {%- if byline.size > 0 or page.author_note %}
             <p class="author-note-title">{{ page.author_note_title | default: '著者について' }}</p>
             {%- endif %}
-            {%- for a in page.author_list %}
+            {%- for a in byline %}
             <div class="author-entry">
               {%- for anchor in a.note_anchors %}<span id="{{ anchor | escape }}"></span>{% endfor %}
               <div class="article-sign">
                 {% include author_face.html a=a %}
                 <div>
-                  <p class="sign-name"><span>{{ a.display }}</span>{% include author_links.html a=a %}</p>
+                  <p class="sign-name"><span>{% if a.role %}<span class="sign-role">{{ a.role }}</span>{% endif %}{{ a.display }}</span>{% include author_links.html a=a %}</p>
                   {%- if a.bio and a.note == nil and page.author_note == nil %}<p class="sign-bio">{{ a.bio }}</p>{% endif %}
                 </div>
               </div>
@@ -126,11 +128,6 @@
             {%- endfor %}
             {%- endif %}
             {%- comment -%} 聞き手・訳・編集など役割つきの人は名前の札だけ（authors: の role:） {%- endcomment %}
-            {%- if page.credit_list.size > 0 %}
-            <p class="credit-line">
-              {%- for c in page.credit_list %}<span class="credit">{{ c.role }} {{ c.display }}</span>{% endfor %}
-            </p>
-            {%- endif %}
             {%- comment -%} 人に割り振れなかった残り（Special Thanx 等。照合できない節は丸ごと） {%- endcomment %}
             {%- if page.author_note %}
             <div class="article-body author-note-shared">{{ page.author_note }}</div>
