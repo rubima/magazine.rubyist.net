@@ -5,9 +5,8 @@
 #
 # 判定は束（verdict の names）に当たる行へ入る。当たる行が無ければ行を足す。
 #   verdict ok    → sure: ok（人の目で確かめた）
-#   verdict split → sure: split（混ざっている。memo に誰が別人か。割る作業は手で names を直す）
-#   verdict ask   → ask: true
-#   memo に「一応確認」「知らない人」「聞く」がある → ask: true（ねこさんに聞くリストへ）
+#   verdict split → sure: split（混ざっている。誰が別人かは名寄せ帳のメモを見て、手で names を直す）
+#   verdict ask   → 何もしない（聞く・聞かないは作業中の覚え書き。people_merges.yml には残さない）
 #   memo の x.com / github.com / その他の URL → x / github / url（台帳の候補）
 # 行の並びと書式（一行一組のフロー形式）はこの道具が揃える。手で直した行もそのまま読み直す。
 
@@ -46,9 +45,7 @@ verdicts.each do |v|
     row["id_ok"] = true if ID_ROUND
   when "wrongid" then row["sure"] = "ok"; row["id_ok"] = true   # 正しい ID はメモから x / github / url に入る
   when "split" then row["sure"] = "split"
-  when "ask" then row["ask"] = true
   end
-  row["ask"] = true if v["memo"].to_s.match?(/一応確認|知らない人|知らん人|聞く/)
   row["key"] = v["key"] unless v["key"].to_s.empty?
   x = ids_in(v["memo"], /(?:x|twitter)\.com/)
   gh = ids_in(v["memo"], /github\.com/)
@@ -58,13 +55,13 @@ verdicts.each do |v|
   row["url"] = other.first if other.any?
   row["github"] = v["github"] unless v["github"].to_s.empty?   # 三回目: taea が知っている人の GitHub ID
   (row["id_ok"] = true; row["sure"] = "ok") unless v["github"].to_s.empty?   # taea が GitHub を書いた = 束も ID も確かめた
-  row["memo"] = v["memo"] unless v["memo"].to_s.empty?
+  # メモそのものは書き戻さない（ID を拾うだけ。作業中の覚え書きは名寄せ帳の db に残る。2026-11-17 taea 判）
 end
 
 # 名前の無い同じキーの行が重なっていたら一つにまとめる
 rows = rows.group_by { |r| Array(r["names"]).empty? ? "key:#{r['key'].to_s.downcase}" : r.object_id }.values.map { |rs| rs.reduce { |a, b| a.merge(b) } }
 
-ORDER = %w[names key sure skip only_in expands ask id_ok unsure fullname x github url why memo].freeze   # unsure: 確証は無いが紐づけておく（taea 判）
+ORDER = %w[names key sure skip only_in expands id_ok fullname x github url why].freeze
 def flow(v)
   case v
   when Array then "[" + v.map { |x| flow(x) }.join(", ") + "]"
