@@ -117,6 +117,14 @@ def profiles_from(body, author_keys, names_of)
     end
     return nil unless assigned.keys.sort == author_keys.sort
   end
+  # 「名前\n: 紹介」（定義リスト）の名前を塊の頭に取ったので、残った説明の頭の「: 」を外す（続く「: 」の行も同じ説明の続き）
+  assigned.transform_values! do |t|
+    next t unless t.start_with?(":")
+
+    ls = t.lines
+    run = ls.take_while { |l| l.start_with?(":") }.size
+    ls.each_with_index.map { |l, i| i < run ? l.sub(/\A:\s*/, "") : l }.join
+  end
   return nil if assigned.values.any?(&:empty?)
 
   # 本文から節を外す。後ろに罫線が来るなら空行を一つ残す（段落の直下の ---- は見出しになる・#108）
