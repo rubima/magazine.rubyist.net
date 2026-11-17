@@ -6,9 +6,11 @@
 #   author_note_anchors / author_list[n]["note_anchors"] … 移設した見出しの元の id
 #   author_list[n]["note"] … その人の紹介文。節の人名見出しを台帳と照合して、著者ごとに割り振る
 #   author_note       … 誰にも割り振れなかった残り（「Special Thanx」等。照合できない節は丸ごと）
-#   author_note_title … 定型でない見出し（「筆者について というか 猫について」等）。定型なら nil
 #
 # 長すぎる節はエッセイに近いので本文に残す。Hotlinks の「プロフィール」はゲストの紹介なので対象外。
+#
+# frontmatter の authors: / guests: の profile:（その記事の時点の紹介文）があれば、それを note にする（Issue #101）。
+# 本文に残った「著者について」節は、profile の無い人の分だけ今までどおり切り出す。
 
 require 'cgi'
 
@@ -58,7 +60,60 @@ module Rubima
       stop && stop < finish ? stop : finish
     end
 
+    def from_profiles(post)
+      people = Array(post.data["author_list"]) + Array(post.data["credit_list"]) + Array(post.data["guest_list"])
+      return unless people.any? { |a| a["profile"] && !a["profile"].to_s.strip.empty? }
+
+      md = post.site.find_converter_instance(Jekyll::Converters::Markdown)
+      people.each do |a|
+        text = a["profile"]
+        next if text.nil? || text.to_s.strip.empty?
+
+        # 本文と同じ書き方（{{base}} の画像・{% post_url %} 等）が使えるよう、Liquid を通してから Markdown にする
+        text = render_liquid(post, text.to_s) if text.to_s.match?(/\{\{|\{%/)
+        # 「[a](…) | [b](…)」の縦棒を kramdown が表の区切りに読むので、表示する時だけ文字にする（紹介文そのものは変えない）
+        text = text.to_s.lines.map { |l| l.start_with?("|") ? l : l.gsub(/(?<!\\)\|/, "\\|") }.join
+        a["note"] = md.convert(text).strip
+      end
+      post.data["profiles_used"] = true
+    end
+
+    # 紹介文の Liquid を記事と同じ変数で読む。base は _includes/base.html と同じ数え方（記事の URL の深さぶんの ../）
+    def render_liquid(post, text)
+      depth = post.url.split("/").size - 1
+      depth += 1 if post.url.end_with?("/") && post.url != "/"
+      base = depth <= 1 ? "." : Array.new(depth - 1, "..").join("/")
+      payload = post.site.site_payload.merge("page" => post.to_liquid, "base" => base)
+      info = { registers: { site: post.site, page: payload["page"] }, strict_filters: false, strict_variables: false }
+      post.site.liquid_renderer.file("#{post.path}#profile").parse(text).render!(payload, info)
+    rescue StandardError => e
+      Jekyll.logger.warn "AuthorNote:", "profile の Liquid を読めません（#{post.relative_path}）: #{e.message}"
+      text
+    end
+
+    # 顔が出る人は、紹介文の頭の本人の画像を外す（著者枠の顔と二重になる）
+    def drop_leading_face(post)
+      (Array(post.data["author_list"]) + Array(post.data["credit_list"]) + Array(post.data["guest_list"])).each do |a|
+        next unless a["note"] && (a["icon"] || a["github"])
+
+        a["note"] = a["note"].sub(%r{\A(\s*<p>)\s*<img\b[^>]*>\s*(?:<br\s*/?>\s*)?}, '\1')
+      end
+    end
+
+    # profiles に移した紹介文は本文に無いので、RSS（post.content）の末尾に足し直す。記事ページは article_content を出す
+    def append_profiles_to_feed(post)
+      return unless post.data["profiles_used"]
+
+      people = (Array(post.data["author_list"]) + Array(post.data["credit_list"]) + Array(post.data["guest_list"])).select { |a| a["note"] }
+      return if people.empty?
+
+      post.data["article_content"] ||= post.content.to_s
+      post.content = post.content.to_s + "\n<h2>書いた人</h2>\n" +
+                     people.map { |a| "<p><strong>#{CGI.escapeHTML(a['display'].to_s)}</strong></p>\n#{a['note']}" }.join("\n")
+    end
+
     def extract(post)
+      from_profiles(post)
       return if (Array(post.data["tags"]) & SKIP_TAGS).any?
 
       html = post.content.to_s
@@ -70,9 +125,8 @@ module Rubima
       end
       found.reverse_each { |from, to, _, _| html = html[0...from] + html[to..] }
       post.data["article_content"] = html
-      post.data["author_note"] = assign(Array(post.data["author_list"]), found.map(&:last).join("\n"))
-      title = found.first[2]
-      post.data["author_note_title"] = PLAIN_TITLES.include?(title) ? nil : title
+      # profiles で紹介が決まった人には割り振らない
+      post.data["author_note"] = assign(Array(post.data["author_list"]).reject { |a| a["note"] }, found.map(&:last).join("\n"))
     end
 
     # 紹介文を著者ごとに割り振り、割り振れなかった残りの HTML を返す。
@@ -131,4 +185,6 @@ end
 
 Jekyll::Hooks.register :posts, :post_convert do |post|
   Rubima::AuthorNote.extract(post)
+  Rubima::AuthorNote.drop_leading_face(post)
+  Rubima::AuthorNote.append_profiles_to_feed(post)
 end

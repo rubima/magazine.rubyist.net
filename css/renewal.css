@@ -475,7 +475,12 @@
   }
   .tile-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; }
   .tile-title { font-size: 15.5px; font-weight: 700; line-height: 1.55; margin: 0; }
-  .tile-authors { color: var(--color-text-sub); font-size: 12.5px; margin: 0; }
+  .tile-authors { color: var(--color-text-sub); font-size: 12.5px; margin: 0; display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .tile-authors img,
+  .tile-authors .noface { width: 22px; height: 22px; border-radius: 50%; }
+  .tile-authors img { background: var(--color-bg-soft); }
+  .tile-authors .noface { font-size: 10.5px; }
+  .tile-authors .chip-name { white-space: normal; }
   .tile-comment {
     color: var(--color-text-sub);
     font-size: 13px;
@@ -619,7 +624,7 @@
   /* 記事の頭の h2 は冒頭写真（無ければメタ下の罫線）の直後なので、区切りの罫線と上 padding は要らない */
   .article-body > h2:first-child { border-top: none; padding-top: 0; }
   /* 冒頭写真が無い記事は、メタ下の罫線から本文の頭までを詰める（写真がある時は h2 の上マージンのまま） */
-  .article-shell:not(:has(.article-hero-img.has-img)) .article-body > :first-child { margin-top: 64px; }
+  .article-shell:not(:has(.article-hero-img.has-img)) .article-body:not(.author-note, .author-note-shared) > :first-child { margin-top: 64px; }   /* 文末の著者紹介（同じ .article-body）には効かせない */
   .article-body h3 {
     margin: 62px 0 22px;   /* 行間 1.6 → 1.4 で削れたハーフレディング（約 2px）を足し戻し */
     font-family: var(--font-sans);
@@ -750,6 +755,18 @@
   .author-note-title { margin: 0 0 18px; font-size: 11px; letter-spacing: 0.2em; color: var(--color-accent); }
   /* 著者ごとの塊。連名は人の間に罫線を引く */
   .author-entry + .author-entry, .author-note-shared { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+  /* 書いた人の後に続く「登場する人」の見出し（Issue #80 / #101）。書いた人の塊と罫線で分ける */
+  .author-entry + .author-note-title { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+  /* 聞き手・訳・編集は名前の札だけ */
+  /* 聞き手・訳・編集の札（著者枠と柱の「書いた人」の名前の後ろ。名前の頭を揃える） */
+  .sign-role { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--color-border); border-radius: 4px;
+    font-size: 11px; font-weight: 400; line-height: 1.6; color: var(--color-text-sub); vertical-align: 0.15em; white-space: nowrap; }
+  /* 著者枠の名前の横の X / GitHub / HP（媒体ごとに ID を出す。Issue #78 / #101） */
+  .sign-name { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; row-gap: 2px; }
+  .sign-links { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; font-weight: 400; }
+  .sign-links a { display: inline-flex; align-items: center; gap: 5px; color: var(--color-text-sub); }
+  .sign-links a:hover { color: var(--color-accent); }
+  .sign-links svg { width: 13px; height: 13px; flex-shrink: 0; fill: currentColor; }
   .article-sign + .author-note { margin-top: 0; }
   .article-body:is(.author-note, .author-note-shared) { max-width: none; padding-right: 0; padding-left: 0; font-size: 15px; line-height: 1.9; }
   .article-body.author-note { padding-left: 70px; }
@@ -759,6 +776,8 @@
   .article-body:is(.author-note, .author-note-shared) > :last-child { margin-bottom: 0; }
   .article-body:is(.author-note, .author-note-shared) dt { margin: 0; font-size: inherit; }
   .article-body:is(.author-note, .author-note-shared) img { max-width: 160px; margin: 8px 0; }
+  /* 紹介文のリンクは本文と同じ差し色（著者枠は .article-chrome のリセットの内側で、リンクの色が地の文に戻っていた） */
+  .article-body:is(.author-note, .author-note-shared) a:not(.footnote) { color: var(--color-accent); }
   /* 照合できなかった節は人名が h3 / h4 のまま並ぶ */
   .article-body:is(.author-note, .author-note-shared) :is(h2, h3, h4) { margin: 18px 0 4px; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.6; }
   .article-body:is(.author-note, .author-note-shared) :is(h2, h3, h4):first-child { margin-top: 0; }
@@ -1156,7 +1175,7 @@
   .chip-stack { display: inline-flex; flex-shrink: 0; }
   .chip-stack .noface,
   .chip-stack img { box-shadow: 0 0 0 2px var(--color-bg); }
-  .chip-stack :nth-child(2) { margin-left: -7px; }
+  .chip-stack > * + * { margin-left: -7px; }
 
   /* ---------- 二大連載 index ---------- */
   .index-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 200px; }
@@ -1597,10 +1616,10 @@
     .footer-org img { height: 28px; }
   }
 
-  /* ---------- _includes/author_byline.html（文末の署名・柱の「書いた人」） ---------- */
+  /* ---------- _includes/author_byline.html（柱の「書いた人」。名前の下に GitHub のマークと ID） ---------- */
   .byline-link:hover { color: var(--color-accent); }
-  .byline-handle { margin-left: 4px; font-weight: 400; color: var(--color-text-sub); }
-  .byline-handle.byline-stacked { display: block; margin-left: 0; }
+  .byline-handle { display: flex; align-items: center; gap: 5px; width: fit-content; font-size: 13px; font-weight: 400; color: var(--color-text-sub); }
+  .byline-handle svg { width: 13px; height: 13px; flex-shrink: 0; fill: currentColor; }
 
   /* ---------- _layouts/post.html: 号モード ---------- */
   .volume-title { margin-top: 0; margin-bottom: 10px; font-size: 28px; line-height: 1.5; }
@@ -1668,6 +1687,13 @@
 
   /* ---------- _includes/article/rail_author.html ---------- */
   .rail-author-label { margin-bottom: 8px; font-size: 10.5px; letter-spacing: 0.1em; color: var(--color-text-sub); }
+  .who + .rail-author-label, .who-bio + .rail-author-label { margin-top: 18px; }   /* 書いた人の後の「登場する人」 */
+  /* 登場する人（顔を重ねて一列 + 名前一行。文末の枠へ飛ぶ） */
+  .rail-guests { display: flex; flex-direction: column; gap: 6px; color: var(--color-text); }
+  .rail-guests:hover .rail-guests-names { color: var(--color-accent); }
+  .rail-guests img, .rail-guests .noface { width: 28px; height: 28px; border-radius: 50%; background: var(--color-bg-soft); }
+  .rail-guests .noface { font-size: 12px; background: var(--color-tint); }
+  .rail-guests-names { font-size: 13px; font-weight: 700; line-height: 1.6; transition: color 0.15s ease; }
   .who-name { font-size: 13px; font-weight: 700; }
   .who-bio { margin-bottom: 10px; font-size: 12px; line-height: 1.8; color: var(--color-text-sub); }
   .who-bio:last-child { margin-bottom: 0; }

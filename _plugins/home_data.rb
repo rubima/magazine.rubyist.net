@@ -5,7 +5,21 @@
 #   published_on … 公開日 "YYYY-MM-DD"（_plugins/published_on.rb が決める。0067 号から git のマージ日、それより前は created_on）
 #   first_image  … 本文冒頭の画像（/images/ からの相対パス。実在確認済み。無ければ nil）
 #   volume_num   … 所属号 "0065"（articles/NNNN/ 配下の記事だけ）
+#   volume_url   … その号の目次の URL（記事の頭の「NNNN 号」のリンク先）
 #   author_list  … post_author をカンマで割って authors.yml と突き合わせた配列（name / fullname / display / handle / profile_url / initial / icon / github / x / bio）
+#   credit_list / guest_list … 役割つきの人（聞き手・訳・編集）と登場する人。author_list と同じ形（Issue #80 / #101）
+#
+# 著者は記事の frontmatter の authors:（と guests:）に持つ（Issue #101 で台帳をやめた）:
+#   authors:
+#     - name: 瀬尾 直利          # この記事での名乗り（必須）
+#       github: sonots           # あれば GitHub の顔とリンク（任意。顔は GitHub だけ）
+#       x: sonots                # 任意（リンクだけ）
+#       url: https://…           # 任意（HP・ブログ）
+#       profile: |               # この記事の時点の紹介（任意。_plugins/author_note.rb が著者枠に出す）
+#         …
+#       role: 聞き手             # 任意。書いた人でない役割（聞き手・訳・編集）。書けば名前の札だけ出す
+#   guests:                      # Hotlinks などの登場する人（同じ形）
+# authors: が無い記事（まだ移していない号・本家の書き方）は、従来どおり post_author を _data/authors.yml で引く
 #                   icon は yml の icon: か、tools/fetch_avatars.rb が images/authors/ に焼いた顔の実在で決まる
 #
 # site.data.home に足すもの:
@@ -51,6 +65,9 @@ module Rubima
       indexes = posts.select { |p| tags_of(p).include?("index") }
                      .sort_by { |idx| idx.date }.reverse   # 号の順は号 index の日付（記事の公開日順とは別）
       volumes = indexes.map { |idx| build_volume(idx, by_dir) }
+      # 記事の頭の「NNNN 号」が指す号の目次。URL は号で違う（0063 号までは NNNN-index.html、0064 号からは index.html）ので決め打ちしない
+      index_url = indexes.to_h { |idx| [idx.relative_path[VOLUME_DIR_RE, 1], idx.url] }
+      site.posts.docs.each { |p| p.data["volume_url"] = index_url[p.relative_path[VOLUME_DIR_RE, 1]] }
 
       published = volumes.reject { |v| v["wip"] }
       articles = posts.reject { |p| (tags_of(p) & BOILERPLATE_TAGS).any? }
@@ -95,7 +112,41 @@ module Rubima
           Jekyll.logger.warn "Tags:", "号数タグ \"#{dir}\" がありません（#{post.relative_path}）。tags: \"#{dir} 種別\" のように \" で囲んでください"
         end
       end
-      post.data["author_list"] = author_list(post.data["post_author"], post)
+      if post.data["authors"].is_a?(Array)
+        people = post.data["authors"].select { |x| x.is_a?(Hash) }.map { |x| person(x, post) }.compact
+        post.data["author_list"] = people.reject { |p| p["role"] }
+        post.data["credit_list"] = people.select { |p| p["role"] }
+      else
+        post.data["author_list"] = author_list(post.data["post_author"], post)
+        post.data["credit_list"] = []
+      end
+      post.data["guest_list"] = Array(post.data["guests"]).select { |x| x.is_a?(Hash) }.map { |x| person(x, post) }.compact
+    end
+
+    # frontmatter の authors: / guests: の一人ぶん → author_list の要素と同じ形
+    def person(x, post)
+      name = x["name"].to_s.tr("　", " ").strip
+      if name.empty?
+        Jekyll.logger.warn "Authors:", "authors: に name の無い人がいます（#{post.relative_path}）"
+        return nil
+      end
+      github = x["github"].to_s.strip
+      github = nil if github.empty?
+      xid = x["x"].to_s.strip.sub(/\A@/, "")
+      xid = nil if xid.empty?
+      {
+        "key" => github || xid || name,
+        "name" => name,
+        "display" => name,
+        "handle" => github || xid,
+        "profile_url" => github ? "https://github.com/#{github}" : (xid && "https://x.com/#{xid}"),
+        "initial" => name[0],
+        "icon" => local_face(github),       # 焼いてあれば images/authors/<github>.webp、無ければ GitHub 直リンク → 頭文字の丸
+        "github" => github,
+        "x" => xid,
+        "profile" => x["profile"],
+        "role" => x["role"].to_s.strip.then { |r| r.empty? ? nil : r },
+      }
     end
 
     # 保険（published_on.rb が先に決めているので普段は通らない）
@@ -137,10 +188,11 @@ module Rubima
           "handle" => info["github"] || info["x"],
           "profile_url" => profile_url(info),
           "initial" => (fullname || name)[0],
-          "icon" => info["icon"] || local_face(info["github"]) || local_face("x-#{info["x"]}", info["x"]),
+          "icon" => info["icon"] || local_face(info["github"]),   # 顔は GitHub だけ（X の顔はやめた・Issue #101）
           "github" => info["github"],
           "x" => info["x"],
           "bio" => info["bio"],
+          "url" => info["url"],               # HP・ブログ（個人のサイト。Issue #101）
         }
       end
     end

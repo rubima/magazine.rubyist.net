@@ -116,6 +116,15 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
       check.call(target.match?(/\.(jpe?g|png|gif|webp)\z/i) && File.file?(target), "#{path.delete_prefix(dest)}: 画像でない／存在しないサムネイル #{asset}")
     end
   end
+
+  # 記事の頭の肩書き「NNNN 号 | シリーズ」のリンク先が実在する（号の目次の URL は号で違う: NNNN-index.html / index.html）
+  Dir.glob(File.join(dest, 'articles', '**', '*.html')).each do |path|
+    Nokogiri::HTML(File.read(path)).css('.article-kicker a').each do |a|
+      target = File.expand_path(URI::DEFAULT_PARSER.unescape(a['href'].split(/[?#]/).first), File.dirname(path))
+      target = File.join(target, 'index.html') if a['href'].end_with?('/')
+      check.call(File.file?(target), "#{path.delete_prefix(dest)}: 肩書きのリンク先が無い #{a['href']}")
+    end
+  end
 end
 
 # 実リポジトリには原稿を追加せず、複数号の検出・生成・再実行と PR の枝名を検証する

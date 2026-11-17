@@ -30,11 +30,12 @@
         （左右の余白はサイトヘッダと同じ 48px / 狭幅 24px）。折り返す時は text-wrap: balance で行の長さを揃える {%- endcomment %}
     <header class="article-chrome article-head">
       <div>
-        {%- comment -%} 肩書き「号 | シリーズ」（Issue #93）。号はその号の目次（articles/NNNN/index.html）へ、シリーズはシリーズページへ。
+        {%- comment -%} 肩書き「号 | シリーズ」（Issue #93）。号はその号の目次（page.volume_url。号で URL が違う）へ、シリーズはシリーズページへ。
             号の数字だけ太字にして差し色の中のアクセントに。区切りの縦罫は下のメタと同じ .meta-row {%- endcomment %}
         {%- if my_series or page.volume_num %}
         <p class="meta-row article-kicker">
-          {%- if page.volume_num %}<a href="{{ base }}{{ site.baseurl }}/articles/{{ page.volume_num }}/index.html"><span class="kicker-num">{{ page.volume_num }}</span> 号</a>{% endif -%}
+          {%- if page.volume_num and page.volume_url %}<a href="{{ base }}{{ site.baseurl }}{{ page.volume_url }}"><span class="kicker-num">{{ page.volume_num }}</span> 号</a>
+          {%- elsif page.volume_num %}<span><span class="kicker-num">{{ page.volume_num }}</span> 号</span>{% endif -%}
           {%- if my_series %}<a href="{{ base }}{{ site.baseurl }}/series/{{ my_series.tag }}/">{{ my_series.title }}</a>{% endif -%}
         </p>
         {%- endif %}
@@ -89,19 +90,21 @@
         </article>
 
         <div class="article-chrome article-col article-end">
-          {%- if page.author_list.size > 0 or page.afterword or page.author_note %}
+          {%- comment -%} 書いた人の並びに、聞き手・訳・編集（authors: の role 付き）を札を付けて続ける。見出しは柱と揃えて「書いた人」（記事の元の「筆者紹介」等は継がない。2026-11-17 taea 判） {%- endcomment %}
+          {%- assign byline = page.author_list | concat: page.credit_list -%}
+          {%- if byline.size > 0 or page.guest_list.size > 0 or page.afterword or page.author_note %}
           <div class="end-box">
             {%- for anchor in page.author_note_anchors %}<span id="{{ anchor | escape }}"></span>{% endfor %}
-            {%- if page.author_list.size > 0 or page.author_note %}
-            <p class="author-note-title">{{ page.author_note_title | default: '著者について' }}</p>
+            {%- if byline.size > 0 or page.author_note %}
+            <p class="author-note-title">書いた人</p>
             {%- endif %}
-            {%- for a in page.author_list %}
+            {%- for a in byline %}
             <div class="author-entry">
               {%- for anchor in a.note_anchors %}<span id="{{ anchor | escape }}"></span>{% endfor %}
               <div class="article-sign">
                 {% include author_face.html a=a %}
                 <div>
-                  <p class="sign-name">{% include author_byline.html a=a %}</p>
+                  <p class="sign-name"><span>{{ a.display }}{% if a.role %}<span class="sign-role">{{ a.role }}</span>{% endif %}</span>{% include author_links.html a=a %}</p>
                   {%- if a.bio and a.note == nil and page.author_note == nil %}<p class="sign-bio">{{ a.bio }}</p>{% endif %}
                 </div>
               </div>
@@ -109,6 +112,22 @@
               {%- if a.note %}<div class="article-body author-note">{{ a.note }}</div>{% endif %}
             </div>
             {%- endfor %}
+            {%- comment -%} 登場する人（Hotlinks のインタビューの相手など。Issue #80 / #101）。紹介文は frontmatter の profiles か台帳の bio {%- endcomment %}
+            {%- if page.guest_list.size > 0 %}
+            <p class="author-note-title" id="guests">登場する人</p>
+            {%- for a in page.guest_list %}
+            <div class="author-entry">
+              <div class="article-sign">
+                {% include author_face.html a=a %}
+                <div>
+                  <p class="sign-name"><span>{{ a.display }}</span>{% include author_links.html a=a %}</p>
+                  {%- if a.bio and a.note == nil %}<p class="sign-bio">{{ a.bio }}</p>{% endif %}
+                </div>
+              </div>
+              {%- if a.note %}<div class="article-body author-note">{{ a.note }}</div>{% endif %}
+            </div>
+            {%- endfor %}
+            {%- endif %}
             {%- comment -%} 人に割り振れなかった残り（Special Thanx 等。照合できない節は丸ごと） {%- endcomment %}
             {%- if page.author_note %}
             <div class="article-body author-note-shared">{{ page.author_note }}</div>

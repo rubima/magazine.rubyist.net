@@ -4,6 +4,12 @@ title: Rubyist Magazine 九周年
 short_title: Rubyist Magazine 九周年
 created_on: 2013-09-30
 tags: 0044 EditorComment
+authors:
+  - name: 郡司啓
+    github: gunjisatoshi
+    x: gunjisatoshi
+    profile: |
+      ふつうの Rubyist Magazine 編集者。今年は編集ばかりしていてあまり記事を投稿できなかったので、次の 1 年はもっと記事を投稿できるように頑張ります。
 ---
 {% include base.html %}
 
@@ -178,11 +184,4 @@ tags: 0044 EditorComment
 るびまは 9 周年を迎えました。ありがたいことです。あと 1 年で 10 年となります。なかなか上手くいかないこともありますが、今後とも続けていけるといいですね。
 
 というわけで、こんなるびまに、記事書いてみませんか？　もしくは、編集者になって、記事を編集してみませんか？
-
-## 著者について
-
-### 郡司啓 ([@gunjisatoshi](https://twitter.com/gunjisatoshi))
-
-ふつうの Rubyist Magazine 編集者。今年は編集ばかりしていてあまり記事を投稿できなかったので、次の 1 年はもっと記事を投稿できるように頑張ります。
-
 

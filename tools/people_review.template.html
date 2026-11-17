@@ -1,0 +1,355 @@
+<title>るびま 人の名寄せ帳</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 名寄せ帳: 左に絞り込みの帯、右に人の札を縦に積む。一枚の札 = 機械が「たぶん同じ人」と束ねた一人。
+   るびまリニューアルの紙（生成り・墨・Ruby 赤）をそのまま借りる */
+:root {
+  --paper: #faf9f5;
+  --paper-deep: #f1efe7;
+  --ink: #1f1e1b;
+  --ink-sub: #726e64;
+  --rule: #e4e1d6;
+  --ruby: #ae1a2f;
+  --ruby-soft: #f8e9ec;
+  --ok: #1e7e34;     --ok-soft: #e6f4ea;
+  --warn: #9a6b00;   --warn-soft: #fdf3d7;
+  --ask: #5e35b1;    --ask-soft: #ede7f6;
+  --font-display: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-body: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1c1a17; --paper-deep: #26231f; --ink: #ece8df; --ink-sub: #a39d90; --rule: #3a362f;
+    --ruby: #f08a9b; --ruby-soft: #3b2328;
+    --ok: #7fd69a; --ok-soft: #1f3326; --warn: #e6c068; --warn-soft: #3a3020; --ask: #c3a8f5; --ask-soft: #2e2740;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #1c1a17; --paper-deep: #26231f; --ink: #ece8df; --ink-sub: #a39d90; --rule: #3a362f;
+  --ruby: #f08a9b; --ruby-soft: #3b2328;
+  --ok: #7fd69a; --ok-soft: #1f3326; --warn: #e6c068; --warn-soft: #3a3020; --ask: #c3a8f5; --ask-soft: #2e2740;
+  color-scheme: dark;
+}
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.6; }
+a { color: var(--ruby); }
+.page { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 64px; }
+header.top { display: grid; gap: 8px; margin-bottom: 24px; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: 30px; margin: 0; letter-spacing: 0; font-feature-settings: "palt"; text-wrap: balance; }
+.lead { color: var(--ink-sub); margin: 0; max-width: 62ch; }
+.progress { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-variant-numeric: tabular-nums; }
+.bar { flex: 1 1 240px; height: 8px; background: var(--paper-deep); border-radius: 4px; overflow: hidden; display: flex; }
+.bar span { display: block; height: 100%; }
+.bar .b-ok { background: var(--ok); } .bar .b-split { background: var(--warn); } .bar .b-ask { background: var(--ask); }
+.counts { color: var(--ink-sub); font-size: 13px; }
+.status { font-size: 13px; color: var(--ink-sub); }
+.status.err { color: var(--ruby); }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; }
+nav.filters { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: grid; gap: 16px; }
+.fgroup { display: grid; gap: 4px; }
+.fgroup h2 { font-size: 12px; letter-spacing: 0.08em; color: var(--ink-sub); margin: 0 0 4px; font-weight: 600; }
+.fbtn { all: unset; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; padding: 4px 8px; border-radius: 6px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.fbtn:hover { background: var(--paper-deep); }
+.fbtn[aria-pressed="true"] { background: var(--ruby-soft); color: var(--ruby); font-weight: 600; }
+.fbtn:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--ruby); outline-offset: 2px; }
+.fbtn .n { color: var(--ink-sub); }
+#q { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; }
+
+.list { display: grid; gap: 16px; }
+.card { border-top: 1px solid var(--rule); padding-top: 16px; display: grid; gap: 10px; }
+.card.v-ok { --stripe: var(--ok); } .card.v-split { --stripe: var(--warn); } .card.v-ask { --stripe: var(--ask); }
+.card[class*="v-"] .names::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--stripe); margin-right: 8px; vertical-align: middle; }
+.head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+.names { font-family: var(--font-display); font-size: 21px; font-weight: 600; letter-spacing: 0; font-feature-settings: "palt"; margin: 0; }
+.names .alt { color: var(--ink-sub); font-size: 16px; }
+.names .cnt { font-family: var(--font-body); font-size: 12px; color: var(--ink-sub); margin-left: 2px; font-weight: 400; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--ink-sub); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--paper-deep); font-size: 12px; color: var(--ink); white-space: nowrap; }
+.chip.conf { background: var(--ruby-soft); color: var(--ruby); }
+.chip.ledger { background: var(--ok-soft); color: var(--ok); font-family: var(--font-mono); }
+.handle { font-family: var(--font-mono); font-size: 12px; }
+.why { font-size: 13px; color: var(--ink-sub); background: var(--paper-deep); border-radius: 8px; padding: 8px 12px; margin: 0; }
+details.arts summary { cursor: pointer; font-size: 13px; color: var(--ink-sub); }
+.arts ol { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+.arts li { display: grid; grid-template-columns: 3.2em minmax(0, 1fr) auto; gap: 8px; font-size: 13px; align-items: baseline; }
+.arts .vol { font-variant-numeric: tabular-nums; color: var(--ink-sub); }
+.arts .raw { color: var(--ink-sub); display: block; overflow-wrap: anywhere; }
+.arts .links { display: flex; gap: 8px; white-space: nowrap; }
+.verdict { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.vbtn { font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; }
+.vbtn:hover { border-color: var(--ink-sub); }
+.vbtn[aria-pressed="true"][data-v="ok"] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+.vbtn[aria-pressed="true"][data-v="split"] { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); font-weight: 600; }
+.vbtn[aria-pressed="true"][data-v="wrongid"] { background: var(--ruby-soft); border-color: var(--ruby); color: var(--ruby); font-weight: 600; }
+.ids { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; align-items: baseline; }
+.ids .lbl { color: var(--ink-sub); font-size: 12px; }
+.ids .likely { color: var(--warn); }
+.vbtn[aria-pressed="true"][data-v="ask"] { background: var(--ask-soft); border-color: var(--ask); color: var(--ask); font-weight: 600; }
+.vbtn:disabled { opacity: 0.5; cursor: default; }
+.fields { display: grid; grid-template-columns: 12em 12em minmax(0, 1fr); gap: 8px; }
+.fields input { box-sizing: border-box; width: 100%; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit; font-size: 13px; }
+.fields input.key { font-family: var(--font-mono); }
+.empty { color: var(--ink-sub); padding: 32px 0; }
+.more { justify-self: start; }
+
+@media (max-width: 760px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  nav.filters { position: static; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+  .arts li { grid-template-columns: 3.2em minmax(0, 1fr); }
+  .arts .links { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="page">
+  <header class="top">
+    <h1>るびま 人の名寄せ帳</h1>
+    <p class="lead">記事・号の目次・Hotlinks に出てくる名前を、同じ人ごとに束ねた一覧（Issue #101）。三回目は、GitHub が分かっていない人のうち、知っている人だけ GitHub ID を書く。知らない人は飛ばしてよい。「GitHub の候補（Claude）」は X や GitHub のプロフィールから見つけた手がかりで、紐づけるかは書いた ID で決まる。</p>
+    <div class="progress">
+      <div class="bar" aria-hidden="true"><span class="b-ok"></span><span class="b-split"></span><span class="b-ask"></span></div>
+      <span class="counts" id="counts">—</span>
+    </div>
+    <span class="status" id="status">判定の保存先につないでいるところ…</span>
+  </header>
+
+  <div class="layout">
+    <nav class="filters" aria-label="絞り込み">
+      <div class="fgroup">
+        <label for="q" class="fgroup"><h2>名前・ハンドルで探す</h2></label>
+        <input id="q" type="search" placeholder="例: ささだ / ko1">
+      </div>
+      <div class="fgroup" id="f-conf"><h2>束ね方</h2></div>
+      <div class="fgroup" id="f-verdict"><h2>判定</h2></div>
+    </nav>
+    <main>
+      <div class="list" id="list"></div>
+    </main>
+  </div>
+</div>
+
+<script id="people-data" type="application/json">/*DATA*/</script>
+<script>
+(() => {
+  const PEOPLE = JSON.parse(document.getElementById("people-data").textContent);
+  const NEW = "https://rubima-renewal.igiari.workers.dev";
+  const OLD = "https://magazine.rubyist.net";
+  // 一人は一つのリストにだけ入る（上から順に当てはめる。2026-11-17 重なりをなくした）
+  const BUCKETS = [
+    ["collective", "団体名義", p => p.c === "collective"],
+    ["out_of_scope", "名寄せしない（野次馬・編集後記だけ）", p => p.c === "out_of_scope"],
+    ["skipped", "名寄せしない（架空の人・RBC など）", p => p.c === "skipped"],
+    ["ledger", "台帳どおり", p => p.l.length > 0],
+    ["review", "束ね方が推測のまま（要確認）", p => ["merged_mid", "variants", "conflict"].includes(p.c)],
+    ["idcheck", "GitHub が合っているか見る", p => p.i?.gs === "likely"],
+    ["confirmed", "確認済み（GitHub あり）", p => p.c === "confirmed" && !!p.i?.g],
+    ["auto", "GitHub あり（機械で確定・まだ見ていない）", p => !!p.i?.g],
+    ["xonly", "X だけ分かる人（GitHub 未定）", p => (p.i?.x || []).length > 0],
+    ["noid", "ID・手がかりなし", p => true],
+  ];
+  const bucketOf = p => BUCKETS.find(([, , f]) => f(p))[0];
+  const CONF = [...BUCKETS.map(([k, l]) => [k, l, p => bucketOf(p) === k]), ["all", "ぜんぶ", () => true]];
+  const CONF_LABEL = Object.fromEntries(CONF.map(([k, l]) => [k, l]));
+  const ROLE = { author: "書いた", guest: "登場", interviewer: "聞き手", editor: "訳・編集", onlooker: "野次馬", editor_note: "編集後記" };
+  const VERDICTS = [["ok", "これで OK"], ["split", "別の人が混ざってる"], ["wrongid", "ID が違う"], ["ask", "ねこさんに聞く"]];
+  const VFILTER = [["any", "すべて"], ["none", "まだ"], ["ok", "OK"], ["split", "混ざってる"], ["wrongid", "ID が違う"], ["ask", "ねこさんに聞く"]];
+
+  const state = { conf: "confirmed", verdict: "any", q: "", shown: 60 };
+  let verdicts = {};      // doc id -> {verdict, key, memo}
+  let db = null;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function matchConf(p, key) {
+    const def = CONF.find(([k]) => k === key);
+    return def && def[2] ? def[2](p) : p.c === key;
+  }
+  function matchVerdict(p, key) {
+    const v = verdicts[p.d]?.verdict || "none";
+    return key === "any" || v === key;
+  }
+  function matchQ(p, q) {
+    if (!q) return true;
+    const hay = (p.v.map(x => x[0]).join(" ") + " " + p.h.join(" ") + " " + p.l.join(" ") + " " + p.s).toLowerCase();
+    return hay.includes(q.toLowerCase());
+  }
+  function filtered() {
+    return PEOPLE.filter(p => matchConf(p, state.conf) && matchVerdict(p, state.verdict) && matchQ(p, state.q));
+  }
+
+  function renderFilters() {
+    $("#f-conf").innerHTML = "<h2>束ね方</h2>" + CONF.map(([k, l]) => {
+      const n = PEOPLE.filter(p => matchConf(p, k)).length;
+      if (!n) return "";
+      return `<button class="fbtn" data-conf="${k}" aria-pressed="${state.conf === k}"><span>${esc(l)}</span><span class="n">${n}</span></button>`;
+    }).join("");
+    const pool = PEOPLE.filter(p => matchConf(p, state.conf));
+    $("#f-verdict").innerHTML = "<h2>判定</h2>" + VFILTER.map(([k, l]) => {
+      const n = pool.filter(p => matchVerdict(p, k)).length;
+      return `<button class="fbtn" data-verdict="${k}" aria-pressed="${state.verdict === k}"><span>${esc(l)}</span><span class="n">${n}</span></button>`;
+    }).join("");
+  }
+
+  function renderProgress() {
+    const total = PEOPLE.length;
+    const tally = { ok: 0, split: 0, ask: 0, wrongid: 0 };
+    PEOPLE.forEach(p => { const v = verdicts[p.d]?.verdict; if (v in tally) tally[v]++; });
+    const done = tally.ok + tally.split + tally.ask + tally.wrongid;
+    $(".b-ok").style.width = (tally.ok / total * 100) + "%";
+    $(".b-split").style.width = (tally.split / total * 100) + "%";
+    $(".b-ask").style.width = (tally.ask / total * 100) + "%";
+    $("#counts").textContent = `この版で ${done} 人 判定済み（OK ${tally.ok}・混ざってる ${tally.split}・ID が違う ${tally.wrongid}・ねこさんに聞く ${tally.ask}）`;
+  }
+
+  function cardHTML(p) {
+    const v = verdicts[p.d] || {};
+    const [main, ...alts] = p.v.length ? p.v : [[p.s, 0]];
+    const names = `${esc(main[0])}<span class="cnt">×${main[1]}</span>` +
+      alts.map(([n, c]) => ` <span class="alt">/ ${esc(n)}<span class="cnt">×${c}</span></span>`).join("");
+    const roles = Object.entries(p.r).sort((a, b) => b[1] - a[1]).map(([r, n]) => `<span class="chip">${ROLE[r] || r} ${n}</span>`).join("");
+    const handles = "";
+    const span = p.f ? (p.f === p.t ? `${p.f} 号` : `${p.f}〜${p.t} 号`) : "号の外";
+    const ledger = p.l.length ? p.l.map(k => `<span class="chip ledger">台帳: ${esc(k)}</span>`).join("") : "";
+    const why = p.w.length ? `<p class="why">${p.w.map(esc).join("<br>")}</p>` : "";
+    const i = p.i || {};
+    const idParts = [];
+    if (i.g) idParts.push(`<span><span class="lbl">GitHub</span> <a class="handle" href="https://github.com/${encodeURIComponent(i.g)}" target="_blank" rel="noopener">${esc(i.g)}</a>${i.gn ? `（${esc(i.gn)}）` : ""} <span class="${i.gs === "likely" ? "likely" : "lbl"}">${i.gs === "likely" ? "たぶん: " : ""}${esc(i.gb || "")}</span></span>`);
+    (i.x || []).forEach(x => idParts.push(`<span><span class="lbl">X</span> <a class="handle" href="https://x.com/${encodeURIComponent(x)}" target="_blank" rel="noopener">${esc(x)}</a></span>`));
+    (i.u || []).forEach(u => idParts.push(`<span><span class="lbl">HP</span> <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//, "").slice(0, 40))}</a></span>`));
+    if (!i.g && !(i.x || []).length && (i.cl || []).length) idParts.push(`<span><span class="lbl">手がかり</span> ${(i.cl || []).map(c => c.startsWith("@") ? `<span class="handle">${esc(c)}</span>` : `<a href="${esc(c)}" target="_blank" rel="noopener">${esc(c.replace(/^https?:\/\//, "").slice(0, 40))}</a>`).join(" ")}</span>`);
+    if (i.none) idParts.push(`<span class="lbl">ID なしで確定（判定済み）</span>`);
+    if (i.hint) idParts.push(`<span><span class="lbl">GitHub の候補（Claude）</span> ${esc(i.hint)}</span>`);
+    const ids = idParts.length ? `<div class="ids">${idParts.join("")}</div>` : `<div class="ids"><span class="lbl">ID の手がかりなし</span></div>`;
+    const disabled = db ? "" : "disabled";
+    return `<article class="card ${v.verdict ? "v-" + v.verdict : ""}" data-doc="${p.d}">
+      <div class="head"><h3 class="names">${names}</h3></div>
+      <div class="meta"><span class="chip conf">${esc(CONF_LABEL[p.c] || p.c)}</span>${ledger}<span>${span}・記事 ${p.a.length} 本</span>${roles}${handles}</div>
+      ${ids}
+      ${why}
+      <details class="arts"><summary>出てくる記事を見る（新しいサイト / 本家で見比べ）</summary><ol></ol></details>
+      <div class="verdict" role="group" aria-label="判定">
+        ${VERDICTS.map(([k, l]) => `<button class="vbtn" data-v="${k}" aria-pressed="${v.verdict === k}" ${disabled}>${l}</button>`).join("")}
+      </div>
+      <div class="fields">
+        <input class="key" id="key-${p.d}" placeholder="台帳キー（案: ${esc(p.l[0] || i.k || p.h[0] || "未定")}）" value="${esc(v.key || "")}" aria-label="台帳キー" ${disabled}>
+        <input class="gh" id="gh-${p.d}" placeholder="GitHub ID（知っていれば）" value="${esc(v.github || "")}" aria-label="GitHub ID" ${disabled}>
+        <input class="memo" id="memo-${p.d}" placeholder="メモ（誰と誰が混ざってる、など）" value="${esc(v.memo || "")}" aria-label="メモ" ${disabled}>
+      </div>
+    </article>`;
+  }
+
+  function articlesHTML(p) {
+    return p.a.map(([vol, title, url, ms]) => {
+      const raws = [...new Set(ms.map(([r, , raw]) => `${ROLE[r] || r}: ${raw}`))].join(" ／ ");
+      const links = url ? `<span class="links"><a href="${NEW}${esc(url)}" target="_blank" rel="noopener">新</a><a href="${OLD}${esc(url)}" target="_blank" rel="noopener">本家</a></span>` : "";
+      return `<li><span class="vol">${esc(vol || "")}</span><span>${esc(title)}<span class="raw">${esc(raws)}</span></span>${links}</li>`;
+    }).join("");
+  }
+
+  function renderList() {
+    const rows = filtered();
+    const list = $("#list");
+    if (!rows.length) { list.innerHTML = `<p class="empty">この絞り込みに当てはまる人はいない。</p>`; return; }
+    list.innerHTML = rows.slice(0, state.shown).map(cardHTML).join("") +
+      (rows.length > state.shown ? `<button class="vbtn more" id="more">あと ${rows.length - state.shown} 人を出す</button>` : "");
+  }
+
+  function renderAll() { renderFilters(); renderProgress(); renderList(); }
+
+  const byDoc = Object.fromEntries(PEOPLE.map(p => [p.d, p]));
+
+  document.addEventListener("click", e => {
+    const f = e.target.closest(".fbtn");
+    if (f) {
+      if (f.dataset.conf) state.conf = f.dataset.conf;
+      if (f.dataset.verdict) state.verdict = f.dataset.verdict;
+      state.shown = 60;
+      renderAll();
+      return;
+    }
+    if (e.target.id === "more") { state.shown += 60; renderList(); return; }
+    const vb = e.target.closest(".vbtn[data-v]");
+    if (vb) {
+      const card = vb.closest(".card");
+      const doc = card.dataset.doc;
+      const next = verdicts[doc]?.verdict === vb.dataset.v ? "" : vb.dataset.v;
+      save(doc, { verdict: next });
+    }
+  });
+  document.addEventListener("toggle", e => {
+    const d = e.target;
+    if (d.matches?.("details.arts") && d.open) {
+      const ol = d.querySelector("ol");
+      if (!ol.childElementCount) ol.innerHTML = articlesHTML(byDoc[d.closest(".card").dataset.doc]);
+    }
+  }, true);
+  document.addEventListener("change", e => {
+    const inp = e.target;
+    if (!inp.matches(".fields input")) return;
+    const doc = inp.closest(".card").dataset.doc;
+    const field = inp.classList.contains("key") ? "key" : inp.classList.contains("gh") ? "github" : "memo";
+    save(doc, { [field]: inp.value.trim().replace(/^@/, "").replace(/^https?:\/\/github\.com\//, "") });
+  });
+  let qTimer;
+  $("#q").addEventListener("input", e => {
+    clearTimeout(qTimer);
+    qTimer = setTimeout(() => { state.q = e.target.value.trim(); state.shown = 60; renderAll(); }, 150);
+  });
+
+  const pending = {};
+  async function save(doc, patch) {
+    if (!db) return;
+    const p = byDoc[doc];
+    const merged = { ...(verdicts[doc] || {}), ...patch };
+    verdicts[doc] = merged;
+    const card = document.querySelector(`.card[data-doc="${doc}"]`);
+    if (card) {
+      card.className = "card" + (merged.verdict ? " v-" + merged.verdict : "");
+      card.querySelectorAll(".vbtn[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === merged.verdict)));
+    }
+    renderProgress(); renderFilters();
+    // 同じ札への書き込みは一度に一つ
+    pending[doc] = (pending[doc] || Promise.resolve()).then(() =>
+      db.doc("round3/" + doc).set({
+        slug: p.s, names: p.v.map(x => x[0]), verdict: merged.verdict || "", key: merged.key || "", github: merged.github || "", memo: merged.memo || "",
+        updatedAt: new Date().toISOString(),
+      })
+    ).then(() => setStatus("保存した"), err => setStatus("保存できなかった: " + (err?.message || err?.code || "不明なエラー") + "（もう一度押してみてくれ）", true));
+  }
+
+  function setStatus(text, isErr) {
+    const s = $("#status");
+    s.textContent = text;
+    s.classList.toggle("err", !!isErr);
+  }
+
+  renderAll();
+
+  (async () => {
+    const timer = setTimeout(() => setStatus("判定の保存先につながらない。見るだけはできる（ボタンは押せない）", true), 10000);
+    try {
+      db = await window.claude?.use?.("db");
+    } catch (_) { db = null; }
+    if (!db) {
+      clearTimeout(timer);
+      setStatus("判定の保存先につながらない。見るだけはできる（ボタンは押せない）", true);
+      return;
+    }
+    db.collection("round3").onSnapshot(snap => {
+      clearTimeout(timer);
+      const next = {};
+      snap.docs.forEach(d => { next[d.id] = d.data(); });
+      verdicts = next;
+      setStatus(`判定は保存される（いま ${snap.docs.length} 人ぶん）`);
+      const active = document.activeElement;
+      if (active && active.matches?.(".fields input")) { renderProgress(); renderFilters(); return; }
+      renderAll();
+    }, err => {
+      clearTimeout(timer);
+      setStatus("判定を読み込めなかった: " + (err?.message || err?.code || "不明なエラー"), true);
+    });
+  })();
+})();
+</script>

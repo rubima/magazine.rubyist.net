@@ -47,7 +47,7 @@ articles_in_volume:
 <div class="tile-body">
 <p class="tile-date">{{ p.published_on }} 公開</p>
 <p class="tile-title">{{ p.title }}</p>
-{%- if p.author_list.size > 0 -%}<p class="tile-authors">{%- include author_names.html authors=p.author_list -%}</p>{%- endif -%}
+{%- include tile_authors.html authors=p.author_list -%}
 {%- if p.summary -%}<p class="tile-comment">{{ p.summary | escape }}</p>{%- endif -%}
 </div>
 </a>
@@ -75,7 +75,9 @@ articles_in_volume:
 <div class="tile-body">
 {%- if lv != '' -%}<span class="lv-badge {{ lvc }}">難易度 {{ lv }}</span>{%- endif -%}
 <p class="tile-title">{{ tile_title }}</p>
-{%- if x.authors and x.authors != "" -%}<p class="tile-authors">{{ x.authors }}</p>{%- endif -%}
+{%- comment -%} authors を書かない号（Issue #101 で過去の号を移した分）は記事の authors: から引いて顔を添える。書いてあればその字のまま {%- endcomment -%}
+{%- if x.authors and x.authors != "" -%}<p class="tile-authors">{{ x.authors }}</p>
+{%- elsif x.authors == nil -%}{%- include tile_authors.html authors=target.author_list -%}{%- endif -%}
 {%- if x.comment -%}<p class="tile-comment">{{ comment_clean }}</p>{%- endif -%}
 </div>
 </a>
@@ -86,6 +88,7 @@ articles_in_volume:
 <a class="tile" href="{{ x.url }}">
 <div class="tile-body">
 <p class="tile-title">{{ x.title }} ↗</p>
+{%- comment -%} 外部の記事は目次に書いた authors だけ（target は前の記事のまま残っているので使わない） {%- endcomment -%}
 {%- if x.authors and x.authors != "" -%}<p class="tile-authors">{{ x.authors }}</p>{%- endif -%}
 {%- if x.comment -%}<p class="tile-comment">{{ x.comment }}</p>{%- endif -%}
 </div>

@@ -4,6 +4,13 @@ title: RegionalRubyKaigi レポート (39) Tokyu Ruby 会議 06
 short_title: RegionalRubyKaigi レポート (39) Tokyu Ruby 会議 06
 created_on: 2013-09-30
 tags: 0044 TokyuRubyKaigi06Report regionalRubyKaigi
+authors:
+  - name: 三浦 美咲樹
+    github: yukaina
+    x: yukaina
+    profile: |
+      ![yukaina.png]({{base}}{{site.baseurl}}/images/0044-TokyuRubyKaigi06Report/yukaina.png)TokyuRuby会議01から、受付担当。<br />
+      普段はRuby on Railsでストックフォトサイトの開発しています。
 ---
 {% include base.html %}
 
@@ -392,12 +399,4 @@ __桜咲くニクの日(2014.03.29)__になりそうです。<br />
 [http://www.flickr.com/photos/koichiroo/sets/72157634646305233/](http://www.flickr.com/photos/koichiroo/sets/72157634646305233/)<br />
 他にもたくさんのTokyuRuby会議06の写真が掲載されています。よろしかったらご覧下さい。<br />
 ※公開に問題があるようでしたらご連絡下さい。<br />
-
-## 著者について
-
-### 三浦 美咲樹(@yukaina)
-
-![yukaina.png]({{base}}{{site.baseurl}}/images/0044-TokyuRubyKaigi06Report/yukaina.png)TokyuRuby会議01から、受付担当。<br />
-普段はRuby on Railsでストックフォトサイトの開発しています。
-
 
