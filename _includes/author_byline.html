@@ -1,5 +1,5 @@
-{%- comment -%} 柱の「書いた人」の署名。名前の下に GitHub のマークと ID（GitHub が分かる人だけ。X は文末の著者枠の名前の横に出す）。
+{%- comment -%} 柱の「書いた人」の署名。名前（聞き手・訳・編集は後ろに札）の下に GitHub のマークと ID（GitHub が分かる人だけ。X は文末の著者枠の名前の横に出す）。
     a = author_list の要素 {%- endcomment -%}
 {%- assign a = include.a -%}
-{{ a.display }}
+{{ a.display }}{% if a.role %}<span class="sign-role">{{ a.role }}</span>{% endif %}
 {%- if a.github %} <a class="byline-link byline-handle" href="https://github.com/{{ a.github }}" target="_blank" rel="noopener" title="GitHub">{% include icon_github.html %}{{ a.github }}</a>{% endif -%}
