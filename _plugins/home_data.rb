@@ -5,6 +5,7 @@
 #   published_on … 公開日 "YYYY-MM-DD"（_plugins/published_on.rb が決める。0067 号から git のマージ日、それより前は created_on）
 #   first_image  … 本文冒頭の画像（/images/ からの相対パス。実在確認済み。無ければ nil）
 #   volume_num   … 所属号 "0065"（articles/NNNN/ 配下の記事だけ）
+#   volume_url   … その号の目次の URL（記事の頭の「NNNN 号」のリンク先）
 #   author_list  … post_author をカンマで割って authors.yml と突き合わせた配列（name / fullname / display / handle / profile_url / initial / icon / github / x / bio）
 #   credit_list / guest_list … 役割つきの人（聞き手・訳・編集）と登場する人。author_list と同じ形（Issue #80 / #101）
 #
@@ -64,6 +65,9 @@ module Rubima
       indexes = posts.select { |p| tags_of(p).include?("index") }
                      .sort_by { |idx| idx.date }.reverse   # 号の順は号 index の日付（記事の公開日順とは別）
       volumes = indexes.map { |idx| build_volume(idx, by_dir) }
+      # 記事の頭の「NNNN 号」が指す号の目次。URL は号で違う（0063 号までは NNNN-index.html、0064 号からは index.html）ので決め打ちしない
+      index_url = indexes.to_h { |idx| [idx.relative_path[VOLUME_DIR_RE, 1], idx.url] }
+      site.posts.docs.each { |p| p.data["volume_url"] = index_url[p.relative_path[VOLUME_DIR_RE, 1]] }
 
       published = volumes.reject { |v| v["wip"] }
       articles = posts.reject { |p| (tags_of(p) & BOILERPLATE_TAGS).any? }

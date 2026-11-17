@@ -30,11 +30,12 @@
         （左右の余白はサイトヘッダと同じ 48px / 狭幅 24px）。折り返す時は text-wrap: balance で行の長さを揃える {%- endcomment %}
     <header class="article-chrome article-head">
       <div>
-        {%- comment -%} 肩書き「号 | シリーズ」（Issue #93）。号はその号の目次（articles/NNNN/index.html）へ、シリーズはシリーズページへ。
+        {%- comment -%} 肩書き「号 | シリーズ」（Issue #93）。号はその号の目次（page.volume_url。号で URL が違う）へ、シリーズはシリーズページへ。
             号の数字だけ太字にして差し色の中のアクセントに。区切りの縦罫は下のメタと同じ .meta-row {%- endcomment %}
         {%- if my_series or page.volume_num %}
         <p class="meta-row article-kicker">
-          {%- if page.volume_num %}<a href="{{ base }}{{ site.baseurl }}/articles/{{ page.volume_num }}/index.html"><span class="kicker-num">{{ page.volume_num }}</span> 号</a>{% endif -%}
+          {%- if page.volume_num and page.volume_url %}<a href="{{ base }}{{ site.baseurl }}{{ page.volume_url }}"><span class="kicker-num">{{ page.volume_num }}</span> 号</a>
+          {%- elsif page.volume_num %}<span><span class="kicker-num">{{ page.volume_num }}</span> 号</span>{% endif -%}
           {%- if my_series %}<a href="{{ base }}{{ site.baseurl }}/series/{{ my_series.tag }}/">{{ my_series.title }}</a>{% endif -%}
         </p>
         {%- endif %}
