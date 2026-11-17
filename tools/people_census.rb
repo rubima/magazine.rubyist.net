@@ -5,11 +5,13 @@
 #
 # 拾う場所（Issue #101 の ①〜⑥）:
 #   ① 記事 frontmatter の post_author          role=author
+#   ⓪ 流し込み済みの記事の authors: / guests:    role=author / interviewer / editor / guest（people_flow.rb が書いたもの）
 #   ② _data/authors.yml の台帳                  （束ねる時の錨）
 #   ③ 本文の「著者について」等の節               role=author（Hotlinks・号の目次は除く）
 #   ④ 号の目次の「書いた人：」/ articles_in_volume の authors   role=author
 #   ⑤ Hotlinks の題・「聞き手 / 語り手」・「〇〇さんのプロフィール」  role=guest / interviewer / onlooker
 #   ⑥ 編集後記の定義リストの名前                 role=editor_note
+#   ⑦ 本文の頭の「書いた人: hsbt」の署名          role=author（アクセスランキング等、これしか手がかりの無い記事がある）
 #
 # 出力:
 #   mentions.tsv … 名前が一回出てくるごとに一行（出どころ・記事・役割・生の表記・ハンドル・束の番号）
@@ -20,6 +22,7 @@ require "yaml"
 require "date"
 require "fileutils"
 require "json"
+require "set"
 
 module PeopleCensus
   ROOT = File.expand_path("..", __dir__)
@@ -61,12 +64,16 @@ module PeopleCensus
         from_index(post)
       else
         from_post_author(post)
+        from_fm_people(post)
         from_hotlinks(post) if post[:tags].include?("Hotlinks")
         from_editors_note(post) if post[:tags].include?("EditorsNote")
         from_note_section(post) unless post[:tags].include?("Hotlinks")
         from_credit(post)
       end
     end
+    # ⑦ は他に書いた人の手がかりが無い記事だけ（全記事で拾うと、もう名寄せした束が揺れる）
+    authored = @mentions.select { |m| m.role == "author" }.map(&:path).to_set
+    @posts.each { |post| from_body_byline(post) unless post[:tags].include?("index") || authored.include?(post[:path]) }
 
     cluster!
     write
@@ -157,6 +164,26 @@ module PeopleCensus
     split_names(post[:fm]["post_author"].to_s).each { |n| add(post, "post_author", "author", n) }
   end
 
+  # ---- ⓪ 流し込み済みの authors: / guests: ----
+  # 流し込むと post_author と著者節が消えるので、ここを読まないと名乗りと ID が名寄せから落ちる
+
+  FM_ROLES = { "聞き手" => "interviewer", "訳・編集" => "editor" }.freeze
+
+  def from_fm_people(post)
+    [["authors", "author"], ["guests", "guest"]].each do |field, base_role|
+      Array(post[:fm][field]).each do |e|
+        next unless e.is_a?(Hash) && e["name"]
+
+        raw = e["name"].to_s
+        raw += " (https://github.com/#{e['github']})" if e["github"]
+        raw += " (https://x.com/#{e['x']})" if e["x"]
+        role = FM_ROLES[e["role"].to_s] || base_role
+        @mentions << Mention.new(source: "fm_#{field}", path: post[:path], volume: post[:volume], role: role, raw: raw,
+                                 name: clean_name(raw), handles: extract_handles(raw), note: (e["role"] ? "role: #{e["role"]}" : nil), links: [])
+      end
+    end
+  end
+
   # ---- ④ 号の目次 ----
 
   def from_index(index)
@@ -215,6 +242,18 @@ module PeopleCensus
       next unless s.match?(/\A(?:和訳・編集|訳・編|編集・訳した人|翻訳|編訳|編集|訳)\s*[:：]/)
 
       add(post, "body_credit", "editor", s)
+    end
+  end
+
+  # ---- ⑦ 本文の頭の署名「書いた人: hsbt」 ----
+
+  def from_body_byline(post)
+    post[:body].lines.first(15).each do |line|
+      next unless (m = line.strip.match(/\A書いた人\s*[:：]\s*(.+)\z/))
+
+      names = m[1].gsub(/&lt;.*?(?:&gt;|\z)|<[^>]*>/, "")   # 「名前 &lt;メール&gt;」のメールを剥がす
+      split_names(names).each { |n| add(post, "body_byline", "author", n) }
+      break
     end
   end
 

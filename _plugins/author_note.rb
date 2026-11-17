@@ -70,11 +70,26 @@ module Rubima
         text = a["profile"]
         next if text.nil? || text.to_s.strip.empty?
 
+        # 本文と同じ書き方（{{base}} の画像・{% post_url %} 等）が使えるよう、Liquid を通してから Markdown にする
+        text = render_liquid(post, text.to_s) if text.to_s.match?(/\{\{|\{%/)
         # 「[a](…) | [b](…)」の縦棒を kramdown が表の区切りに読むので、表示する時だけ文字にする（紹介文そのものは変えない）
         text = text.to_s.lines.map { |l| l.start_with?("|") ? l : l.gsub(/(?<!\\)\|/, "\\|") }.join
         a["note"] = md.convert(text).strip
       end
       post.data["profiles_used"] = true
+    end
+
+    # 紹介文の Liquid を記事と同じ変数で読む。base は _includes/base.html と同じ数え方（記事の URL の深さぶんの ../）
+    def render_liquid(post, text)
+      depth = post.url.split("/").size - 1
+      depth += 1 if post.url.end_with?("/") && post.url != "/"
+      base = depth <= 1 ? "." : Array.new(depth - 1, "..").join("/")
+      payload = post.site.site_payload.merge("page" => post.to_liquid, "base" => base)
+      info = { registers: { site: post.site, page: payload["page"] }, strict_filters: false, strict_variables: false }
+      post.site.liquid_renderer.file("#{post.path}#profile").parse(text).render!(payload, info)
+    rescue StandardError => e
+      Jekyll.logger.warn "AuthorNote:", "profile の Liquid を読めません（#{post.relative_path}）: #{e.message}"
+      text
     end
 
     # 顔が出る人は、紹介文の頭の本人の画像を外す（著者枠の顔と二重になる）

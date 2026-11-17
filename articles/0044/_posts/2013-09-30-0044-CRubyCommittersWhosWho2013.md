@@ -8,7 +8,6 @@ authors:
   - name: 近永智之
     github: nagachika
     x: nagachika
-    url: https://d.hatena.ne.jp/nagachika
 ---
 {% include base.html %}
 

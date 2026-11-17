@@ -140,7 +140,6 @@ module Rubima
         "icon" => local_face(github),       # 焼いてあれば images/authors/<github>.webp、無ければ GitHub 直リンク → 頭文字の丸
         "github" => github,
         "x" => xid,
-        "url" => x["url"].to_s.strip.then { |u| u.empty? ? nil : u },
         "profile" => x["profile"],
         "role" => x["role"].to_s.strip.then { |r| r.empty? ? nil : r },
       }

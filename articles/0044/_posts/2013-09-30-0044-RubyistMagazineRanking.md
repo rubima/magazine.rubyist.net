@@ -4,6 +4,10 @@ title: 0044 号 アクセスランキング
 short_title: 0044 号 アクセスランキング
 created_on: 2013-09-30
 tags: 0044 RubyistMagazineRanking
+authors:
+  - name: hsbt
+    github: hsbt
+    x: hsbt
 ---
 {% include base.html %}
 

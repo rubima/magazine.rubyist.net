@@ -6,12 +6,14 @@
 #
 # やること（本文の中身は変えない。frontmatter に足すのと、著者節を frontmatter へ移すだけ）:
 #   - 記事の frontmatter に authors:（書いた人。聞き手・訳・編集は role: 付き）と guests:（登場する人）を書き、post_author を外す。
-#     一人ぶんは name（その記事での名乗り）・github・x・url・profile。顔は GitHub だけ（Issue #101 で台帳と X の顔をやめた）。
+#     一人ぶんは name（その記事での名乗り）・github・x・profile。顔は GitHub だけ（Issue #101 で台帳と X の顔をやめた）。
+#     HP・ブログの url は持たない（リンク切れ・誤りが多く、書き手が何を書くか迷う。2026-11-17 taea 判。紹介文の中のリンクはそのまま）
+#     団体名義（〇〇実行委員会 等）は name だけで authors に入れる（バックナンバー一覧などは記事から著者を引くため）
 #     すでに post_author がある記事（巻頭言・編集後記・Hotlinks の編集部名義など）は、その人を _data/authors.yml から写す
 #   - 本文の「著者について」節を、その人の profile: へ移し、本文から外す。
-#     画像・Liquid・HTML を含む節と、誰の紹介か割り振れない節は本文に残す（_plugins/author_note.rb が今までどおり切り出す）
+#     画像・Liquid・HTML もそのまま移す。誰の紹介か割り振れない節だけ本文に残す（_plugins/author_note.rb が今までどおり切り出す）
 #   - 号の目次（本文の ### 見出しの並び）を frontmatter の articles_in_volume に移し、本文には {% include index_toc.md %} を置く。
-#     authors は持たない（記事の post_author から引く）。台帳に載らない名義（〇〇実行委員会 等）だけ authors に残す
+#     authors は持たない（記事の authors: から引く）
 # 野次馬・編集後記の一言・架空の人・RBC の書き手は流し込まない（Issue #101 の決め）。
 
 require "json"
@@ -28,7 +30,7 @@ ledger_path = File.join(ROOT, "_data/authors.yml")
 ledger = YAML.safe_load(File.read(ledger_path)) || {}
 merges = YAML.safe_load(File.read(File.join(ROOT, "tools/people_merges.yml"))) || []
 
-SKIP_CONF = %w[collective out_of_scope skipped].freeze
+SKIP_CONF = %w[out_of_scope skipped].freeze
 
 def key_of(p, ids)
   r = ids[p["slug"]] || {}
@@ -58,7 +60,11 @@ people.each do |p|
   next if SKIP_CONF.include?(p["confidence"])
 
   p["articles"].each do |a|
-    a["mentions"].each { |m| roles_by_url[a["url"]] << [m["role"], p, m["source"]] }
+    a["mentions"].each do |m|
+      next if p["confidence"] == "collective" && (m["role"] != "author" || p["ledger"].any?)   # 団体名義は書いた人の欄にだけ（編集部は台帳の rubima で入る）
+
+      roles_by_url[a["url"]] << [m["role"], p, m["source"]]
+    end
   end
 end
 
@@ -82,7 +88,7 @@ def profiles_from(body, author_keys, names_of)
   end || lines.size
   section = lines[(start + 1)...finish]
   text = section.join
-  return nil if text.match?(/\{\{|\{%|!\[|<(?!br)/)   # 画像・Liquid・HTML は本文に残す
+  # 画像・Liquid・HTML も profile へ移す（author_note.rb が Liquid → Markdown の順で読む。2026-11-17 taea 判: 従来の書き方に近い形で出す）
 
   # 人ごとの塊: 小見出し（### 名前）か、名前で始まる短い行で区切る
   blocks = []
@@ -124,12 +130,13 @@ abort "articles/#{VOL}/_posts が無い" if posts.empty?
 report = []
 new_people = {}
 
-# この記事での名乗り: この記事に書かれた呼び名のうち一番長いもの（英数だけのハンドルは最後の手段）
+# この記事での名乗り: この記事に書かれた呼び名のうち一番長いもの（日本語の名前を先に。英数だけのハンドルはその次）
 def byline_in(p, url)
   names = p["articles"].select { |a| a["url"] == url }.flat_map { |a| a["mentions"] }.map { |m| m["raw"].to_s }
   names = names.map { |r| clean(r) }.reject(&:empty?)
   ja = names.reject { |n| n.match?(/\A[\x21-\x7e]+\z/) }
-  (ja.empty? ? [] : [ja.max_by(&:size)]).first || display_name(p)
+  # 英数だけの名乗り（「書いた人: hsbt」）でも、その記事に書かれていればそれを使う。どこにも無ければ一番多い呼ばれ方
+  ja.max_by(&:size) || names.max_by(&:size) || display_name(p)
 end
 
 def clean(raw)
@@ -144,7 +151,6 @@ def entry_for(p, url, ids, role: nil)
   e = { "name" => byline_in(p, url) }
   e["github"] = r.dig("github", "id") if r.dig("github", "sure") == "sure"
   e["x"] = r["x"].first if Array(r["x"]).any?
-  e["url"] = r["urls"].first if Array(r["urls"]).any?
   e["role"] = role if role
   e
 end
@@ -168,7 +174,7 @@ def emit_people(field, list)
 
   "#{field}:\n" + list.map do |e|
     lines = []
-    %w[name github x url role].each { |k| lines << "#{k}: #{yaml_value(e[k])}" if e[k] }
+    %w[name github x role].each { |k| lines << "#{k}: #{yaml_value(e[k])}" if e[k] }
     out = lines.each_with_index.map { |l, i| "#{i.zero? ? '  - ' : '    '}#{l}\n" }.join
     if e["profile"]
       out << "    profile: |\n" + e["profile"].lines.map { |l| l.strip.empty? ? "\n" : "      #{l.rstrip}\n" }.join
@@ -195,14 +201,16 @@ posts.each do |path|
     if existing.any?
       existing.map { |k| entry_from_ledger(k, ledger) }
     else
-      pick.("author").reject { |p| p["confidence"] == "collective" }.map { |p| entry_for(p, url, ids) }
+      people_, groups = pick.("author").partition { |p| p["confidence"] != "collective" }
+      # 個人の書き手が分かる記事は個人だけ（顔の出る人を優先）。団体名義しか無い記事は名義を name だけで
+      people_.any? ? people_.map { |p| entry_for(p, url, ids) } : groups.map { |p| { "name" => byline_in(p, url) } }
     end
   credits = pick.("interviewer").map { |p| entry_for(p, url, ids, role: "聞き手") } +
             pick.("editor").map { |p| entry_for(p, url, ids, role: "訳・編集") }
   guests = pick.("guest").map { |p| entry_for(p, url, ids) }
   next if authors.empty? && credits.empty? && guests.empty?
 
-  # 著者節 → 一人ずつの profile（画像・Liquid・HTML を含む節と、割り振れない節は本文に残す）
+  # 著者節 → 一人ずつの profile（割り振れない節は本文に残す）
   moved = nil
   unless authors.empty? || existing.include?("rubima")
     keys = authors.map { |e| e["name"] }
@@ -253,9 +261,7 @@ if index_path
           end
           entries << cur
         elsif cur && (w = l.match(/\A\s*書いた人\s*[:：]\s*(.+)/))
-          raw = w[1].strip
-          # 台帳に載る人なら authors は持たない（記事の post_author から引く）。名義（実行委員会 等）だけ残す
-          cur["authors"] = raw.gsub(/\s*\(\[@[^)]*\)\)|\s*\(@[^)]*\)/, "") if raw.match?(/実行委員|レポート班|チーム|スタッフ|参加者|一同|有志/)
+          # authors は持たない（団体名義も含めて記事の authors: から引く）
         elsif cur && !l.strip.empty?
           cur["comment"] = [cur["comment"], l.strip].compact.join(" ")
         end
