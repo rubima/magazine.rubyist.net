@@ -89,13 +89,13 @@
         </article>
 
         <div class="article-chrome article-col article-end">
-          {%- comment -%} 書いた人の並びに、聞き手・訳・編集（authors: の role 付き）を札を付けて続ける（2026-11-17 taea 判） {%- endcomment %}
+          {%- comment -%} 書いた人の並びに、聞き手・訳・編集（authors: の role 付き）を札を付けて続ける。見出しは柱と揃えて「書いた人」（記事の元の「筆者紹介」等は継がない。2026-11-17 taea 判） {%- endcomment %}
           {%- assign byline = page.author_list | concat: page.credit_list -%}
           {%- if byline.size > 0 or page.guest_list.size > 0 or page.afterword or page.author_note %}
           <div class="end-box">
             {%- for anchor in page.author_note_anchors %}<span id="{{ anchor | escape }}"></span>{% endfor %}
             {%- if byline.size > 0 or page.author_note %}
-            <p class="author-note-title">{{ page.author_note_title | default: '著者について' }}</p>
+            <p class="author-note-title">書いた人</p>
             {%- endif %}
             {%- for a in byline %}
             <div class="author-entry">
@@ -113,7 +113,7 @@
             {%- endfor %}
             {%- comment -%} 登場する人（Hotlinks のインタビューの相手など。Issue #80 / #101）。紹介文は frontmatter の profiles か台帳の bio {%- endcomment %}
             {%- if page.guest_list.size > 0 %}
-            <p class="author-note-title">登場する人</p>
+            <p class="author-note-title" id="guests">登場する人</p>
             {%- for a in page.guest_list %}
             <div class="author-entry">
               <div class="article-sign">
@@ -127,7 +127,6 @@
             </div>
             {%- endfor %}
             {%- endif %}
-            {%- comment -%} 聞き手・訳・編集など役割つきの人は名前の札だけ（authors: の role:） {%- endcomment %}
             {%- comment -%} 人に割り振れなかった残り（Special Thanx 等。照合できない節は丸ごと） {%- endcomment %}
             {%- if page.author_note %}
             <div class="article-body author-note-shared">{{ page.author_note }}</div>

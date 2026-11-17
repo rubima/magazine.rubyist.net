@@ -6,7 +6,6 @@
 #   author_note_anchors / author_list[n]["note_anchors"] … 移設した見出しの元の id
 #   author_list[n]["note"] … その人の紹介文。節の人名見出しを台帳と照合して、著者ごとに割り振る
 #   author_note       … 誰にも割り振れなかった残り（「Special Thanx」等。照合できない節は丸ごと）
-#   author_note_title … 定型でない見出し（「筆者について というか 猫について」等）。定型なら nil
 #
 # 長すぎる節はエッセイに近いので本文に残す。Hotlinks の「プロフィール」はゲストの紹介なので対象外。
 #
@@ -109,7 +108,7 @@ module Rubima
       return if people.empty?
 
       post.data["article_content"] ||= post.content.to_s
-      post.content = post.content.to_s + "\n<h2>著者について</h2>\n" +
+      post.content = post.content.to_s + "\n<h2>書いた人</h2>\n" +
                      people.map { |a| "<p><strong>#{CGI.escapeHTML(a['display'].to_s)}</strong></p>\n#{a['note']}" }.join("\n")
     end
 
@@ -128,8 +127,6 @@ module Rubima
       post.data["article_content"] = html
       # profiles で紹介が決まった人には割り振らない
       post.data["author_note"] = assign(Array(post.data["author_list"]).reject { |a| a["note"] }, found.map(&:last).join("\n"))
-      title = found.first[2]
-      post.data["author_note_title"] = PLAIN_TITLES.include?(title) ? nil : title
     end
 
     # 紹介文を著者ごとに割り振り、割り振れなかった残りの HTML を返す。

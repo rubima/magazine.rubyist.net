@@ -8,8 +8,7 @@
   {%- endfor %}
   {%- if page.guest_list.size > 0 %}
   <p class="rail-author-label">登場する人</p>
-  {%- for a in page.guest_list %}
-  <div class="who">{% include author_face.html a=a %}<span class="who-name">{% include author_byline.html a=a %}</span></div>
-  {%- endfor %}
+  {%- comment -%} 登場する人は顔を一列に重ね、名前は一行（何人いても目次を狭めない。ID・紹介は文末の枠へ。2026-11-17 taea 判） {%- endcomment %}
+  <a class="rail-guests" href="#guests"><span class="chip-stack">{%- for a in page.guest_list limit:6 -%}{% include author_face.html a=a %}{%- endfor -%}</span><span class="rail-guests-names">{%- include author_names.html authors=page.guest_list -%}</span></a>
   {%- endif %}
 </div>
