@@ -1,5 +1,5 @@
 // るびまくんを Illustrator に組む（Issue #27）。build.sh から呼ぶ（単体では動かさない）。
-// 先に build.sh が RUBIMAKUN_CFG = { dir, ai, png } を置いてくれる。
+// 先に build.sh が RUBIMAKUN_CFG = { dir, ai, png, poses } を置いてくれる。
 // 形の正本は poses.js。ここは「path にして台紙に置く」だけ。
 // 一つの姿 = 一枚のアートボード = 一枚のレイヤー。path には部品の名前が付く。
 
@@ -15,7 +15,7 @@
     f.close();
     return src;
   }
-  eval(readUtf8(cfg.dir + '/poses.js'));
+  eval(readUtf8(cfg.dir + '/' + (cfg.poses || 'poses.js')));
   var R = RUBIMAKUN;
   var poses = R.POSES;
 
