@@ -37,7 +37,7 @@ articles_in_volume:
 同じ号ディレクトリ配下の公開済み記事を新しい順に自動で並べる。
 著者は記事を push するだけでよく、目次のキュレーションは Ship 時に編集部が行う。
 紹介文は _plugins/summary.rb が本文の冒頭から切り出したもの（Issue #47-3）。
-「この号は現在編集中です」のお知らせは _layouts/post.html が号の頭の下と本文の最後に置く（volume/wip_note.html）。
+「この号は現在編集中です」のお知らせは volume/hero.html（題字の段の紹介文の下）と _layouts/post.html（本文の最後）が置く（volume/wip_note.html）。
 
 このファイルは Markdown の中に置かれるので、空行を出さない（kramdown が HTML の塊を途中で切る）。
 {% endcomment %}
