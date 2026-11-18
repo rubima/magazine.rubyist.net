@@ -42,6 +42,9 @@
 #                  forewords（巻頭言）/ features・middle・rest（記事。上ほど大きく組む）/ extras（常設記事・外部リンク）/
 #                  afterwords（編集後記。常設記事と同じ一行で出す）/ missing（id の合わない行）
 #
+# 記事（post.data）に足すもの（巻頭言だけ）:
+#   headline   … 巻頭言の題（本文の頭の見出し）。記事の頭の題はこれだけ。<title>・og:title・RSS は「NNNN 号 巻頭言：題」
+#
 # 任意の frontmatter（無くても全部フォールバックが効く）:
 #   号 index: hero_image（/images/ からの相対パス）, hero_caption（その写真の添え書き）, special_title（特集号の背表紙の題）
 #   記事:     thumbnail_text（画像なしタイルの短語）, pickup（true で号内の先頭へ。トップの最新号の一覧に効く。写真の順には効かない）
@@ -133,6 +136,8 @@ module Rubima
         post.data["credit_list"] = []
       end
       post.data["guest_list"] = Array(post.data["guests"]).select { |x| x.is_a?(Hash) }.map { |x| person(x, post) }.compact
+      # 巻頭言の題（本文の頭の見出し）。記事の頭・<title>・og:title・RSS・号の目次が読む。本文から外すのは _plugins/foreword_title.rb
+      post.data["headline"] ||= headline_of(post) if tags_of(post).include?("ForeWord")
     end
 
     # frontmatter の authors: / guests: の一人ぶん → author_list の要素と同じ形
@@ -311,7 +316,7 @@ module Rubima
       articles = entries.select { |e| e["kind"] == "article" }
       features, middle, rest = tiers(articles)
       {
-        "forewords" => entries.select { |e| e["kind"] == "foreword" }.each { |e| e["headline"] = headline_of(e["post"]) },
+        "forewords" => entries.select { |e| e["kind"] == "foreword" }.each { |e| e["headline"] = e["post"].data["headline"] },
         "features" => features,
         "middle" => middle,
         "rest" => rest,

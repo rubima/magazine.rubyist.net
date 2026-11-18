@@ -1680,7 +1680,7 @@
   .article-page { padding: 0; }
   /* 記事の頭: 窓幅いっぱいの帯（Issue #90） */
   .article-head { padding: 72px 48px 64px; background: var(--color-bg-soft); text-align: center; }
-  .article-kicker { margin-bottom: 22px; font-size: 12px; letter-spacing: 0.2em; color: var(--color-accent); }
+  .article-kicker { margin-bottom: 24px; font-size: 16px; letter-spacing: 0.18em; color: var(--color-accent); }
   .article-kicker a { text-underline-offset: 3px; }
   .article-kicker a:hover { text-decoration-line: underline; }
   .article-title {
@@ -1693,7 +1693,19 @@
     font-feature-settings: var(--feature-serif);
     text-wrap: balance;
   }
-  .kicker-num { font-weight: 700; }
+  /* 号数「0065 号」は号のページの号数と同じ明朝（Zen Old Mincho）で一塊に。数字を大きく、「号」は小さく */
+  .kicker-vol {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+  }
+  .kicker-num { font-size: 1.5em; font-variant-numeric: tabular-nums; }
+  /* シリーズ名は字間を詰める（長い名前が多いので） */
+  .kicker-series { letter-spacing: 0.06em; }
   /* 肩書きとメタの並び（縦罫で区切る）は components 層の .meta-row。ここは字の大きさと色だけ */
   .article-meta { font-size: 14px; color: var(--color-text-sub); }
   @media (max-width: 900px) {

@@ -13,7 +13,7 @@ layout: null
     {% for post in site.data.home.posts limit:20 %}
       {% unless post.tags contains "index" %}
         <item>
-          <title>{{ post.title | xml_escape }}</title>
+          <title>{{ post.title | xml_escape }}{% if post.headline %}：{{ post.headline | xml_escape }}{% endif %}</title>
           <description>{{ post.content | xml_escape }}</description>
           <pubDate>{{ post.published_on | date_to_rfc822 }}</pubDate>
           <link>{{ post.url | prepend: site.baseurl | prepend: site.url }}</link>

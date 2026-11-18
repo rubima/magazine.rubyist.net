@@ -99,6 +99,9 @@ _plugins/
                        連名は人名見出しを台帳と照合して著者ごとに割り振る（a.note）。一人でも照合できなければ塊のまま。
                        台帳の bio より優先。長い節と Hotlinks（ゲスト紹介）は本文に残す。
                        article_content だけを加工し、post.content は RSS 用に全文を保持。元の見出し id は移設先に引き継ぐ
+  foreword_title.rb  … 巻頭言の記事ページで、本文の頭の見出し（題）を外す（記事の頭の題に出すので二度出さない）。md は無改造。
+                       題（headline）は home_data.rb が md の頭の見出し（# / ## / ###）から拾う。記事の頭の題は headline だけ、
+                       <title>・og:title・RSS は「NNNN 号 巻頭言：題」。題の無い 0026・0044・0056 号は「NNNN 号 巻頭言」のまま
   volume_index.rb    … 号の目次（本文の節 / articles_in_volume）から「この号の記事と目次の紹介」を引く部品。difficulty / summary が使う
   summary.rb         … 記事の説明文 summary を決める（Issue #47-3）。目次の一言紹介 → 本文の冒頭の地の文 → 無し（head がサイトの説明に倒す）。
                        新しく文は作らない・frontmatter の欄も足さない。meta description / og:description と WIP 号の目次タイルが使う
