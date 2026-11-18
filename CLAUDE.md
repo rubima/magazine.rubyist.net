@@ -108,6 +108,9 @@ tools/
                      images/ogp/ をコミットする運用。--force で全焼き直し）
   kaikan.rb        … 開巻: 記事はあるが index の無い号に WIP index を生成
   check_renewal.rb … 実記事の一時ビルドでアンカー・RSS・公開日・サムネイル・複数号の開巻を検査（bundle exec ruby tools/check_renewal.rb）
+  rubimakun/       … るびまくんの下書きを組む台本（Issue #27）。形の正本は poses.js（ES3 で書く。Illustrator と node が同じものを読む）。
+                     preview.js で SVG の下見、build.sh で Illustrator に組んで .ai に保存（macOS + Illustrator。組む時に Illustrator が前に出る）。
+                     出力は proto/rubimakun/。taea が .ai を手で仕上げ始めたら台本は用済み（流し直すと上書きする）
 .github/workflows/
   kaikan.yml       … 開巻の自動 PR（新しい号の最初の記事 push で発火）
 articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（*-index.md）
