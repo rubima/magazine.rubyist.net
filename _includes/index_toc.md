@@ -78,19 +78,19 @@ articles_in_volume:
 {%- for e in toc_rows -%}
 <li>
 {%- if e.external -%}
-<a href="{{ e.url }}" target="_blank" rel="noopener"><span class="vol-extra-title">{{ e.title }}<span class="vol-extra-out" aria-label="（外部サイト）">↗</span></span>
+<a href="{{ e.url }}" target="_blank" rel="noopener"><h3 class="vol-extra-title">{{ e.title }}<span class="vol-extra-out" aria-label="（外部サイト）">↗</span></h3>
 {%- else -%}
-<a href="{{ base }}{{ e.post.url }}"><span class="vol-extra-title">{% if e.kind == "afterword" %}編集後記{% else %}{{ e.title }}{% endif %}</span>
+<a href="{{ base }}{{ e.post.url }}"><h3 class="vol-extra-title">{% if e.kind == "afterword" %}編集後記{% else %}{{ e.title }}{% endif %}</h3>
 {%- endif -%}
-<span class="vol-extra-body">
-{%- if e.summary -%}<span class="vol-extra-summary">{{ e.summary | escape }}</span>{%- endif -%}
+<div class="vol-extra-body">
+{%- if e.summary -%}<p class="vol-extra-summary">{{ e.summary | escape }}</p>{%- endif -%}
 {%- comment -%} 書いた人: 編集後記は記事の著者（るびま編集部）を必ず。ほかは目次原稿の authors の字 → "" なら出さない → 記事の著者 {%- endcomment -%}
 {%- assign row_authors = e.post.author_list -%}
-{%- if e.kind != "afterword" and e.authors_text -%}<span class="tile-authors">{%- if row_authors.size > 0 -%}<span class="chip-stack">{%- for a in row_authors limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span>{%- endif -%}<span class="chip-name">{{ e.authors_text }}</span></span>
+{%- if e.kind != "afterword" and e.authors_text -%}<p class="tile-authors">{%- if row_authors.size > 0 -%}<span class="chip-stack">{%- for a in row_authors limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span>{%- endif -%}<span class="chip-name">{{ e.authors_text }}</span></p>
 {%- elsif e.kind != "afterword" and e.no_authors -%}
-{%- elsif row_authors.size > 0 -%}<span class="tile-authors"><span class="chip-stack">{%- for a in row_authors limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span><span class="chip-name">{%- include author_names.html authors=row_authors -%}</span></span>
+{%- elsif row_authors.size > 0 -%}<p class="tile-authors"><span class="chip-stack">{%- for a in row_authors limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span><span class="chip-name">{%- include author_names.html authors=row_authors -%}</span></p>
 {%- endif -%}
-</span>
+</div>
 </a>
 </li>
 {%- endfor -%}
