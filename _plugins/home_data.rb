@@ -40,7 +40,7 @@
 #   volume     … その号の概要（下の volumes の 1 件と同じ形。WIP 号にも配る）。号のページの頭（_includes/volume/hero.html）が使う
 #   volume_toc … 号のページの目次（_includes/index_toc.md が使う）。目次原稿の順のまま、役どころで分けたもの:
 #                  forewords（巻頭言）/ features・middle・rest（記事。上ほど大きく組む）/ extras（常設記事・外部リンク）/
-#                  afterwords（編集後記。本文の HTML つき）/ missing（id の合わない行）
+#                  afterwords（編集後記。常設記事と同じ一行で出す）/ missing（id の合わない行）
 #
 # 任意の frontmatter（無くても全部フォールバックが効く）:
 #   号 index: hero_image（/images/ からの相対パス）, hero_caption（その写真の添え書き）, special_title（特集号の背表紙の題）
@@ -294,7 +294,6 @@ module Rubima
     # articles_in_volume の無い号（WIP 号）は同じディレクトリの記事を新しい順に。
     # 本文に目次を書いている号（0064 号まで）は articles_in_volume に移すまで空（本文の目次がそのまま出る）
     DIFFICULTY_NOTE_RE = /[（(]\s*難易度\s*[：:].*?[)）]/m
-    NOTE_MAX_CHARS = 1600   # 編集後記をそのまま載せる上限（全号の最長は 0043 号の約 1,400 字）
 
     def toc_of(idx, by_dir)
       dir = idx.relative_path[VOLUME_DIR_RE, 1]
@@ -317,7 +316,7 @@ module Rubima
         "middle" => middle,
         "rest" => rest,
         "extras" => entries.select { |e| e["kind"] == "extra" },
-        "afterwords" => entries.select { |e| e["kind"] == "afterword" }.each { |e| e["html"] = note_html(e["post"]) },
+        "afterwords" => entries.select { |e| e["kind"] == "afterword" },
         "missing" => entries.select { |e| e["kind"] == "missing" },
         "count" => articles.size,
       }
@@ -370,20 +369,6 @@ module Rubima
         m = text.match(/\A\#{1,2}\s+(.+?)\s*\#*\z/) or return nil
         return m[1].gsub(/\[([^\]]*)\]\([^)]*\)/, '\1')
       end
-      nil
-    end
-
-    # 編集後記の本文を号のページにそのまま載せる（Issue #4 / #85）。記事と同じに Liquid → Markdown を通す。
-    # 号の目次と編集後記は同じディレクトリに住むので、{{base}} の数え方も同じ
-    def note_html(post)
-      text = post.content.to_s
-      return nil if text.gsub(/\{%.*?%\}|\s+/m, "").size > NOTE_MAX_CHARS
-
-      text = Rubima::AuthorNote.render_liquid(post, text) if text.match?(/\{\{|\{%/)
-      html = @site.find_converter_instance(Jekyll::Converters::Markdown).convert(text).strip
-      html.empty? ? nil : html
-    rescue StandardError => e
-      Jekyll.logger.warn "Volume:", "編集後記を読めません（#{post.relative_path}）: #{e.message}"
       nil
     end
 

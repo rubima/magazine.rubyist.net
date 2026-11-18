@@ -416,16 +416,6 @@
     .theme-seg::before, .theme-seg button { transition: none; }
   }
 
-  /* 号ページ: 器は広幅、文章は 640px に留める（タイルだけ広がる） */
-  .volume .post-body > p,
-  .volume .post-body > ul,
-  .volume .post-body > ol,
-  .volume .post-body > blockquote,
-  .volume .post-body > h2,
-  .volume .post-body > h3 {
-    max-width: var(--container-narrow);
-  }
-
   .page-title { font-size: 28px; line-height: 1.5; }
 
   /* --- 号の目次のカードの著者欄（_includes/tile_authors.html・Issue #4 / #101）: 顔を重ねて（3 人まで）名前は全員 ---
@@ -1553,9 +1543,18 @@
   .volume { padding: 0; }   /* base の main { padding: 0 20px } を外す（頭の帯と写真を紙面いっぱいに敷くため） */
   .volume-main { max-width: calc(var(--container-wide) + 48px); margin: 0 auto; padding: 64px 24px 110px; }
   .volume .post-body > :first-child { margin-top: 0; }
-  /* 目次原稿（md）の節見出し（目次・次号予告・おねがい）はトップの節見出しと同じ明朝 */
+  /* 目次（.vol-toc）は紙面いっぱい。その外の本文（次号予告・おねがい・本文に書かれた古い号の目次）は
+     紙面の 2/3 の幅（720px）に留めて中央に置く（2026-11-18 taea 判。それまでは 640px を左寄せ） */
+  .volume .post-body > :not(.vol-toc) {
+    max-width: calc(var(--container-wide) * 2 / 3);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  /* 目次原稿（md）の節見出し（次号予告・おねがい）はトップの節見出しと同じ明朝に、下罫を一本 */
   .volume .post-body > h2 {
-    margin: 88px 0 30px;
+    margin: 88px auto 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-border);
     font-family: var(--font-display);
     font-size: 27px;
     font-weight: 600;
@@ -1564,11 +1563,16 @@
     font-feature-settings: var(--feature-serif);
   }
   .volume .post-body > h2:first-child { margin-top: 0; }
+  /* 「目次」の見出しは出さない（頭の題字の段のすぐ下から目次が始まるので、見出しが無くても目次と読める）。
+     カードの目次（.vol-toc の直前）と、本文に目次を書いている古い号の「## 目次」の両方。続く目次の頭の罫も外す */
+  .volume .post-body > h2:has(+ .vol-toc),
+  .volume .post-body > h2#目次 { display: none; }
+  .volume .post-body > h2#目次 + h3 { margin-top: 0; padding-top: 0; border-top: 0; }
   /* 本文に目次を書いている号（0064 号まで。articles_in_volume に移すまでの姿）: 見出しの頭の title_mark.gif を外して、
      罫線で区切った目次の行に（題 → 書いた人 → 紹介）。md は無改造 */
   .volume .post-body > h3 > img[src$="title_mark.gif"] { display: none; }
   .volume .post-body > h3:has(> img[src$="title_mark.gif"]) {
-    margin: 20px 0 0;
+    margin: 20px auto 0;
     padding-top: 20px;
     border-top: 1px solid var(--color-border);
     font-size: 16px;
@@ -1577,22 +1581,56 @@
   .volume .post-body > h3:has(> img[src$="title_mark.gif"]) a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
   .volume .post-body > h3:has(> img[src$="title_mark.gif"]) a:hover { color: var(--color-accent); }
   .volume .post-body > h3:has(> img[src$="title_mark.gif"]) + p,
-  .volume .post-body > h3:has(> img[src$="title_mark.gif"]) + p + p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.8; color: var(--color-text-sub); }
+  .volume .post-body > h3:has(> img[src$="title_mark.gif"]) + p + p { margin: 6px auto 0; font-size: 13.5px; line-height: 1.8; color: var(--color-text-sub); }
   @media (max-width: 900px) {
     .volume-main { padding-top: 44px; padding-bottom: 80px; }
     .volume .post-body > h2 { margin-top: 72px; font-size: 24px; }
   }
 
-  /* ---------- _includes/volume/hero.html（号のページの頭: 題字 → 紙面いっぱいの写真） ---------- */
+  /* ---------- _includes/volume/hero.html（号のページの頭: 流れる写真の帯 → 題字の段） ---------- */
   .vol-hero { background: var(--color-bg-soft); }
-  .vol-hero-head { max-width: calc(var(--container-wide) + 48px); margin: 0 auto; padding: 60px 24px 44px; }
-  .vol-hero-nophoto .vol-hero-head { padding-bottom: 60px; }
-  /* 題字はバックナンバー一覧の見開き（.bn-mast）・トップの最新号（.hero-eyebrow）と同じ組み: 小さな誌名と発行年月 → 大きな号数 */
-  .vol-mast { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 12px; }
-  .vol-mast-name { font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
-  .vol-mast-date { letter-spacing: 0.08em; color: var(--color-text-sub); }
-  .vol-mast-date::before { content: "—"; margin-right: 14px; color: var(--color-border); }
-  /* 「編集中」の札: トップの「最新号」の札（.hero-badge）と同じ形に、鉛筆の印を一つ（絵文字は使わない・単色） */
+  /* 写真の帯: サイトヘッダの直下に隙間なく、窓の端から端まで。写真は高さを揃えて元の縦横比のまま並べ、右から左へ流す。
+     列は二回並べてあるので、半分（-50%）送ったところで頭に戻すと継ぎ目が出ない。隙間は gap でなく写真の右の余白で取る
+     （gap だと半分の境目に一つ足りず、戻る時に 3px 跳ねる）。速さは写真の数に比例させて、何枚の号でも同じ速さに見せる */
+  .vol-reel { --reel-h: clamp(220px, 26vw, 420px); overflow: hidden; background: var(--color-tint); }
+  .vol-reel-track { display: flex; width: max-content; animation: vol-reel calc(var(--reel-n) * 9s) linear infinite; }
+  .vol-reel-track img { display: block; flex: none; height: var(--reel-h); width: auto; margin-right: 3px; }
+  @keyframes vol-reel { to { translate: -50% 0; } }
+  /* 1 枚の号: 流さずに横いっぱい */
+  .vol-reel-still img { display: block; width: 100%; height: var(--reel-h); object-fit: cover; }
+  @media (prefers-reduced-motion: reduce) {
+    .vol-reel-track { animation: none; }
+  }
+  /* 題字の段: 左に誌名・発行年月・号数、縦の罫を挟んで右に誌の紹介 */
+  .vol-hero-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    max-width: calc(var(--container-wide) + 48px);
+    margin: 0 auto;
+    padding: 52px 24px 56px;
+  }
+  .vol-hero-nophoto .vol-hero-head { padding-top: 60px; padding-bottom: 60px; }
+  .vol-hero-id { padding-right: 56px; }
+  .vol-hero-badge { margin-bottom: 14px; }
+  /* 題字はバックナンバー一覧の見開き（.bn-mast）・トップの最新号（.hero-eyebrow）と同じ字の組み: 誌名 → 発行年月 → 大きな号数 */
+  .vol-mast { display: flex; flex-direction: column; gap: 6px; }
+  .vol-mast-name { font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: 0.22em; text-transform: uppercase; }
+  .vol-mast-date { font-size: 12.5px; letter-spacing: 0.08em; color: var(--color-text-sub); }
+  /* 罫は題字の段の高さいっぱいに引き、紹介は罫の右で上下の真ん中に */
+  .vol-hero-copy {
+    display: flex;
+    align-items: center;
+    max-width: calc(520px + 57px);
+    padding: 0 0 0 56px;
+    border-left: 1px solid var(--color-border);
+    font-family: var(--font-serif);
+    font-size: 16.5px;
+    line-height: 2.05;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+    color: var(--color-text);   /* 薄墨でなく墨（2026-11-18 taea 判） */
+  }
+  /* 「編集中」の札: トップの「最新号」の札（.hero-badge）と同じ形に、工事の道具の印を一つ（絵文字は使わない・単色） */
   .wip-badge {
     display: inline-flex;
     align-items: center;
@@ -1607,7 +1645,7 @@
   }
   .wip-badge .icon-wip { width: 13px; height: 13px; fill: currentColor; }
   .vol-title {
-    margin-top: 14px;
+    margin-top: -10px;   /* 大きな数字は行の上に空きを抱えているので、負の余白で誌名に寄せる */
     font-family: var(--font-display);
     font-size: 46px;
     font-weight: 600;
@@ -1618,54 +1656,20 @@
   }
   .vol-title .vol-num-digits { font-size: 136px; }
   .vol-title .vol-num-go { font-size: 28px; }
-  /* 写真: 4 列 2 段の升目に、1 枚目を大きく（2×2）。枚数で組みを変える。写真どうしは細い隙間だけで接する（見開きの .bn-photos と同じ） */
-  .vol-photos {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: 3px;
-    height: clamp(320px, 35vw, 600px);
-  }
-  .vol-photo { position: relative; display: block; min-width: 0; min-height: 0; overflow: hidden; background: var(--color-tint); }
-  .vol-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s ease; }
-  a.vol-photo:hover img { scale: 1.03; }
-  .vol-photos .vol-photo:first-child { grid-column: span 2; grid-row: span 2; }
-  .vol-photos-4 .vol-photo:nth-child(2) { grid-row: span 2; }
-  .vol-photos-3 .vol-photo:nth-child(n+2) { grid-column: span 2; }
-  .vol-photos-2 .vol-photo:nth-child(2) { grid-column: span 2; grid-row: span 2; }
-  .vol-photos-1 { height: clamp(260px, 30vw, 520px); }
-  .vol-photos-1 .vol-photo:first-child { grid-column: 1 / -1; }
-  /* 添え書き（どの記事の写真か）: 触れた時・キーボードで止まった時だけ、写真の裾に浮かぶ */
-  .vol-photo-cap {
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    padding: 36px 16px 12px;
-    background: linear-gradient(to top, rgba(20, 18, 14, 0.62), rgba(20, 18, 14, 0));
-    font-size: 12px;
-    line-height: 1.6;
-    color: #fff;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-  }
-  .vol-photo:hover .vol-photo-cap,
-  .vol-photo:focus-visible .vol-photo-cap { opacity: 1; }
-  @media (prefers-reduced-motion: reduce) {
-    .vol-photo img, .vol-photo-cap { transition: none; }
-  }
   @media (max-width: 900px) {
-    .vol-hero-head { padding-top: 40px; padding-bottom: 32px; }
+    .vol-reel { --reel-h: clamp(180px, 36vw, 300px); }
+    /* 題字と紹介を縦に積む: 縦の罫は横の罫に */
+    .vol-hero-head { grid-template-columns: minmax(0, 1fr); padding-top: 36px; padding-bottom: 40px; }
+    .vol-hero-id { padding-right: 0; }
+    .vol-hero-copy { display: block; max-width: none; margin-top: 26px; padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--color-border); font-size: 15px; }
     .vol-title { font-size: 34px; }
     .vol-title .vol-num-digits { font-size: 104px; }
     .vol-title .vol-num-go { font-size: 24px; }
-    /* 写真は 2 列に: 1 枚目を横いっぱい、残りを二つずつ。4 枚の時は最後の 1 枚も横いっぱいに */
-    .vol-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; height: auto; }
-    .vol-photos .vol-photo:nth-child(n) { grid-column: auto; grid-row: auto; aspect-ratio: 4 / 3; }
-    .vol-photos .vol-photo:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
-    .vol-photos-4 .vol-photo:last-child { grid-column: 1 / -1; aspect-ratio: 8 / 3; }
-    .vol-photos-2 .vol-photo:first-child { grid-column: auto; aspect-ratio: 4 / 3; }
   }
   @media (max-width: 480px) {
-    .vol-hero-head { padding-top: 30px; padding-bottom: 26px; }
+    .vol-reel { --reel-h: 170px; }
+    .vol-hero-head { padding-top: 28px; padding-bottom: 32px; }
+    .vol-mast-name { font-size: 16px; }
     .vol-title { font-size: 29px; }
     .vol-title .vol-num-digits { font-size: 84px; }
     .vol-title .vol-num-go { font-size: 20px; }
@@ -2062,13 +2066,11 @@
   :where(.vol-toc) :where(h3, p, ul, ol, li, dl, dt, dd) { margin: 0; padding: 0; }
   :where(.vol-toc) :where(a) { color: inherit; text-decoration: none; word-break: normal; }
   :where(.vol-toc) :where(img) { margin: 0; border-radius: 0; }
-  /* 目次の頭に墨の罫を一本（ここから目次）。あとの区切りは薄い罫 */
-  .vol-toc > :first-child { border-top: 1px solid var(--color-text); }
   .vol-toc .tile-authors img,
   .vol-toc .tile-authors .noface { width: 22px; height: 22px; border-radius: 50%; }
   .vol-toc-missing { padding: 14px 4px; font-size: 14px; color: var(--color-accent); }
 
-  /* 巻頭言: 目次の一番上に一行で（左に「巻頭言」、中に題と紹介と書いた人） */
+  /* 巻頭言: 目次の一番上に一行で（左に見出し「巻頭言」、中に題と書いた人）。紹介文は出さない（2026-11-18 taea 判） */
   .vol-lead {
     display: grid;
     grid-template-columns: 200px minmax(0, 1fr) auto;
@@ -2095,7 +2097,6 @@
     transition: color 0.2s ease;
   }
   .vol-lead:hover .vol-lead-title { color: var(--color-accent); }
-  .vol-lead-summary { font-size: 13.5px; line-height: 1.8; color: var(--color-text-sub); }
   .vol-lead-go { display: inline-flex; align-items: center; gap: 1px; font-size: 13px; color: var(--color-text-sub); transition: color 0.2s ease; }
   .vol-lead-go svg { width: 17px; height: 17px; fill: currentColor; transition: transform 0.2s ease; }
   .vol-lead:hover .vol-lead-go { color: var(--color-accent); }
@@ -2140,9 +2141,9 @@
   .vol-cards-4 .card-heading { font-size: 14px; line-height: 1.6; }
   .vol-cards-4 .card-summary { font-size: 12px; }
   .vol-cards-4 .tile-authors { font-size: 12px; }
-  /* 写真の無い記事: 写真の枠は出さず、題と説明文で立つ（説明文は長めに見せる） */
-  .vol-card-nophoto .card-summary { -webkit-line-clamp: 6; }
-  .vol-cards-feature .vol-card-nophoto .card-heading { font-size: 26px; }
+  /* 写真の無い記事の色面（.card-word）: 段の大きさに合わせて短語の字を変える */
+  .vol-cards-3 .card-word { font-size: 28px; }
+  .vol-cards-4 .card-word { font-size: 22px; }
 
   /* 常設記事・外部リンク（First Step Ruby・RubyEventCheck）: 一行ずつ。題の列は巻頭言の「巻頭言」の列と揃える */
   .vol-extras { list-style: none; border-bottom: 1px solid var(--color-border); }
@@ -2151,35 +2152,12 @@
   .vol-extra-title { font-size: 14.5px; font-weight: 700; line-height: 1.6; transition: color 0.2s ease; }
   .vol-extras a:hover .vol-extra-title { color: var(--color-accent); }
   .vol-extra-out { margin-left: 6px; font-weight: 400; color: var(--color-text-sub); }
+  .vol-extra-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .vol-extra-body:empty { display: none; }
   .vol-extra-summary { font-size: 13px; line-height: 1.8; color: var(--color-text-sub); }
+  .vol-extras .tile-authors { font-size: 12.5px; }
 
-  /* 編集後記: 目次の一番下に本文をそのまま（一段深い紙の板。記事の文末の箱 .end-box と同じあしらい） */
-  .vol-note { margin-top: 56px; padding: 34px 40px 26px; border-radius: var(--radius-card); background: var(--color-bg-soft); }
-  .vol-note-title {
-    margin-bottom: 18px;
-    font-family: var(--font-display);
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: var(--tracking-serif);
-    font-feature-settings: var(--feature-serif);
-  }
-  .vol-note-body { max-width: 760px; font-size: 14.5px; line-height: 1.95; }
-  .vol-note-body :is(p, ul, ol, dl) { margin: 0 0 12px; }
-  .vol-note-body :is(ul, ol) { padding-left: 1.4em; }
-  .vol-note-body :is(h1, h2, h3, h4) { margin: 0 0 14px; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.7; }
-  .vol-note-body dt { margin-top: 14px; font-size: 13px; font-weight: 700; }
-  .vol-note-body dt:first-child { margin-top: 0; }
-  .vol-note-body dd { margin-top: 2px; }
-  .vol-note-body > :last-child { margin-bottom: 0; }
-  .vol-note-body a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
-  /* 一言が四人以上の号（お題に一人一言の頃）は二段に流す */
-  .vol-note-body:has(dt:nth-of-type(4)) { max-width: none; }
-  .vol-note-body dl:has(dt:nth-of-type(4)) { columns: 2; column-gap: 48px; }
-  .vol-note-body dl:has(dt:nth-of-type(4)) dt { break-after: avoid; }
-  .vol-note-body dl:has(dt:nth-of-type(4)) dd { break-inside: avoid; }
-  .vol-note-more { margin-top: 14px; text-align: right; }
-
-  /* 編集中の号: 編集後記の場所にお知らせを一枚（印は札と同じ鉛筆・単色） */
+  /* 編集中の号: 編集後記の場所にお知らせを一枚（印は札と同じ工事の道具・単色） */
   .vol-wip-note {
     display: flex;
     align-items: flex-start;
@@ -2209,10 +2187,7 @@
     }
     .vol-cards .card:nth-child(2n+1)::after { left: 0; }
     .vol-cards-feature .card-heading { font-size: 19px; }
-    .vol-cards-feature .vol-card-nophoto .card-heading { font-size: 21px; }
     .vol-extras a { grid-template-columns: minmax(0, 1fr); padding: 16px 2px; }
-    .vol-note { padding: 28px 28px 22px; }
-    .vol-note-body dl:has(dt:nth-of-type(4)) { columns: 1; }
   }
   @media (max-width: 480px) {
     .vol-lead { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
@@ -2226,7 +2201,7 @@
       left: 0; right: 0; top: -18px;
       border-top: 1px solid var(--color-border);
     }
-    .vol-note, .vol-wip-note { padding: 22px 20px; }
+    .vol-wip-note { padding: 22px 20px; }
   }
 
   /* ---------- _includes/home/hero.html（トップ 1. 最新号） ---------- */

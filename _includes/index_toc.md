@@ -26,10 +26,10 @@ articles_in_volume:
 
 【リニューアル】出力をリストから「雑誌の目次」の組みに変更（Issue #4）。
 振り分けは _plugins/home_data.rb が済ませて page.volume_toc に配る（目次原稿の順は変えない）:
-- 巻頭言 … 一番上に一行で。題は巻頭言の本文の頭の見出しから引く
+- 巻頭言 … 一番上に一行で。題は巻頭言の本文の頭の見出しから引く。目次原稿の紹介文（comment）は出さない
 - 記事 … トップの最新記事と同じカード。上の記事ほど大きく（大 2 列 → 中 3 列 → 小 4 列）
 - 常設記事・外部リンク（First Step Ruby・RubyEventCheck）… 下に一行ずつ
-- 編集後記 … 一番下に本文をそのまま載せる（個別ページへのリンクつき）
+- 編集後記 … 常設記事と同じ一行で一番下に（本文は載せない。書いた人は記事の著者から）
 - comment 中の「(難易度：低)」等は外して、日付の隣に小さな字で出す（難易度は 0065 号まで。0066 号から廃止・Issue #36）
 
 【WIP 号の自動収集】articles_in_volume が無い（= wip の）号では、
@@ -47,14 +47,12 @@ articles_in_volume:
 {%- endfor -%}
 {%- for e in toc.forewords -%}
 <a class="vol-lead" href="{{ base }}{{ e.post.url }}">
-<span class="vol-lead-label">巻頭言</span>
-<span class="vol-lead-body">
-{%- if e.headline -%}<span class="vol-lead-title">{{ e.headline }}</span>{%- endif -%}
-{%- assign lead_summary = e.summary | default: e.post.summary -%}
-{%- if lead_summary -%}<span class="vol-lead-summary">{{ lead_summary | escape }}</span>{%- endif -%}
-{%- if e.post.author_list.size > 0 -%}<span class="tile-authors"><span class="chip-stack">{%- for a in e.post.author_list limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span><span class="chip-name">{%- include author_names.html authors=e.post.author_list -%}</span></span>
-{%- elsif e.authors_text -%}<span class="tile-authors"><span class="chip-name">{{ e.authors_text }}</span></span>{%- endif -%}
-</span>
+<h3 class="vol-lead-label">巻頭言</h3>
+<div class="vol-lead-body">
+{%- if e.headline -%}<p class="vol-lead-title">{{ e.headline }}</p>{%- endif -%}
+{%- if e.post.author_list.size > 0 -%}<p class="tile-authors"><span class="chip-stack">{%- for a in e.post.author_list limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span><span class="chip-name">{%- include author_names.html authors=e.post.author_list -%}</span></p>
+{%- elsif e.authors_text -%}<p class="tile-authors"><span class="chip-name">{{ e.authors_text }}</span></p>{%- endif -%}
+</div>
 <span class="vol-lead-go">読む{% include icon_chevron.html %}</span>
 </a>
 {%- endfor -%}
@@ -73,28 +71,30 @@ articles_in_volume:
 {%- for e in toc.rest -%}{%- include volume/toc_card.html e=e -%}{%- endfor -%}
 </div>
 {%- endif -%}
-{%- if toc.extras.size > 0 -%}
+{%- assign toc_rows = toc.extras | concat: toc.afterwords -%}
+{%- if toc_rows.size > 0 -%}
 <ul class="vol-extras">
-{%- for e in toc.extras -%}
+{%- for e in toc_rows -%}
 <li>
 {%- if e.external -%}
 <a href="{{ e.url }}" target="_blank" rel="noopener"><span class="vol-extra-title">{{ e.title }}<span class="vol-extra-out" aria-label="（外部サイト）">↗</span></span>
 {%- else -%}
-<a href="{{ base }}{{ e.post.url }}"><span class="vol-extra-title">{{ e.title }}</span>
+<a href="{{ base }}{{ e.post.url }}"><span class="vol-extra-title">{% if e.kind == "afterword" %}編集後記{% else %}{{ e.title }}{% endif %}</span>
 {%- endif -%}
+<span class="vol-extra-body">
 {%- if e.summary -%}<span class="vol-extra-summary">{{ e.summary | escape }}</span>{%- endif -%}
+{%- comment -%} 書いた人: 編集後記は記事の著者（るびま編集部）を必ず。ほかは目次原稿の authors の字 → "" なら出さない → 記事の著者 {%- endcomment -%}
+{%- assign row_authors = e.post.author_list -%}
+{%- if e.kind != "afterword" and e.authors_text -%}<span class="tile-authors">{%- if row_authors.size > 0 -%}<span class="chip-stack">{%- for a in row_authors limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span>{%- endif -%}<span class="chip-name">{{ e.authors_text }}</span></span>
+{%- elsif e.kind != "afterword" and e.no_authors -%}
+{%- elsif row_authors.size > 0 -%}<span class="tile-authors"><span class="chip-stack">{%- for a in row_authors limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span><span class="chip-name">{%- include author_names.html authors=row_authors -%}</span></span>
+{%- endif -%}
+</span>
 </a>
 </li>
 {%- endfor -%}
 </ul>
 {%- endif -%}
-{%- for e in toc.afterwords -%}
-<section class="vol-note">
-<h3 class="vol-note-title">編集後記</h3>
-{%- if e.html -%}<div class="vol-note-body">{{ e.html }}</div>{%- endif -%}
-<p class="vol-note-more"><a class="section-more" href="{{ base }}{{ e.post.url }}">編集後記のページへ{% include icon_chevron.html %}</a></p>
-</section>
-{%- endfor -%}
 {%- if page.wip -%}
 <div class="vol-wip-note" role="note">{% include icon_wip.html %}<p><strong>この号は現在編集中です。</strong>これからも記事が追加されます。お楽しみに。</p></div>
 {%- endif -%}
