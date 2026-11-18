@@ -2084,7 +2084,16 @@
   }
   .vol-lead-label { font-size: 16px; font-weight: 700; line-height: 1.6; transition: color 0.2s ease; }
   .vol-lead:hover .vol-lead-label { color: var(--color-accent); }
-  .vol-lead-title { margin-left: 1.2em; }
+  /* 巻頭言の題だけは明朝で大きく見せる（号の顔。2 列のカードの題と同じ字の組み） */
+  .vol-lead-title {
+    margin-left: 20px;
+    font-family: var(--font-serif);
+    font-size: 26px;
+    line-height: 1.5;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+    word-break: auto-phrase;
+  }
   .vol-lead > .tile-authors { justify-self: end; font-size: 12.5px; }
 
   /* 記事: トップの最新記事と同じカードと罫線グリッド（.card / .cards）を、段ごとに列の数を変えて着る。
@@ -2180,6 +2189,7 @@
     /* 一行ものと同じく縦に積む（書いた人も左へ） */
     .vol-lead { grid-template-columns: minmax(0, 1fr); padding: 16px 2px; }
     .vol-lead > .tile-authors { justify-self: start; }
+    .vol-lead-title { font-size: 21px; }
     /* 2 列: 列の数ごとの罫を打ち消してから、2 列用に引き直す（トップの .cards の 2 列と同じ） */
     .vol-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px 36px; padding: 36px 0; }
     .vol-cards .card:nth-child(n)::before { content: ""; left: -18px; }
