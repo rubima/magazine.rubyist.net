@@ -2104,7 +2104,8 @@
 
   /* 記事: トップの最新記事と同じカードと罫線グリッド（.card / .cards）を、段ごとに列の数を変えて着る。
      上の段ほど大きく（大 2 列 → 中 3 列 → 小 4 列）。縦罫は列の間だけ、段の折り返しに横罫——列の数ごとに引き直す */
-  .vol-cards { display: grid; gap: 60px 48px; padding: 44px 0; border-bottom: 1px solid var(--color-border); }
+  /* 行の間（88px）は段の組の上下の余白（44px ×2）と同じ広さに。横罫はその真ん中（-44px） */
+  .vol-cards { display: grid; gap: 88px 48px; padding: 44px 0; border-bottom: 1px solid var(--color-border); }
   .vol-cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vol-cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .vol-cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -2117,35 +2118,49 @@
   .vol-cards-3 .card:nth-child(n+4)::after,
   .vol-cards-4 .card:nth-child(n+5)::after {
     content: "";
-    left: -48px; right: 0; top: -30px;
+    left: -48px; right: 0; top: -44px;
     border-top: 1px solid var(--color-border);
   }
   .vol-cards-2 .card:nth-child(2n+1)::after,
   .vol-cards-3 .card:nth-child(3n+1)::after,
   .vol-cards-4 .card:nth-child(4n+1)::after { left: 0; }
+  /* 横に並んだカードは段の高さに揃って伸びる（grid の stretch）。中身を縦に積み、著者の欄だけ底へ寄せて、隣どうしの著者の高さを揃える */
+  .vol-card { display: flex; flex-direction: column; }
+  .vol-card > .tile-authors { margin-top: auto; }
   .vol-card .card-date { font-variant-numeric: tabular-nums; }
+  /* 説明文はふだんは灰、カードに触れた時（キーボードで止まった時も）だけ墨に */
+  .vol-card .card-summary { transition: color 0.2s ease; }
+  .vol-card:hover .card-summary,
+  .vol-card:focus-visible .card-summary { color: var(--color-text); }
   /* 大きい段: 写真は横長に、題は記事ページの題と同じ明朝で */
+  /* 大きい段は列の間を広く（48 → 80px）。縦罫は列の間の真ん中、二段目の横罫は列の間ぶん左へ */
+  .vol-cards-feature { column-gap: 80px; }
+  .vol-cards-feature .card::before { left: -40px; }
+  .vol-cards-feature .card:nth-child(n+3)::after { left: -80px; }
+  .vol-cards-feature .card:nth-child(2n+1)::after { left: 0; }
   .vol-cards-feature .card-thumb { aspect-ratio: 3 / 2; margin-bottom: 20px; }
   .vol-cards-feature .card-heading {
     margin-bottom: 12px;
     font-family: var(--font-serif);
-    font-size: 22px;
-    line-height: 1.55;
+    font-size: 25px;
+    line-height: 1.5;
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
   }
   .vol-cards-feature .card-summary { margin-bottom: 14px; font-size: 14px; }
-  /* 中・小の段（3 列・4 列）は写真か文かのどちらかで立つ（2026-11-18 taea 案）: 写真のある記事は写真と題だけ（説明文は出さない）。
-     写真の無い記事（.vol-card-text）は色面を置かず、題を大きくして説明文で読ませる */
-  .vol-card-text .card-heading { margin-bottom: 12px; font-size: 20px; line-height: 1.55; }
-  .vol-card-text .card-summary { margin-bottom: 14px; font-size: 13.5px; line-height: 1.9; -webkit-line-clamp: 8; }
-  /* 小さい段 */
+  /* 中・小の段（3 列・4 列）: 写真の無い記事（.vol-card-text）は色面を置かず、題と説明文で読ませる（2026-11-18 taea 案）。
+     題と説明文の字は写真の有る無しで変えず、段ごとに一つ。説明文は写真のある記事は 3 行まで、無い記事は 8 行まで */
+  /* 写真は大きい段と同じ 3:2 に浅く切る（トップのカードの 4:3 より低く。説明文を出すぶんカードの丈を抑える） */
+  .vol-cards-3 .card-thumb,
+  .vol-cards-4 .card-thumb { aspect-ratio: 3 / 2; }
+  .vol-cards-3 .card-heading { margin-bottom: 12px; font-size: 20px; line-height: 1.55; }
+  .vol-cards-3 .card-summary { margin-bottom: 14px; font-size: 13.5px; line-height: 1.9; }
+  .vol-card-text .card-summary { -webkit-line-clamp: 8; }
+  /* 小さい段: 列が細いので、題と説明文は中の段より一回り小さく */
   .vol-cards-4 .card-thumb { margin-bottom: 14px; }
-  .vol-cards-4 .card-heading { font-size: 14px; line-height: 1.6; }
+  .vol-cards-4 .card-heading { margin-bottom: 12px; font-size: 17px; line-height: 1.55; }
+  .vol-cards-4 .card-summary { margin-bottom: 14px; font-size: 12.5px; line-height: 1.85; }
   .vol-cards-4 .tile-authors { font-size: 12px; }
-  /* 小さい段の写真の無い記事: 列が細いので、題と説明文は中の段より一回り小さく */
-  .vol-cards-4 .vol-card-text .card-heading { font-size: 17px; line-height: 1.55; }
-  .vol-cards-4 .vol-card-text .card-summary { font-size: 12.5px; line-height: 1.85; }
 
   /* 常設記事・外部リンク（First Step Ruby・RubyEventCheck）: 一行ずつ。題の列は巻頭言の「巻頭言」の列と揃える */
   .vol-extras { list-style: none; border-bottom: 1px solid var(--color-border); }
@@ -2180,29 +2195,29 @@
     .vol-lead-label { font-size: 19px; }
     .vol-lead-title { font-size: 19px; }
     /* 2 列: 列の数ごとの罫を打ち消してから、2 列用に引き直す（トップの .cards の 2 列と同じ） */
-    .vol-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px 36px; padding: 36px 0; }
+    .vol-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px 36px; padding: 36px 0; }
     .vol-cards .card:nth-child(n)::before { content: ""; left: -18px; }
     .vol-cards .card:nth-child(2n+1)::before { content: none; }
     .vol-cards .card:nth-child(n)::after { content: none; }
     .vol-cards .card:nth-child(n+3)::after {
       content: "";
-      left: -36px; right: 0; top: -23px;
+      left: -36px; right: 0; top: -36px;
       border-top: 1px solid var(--color-border);
     }
     .vol-cards .card:nth-child(2n+1)::after { left: 0; }
-    .vol-cards-feature .card-heading { font-size: 19px; }
+    .vol-cards-feature .card-heading { font-size: 21px; }
     .vol-extras a { grid-template-columns: minmax(0, 1fr); padding: 16px 2px; }
   }
   @media (max-width: 480px) {
     .vol-lead { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
     .vol-lead-label { grid-column: 1 / -1; }
     /* 1 列: 縦罫は無し、記事の間は横罫だけ */
-    .vol-cards { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 30px 0; }
+    .vol-cards { grid-template-columns: minmax(0, 1fr); gap: 60px; padding: 30px 0; }
     .vol-cards .card:nth-child(n)::before { content: none; }
     .vol-cards .card:nth-child(n)::after { content: none; }
     .vol-cards .card:nth-child(n+2)::after {
       content: "";
-      left: 0; right: 0; top: -18px;
+      left: 0; right: 0; top: -30px;
       border-top: 1px solid var(--color-border);
     }
     .vol-wip-note { padding: 22px 20px; }
