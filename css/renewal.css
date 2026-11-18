@@ -1704,6 +1704,11 @@
     font-feature-settings: var(--feature-serif);
   }
   .kicker-num { font-size: 1.5em; font-variant-numeric: tabular-nums; }
+  /* 号数とシリーズ名の間の縦罫は、大きな号数の高さに合わせて伸ばす（.meta-row の 0.9em では号数の横で短く見える） */
+  .article-kicker > * + *::before { height: 1.3em; vertical-align: -0.28em; }
+  /* シリーズ名は大きな号数の横で浮いて見えるので 1px 沈める。罫はシリーズ名の中（::before）にあるので、逆に 1px 持ち上げて据え置く */
+  .article-kicker > .kicker-series { position: relative; top: 1px; }
+  .article-kicker > .kicker-series::before { vertical-align: calc(-0.28em + 1px); }
   /* シリーズ名は字間を詰める（長い名前が多いので） */
   .kicker-series { letter-spacing: 0.06em; }
   /* 肩書きとメタの並び（縦罫で区切る）は components 層の .meta-row。ここは字の大きさと色だけ */
