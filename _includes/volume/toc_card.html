@@ -3,6 +3,8 @@
 include.e に page.volume_toc の一件（post / title / summary / authors_text / no_authors）。
 include.summary: 説明文を出す（小さい段では出さない）。
 写真の無い記事は、トップの最新記事と同じ桜鼠の色面 + 短語（thumbnail_text。無ければ素の色面）を写真の代わりに置く。
+include.mix（中の段・3 列）: 写真か文かのどちらかで立たせる（2026-11-18 taea 案）。写真のある記事は写真と題だけ（説明文は出さない）、
+写真の無い記事は色面を置かず、題を大きくして説明文を出す（.vol-card-text）。
 難易度は日付の隣に小さな字で（0066 号から廃止なので目立たせない・Issue #36 / #82）。
 改行を出さない（index_toc.md は Markdown の中に置かれる）
 {%- endcomment -%}
@@ -10,8 +12,13 @@ include.summary: 説明文を出す（小さい段では出さない）。
 {%- assign p = e.post -%}
 {%- assign e_summary = e.summary | default: p.summary -%}
 {%- assign show_summary = include.summary -%}
-<a class="card vol-card" href="{{ base }}{{ p.url }}">
+{%- assign text_only = false -%}
+{%- if include.mix -%}
+{%- if p.first_image -%}{%- assign show_summary = false -%}{%- else -%}{%- assign show_summary = true -%}{%- assign text_only = true -%}{%- endif -%}
+{%- endif -%}
+<a class="card vol-card{% if text_only %} vol-card-text{% endif %}" href="{{ base }}{{ p.url }}">
 {%- if p.first_image -%}<div class="card-thumb"><img src="{{ base }}{{ site.baseurl }}/images/{{ p.first_image }}" alt="" loading="lazy"></div>
+{%- elsif text_only -%}
 {%- else -%}<div class="card-thumb card-word">{{ p.thumbnail_text }}</div>{%- endif -%}
 <p class="card-date"><time datetime="{{ p.published_on }}">{{ p.published_on }}</time>{%- if p.difficulty %} · 難易度：{{ p.difficulty | escape }}{% endif -%}</p>
 <h3 class="card-heading">{{ e.title }}</h3>

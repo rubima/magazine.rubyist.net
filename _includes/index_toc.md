@@ -27,7 +27,8 @@ articles_in_volume:
 【リニューアル】出力をリストから「雑誌の目次」の組みに変更（Issue #4）。
 振り分けは _plugins/home_data.rb が済ませて page.volume_toc に配る（目次原稿の順は変えない）:
 - 巻頭言 … 一番上に一行で。題は巻頭言の本文の頭の見出しから引く。目次原稿の紹介文（comment）は出さない
-- 記事 … トップの最新記事と同じカード。上の記事ほど大きく（大 2 列 → 中 3 列 → 小 4 列）
+- 記事 … トップの最新記事と同じカード。上の記事ほど大きく（大 2 列 → 中 3 列 → 小 4 列）。
+  中の段は写真か文かのどちらかで立つ（写真のある記事は写真と題だけ、写真の無い記事は色面を置かず大きな題と説明文）
 - 常設記事・外部リンク（First Step Ruby・RubyEventCheck）… 下に一行ずつ
 - 編集後記 … 常設記事と同じ一行で一番下に（本文は載せない。書いた人は記事の著者から）
 - comment 中の「(難易度：低)」等は外して、日付の隣に小さな字で出す（難易度は 0065 号まで。0066 号から廃止・Issue #36）
@@ -63,7 +64,7 @@ articles_in_volume:
 {%- endif -%}
 {%- if toc.middle.size > 0 -%}
 <div class="vol-cards vol-cards-3">
-{%- for e in toc.middle -%}{%- include volume/toc_card.html e=e summary=true -%}{%- endfor -%}
+{%- for e in toc.middle -%}{%- include volume/toc_card.html e=e summary=true mix=true -%}{%- endfor -%}
 </div>
 {%- endif -%}
 {%- if toc.rest.size > 0 -%}
