@@ -12,9 +12,11 @@
     <main class="volume">
       {% include volume/hero.html v=page.volume %}
       <div class="volume-main">
+        {%- if page.wip %}{% include volume/wip_note.html at="top" %}{% endif %}
         <div class="post-body">
           {{ content | remove: vol_copy }}
         </div>
+        {%- if page.wip %}{% include volume/wip_note.html at="bottom" %}{% endif %}
       </div>
     </main>
     {% else %}

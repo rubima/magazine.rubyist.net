@@ -1611,7 +1611,6 @@
   }
   .vol-hero-nophoto .vol-hero-head { padding-top: 60px; padding-bottom: 60px; }
   .vol-hero-id { padding-right: 56px; }
-  .vol-hero-badge { margin-bottom: 14px; }
   /* 題字はバックナンバー一覧の見開き（.bn-mast）・トップの最新号（.hero-eyebrow）と同じ字の組み: 誌名 → 発行年月 → 大きな号数 */
   .vol-mast { display: flex; flex-direction: column; gap: 6px; }
   .vol-mast-name { font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: 0.38em; text-transform: uppercase; }
@@ -1630,20 +1629,6 @@
     font-feature-settings: var(--feature-serif);
     color: var(--color-text);   /* 薄墨でなく墨（2026-11-18 taea 判） */
   }
-  /* 「編集中」の札: トップの「最新号」の札（.hero-badge）と同じ形に、工事の道具の印を一つ（絵文字は使わない・単色） */
-  .wip-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 13px 5px 10px;
-    border-radius: 4px;
-    background: var(--color-text);
-    font-size: 11px;
-    line-height: 1.95;
-    letter-spacing: 0.18em;
-    color: var(--color-bg);
-  }
-  .wip-badge .icon-wip { width: 13px; height: 13px; fill: currentColor; }
   .vol-title {
     margin-top: -10px;   /* 大きな数字は行の上に空きを抱えているので、負の余白で誌名に寄せる */
     font-family: var(--font-display);
@@ -2188,24 +2173,32 @@
   /* 中身が書いた人だけの行（編集後記）: 行の揃えは字の並び線だと顔の丸の下端に揃ってしまうので、上下の真ん中で揃える */
   .vol-extras a:has(.vol-extra-body > .tile-authors:first-child) { align-items: center; }
 
-  /* 編集中の号: 編集後記の場所にお知らせを一枚（印は札と同じ工事の道具・単色） */
+  /* 編集中の号のお知らせ（volume/wip_note.html）: 号の頭のすぐ下と本文の一番最後の二か所。赤枠・赤字・地は透かしで適度に目立たせる */
   .vol-wip-note {
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    margin-top: 56px;
-    padding: 24px 30px;
+    padding: 20px 28px;
+    border: 1px solid var(--color-accent);
     border-radius: var(--radius-card);
-    background: var(--color-bg-soft);
     font-size: 14.5px;
     line-height: 1.9;
+    color: var(--color-accent);
   }
-  .vol-wip-note .icon-wip { flex-shrink: 0; width: 20px; height: 20px; margin-top: 4px; fill: var(--color-text-sub); }
+  /* 上のお知らせの上下の空きを見た目で揃える: 上は .volume-main の上の余白（64px）、下はこの余白 + 目次のカードの組の上の余白（44px） */
+  .vol-wip-note-top { margin-bottom: 20px; }
+  .vol-wip-note p { margin: 0; }
+  .vol-wip-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .vol-wip-note a:hover { text-decoration-thickness: 2px; }
+  .vol-wip-out { display: inline-block; margin-left: 3px; text-decoration: none; }   /* 外部サイトの印（常設記事の行の ↗ と同じ）。inline-block で下線をかぶらない */   /* 頭の下の一枚は目次（.vol-toc）の外なので、段落の余白を自分で外す */
+  .vol-wip-note-bottom { margin-top: 64px; }
+  .vol-wip-note .icon-wip { flex-shrink: 0; width: 20px; height: 20px; margin-top: 4px; fill: currentColor; }
 
   @media (max-width: 900px) {
     /* 一行ものと同じく縦に積む（書いた人も左へ） */
     .vol-lead { grid-template-columns: minmax(0, 1fr); row-gap: 10px; padding: 16px 2px; }
     .vol-lead > .tile-authors { justify-self: start; }
+    .vol-wip-note-top { margin-bottom: 8px; }   /* 上 44px = 8 + カードの組の 36px */
     .vol-lead-title { display: block; margin: 4px 0 0; font-size: 21px; }   /* 「巻頭言」の下の行に */
     /* 2 列: 列の数ごとの罫を打ち消してから、2 列用に引き直す（トップの .cards の 2 列と同じ） */
     .vol-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px 36px; padding: 36px 0; }
@@ -2231,7 +2224,8 @@
       left: 0; right: 0; top: -30px;
       border-top: 1px solid var(--color-border);
     }
-    .vol-wip-note { padding: 22px 20px; }
+    .vol-wip-note { padding: 16px 18px; }
+    .vol-wip-note-top { margin-bottom: 14px; }   /* 上 44px = 14 + カードの組の 30px */
   }
 
   /* ---------- _includes/home/hero.html（トップ 1. 最新号） ---------- */
