@@ -2071,37 +2071,21 @@
   .vol-toc .tile-authors .noface { width: 22px; height: 22px; border-radius: 50%; }
   .vol-toc-missing { padding: 14px 4px; font-size: 14px; color: var(--color-accent); }
 
-  /* 巻頭言: 目次の一番上に一行で（左に見出し「巻頭言」、中に題と書いた人）。紹介文は出さない（2026-11-18 taea 判） */
+  /* 巻頭言: 目次の一番上に一行で。下の一行もの（First Step Ruby 等の .vol-extras）と同じ字の組み:
+     見出しは「巻頭言」に続けて巻頭言の題（本文の頭の見出し・home_data.rb の headline）を並べ、右端に書いた人。
+     紹介文と「読む」は出さない（2026-11-18 taea 判） */
   .vol-lead {
     display: grid;
-    grid-template-columns: 200px minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 0 32px;
-    padding: 30px 4px;
+    gap: 4px 32px;
+    padding: 18px 4px;
     border-bottom: 1px solid var(--color-border);
   }
-  .vol-lead-label {
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: var(--tracking-serif);
-    font-feature-settings: var(--feature-serif);
-  }
-  .vol-lead-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-  .vol-lead-title {
-    font-family: var(--font-serif);
-    font-size: 21px;
-    font-weight: 700;
-    line-height: 1.5;
-    letter-spacing: var(--tracking-serif);
-    font-feature-settings: var(--feature-serif);
-    transition: color 0.2s ease;
-  }
-  .vol-lead:hover .vol-lead-title { color: var(--color-accent); }
-  .vol-lead-go { display: inline-flex; align-items: center; gap: 1px; font-size: 13px; color: var(--color-text-sub); transition: color 0.2s ease; }
-  .vol-lead-go svg { width: 17px; height: 17px; fill: currentColor; transition: transform 0.2s ease; }
-  .vol-lead:hover .vol-lead-go { color: var(--color-accent); }
-  .vol-lead:hover .vol-lead-go svg { transform: translateX(3px); }
+  .vol-lead-label { font-size: 16px; font-weight: 700; line-height: 1.6; transition: color 0.2s ease; }
+  .vol-lead:hover .vol-lead-label { color: var(--color-accent); }
+  .vol-lead-title { margin-left: 1.2em; }
+  .vol-lead > .tile-authors { justify-self: end; font-size: 12.5px; }
 
   /* 記事: トップの最新記事と同じカードと罫線グリッド（.card / .cards）を、段ごとに列の数を変えて着る。
      上の段ほど大きく（大 2 列 → 中 3 列 → 小 4 列）。縦罫は列の間だけ、段の折り返しに横罫——列の数ごとに引き直す */
@@ -2168,7 +2152,7 @@
   .vol-extras { list-style: none; border-bottom: 1px solid var(--color-border); }
   .vol-extras > li + li { border-top: 1px solid var(--color-border); }
   .vol-extras a { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: baseline; gap: 4px 32px; padding: 18px 4px; }
-  .vol-extra-title { font-size: 14.5px; font-weight: 700; line-height: 1.6; transition: color 0.2s ease; }
+  .vol-extra-title { font-size: 16px; font-weight: 700; line-height: 1.6; transition: color 0.2s ease; }
   .vol-extras a:hover .vol-extra-title { color: var(--color-accent); }
   .vol-extra-out { margin-left: 6px; font-weight: 400; color: var(--color-text-sub); }
   .vol-extra-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
@@ -2193,9 +2177,9 @@
   .vol-wip-note .icon-wip { flex-shrink: 0; width: 20px; height: 20px; margin-top: 4px; fill: var(--color-text-sub); }
 
   @media (max-width: 900px) {
-    .vol-lead { grid-template-columns: 96px minmax(0, 1fr) auto; gap: 0 20px; padding: 24px 2px; }
-    .vol-lead-label { font-size: 19px; }
-    .vol-lead-title { font-size: 19px; }
+    /* 一行ものと同じく縦に積む（書いた人も左へ） */
+    .vol-lead { grid-template-columns: minmax(0, 1fr); padding: 16px 2px; }
+    .vol-lead > .tile-authors { justify-self: start; }
     /* 2 列: 列の数ごとの罫を打ち消してから、2 列用に引き直す（トップの .cards の 2 列と同じ） */
     .vol-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px 36px; padding: 36px 0; }
     .vol-cards .card:nth-child(n)::before { content: ""; left: -18px; }
@@ -2211,8 +2195,6 @@
     .vol-extras a { grid-template-columns: minmax(0, 1fr); padding: 16px 2px; }
   }
   @media (max-width: 480px) {
-    .vol-lead { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
-    .vol-lead-label { grid-column: 1 / -1; }
     /* 1 列: 縦罫は無し、記事の間は横罫だけ */
     .vol-cards { grid-template-columns: minmax(0, 1fr); gap: 60px; padding: 30px 0; }
     .vol-cards .card:nth-child(n)::before { content: none; }

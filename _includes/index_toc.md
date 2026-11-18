@@ -48,13 +48,9 @@ articles_in_volume:
 {%- endfor -%}
 {%- for e in toc.forewords -%}
 <a class="vol-lead" href="{{ base }}{{ e.post.url }}">
-<h3 class="vol-lead-label">巻頭言</h3>
-<div class="vol-lead-body">
-{%- if e.headline -%}<p class="vol-lead-title">{{ e.headline }}</p>{%- endif -%}
+<h3 class="vol-lead-label">巻頭言{%- if e.headline -%}<span class="vol-lead-title">{{ e.headline }}</span>{%- endif -%}</h3>
 {%- if e.post.author_list.size > 0 -%}<p class="tile-authors"><span class="chip-stack">{%- for a in e.post.author_list limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span><span class="chip-name">{%- include author_names.html authors=e.post.author_list -%}</span></p>
 {%- elsif e.authors_text -%}<p class="tile-authors"><span class="chip-name">{{ e.authors_text }}</span></p>{%- endif -%}
-</div>
-<span class="vol-lead-go">読む{% include icon_chevron.html %}</span>
 </a>
 {%- endfor -%}
 {%- if toc.features.size > 0 -%}

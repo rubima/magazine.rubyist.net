@@ -360,13 +360,14 @@ module Rubima
       [articles.first(2), articles[2, m] || [], articles[(2 + m)..] || []]
     end
 
-    # 巻頭言の題（本文の頭の見出し。例: 0065 号「地域 Ruby 会議の変遷」）。目次では「巻頭言」としか書かれないので本文から引く
+    # 巻頭言の題（本文の頭の見出し。例: 0065 号「地域 Ruby 会議の変遷」）。目次では「巻頭言」としか書かれないので本文から引く。
+    # 頭の行が見出しの時だけ拾う（# / ## が大半。0023〜0025・0027 号は ### で題を書いている）。地の文から始まる号（0026・0044・0056）は題なし
     def headline_of(post)
       post.content.to_s.each_line do |line|
         text = line.strip
         next if text.empty? || text.start_with?("{%")
 
-        m = text.match(/\A\#{1,2}\s+(.+?)\s*\#*\z/) or return nil
+        m = text.match(/\A\#{1,3}\s+(.+?)\s*\#*\z/) or return nil
         return m[1].gsub(/\[([^\]]*)\]\([^)]*\)/, '\1')
       end
       nil
