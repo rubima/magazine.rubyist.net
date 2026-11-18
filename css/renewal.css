@@ -1592,7 +1592,7 @@
   /* 写真の帯: サイトヘッダの直下に隙間なく、窓の端から端まで。写真は高さを揃えて元の縦横比のまま並べ、右から左へ流す。
      列は二回並べてあるので、半分（-50%）送ったところで頭に戻すと継ぎ目が出ない。隙間は gap でなく写真の右の余白で取る
      （gap だと半分の境目に一つ足りず、戻る時に 3px 跳ねる）。速さは写真の数に比例させて、何枚の号でも同じ速さに見せる */
-  .vol-reel { --reel-h: clamp(220px, 26vw, 420px); overflow: hidden; background: var(--color-tint); }
+  .vol-reel { --reel-h: clamp(220px, 22vw, 360px); overflow: hidden; background: var(--color-tint); }
   .vol-reel-track { display: flex; width: max-content; animation: vol-reel calc(var(--reel-n) * 9s) linear infinite; }
   .vol-reel-track img { display: block; flex: none; height: var(--reel-h); width: auto; margin-right: 3px; }
   @keyframes vol-reel { to { translate: -50% 0; } }
@@ -1658,10 +1658,11 @@
   .vol-title .vol-num-go { font-size: 28px; }
   @media (max-width: 900px) {
     .vol-reel { --reel-h: clamp(180px, 36vw, 300px); }
-    /* 題字と紹介を縦に積む: 縦の罫は横の罫に */
+    /* 題字と紹介を縦に積む: 縦の罫は外す（横の罫も引かない） */
     .vol-hero-head { grid-template-columns: minmax(0, 1fr); padding-top: 36px; padding-bottom: 40px; }
     .vol-hero-id { padding-right: 0; }
-    .vol-hero-copy { display: block; max-width: none; margin-top: 26px; padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--color-border); font-size: 15px; }
+    .vol-hero-copy { display: block; max-width: none; margin-top: 20px; padding: 0; border-left: 0; font-size: 15px; }
+    .vol-mast-name { font-size: 17px; }
     .vol-title { font-size: 34px; }
     .vol-title .vol-num-digits { font-size: 104px; }
     .vol-title .vol-num-go { font-size: 24px; }
@@ -1669,7 +1670,7 @@
   @media (max-width: 480px) {
     .vol-reel { --reel-h: 170px; }
     .vol-hero-head { padding-top: 28px; padding-bottom: 32px; }
-    .vol-mast-name { font-size: 16px; }
+    .vol-mast-name { font-size: 14px; }
     .vol-title { font-size: 29px; }
     .vol-title .vol-num-digits { font-size: 84px; }
     .vol-title .vol-num-go { font-size: 20px; }
