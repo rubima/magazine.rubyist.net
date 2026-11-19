@@ -137,10 +137,13 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
       check.call(heading.name == 'h2', "#{index.url}: 目次の記事名が h2 になっていない")
     end
     if (afterword = body.at_css('.vol-extras a[href$="0065-EditorsNote.html"]'))
+      intro = afterword.at_css('.card-summary')&.text.to_s
+      check.call(intro == '0065 号の刊行と Ruby リリース 30 周年の節目に、編集部から感謝と年末のご挨拶をお届けします。', "#{index.url}: 編集後記が目次の紹介文と一致しない（本文抜粋や省略記号が混ざっている）")
+    end
+    if (afterword = body.at_css('.vol-extras a[href$="0044-EditorsNote.html"]'))
       excerpt = afterword.at_css('.card-summary')&.text.to_s
-      check.call(excerpt.start_with?('みなさまのおかげで 0065 号も無事に完成しました。'), "#{index.url}: 編集後記の定義リスト本文から冒頭を抜粋できていない")
-      check.call(excerpt.size <= 121 && !excerpt.include?('neko314'), "#{index.url}: 編集後記の抜粋に名前が混ざるか長すぎる")
-      check.call(excerpt.end_with?('…') && !excerpt.end_with?('……'), "#{index.url}: 編集後記の抜粋末尾の省略記号が欠落または重複")
+      check.call(excerpt.start_with?('そういえば Windows 8 の次は'), "#{index.url}: 紹介文がない編集後記を本文から抜粋できていない")
+      check.call(excerpt.end_with?('…') && !excerpt.end_with?('……') && !excerpt.include?('郡司'), "#{index.url}: 編集後記の本文抜粋に名前が混ざるか省略記号が欠落・重複")
     end
 
     # 目次見出しの削除・記事名の繰り上げで、既存の記事リンク先や節の id を失わない
