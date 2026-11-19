@@ -8,6 +8,7 @@ created_on: 2018年8月26日
 authors:
   - name: みよひで
     github: miyohide
+    x: miyohide
 ---
 {% include base.html %}
 

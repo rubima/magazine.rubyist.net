@@ -5,12 +5,13 @@ short_title: TokyoGirls.rb Meetup vol.1 開催レポート
 tags: "0060"
 created_on: 2019-08-18
 authors:
-  - name: rllllho
+  - name: りほ
+    github: rlho
     x: rllllho
     profile: |
       9月に東京から大阪に移住予定のエンジニア。
       漫画とビールとご飯がすきです。
-  - name: _risacan_
+  - name: りさきゃん
     github: risacan
     x: _risacan_
     profile: |

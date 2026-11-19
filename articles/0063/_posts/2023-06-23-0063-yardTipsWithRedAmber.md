@@ -7,6 +7,7 @@ created_on: 2023-10-31
 authors:
   - name: heronshoes
     github: heronshoes
+    x: heronshoes
     profile: |
       heronshoes (Hirokazu SUZUKI)。 ex-Twitter: [@heronshoes](https://twitter.com/heronshoes), GitHub: [@heronshoes](https://github.com/heronshoes), 広島県福山市在住の Ruby 愛好家。好きなメソッドは tally、シングルクォート派。コーヒーとクラフトビールと MINI も好き。今週のコーヒーを GitHub のステータスに表示しています。
 ---

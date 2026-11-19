@@ -75,7 +75,7 @@ end
 
 def fm_line(key, values) = "#{key}: #{values.join(', ')}\n"
 
-NOTE_TITLE_RE = /\A\#{2,4}\s*(?:著者について|著者紹介|筆者について|筆者紹介|書いた人|書いた人たち|執筆者紹介|著者プロフィール)\s*\z/
+NOTE_TITLE_RE = /\A\#{2,4}\s*(?:記事本文の)?(?:著者について|著者紹介|筆者について|筆者紹介|書いた人|書いた人たち|執筆者紹介|著者プロフィール|著者・訳者について)\s*\z/
 HEADING_RE = /\A(\#{1,6})\s/
 
 # 著者節を見つけて、人ごとの紹介文に割る。割れなければ nil
@@ -83,6 +83,13 @@ def profiles_from(body, author_keys, names_of)
   lines = body.lines
   start = lines.index { |l| l.strip.match?(NOTE_TITLE_RE) } or return nil
   level = lines[start][/\A#+/].size
+  plain = ->(t) { t.to_s.gsub(/\[([^\]]*)\]\([^)]*\)/, '\\1') }
+  names_hit = ->(t) { names_of.any? { |_, ns| ns.any? { |n| plain.(t).include?(n) } } }
+  # 「#### 著者について」の下に「### 名前」が来る書き方: 節の頭の見出しが人の名前なら、その深さまでを節に含める
+  first = ((start + 1)...lines.size).find { |j| !lines[j].strip.empty? }
+  if first && (h = lines[first][HEADING_RE, 1]) && h.size <= level && names_hit.(lines[first].sub(/\A#+\s*/, ""))
+    level = h.size - 1
+  end
   finish = ((start + 1)...lines.size).find do |j|
     (h = lines[j][HEADING_RE, 1]) && h.size <= level || lines[j].match?(/\A(?:-{4,}|\*{3,})\s*\z|\A\[\^[^\]]+\]:/)
   end || lines.size
@@ -94,7 +101,15 @@ def profiles_from(body, author_keys, names_of)
   blocks = []
   section.each do |l|
     s = l.strip
-    if s.match?(/\A\#{3,6}\s/) || (s.size <= 60 && !s.match?(/。/) && names_of.any? { |_, ns| ns.any? { |n| s.start_with?(n) } } && blocks.none? { |b| b[:lines].empty? })
+    item = s[/\A[*-]\s+(.*)\z/, 1]
+    # 箇条書きの一項目が人の名前で始まる書き方（「* 徳田農 (@snowcrush) -- 紹介」「* [@nagachika](…)」の下に段落）
+    # 「* Twitter: https://…/kbaba1001」のような連絡先の行や、名前で始まる長い紹介の一行（区切りの -- が無い）は頭にしない
+    head, text = item&.split(/\s+(?:--|–|—|―)\s+/, 2)
+    person_item = item && !plain.(head).match?(/\A[^:：]{1,20}[:：]/) &&
+                  names_hit.(plain.(head).gsub(%r{https?://\S+}, "")) && (text || (head.size <= 60 && !head.match?(/。/)))
+    if person_item
+      blocks << { head: head, lines: text ? ["#{text}\n"] : [] }
+    elsif s.match?(/\A\#{3,6}\s/) || (s.size <= 60 && !s.match?(/。/) && names_of.any? { |_, ns| ns.any? { |n| s.start_with?(n) } } && blocks.none? { |b| b[:lines].empty? })
       blocks << { head: s.sub(/\A#+\s*/, ""), lines: [] }
     elsif blocks.empty?
       blocks << { head: nil, lines: [l] }
@@ -106,14 +121,23 @@ def profiles_from(body, author_keys, names_of)
   return nil if blocks.empty?
 
   assigned = {}
+  heads = {}
+  kept = []   # 書き手でない小見出しの塊（「### Special Thanx」等）は本文に残す
   if blocks.size == 1 && author_keys.size == 1
     b = blocks.first
     body_text = (b[:head] && !names_of[author_keys.first].any? { |n| b[:head].start_with?(n) } ? "#{b[:head]}\n" : "") + b[:lines].join
     assigned[author_keys.first] = body_text.strip
+    heads[author_keys.first] = b[:head] if b[:head] && names_of[author_keys.first].any? { |n| plain.(b[:head]).include?(n) }
   else
     blocks.each do |b|
-      k = author_keys.find { |key| names_of[key].any? { |n| b[:head].to_s.include?(n) } } or return nil
+      k = author_keys.find { |key| names_of[key].any? { |n| plain.(b[:head]).include?(n) } }
+      if k.nil?
+        return nil if b[:head].nil? || assigned.empty?   # 頭の地の文や、先頭から割り振れない節はまるごと本文に残す
+        kept << b
+        next
+      end
       assigned[k] = b[:lines].join.strip
+      heads[k] = b[:head]
     end
     return nil unless assigned.keys.sort == author_keys.sort
   end
@@ -128,9 +152,10 @@ def profiles_from(body, author_keys, names_of)
   return nil if assigned.values.any?(&:empty?)
 
   # 本文から節を外す。後ろに罫線が来るなら空行を一つ残す（段落の直下の ---- は見出しになる・#108）
-  rest = lines[0...start] + lines[finish..]
+  keep = kept.map { |b| "#{'#' * [level + 1, 3].max} #{b[:head]}\n#{b[:lines].join.rstrip}\n\n" }
+  rest = lines[0...start] + keep + lines[finish..]
   rest_body = rest.join.gsub(/\n{3,}(?=-{4,})/, "\n\n")
-  [assigned, rest_body]
+  [assigned, rest_body, heads, kept.map { |b| b[:head] }]
 end
 
 posts = Dir[File.join(ROOT, "articles", VOL, "_posts", "*.md")].sort
@@ -167,11 +192,16 @@ def entry_for(p, url, ids, role: nil)
 end
 
 # 台帳（_data/authors.yml）にいる人の項目（巻頭言・編集後記・Hotlinks の編集部名義など、すでに post_author がある記事）
-def entry_from_ledger(key, ledger)
+def entry_from_ledger(key, ledger, people, ids)
   info = ledger[key] || {}
   e = { "name" => (info["name"] || key).tr("　", " ") }
-  e["github"] = info["github"] if info["github"]
-  e["x"] = info["x"] if info["x"]
+  # 台帳に無い・伏せてある GitHub / X は、名寄せの裏取り（判定を含む）から補う（ねこさんに教わった nishidayuya・MasaminNishi 等）
+  p = people.find { |q| q["ledger"].include?(key) }
+  r = (p && ids[p["slug"]]) || {}
+  github = info["github"] || (r.dig("github", "id") if r.dig("github", "sure") == "sure")
+  x = info["x"] || Array(r["x"]).first
+  e["github"] = github if github
+  e["x"] = x if x
   e
 end
 
@@ -210,7 +240,7 @@ posts.each do |path|
   existing = data["post_author"].to_s.split(/\s*,\s*/).reject(&:empty?)
   authors =
     if existing.any?
-      existing.map { |k| entry_from_ledger(k, ledger) }
+      existing.map { |k| entry_from_ledger(k, ledger, people, ids) }
     else
       people_, groups = pick.("author").partition { |p| p["confidence"] != "collective" }
       # 個人の書き手が分かる記事は個人だけ（顔の出る人を優先）。団体名義しか無い記事は名義を name だけで
@@ -226,13 +256,27 @@ posts.each do |path|
   unless authors.empty? || existing.include?("rubima")
     keys = authors.map { |e| e["name"] }
     names_of = authors.to_h do |e|
-      p = people.find { |q| q["articles"].any? { |a| a["url"] == url } && (q["variants"].map(&:first).include?(e["name"]) || ids.dig(q["slug"], "github", "id") == e["github"]) }
+      p = people.find { |q| q["articles"].any? { |a| a["url"] == url } && (q["variants"].map(&:first).include?(e["name"]) || (e["github"] && ids.dig(q["slug"], "github", "id") == e["github"])) }
       [e["name"], ((p ? p["variants"].map(&:first) : []) + [e["name"], e["github"], e["x"]].compact).uniq.select { |n| n.size >= 2 }]
     end
     moved = profiles_from(body, keys, names_of)
     if moved
-      assigned, body = moved
-      authors.each { |e| e["profile"] = assigned[e["name"]] if assigned[e["name"]] }
+      assigned, body, heads, kept = moved
+      authors.each do |e|
+        key = e["name"]
+        e["profile"] = assigned[key] if assigned[key]
+        # 名乗りは記事中の署名を尊重: 著者節の小見出しに名前が書いてあればそれを使う（ID だけの頭は今の名乗りのまま）
+        # 小見出し・箇条書きの頭が名前だけの短い行の時だけ。今の名乗りを縮めたり、空白の有無だけ違ったりする時は変えない
+        signed = heads[key] && clean(heads[key])
+        squash = ->(t) { t.gsub(/[\s　]/, "") }
+        if signed && !signed.empty? && signed.size <= 20 && !signed.match?(/[、。,<>\t]|は$|は、/) &&
+           (signed.match?(/[^\x00-\x7f]/) || signed.include?(" ")) && !squash.(key).include?(squash.(signed))
+          e["name"] = signed
+        end
+      end
+      renamed = authors.map { |e| e["name"] } - keys
+      report << "  #{rel}: 著者節の署名で名乗りを変えた → #{renamed.join(', ')}" if renamed.any?
+      report << "  #{rel}: 書き手でない塊を本文に残した → #{kept.join(', ')}" if kept.any?
     end
   end
 

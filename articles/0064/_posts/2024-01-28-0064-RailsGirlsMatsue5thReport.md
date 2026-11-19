@@ -6,7 +6,11 @@ tags: 0064 RailsGirlsReport
 created_on: 2024-01-28
 authors:
   - name: 槇原 育美
+    profile: |
+      Ruby City MATSUE プロジェクトを担当する地方公務員。Ruby や IT について日々勉強中。Rails Girls Matsue 5th オーガナイザー
   - name: 石川 瑞希
+    profile: |
+      ファーエンドテクノロジー株式会社の社員。最近は Ruby で AtCoder のコンテストに参加してます。Rails Girls Matsue 5th オーガナイザー
 ---
 {% include base.html %}
 
@@ -149,12 +153,3 @@ Rails Girls では初日のインストール・デイで環境構築、2 日目
 これを機に IT やプログラミング、 Ruby、Rails に興味を持ってもらえたらうれしいです!
 また別の機会で皆さんにお会いできることを楽しみにしております!
 
-## 著者について
-
-### 槇原 育美
-
-Ruby City MATSUE プロジェクトを担当する地方公務員。Ruby や IT について日々勉強中。Rails Girls Matsue 5th オーガナイザー
-
-### 石川 瑞希
-
-ファーエンドテクノロジー株式会社の社員。最近は Ruby で AtCoder のコンテストに参加してます。Rails Girls Matsue 5th オーガナイザー

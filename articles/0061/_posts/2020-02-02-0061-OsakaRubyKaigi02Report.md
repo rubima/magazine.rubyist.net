@@ -5,7 +5,7 @@ short_title: 大阪Ruby会議02
 tags: 0061 regionalRubyKaigi
 created_on: 2020-02-02
 authors:
-  - name: 510_five
+  - name: 五島 僚太郎
     x: 510_five
     profile: |
       有限会社SCC大阪で社内のICT化促進やシステム運用を担当、受託開発も行ってます。<br>

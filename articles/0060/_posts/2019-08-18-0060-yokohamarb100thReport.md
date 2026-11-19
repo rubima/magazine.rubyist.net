@@ -7,6 +7,7 @@ created_on: 2019-08-18
 authors:
   - name: publichtml
     github: publichtml
+    x: publichtml
     profile: |
       [@publichtml](https://twitter.com/publichtml)
 

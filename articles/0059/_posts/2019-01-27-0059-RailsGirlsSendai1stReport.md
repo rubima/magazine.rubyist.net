@@ -5,11 +5,10 @@ short_title: Rails Girls Sendai 1st 開催レポート
 tags: "0059 RailsGirlsReport"
 created_on: 2019-01-27
 authors:
-  - name: okuramasafumi
+  - name: 大倉雅史
     github: okuramasafumi
     x: okuramasafumi
     profile: |
-      * 大倉雅史
       * アカウント名は@okuramasafumi、[Twitter](https://twitter.com/okuramasafumi)、[GitHub](https://github.com/okuramasafumi)
       * Railsプログラマ。好きなエディタはVim。ブログは[こちら](https://okuramasafumi.hatenablog.jp)。
 ---

@@ -7,6 +7,7 @@ created_on: 2019-01-27
 authors:
   - name: kishima
     github: kishima
+    x: kishima
     profile: |
       [@kishima](https://twitter.com/kishima)
 

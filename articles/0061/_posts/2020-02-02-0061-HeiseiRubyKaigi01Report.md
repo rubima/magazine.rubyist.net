@@ -7,6 +7,7 @@ created_on: 2020-02-02
 authors:
   - name: ryamakuchi
     github: ryamakuchi
+    x: ryamakuchi
     profile: |
       rry（[@ryamakuchi](https://twitter.com/ryamakuchi)）: 2020年 1月〜 STORES.jp で Rails エンジニアをやります（ちょうど転職したてです）
 

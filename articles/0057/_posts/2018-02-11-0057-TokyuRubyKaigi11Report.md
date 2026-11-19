@@ -8,6 +8,9 @@ authors:
   - name: 三浦 美咲樹
     github: yukaina
     x: yukaina
+    profile: |
+      ![yukaina.png]({{base}}{{site.baseurl}}/images/0057-TokyuRubyKaigi11Report/yukaina.png)TokyuRuby 会議 11 るびま係。<br />
+      普段は Ruby on Rails でストックフォトサイトの開発しています。<br />
 ---
 {% include base.html %}
 
@@ -145,7 +148,6 @@ Tokyu.rb の幹事 @ginkouno さんが、大和路の元店員さんがいらっ
 | 基調講演[合算飯王]|
 | 基調講演[LT王]|
 
-
 ----
 
 ### 抽選  LT
@@ -267,12 +269,4 @@ TokyuRuby 会議 10 では  [@yucao24hours](https://twitter.com/yucao24hours) �
 お気軽に [Facebook グループ](https://www.facebook.com/groups/928069233888488/)よりお越しください。 <br />
 
 ----
-
-#### 著者について
-
-### 三浦 美咲樹 ( [@yukaina](https://twitter.com/yukaina) )
-
-![yukaina.png]({{base}}{{site.baseurl}}/images/0057-TokyuRubyKaigi11Report/yukaina.png)TokyuRuby 会議 11 るびま係。<br />
-普段は Ruby on Rails でストックフォトサイトの開発しています。<br />
-
 
