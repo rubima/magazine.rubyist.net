@@ -3,10 +3,11 @@ layout: post
 title: RubyKaigi 2024 のトーク "Adding Security to Microcontroller Ruby" の日本語解説記事
 short_title: Adding Security to Microcontroller Ruby Ja
 tags: "0064"
-post_author: sylph01
 created_on: 2024-05-30
+authors:
+  - name: sylph01
+    github: sylph01
 ---
-
 {% include base.html %}
 
 ## はじめに

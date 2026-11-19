@@ -4,6 +4,12 @@ title: RegionalRubyKaigi レポート (62) 名古屋Ruby会議03
 short_title: RegionalRubyKaigi レポート (62) 名古屋Ruby会議03
 created_on: 2017-08-27
 tags: 0056 NagoyaRubyKaigi03Report regionalRubyKaigi
+authors:
+  - name: かたぎり
+    github: eitoball
+    x: eitoball
+    profile: |
+      * かたぎり えいと （@eitoball）Ruby東海所属。Ruby大好きですが、Elixirにも浮気しています。
 ---
 {% include base.html %}
 
@@ -158,10 +164,4 @@ tags: 0056 NagoyaRubyKaigi03Report regionalRubyKaigi
 
 
 （順不同、敬称略）
-
-### 書いた人
-
-* かたぎり えいと （@eitoball）Ruby東海所属。Ruby大好きですが、Elixirにも浮気しています。
-
-
 

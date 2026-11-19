@@ -3,8 +3,13 @@ layout: post
 title: RegionalRubyKaigi レポート (82) 福岡 Rubyist 会議 03
 short_title: RegionalRubyKaigi レポート (82) 福岡 Rubyist 会議 03
 tags: 0062 FukuokaRubyistKaigi03Report regionalRubyKaigi
-post_author: m-nishijima
 created_on: 2023-04-30
+authors:
+  - name: m-nishijima
+    profile: |
+      * [@m-nishijima](https://github.com/MasayaNishijima)
+
+      Ruby 歴 1 年の新米 Rubyist です。 学生時代は電気電子工学を専攻していたが、C 言語でプログラミングの面白さに触れそこから Ruby プログラマーへ。最近は分散型 SNS 熱が再燃し、お一人様サーバーを運用しています。
 ---
 {% include base.html %}
 
@@ -153,8 +158,3 @@ _「で、三重や松本でやってるやつと何が違うの？」_
 
 なお、名称は [PHPerKaigi](https://phperkaigi.jp/) にインスパイアされました。これを機に各地域の方もオリジナリティに溢れる名称にしてみてはいかがでしょうか。
 
-### 著者について
-
-* [@m-nishijima](https://github.com/MasayaNishijima)
-
-Ruby 歴 1 年の新米 Rubyist です。 学生時代は電気電子工学を専攻していたが、C 言語でプログラミングの面白さに触れそこから Ruby プログラマーへ。最近は分散型 SNS 熱が再燃し、お一人様サーバーを運用しています。

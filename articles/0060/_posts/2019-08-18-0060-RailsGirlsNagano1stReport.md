@@ -3,8 +3,15 @@ layout: post
 title: Rails Girls Nagano 1st 開催レポート
 short_title: Rails Girls Nagano 1st 開催レポート
 tags: "0060 RailsGirlsReport"
-post_author: cobachie
 created_on: 2019-08-10
+authors:
+  - name: cobachie
+    github: cobachie
+    x: co_bachie
+    profile: |
+      長野県松本市在住の Rails プログラマ。
+
+      近くに Ruby コミュニティがあるといいなあという気持ちで活動中です。
 ---
 {% include base.html %}
 
@@ -138,10 +145,3 @@ Rails Girls に興味を持っていただけたら、お近くの Rails Girls �
 （Rails Girls Japan では各地での開催をサポートしていますので、遠慮なくご相談ください！）
 
 
-## 著者について
-
-### cobachie ([@co_bachie](https://twitter.com/co_bachie))
-
-長野県松本市在住の Rails プログラマ。
-
-近くに Ruby コミュニティがあるといいなあという気持ちで活動中です。

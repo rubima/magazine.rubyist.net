@@ -4,6 +4,11 @@ title: RegionalRubyKaigi レポート (60) 川崎 Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (60) 川崎 Ruby 会議 01
 created_on: 2017-03-26
 tags: 0055 KawasakiRubyKaigi01Report regionalRubyKaigi
+authors:
+  - name: とくだ
+    github: minoritea
+    x: snowcrush
+  - name: 近藤
 ---
 {% include base.html %}
 

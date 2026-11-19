@@ -3,10 +3,13 @@ layout: post
 title: RegionalRubyKaigi レポート (81) とちぎ Ruby 会議 09
 short_title: RegionalRubyKaigi レポート (81) とちぎ Ruby 会議 09
 tags: 0062 TochigiRubyKaigi09Report regionalRubyKaigi
-post_author: gadgdiler
 created_on: 2023-04-30
+authors:
+  - name: gadgdiler
+    x: gadgdiler
+    profile: |
+      @gadgdiler toRuby の一般メンバー。Nagano.rb で那須のお土産を置き逃げしたのは自分です。
 ---
-
 {% include base.html %}
 
 ## とちぎ Ruby 会議 09 レポート
@@ -83,6 +86,3 @@ created_on: 2023-04-30
 
 **ホワーイとちぎ Ruby カイギ～！**
 
-### 著者について
-
-@gadgdiler toRuby の一般メンバー。Nagano.rb で那須のお土産を置き逃げしたのは自分です。

@@ -3,8 +3,14 @@ layout: post
 title: RegionalRubyKaigi レポート (72) 大江戸 Ruby 会議 07
 short_title: RegionalRubyKaigi レポート (72) 大江戸 Ruby 会議 07
 tags: 0059 OedoRubyKaigi07Report regionalRubyKaigi
-post_author: lime1024, emorima
 created_on: 2019-01-27
+authors:
+  - name: lime1024
+    github: lime1024
+    x: lime1024
+  - name: emorima
+    github: emorima
+    x: emorima
 ---
 {% include base.html %}
 

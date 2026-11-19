@@ -3,9 +3,10 @@ layout: post
 title: 0064 号 編集後記
 short_title: 0064 号 編集後記
 tags: 0064 EditorsNote
-post_author: rubima
+authors:
+  - name: るびま編集部
+    github: rubima
 ---
-
 {% include base.html %}
 
 neko314

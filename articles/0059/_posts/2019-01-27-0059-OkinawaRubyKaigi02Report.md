@@ -3,8 +3,14 @@ layout: post
 title: RegionalRubyKaigi レポート (70) 沖縄 Ruby 会議 02
 short_title: RegionalRubyKaigi レポート (70) 沖縄 Ruby 会議 02
 tags: 0059 OkinawaRubyKaigi02Report regionalRubyKaigi
-post_author: kousy, The_Na_Ka, shima_beee
 created_on: 2019-01-27
+authors:
+  - name: kousy
+    x: kou_sy
+  - name: The_Na_Ka
+    x: The_Na_Ka
+  - name: shima_beee
+    x: shima_beee
 ---
 {% include base.html %}
 

@@ -3,10 +3,11 @@ layout: post
 title: Ruby でプログラミングを教えた経験談
 short_title: My Experience on Teaching Programming with Ruby
 tags: "0064"
-post_author: BlazingRockStorm
 created_on: 2024-09-28
+authors:
+  - name: BlazingRockStorm
+    github: BlazingRockStorm
 ---
-
 {% include base.html %}
 
 # 日本語バージョン：

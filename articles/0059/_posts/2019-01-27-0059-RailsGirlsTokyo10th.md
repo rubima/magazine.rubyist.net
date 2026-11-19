@@ -3,8 +3,13 @@ layout: post
 title: Rails Girls Tokyo 10th レポート
 short_title: Rails Girls Tokyo 10th レポート
 tags: 0059 RailsGirlsReport
-post_author: katorie
 created_on: 2019-01-27
+authors:
+  - name: katorie
+    github: katorie
+    x: katorie
+    profile: |
+      [株式会社ユビレジ](https://ubiregi.com)のエンジニア。Rails Girls Tokyo 2ndに参加したことがきっかけでプログラマに。趣味はお茶をいれること。
 ---
 {% include base.html %}
 
@@ -85,7 +90,3 @@ Girlsの皆さんは、はじめてWebアプリケーションを作ることに
 
 この記事を読んでご興味を持たれた方がいらっしゃったら、ぜひお住いの地域のRails Girlsのイベントに（いろんなかたちで）ご参加ください！！
 
-## 著者について
-
-### katorie([@katorie](https://twitter.com/katorie))
-[株式会社ユビレジ](https://ubiregi.com)のエンジニア。Rails Girls Tokyo 2ndに参加したことがきっかけでプログラマに。趣味はお茶をいれること。

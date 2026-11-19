@@ -4,6 +4,10 @@ title: Rubyで始めるゲームプログラミング - DXOpal編 -
 short_title: Rubyでゲーム
 created_on: 2018-02-11
 tags: 0057 GameProgramingWithDXOpal
+authors:
+  - name: yhara
+    github: yhara
+    x: yhara
 ---
 {% include base.html %}
 

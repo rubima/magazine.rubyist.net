@@ -3,10 +3,11 @@ layout: post
 title: Rails Girls Matsue 5th 開催レポート
 short_title: Rails Girls Matsue 5th
 tags: 0064 RailsGirlsReport
-post_author: 槇原 育美, 石川 瑞希
 created_on: 2024-01-28
+authors:
+  - name: 槇原 育美
+  - name: 石川 瑞希
 ---
-
 {% include base.html %}
 
 ## はじめに

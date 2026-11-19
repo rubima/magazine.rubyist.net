@@ -3,8 +3,10 @@ layout: post
 title: Rails Girls Sendai 2nd 開催レポート
 short_title: Rails Girls Sendai 2nd 開催レポート
 tags: 0060 RailsGirlsReport
-post_author: halucaaya
 created_on: 2019-08-18
+authors:
+  - name: halucaaya
+    github: halucaaya
 ---
 {% include base.html %}
 

@@ -3,8 +3,12 @@ layout: post
 title: RegionalRubyKaigi レポート (73) 名古屋Ruby会議04
 short_title: RegionalRubyKaigi レポート (73) 名古屋Ruby会議04
 tags: 0060 NagoyaRubyKaigi04Report regionalRubyKaigi
-post_author: huequica
 created_on: 2019-08-18
+authors:
+  - name: huequica
+    github: huequica
+    profile: |
+      - 八雲 はる ([huequica](https://twitter.com/huequica))	Ruby東海所属。2018/06くらいからRubyやりだしたよちよちマン。
 ---
 {% include base.html %}
 
@@ -218,6 +222,3 @@ Twitter [#nagoyark04](https://twitter.com/search?q=%23nagoyark04&src=typd)
 
 （順不同、敬称略）
 
-### 書いた人
-
-- 八雲 はる ([huequica](https://twitter.com/huequica))	Ruby東海所属。2018/06くらいからRubyやりだしたよちよちマン。

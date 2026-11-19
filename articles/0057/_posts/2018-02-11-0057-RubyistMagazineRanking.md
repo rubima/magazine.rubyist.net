@@ -4,6 +4,10 @@ title: 0057 号 アクセスランキング
 short_title: 0057 号 アクセスランキング
 created_on: 2018-02-11
 tags: 0057 RubyistMagazineRanking
+authors:
+  - name: みよひで
+    github: miyohide
+    x: miyohide
 ---
 {% include base.html %}
 

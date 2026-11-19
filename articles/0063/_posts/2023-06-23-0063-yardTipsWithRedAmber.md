@@ -3,8 +3,12 @@ layout: post
 title: RedAmber のドキュメントを整備する際に見つけた YARD の tips
 short_title: Yard tips with RedAmber
 tags: "0063"
-post_author: heronshoes
 created_on: 2023-10-31
+authors:
+  - name: heronshoes
+    github: heronshoes
+    profile: |
+      heronshoes (Hirokazu SUZUKI)。 ex-Twitter: [@heronshoes](https://twitter.com/heronshoes), GitHub: [@heronshoes](https://github.com/heronshoes), 広島県福山市在住の Ruby 愛好家。好きなメソッドは tally、シングルクォート派。コーヒーとクラフトビールと MINI も好き。今週のコーヒーを GitHub のステータスに表示しています。
 ---
 {% include base.html %}
 
@@ -178,6 +182,3 @@ code {
 YARD をちゃんと書くのは初めての経験でしたが、Ruby Association Grant の助成適用ということもあり、全てのメソッドのドキュメント化を達成することができました。大変でしたがドキュメントにまとめることでライブラリのメソッド設計を整理することもできて良かったと感じています。お気づきの点がございましたらご指摘をいただけると嬉しいです。Ruby によるデータ処理に興味がある方、Ruby で新しいことに取り組んでみたい方は、[Red Data Tools](https://red-data-tools.github.io/ja/) に来てみて下さい。[Matrix 上のチャットルーム](https://app.element.io/#/room/#red-data-tools_ja:gitter.im) でお待ちしています。
 
 
-### 書いた人
-
-heronshoes (Hirokazu SUZUKI)。 ex-Twitter: [@heronshoes](https://twitter.com/heronshoes), GitHub: [@heronshoes](https://github.com/heronshoes), 広島県福山市在住の Ruby 愛好家。好きなメソッドは tally、シングルクォート派。コーヒーとクラフトビールと MINI も好き。今週のコーヒーを GitHub のステータスに表示しています。

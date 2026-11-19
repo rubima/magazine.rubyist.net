@@ -3,8 +3,10 @@ layout: post
 title: Rails Girls Tokyo 12th レポート
 short_title: Rails Girls Tokyo 12th レポート
 tags: 0060 RailsGirlsReport
-post_author: chinatz_
 created_on: 2019-08-10
+authors:
+  - name: chinatz_
+    x: chinatz_
 ---
 {% include base.html %}
 

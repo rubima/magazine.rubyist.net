@@ -3,8 +3,14 @@ layout: post
 title: TokyoGirls.rb Meetup vol.2 開催レポート
 short_title: TokyoGirls.rb Meetup vol.2 開催レポート
 tags: 0061  regionalRubyKaigi
-post_author: nobu09
 created_on: 2020-02-02
+authors:
+  - name: nobu09
+    github: nobu09
+    x: nobu09_
+    profile: |
+      [@nobu09_ ](https://twitter.com/nobu09_)
+      Ruby/Railsを書いているwebエンジニアです。6歳のこどもがいて、子育てしながら日々奮闘しています。
 ---
 {% include base.html %}
 
@@ -271,7 +277,3 @@ TokyoGirls.rb Meetup vol.2は、参加してよかった！と思う、本当に
 - [TokyoGirls.rb Meetup vol.2に行ってきた！（中編） - 日々のこと](https://hibinokoto.hatenadiary.jp/entry/2019/12/26/085617)
 - [TokyoGirls.rb Meetup vol.2に行ってきた！（後編） - 日々のこと](https://hibinokoto.hatenadiary.jp/entry/2019/12/30/123635)
   
-## 著者について
-
-[@nobu09_ ](https://twitter.com/nobu09_)  
-Ruby/Railsを書いているwebエンジニアです。6歳のこどもがいて、子育てしながら日々奮闘しています。

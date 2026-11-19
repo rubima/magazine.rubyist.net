@@ -4,6 +4,10 @@ title: RegionalRubyKaigi レポート (64) Tokyu Ruby 会議 11
 short_title: RegionalRubyKaigi レポート (64) Tokyu Ruby 会議 11
 created_on: 2018-02-11
 tags: 0057 TokyuRubyKaigi11Report regionalRubyKaigi
+authors:
+  - name: 三浦 美咲樹
+    github: yukaina
+    x: yukaina
 ---
 {% include base.html %}
 

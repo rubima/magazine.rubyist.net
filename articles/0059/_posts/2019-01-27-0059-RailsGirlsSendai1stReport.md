@@ -3,8 +3,15 @@ layout: post
 title: Rails Girls Sendai 1st 開催レポート
 short_title: Rails Girls Sendai 1st 開催レポート
 tags: "0059 RailsGirlsReport"
-post_author: okuramasafumi
 created_on: 2019-01-27
+authors:
+  - name: okuramasafumi
+    github: okuramasafumi
+    x: okuramasafumi
+    profile: |
+      * 大倉雅史
+      * アカウント名は@okuramasafumi、[Twitter](https://twitter.com/okuramasafumi)、[GitHub](https://github.com/okuramasafumi)
+      * Railsプログラマ。好きなエディタはVim。ブログは[こちら](https://okuramasafumi.hatenablog.jp)。
 ---
 {% include base.html %}
 
@@ -123,12 +130,6 @@ Rails Girlsはたくさんのスポンサー様によって支えられていま
 初めて参加した遠隔地でのRails Girlsだったわけですが、皆さんの尽力もあってイベントが成功したのが何よりでした。ぜひ今後、2回3回と開催していってほしいなと思っています。
 
 ガールたちもなにかしらのもの、例えば成功体験であったりプログラミングの楽しさであったりを持ち帰ってもらえたらうれしいです。次回開催されるRails Girls Sendai 2ndに今回のガールがコーチとして参加するようなことがあったら最高ですね！
-
-## 書いた人
-
-* 大倉雅史
-* アカウント名は@okuramasafumi、[Twitter](https://twitter.com/okuramasafumi)、[GitHub](https://github.com/okuramasafumi)
-* Railsプログラマ。好きなエディタはVim。ブログは[こちら](https://okuramasafumi.hatenablog.jp)。
 
 ## クレジット
 
