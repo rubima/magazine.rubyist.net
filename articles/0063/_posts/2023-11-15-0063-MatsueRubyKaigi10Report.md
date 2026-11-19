@@ -11,6 +11,7 @@ authors:
     profile: |
       Matsue.rb 代表。松江 Ruby 会議 10 実行委員長。
   - name: nishidayuya
+    github: nishidayuya
     x: nishidayuya
     profile: |
       松江の Rubyist ．ぷよぷよで娘たちにボコボコにされる．

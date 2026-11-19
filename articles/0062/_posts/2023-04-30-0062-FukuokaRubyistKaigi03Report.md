@@ -6,6 +6,7 @@ tags: 0062 FukuokaRubyistKaigi03Report regionalRubyKaigi
 created_on: 2023-04-30
 authors:
   - name: m-nishijima
+    github: MasaminNishi
     profile: |
       * [@m-nishijima](https://github.com/MasayaNishijima)
 
