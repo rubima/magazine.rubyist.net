@@ -1543,14 +1543,13 @@
   .volume { padding: 0; }   /* base の main { padding: 0 20px } を外す（頭の帯と写真を紙面いっぱいに敷くため） */
   .volume-main { max-width: calc(var(--container-wide) + 48px); margin: 0 auto; padding: 64px 24px 110px; }
   .volume .post-body > :first-child { margin-top: 0; }
-  /* 目次（.vol-toc）は紙面いっぱい。その外の本文（次号予告・おねがい・本文に書かれた古い号の目次）は
-     紙面の 2/3 の幅（720px）に留めて中央に置く（2026-11-18 taea 判。それまでは 640px を左寄せ） */
-  .volume .post-body > :not(.vol-toc) {
+  /* 目次と直書きの案内は紙面いっぱい。それ以外の本文は紙面の 2/3 の幅に留めて中央に置く */
+  .volume .post-body > :not(.vol-toc, .vol-notice) {
     max-width: calc(var(--container-wide) * 2 / 3);
     margin-left: auto;
     margin-right: auto;
   }
-  /* 目次原稿（md）の節見出し（次号予告・おねがい）はトップの節見出しと同じ明朝に、下罫を一本 */
+  /* 案内以外の目次原稿（md）の節見出しは明朝に、下罫を一本 */
   .volume .post-body > h2 {
     margin: 88px auto 28px;
     padding-bottom: 16px;
@@ -1563,6 +1562,22 @@
     font-feature-settings: var(--feature-serif);
   }
   .volume .post-body > h2:first-child { margin-top: 0; }
+  /* 次号予告・おねがい: 左は 4 列タイル一枚分、右は残り。本文の高さだけ縦罫を引く */
+  .vol-notice {
+    display: grid;
+    grid-template-columns: minmax(0, calc((100% - 48px) / 4)) minmax(0, 1fr);
+    margin: 44px 0;
+    color: var(--color-text);
+  }
+  .vol-notice .vol-notice-title { margin: 0; padding: 0 24px 0 0; font-size: 17px; font-weight: 700; line-height: 1.55; }
+  .vol-notice-body { min-width: 0; padding-left: 24px; border-left: 1px solid var(--color-border); font-size: 14px; line-height: 1.9; }
+  .vol-notice-body > :first-child { margin-top: 0; }
+  .vol-notice-body > :last-child { margin-bottom: 0; }
+  @media (max-width: 480px) {
+    .vol-notice { grid-template-columns: minmax(0, 88px) minmax(0, 1fr); margin: 30px 0; }
+    .vol-notice .vol-notice-title { padding-right: 14px; }
+    .vol-notice-body { padding-left: 14px; }
+  }
   /* 「目次」の見出しは volume_content フィルタが外し、その下の記事名を一段上げる。
      古い号の記事名は h2 になっても、目次の行の字の組みで見せる */
   /* 本文に目次を書いている号（0064 号まで。articles_in_volume に移すまでの姿）: 見出しの頭の title_mark.gif を外して、

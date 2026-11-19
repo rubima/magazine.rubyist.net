@@ -79,7 +79,7 @@ articles_in_volume:
 {%- endif -%}
 {%- assign extra_summary = e.summary -%}
 {%- if e.kind == "afterword" -%}{%- assign extra_summary = e.post.summary -%}{%- endif -%}
-{%- if extra_summary -%}<p class="card-summary">{{ extra_summary | escape }}</p>{%- endif -%}
+{%- if extra_summary -%}<p class="card-summary">{{ extra_summary | escape }}{%- if e.kind == "afterword" -%}{%- assign ending = extra_summary | slice: -1, 1 -%}{%- unless ending == "…" -%}…{%- endunless -%}{%- endif -%}</p>{%- endif -%}
 {%- comment -%} 書いた人: 編集後記は記事の著者（るびま編集部）を必ず。ほかは目次原稿の authors の字 → "" なら出さない → 記事の著者 {%- endcomment -%}
 {%- assign row_authors = e.post.author_list -%}
 {%- if e.kind != "afterword" and e.authors_text -%}<p class="tile-authors">{%- if row_authors.size > 0 -%}<span class="chip-stack">{%- for a in row_authors limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span>{%- endif -%}<span class="chip-name">{{ e.authors_text }}</span></p>

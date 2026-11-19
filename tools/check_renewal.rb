@@ -140,10 +140,28 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
       excerpt = afterword.at_css('.card-summary')&.text.to_s
       check.call(excerpt.start_with?('みなさまのおかげで 0065 号も無事に完成しました。'), "#{index.url}: 編集後記の定義リスト本文から冒頭を抜粋できていない")
       check.call(excerpt.size <= 121 && !excerpt.include?('neko314'), "#{index.url}: 編集後記の抜粋に名前が混ざるか長すぎる")
+      check.call(excerpt.end_with?('…') && !excerpt.end_with?('……'), "#{index.url}: 編集後記の抜粋末尾の省略記号が欠落または重複")
     end
 
     # 目次見出しの削除・記事名の繰り上げで、既存の記事リンク先や節の id を失わない
     original = Nokogiri::HTML.fragment(originals.fetch(index.url))
+    notice_headings = original.element_children.select { |node| %w[h2 h3].include?(node.name) && %w[次号予告 おねがい].include?(node.text.strip) }
+    notices = body.css('.vol-notice')
+    check.call(notices.size == notice_headings.size, "#{index.url}: 直書きの案内の数が変わっている")
+    notices.zip(notice_headings).each do |notice, heading|
+      next unless heading
+
+      following = heading.next_sibling
+      expected = +''
+      while following
+        level = following.name[/\Ah([1-6])\z/, 1]&.to_i
+        break if level && level <= heading.name.delete_prefix('h').to_i
+
+        expected << following.text
+        following = following.next_sibling
+      end
+      check.call(notice.at_css('.vol-notice-body').text.strip == expected.strip, "#{index.url}: #{heading.text.strip}の本文が欠落または別の節を含んでいる")
+    end
     removed_ids = original.css('h2, h3').select { |h| ['目次', '公開済みの記事'].include?(h.text.strip) }.map { |h| h['id'] }
     original_anchors = original.css('[id]').map { |node| node['id'] }.uniq
     original_ids = original_anchors - removed_ids
