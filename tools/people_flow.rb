@@ -140,15 +140,18 @@ new_people = {}
 
 # この記事での名乗り: この記事に書かれた呼び名のうち一番長いもの（日本語の名前を先に。英数だけのハンドルはその次）
 def byline_in(p, url)
-  names = p["articles"].select { |a| a["url"] == url }.flat_map { |a| a["mentions"] }.map { |m| m["raw"].to_s }
-  names = names.map { |r| clean(r) }.reject(&:empty?)
+  raws = p["articles"].select { |a| a["url"] == url }.flat_map { |a| a["mentions"] }.map { |m| m["raw"].to_s }
+  names = raws.map { |r| clean(r) }.reject(&:empty?)
   ja = names.reject { |n| n.match?(/\A[\x21-\x7e]+\z/) }
-  # 英数だけの名乗り（「書いた人: hsbt」）でも、その記事に書かれていればそれを使う。どこにも無ければ一番多い呼ばれ方
-  ja.max_by(&:size) || names.max_by(&:size) || display_name(p)
+  # 英数だけの名乗り（「書いた人: hsbt」）でも、その記事に書かれていればそれを使う。どこにも無ければ一番多い呼ばれ方。
+  # 「@handle さん」としか書かれていない人（呼ばれ方が一つも無い）は、その ID を名乗りにする（clean が @handle を外すので拾い直す）
+  ja.max_by(&:size) || names.max_by(&:size) || display_name(p) ||
+    raws.filter_map { |r| r[/(?<![A-Za-z0-9_])@([A-Za-z0-9_-]+)/, 1] }.first
 end
 
 def clean(raw)
-  s = raw.gsub(/\[([^\]]*)\]\([^)]*\)/, '\\1').gsub(%r{https?://\S+}, "").gsub(/[(（][^)）]*[)）]/, "")
+  # 括弧は名前の後ろの添え書き（「佐田 明弘 (@sada4)」）だけ外す。名前の途中の括弧（ヽ（´・肉・｀）ノ）は残す
+  s = raw.gsub(/\[([^\]]*)\]\([^)]*\)/, '\\1').gsub(%r{https?://\S+}, "").gsub(/[(（][^)）]*[)）](?=[\s、,，]|\z)/, "")
   s = s.gsub(/(?<![A-Za-z0-9_])@[A-Za-z0-9_-]+/, "").gsub(/__|\*\*|[*`]/, "").sub(/\A.*?(?:和訳・編集|訳・編|編集・訳した人|翻訳|編訳|編集|訳)\s*[:：]\s*/, "")
   s.strip.sub(/(?:さん|氏)\z/, "").strip
 end
@@ -257,13 +260,15 @@ if index_path
         if (h = l.chomp.match(/\A\#{3,4}\s+(.*)\z/))
           head = h[1].sub(/\A!\[[^\]]*\]\([^)]*\)\s*/, "")
           cur = {}
-          if (m = head.match(/\[(.*)\]\(\{\{base\}\}\{% post_url articles\/([^\/\s]+)\/\d{4}-\d{2}-\d{2}-(\S+) %\}\)/))
+          if (m = head.match(/\[(.*)\]\(\{\{base\}\}\{%\s*post_url\s+articles\/([^\/\s]+)\/\d{4}-\d{2}-\d{2}-(\S+)\s*%\}\)/))
             cur["id"] = "/articles/#{m[2]}/#{m[3]}"
             cur["title"] = m[1] unless m[1].include?("{%")
           elsif (m = head.match(/\[(.*)\]\((https?:[^)]+)\)/))
             cur["url"] = m[2]
             cur["title"] = m[1]
           else
+            # 拾えない見出し（リンクの無い題・Wiki 時代の壊れたリンク）は黙って捨てずに知らせる。手で足すこと
+            report << "  ⚠ 目次の見出しを拾えなかった: #{head.strip[0, 80]}"
             cur = nil
             next
           end
@@ -271,7 +276,11 @@ if index_path
         elsif cur && (w = l.match(/\A\s*書いた人\s*[:：]\s*(.+)/))
           # authors は持たない（団体名義も含めて記事の authors: から引く）
         elsif cur && !l.strip.empty?
-          cur["comment"] = [cur["comment"], l.strip].compact.join(" ")
+          # 折り返した段落の行は、日本語どうしなら詰めてつなぐ（英数の境目だけ空白）
+          prev = cur["comment"]
+          cur["comment"] = if prev.nil? then l.strip
+                           elsif prev.match?(/[\x21-\x7e]\z/) && l.strip.match?(/\A[\x21-\x7e]/) then "#{prev} #{l.strip}"
+                           else "#{prev}#{l.strip}" end
         end
       end
       entries.each { |e| e["authors"] = "" if e["id"].to_s.include?("first_step_ruby") }
