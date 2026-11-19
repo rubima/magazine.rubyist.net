@@ -7,6 +7,7 @@
 # （号と「巻頭言」は肩書きが言う）、本文の頭の同じ見出しは記事ページから外す（題が二度出ないように）。md は無改造。
 #
 #   headline        … 巻頭言の題。_plugins/home_data.rb が md の頭の見出しから決める（記事の頭・<title>・og:title・RSS・号の目次が読む）
+#   headline_id     … 元の見出しの id。記事の頭の h1 に引き継ぐ
 #   article_content … ここで作る。頭の見出しを除いた本文（記事ページ用）。post.content は RSS 用に全文のまま残す
 #
 # 外すのは headline があり、本文の一番頭が見出し（h1〜h3）の時だけ。地の文から始まる巻頭言（0026・0044・0056 号）は何もしない
@@ -20,6 +21,7 @@ module Rubima
       html = (post.data["article_content"] || post.content).to_s
       m = html.match(LEAD_HEADING_RE) or return
 
+      post.data["headline_id"] = Rubima::AuthorNote.heading_ids(m[0]).first
       post.data["article_content"] = html[m.end(0)..]
     end
   end

@@ -43,7 +43,7 @@
         </p>
         {%- endif %}
         {%- comment -%} 巻頭言は本文の頭の見出し（題）だけを出す。「0065 号 | 巻頭言」は上の肩書きが言う（本文からは _plugins/foreword_title.rb が外してある） {%- endcomment %}
-        <h1 class="article-title">{% if page.headline %}{{ page.headline | escape }}{% else %}{{ page.title }}{% endif %}</h1>
+        <h1 class="article-title"{% if page.headline_id %} id="{{ page.headline_id | escape }}"{% endif %}>{% if page.headline %}{{ page.headline | escape }}{% else %}{{ page.title }}{% endif %}</h1>
         {%- comment -%} メタ: 著者（小さな顔つき）| 掲載日 | 難易度。顔は最大 3 人まで重ねる（Issue #93）。
             縦罫は見た目だけの飾りなので、読み上げでも項目の切れ目が伝わるよう ul / li で組む
             （list-style: none の ul は Safari が一覧扱いをやめるので role="list" を明示）。日付は <time> {%- endcomment %}
