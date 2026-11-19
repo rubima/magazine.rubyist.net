@@ -1,0 +1,48 @@
+{%- comment -%}
+号のページの頭（Issue #4）。include.v に page.volume（_plugins/home_data.rb が号 index に配る概要）。
+サイトヘッダの直下に号の写真（最大 5 枚: hero_image → 号内記事の冒頭写真。トップのスライドショーと同じ顔ぶれ）を
+窓の端から端まで一列に敷き、右から左へゆっくり流す。写真は飾りに徹する（リンクも添え書きも付けない・読み上げない）。
+流れを途切れさせないため、写真の列を二回並べて半分ずつ送る（2 枚以上の時。少ない号は 6 枚に届くまで繰り返す）。
+1 枚の号は流さずに一枚を横いっぱいに。2 枚以上は右下のボタンで一時停止・再生できる。
+動きを減らす設定の人には止めて見せる（再生ボタンで動かせる）。JS が動くまでは静止・ボタンは隠す。
+その下に題字の段: 左に誌名・発行年月・大きな号数、縦の罫を挟んで右に誌の紹介（全号共通の一文）。
+写真の無い号（特集号・古い号に多い）は題字の段だけ。編集中の号（wip）は発行年月の場所に同じ字の組みで「編集中」（編集中のお知らせは紹介の下と本文の最後に。volume/wip_note.html）
+{%- endcomment -%}
+{%- assign v = include.v -%}
+{%- assign shots = v.slides -%}
+{%- assign n = shots.size -%}
+<header class="vol-hero{% if n == 0 %} vol-hero-nophoto{% endif %}">
+  {%- if n == 1 %}
+  <div class="vol-reel vol-reel-still" aria-hidden="true"><img src="{{ base }}{{ site.baseurl }}/images/{{ shots[0].image }}" alt="" decoding="async"></div>
+  {%- elsif n > 1 %}
+  {%- assign reps = 6 | plus: n | minus: 1 | divided_by: n -%}
+  {%- assign per_half = n | times: reps -%}
+  {%- assign laps = reps | times: 2 -%}
+  <div class="vol-reel" style="--reel-n: {{ per_half }}">
+    <div class="vol-reel-track" aria-hidden="true">
+      {%- for lap in (1..laps) %}{% for s in shots %}<img src="{{ base }}{{ site.baseurl }}/images/{{ s.image }}" alt="" decoding="async">{% endfor %}{% endfor -%}
+    </div>
+    <button class="vol-reel-toggle" type="button" aria-label="写真の動きを再生" title="写真の動きを再生" hidden>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+  </div>
+  {%- endif %}
+  <div class="vol-hero-head">
+    <div class="vol-hero-id">
+      <p class="vol-mast">
+        <span class="vol-mast-name">Rubyist Magazine</span>
+        {%- if v.wip %}<span class="vol-mast-date">編集中</span>{% else %}<span class="vol-mast-date">{{ v.date_label }}</span>{% endif -%}
+      </p>
+      {%- if v.num %}
+      <h1 class="vol-title" aria-label="Rubyist Magazine {{ v.num }} 号">{% include volume_num.html num=v.num %}</h1>
+      {%- else %}
+      <h1 class="vol-title vol-title-special">{{ v.title | remove: 'Rubyist Magazine ' }}</h1>
+      {%- endif %}
+    </div>
+    <div class="vol-hero-side">
+      <p class="vol-hero-copy">『るびま』は、Ruby に関する技術記事はもちろんのこと、Rubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。</p>
+      {%- if v.wip %}{% include volume/wip_note.html at="top" %}{% endif %}
+    </div>
+  </div>
+</header>

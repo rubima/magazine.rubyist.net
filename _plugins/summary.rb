@@ -36,7 +36,7 @@ module Rubima
         next if post.data["summary"]
         next if Array(post.data["tags"]).include?("index") # 号の目次そのものは目次の羅列なので c に倒す
 
-        value = clip(lead(post.content))
+        value = clip(lead(post.content, definitions: Array(post.data["tags"]).include?("EditorsNote")))
         next if value.empty?
 
         post.data["summary"] = value
@@ -55,11 +55,17 @@ module Rubima
     end
 
     # b. 本文の最初の地の文の段落
-    def lead(content)
+    def lead(content, definitions: false)
       paras = []
       cur = []
       fenced = false
       content.to_s.each_line do |line|
+        # 編集後記は「名前\n: 本文」の定義リスト。名前を段落から分けて、本文を抜粋の候補にする。
+        if definitions && line.match?(/\A:[ \t]+/)
+          paras << cur
+          cur = []
+          line = line.sub(/\A:[ \t]+/, "")
+        end
         fence = line.match?(/\A\s*(```|~~~)/)
         fenced = !fenced if fence
         if fence || fenced || skip_line?(line)

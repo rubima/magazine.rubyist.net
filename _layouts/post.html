@@ -5,14 +5,17 @@
   <body>
     {% include renewal_header.html %}
     {% if page.tags contains 'index' %}
-    <main class="wrap-wide volume">
-      <p class="volume-eyebrow">Rubyist Magazine{% if page.wip %} ・ 🚧 編集中{% endif %}</p>
-      <h1 class="volume-title">{{ page.title }}</h1>
-      {% if page.wip %}
-      <div class="wip-banner">🚧 <strong>この号は編集中です。</strong>記事は書き上がりしだい随時公開され、揃ったところで巻頭言とともに正式リリースされます。ダラダラ出るのがるびまです。</div>
-      {% endif %}
-      <div class="post-body">
-        {{ content }}
+    {%- comment -%} 号のページ（Issue #4）: 窓幅いっぱいの頭（題字と号の写真）の下に、目次原稿の本文を 1080px の紙面で流す。
+        目次そのものは本文の中の {% raw %}{% include index_toc.md %}{% endraw %} が組む（本文に目次を書いている古い号はそのまま出る）。
+        目次原稿の頭の誌の紹介（「『るびま』は、…ウェブ雑誌です。」・70 号が同じ一文）は頭の題字の段に移したので、本文からは外す（md は無改造） {%- endcomment %}
+    {%- capture vol_copy %}<p>『るびま』は、Ruby に関する技術記事はもちろんのこと、Rubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。</p>{% endcapture %}
+    <main class="volume">
+      {% include volume/hero.html v=page.volume %}
+      <div class="volume-main">
+        <div class="post-body">
+          {{ content | volume_content | remove: vol_copy }}
+        </div>
+        {%- if page.wip %}{% include volume/wip_note.html at="bottom" %}{% endif %}
       </div>
     </main>
     {% else %}
@@ -34,12 +37,13 @@
             号の数字だけ太字にして差し色の中のアクセントに。区切りの縦罫は下のメタと同じ .meta-row {%- endcomment %}
         {%- if my_series or page.volume_num %}
         <p class="meta-row article-kicker">
-          {%- if page.volume_num and page.volume_url %}<a href="{{ base }}{{ site.baseurl }}{{ page.volume_url }}"><span class="kicker-num">{{ page.volume_num }}</span> 号</a>
-          {%- elsif page.volume_num %}<span><span class="kicker-num">{{ page.volume_num }}</span> 号</span>{% endif -%}
-          {%- if my_series %}<a href="{{ base }}{{ site.baseurl }}/series/{{ my_series.tag }}/">{{ my_series.title }}</a>{% endif -%}
+          {%- if page.volume_num and page.volume_url %}<a class="kicker-vol" href="{{ base }}{{ site.baseurl }}{{ page.volume_url }}"><span class="kicker-num">{{ page.volume_num }}</span><span class="kicker-go">号</span></a>
+          {%- elsif page.volume_num %}<span class="kicker-vol"><span class="kicker-num">{{ page.volume_num }}</span><span class="kicker-go">号</span></span>{% endif -%}
+          {%- if my_series %}<a class="kicker-series" href="{{ base }}{{ site.baseurl }}/series/{{ my_series.tag }}/">{{ my_series.title }}</a>{% endif -%}
         </p>
         {%- endif %}
-        <h1 class="article-title">{{ page.title }}</h1>
+        {%- comment -%} 巻頭言は本文の頭の見出し（題）だけを出す。「0065 号 | 巻頭言」は上の肩書きが言う（本文からは _plugins/foreword_title.rb が外してある） {%- endcomment %}
+        <h1 class="article-title"{% if page.headline_id %} id="{{ page.headline_id | escape }}"{% endif %}>{% if page.headline %}{{ page.headline | escape }}{% else %}{{ page.title }}{% endif %}</h1>
         {%- comment -%} メタ: 著者（小さな顔つき）| 掲載日 | 難易度。顔は最大 3 人まで重ねる（Issue #93）。
             縦罫は見た目だけの飾りなので、読み上げでも項目の切れ目が伝わるよう ul / li で組む
             （list-style: none の ul は Safari が一覧扱いをやめるので role="list" を明示）。日付は <time> {%- endcomment %}

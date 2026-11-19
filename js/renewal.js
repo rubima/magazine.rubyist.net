@@ -9,6 +9,7 @@
 //    + 狭幅のメニュー（Issue #20）: ボタンでナビのパネルを開閉
 // 6) トップのヒーローのスライドショー（Issue #29-1）: 冒頭写真を 6 秒ごとに入れ替え。一時停止・ドット付き
 // 7) バックナンバー一覧の年の目次（Issue #37）: 読んでいる年を灯す
+// 8) 号の写真帯（Issue #4）: 一時停止・途中から再生。動きを減らす設定では静止から始める
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.getElementById('post-body');
   var hero = document.getElementById('post-hero');
@@ -503,4 +504,31 @@ document.addEventListener('DOMContentLoaded', function () {
   }, { passive: true });
   window.addEventListener('resize', update);
   update();
+})();
+
+// 8) 号の写真帯の一時停止・再生。動くのは JS が操作を有効にした後から
+(function () {
+  var reel = document.querySelector('.vol-reel:not(.vol-reel-still)');
+  var toggle = reel && reel.querySelector('.vol-reel-toggle');
+  if (!toggle) return;
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function setPlaying(playing) {
+    reel.classList.toggle('is-playing', playing);
+    var label = playing ? '写真の動きを一時停止' : '写真の動きを再生';
+    toggle.setAttribute('aria-label', label);
+    toggle.setAttribute('title', label);
+  }
+
+  toggle.addEventListener('click', function () {
+    setPlaying(!reel.classList.contains('is-playing'));
+  });
+  function stopOnReduce(e) {
+    if (e.matches) setPlaying(false);
+  }
+  if (motion.addEventListener) motion.addEventListener('change', stopOnReduce);
+  else if (motion.addListener) motion.addListener(stopOnReduce);
+
+  setPlaying(!motion.matches);
+  toggle.hidden = false;
 })();

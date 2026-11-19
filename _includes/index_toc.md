@@ -24,76 +24,75 @@ articles_in_volume:
 - authors キーがある場合は目次に表示します
 - comment キーがある場合は目次に表示します
 
-【リニューアル試作】出力をリストからタイルグリッドに変更。
-- 記事本文の最初の画像をタイルのサムネイルに使う（title_mark.gif は除外）
-- comment 中の「(難易度：低)」等はバッジ化して本文からは取り除く（難易度は 0065 号まで。0066 号から廃止・Issue #36）
+【リニューアル】出力をリストから「雑誌の目次」の組みに変更（Issue #4）。
+振り分けは _plugins/home_data.rb が済ませて page.volume_toc に配る（目次原稿の順は変えない）:
+- 巻頭言 … 一番上に一行で。題は巻頭言の本文の頭の見出しから引く。目次原稿の紹介文（comment）は出さない
+- 記事 … トップの最新記事と同じカード。上の記事ほど大きく（大 2 列 → 中 3 列 → 小 4 列）。
+  中・小の段の写真の無い記事は色面を置かず、題と説明文で立つ（説明文は写真の有る無しにかかわらず出す）
+- 常設記事・外部リンク（First Step Ruby・RubyEventCheck）… 下の 4 列のカードに
+- 編集後記 … 常設記事と同じ 4 列のカードの最後に（目次の紹介文を優先し、無ければ本文の冒頭を抜粋。書いた人は記事の著者から）
+- comment 中の「(難易度：低)」等は外して、日付の隣に小さな字で出す（難易度は 0065 号まで。0066 号から廃止・Issue #36）
 
 【WIP 号の自動収集】articles_in_volume が無い（= wip の）号では、
 同じ号ディレクトリ配下の公開済み記事を新しい順に自動で並べる。
 著者は記事を push するだけでよく、目次のキュレーションは Ship 時に編集部が行う。
 紹介文は _plugins/summary.rb が本文の冒頭から切り出したもの（Issue #47-3）。
+「この号は現在編集中です」のお知らせは volume/hero.html（題字の段の紹介文の下）と _layouts/post.html（本文の最後）が置く（volume/wip_note.html）。
+
+このファイルは Markdown の中に置かれるので、空行を出さない（kramdown が HTML の塊を途中で切る）。
 {% endcomment %}
-{%- unless page.articles_in_volume -%}
-{%- assign vol_prefix = page.id | remove: 'index' -%}
-<div class="article-tiles">
-{%- for p in site.data.home.posts -%}
-{%- if p.id == page.id -%}{%- continue -%}{%- endif -%}
-{%- unless p.id contains vol_prefix -%}{%- continue -%}{%- endunless -%}
-{%- assign tile_img = p.first_image -%}
-<a class="tile" href="{{ base }}{{ p.url }}">
-{%- if tile_img -%}
-<div class="tile-img"><img src="{{ base }}{{ site.baseurl }}/images/{{ tile_img }}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
-{%- endif -%}
-<div class="tile-body">
-<p class="tile-date">{{ p.published_on }} 公開</p>
-<p class="tile-title">{{ p.title }}</p>
-{%- include tile_authors.html authors=p.author_list -%}
-{%- if p.summary -%}<p class="tile-comment">{{ p.summary | escape }}</p>{%- endif -%}
+{%- assign toc = page.volume_toc -%}
+<div class="vol-toc">
+{%- for e in toc.missing -%}
+<p class="vol-toc-missing">⚠️ 目次原稿の articles_in_volume で id が {{ e.id }} の記事がありません…</p>
+{%- endfor -%}
+{%- for e in toc.forewords -%}
+<a class="vol-lead" href="{{ base }}{{ e.post.url }}">
+<h2 class="vol-lead-label">巻頭言{%- if e.headline -%}<span class="vol-lead-title">{{ e.headline }}</span>{%- endif -%}</h2>
+{%- if e.post.author_list.size > 0 -%}<p class="tile-authors"><span class="chip-stack">{%- for a in e.post.author_list limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span><span class="chip-name">{%- include author_names.html authors=e.post.author_list -%}</span></p>
+{%- elsif e.authors_text -%}<p class="tile-authors"><span class="chip-name">{{ e.authors_text }}</span></p>{%- endif -%}
+</a>
+{%- endfor -%}
+{%- if toc.features.size > 0 -%}
+<div class="vol-cards vol-cards-2 vol-cards-feature">
+{%- for e in toc.features -%}{%- include volume/toc_card.html e=e summary=true -%}{%- endfor -%}
 </div>
+{%- endif -%}
+{%- if toc.middle.size > 0 -%}
+<div class="vol-cards vol-cards-3">
+{%- for e in toc.middle -%}{%- include volume/toc_card.html e=e summary=true mix=true -%}{%- endfor -%}
+</div>
+{%- endif -%}
+{%- if toc.rest.size > 0 -%}
+<div class="vol-cards vol-cards-4">
+{%- for e in toc.rest -%}{%- include volume/toc_card.html e=e mix=true -%}{%- endfor -%}
+</div>
+{%- endif -%}
+{%- assign toc_rows = toc.extras | concat: toc.afterwords -%}
+{%- if toc_rows.size > 0 -%}
+<div class="vol-cards vol-cards-4 vol-extras">
+{%- for e in toc_rows -%}
+{%- if e.external -%}
+<a class="card vol-card vol-card-text" href="{{ e.url }}" target="_blank" rel="noopener"><h2 class="card-heading">{{ e.title }}<span class="vol-extra-out" aria-label="（外部サイト）">↗</span></h2>
+{%- else -%}
+<a class="card vol-card vol-card-text" href="{{ base }}{{ e.post.url }}"><h2 class="card-heading">{% if e.kind == "afterword" %}編集後記{% else %}{{ e.title }}{% endif %}</h2>
+{%- endif -%}
+{%- assign extra_summary = e.summary -%}
+{%- assign extra_excerpt = false -%}
+{%- if e.kind == "afterword" -%}
+{%- assign extra_summary = e.summary | default: e.post.summary -%}
+{%- if e.summary == nil and e.post.summary_source == "lead" -%}{%- assign extra_excerpt = true -%}{%- endif -%}
+{%- endif -%}
+{%- if extra_summary -%}<p class="card-summary">{{ extra_summary | escape }}{%- if extra_excerpt -%}{%- assign ending = extra_summary | slice: -1, 1 -%}{%- unless ending == "…" -%}…{%- endunless -%}{%- endif -%}</p>{%- endif -%}
+{%- comment -%} 書いた人: 編集後記は記事の著者（るびま編集部）を必ず。ほかは目次原稿の authors の字 → "" なら出さない → 記事の著者 {%- endcomment -%}
+{%- assign row_authors = e.post.author_list -%}
+{%- if e.kind != "afterword" and e.authors_text -%}<p class="tile-authors">{%- if row_authors.size > 0 -%}<span class="chip-stack">{%- for a in row_authors limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span>{%- endif -%}<span class="chip-name">{{ e.authors_text }}</span></p>
+{%- elsif e.kind != "afterword" and e.no_authors -%}
+{%- elsif row_authors.size > 0 -%}<p class="tile-authors"><span class="chip-stack">{%- for a in row_authors limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span><span class="chip-name">{%- include author_names.html authors=row_authors -%}</span></p>
+{%- endif -%}
+{%- if forloop.last -%}<span class="vol-extra-end-rule" aria-hidden="true"></span>{%- endif -%}
 </a>
 {%- endfor -%}
 </div>
-{%- else -%}
-<div class="article-tiles">
-{%- for x in page.articles_in_volume -%}
-{%- if x.id -%}
-{%- assign target = site.posts | find: "id", x.id -%}
-{%- if target -%}
-{%- assign tile_title = x.title | default: target.title -%}
-{%- assign tile_img = target.first_image -%}
-{%- assign lv = '' -%}{%- assign lvc = '' -%}
-{%- if x.comment contains '難易度：超絶' -%}{%- assign lv = '超絶' -%}{%- assign lvc = 'lv-ultra' -%}
-{%- elsif x.comment contains '難易度：高' -%}{%- assign lv = '高' -%}{%- assign lvc = 'lv-high' -%}
-{%- elsif x.comment contains '難易度：中' -%}{%- assign lv = '中' -%}{%- assign lvc = 'lv-mid' -%}
-{%- elsif x.comment contains '難易度：低' -%}{%- assign lv = '低' -%}{%- assign lvc = 'lv-low' -%}
 {%- endif -%}
-{%- assign comment_clean = x.comment | split: '(難易度' | first | split: '（難易度' | first -%}
-<a class="tile" href="{{ base }}{{ target.url }}">
-{%- if tile_img -%}
-<div class="tile-img"><img src="{{ base }}{{ site.baseurl }}/images/{{ tile_img }}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
-{%- endif -%}
-<div class="tile-body">
-{%- if lv != '' -%}<span class="lv-badge {{ lvc }}">難易度 {{ lv }}</span>{%- endif -%}
-<p class="tile-title">{{ tile_title }}</p>
-{%- comment -%} authors を書かない号（Issue #101 で過去の号を移した分）は記事の authors: から引いて顔を添える。書いてあればその字のまま {%- endcomment -%}
-{%- if x.authors and x.authors != "" -%}<p class="tile-authors">{{ x.authors }}</p>
-{%- elsif x.authors == nil -%}{%- include tile_authors.html authors=target.author_list -%}{%- endif -%}
-{%- if x.comment -%}<p class="tile-comment">{{ comment_clean }}</p>{%- endif -%}
 </div>
-</a>
-{%- else -%}
-<div class="tile"><div class="tile-body"><p class="tile-title">⚠️ 目次原稿の articles_in_volume で id が {{ x.id }} の記事がありません…</p></div></div>
-{%- endif -%}
-{%- else -%}
-<a class="tile" href="{{ x.url }}">
-<div class="tile-body">
-<p class="tile-title">{{ x.title }} ↗</p>
-{%- comment -%} 外部の記事は目次に書いた authors だけ（target は前の記事のまま残っているので使わない） {%- endcomment -%}
-{%- if x.authors and x.authors != "" -%}<p class="tile-authors">{{ x.authors }}</p>{%- endif -%}
-{%- if x.comment -%}<p class="tile-comment">{{ x.comment }}</p>{%- endif -%}
-</div>
-</a>
-{%- endif -%}
-{%- endfor -%}
-</div>
-{%- endunless -%}

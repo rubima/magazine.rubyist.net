@@ -36,6 +36,15 @@
 #   volume_years … Ship 済みの号のある年（新しい順・WIP 号だけの年は除く）。ヘッダのバックナンバー・ドロップダウン用（Issue #3）。
 #                   全ページのヘッダで使うので、Liquid で毎回並べ替えずここで一度だけ数える
 #
+# 号 index（post.data）に足すもの（号のページ・Issue #4）:
+#   volume     … その号の概要（下の volumes の 1 件と同じ形。WIP 号にも配る）。号のページの頭（_includes/volume/hero.html）が使う
+#   volume_toc … 号のページの目次（_includes/index_toc.md が使う）。目次原稿の順のまま、役どころで分けたもの:
+#                  forewords（巻頭言）/ features・middle・rest（記事。上ほど大きく組む）/ extras（常設記事・外部リンク）/
+#                  afterwords（編集後記。常設記事と同じ一行で出す）/ missing（id の合わない行）
+#
+# 記事（post.data）に足すもの（巻頭言だけ）:
+#   headline   … 巻頭言の題（本文の頭の見出し）。記事の頭の題はこれだけ。<title>・og:title・RSS は「NNNN 号 巻頭言：題」
+#
 # 任意の frontmatter（無くても全部フォールバックが効く）:
 #   号 index: hero_image（/images/ からの相対パス）, hero_caption（その写真の添え書き）, special_title（特集号の背表紙の題）
 #   記事:     thumbnail_text（画像なしタイルの短語）, pickup（true で号内の先頭へ。トップの最新号の一覧に効く。写真の順には効かない）
@@ -68,6 +77,12 @@ module Rubima
       # 記事の頭の「NNNN 号」が指す号の目次。URL は号で違う（0063 号までは NNNN-index.html、0064 号からは index.html）ので決め打ちしない
       index_url = indexes.to_h { |idx| [idx.relative_path[VOLUME_DIR_RE, 1], idx.url] }
       site.posts.docs.each { |p| p.data["volume_url"] = index_url[p.relative_path[VOLUME_DIR_RE, 1]] }
+      # 号のページ（Issue #4）: 頭に出す概要と、役どころで分けた目次を号 index に配る
+      @by_id = posts.to_h { |p| [p.id, p] }
+      indexes.zip(volumes).each do |idx, vol|
+        idx.data["volume"] = vol
+        idx.data["volume_toc"] = toc_of(idx, by_dir)
+      end
 
       published = volumes.reject { |v| v["wip"] }
       articles = posts.reject { |p| (tags_of(p) & BOILERPLATE_TAGS).any? }
@@ -121,6 +136,8 @@ module Rubima
         post.data["credit_list"] = []
       end
       post.data["guest_list"] = Array(post.data["guests"]).select { |x| x.is_a?(Hash) }.map { |x| person(x, post) }.compact
+      # 巻頭言の題（本文の頭の見出し）。記事の頭・<title>・og:title・RSS・号の目次が読む。本文から外すのは _plugins/foreword_title.rb
+      post.data["headline"] ||= headline_of(post) if tags_of(post).include?("ForeWord")
     end
 
     # frontmatter の authors: / guests: の一人ぶん → author_list の要素と同じ形
@@ -260,7 +277,8 @@ module Rubima
     # トップのヒーローのスライドショー（Issue #29-1・2026-11-03 ねこさんと合意）。
     # 号内記事の冒頭画像を最大 SLIDE_MAX 枚。hero_image（＝この号の表紙）があれば 1 枚目に固定して、
     # 残りを後ろで回す。リンク先はどの写真も号（Magazine ページ）——記事へは号の目次から辿る（2026-11-03 taea）。
-    # 静止 1 枚で出す場所（号の一覧など）は photo を使う
+    # 静止 1 枚で出す場所（号の一覧など）は photo を使う。
+    # url はその写真の記事（号のページの頭の写真はここへ飛ぶ・Issue #4）。hero_image は記事に紐づかないので url 無し
     SLIDE_MAX = 5
     def slides_of(idx, members)
       slides = []
@@ -270,9 +288,94 @@ module Rubima
       members.each do |p|
         img = p.data["first_image"]
         next if img.nil? || slides.any? { |s| s["image"] == img }
-        slides << { "image" => img, "caption" => "#{p.data["title"]} より" }
+        slides << { "image" => img, "caption" => "#{p.data["title"]} より", "url" => p.url }
       end
       slides.first(SLIDE_MAX)
+    end
+
+    # ---- 号のページの目次（Issue #4）----
+    # 目次原稿（articles_in_volume）の順は編集部の意図なので並べ替えない。役どころで分けるだけ:
+    #   巻頭言 → 記事（頭の 2 本は大きく、続きは中、残りは小さく）→ 常設記事・外部リンク → 編集後記
+    # articles_in_volume の無い号（WIP 号）は同じディレクトリの記事を新しい順に。
+    # 本文に目次を書いている号（0064 号まで）は articles_in_volume に移すまで空（本文の目次がそのまま出る）
+    DIFFICULTY_NOTE_RE = /[（(]\s*難易度\s*[：:].*?[)）]/m
+
+    def toc_of(idx, by_dir)
+      dir = idx.relative_path[VOLUME_DIR_RE, 1]
+      curated = idx.data["articles_in_volume"]
+      entries =
+        if curated.is_a?(Array)
+          curated.select { |x| x.is_a?(Hash) }.map { |x| curated_entry(x) }
+        elsif idx.data["wip"] == true
+          (by_dir[dir] || []).reject { |p| tags_of(p).include?("index") }
+                             .map { |p| { "kind" => kind_of(p), "post" => p, "title" => p.data["title"] } }
+        else
+          []
+        end
+
+      articles = entries.select { |e| e["kind"] == "article" }
+      features, middle, rest = tiers(articles)
+      {
+        "forewords" => entries.select { |e| e["kind"] == "foreword" }.each { |e| e["headline"] = e["post"].data["headline"] },
+        "features" => features,
+        "middle" => middle,
+        "rest" => rest,
+        "extras" => entries.select { |e| e["kind"] == "extra" },
+        "afterwords" => entries.select { |e| e["kind"] == "afterword" },
+        "missing" => entries.select { |e| e["kind"] == "missing" },
+        "count" => articles.size,
+      }
+    end
+
+    def curated_entry(x)
+      summary = x["comment"].to_s.gsub(DIFFICULTY_NOTE_RE, "").gsub(/\[([^\]]*)\]\([^)]*\)/, '\1').strip
+      summary = nil if summary.empty?
+      authors = x["authors"].to_s.strip
+      common = { "summary" => summary, "authors_text" => (authors.empty? ? nil : authors), "no_authors" => x["authors"] == "" }
+      if x["id"]
+        post = @by_id[x["id"].to_s]
+        return { "kind" => "missing", "id" => x["id"].to_s } unless post
+
+        common.merge("kind" => kind_of(post), "post" => post, "title" => x["title"] || post.data["title"])
+      else
+        common.merge("kind" => "extra", "url" => x["url"], "title" => x["title"], "external" => true)
+      end
+    end
+
+    def kind_of(post)
+      tags = tags_of(post)
+      return "foreword" if tags.include?("ForeWord")
+      return "afterword" if tags.include?("EditorsNote")
+      return "extra" if post.relative_path.start_with?("articles/first_step_ruby/")
+
+      "article"
+    end
+
+    # 記事の三段（大 2 列 / 中 3 列 / 小 4 列）。半端な段を作らないよう本数から割り振る:
+    #   1・2・4 本は全部大きく、3 本は中に一段。5 本からは頭の 2 本を大きく、残り r 本を「3 の倍数 + 4 の倍数」に割る
+    #   （3k ≡ r (mod 4) を解くと k = 3r mod 4）。割り切れない本数（7 本 = 残り 5）だけ最後の段が欠ける
+    def tiers(articles)
+      n = articles.size
+      return [articles, [], []] if [1, 2, 4].include?(n)
+      return [[], articles, []] if n == 3
+
+      r = n - 2
+      m = 3 * ((3 * r) % 4)
+      m = [r, 3].min if m > r
+      [articles.first(2), articles[2, m] || [], articles[(2 + m)..] || []]
+    end
+
+    # 巻頭言の題（本文の頭の見出し。例: 0065 号「地域 Ruby 会議の変遷」）。目次では「巻頭言」としか書かれないので本文から引く。
+    # 頭の行が見出しの時だけ拾う（# / ## が大半。0023〜0025・0027 号は ### で題を書いている）。地の文から始まる号（0026・0044・0056）は題なし
+    def headline_of(post)
+      post.content.to_s.each_line do |line|
+        text = line.strip
+        next if text.empty? || text.start_with?("{%")
+
+        m = text.match(/\A\#{1,3}\s+(.+?)\s*\#*\z/) or return nil
+        return m[1].gsub(/\[([^\]]*)\]\([^)]*\)/, '\1')
+      end
+      nil
     end
 
     # 年ゲージ: 新しい順に並べ、5年境界をまたぐ手前に目盛りを挟む

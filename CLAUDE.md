@@ -52,15 +52,26 @@ _layouts/
   home.html      … トップページ（案A）。_includes/home/ の5節を並べるだけ。帯を紙面いっぱいに敷くので幅の檻なし
   default.html   … 汎用ページ（FAQ・バックナンバー等。page.wide で広幅 1080px。
                    page.listing で一覧モード: .post-body の組版を着せず、案A の面として素に戻す）
-  post.html      … 記事 + 号 index の二役（tags に 'index' を含むと号モード）。記事モードは proto/a/article.html の翻訳:
+  post.html      … 記事 + 号 index の二役（tags に 'index' を含むと号モード）。
+                   号モード（号のページ・Issue #4）: 窓幅いっぱいの頭（volume/hero.html）の下に、目次原稿の本文を 1080px で流す。
+                   目次は本文の中の index_toc.md が組む。本文に目次を書いている号（0064 号まで）は CSS で罫線の目次の行に整えるだけ。
+                   記事モードは proto/a/article.html の翻訳:
                    記事の頭の下の本文の列（.article-main）の右に柱を立て、サイドバー（著者・目次・共有）はその中で sticky。
                    本文と柱は一組で画面の中央、記事の頭はその上に窓幅いっぱいの帯（Issue #90）。1120px 以下は本文の上の三枠に畳み、SHARE は画面下に浮かぶ
   series.html    … シリーズページ（プラグインが自動生成）
 _includes/
   base.html      … 相対パス計算（下記「罠」参照）
   renewal_head.html / renewal_header.html / renewal_footer.html
-  index_toc.md   … 号の目次タイル。articles_in_volume があれば編集部キュレーション版、
-                   無ければ同号ディレクトリの記事を自動収集（WIP号用）
+  index_toc.md   … 号の目次（Issue #4）。振り分けは home_data.rb が済ませて page.volume_toc に配る（目次原稿の順は変えない）:
+                   巻頭言（一行）→ 記事のカード（上ほど大きく: 大 2 列 / 中 3 列 / 小 4 列）→ 常設記事・外部リンク（一行ずつ）
+                   → 編集後記（常設記事と同じ一行・書いた人つき。本文は載せない）。articles_in_volume が無い WIP 号は同号ディレクトリの記事を新しい順に自動収集し、
+                   「この号はただいま編集中です」のお知らせは、題字の段の紹介文の下（volume/hero.html）と本文の最後（post.html）に置く
+  volume/        … 号のページの部品: hero（頭。ヘッダ直下に号の写真 最大 5 枚を一列で右から左へ流す飾りの帯 → 題字の段
+                   〔誌名・発行年月・号数 | 縦罫 | 誌の紹介〕。本文の誌の紹介の一文は post.html が外す）/ toc_card（目次の記事一枚。
+                   トップと同じ .card。大きい段（2 列）の写真の無い記事は桜鼠の色面 .card-word。中・小の段（3 列・4 列）の写真の無い記事は
+                   色面を置かず題と説明文だけ。題と説明文の字は写真の有る無しで変えず段ごとに一つ。難易度は日付の隣に小さな字）
+  icon_wip.html  … 「編集中」の印（Material Icons の construction＝工事の道具をインライン SVG・単色。鉛筆は Edit ボタンに見えるのでやめた）。編集中のお知らせ（volume/wip_note.html。題字の段の紹介文の下と本文の最後の二か所・赤枠赤字）で使う
+  tile_authors.html … 号の目次のカードの著者欄（顔を 3 人まで重ねて名前は全員）
   series_row.html … シリーズ一覧の一枚（地色の板。名前 → 紹介 → 最新 4 本のタイル → 本数とすべて読む。写真の無い記事は題と説明文だけ）
   listing_head.html … 一覧ページの頭（バックナンバー・シリーズ一覧・シリーズページ。Issue #37）
   volume_spread.html … バックナンバー一覧の号の見開き（一号一行。左に号の写真 3 枚、右に号数と目次の抜粋 6 本）
@@ -80,13 +91,17 @@ _data/
 _plugins/
   series_pages.rb    … series.yml から /series/<tag>/ を生成
   home_data.rb       … トップのデータ供給（site.data.home）。記事に first_image / published_on /
-                       author_list / volume_num を足す。任意 frontmatter: 号 index の hero_image /
+                       author_list / volume_num を足す。号 index には volume（号の概要）と volume_toc（役どころで分けた目次。
+                       編集後記の本文の HTML つき）を配る（Issue #4）。任意 frontmatter: 号 index の hero_image /
                        hero_caption / special_title、記事の thumbnail_text・afterword（文末の「編集後記」。post.html が読む）
                        （全部無くても動く）
   author_note.rb     … 本文の「著者について」節をビルド時に切り出し、文末の著者枠へ移す（Issue #44）。md は無改造。
                        連名は人名見出しを台帳と照合して著者ごとに割り振る（a.note）。一人でも照合できなければ塊のまま。
                        台帳の bio より優先。長い節と Hotlinks（ゲスト紹介）は本文に残す。
                        article_content だけを加工し、post.content は RSS 用に全文を保持。元の見出し id は移設先に引き継ぐ
+  foreword_title.rb  … 巻頭言の記事ページで、本文の頭の見出し（題）を外す（記事の頭の題に出すので二度出さない）。md は無改造。
+                       題（headline）は home_data.rb が md の頭の見出し（# / ## / ###）から拾う。記事の頭の題は headline だけ、
+                       <title>・og:title・RSS は「NNNN 号 巻頭言：題」。題の無い 0026・0044・0056 号は「NNNN 号 巻頭言」のまま
   volume_index.rb    … 号の目次（本文の節 / articles_in_volume）から「この号の記事と目次の紹介」を引く部品。difficulty / summary が使う
   summary.rb         … 記事の説明文 summary を決める（Issue #47-3）。目次の一言紹介 → 本文の冒頭の地の文 → 無し（head がサイトの説明に倒す）。
                        新しく文は作らない・frontmatter の欄も足さない。meta description / og:description と WIP 号の目次タイルが使う
@@ -176,6 +191,10 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
   `bundle lock --add-platform` は既存プラットフォームを落とすことがあるので、実行後に3つ揃っているか確認
 - **同じブランチを複数 worktree で checkout できない**（git の掟）
 - 号レイアウトの判定は `page.tags contains 'index'`。`articles_in_volume` の有無で判定してはいけない（WIP号に無いため)
+- **号の目次（.vol-toc）は目次原稿の本文（.post-body）の中に置かれる**。本文の組版（段落の空き・リンクの下線・画像の余白と角丸）を
+  かぶるので、templates 層の `:where(.vol-toc) :where(…)` で素に戻している（詳細度ゼロ。部品の指定は全部これに勝つ）。
+  目次に部品を足す時、components 層に書くと `.post-body p` 等に負ける——templates 層の index_toc.md の節に書くこと
+- **index_toc.md の出力の根は block 要素（div）にする**。`<a>` 等のインライン要素で始めると kramdown が段落として読み、空行で割れる
 - **記事本文（.article-body）は reset の外**。20 年分の md が UA 既定の余白（ul の字下げ等）に頼っているので、
   記事の飾り（見出し・サイドバー・文末・レコメンド）だけに `.article-chrome` を貼って素に戻している
 - **md 自前の目次 `- Table of content` + `{:toc}` は約 200 記事で効いていない**（`{:toc}` が字下げされていて kramdown が拾わない）。
