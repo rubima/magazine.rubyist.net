@@ -2194,7 +2194,13 @@
   .vol-cards-4 .tile-authors { font-size: 12px; }
 
   /* 常設記事・外部リンク・編集後記も上の小さい記事と同じ 4 列に。外部リンクだけ印を添える */
-  .vol-extra-out { margin-left: 6px; font-weight: 400; color: var(--color-text-sub); }
+  .vol-extra-out { margin-left: 6px; font-weight: 400; color: var(--color-text-sub); transition: color 0.2s ease; }
+  .vol-extras .card:hover .vol-extra-out,
+  .vol-extras .card:focus-visible .card-heading,
+  .vol-extras .card:focus-visible .vol-extra-out { color: var(--color-accent); }
+  /* 最後のカードの右が空き枠なら、その間にも縦罫を引く。折り返しの横罫とは別に置く */
+  .vol-extra-end-rule { position: absolute; top: 0; bottom: 0; right: -24px; border-right: 1px solid var(--color-border); pointer-events: none; }
+  .vol-extras .card:nth-child(4n) .vol-extra-end-rule { display: none; }
 
   /* 編集中の号のお知らせ（volume/wip_note.html）: 題字の段の紹介文の下と本文の一番最後の二か所。赤枠・赤字・地は透かしで適度に目立たせる */
   .vol-wip-note {
@@ -2245,8 +2251,11 @@
       font-feature-settings: inherit;
     }
     .vol-cards-feature .card-summary { font-size: 13.5px; line-height: 1.9; }
+    .vol-extra-end-rule { right: -18px; }
+    .vol-extras .card:nth-child(2n) .vol-extra-end-rule { display: none; }
   }
   @media (max-width: 480px) {
+    .vol-extra-end-rule { display: none; }
     /* 1 列: 縦罫は無し、記事の間は横罫だけ */
     .vol-cards { grid-template-columns: minmax(0, 1fr); gap: 60px; padding: 30px 0; }
     .vol-cards .card:nth-child(n)::before { content: none; }

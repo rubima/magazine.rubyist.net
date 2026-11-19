@@ -136,6 +136,11 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     body.css('.vol-lead-label, .vol-card .card-heading').each do |heading|
       check.call(heading.name == 'h2', "#{index.url}: 目次の記事名が h2 になっていない")
     end
+    if (afterword = body.at_css('.vol-extras a[href$="0065-EditorsNote.html"]'))
+      excerpt = afterword.at_css('.card-summary')&.text.to_s
+      check.call(excerpt.start_with?('みなさまのおかげで 0065 号も無事に完成しました。'), "#{index.url}: 編集後記の定義リスト本文から冒頭を抜粋できていない")
+      check.call(excerpt.size <= 121 && !excerpt.include?('neko314'), "#{index.url}: 編集後記の抜粋に名前が混ざるか長すぎる")
+    end
 
     # 目次見出しの削除・記事名の繰り上げで、既存の記事リンク先や節の id を失わない
     original = Nokogiri::HTML.fragment(originals.fetch(index.url))

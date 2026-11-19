@@ -30,7 +30,7 @@ articles_in_volume:
 - 記事 … トップの最新記事と同じカード。上の記事ほど大きく（大 2 列 → 中 3 列 → 小 4 列）。
   中・小の段の写真の無い記事は色面を置かず、題と説明文で立つ（説明文は写真の有る無しにかかわらず出す）
 - 常設記事・外部リンク（First Step Ruby・RubyEventCheck）… 下の 4 列のカードに
-- 編集後記 … 常設記事と同じ 4 列のカードの最後に（本文は載せない。書いた人は記事の著者から）
+- 編集後記 … 常設記事と同じ 4 列のカードの最後に（本文の冒頭を抜粋。書いた人は記事の著者から）
 - comment 中の「(難易度：低)」等は外して、日付の隣に小さな字で出す（難易度は 0065 号まで。0066 号から廃止・Issue #36）
 
 【WIP 号の自動収集】articles_in_volume が無い（= wip の）号では、
@@ -77,13 +77,16 @@ articles_in_volume:
 {%- else -%}
 <a class="card vol-card vol-card-text" href="{{ base }}{{ e.post.url }}"><h2 class="card-heading">{% if e.kind == "afterword" %}編集後記{% else %}{{ e.title }}{% endif %}</h2>
 {%- endif -%}
-{%- if e.summary -%}<p class="card-summary">{{ e.summary | escape }}</p>{%- endif -%}
+{%- assign extra_summary = e.summary -%}
+{%- if e.kind == "afterword" -%}{%- assign extra_summary = e.post.summary -%}{%- endif -%}
+{%- if extra_summary -%}<p class="card-summary">{{ extra_summary | escape }}</p>{%- endif -%}
 {%- comment -%} 書いた人: 編集後記は記事の著者（るびま編集部）を必ず。ほかは目次原稿の authors の字 → "" なら出さない → 記事の著者 {%- endcomment -%}
 {%- assign row_authors = e.post.author_list -%}
 {%- if e.kind != "afterword" and e.authors_text -%}<p class="tile-authors">{%- if row_authors.size > 0 -%}<span class="chip-stack">{%- for a in row_authors limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span>{%- endif -%}<span class="chip-name">{{ e.authors_text }}</span></p>
 {%- elsif e.kind != "afterword" and e.no_authors -%}
 {%- elsif row_authors.size > 0 -%}<p class="tile-authors"><span class="chip-stack">{%- for a in row_authors limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span><span class="chip-name">{%- include author_names.html authors=row_authors -%}</span></p>
 {%- endif -%}
+{%- if forloop.last -%}<span class="vol-extra-end-rule" aria-hidden="true"></span>{%- endif -%}
 </a>
 {%- endfor -%}
 </div>
