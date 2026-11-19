@@ -64,7 +64,7 @@ async function settle(page) {
     }
     window.scrollTo(0, 0);
     const imgs = [...document.images];
-    await Promise.all(imgs.map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 8000); }))));
+    await Promise.all(imgs.map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 3000); }))));
   });
 }
 

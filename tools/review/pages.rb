@@ -48,13 +48,15 @@ vols.each do |vol|
   posts = Dir[File.join(ROOT, "articles", vol, "_posts", "*.md")].sort
   index = posts.find { |p| front(p)[0]["tags"].to_s.split.include?("index") }
   toc = {}
+  wip = false
   if index
     fm, = front(index)
     slug = File.basename(index, ".md").sub(/\A\d{4}-\d{2}-\d{2}-/, "")
     entries = Array(fm["articles_in_volume"])
     entries.each { |e| toc[e["id"]] = e if e["id"] }
     warns = []
-    warns << { "from" => "データ", "level" => "error", "msg" => "articles_in_volume が無い（本文の目次のまま）" } if entries.empty?
+    wip = fm["wip"] == true   # 編集中の号は目次を自動で集める（articles_in_volume を持たない）
+    warns << { "from" => "データ", "level" => "error", "msg" => "articles_in_volume が無い（本文の目次のまま）" } if entries.empty? && !wip
     entries.each do |e|
       next unless e["comment"].to_s.strip.empty?
 
@@ -82,7 +84,7 @@ vols.each do |vol|
       warns << { "from" => "データ", "level" => "info", "msg" => "GitHub が無い（顔は頭文字の丸）: #{a['name']}" } unless a["github"] || a["name"] =~ /編集部|実行委員|有志/
       warns << { "from" => "データ", "level" => "info", "msg" => "名乗りが ID のまま？: #{a['name']}" } if a["name"].match?(/\A[\x21-\x7e]+\z/) && a["name"] == (a["github"] || a["x"]) && !a["name"].match?(/\A(rubima)\z/)
     end
-    warns << { "from" => "データ", "level" => "warn", "msg" => "号の目次に載っていない" } if index && entry.nil? && !fm["tags"].to_s.include?("ForeWord")
+    warns << { "from" => "データ", "level" => "warn", "msg" => "号の目次に載っていない" } if index && !wip && entry.nil? && !fm["tags"].to_s.include?("ForeWord")
     warns.concat(lint[url])
     pages << {
       "id" => "#{vol}-#{slug}", "kind" => "article", "vol" => vol, "url" => url, "title" => fm["title"],
