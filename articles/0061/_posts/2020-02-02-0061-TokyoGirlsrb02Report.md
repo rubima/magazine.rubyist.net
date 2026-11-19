@@ -5,11 +5,10 @@ short_title: TokyoGirls.rb Meetup vol.2 開催レポート
 tags: 0061  regionalRubyKaigi
 created_on: 2020-02-02
 authors:
-  - name: nobu09
+  - name: nobu09_
     github: nobu09
     x: nobu09_
     profile: |
-      [@nobu09_ ](https://twitter.com/nobu09_)
       Ruby/Railsを書いているwebエンジニアです。6歳のこどもがいて、子育てしながら日々奮闘しています。
 ---
 {% include base.html %}

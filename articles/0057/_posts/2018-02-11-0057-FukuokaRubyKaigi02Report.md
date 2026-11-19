@@ -5,12 +5,12 @@ short_title: RegionalRubyKaigi レポート (67) 福岡Ruby会議02
 created_on: 2018-02-11
 tags: 0057 FukuokaRubyKaigi02Report regionalRubyKaigi
 authors:
-  - name: 近永智之
+  - name: nagachika
     github: nagachika
     x: nagachika
     profile: |
       Ruby 安定版メンテナ。 [PB memo](https://d.hatena.ne.jp/nagachika) というブログで毎日 CRuby のコミットの解説を書いています。
-  - name: 岡部恭平
+  - name: bake0937
     github: bake0937
     x: okabeeeat
     profile: |

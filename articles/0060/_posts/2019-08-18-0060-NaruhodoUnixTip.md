@@ -5,7 +5,7 @@ short_title: 『なるほどUnixプロセス』を読む前にちょっとだけ
 tags: "0060"
 created_on: 2019-08-18
 authors:
-  - name: snoozer05
+  - name: 島田浩二
     github: snoozer05
     x: snoozer05
     profile: |

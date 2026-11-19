@@ -5,12 +5,12 @@ short_title: RegionalRubyKaigi レポート (60) 川崎 Ruby 会議 01
 created_on: 2017-03-26
 tags: 0055 KawasakiRubyKaigi01Report regionalRubyKaigi
 authors:
-  - name: 徳田農
+  - name: snowcrush
     github: minoritea
     x: snowcrush
     profile: |
       プログラマ。Ruby 好きですがお仕事では Go 言語も書いていたり。
-  - name: 近藤悠太郎
+  - name: 近藤
     profile: |
       趣味で Ruby を書いています。kawasaki.rb には 2014 年から参加。
 ---

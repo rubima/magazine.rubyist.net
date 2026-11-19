@@ -5,26 +5,26 @@ short_title: RegionalRubyKaigi レポート (68) 松江 Ruby 会議 09
 created_on: 2018-08-26
 tags: 0058 MatsueRubyKaigi09Report regionalRubyKaigi
 authors:
-  - name: 佐田 明弘
+  - name: 佐田
     github: sada
     x: sada4
     profile: |
       Matsue.rbにひっそりといるプログラマ。
-  - name: 西田 雄也
+  - name: 西田
     github: nishidayuya
     x: nishidayuya
     profile: |
       プログラマ。最近はコマンドによる変更のコミットに使う[git-cococo](https://github.com/nishidayuya/git-cococo)を作った。
-  - name: 橋本 将
+  - name: 橋本
     github: sho-h
     x: sho_hashimoto
     profile: |
       Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます。
-  - name: 木村 友哉
+  - name: 木村
     github: tomo-k
     profile: |
       Apple 信者な Rubyist。
-  - name: 吉岡 隆行
+  - name: 吉岡
     github: yoshiokaCB
     x: yoshioka_cb
     profile: |

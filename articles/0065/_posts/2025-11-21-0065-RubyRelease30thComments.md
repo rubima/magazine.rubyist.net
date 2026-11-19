@@ -3,10 +3,12 @@ layout: post
 title: Ruby リリース 30 周年に寄せて
 short_title: Ruby リリース 30 周年に寄せて
 tags: "0065"
-post_author: snoozer05
 created_on: 2025-11-23
+authors:
+  - name: snoozer05
+    github: snoozer05
+    x: snoozer05
 ---
-
 {% include base.html %}
 
 ## Ruby リリース 30 周年に寄せて

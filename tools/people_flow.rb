@@ -125,7 +125,14 @@ def profiles_from(body, author_keys, names_of)
   kept = []   # 書き手でない小見出しの塊（「### Special Thanx」等）は本文に残す
   if blocks.size == 1 && author_keys.size == 1
     b = blocks.first
-    body_text = (b[:head] && !names_of[author_keys.first].any? { |n| b[:head].start_with?(n) } ? "#{b[:head]}\n" : "") + b[:lines].join
+    # 地の文の頭が名前（ID）だけの短い一行なら落とす（「[@kurotaky](…)」の下に紹介が続く書き方）
+    if b[:head].nil?
+      lead = b[:lines].index { |l| !l.strip.empty? }
+      t = lead && b[:lines][lead].strip
+      b = b.merge(lines: b[:lines][(lead + 1)..]) if t && t.size <= 60 && !t.match?(/[。、]/) && names_hit.(t)
+    end
+    # 頭の行が名前（「湊（[@ueferi](…)）」のように ID 添えも含む）なら紹介文に入れない。名前でなければ紹介文の一行目
+    body_text = (b[:head] && !names_of[author_keys.first].any? { |n| plain.(b[:head]).include?(n) } ? "#{b[:head]}\n" : "") + b[:lines].join
     assigned[author_keys.first] = body_text.strip
     heads[author_keys.first] = b[:head] if b[:head] && names_of[author_keys.first].any? { |n| plain.(b[:head]).include?(n) }
   else
@@ -140,6 +147,12 @@ def profiles_from(body, author_keys, names_of)
       heads[k] = b[:head]
     end
     return nil unless assigned.keys.sort == author_keys.sort
+  end
+  # 箇条書きの名前の下に字下げして続けた紹介（「- @yucky_sun(ゆっき)」の下の 4 字下げ）は、字下げを揃えて外す（そのままだとコードの箱になる）
+  assigned.transform_values! do |t|
+    ls = t.lines
+    ind = ls.reject { |l| l.strip.empty? }.drop(1).map { |l| l[/\A */].size }.min.to_i
+    ind.positive? ? ls.each_with_index.map { |l, i| i.zero? ? l : l.sub(/\A {0,#{ind}}/, "") }.join : t
   end
   # 「名前\n: 紹介」（定義リスト）の名前を塊の頭に取ったので、残った説明の頭の「: 」を外す（続く「: 」の行も同じ説明の続き）
   assigned.transform_values! do |t|
@@ -178,6 +191,7 @@ def clean(raw)
   # 括弧は名前の後ろの添え書き（「佐田 明弘 (@sada4)」）だけ外す。名前の途中の括弧（ヽ（´・肉・｀）ノ）は残す
   s = raw.gsub(/\[([^\]]*)\]\([^)]*\)/, '\\1').gsub(%r{https?://\S+}, "").gsub(/[(（][^)）]*[)）](?=[\s、,，]|\z)/, "")
   s = s.gsub(/(?<![A-Za-z0-9_])@[A-Za-z0-9_-]+/, "").gsub(/__|\*\*|[*`]/, "").sub(/\A.*?(?:和訳・編集|訳・編|編集・訳した人|翻訳|編訳|編集|訳)\s*[:：]\s*/, "")
+  s = s.gsub(/[(（]\s*[)）]/, "")   # ID を外したあとに残る空の括弧（「湊（@id）」→「湊（）」）
   s.strip.sub(/(?:さん|氏)\z/, "").strip
 end
 
@@ -223,6 +237,48 @@ def emit_people(field, list)
     out
   end.join
 end
+
+# 目次の名乗り（Issue #114・2026-11-19 taea 判: 目次は「この号ではこう名乗る」と決めて書いた字なので、名乗りは目次を優先する）。
+# 記事の slug → 目次に書かれた名前の並び。敬称（さん・氏）・リンク・ID の添え書きは外す。リンクと顔は名寄せから足す。
+#   0065 号〜: articles_in_volume の authors（「nagachika さん, …」）
+#   0002〜0064 号: 本文の目次の見出しの下の「書いた人：〜」の行 / 0001 号: 見出しの題の後ろに並べた名前
+def toc_clean(raw)
+  s = raw.gsub(/\[([^\]]*)\]\([^)]*\)/, '\\1').gsub(%r{https?://\S+}, "").gsub(/[(（][^)）]*[)）]/, "")
+  s = s.gsub("\\_", "_").tr("　", " ").gsub(/\s+/, " ").strip.sub(/\A@/, "")
+  s.sub(/\s*(?:さん|氏)\z/, "").strip
+end
+
+def toc_names_of(index_path)
+  return {} unless index_path
+
+  fm, body = split_fm(File.read(index_path))
+  data = YAML.safe_load(fm, permitted_classes: [Date, Time]) || {}
+  split = ->(t) { t.split(/\s*[、,，]\s*/).map { |n| toc_clean(n) }.reject(&:empty?) }
+  out = {}
+  if data["articles_in_volume"]
+    data["articles_in_volume"].each do |e|
+      next if e["id"].nil? || e["authors"].to_s.strip.empty?
+
+      out[e["id"].split("/").last] = split.(e["authors"].to_s)
+    end
+    return out
+  end
+  cur = nil
+  body.each_line(chomp: true) do |l|
+    if l.start_with?("#") && (m = l.match(/\{%\s*post_url\s+articles\/\S+?\/\d{4}-\d{2}-\d{2}-(\S+?)\s*%\}\)(.*)\z/))
+      cur = m[1]
+      trail = m[2].strip   # 0001 号: 「[題](…) たむらけんいち」
+      out[cur] = split.(trail) unless trail.empty? || trail.start_with?("(")
+    elsif cur && (w = l.match(/\A\s*書いた人\s*[:：]\s*(.+)/))
+      out[cur] = split.(w[1])
+    elsif l.start_with?("## ")
+      cur = nil
+    end
+  end
+  out
+end
+
+toc_names = toc_names_of(posts.find { |p| p.end_with?("-index.md") })
 
 posts.each do |path|
   rel = path.sub("#{ROOT}/", "")
@@ -278,6 +334,27 @@ posts.each do |path|
       report << "  #{rel}: 著者節の署名で名乗りを変えた → #{renamed.join(', ')}" if renamed.any?
       report << "  #{rel}: 書き手でない塊を本文に残した → #{kept.join(', ')}" if kept.any?
     end
+  end
+
+  # 名乗りは目次を優先（目次に名前のある記事だけ）。目次の名前と書き手は、名寄せの呼ばれ方・GitHub・X で付き合わせ、
+  # 付き合わせられない人だけ並び順で当てる
+  if (tn = toc_names[slug]) && tn.any? && !existing.include?("rubima")
+    squash = ->(t) { t.to_s.gsub(/[\s　]/, "").downcase }
+    aliases = lambda do |e|
+      p = people.find { |q| q["articles"].any? { |a| a["url"] == url } && (q["variants"].map(&:first).include?(e["name"]) || (e["github"] && ids.dig(q["slug"], "github", "id") == e["github"])) }
+      ((p ? p["variants"].map(&:first) : []) + [e["name"], e["github"], e["x"]]).compact.map { |n| squash.(clean(n.to_s).empty? ? n : clean(n)) }.reject(&:empty?)
+    end
+    al = authors.to_h { |e| [e.object_id, aliases.(e)] }
+    free = authors.dup
+    left = []
+    before = authors.map { |e| e["name"] }
+    tn.each do |n|
+      e = free.find { |a| al[a.object_id].any? { |x| x == squash.(n) || (squash.(n).size >= 2 && (x.include?(squash.(n)) || squash.(n).include?(x))) } }
+      if e then e["name"] = n; free.delete(e) else left << n end
+    end
+    left.zip(free).each { |n, e| e["name"] = n if e } if left.size == free.size
+    changed = authors.map { |e| e["name"] } - before
+    report << "  #{rel}: 目次の名乗りに揃えた → #{changed.join(', ')}" if changed.any?
   end
 
   # post_author は authors: に置き換える（Issue #101: 台帳をやめ、記事に全部持つ）

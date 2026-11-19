@@ -1,11 +1,32 @@
----  
+---
 layout: post
 title: RegionalRubyKaigi レポート (92) 北陸 Ruby 会議 01 レポート
 short_title: RegionalRubyKaigi レポート (92) 北陸 Ruby 会議 01 レポート
 tags: 0066 regionalRubyKaigi
-post_author: noboru-i, cottondesu, taiju
 created_on: 2026-04-06
----  
+authors:
+  - name: 石倉 昇
+    github: noboru-i
+    x: noboru_i
+    profile: |
+      北陸 Ruby 会議 01 の写真係 兼 レポート係。
+      フルリモート会社員。
+      オープニングからスポンサーセッションのレポートを担当しました。
+  - name: cotton
+    github: cottondesu
+    x: cotton_desu
+    profile: |
+      北陸 Ruby 会議 01 のスピーカーサポーター 兼 レポート係。
+      ときどき出社するリモート会社員。
+      「Ruby DSL で Minecraft を改造できるようにする 〜パパの Ruby、娘の Minecraft〜」
+      から「Ruby 受託事業マネジメントの 10 年」のレポートを担当しました。
+  - name: 東 大樹
+    github: taiju
+    x: taiju
+    profile: |
+      北陸 Ruby 会議 01 のスタッフ。今回のイベントでは Ruby コミュニティイベントでの初登壇もさせていただきました。
+      LT ～クロージングまでのレポートを担当しました。
+---
 {% include base.html %}
 
 ## はじめに
@@ -253,22 +274,3 @@ LT にも多くの方に登壇していただきました。 身の回りの不�
 
 福井にゆかりのある人たちで集まる Ruby コミュニティです。毎月 1 回は主にオンラインで集まって何かをしています。もくもく会のほか、RubyKaigi や Kaigi on Rails のイベントなどの後にはそれらのイベントの感想戦なども開催しています。
 
-## 著者について
-
-### 石倉 昇 ([@noboru_i](https://x.com/noboru_i))
-
-北陸 Ruby 会議 01 の写真係 兼 レポート係。  
-フルリモート会社員。  
-オープニングからスポンサーセッションのレポートを担当しました。
-
-### cotton ([@cotton_desu](https://x.com/cotton_desu))
-
-北陸 Ruby 会議 01 のスピーカーサポーター 兼 レポート係。    
-ときどき出社するリモート会社員。  
-「Ruby DSL で Minecraft を改造できるようにする 〜パパの Ruby、娘の Minecraft〜」  
-から「Ruby 受託事業マネジメントの 10 年」のレポートを担当しました。
-
-### 東 大樹 ([@taiju](https://x.com/taiju))  
-
-北陸 Ruby 会議 01 のスタッフ。今回のイベントでは Ruby コミュニティイベントでの初登壇もさせていただきました。  
-LT ～クロージングまでのレポートを担当しました。

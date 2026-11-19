@@ -5,7 +5,7 @@ short_title: Adding Security to Microcontroller Ruby Ja
 tags: "0064"
 created_on: 2024-05-30
 authors:
-  - name: sylph01
+  - name: 梶原 龍
     github: sylph01
     x: s01
 ---

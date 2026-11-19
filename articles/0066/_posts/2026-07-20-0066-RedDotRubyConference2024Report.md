@@ -3,8 +3,14 @@ layout: post
 title: Red Dot Ruby Conference 2024 参加レポート
 short_title: Red Dot Ruby Conference 2024
 tags: "0066"
-post_author: ericgpks
 created_on: 2026-09-21
+authors:
+  - name: えりりん
+    github: ericgpks
+    x: suuuuengch
+    profile: |
+      えりりん。 X: [@suuuuengch](https://x.com/suuuuengch), GitHub: [@ericgpks](https://github.com/ericgpks)。
+      パン作りエンジニア。Ruby や Ruby on Rails が大好き。Ruby が好きな人とつながりたい。趣味はパン作り・読書・海外旅行です。
 ---
 {% include base.html %}
 
@@ -128,7 +134,3 @@ Matz もキーノート登壇があったのですが、録画での参加だっ
 
 この記事が少しでもそういう方の後押しになっていたら嬉しいです。
 
-## 書いた人
-
-えりりん。 X: [@suuuuengch](https://x.com/suuuuengch), GitHub: [@ericgpks](https://github.com/ericgpks)。
-パン作りエンジニア。Ruby や Ruby on Rails が大好き。Ruby が好きな人とつながりたい。趣味はパン作り・読書・海外旅行です。

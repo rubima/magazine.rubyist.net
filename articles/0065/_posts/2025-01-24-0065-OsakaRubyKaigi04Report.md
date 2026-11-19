@@ -2,9 +2,14 @@
 layout: post
 title: RegionalRubyKaigi レポート (89) 大阪 Ruby 会議 04
 short_title: RegionalRubyKaigi レポート (89) 大阪 Ruby 会議 04
-post_author: ydah
 tags: "0065 OsakaRubyKaigi04Report regionalRubyKaigi"
 created_on: 2025-02-15
+authors:
+  - name: ydah
+    github: ydah
+    x: ydah_
+    profile: |
+      大阪市在住、新米 Ruby コミッタ。parse.y に最近住み始めました。
 ---
 {% include base.html %}
 
@@ -228,12 +233,7 @@ Active Record の関連先の自動保存と双方向の関連付けについて
 
 [株式会社アジャイルウェア](https://agileware.jp/) [株式会社永和システムマネジメント](https://agile.esm.co.jp) [フリー株式会社](https://www.freee.co.jp) [株式会社インゲージ](https://www.ingage.co.jp/) [株式会社ナレッジラボ](https://knowledgelabo.com/) [ポノス株式会社](https://www.ponos.jp/) [株式会社 Ruby 開発](https://www.ruby-dev.jp/) [株式会社 SmartHR](https://hello-world.smarthr.co.jp/) [株式会社アンドパッド](https://engineer.andpad.co.jp/) [BouqueTec 株式会社](https://www.instagram.com/bouquetec_com/)
 
-## 著者について
-
-### 高田 雄大 ([@ydah](https://twitter.com/ydah_))
-
-大阪市在住、新米 Ruby コミッタ。parse.y に最近住み始めました。
-
 ### Special Thanx
 
 本記事の執筆にあたり、フォトグラファーとして大阪 Ruby 会議 04 の運営に参加いただいた [@hachiblog](https://x.com/hachiblog) さんと [@shutooike](https://twitter.com/shutooike) さんに写真を提供いただきました。ありがとうございました。
+

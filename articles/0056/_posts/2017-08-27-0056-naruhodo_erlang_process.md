@@ -5,7 +5,7 @@ short_title: なるほど Erlang プロセス
 created_on: 2017-08-27
 tags: 0056 naruhodo_erlang_process
 authors:
-  - name: ヽ（´・肉・｀）ノ
+  - name: niku
     github: niku
     x: niku_name
     profile: |

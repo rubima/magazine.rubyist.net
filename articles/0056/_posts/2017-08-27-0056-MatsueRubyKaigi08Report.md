@@ -5,33 +5,33 @@ short_title: RegionalRubyKaigi レポート (61) 松江 Ruby 会議 08
 created_on: 2017-08-27
 tags: 0056 MatsueRubyKaigi08Report regionalRubyKaigi
 authors:
-  - name: 佐田 明弘
+  - name: sada4
     github: sada
     x: sada4
     profile: |
       Matsue.rbにひっそりといるプログラマ。
-  - name: 西田 雄也
+  - name: nishidayuya
     github: nishidayuya
     x: nishidayuya
     profile: |
       プログラマ。
       Redmineは職場ではもちろん、結婚式のタスク管理以降、家族でも使っている。
       2014-12に [redmine_text_format_converter](https://github.com/nishidayuya/redmine_text_format_converter) というプラグインを開発し、Redmineの書式をTextileからMarkdownに変換して管理下の全てのプロジェクトをMarkdownへ移行させました。
-  - name: 橋本 将
+  - name: sho_hashimoto
     github: sho-h
     x: sho_hashimoto
     profile: |
       Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます。
-  - name: 本多 展幸
+  - name: nobyuki
     github: nobyuki
     x: nobyuki
     profile: |
       プログラミング教育おじさん。
-  - name: 木村 友哉
+  - name: tomo-k
     github: tomo-k
     profile: |
       Apple 信者な Rubyist。
-  - name: 井上 裕之
+  - name: ino_h
     x: ino_h
     profile: |
       Rubyといろんなものをまぜるが好き。

@@ -5,12 +5,12 @@ short_title: RegionalRubyKaigi レポート (72) 大江戸 Ruby 会議 07
 tags: 0059 OedoRubyKaigi07Report regionalRubyKaigi
 created_on: 2019-01-27
 authors:
-  - name: 桐山 藍
+  - name: lime1024
     github: lime1024
     x: lime1024
     profile: |
       FJORD BOOT CAMP在籍中。美味しいものと料理が好き。旦那と[esa](https://esa.io/)で料理レシピを共有している。
-  - name: 江森 真由美
+  - name: emorima
     github: emorima
     x: emorima
     profile: |

@@ -75,7 +75,9 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
 
     expected = Nokogiri::HTML.fragment(originals.fetch(url)).text
     actual = Nokogiri::HTML.fragment(item.at_xpath('description').text).text
-    check.call(actual == expected, "#{url}: 全文 RSS に内容の欠落")
+    # 記事の頭（authors: の profile）へ移した紹介文は、RSS では本文の後ろに「書いた人」として足し直す（Issue #101）。
+    # 欠落を見る検査なので、元の本文が頭からそっくり入っていればよい
+    check.call(actual.rstrip.start_with?(expected.rstrip), "#{url}: 全文 RSS に内容の欠落")
   end
 
   # Liquid 側の並びとは別に、公開日 → ファイル名の日付 → パスの正解を作って比べる

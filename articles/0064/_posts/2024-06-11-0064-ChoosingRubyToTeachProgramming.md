@@ -5,7 +5,7 @@ short_title: My Experience on Teaching Programming with Ruby
 tags: "0064"
 created_on: 2024-09-28
 authors:
-  - name: BlazingRockStorm
+  - name: ホアンクアン
     github: BlazingRockStorm
 ---
 {% include base.html %}

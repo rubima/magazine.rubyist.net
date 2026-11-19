@@ -7,11 +7,10 @@ tags: 0058 MatsueRubyKaigi09Report regionalRubyKaigi
 authors:
   - name: ゆっき
     profile: |
-      @yucky_sun(ゆっき)
-          Rails+Reactで遠隔診療サービスの「スマ診」でサーバサイドの開発担当。
-          Web開発のみならずIoTやVUI,VRなど新しい技術についてもこっそり勉強しています
-          個人的主観で書いたブログもあります。
-          (https://note.mu/yucky_sun/)
+      Rails+Reactで遠隔診療サービスの「スマ診」でサーバサイドの開発担当。
+      Web開発のみならずIoTやVUI,VRなど新しい技術についてもこっそり勉強しています
+      個人的主観で書いたブログもあります。
+      (https://note.mu/yucky_sun/)
 ---
 {% include base.html %}
 

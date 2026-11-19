@@ -5,7 +5,7 @@ short_title: RegionalRubyKaigi レポート (71) TokyuRuby会議12 レポート
 tags: 0059 tqrk regionalRubyKaigi
 created_on: 2019-01-27
 authors:
-  - name: 五十嵐 邦明
+  - name: igaiga
     github: igaiga
     x: igaiga555
     profile: |

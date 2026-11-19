@@ -5,7 +5,7 @@ short_title: RegionalRubyKaigi レポート (62) 名古屋Ruby会議03
 created_on: 2017-08-27
 tags: 0056 NagoyaRubyKaigi03Report regionalRubyKaigi
 authors:
-  - name: かたぎり
+  - name: eitoball
     github: eitoball
     x: eitoball
     profile: |
