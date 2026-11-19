@@ -139,6 +139,11 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
 
     # 目次見出しの削除・記事名の繰り上げで、既存の記事リンク先や節の id を失わない
     original = Nokogiri::HTML.fragment(originals.fetch(index.url))
+    footer_titles = original.element_children.select { |node| %w[h2 h3].include?(node.name) && %w[次号予告 おねがい].include?(node.text.strip) }.map { |node| node.text.strip }
+    check.call(body.css('.vol-footer-row > h2.vol-extra-title').map { |node| node.text.strip } == footer_titles, "#{index.url}: 末尾の案内が見出しと本文の行に組まれていない")
+    paragraphs = ->(node) { node.css('p').map { |p| p.text.split.join(' ') } }
+    copy = page.at_css('.vol-hero-copy').text.split.join(' ')
+    check.call(paragraphs.call(body) == paragraphs.call(original).reject { |text| text == copy }, "#{index.url}: 号の本文の段落が変わっている")
     removed_ids = original.css('h2, h3').select { |h| ['目次', '公開済みの記事'].include?(h.text.strip) }.map { |h| h['id'] }
     original_anchors = original.css('[id]').map { |node| node['id'] }.uniq
     original_ids = original_anchors - removed_ids
