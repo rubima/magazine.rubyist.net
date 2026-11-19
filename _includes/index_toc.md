@@ -48,7 +48,7 @@ articles_in_volume:
 {%- endfor -%}
 {%- for e in toc.forewords -%}
 <a class="vol-lead" href="{{ base }}{{ e.post.url }}">
-<h3 class="vol-lead-label">巻頭言{%- if e.headline -%}<span class="vol-lead-title">{{ e.headline }}</span>{%- endif -%}</h3>
+<h2 class="vol-lead-label">巻頭言{%- if e.headline -%}<span class="vol-lead-title">{{ e.headline }}</span>{%- endif -%}</h2>
 {%- if e.post.author_list.size > 0 -%}<p class="tile-authors"><span class="chip-stack">{%- for a in e.post.author_list limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span><span class="chip-name">{%- include author_names.html authors=e.post.author_list -%}</span></p>
 {%- elsif e.authors_text -%}<p class="tile-authors"><span class="chip-name">{{ e.authors_text }}</span></p>{%- endif -%}
 </a>
@@ -74,9 +74,9 @@ articles_in_volume:
 {%- for e in toc_rows -%}
 <li>
 {%- if e.external -%}
-<a href="{{ e.url }}" target="_blank" rel="noopener"><h3 class="vol-extra-title">{{ e.title }}<span class="vol-extra-out" aria-label="（外部サイト）">↗</span></h3>
+<a href="{{ e.url }}" target="_blank" rel="noopener"><h2 class="vol-extra-title">{{ e.title }}<span class="vol-extra-out" aria-label="（外部サイト）">↗</span></h2>
 {%- else -%}
-<a href="{{ base }}{{ e.post.url }}"><h3 class="vol-extra-title">{% if e.kind == "afterword" %}編集後記{% else %}{{ e.title }}{% endif %}</h3>
+<a href="{{ base }}{{ e.post.url }}"><h2 class="vol-extra-title">{% if e.kind == "afterword" %}編集後記{% else %}{{ e.title }}{% endif %}</h2>
 {%- endif -%}
 <div class="vol-extra-body">
 {%- if e.summary -%}<p class="vol-extra-summary">{{ e.summary | escape }}</p>{%- endif -%}

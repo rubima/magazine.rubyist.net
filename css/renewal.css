@@ -1563,25 +1563,29 @@
     font-feature-settings: var(--feature-serif);
   }
   .volume .post-body > h2:first-child { margin-top: 0; }
-  /* 「目次」の見出しは出さない（頭の題字の段のすぐ下から目次が始まるので、見出しが無くても目次と読める）。
-     カードの目次（.vol-toc の直前）と、本文に目次を書いている古い号の「## 目次」の両方。続く目次の頭の罫も外す */
-  .volume .post-body > h2:has(+ .vol-toc),
-  .volume .post-body > h2#目次 { display: none; }
-  .volume .post-body > h2#目次 + h3 { margin-top: 0; padding-top: 0; border-top: 0; }
+  /* 「目次」の見出しは volume_content フィルタが外し、その下の記事名を一段上げる。
+     古い号の記事名は h2 になっても、目次の行の字の組みで見せる */
   /* 本文に目次を書いている号（0064 号まで。articles_in_volume に移すまでの姿）: 見出しの頭の title_mark.gif を外して、
      罫線で区切った目次の行に（題 → 書いた人 → 紹介）。md は無改造 */
-  .volume .post-body > h3 > img[src$="title_mark.gif"] { display: none; }
-  .volume .post-body > h3:has(> img[src$="title_mark.gif"]) {
+  .volume .post-body > :is(h2, h3) > img[src$="title_mark.gif"] { display: none; }
+  .volume .post-body > :is(h2, h3):has(> img[src$="title_mark.gif"]) {
     margin: 20px auto 0;
     padding-top: 20px;
     border-top: 1px solid var(--color-border);
+    border-bottom: 0;
+    padding-bottom: 0;
+    font-family: var(--font-sans);
     font-size: 16px;
+    font-weight: 700;
     line-height: 1.65;
+    letter-spacing: normal;
+    font-feature-settings: normal;
   }
-  .volume .post-body > h3:has(> img[src$="title_mark.gif"]) a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
-  .volume .post-body > h3:has(> img[src$="title_mark.gif"]) a:hover { color: var(--color-accent); }
-  .volume .post-body > h3:has(> img[src$="title_mark.gif"]) + p,
-  .volume .post-body > h3:has(> img[src$="title_mark.gif"]) + p + p { margin: 6px auto 0; font-size: 13.5px; line-height: 1.8; color: var(--color-text-sub); }
+  .volume .post-body > :is(h2, h3):has(> img[src$="title_mark.gif"]) a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+  .volume .post-body > :is(h2, h3):has(> img[src$="title_mark.gif"]) a:hover { color: var(--color-accent); }
+  .volume .post-body > :is(h2, h3):has(> img[src$="title_mark.gif"]) + p,
+  .volume .post-body > :is(h2, h3):has(> img[src$="title_mark.gif"]) + p + p { margin: 6px auto 0; font-size: 13.5px; line-height: 1.8; color: var(--color-text-sub); }
+  .volume .post-body > :is(h2, h3):has(> img[src$="title_mark.gif"]):first-child { margin-top: 0; padding-top: 0; border-top: 0; }
   @media (max-width: 900px) {
     .volume-main { padding-top: 44px; padding-bottom: 80px; }
     .volume .post-body > h2 { margin-top: 72px; font-size: 24px; }
@@ -2073,7 +2077,7 @@
   /* ---------- _includes/index_toc.md + volume/toc_card.html（号の目次。Issue #4） ---------- */
   /* 目次は目次原稿の本文（.post-body）の中に置かれるので、本文の組版（段落の空き・リンクの下線・画像の余白）をここで素に戻す。
      詳細度ゼロ（:where）で書いてあるので、下の部品の指定は全部これに勝つ。層が上なので components 層の .post-body の指定には勝つ */
-  :where(.vol-toc) :where(h3, p, ul, ol, li, dl, dt, dd) { margin: 0; padding: 0; }
+  :where(.vol-toc) :where(h2, h3, p, ul, ol, li, dl, dt, dd) { margin: 0; padding: 0; }
   :where(.vol-toc) :where(a) { color: inherit; text-decoration: none; word-break: normal; }
   :where(.vol-toc) :where(img) { margin: 0; border-radius: 0; }
   .vol-toc .tile-authors img,

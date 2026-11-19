@@ -110,6 +110,28 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     check.call(days == days.sort.reverse, "#{index.url}: 公開日順になっていない")
   end
 
+  site.posts.docs.select { |post| post.data['tags'].include?('index') }.each do |index|
+    page = document.call(index.url)
+    body = page.at_css('.volume .post-body')
+    check.call(body.css('h2, h3').none? { |h| ['目次', '公開済みの記事'].include?(h.text.strip) }, "#{index.url}: 不要な目次見出しが残っている")
+    body.css('.vol-lead-label, .vol-card .card-heading, .vol-extra-title').each do |heading|
+      check.call(heading.name == 'h2', "#{index.url}: 目次の記事名が h2 になっていない")
+    end
+
+    # 目次見出しの削除・記事名の繰り上げで、既存の記事リンク先や節の id を失わない
+    original = Nokogiri::HTML.fragment(originals.fetch(index.url))
+    removed_ids = original.css('h2, h3').select { |h| ['目次', '公開済みの記事'].include?(h.text.strip) }.map { |h| h['id'] }
+    original_anchors = original.css('[id]').map { |node| node['id'] }.uniq
+    original_ids = original_anchors - removed_ids
+    ids = body.css('[id]').map { |node| node['id'] }
+    check.call((original_ids - ids).empty?, "#{index.url}: 目次以外の id が欠落")
+    links = ->(node) { node.css('a[href]').map { |a| URI::DEFAULT_PARSER.unescape(a['href']) } }
+    check.call(links.call(body) == links.call(original), "#{index.url}: 号の本文のリンクが変わっている")
+    links.call(original).select { |href| href.start_with?('#') && original_anchors.include?(href.delete_prefix('#')) }.each do |href|
+      check.call(ids.include?(href.delete_prefix('#')), "#{index.url}: 号の本文のリンク先が欠落（#{href}）")
+    end
+  end
+
   Dir.glob([File.join(dest, '{articles,series}', '**', '*.html'), File.join(dest, 'backnumbers.html')]).each do |path|
     Nokogiri::HTML(File.read(path)).css('.card-thumb img, .bn-photo img, .vol-reel img').each do |img|
       asset = URI::DEFAULT_PARSER.unescape(img['src'].split(/[?#]/).first)
