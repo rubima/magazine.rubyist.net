@@ -29,8 +29,8 @@ articles_in_volume:
 - 巻頭言 … 一番上に一行で。題は巻頭言の本文の頭の見出しから引く。目次原稿の紹介文（comment）は出さない
 - 記事 … トップの最新記事と同じカード。上の記事ほど大きく（大 2 列 → 中 3 列 → 小 4 列）。
   中・小の段の写真の無い記事は色面を置かず、題と説明文で立つ（説明文は写真の有る無しにかかわらず出す）
-- 常設記事・外部リンク（First Step Ruby・RubyEventCheck）… 下に一行ずつ
-- 編集後記 … 常設記事と同じ一行で一番下に（本文は載せない。書いた人は記事の著者から）
+- 常設記事・外部リンク（First Step Ruby・RubyEventCheck）… 下の 4 列のカードに
+- 編集後記 … 常設記事と同じ 4 列のカードの最後に（本文は載せない。書いた人は記事の著者から）
 - comment 中の「(難易度：低)」等は外して、日付の隣に小さな字で出す（難易度は 0065 号まで。0066 号から廃止・Issue #36）
 
 【WIP 号の自動収集】articles_in_volume が無い（= wip の）号では、
@@ -70,26 +70,22 @@ articles_in_volume:
 {%- endif -%}
 {%- assign toc_rows = toc.extras | concat: toc.afterwords -%}
 {%- if toc_rows.size > 0 -%}
-<ul class="vol-extras">
+<div class="vol-cards vol-cards-4 vol-extras">
 {%- for e in toc_rows -%}
-<li>
 {%- if e.external -%}
-<a href="{{ e.url }}" target="_blank" rel="noopener"><h2 class="vol-extra-title">{{ e.title }}<span class="vol-extra-out" aria-label="（外部サイト）">↗</span></h2>
+<a class="card vol-card vol-card-text" href="{{ e.url }}" target="_blank" rel="noopener"><h2 class="card-heading">{{ e.title }}<span class="vol-extra-out" aria-label="（外部サイト）">↗</span></h2>
 {%- else -%}
-<a href="{{ base }}{{ e.post.url }}"><h2 class="vol-extra-title">{% if e.kind == "afterword" %}編集後記{% else %}{{ e.title }}{% endif %}</h2>
+<a class="card vol-card vol-card-text" href="{{ base }}{{ e.post.url }}"><h2 class="card-heading">{% if e.kind == "afterword" %}編集後記{% else %}{{ e.title }}{% endif %}</h2>
 {%- endif -%}
-<div class="vol-extra-body">
-{%- if e.summary -%}<p class="vol-extra-summary">{{ e.summary | escape }}</p>{%- endif -%}
+{%- if e.summary -%}<p class="card-summary">{{ e.summary | escape }}</p>{%- endif -%}
 {%- comment -%} 書いた人: 編集後記は記事の著者（るびま編集部）を必ず。ほかは目次原稿の authors の字 → "" なら出さない → 記事の著者 {%- endcomment -%}
 {%- assign row_authors = e.post.author_list -%}
 {%- if e.kind != "afterword" and e.authors_text -%}<p class="tile-authors">{%- if row_authors.size > 0 -%}<span class="chip-stack">{%- for a in row_authors limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span>{%- endif -%}<span class="chip-name">{{ e.authors_text }}</span></p>
 {%- elsif e.kind != "afterword" and e.no_authors -%}
 {%- elsif row_authors.size > 0 -%}<p class="tile-authors"><span class="chip-stack">{%- for a in row_authors limit:3 -%}{% include author_face.html a=a %}{%- endfor -%}</span><span class="chip-name">{%- include author_names.html authors=row_authors -%}</span></p>
 {%- endif -%}
-</div>
 </a>
-</li>
 {%- endfor -%}
-</ul>
+</div>
 {%- endif -%}
 </div>

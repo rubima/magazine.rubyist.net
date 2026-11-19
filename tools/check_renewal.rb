@@ -110,7 +110,7 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
   end
 
   site.posts.docs.select { |post| post.data['wip'] }.each do |index|
-    tiles = document.call(index.url).css('.vol-toc a.vol-card')   # 号の目次のカード（Issue #4）
+    tiles = document.call(index.url).css('.vol-toc .vol-cards:not(.vol-extras) a.vol-card')   # 公開日順の記事カード（常設記事と編集後記を除く）
     check.call(!tiles.empty?, "#{index.url}: 目次のカードが一枚も無い")   # class が変わって空振りしていないかの番
     by_url = site.posts.docs.to_h { |post| [post.url, post] }
     days = tiles.map do |tile|
@@ -133,7 +133,7 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     end
     body = page.at_css('.volume .post-body')
     check.call(body.css('h2, h3').none? { |h| ['目次', '公開済みの記事'].include?(h.text.strip) }, "#{index.url}: 不要な目次見出しが残っている")
-    body.css('.vol-lead-label, .vol-card .card-heading, .vol-extra-title').each do |heading|
+    body.css('.vol-lead-label, .vol-card .card-heading').each do |heading|
       check.call(heading.name == 'h2', "#{index.url}: 目次の記事名が h2 になっていない")
     end
 

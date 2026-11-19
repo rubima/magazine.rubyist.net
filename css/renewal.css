@@ -2107,7 +2107,7 @@
   .vol-toc .tile-authors .noface { width: 22px; height: 22px; border-radius: 50%; }
   .vol-toc-missing { padding: 14px 4px; font-size: 14px; color: var(--color-accent); }
 
-  /* 巻頭言: 目次の一番上に一行で。下の一行もの（First Step Ruby 等の .vol-extras）と同じ字の組み:
+  /* 巻頭言: 目次の一番上に一行で。
      見出しは「巻頭言」に続けて巻頭言の題（本文の頭の見出し・home_data.rb の headline）を並べ、右端に書いた人。
      紹介文と「読む」は出さない（2026-11-18 taea 判） */
   .vol-lead {
@@ -2193,19 +2193,8 @@
   .vol-cards-4 .card-summary { margin-bottom: 14px; font-size: 12.5px; line-height: 1.85; }
   .vol-cards-4 .tile-authors { font-size: 12px; }
 
-  /* 常設記事・外部リンク（First Step Ruby・RubyEventCheck）: 一行ずつ。題の列は巻頭言の「巻頭言」の列と揃える */
-  .vol-extras { list-style: none; border-bottom: 1px solid var(--color-border); }
-  .vol-extras > li + li { border-top: 1px solid var(--color-border); }
-  .vol-extras a { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: baseline; gap: 4px 32px; padding: 18px 4px; }
-  .vol-extra-title { font-size: 16px; font-weight: 700; line-height: 1.6; transition: color 0.2s ease; }
-  .vol-extras a:hover .vol-extra-title { color: var(--color-accent); }
+  /* 常設記事・外部リンク・編集後記も上の小さい記事と同じ 4 列に。外部リンクだけ印を添える */
   .vol-extra-out { margin-left: 6px; font-weight: 400; color: var(--color-text-sub); }
-  .vol-extra-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-  .vol-extra-body:empty { display: none; }
-  .vol-extra-summary { font-size: 13px; line-height: 1.8; color: var(--color-text-sub); }
-  .vol-extras .tile-authors { font-size: 12.5px; }
-  /* 中身が書いた人だけの行（編集後記）: 行の揃えは字の並び線だと顔の丸の下端に揃ってしまうので、上下の真ん中で揃える */
-  .vol-extras a:has(.vol-extra-body > .tile-authors:first-child) { align-items: center; }
 
   /* 編集中の号のお知らせ（volume/wip_note.html）: 題字の段の紹介文の下と本文の一番最後の二か所。赤枠・赤字・地は透かしで適度に目立たせる */
   .vol-wip-note {
@@ -2232,7 +2221,7 @@
   .vol-wip-note-top strong { display: block; }   /* 「この号はただいま編集中です。」で行を改める（上の一枚だけ） */
 
   @media (max-width: 900px) {
-    /* 一行ものと同じく縦に積む（書いた人も左へ） */
+    /* 巻頭言は縦に積む（書いた人も左へ） */
     .vol-lead { grid-template-columns: minmax(0, 1fr); row-gap: 10px; padding: 16px 2px; }
     .vol-lead > .tile-authors { justify-self: start; }
     .vol-lead-title { display: block; margin: 4px 0 0; font-size: 21px; }   /* 「巻頭言」の下の行に */
@@ -2256,7 +2245,6 @@
       font-feature-settings: inherit;
     }
     .vol-cards-feature .card-summary { font-size: 13.5px; line-height: 1.9; }
-    .vol-extras a { grid-template-columns: minmax(0, 1fr); padding: 16px 2px; }
   }
   @media (max-width: 480px) {
     /* 1 列: 縦罫は無し、記事の間は横罫だけ */
