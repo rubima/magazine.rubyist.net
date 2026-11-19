@@ -1543,14 +1543,14 @@
   .volume { padding: 0; }   /* base の main { padding: 0 20px } を外す（頭の帯と写真を紙面いっぱいに敷くため） */
   .volume-main { max-width: calc(var(--container-wide) + 48px); margin: 0 auto; padding: 64px 24px 110px; }
   .volume .post-body > :first-child { margin-top: 0; }
-  /* 目次（.vol-toc）と末尾の案内（.vol-footer-row）は紙面いっぱい。その外の本文は
+  /* 目次（.vol-toc）は紙面いっぱい。その外の本文（次号予告・おねがい・本文に書かれた古い号の目次）は
      紙面の 2/3 の幅（720px）に留めて中央に置く（2026-11-18 taea 判。それまでは 640px を左寄せ） */
-  .volume .post-body > :not(.vol-toc, .vol-footer-row) {
+  .volume .post-body > :not(.vol-toc) {
     max-width: calc(var(--container-wide) * 2 / 3);
     margin-left: auto;
     margin-right: auto;
   }
-  /* 目次原稿（md）の節見出しはトップの節見出しと同じ明朝に、下罫を一本 */
+  /* 目次原稿（md）の節見出し（次号予告・おねがい）はトップの節見出しと同じ明朝に、下罫を一本 */
   .volume .post-body > h2 {
     margin: 88px auto 28px;
     padding-bottom: 16px;
@@ -2100,7 +2100,7 @@
   /* ---------- _includes/index_toc.md + volume/toc_card.html（号の目次。Issue #4） ---------- */
   /* 目次は目次原稿の本文（.post-body）の中に置かれるので、本文の組版（段落の空き・リンクの下線・画像の余白）をここで素に戻す。
      詳細度ゼロ（:where）で書いてあるので、下の部品の指定は全部これに勝つ。層が上なので components 層の .post-body の指定には勝つ */
-  :where(.vol-toc, .vol-footer-row) :where(h2, h3, p, ul, ol, li, dl, dt, dd) { margin: 0; padding: 0; }
+  :where(.vol-toc) :where(h2, h3, p, ul, ol, li, dl, dt, dd) { margin: 0; padding: 0; }
   :where(.vol-toc) :where(a) { color: inherit; text-decoration: none; word-break: normal; }
   :where(.vol-toc) :where(img) { margin: 0; border-radius: 0; }
   .vol-toc .tile-authors img,
@@ -2196,8 +2196,7 @@
   /* 常設記事・外部リンク（First Step Ruby・RubyEventCheck）: 一行ずつ。題の列は巻頭言の「巻頭言」の列と揃える */
   .vol-extras { list-style: none; border-bottom: 1px solid var(--color-border); }
   .vol-extras > li + li { border-top: 1px solid var(--color-border); }
-  .vol-extras a,
-  .vol-footer-row { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: baseline; gap: 4px 32px; padding: 18px 4px; }
+  .vol-extras a { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: baseline; gap: 4px 32px; padding: 18px 4px; }
   .vol-extra-title { font-size: 16px; font-weight: 700; line-height: 1.6; transition: color 0.2s ease; }
   .vol-extras a:hover .vol-extra-title { color: var(--color-accent); }
   .vol-extra-out { margin-left: 6px; font-weight: 400; color: var(--color-text-sub); }
@@ -2207,12 +2206,6 @@
   .vol-extras .tile-authors { font-size: 12.5px; }
   /* 中身が書いた人だけの行（編集後記）: 行の揃えは字の並び線だと顔の丸の下端に揃ってしまうので、上下の真ん中で揃える */
   .vol-extras a:has(.vol-extra-body > .tile-authors:first-child) { align-items: center; }
-
-  /* 次号予告・おねがい: 編集後記と同じ行の幅・見出し・罫線。本文のリンクや箇条書きも右の列に収める */
-  .vol-footer-row { border-bottom: 1px solid var(--color-border); }
-  .vol-footer-body { font-size: 13px; line-height: 1.8; color: var(--color-text); }
-  .vol-footer-body :is(ul, ol) { padding-left: 1.4em; }
-  .vol-footer-body :is(h3, h4, h5, h6) { font-size: inherit; line-height: inherit; }
 
   /* 編集中の号のお知らせ（volume/wip_note.html）: 題字の段の紹介文の下と本文の一番最後の二か所。赤枠・赤字・地は透かしで適度に目立たせる */
   .vol-wip-note {
@@ -2263,8 +2256,7 @@
       font-feature-settings: inherit;
     }
     .vol-cards-feature .card-summary { font-size: 13.5px; line-height: 1.9; }
-    .vol-extras a,
-    .vol-footer-row { grid-template-columns: minmax(0, 1fr); padding: 16px 2px; }
+    .vol-extras a { grid-template-columns: minmax(0, 1fr); padding: 16px 2px; }
   }
   @media (max-width: 480px) {
     /* 1 列: 縦罫は無し、記事の間は横罫だけ */
