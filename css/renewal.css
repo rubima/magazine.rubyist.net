@@ -1596,15 +1596,38 @@
   /* 写真の帯: サイトヘッダの直下に隙間なく、窓の端から端まで。写真は高さを揃えて元の縦横比のまま並べ、右から左へ流す。
      列は二回並べてあるので、半分（-50%）送ったところで頭に戻すと継ぎ目が出ない。隙間は gap でなく写真の右の余白で取る
      （gap だと半分の境目に一つ足りず、戻る時に 3px 跳ねる）。速さは写真の数に比例させて、何枚の号でも同じ速さに見せる */
-  .vol-reel { --reel-h: clamp(220px, 22vw, 360px); overflow: hidden; background: var(--color-tint); }
-  .vol-reel-track { display: flex; width: max-content; animation: vol-reel calc(var(--reel-n) * 9s) linear infinite; }
+  .vol-reel { --reel-h: clamp(220px, 22vw, 360px); position: relative; overflow: hidden; background: var(--color-tint); }
+  /* JS が操作を有効にしてから動かす。再生位置は animation-play-state で保つ */
+  .vol-reel-track { display: flex; width: max-content; animation: vol-reel calc(var(--reel-n) * 9s) linear infinite paused; }
+  .vol-reel.is-playing .vol-reel-track { animation-play-state: running; }
   .vol-reel-track img { display: block; flex: none; height: var(--reel-h); width: auto; margin-right: 3px; }
   @keyframes vol-reel { to { translate: -50% 0; } }
+  .vol-reel-toggle {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-bg);
+    background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .vol-reel-toggle[hidden] { display: none; }
+  .vol-reel-toggle:hover { background: var(--color-bg); }
+  .vol-reel-toggle:focus-visible { outline: 2px solid var(--color-text); outline-offset: 3px; box-shadow: 0 0 0 5px var(--color-bg); }
+  .vol-reel-toggle svg { display: block; width: 16px; height: 16px; fill: currentColor; }
+  .vol-reel-toggle .i-pause,
+  .vol-reel.is-playing .vol-reel-toggle .i-play { display: none; }
+  .vol-reel.is-playing .vol-reel-toggle .i-pause { display: block; }
   /* 1 枚の号: 流さずに横いっぱい */
   .vol-reel-still img { display: block; width: 100%; height: var(--reel-h); object-fit: cover; }
-  @media (prefers-reduced-motion: reduce) {
-    .vol-reel-track { animation: none; }
-  }
   /* 題字の段: 左に誌名・発行年月・号数、縦の罫を挟んで右に誌の紹介 */
   .vol-hero-head {
     display: grid;

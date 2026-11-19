@@ -124,6 +124,13 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
 
   site.posts.docs.select { |post| post.data['tags'].include?('index') }.each do |index|
     page = document.call(index.url)
+    controls = page.css('button.vol-reel-toggle')
+    expected_controls = index.data['volume']['slides'].size > 1 ? 1 : 0
+    check.call(controls.size == expected_controls, "#{index.url}: 写真帯の操作ボタンの数が合わない")
+    controls.each do |control|
+      check.call(control['type'] == 'button' && control.key?('hidden'), "#{index.url}: 写真帯の操作が JS より前に出ている")
+      check.call(control.ancestors.none? { |node| node['aria-hidden'] == 'true' }, "#{index.url}: 写真帯の操作が読み上げから隠れている")
+    end
     body = page.at_css('.volume .post-body')
     check.call(body.css('h2, h3').none? { |h| ['目次', '公開済みの記事'].include?(h.text.strip) }, "#{index.url}: 不要な目次見出しが残っている")
     body.css('.vol-lead-label, .vol-card .card-heading, .vol-extra-title').each do |heading|
