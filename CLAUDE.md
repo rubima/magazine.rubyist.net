@@ -123,6 +123,11 @@ tools/
                      images/ogp/ をコミットする運用。--force で全焼き直し）
   kaikan.rb        … 開巻: 記事はあるが index の無い号に WIP index を生成
   check_renewal.rb … 実記事の一時ビルドでアンカー・RSS・公開日・サムネイル・複数号の開巻を検査（bundle exec ruby tools/check_renewal.rb）
+  people_flow.rb   … 号の流し込み（Issue #114）: 記事の authors: / guests: と号の articles_in_volume を一度に書く。
+                     先に people_census.rb → people_ids.rb（名寄せ。判定の正本は people_merges.yml）。全号が済んだら撤去（#101）
+  review/          … 検分帳（Issue #114）: pages.rb（ページの一覧とデータの警告）→ shoot.mjs（Playwright で撮って画面を測る。
+                     横はみ出し・読めない画像・書いた人の枠の欠け。--check-only で測るだけ）→ sheet.html（Artifact の本体。判定は db の verdicts）。
+                     開発用の Node（cd tools/review && npm install）。サイトのビルドには使わない。出力は tmp/review/（git に入らない）
 .github/workflows/
   kaikan.yml       … 開巻の自動 PR（新しい号の最初の記事 push で発火）
 articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（*-index.md）
@@ -229,6 +234,9 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
   （ヒーローのスライド操作が JS 無しでも見えていた。Tailwind 時代からの見落とし・2026-11-15 に直した）
 - **案A の面（.site-header / .home / .site-footer / 記事の飾り .article-chrome）の中だけ余白とリンクを素に戻している**（preflight を
   入れていないため。renewal.css の components 層の `:where(...)` リセット）。この外に案A の部品を持ち出す時は余白に注意
+- **横のはみ出しの犯人は要素とは限らない**。本文に生で書いた長い URL や長い文中の code は、折れない文字として箱を突き破る
+  （要素の幅を測っても見つからない）。`.article-body` の `overflow-wrap: break-word` で折っている（2026-11-19。それまでスマホで 5 本はみ出していた）。
+  `tools/review/shoot.mjs` は子を一つずつ隠してはみ出しが消える枝を辿るので、文字が犯人でも名指しできる
 
 ## 関連ドキュメント（taea.esa.io）
 
