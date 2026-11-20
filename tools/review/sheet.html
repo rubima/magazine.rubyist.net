@@ -138,6 +138,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <script>
 (() => {
   const PREVIEW = "https://nagashikomi-0055-0064-rubima-renewal.igiari.workers.dev";
+  const LIVE = "https://magazine.rubyist.net";   // 本家（今の姿）。同じ URL で開ける。見比べ用
   const $ = (s, el = document) => el.querySelector(s);
   const h = (tag, attrs = {}, ...kids) => {
     const el = document.createElement(tag);
@@ -244,7 +245,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
           h("span", { class: `kind ${p.kind}` }, p.kind === "volume" ? "号のページ" : "記事"),
           h("h3", {}, p.title || p.id),
           h("span", { class: "links" },
-            h("a", { href: PREVIEW + p.url, target: "_blank", rel: "noopener" }, "プレビューで開く ↗"))),
+            h("a", { href: PREVIEW + p.url, target: "_blank", rel: "noopener" }, "プレビューで開く ↗"),
+            h("a", { href: LIVE + p.url, target: "_blank", rel: "noopener" }, "本家で開く ↗"))),
         ws.length ? h("ul", { class: "warns" }, ...ws.map((w) => h("li", { class: w.level }, h("span", { class: "from" }, w.from), w.msg))) : null,
         shots,
         p.toc_comment ? h("p", { class: "toc" }, "目次の紹介文: ", p.toc_comment) : null,
