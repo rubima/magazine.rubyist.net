@@ -70,7 +70,7 @@ _includes/
                    〔誌名・発行年月・号数 | 縦罫 | 誌の紹介〕。本文の誌の紹介の一文は post.html が外す）/ toc_card（目次の記事一枚。
                    トップと同じ .card。写真の無い記事はどの段でも色面を置かず題と説明文だけ（.vol-card-text）。題と説明文の字は写真の有る無しで変えず段ごとに一つ。難易度は日付の隣に小さな字）
   icon_wip.html  … 「編集中」の印（Material Icons の construction＝工事の道具をインライン SVG・単色。鉛筆は Edit ボタンに見えるのでやめた）。編集中のお知らせ（volume/wip_note.html。題字の段の紹介文の下と本文の最後の二か所・赤枠赤字）で使う
-  tile_authors.html … 号の目次のカードの著者欄（顔を 3 人まで重ねて名前は全員）
+  tile_authors.html … 号の目次のカードの著者欄（author_chip.html の wide を着る。トップのカードと同じ: 1 名 A / 2 名 A・B / 3 名以上は顔 2 つ重ね「A ほか」）
   series_row.html … シリーズ一覧の一枚（地色の板。名前 → 紹介 → 最新 4 本のタイル → 本数とすべて読む。写真の無い記事は題と説明文だけ）
   listing_head.html … 一覧ページの頭（バックナンバー・シリーズ一覧・シリーズページ。Issue #37）
   volume_spread.html … バックナンバー一覧の号の見開き（一号一行。左に号の写真 3 枚、右に号数と目次の抜粋 6 本）

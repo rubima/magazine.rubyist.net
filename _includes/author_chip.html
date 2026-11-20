@@ -1,18 +1,15 @@
-{%- comment -%} 著者表記（RULES 3）。場所の広さで丸め方を変える。
-    wide=true（カード）: 1名「A」/ 2名は顔2つ重ね「A・B」/ 3名以上は先頭2人の顔重ね「A ほか」
-    wide=false（ヒーロー一覧）: 2名以上は「A ほか」 {%- endcomment -%}
-{%- assign authors = include.post.author_list -%}
+{%- comment -%} 著者表記（RULES 3）。トップのカード・号の目次のタイル・バックナンバーの見開きで共用。場所の広さで丸め方を変える。
+    wide=true（カード・タイル）: 1名「A」/ 2名は顔2つ重ね「A・B」/ 3名以上は先頭2人の顔重ね「A ほか」（号の目次もこれに揃えた・2026-11-20 taea 判）
+    wide=false（ヒーロー一覧）: 2名以上は「A ほか」
+    include.authors（author_list）か include.post（その author_list を使う）を渡す。
+    改行を出さない（号の目次は Markdown の中に置かれるので、空行が入ると段落が割れる） {%- endcomment -%}
+{%- assign authors = include.authors | default: include.post.author_list -%}
 {%- assign first = authors | first -%}
 {%- if first -%}
-  {%- if include.wide and authors.size >= 2 -%}
-    <span class="chip-stack">{% for a in authors limit:2 %}{% include author_face.html a=a %}{% endfor %}</span>
-    {%- if authors.size == 2 %}
-    <span class="chip-name">{%- include author_names.html authors=authors -%}</span>
-    {%- else %}
-    <span class="chip-name">{{ first.name }} ほか</span>
-    {%- endif -%}
-  {%- else -%}
-    {%- include author_face.html a=first -%}
-    <span class="chip-name">{{ first.name }}{% if authors.size > 1 %} ほか{% endif %}</span>
-  {%- endif -%}
+{%- if include.wide and authors.size >= 2 -%}
+<span class="chip-stack">{%- for a in authors limit:2 -%}{% include author_face.html a=a %}{%- endfor -%}</span>
+{%- if authors.size == 2 -%}<span class="chip-name">{%- include author_names.html authors=authors -%}</span>{%- else -%}<span class="chip-name">{{ first.name }} ほか</span>{%- endif -%}
+{%- else -%}
+{%- include author_face.html a=first -%}<span class="chip-name">{{ first.name }}{% if authors.size > 1 %} ほか{% endif %}</span>
+{%- endif -%}
 {%- endif -%}
