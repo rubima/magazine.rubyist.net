@@ -80,8 +80,8 @@
         <div class="article-rail-col article-chrome">
           <aside class="article-rail">
             {%- comment -%} 柱が貼り付いたら（＝記事の頭が画面から去ったら）一番上に題を出す。押すとページの先頭へ（Issue #93・js/renewal.js） {%- endcomment %}
-            {%- comment -%} 柱の題は記事の頭の題と同じ字（巻頭言は本文の題。無ければ「NNNN 号 巻頭言」。2026-11-20 taea 判） {%- endcomment %}
-            <div class="rail-title"><a href="#" tabindex="-1">{% if page.headline %}{{ page.headline | escape }}{% else %}{{ page.title }}{% endif %}{% include icon_chevron.html dir="up" %}</a></div>
+            {%- comment -%} 巻頭言は <title> と同じ「0055 号 巻頭言：題」（題は _plugins/home_data.rb の headline。無い号は「NNNN 号 巻頭言」のまま。2026-11-20 taea 判） {%- endcomment %}
+            <div class="rail-title"><a href="#" tabindex="-1">{{ page.title }}{% if page.headline %}：{{ page.headline | escape }}{% endif %}{% include icon_chevron.html dir="up" %}</a></div>
             {%- if page.author_list.size > 0 %}
             {% include article/rail_author.html %}
             {%- endif %}
