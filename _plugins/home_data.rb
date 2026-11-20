@@ -274,8 +274,8 @@ module Rubima
       }
     end
 
-    # トップのヒーローのスライドショー（Issue #29-1・2026-11-03 ねこさんと合意）。
-    # 号内記事の冒頭画像を最大 SLIDE_MAX 枚。hero_image（＝この号の表紙）があれば 1 枚目に固定して、
+    # トップのヒーローのスライドショー（Issue #29-1・2026-11-03 ねこさんと合意）。号のページの頭の帯・バックナンバーの見開きも同じ顔ぶれ。
+    # 号内記事の冒頭画像を最大 SLIDE_MAX 枚。足りなければ本文の写真を記事を順に回って足す。hero_image（＝この号の表紙）があれば 1 枚目に固定して、
     # 残りを後ろで回す。リンク先はどの写真も号（Magazine ページ）——記事へは号の目次から辿る（2026-11-03 taea）。
     # 静止 1 枚で出す場所（号の一覧など）は photo を使う。
     # url はその写真の記事（号のページの頭の写真はここへ飛ぶ・Issue #4）。hero_image は記事に紐づかないので url 無し
@@ -285,12 +285,29 @@ module Rubima
       if (cover = idx.data["hero_image"])
         slides << { "image" => cover, "caption" => idx.data["hero_caption"] }
       end
-      members.each do |p|
-        img = p.data["first_image"]
-        next if img.nil? || slides.any? { |s| s["image"] == img }
+      add = lambda do |p, img|
+        return if img.nil? || slides.any? { |s| s["image"] == img }
         slides << { "image" => img, "caption" => "#{p.data["title"]} より", "url" => p.url }
       end
+      # 一巡目: 記事ごとの冒頭画像
+      members.each { |p| add.(p, p.data["first_image"]) }
+      # 足りなければ、記事を順に回って本文の写真を一枚ずつ足す（川崎①・RubyConf①・川崎②・RubyConf②…。2026-11-20 taea 判）。
+      # 二枚目より後はスライドの画面写し・図・グラフが混じりやすいので、写真らしい jpg だけ拾う
+      pools = members.map { |p| [p, photos_of(p) - [p.data["first_image"]]] }
+      while slides.size < SLIDE_MAX && pools.any? { |(_, pool)| pool.any? }
+        pools.each do |(p, pool)|
+          add.(p, pool.shift)
+          break if slides.size >= SLIDE_MAX
+        end
+      end
       slides.first(SLIDE_MAX)
+    end
+
+    # 本文の写真（jpg）を出てくる順に。実在するものだけ
+    def photos_of(post)
+      post.content.to_s.scan(IMAGE_RE).map(&:first).uniq.select do |path|
+        path.match?(/\.jpe?g\z/i) && !path.include?("title_mark") && File.exist?(File.join(@site.source, "images", path))
+      end
     end
 
     # ---- 号のページの目次（Issue #4）----

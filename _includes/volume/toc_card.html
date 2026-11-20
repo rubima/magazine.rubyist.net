@@ -2,8 +2,8 @@
 号の目次の記事一枚（Issue #4）。トップの最新記事と同じカード（.card）を、段ごとの大きさで着る。
 include.e に page.volume_toc の一件（post / title / summary / authors_text / no_authors）。
 include.summary: 説明文を出す（大きい段・2 列）。
-写真の無い記事は、トップの最新記事と同じ桜鼠の色面 + 短語（thumbnail_text。無ければ素の色面）を写真の代わりに置く（大きい段）。
-include.mix（中・小の段＝3 列・4 列）: 写真の無い記事は色面を置かず、題と説明文で立たせる（.vol-card-text・2026-11-18 taea 案）。
+写真の無い記事は、どの段でも色面を置かず、題と説明文で立たせる（.vol-card-text。中・小の段は 2026-11-18、大きい段も 2026-11-20 taea 判）。
+include.mix（中・小の段＝3 列・4 列）: 説明文を出す。
 説明文は写真の有る無しにかかわらず出す（写真のある記事は 3 行まで、無い記事は 8 行まで）。
 難易度は日付の隣に小さな字で（0066 号から廃止なので目立たせない・Issue #36 / #82）。
 改行を出さない（index_toc.md は Markdown の中に置かれる）
@@ -12,15 +12,10 @@ include.mix（中・小の段＝3 列・4 列）: 写真の無い記事は色面
 {%- assign p = e.post -%}
 {%- assign e_summary = e.summary | default: p.summary -%}
 {%- assign show_summary = include.summary -%}
-{%- assign text_only = false -%}
-{%- if include.mix -%}
-{%- assign show_summary = true -%}
-{%- unless p.first_image -%}{%- assign text_only = true -%}{%- endunless -%}
-{%- endif -%}
+{%- if include.mix -%}{%- assign show_summary = true -%}{%- endif -%}
+{%- assign text_only = true -%}{%- if p.first_image -%}{%- assign text_only = false -%}{%- endif -%}
 <a class="card vol-card{% if text_only %} vol-card-text{% endif %}" href="{{ base }}{{ p.url }}">
-{%- if p.first_image -%}<div class="card-thumb"><img src="{{ base }}{{ site.baseurl }}/images/{{ p.first_image }}" alt="" loading="lazy"></div>
-{%- elsif text_only -%}
-{%- else -%}<div class="card-thumb card-word">{{ p.thumbnail_text }}</div>{%- endif -%}
+{%- if p.first_image -%}<div class="card-thumb"><img src="{{ base }}{{ site.baseurl }}/images/{{ p.first_image }}" alt="" loading="lazy"></div>{%- endif -%}
 <p class="card-date"><time datetime="{{ p.published_on }}">{{ p.published_on }}</time>{%- if p.difficulty %} · 難易度：{{ p.difficulty | escape }}{% endif -%}</p>
 <h2 class="card-heading">{{ e.title }}</h2>
 {%- if show_summary and e_summary -%}<p class="card-summary">{{ e_summary | escape }}</p>{%- endif -%}
