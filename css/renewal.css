@@ -696,7 +696,7 @@
   .sign-links svg { width: 13px; height: 13px; flex-shrink: 0; fill: currentColor; }
   /* 紹介文は顔の下に、顔の左端に揃えて置く */
   .article-sign + :is(.author-note, .sign-bio) { margin-top: 16px; }
-  .article-body:is(.author-note, .author-note-shared) { max-width: none; padding-right: 0; padding-left: 0; font-size: 15px; line-height: 1.9; }
+  .article-body:is(.author-note, .author-note-shared) { max-width: none; padding-right: 0; padding-left: 0; font-size: 15px; line-height: 1.75;   /* 紹介文は本文より少し詰める（2026-11-20） */ }
   .article-body:is(.author-note, .author-note-shared) ul { padding-left: 1.4em; }
   :is(.author-note, .author-note-shared) > :last-child, :is(.author-note, .author-note-shared) dd:last-child { margin-bottom: 0; }
   .article-body:is(.author-note, .author-note-shared) :is(p, ul, dl, dd) { margin-bottom: 12px; }
@@ -1774,7 +1774,7 @@
   .end-box { padding: 30px 32px; border-radius: var(--radius-card); background: var(--color-bg-soft); }
   .article-sign { display: flex; align-items: center; gap: 18px; }
   .sign-name { font-size: 15.5px; font-weight: 700; line-height: 1.45; }
-  .sign-bio { font-size: 15px; line-height: 1.9; }
+  .sign-bio { font-size: 15px; line-height: 1.75; }
   .afterword { margin-top: 26px; font-size: 15.5px; line-height: 1.95; }
   .afterword::before {
     content: "編集後記";
@@ -2189,6 +2189,12 @@
   .vol-card .card-summary { transition: color 0.2s ease; }
   .vol-card:hover .card-summary,
   .vol-card:focus-visible .card-summary { color: var(--color-text); }
+  /* 著者欄も同じく: 名前は墨に、顔は少し大きく（2026-11-20 taea 案）。巻頭言の行・常設記事のカードも。
+     重なりをほどくと名前の字が横にずれて揺れるので、場所を取らない scale だけにする */
+  .vol-toc .tile-authors { transition: color 0.2s ease; }
+  .vol-toc .tile-authors :is(img, .noface) { transition: scale 0.25s ease; }
+  .vol-toc a:is(:hover, :focus-visible) .tile-authors { color: var(--color-text); }
+  .vol-toc a:is(:hover, :focus-visible) .tile-authors :is(img, .noface) { scale: 1.12; }
   /* 大きい段: 写真は横長に、題は記事ページの題と同じ明朝で */
   /* 大きい段は列の間を広く（48 → 80px）。縦罫は列の間の真ん中、二段目の横罫は列の間ぶん左へ */
   .vol-cards-feature { column-gap: 80px; }
