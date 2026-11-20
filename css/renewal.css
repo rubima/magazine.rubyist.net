@@ -674,23 +674,29 @@
 
   /* 本文から切り出した著者紹介（_plugins/author_note.rb）。中身は md 由来なので .article-body の組版に乗せて小さくする */
   .author-note-title { margin: 0 0 18px; font-size: 11px; letter-spacing: 0.2em; color: var(--color-accent); }
-  /* 著者ごとの塊。連名は人の間に罫線を引く */
-  .author-entry + .author-entry, .author-note-shared { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+  /* 著者ごとの塊。二人からは横に二枚ずつ並べ、間に縦罫。三人目からは段を変えて横罫を引く。一人なら横いっぱい（2026-11-20） */
+  .author-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .author-entry { min-width: 0; }
+  .author-entry:only-child { grid-column: 1 / -1; }
+  .author-entry:nth-child(odd):not(:only-child) { padding-right: 28px; }
+  .author-entry:nth-child(even) { padding-left: 28px; border-left: 1px solid var(--color-border); }
+  .author-entry:nth-child(n+3) { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+  .author-note-shared { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border); }
   /* 書いた人の後に続く「登場する人」の見出し（Issue #80 / #101）。書いた人の塊と罫線で分ける */
-  .author-entry + .author-note-title { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+  .author-grid + .author-note-title { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); }
   /* 聞き手・訳・編集は名前の札だけ */
   /* 聞き手・訳・編集の札（著者枠と柱の「書いた人」の名前の後ろ。名前の頭を揃える） */
   .sign-role { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--color-border); border-radius: 4px;
     font-size: 11px; font-weight: 400; line-height: 1.6; color: var(--color-text-sub); vertical-align: 0.15em; white-space: nowrap; }
-  /* 著者枠の名前の横の X / GitHub / HP（媒体ごとに ID を出す。Issue #78 / #101） */
-  .sign-name { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; row-gap: 2px; }
+  /* 著者枠の名前の下の GitHub（Issue #78 / #101）。名前と ID は別の行。X は出さない（2026-11-20 taea 判） */
+  .sign-name { display: flex; flex-direction: column; align-items: flex-start; row-gap: 3px; }
   .sign-links { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; font-weight: 400; }
   .sign-links a { display: inline-flex; align-items: center; gap: 5px; color: var(--color-text-sub); }
   .sign-links a:hover { color: var(--color-accent); }
   .sign-links svg { width: 13px; height: 13px; flex-shrink: 0; fill: currentColor; }
-  .article-sign + .author-note { margin-top: 0; }
+  /* 紹介文は顔の下に、顔の左端に揃えて置く */
+  .article-sign + :is(.author-note, .sign-bio) { margin-top: 16px; }
   .article-body:is(.author-note, .author-note-shared) { max-width: none; padding-right: 0; padding-left: 0; font-size: 15px; line-height: 1.9; }
-  .article-body.author-note { padding-left: 70px; }
   .article-body:is(.author-note, .author-note-shared) ul { padding-left: 1.4em; }
   :is(.author-note, .author-note-shared) > :last-child, :is(.author-note, .author-note-shared) dd:last-child { margin-bottom: 0; }
   .article-body:is(.author-note, .author-note-shared) :is(p, ul, dl, dd) { margin-bottom: 12px; }
@@ -702,7 +708,12 @@
   /* 照合できなかった節は人名が h3 / h4 のまま並ぶ */
   .article-body:is(.author-note, .author-note-shared) :is(h2, h3, h4) { margin: 18px 0 4px; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.6; }
   .article-body:is(.author-note, .author-note-shared) :is(h2, h3, h4):first-child { margin-top: 0; }
-  @media (max-width: 480px) { .article-body.author-note { padding-left: 0; } }
+  /* スマホは一枚ずつ縦に積み、横罫で分ける */
+  @media (max-width: 480px) {
+    .author-grid { grid-template-columns: 1fr; }
+    .author-grid > .author-entry:nth-child(n) { padding-right: 0; padding-left: 0; border-left: 0; }
+    .author-entry + .author-entry { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+  }
 
   /* ---------- 記事の頭の肩書きとメタ（Issue #93）: 項目の間に短い縦罫。肩書き（号 | シリーズ）とメタで共用 ---------- */
   /* 罫は項目の枠線でなく、項目の前に置く 1px の棒（::before）。枠線だと罫の長さが行の高さ（line-height）に
