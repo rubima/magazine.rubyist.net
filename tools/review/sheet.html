@@ -90,6 +90,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .side .state { font-size: 12px; color: var(--sub); min-height: 1.4em; }
 .side .stale { font-size: 12px; color: var(--warn); background: var(--warn-soft); border-radius: 4px; padding: 4px 8px; }
 .side .readonly { font-size: 12px; color: var(--sub); }
+/* メモに貼った画面写真（assets に置き、id を verdicts の images に持つ） */
+.pics { display: flex; flex-wrap: wrap; gap: 6px; }
+.pics:empty { display: none; }
+.pic { position: relative; }
+.pic > button.thumb { padding: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--paper); cursor: zoom-in; display: block; }
+.pic img { display: block; width: 84px; height: 56px; object-fit: cover; object-position: top; }
+.pic .del { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--sub); font-size: 12px; line-height: 1; cursor: pointer; }
+.pic .del:hover { color: var(--ruby); border-color: var(--ruby); }
+.pics-hint { font-size: 11px; color: var(--sub); margin: -4px 0 0; }
+.side.is-drop { outline: 2px dashed var(--ruby); outline-offset: -6px; }
 
 .empty { padding: 40px; text-align: center; color: var(--sub); border: 1px dashed var(--line); border-radius: 10px; }
 .lightbox { position: fixed; inset: 0; z-index: 20; background: var(--shade); display: grid; place-items: start center; overflow: auto;
@@ -157,6 +167,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   let db = null;
   let canWrite = true;
   const drafts = {};
+  let assets = null;            // 画面写真を貼る先（編集できる人だけ。null なら貼れない）
+  const pendingImages = {};     // 判定より先に貼った画像の id（判定を押した時に一緒に保存）
 
   const keyOf = (p) => p.id.replace(/[^A-Za-z0-9_.-]/g, "_");
   const stateOf = (p) => {
@@ -207,25 +219,86 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     const status = h("p", { class: "state", "aria-live": "polite" }, v.verdict ? `判定: ${v.verdict === "ok" ? "OK" : "直す"}` : "");
     const save = async (verdict) => {
       if (!db) return;
-      const body = { verdict, memo: memo.value.trim(), shotAt: p.shotAt || null, url: p.url, decidedAt: new Date().toISOString() };
+      const body = { verdict, memo: memo.value.trim(), images: imagesOf(), shotAt: p.shotAt || null, url: p.url, decidedAt: new Date().toISOString() };
       status.textContent = "保存中…";
       try {
         await db.collection("verdicts").doc(k).set(body);
         delete drafts[k];
+        delete pendingImages[k];
         status.textContent = "保存しました";
       } catch (e) {
         status.textContent = e?.code === "not_granted" ? "この表示では保存できません（閲覧のみ）" : `保存できませんでした（${e?.code || "error"}）。もう一度押してください`;
       }
     };
-    return h("div", { class: "side" },
+    // メモに貼った画面写真（2026-11-20 taea 案）。assets に上げて id を verdicts の images に持つ。
+    // 判定が付いていればすぐ書き、まだなら判定を押した時に一緒に保存する
+    const pics = h("div", { class: "pics" });
+    function imagesOf() { return [...(verdicts[k]?.images || []), ...(pendingImages[k] || [])]; }
+    function drawPics() {
+      pics.replaceChildren(...imagesOf().map((id) => h("div", { class: "pic" },
+        h("button", { type: "button", class: "thumb", "aria-label": "貼った画面写真を大きく見る", onclick: () => openLightbox("/_blob/" + id) },
+          h("img", { src: "/_blob/" + id, alt: "", loading: "lazy" })),
+        assets && canWrite ? h("button", { type: "button", class: "del", "aria-label": "この画面写真を外す", onclick: () => removeImage(id) }, "×") : null)));
+    }
+    async function writeImages(list) {
+      if (verdicts[k]?.verdict) await db.collection("verdicts").doc(k).update({ images: list });
+    }
+    async function addFiles(files) {
+      const imgs = [...files].filter((f) => /^image\//.test(f.type));
+      if (!imgs.length) return false;
+      if (!assets || !db) { status.textContent = "この表示では画像を貼れません（編集できる人だけ）"; return true; }
+      for (const f of imgs) {
+        status.textContent = "画像を上げています…";
+        try {
+          const r = await assets.upload(f);
+          if (verdicts[k]?.verdict) await writeImages([...(verdicts[k].images || []), r.id]);
+          else (pendingImages[k] ||= []).push(r.id);
+          drawPics();
+          status.textContent = verdicts[k]?.verdict ? "画像を保存しました" : "画像は判定を押すと保存します";
+        } catch (e) {
+          status.textContent = e?.code === "too_large" ? "画像が大きすぎます（20 MB まで）" : `画像を上げられませんでした（${e?.code || "error"}）`;
+        }
+      }
+      return true;
+    }
+    async function removeImage(id) {
+      try {
+        if ((pendingImages[k] || []).includes(id)) pendingImages[k] = pendingImages[k].filter((x) => x !== id);
+        else await writeImages((verdicts[k]?.images || []).filter((x) => x !== id));
+        await assets.delete(id).catch(() => {});
+        drawPics();
+      } catch (e) { status.textContent = `外せませんでした（${e?.code || "error"}）`; }
+    }
+    drawPics();
+    memo.addEventListener("paste", (e) => {
+      const files = e.clipboardData?.files;
+      if (files && [...files].some((f) => /^image\//.test(f.type))) { e.preventDefault(); addFiles(files); }
+    });
+
+    // 判定を押した後でメモを書いた時も保存する（押した瞬間のメモしか届かず、後から書いた字が消えていた・2026-11-20）。
+    // 打っている最中に保存すると、db の更新で札が描き直されて手元の字が飛ぶので、枠から出た時に保存する
+    memo.addEventListener("input", () => { if (verdicts[k]?.verdict) status.textContent = "メモは枠から出ると保存します"; });
+    memo.addEventListener("blur", () => {
+      const cur = verdicts[k];
+      if (cur?.verdict && k in drafts && memo.value.trim() !== (cur.memo || "")) save(cur.verdict);
+    });
+    const sideEl = h("div", { class: "side" },
       st === "stale" ? h("p", { class: "stale" }, "前の判定のあとで撮り直しました。もう一度見てください") : null,
       h("div", { class: "verdict" },
         h("button", { type: "button", class: "ok", "aria-pressed": String(v.verdict === "ok"), disabled: !canWrite, onclick: () => save("ok") }, "OK"),
         h("button", { type: "button", class: "fix", "aria-pressed": String(v.verdict === "fix"), disabled: !canWrite, onclick: () => save("fix") }, "直す")),
       h("label", { for: `memo-${k}`, class: "people label" }, "メモ"),
       memo,
+      pics,
+      assets && canWrite ? h("p", { class: "pics-hint" }, "画面写真はメモ欄に貼り付け（⌘V）か、この枠へドロップ") : null,
       canWrite ? null : h("p", { class: "readonly" }, "閲覧のみの表示です（判定は保存されません）"),
       status);
+    if (assets && canWrite) {
+      sideEl.addEventListener("dragover", (e) => { if ([...(e.dataTransfer?.items || [])].some((i) => i.kind === "file")) { e.preventDefault(); sideEl.classList.add("is-drop"); } });
+      sideEl.addEventListener("dragleave", (e) => { if (!sideEl.contains(e.relatedTarget)) sideEl.classList.remove("is-drop"); });
+      sideEl.addEventListener("drop", (e) => { sideEl.classList.remove("is-drop"); if (e.dataTransfer?.files?.length) { e.preventDefault(); addFiles(e.dataTransfer.files); } });
+    }
+    return sideEl;
   }
 
   function card(p) {
@@ -309,6 +382,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   // 判定は artifact の db（verdicts）に置く。Claude が読み戻して直す
   if (window.claude?.use) {
     const timer = setTimeout(() => { $("#note").textContent = "判定の保存先にまだつながっていません。しばらくしても変わらなければ、開き直してください。"; }, 10000);
+    // 画面写真の置き場。編集できる人にだけ届く（ほかの人は null で、貼る口を出さない）
+    window.claude.use("assets").then((a) => { if (a) { assets = a; render(); } });
     window.claude.use("db").then((d) => {
       if (!d) { clearTimeout(timer); canWrite = false; $("#note").textContent = "この表示では判定を保存できません（閲覧のみ）。"; render(); return; }
       db = d;
