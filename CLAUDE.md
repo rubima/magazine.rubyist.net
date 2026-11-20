@@ -113,7 +113,7 @@ _plugins/
   staging_noindex.rb … CF のビルド（環境変数 WORKERS_CI）の時だけ全ページ noindex + _headers の X-Robots-Tag +
                        robots.txt を出す。本家・ローカルでは何もしない（手元で試すなら RUBIMA_STAGING=1）
 css/renewal.css  … リニューアルの全スタイル。素の CSS 一本・ビルド無し（旧 theme.css 等は未使用のまま残置）
-js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格 + md 自前目次の残骸掃除 + 狭幅 SHARE の出し入れ
+js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格 + md 自前目次の掃除（効いている目次は外して柱を深く） + 狭幅 SHARE の出し入れ
                    + トップの本棚（スクロール・ポップ）+ ヘッダ右端の配色スイッチ（Issue #7）
                    + トップのヒーローのスライドショー（Issue #29-1。最大 5 枚・hero_image は 1 枚目に固定）
                    + バックナンバー一覧の年の目次で、読んでいる年を灯す（Issue #37）
@@ -202,7 +202,9 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 - **記事本文（.article-body）は reset の外**。20 年分の md が UA 既定の余白（ul の字下げ等）に頼っているので、
   記事の飾り（見出し・サイドバー・文末・レコメンド）だけに `.article-chrome` を貼って素に戻している
 - **md 自前の目次 `- Table of content` + `{:toc}` は約 200 記事で効いていない**（`{:toc}` が字下げされていて kramdown が拾わない）。
-  サイドに目次を作るので、js/renewal.js がその一行と直前の「目次」見出しを本文から外している
+  サイドに目次を作るので、js/renewal.js がその一行と直前の「目次」見出しを本文から外している。
+  **効いている約 200 記事（`#markdown-toc`）も本文から外し、その記事だけ柱の目次を h4 以下まで深くする**
+  （柱は普段 h2・h3 だけ。md の目次は h4 以下も拾うので、ただ外すと 151 本で道案内が欠ける。2026-11-20 taea 判）
 - 「描画据え置き」工事（HTML の class や CSS の書き方が変わるリファクタ）の検収は `tools/shot-compare.sh`
   （Chrome headless 決定論スクショ + ImageMagick 画素比較。使い方はスクリプト冒頭）。
   既定でライト / ダーク両方撮る。`PAGES` / `RESP_PAGES` で撮るページを差し替えられる。

@@ -2,7 +2,7 @@
 // 1) 記事の最初の画像をヘッダ画像に昇格（本文冒頭付近にある場合のみ）
 // 2) 見出しが3つ以上ある記事に目次を生成（kramdown の自動 id を利用）
 //    サイドバー（#side-toc）と狭幅の畳み枠（#toc → 包む #toc-box）の両方へ
-//    + 本文の後始末: 効いていない md 自前目次を外す / コードの頭と尻の空行を削る / インタビューの収録メモに .rec-note
+//    + 本文の後始末: md 自前目次を外す（効いている目次は外して柱の目次を深くする）/ コードの頭と尻の空行を削る / インタビューの収録メモに .rec-note
 // 3) 狭幅の SHARE バー: 下へ読み進めている間は沈めて隠し、上へ戻ると浮かべる
 // 4) 配色スイッチ（ヘッダ右端・Issue #7）: ライト / 自動 / ダーク を <html data-theme> と localStorage へ
 // 5) ヘッダのドロップダウン（Issue #3）: 狭幅だけタップで開閉（広い画面は CSS の hover / focus-within）
@@ -61,6 +61,20 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // md 自前の目次が効いている記事（{:toc} を kramdown が組んだ #markdown-toc。約 200 記事）: 柱の目次と二度出しで、
+  // 本文の書き出しを押し下げるので本文から外す。そのぶん柱の目次を md の目次と同じ深さ（h4 以下も）まで拾う——
+  // 細かい目次を付けたいという著者の意思は柱で生かす（2026-11-20 taea 判）。直前の「目次」見出しも外す（md は無改造のまま）
+  var deepToc = false;
+  if (body) {
+    var mdToc = body.querySelector('#markdown-toc');
+    if (mdToc) {
+      deepToc = true;
+      var mdTocHead = mdToc.previousElementSibling;
+      if (mdTocHead && /^H[1-6]$/.test(mdTocHead.tagName) && /^(この(ページ|記事)の)?目次$/.test(mdTocHead.textContent.trim())) mdTocHead.remove();
+      mdToc.remove();
+    }
+  }
+
   // コードブロックの頭と尻の空行を削る: 原稿のフェンス直後・直前に空行があると、<pre> がそのまま
   // 1 行ぶんの空白として見せてしまう（約 70 記事・400 ブロック超）。中身のコードには触らない
   if (body) {
@@ -82,7 +96,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var tocs = [document.getElementById('toc'), document.getElementById('side-toc')].filter(Boolean);
   if (body && tocs.length) {
-    var hs = body.querySelectorAll('h2, h3');
+    var hs = body.querySelectorAll(deepToc ? 'h2, h3, h4, h5, h6' : 'h2, h3');
     if (hs.length >= 3) {
       hs.forEach(function (h, i) { if (!h.id) h.id = 'sec-' + i; });
       tocs.forEach(function (toc) {
