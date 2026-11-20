@@ -7,12 +7,10 @@ tags: 0057 FukuokaRubyKaigi02Report regionalRubyKaigi
 authors:
   - name: nagachika
     github: nagachika
-    x: nagachika
     profile: |
       Ruby 安定版メンテナ。 [PB memo](https://d.hatena.ne.jp/nagachika) というブログで毎日 CRuby のコミットの解説を書いています。
   - name: bake0937
     github: bake0937
-    x: okabeeeat
     profile: |
       北海道出身。大学時代はJava、前職ではVB.NetとPL/SQL、今は仕事で主にRuby、PHP、JavaScriptを書いてます。
 ---

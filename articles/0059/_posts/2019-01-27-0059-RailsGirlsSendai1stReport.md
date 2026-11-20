@@ -7,7 +7,6 @@ created_on: 2019-01-27
 authors:
   - name: 大倉雅史
     github: okuramasafumi
-    x: okuramasafumi
     profile: |
       * アカウント名は@okuramasafumi、[Twitter](https://twitter.com/okuramasafumi)、[GitHub](https://github.com/okuramasafumi)
       * Railsプログラマ。好きなエディタはVim。ブログは[こちら](https://okuramasafumi.hatenablog.jp)。

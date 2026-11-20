@@ -7,7 +7,6 @@ created_on: 2023-04-30
 authors:
   - name: okuramasafumi
     github: okuramasafumi
-    x: okuramasafumi
 ---
 {% include base.html %}
 

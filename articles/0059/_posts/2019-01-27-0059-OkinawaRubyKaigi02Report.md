@@ -6,15 +6,12 @@ tags: 0059 OkinawaRubyKaigi02Report regionalRubyKaigi
 created_on: 2019-01-27
 authors:
   - name: kousy
-    x: kou_sy
     profile: |
       琉球大学理学部4年次のWebエンジニア
   - name: 仲座 李香
-    x: The_Na_Ka
     profile: |
       沖縄の女性エンジニアを増やして仲間を作りたい人
   - name: 島袋 雄太
-    x: shima_beee
     profile: |
       駆け出しエンジニア
 ---

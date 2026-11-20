@@ -7,7 +7,6 @@ created_on: 2026-09-21
 authors:
   - name: えりりん
     github: ericgpks
-    x: suuuuengch
     profile: |
       えりりん。 X: [@suuuuengch](https://x.com/suuuuengch), GitHub: [@ericgpks](https://github.com/ericgpks)。
       パン作りエンジニア。Ruby や Ruby on Rails が大好き。Ruby が好きな人とつながりたい。趣味はパン作り・読書・海外旅行です。

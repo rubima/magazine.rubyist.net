@@ -7,7 +7,6 @@ created_on: 2025-04-26
 authors:
   - name: siroemk
     github: siroemk
-    x: siroemk
     profile: |
       siro ([@siroemk](https://x.com/siroemk)) 長崎出身のエンジニア。Ruby が好きです。Rails Girls Nagasaki 2nd オーガナイザー。
 ---

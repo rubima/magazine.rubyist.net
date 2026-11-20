@@ -7,7 +7,6 @@ tags: 0044 CRubyCommittersWhosWho2013
 authors:
   - name: 近永智之
     github: nagachika
-    x: nagachika
 ---
 {% include base.html %}
 

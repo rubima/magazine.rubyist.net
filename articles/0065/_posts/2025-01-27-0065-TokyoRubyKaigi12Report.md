@@ -6,7 +6,6 @@ tags: "0065 regionalRubyKaigi"
 created_on: 2025-09-05
 authors:
   - name: 東京 Ruby 会議 12 実行委員会 ＆ 参加者のみなさま
-    x: tokyork12
 ---
 {% include base.html %}
 

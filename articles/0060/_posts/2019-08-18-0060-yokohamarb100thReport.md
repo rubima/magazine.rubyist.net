@@ -7,7 +7,6 @@ created_on: 2019-08-18
 authors:
   - name: publichtml
     github: publichtml
-    x: publichtml
     profile: |
       Railsエンジニア。Yokohama.rb初参加はたぶん第7回。
       Yokohama.rbでの1番の思い出は、Yokohama.rbに誘ってくれた人とペアプロした時に相手が1人夢中になって置いてけぼりにされてしまい、怒り心頭で「あなたとはもう二度とペアプロしません」と言い渡したこと。その相手が人生のパートナーとなった今でもその言葉は忠実に守られていますが、最近になって「またペアプロしてみようか」という話も出ています。

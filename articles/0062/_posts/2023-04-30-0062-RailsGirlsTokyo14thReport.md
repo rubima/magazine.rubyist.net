@@ -7,7 +7,6 @@ created_on: 2023-04-30
 authors:
   - name: emorima
     github: emorima
-    x: emorima
     profile: |
       [@emorima](https://twitter.com/emorima) Rails Girls Japan メンバー、Asakusa.rb メンバー、酒と Ruby を時々 (福山) 雅治。
 

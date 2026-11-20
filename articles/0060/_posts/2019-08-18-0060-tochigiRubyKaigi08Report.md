@@ -6,7 +6,6 @@ tags: 0060 tochigiRubyKaigi08Report regionalRubyKaigi
 created_on: 2019-08-18
 authors:
   - name: saku35
-    x: saku35
 ---
 {% include base.html %}
 ## とちぎRuby会議08レポート

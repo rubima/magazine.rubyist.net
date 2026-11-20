@@ -7,7 +7,6 @@ created_on: 2026-06-05
 authors:
   - name: chobishiba
     github: ksbmyk
-    x: chobishiba
     profile: |
       Rubyist & Creative Coder
 ---

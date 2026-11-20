@@ -7,7 +7,6 @@ created_on: 2025-02-15
 authors:
   - name: ydah
     github: ydah
-    x: ydah_
     profile: |
       大阪市在住、新米 Ruby コミッタ。parse.y に最近住み始めました。
 ---

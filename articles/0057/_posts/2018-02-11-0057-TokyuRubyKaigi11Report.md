@@ -7,7 +7,6 @@ tags: 0057 TokyuRubyKaigi11Report regionalRubyKaigi
 authors:
   - name: yukaina
     github: yukaina
-    x: yukaina
     profile: |
       ![yukaina.png]({{base}}{{site.baseurl}}/images/0057-TokyuRubyKaigi11Report/yukaina.png)TokyuRuby 会議 11 るびま係。<br />
       普段は Ruby on Rails でストックフォトサイトの開発しています。<br />

@@ -7,7 +7,6 @@ created_on: 2024-05-30
 authors:
   - name: 梶原 龍
     github: sylph01
-    x: s01
 ---
 {% include base.html %}
 

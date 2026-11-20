@@ -7,7 +7,6 @@ tags: 0057 GameProgramingWithDXOpal
 authors:
   - name: yhara
     github: yhara
-    x: yhara
 ---
 {% include base.html %}
 

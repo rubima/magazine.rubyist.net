@@ -7,7 +7,6 @@ created_on: 2020-02-02
 authors:
   - name: kurotaky
     github: kurotaky
-    x: kurotaky
     profile: |
       GMOペパボ株式会社SUZURI事業部エンジニアリングリード、最近はethereum.rbのメンテナをしている。
 ---

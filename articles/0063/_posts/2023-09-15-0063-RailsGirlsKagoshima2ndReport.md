@@ -6,7 +6,6 @@ tags: 0063 RailsGirlsReport
 created_on: 2023-10-17
 authors:
   - name: はやぴ
-    x: hayapi_ppb
     profile: |
       はやぴ [@hayapi_ppb](https://twitter.com/hayapi_ppb) GMOペパボ株式会社 CTO室鹿児島エンジニアリングチーム サブマネージャー
 ---

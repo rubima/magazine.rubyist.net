@@ -7,7 +7,6 @@ created_on: 2024-12-08
 authors:
   - name: nagachika
     github: nagachika
-    x: nagachika
     profile: |
       福岡市在住 ruby committer. 安定版メンテナ。CRuby のコミットを読んでコメントする [ruby-trunk-changes](https://ruby-trunk-changes.hatenablog.com/) を更新しています。
 ---

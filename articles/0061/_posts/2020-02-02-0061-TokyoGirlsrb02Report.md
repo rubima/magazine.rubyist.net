@@ -7,7 +7,6 @@ created_on: 2020-02-02
 authors:
   - name: nobu09_
     github: nobu09
-    x: nobu09_
     profile: |
       Ruby/Railsを書いているwebエンジニアです。6歳のこどもがいて、子育てしながら日々奮闘しています。
 ---

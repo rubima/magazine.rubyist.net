@@ -7,7 +7,6 @@ created_on: 2026-05-13
 authors:
   - name: 湊
     github: ueferi
-    x: ueferi
     profile: |
       - ながらRuby会議01実行委員。nagara.rbメンバー。
       - X: [@ueferi](https://x.com/ueferi)

@@ -7,7 +7,6 @@ created_on: 2025-07-14
 authors:
   - name: beta_chelsea
     github: betachelsea
-    x: beta_chelsea
     profile: |
       [@beta_chelsea](https://x.com/beta_chelsea): 教育系スタートアップにて、Rails 製の自社サービス開発保守を担当しています。他活動として、Rails Gilrs コーチ経験、フィヨルドブートキャンプメンター参加、Kaigi on Rails Team 参加。
 ---

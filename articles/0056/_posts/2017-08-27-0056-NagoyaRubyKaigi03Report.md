@@ -7,7 +7,6 @@ tags: 0056 NagoyaRubyKaigi03Report regionalRubyKaigi
 authors:
   - name: eitoball
     github: eitoball
-    x: eitoball
     profile: |
       * かたぎり えいと （@eitoball）Ruby東海所属。Ruby大好きですが、Elixirにも浮気しています。
 ---

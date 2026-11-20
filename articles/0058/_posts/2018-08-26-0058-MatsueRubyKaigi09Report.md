@@ -7,17 +7,14 @@ tags: 0058 MatsueRubyKaigi09Report regionalRubyKaigi
 authors:
   - name: 佐田
     github: sada
-    x: sada4
     profile: |
       Matsue.rbにひっそりといるプログラマ。
   - name: 西田
     github: nishidayuya
-    x: nishidayuya
     profile: |
       プログラマ。最近はコマンドによる変更のコミットに使う[git-cococo](https://github.com/nishidayuya/git-cococo)を作った。
   - name: 橋本
     github: sho-h
-    x: sho_hashimoto
     profile: |
       Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます。
   - name: 木村
@@ -26,7 +23,6 @@ authors:
       Apple 信者な Rubyist。
   - name: 吉岡
     github: yoshiokaCB
-    x: yoshioka_cb
     profile: |
       コミュニティー（勉強会）おじさん。松江Ruby会議09 実行委員長。
 ---

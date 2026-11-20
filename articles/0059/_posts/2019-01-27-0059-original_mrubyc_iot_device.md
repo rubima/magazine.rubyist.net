@@ -7,7 +7,6 @@ created_on: 2019-01-27
 authors:
   - name: kishima
     github: kishima
-    x: kishima
     profile: |
       組み込みソフト系サラリーマンです。Rubyは趣味として触れ合うことが多いです。
       TokyuRuby会議のスタッフをしたり、Kawasaki.rbに時々参加したりしています。

@@ -7,7 +7,6 @@ created_on: 2026-01-02
 authors:
   - name: 丸山 有彗
     github: alitaso345
-    x: alitaso346
     profile: |
       RubyKaigi2025 Follow up 運営メンバー
 ---

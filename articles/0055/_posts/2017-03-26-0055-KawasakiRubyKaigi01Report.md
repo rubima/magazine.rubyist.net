@@ -7,7 +7,6 @@ tags: 0055 KawasakiRubyKaigi01Report regionalRubyKaigi
 authors:
   - name: snowcrush
     github: minoritea
-    x: snowcrush
     profile: |
       プログラマ。Ruby 好きですがお仕事では Go 言語も書いていたり。
   - name: 近藤

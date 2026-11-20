@@ -7,7 +7,6 @@ created_on: 2020-02-02
 authors:
   - name: noboru-i
     github: noboru-i
-    x: noboru_i
     profile: |
       石倉 昇 ([@noboru_i](https://twitter.com/noboru_i)) 富山Ruby会議01 写真係 兼 レポート係。
       フルリモート会社員。

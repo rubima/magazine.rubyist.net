@@ -6,7 +6,6 @@ created_on: 2018-02-11
 tags: 0057 TochigiRubyKaigi07Report regionalRubyKaigi
 authors:
   - name: gdgdiler@toRuby
-    x: gdgdiler
 ---
 {% include base.html %}
 

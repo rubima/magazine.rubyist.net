@@ -7,7 +7,6 @@ created_on: 2026-01-20
 authors:
   - name: もとひろ みきこ
     github: motohiro-mm
-    x: motohiromm
     profile: |
       TokyuRuby 会議 16 るびま担当。Rails エンジニア。FjordBootCamp 卒業生。
 ---

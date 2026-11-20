@@ -7,16 +7,13 @@ created_on: 2023-12-09
 authors:
   - name: emorima
     github: emorima
-    x: emorima
     profile: |
       株式会社ケーシーエスキャロット 執行役員。 Rails Girls Tokyo オーガナイザー。 Rails Girls Japan メンバー。Asakusa.rb メンバー。酒と Ruby と時々 (福山) 雅治。
   - name: yadaita
-    x: yadaita
     profile: |
       くまモン好きの Rubyist。 Rails Girls Nagoya オーガナイザー。 Rails Girls Japan メンバー。各地の Rails Girls にコーチとしてときどき出没することも。
   - name: cobachie
     github: cobachie
-    x: co_bachie
     profile: |
       長野県松本市在住の Web アプリケーションエンジニア。 Rails Girls Nagano オーガナイザー。
       RubyKaigi 2023 ローカルオーガナイザー、Kaigi on Rails 2023 オーガナイザーでもある。

@@ -6,7 +6,6 @@ created_on: 2017-08-27
 tags: 0056 KansaiRubyKaigi2017Report regionalRubyKaigi
 authors:
   - name: t_kusakabe74
-    x: t_kusakabe74
 ---
 {% include base.html %}
 

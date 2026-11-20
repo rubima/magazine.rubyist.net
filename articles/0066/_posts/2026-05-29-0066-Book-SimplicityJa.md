@@ -7,7 +7,6 @@ created_on: 2026-05-29
 authors:
   - name: しまだ
     github: snoozer05
-    x: snoozer05
     profile: |
       @snoozer05。Rubyist。株式会社えにしテック代表取締役。一般社団法人日本 Ruby の会理事。
       詳しくは https://snoozer05.org。

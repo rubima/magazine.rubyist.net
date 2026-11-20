@@ -7,7 +7,6 @@ tags: 0057 GinzaRubyKaigi01Report regionalRubyKaigi
 authors:
   - name: suginoy
     github: suginoy
-    x: suginoy
     profile: |
       [@suginoy](https://github.com/suginoy) -- フリーランスで Web エンジニアを数年やっています。最近は Ruby on Rails を使ったサービスの開発に関わることが多いです。
 ---

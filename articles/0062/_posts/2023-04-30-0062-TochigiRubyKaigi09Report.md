@@ -6,7 +6,6 @@ tags: 0062 TochigiRubyKaigi09Report regionalRubyKaigi
 created_on: 2023-04-30
 authors:
   - name: gadgdiler
-    x: gadgdiler
     profile: |
       @gadgdiler toRuby の一般メンバー。Nagano.rb で那須のお土産を置き逃げしたのは自分です。
 ---

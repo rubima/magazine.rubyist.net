@@ -7,14 +7,12 @@ created_on: 2025-03-23
 authors:
   - name: 堀越 優希
     github: yuki-snow1823
-    x: yuki82511988
     profile: |
       Kaigi on Rails オーガナイザーの 1 人。妻と Urawa.rb を主催しております。
       去年は RubyKaigi がきっかけで英語の勉強にたくさん挑戦できました。
       最近はもっぱら Cursor を触ってコーディングをしています。
   - name: 大西 裕太
     github: nissyi-gh
-    x: yuta_onishi_97
     profile: |
       2023年よりKaigi on Rails オーガナイザーとして活動中。元電車の運転士。
 ---

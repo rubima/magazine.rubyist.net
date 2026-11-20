@@ -7,7 +7,6 @@ tags: 0056 RubyistMagazineRanking
 authors:
   - name: みよひで
     github: miyohide
-    x: miyohide
 ---
 {% include base.html %}
 

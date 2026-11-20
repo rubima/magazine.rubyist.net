@@ -7,7 +7,6 @@ created_on: 2024-12-14
 authors:
   - name: shokola
     github: shokola
-    x: shokolateday
     profile: |
       寺嶋 章子 ([@shokolateday](http://twitter.com/shokolateday))  TokyuRuby 会議 15 レポート係。プロダクトデザイナ。
 ---

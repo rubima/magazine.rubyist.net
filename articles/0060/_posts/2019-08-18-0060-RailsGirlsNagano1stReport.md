@@ -7,7 +7,6 @@ created_on: 2019-08-10
 authors:
   - name: cobachie
     github: cobachie
-    x: co_bachie
     profile: |
       長野県松本市在住の Rails プログラマ。
 

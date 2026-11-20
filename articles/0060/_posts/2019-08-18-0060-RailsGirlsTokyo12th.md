@@ -6,7 +6,6 @@ tags: 0060 RailsGirlsReport
 created_on: 2019-08-10
 authors:
   - name: chinatz_
-    x: chinatz_
 ---
 {% include base.html %}
 

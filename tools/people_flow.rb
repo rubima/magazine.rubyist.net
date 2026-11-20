@@ -6,7 +6,7 @@
 #
 # やること（本文の中身は変えない。frontmatter に足すのと、著者節を frontmatter へ移すだけ）:
 #   - 記事の frontmatter に authors:（書いた人。聞き手・訳・編集は role: 付き）と guests:（登場する人）を書き、post_author を外す。
-#     一人ぶんは name（その記事での名乗り）・github・x・profile。顔は GitHub だけ（Issue #101 で台帳と X の顔をやめた）。
+#     一人ぶんは name（その記事での名乗り）・github・profile。X は名前の突き合わせにだけ使い、書き出さない（確かめていない ID を残さない・2026-11-20 taea 判）。顔は GitHub だけ（Issue #101 で台帳と X の顔をやめた）。
 #     HP・ブログの url は持たない（リンク切れ・誤りが多く、書き手が何を書くか迷う。2026-11-17 taea 判。紹介文の中のリンクはそのまま）
 #     団体名義（〇〇実行委員会 等）は name だけで authors に入れる（バックナンバー一覧などは記事から著者を引くため）
 #     すでに post_author がある記事（巻頭言・編集後記・Hotlinks の編集部名義など）は、その人を _data/authors.yml から写す
@@ -229,7 +229,7 @@ def emit_people(field, list)
 
   "#{field}:\n" + list.map do |e|
     lines = []
-    %w[name github x role].each { |k| lines << "#{k}: #{yaml_value(e[k])}" if e[k] }
+    %w[name github role].each { |k| lines << "#{k}: #{yaml_value(e[k])}" if e[k] }
     out = lines.each_with_index.map { |l, i| "#{i.zero? ? '  - ' : '    '}#{l}\n" }.join
     if e["profile"]
       out << "    profile: |\n" + e["profile"].lines.map { |l| l.strip.empty? ? "\n" : "      #{l.rstrip}\n" }.join

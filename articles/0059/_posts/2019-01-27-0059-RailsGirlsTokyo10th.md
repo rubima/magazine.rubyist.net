@@ -7,7 +7,6 @@ created_on: 2019-01-27
 authors:
   - name: katorie
     github: katorie
-    x: katorie
     profile: |
       [株式会社ユビレジ](https://ubiregi.com)のエンジニア。Rails Girls Tokyo 2ndに参加したことがきっかけでプログラマに。趣味はお茶をいれること。
 ---

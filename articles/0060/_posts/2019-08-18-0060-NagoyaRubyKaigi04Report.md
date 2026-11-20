@@ -7,7 +7,6 @@ created_on: 2019-08-18
 authors:
   - name: huequica
     github: huequica
-    x: huequica
     profile: |
       - 八雲 はる ([huequica](https://twitter.com/huequica))	Ruby東海所属。2018/06くらいからRubyやりだしたよちよちマン。
 ---

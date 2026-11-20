@@ -7,14 +7,12 @@ created_on: 2026-04-06
 authors:
   - name: 石倉 昇
     github: noboru-i
-    x: noboru_i
     profile: |
       北陸 Ruby 会議 01 の写真係 兼 レポート係。
       フルリモート会社員。
       オープニングからスポンサーセッションのレポートを担当しました。
   - name: cotton
     github: cottondesu
-    x: cotton_desu
     profile: |
       北陸 Ruby 会議 01 のスピーカーサポーター 兼 レポート係。
       ときどき出社するリモート会社員。
@@ -22,7 +20,6 @@ authors:
       から「Ruby 受託事業マネジメントの 10 年」のレポートを担当しました。
   - name: 東 大樹
     github: taiju
-    x: taiju
     profile: |
       北陸 Ruby 会議 01 のスタッフ。今回のイベントでは Ruby コミュニティイベントでの初登壇もさせていただきました。
       LT ～クロージングまでのレポートを担当しました。

@@ -7,22 +7,18 @@ created_on: 2024-11-23
 authors:
   - name: 佐田 明弘
     github: sada
-    x: sada4
     profile: |
       Matsue.rb 代表。松江 Ruby 会議 11 実行委員長。
   - name: 西田 雄也
     github: nishidayuya
-    x: nishidayuya
     profile: |
       Matz-e 市在住の Rubyist ．
   - name: 高田 芳和
     github: teeta32
-    x: teeta32
     profile: |
       松江市在住、Matsue.rb 定例会に通っています。
   - name: 伊東 亮
     github: telegib
-    x: telegib
     profile: |
       出雲市在住 Ruby プログラマ。誕生石も Ruby です。
   - name: 藤井 貴

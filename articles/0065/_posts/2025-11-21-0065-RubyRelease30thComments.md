@@ -7,7 +7,6 @@ created_on: 2025-11-23
 authors:
   - name: snoozer05
     github: snoozer05
-    x: snoozer05
 ---
 {% include base.html %}
 

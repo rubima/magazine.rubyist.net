@@ -7,12 +7,10 @@ created_on: 2019-01-27
 authors:
   - name: lime1024
     github: lime1024
-    x: lime1024
     profile: |
       FJORD BOOT CAMP在籍中。美味しいものと料理が好き。旦那と[esa](https://esa.io/)で料理レシピを共有している。
   - name: emorima
     github: emorima
-    x: emorima
     profile: |
       酒とRubyと時々(福山)雅治。るびま執筆中も雅治Tシャツを着用。加圧トレーニングにハマっており、8年目に突入。
 ---

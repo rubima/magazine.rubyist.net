@@ -7,7 +7,6 @@ created_on: 2019-08-18
 authors:
   - name: neko314
     github: neko314
-    x: neko314_
 ---
 {% include base.html %}
 
