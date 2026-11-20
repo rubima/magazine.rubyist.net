@@ -92,7 +92,7 @@ _plugins/
   home_data.rb       … トップのデータ供給（site.data.home）。記事に first_image / published_on /
                        author_list / volume_num を足す。号 index には volume（号の概要）と volume_toc（役どころで分けた目次。
                        編集後記の本文の HTML つき）を配る（Issue #4）。任意 frontmatter: 号 index の hero_image /
-                       hero_caption / special_title、記事の thumbnail_text・afterword（文末の「編集後記」。post.html が読む）
+                       hero_caption / special_title、記事の thumbnail_text・thumbnail_image（本文の一枚目がカードに向かない時にタイル・号の写真に使う一枚）・afterword（文末の「編集後記」。post.html が読む）
                        （全部無くても動く）
   author_note.rb     … 本文の「著者について」節をビルド時に切り出し、文末の著者枠へ移す（Issue #44）。md は無改造。
                        連名は人名見出しを台帳と照合して著者ごとに割り振る（a.note）。一人でも照合できなければ塊のまま。

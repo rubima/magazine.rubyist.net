@@ -116,7 +116,7 @@ module Rubima
     end
 
     def decorate(post)
-      post.data["first_image"] = first_image(post)
+      post.data["first_image"] = thumbnail_image(post) || first_image(post)
       post.data["published_on"] ||= published_on(post) # 本体は _plugins/published_on.rb（post_read で決まる）
       dir = post.relative_path[VOLUME_DIR_RE, 1]
       if dir =~ /\A\d{4}\z/
@@ -169,6 +169,16 @@ module Rubima
     # 保険（published_on.rb が先に決めているので普段は通らない）
     def published_on(post)
       (Rubima::PublishedOn.parse_created_on(post.data["created_on"]) || post.date).strftime("%Y-%m-%d")
+    end
+
+    # 任意 frontmatter の thumbnail_image:（/images/ からの相対パス）。本文の一枚目がカードに向かない記事
+    # （真っ黒なゲーム画面など）で、タイル・号の写真に使う一枚を指す（2026-11-20 taea 案）。無ければ本文の一枚目
+    def thumbnail_image(post)
+      path = post.data["thumbnail_image"].to_s.strip.sub(%r{\A/?images/}, "")
+      return nil if path.empty?
+      return path if File.exist?(File.join(@site.source, "images", path))
+      Jekyll.logger.warn "Thumbnail:", "thumbnail_image の #{path} がありません（#{post.relative_path}）"
+      nil
     end
 
     # 本文の最初の画像。リンク切れを掴まないよう実在を確かめる

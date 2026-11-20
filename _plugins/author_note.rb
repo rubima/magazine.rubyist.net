@@ -112,12 +112,23 @@ module Rubima
                      people.map { |a| "<p><strong>#{CGI.escapeHTML(a['display'].to_s)}</strong></p>\n#{a['note']}" }.join("\n")
     end
 
+    # 「### 書いた人」の下が書き手の名前だけの節は、紹介文ではなく本文の頭の署名（0057 とちぎ 07 等）。
+    # 文末へ運ぶと紹介文の欄に名前だけが出るので、本文に残す（2026-11-20）
+    def byline?(inner, post)
+      people = Array(post.data["author_list"]) + Array(post.data["credit_list"])
+      names = people.flat_map { |a| [a["display"], a["name"], a["github"], a["x"]] }.compact.map { |n| n.to_s.downcase.gsub(/\s+/, "") }
+      return false if names.empty?
+
+      tokens = CGI.unescapeHTML(text_of(inner)).downcase.split(/[、,，・\/／&＆\s]+|と(?=\S)/).map { |t| t.sub(/(?:さん|氏)\z/, "") }.reject(&:empty?)
+      tokens.any? && tokens.all? { |t| names.include?(t) }
+    end
+
     def extract(post)
       from_profiles(post)
       return if (Array(post.data["tags"]) & SKIP_TAGS).any?
 
       html = post.content.to_s
-      found = sections(html).reject { |_, _, _, inner| text_of(inner).empty? || text_of(inner).size > MAX_CHARS }
+      found = sections(html).reject { |_, _, _, inner| text_of(inner).empty? || text_of(inner).size > MAX_CHARS || byline?(inner, post) }
       return if found.empty?
 
       post.data["author_note_anchors"] = found.flat_map do |from, to, _, _|
