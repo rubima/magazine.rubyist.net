@@ -4,6 +4,27 @@ title: RegionalRubyKaigi レポート (57) 大江戸 Ruby 会議 05
 short_title: RegionalRubyKaigi レポート (57) 大江戸 Ruby 会議 05
 created_on: 2016-04-03
 tags: 0053 OoedoRubyKaigi05Report regionalRubyKaigi
+authors:
+  - name: 白土慧
+    github: kei-s
+    profile: |
+      * Ruby on Rails での EC サイト開発、システム運用を行っています。Web+DB PRESS 誌にて一年間 Ruby に関する連載を担当(共著)しました。好きな小説家は舞城王太郎。
+  - name: 寺嶋章子
+    github: shokola
+    profile: |
+      * 昨年エンジニアになりました。普段は子育てしながら、リモートで働いています。
+  - name: 深谷淳
+    github: fukajun
+    profile: |
+      * EC サイトを Rails で開発しています。Ruby コミュニティ「[Sendagaya.rb](https://sendagayarb.doorkeeper.jp/)」の co-founder としてミートアップを開催中（毎週月曜日） 。お料理とワインが好きです。
+  - name: 橋本諭
+    github: stshsmt
+    profile: |
+      * 遅れてきた新人 Rails おじさん。現在は Rails での EC サイト開発に奮闘中。
+  - name: 高橋一生
+    github: 1syo
+    profile: |
+      * 2008 年頃から Ruby on Rails で仕事をしています。現在は EC サイトを Rails で開発しています。
 ---
 {% include base.html %}
 
@@ -266,20 +287,6 @@ Mu-Fan Teng さんは RubyConf Taiwan や Rails Girls Taipei の主催もして�
 ![party.jpg]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/party.jpg)
 
 懇親会はメディアテクノロジーラボ様のご好意でリクルート本社ビルのラウンジにて行いました。100 名近い Rubyist たちと寿司、刺身、フルーツと美味しいお酒を堪能しました。akr さんの飛び入り LT が聞けました。
-
-### 書いた人
-
-* 白土慧（[@kei_s](https://twitter.com/kei_s)）
-  * Ruby on Rails での EC サイト開発、システム運用を行っています。Web+DB PRESS 誌にて一年間 Ruby に関する連載を担当(共著)しました。好きな小説家は舞城王太郎。
-* 高橋一生（[@1syo](https://twitter.com/1syo)）
-  * 2008 年頃から Ruby on Rails で仕事をしています。現在は EC サイトを Rails で開発しています。
-* 寺嶋章子（[@shokolateday](https://twitter.com/shokolateday)）
-  * 昨年エンジニアになりました。普段は子育てしながら、リモートで働いています。
-* 橋本諭（[@sts_hsmt](https://twitter.com/sts_hsmt)）
-  * 遅れてきた新人 Rails おじさん。現在は Rails での EC サイト開発に奮闘中。
-* 深谷淳（[@fukajun](https://twitter.com/fukajun)）
-  * EC サイトを Rails で開発しています。Ruby コミュニティ「[Sendagaya.rb](https://sendagayarb.doorkeeper.jp/)」の co-founder としてミートアップを開催中（毎週月曜日） 。お料理とワインが好きです。
-
 
 ----
 
