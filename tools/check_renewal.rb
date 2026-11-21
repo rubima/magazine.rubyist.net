@@ -58,6 +58,16 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     end
   end
 
+  # frontmatter の紹介文（authors: / guests: の profile）に脚注の印を持ち込まない。
+  # 印だけ本文の外へ出ると、本文の脚注の中身が参照を失って kramdown に捨てられる（0050 号 nomitory で踏みかけた）
+  site.posts.docs.each do |post|
+    (Array(post.data['authors']) + Array(post.data['guests'])).each do |person|
+      next unless person.is_a?(Hash)
+
+      check.call(!person['profile'].to_s.match?(/\[\^[^\]]+\](?!:)/), "#{post.url}: #{person['name']} の profile に脚注の印がある（本文の脚注が消える）")
+    end
+  end
+
   # 巻頭言の題を記事の頭へ移しても、元の見出しに向けた URL が同じ id に着地する
   site.posts.docs.select { |post| post.data['headline'] }.each do |post|
     heading = Nokogiri::HTML.fragment(originals.fetch(post.url)).element_children.first

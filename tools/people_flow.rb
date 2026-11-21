@@ -295,7 +295,9 @@ def toc_names_of(index_path)
       out[cur] = split.(trail) unless trail.empty? || trail.start_with?("(")
     elsif cur && (w = l.match(/\A\s*書いた人\s*[:：]\s*(.+)/))
       out[cur] = split.(w[1])
-    elsif l.start_with?("## ")
+    elsif l.start_with?("#")
+      # リンクの拾えない見出し（Wiki 時代の壊れたリンク等）でも、そこで前の記事は終わる。
+      # 切らないと次の「書いた人：」が前の記事の名乗りにかぶる（0045 号: vagrant の記事が RubyConf の菅井さんに）
       cur = nil
     end
   end
@@ -340,6 +342,12 @@ posts.each do |path|
       [e["name"], ((p ? p["variants"].map(&:first) : []) + [e["name"], e["github"], e["x"]].compact).uniq.select { |n| n.size >= 2 }]
     end
     moved = profiles_from(body, keys, names_of)
+    # 紹介文に脚注の印（[^12]）があれば移さない。印だけ frontmatter へ行くと、本文の脚注の中身が参照を失って消える
+    # （0050 号 nomitory: 脚注 12 が落ち、紹介文に「[^12]」が字のまま出た）。本文に残せば author_note.rb が切り出す
+    if moved && moved[0].values.any? { |t| t.match?(/\[\^[^\]]+\](?!:)/) }
+      report << "  ⚠ #{rel}: 著者節に脚注の印があるので本文に残した"
+      moved = nil
+    end
     if moved
       assigned, body, heads, kept, roles = moved
       authors.each do |e|
