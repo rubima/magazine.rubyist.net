@@ -86,13 +86,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // 寄せられたコメント集（frontmatter に message_list: true の記事。0064 20 周年のたより・0065 Ruby 30 周年 等）:
-  // 「コメント」「メッセージ」の見出し（h2）の下の「### 名前」＋本文を、Hotlinks の対話と同じ dl（名前＝dt・本文＝dd）に組み替える。
+  // 寄せられたコメント集（frontmatter に message_list: true の記事。0048 10 周年のたより・0064 20 周年のたより・0065 Ruby 30 周年 等）:
+  // 「コメント」「メッセージ」「〜より」（たより・応募より・編集者より）の見出し（h2）の下の「### 名前」＋本文を、Hotlinks の対話と同じ dl（名前＝dt・本文＝dd）に組み替える。
   // 名前は見出しでなくなるので柱の目次にも並ばない。md は無改造のまま（2026-11-21 taea 案）
   if (body && body.hasAttribute('data-message-list')) {
     var inMessages = false, msgList = null;
     Array.prototype.slice.call(body.children).forEach(function (el) {
-      if (el.tagName === 'H2') { inMessages = /コメント|メッセージ|たより/.test(el.textContent); msgList = null; return; }
+      if (el.tagName === 'H2') { inMessages = /コメント|メッセージ|より/.test(el.textContent); msgList = null; return; }
       if (!inMessages || el.tagName !== 'H3' || !el.parentNode) return;
       var dt = document.createElement('dt');
       dt.innerHTML = el.innerHTML;
@@ -581,6 +581,36 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   if (motion.addEventListener) motion.addEventListener('change', stopOnReduce);
   else if (motion.addListener) motion.addListener(stopOnReduce);
+
+  // 写真の列は「半分」を二つ並べて半分ずつ送るので、半分が窓より狭いとループの終わりに右端が空く
+  // （縦長の写真の号・広い画面。0048 号・1920px で最大 約 214px。PR #111 のレビュー 4 件目）。
+  // 写真が読めてから半分の幅を測り、窓に届くまで半分の中身を繰り返して足す。速さは写真一枚あたりで据え置く
+  var track = reel.querySelector('.vol-reel-track');
+  var unitN = parseInt(getComputedStyle(reel).getPropertyValue('--reel-n'), 10) || 0;
+  var unit = Array.prototype.slice.call(track.children, 0, unitN);
+  var reps = 1;
+  function fill() {
+    var half = 0;   // 写真が全部読めてから測る（読めていない写真は幅 0 で、足しすぎる）
+    for (var i = 0; i < unitN * reps; i++) {
+      var im = track.children[i];
+      half += im.getBoundingClientRect().width + (parseFloat(getComputedStyle(im).marginRight) || 0);
+    }
+    if (!half || half >= reel.clientWidth) return;
+    var need = Math.ceil(reel.clientWidth / (half / reps));
+    var frag = document.createDocumentFragment();
+    for (var k = 0; k < need * 2; k++) unit.forEach(function (im) { frag.appendChild(im.cloneNode(false)); });
+    track.replaceChildren(frag);
+    reps = need;
+    reel.style.setProperty('--reel-n', unitN * reps);
+  }
+  function whenLoaded() {
+    if (unit.every(function (im) { return im.complete; })) fill();
+  }
+  if (unitN) {
+    unit.forEach(function (im) { if (!im.complete) { im.addEventListener('load', whenLoaded); im.addEventListener('error', whenLoaded); } });
+    window.addEventListener('resize', whenLoaded);
+    whenLoaded();
+  }
 
   setPlaying(!motion.matches);
   toggle.hidden = false;
