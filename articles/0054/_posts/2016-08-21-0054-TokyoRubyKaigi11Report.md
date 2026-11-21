@@ -4,6 +4,17 @@ title: RegionalRubyKaigi レポート (58) 東京 Ruby 会議 11
 short_title: RegionalRubyKaigi レポート (58) 東京 Ruby 会議 11
 created_on: 2016-08-21
 tags: 0054 TokyoRubyKaigi11Report regionalRubyKaigi
+authors:
+  - name: zunda
+    github: zunda
+    profile: |
+      導線からユーザーインターフェースまで成り得ぬフルスタックエンジニアを目指して勉強中です。
+  - name: 津田均
+    profile: |
+      大規模分散処理技術について勉強中のソフトウェアエンジニアです。昔、某天丼チェーン店で働いていました。
+  - name: 染谷洋平
+    profile: |
+      元々はスマホ広告の運用から広告プロダクトの企画/立案までを行ない、最近は Ruby をメインに新サービス開発中。
 ---
 {% include base.html %}
 
@@ -381,16 +392,6 @@ Distributed task execution を行うためには、DAG で表されたタスク�
 
 ![IMG_4442.jpg]({{base}}{{site.baseurl}}/images/0054-TokyoRubyKaigi11Report/IMG_4442.jpg)
 さて、血湧き肉躍るハックのいちにちはいかがだったでしょうか？「[技術的好奇心を改めて呼び起こし、プログラミングの難しさ、そして楽しさを再発見する](http://regional.rubykaigi.org/tokyo11/about/)」ことができたように思います。笹田さんからの「われこそは、という人は次回やってみましょう」という呼びかけで、東京 Ruby 会議 11 は閉幕しました。興味の出た方は、とりあえず、日本 Ruby の会の Wiki の [RegionalRubyKaigiのページ](https://cosen.se/ruby-no-kai/Regional_RubyKaigi) を見てみてください。
-
-## 執筆者
-
-* 津田均 ([@tendon0](https://twitter.com/tendon0))
-  * 大規模分散処理技術について勉強中のソフトウェアエンジニアです。昔、某天丼チェーン店で働いていました。
-* 染谷洋平 ([@youhei19880130](https://twitter.com/youhei19880130))
-  * 元々はスマホ広告の運用から広告プロダクトの企画/立案までを行ない、最近は Ruby をメインに新サービス開発中。
-* zunda ([@zundan](https://twitter.com/zundan))
-  * 導線からユーザーインターフェースまで成り得ぬフルスタックエンジニアを目指して勉強中です。
-
 
 ### 写真提供
 
