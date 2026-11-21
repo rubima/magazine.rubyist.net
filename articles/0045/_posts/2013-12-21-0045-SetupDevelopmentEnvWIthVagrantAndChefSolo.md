@@ -4,6 +4,11 @@ title: vagrantとchef-soloを使った開発環境の構築
 short_title: vagrantとchef-soloを使った開発環境の構築
 created_on: 2013-12-21
 tags: 0045 SetupDevelopmentEnvWIthVagrantAndChefSolo
+authors:
+  - name: 春山 誠
+    profile: |
+      Fukuoka.rb所属(だったんですが、東京に引っ越したので現在は不定)<br />
+      Perlがメインの会社にいますが、今は主にRuby書いてます。
 ---
 {% include base.html %}
 
@@ -12,7 +17,6 @@ tags: 0045 SetupDevelopmentEnvWIthVagrantAndChefSolo
 
 * Table of content
 {:toc}
-
 
 ----
 
@@ -432,11 +436,4 @@ end
 
 開発環境構築はチームで開発を行う上で重要ではありますが、あまり時間を掛けたくないものです。<br />
 この記事で、少しでも開発環境構築が楽になればと思います。
-
-### 筆者について
-
-春山 誠 ([@Spring_MT](https://twitter.com/Spring_MT))<br />
-Fukuoka.rb所属(だったんですが、東京に引っ越したので現在は不定)<br />
-Perlがメインの会社にいますが、今は主にRuby書いてます。
-
 

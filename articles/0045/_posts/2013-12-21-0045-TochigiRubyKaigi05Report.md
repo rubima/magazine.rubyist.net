@@ -4,6 +4,8 @@ title: RegionalRubyKaigi レポート (42) とちぎ Ruby 会議 05
 short_title: RegionalRubyKaigi レポート (42) とちぎ Ruby 会議 05
 created_on: 2013-12-21
 tags: 0045 TochigiRubyKaigi05Report regionalRubyKaigi
+authors:
+  - name: とちぎ Ruby 会議レポート班
 ---
 {% include base.html %}
 

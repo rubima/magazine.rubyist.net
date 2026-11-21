@@ -4,6 +4,11 @@ title: RubyWorld Conference 2013 参加レポート
 short_title: RubyWorld Conference 2013 参加レポート
 created_on: 2013-12-21
 tags: 0045 RubyWorld_Conference_2013_report
+authors:
+  - name: miyohide
+    github: miyohide
+    profile: |
+      三好 秀徳 (@miyohide) : Yokohama.rb 所属。実況ツイートの中の人。数年前からランニングにハマっており、走れる Rubyist を目指している。
 ---
 {% include base.html %}
 
@@ -85,9 +90,4 @@ Heroku に限らず、 Web アプリケーションを作る際には抑えて�
 ![inoue.jpg]({{base}}{{site.baseurl}}/images/0045-RubyWorld_Conference_2013_report/inoue.jpg)
 
 クロージングセレモニーは、 NaCl の井上 浩さんによる RubyWorld Conference 2013 の振り返り。一つ一つの発表に対して、ステキな解説とツッコミを入れ、この二日間を振り返りました。最後に Aaron による提案でフライデーハグを撮影し、二日間のカンファレンスは盛況のうちに終了しました。
-
-## 著者について
-
-三好 秀徳 (@miyohide) : Yokohama.rb 所属。実況ツイートの中の人。数年前からランニングにハマっており、走れる Rubyist を目指している。
-
 
