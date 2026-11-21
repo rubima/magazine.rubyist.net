@@ -4,6 +4,8 @@ title: RegionalRubyKaigi レポート (44) 沖縄 Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (44) 沖縄 Ruby 会議 01
 created_on: 2014-06-30
 tags: 0047 OkinawaRubyKaigi01Report regionalRubyKaigi
+authors:
+  - name: 沖縄 Ruby 会議 01 レポート班
 ---
 {% include base.html %}
 
