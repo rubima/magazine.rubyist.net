@@ -2,7 +2,7 @@
 // 1) 記事の最初の画像をヘッダ画像に昇格（本文冒頭付近にある場合のみ）
 // 2) 見出しが3つ以上ある記事に目次を生成（kramdown の自動 id を利用）
 //    サイドバー（#side-toc）と狭幅の畳み枠（#toc → 包む #toc-box）の両方へ
-//    + 本文の後始末: md 自前目次を外す（効いている目次は外して柱の目次を深くする）/ コードの頭と尻の空行を削る / インタビューの収録メモに .rec-note
+//    + 本文の後始末: md 自前目次を外す（効いている目次は外して柱の目次を深くする）/ コードの頭と尻の空行を削る / インタビューの収録メモに .rec-note / コメント集を dl に
 // 3) 狭幅の SHARE バー: 下へ読み進めている間は沈めて隠し、上へ戻ると浮かべる
 // 4) 配色スイッチ（ヘッダ右端・Issue #7）: ライト / 自動 / ダーク を <html data-theme> と localStorage へ
 // 5) ヘッダのドロップダウン（Issue #3）: 狭幅だけタップで開閉（広い画面は CSS の hover / focus-within）
@@ -73,6 +73,34 @@ document.addEventListener('DOMContentLoaded', function () {
       if (mdTocHead && /^H[1-6]$/.test(mdTocHead.tagName) && /^(この(ページ|記事)の)?目次$/.test(mdTocHead.textContent.trim())) mdTocHead.remove();
       mdToc.remove();
     }
+  }
+
+  // 寄せられたコメント集（frontmatter に message_list: true の記事。0064 20 周年のたより・0065 Ruby 30 周年 等）:
+  // 「コメント」「メッセージ」の見出し（h2）の下の「### 名前」＋本文を、Hotlinks の対話と同じ dl（名前＝dt・本文＝dd）に組み替える。
+  // 名前は見出しでなくなるので柱の目次にも並ばない。md は無改造のまま（2026-11-21 taea 案）
+  if (body && body.hasAttribute('data-message-list')) {
+    var inMessages = false, msgList = null;
+    Array.prototype.slice.call(body.children).forEach(function (el) {
+      if (el.tagName === 'H2') { inMessages = /コメント|メッセージ|たより/.test(el.textContent); msgList = null; return; }
+      if (!inMessages || el.tagName !== 'H3' || !el.parentNode) return;
+      var dt = document.createElement('dt');
+      dt.innerHTML = el.innerHTML;
+      if (el.id) dt.id = el.id;
+      var dd = document.createElement('dd');
+      var n = el.nextElementSibling;
+      while (n && !/^(H2|H3|HR)$/.test(n.tagName) && !n.classList.contains('footnotes')) {
+        var next = n.nextElementSibling;
+        dd.appendChild(n);
+        n = next;
+      }
+      if (!msgList || msgList.nextElementSibling !== el) {
+        msgList = document.createElement('dl');
+        msgList.className = 'message-list';
+        el.before(msgList);
+      }
+      msgList.append(dt, dd);
+      el.remove();
+    });
   }
 
   // コードブロックの頭と尻の空行を削る: 原稿のフェンス直後・直前に空行があると、<pre> がそのまま
