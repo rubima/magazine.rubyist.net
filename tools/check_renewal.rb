@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# リニューアルの退行検査。実記事を一時ビルドして、アンカー・RSS・日付・サムネイル・複数号の開巻を確かめる
+# リニューアルの退行検査。実記事を一時ビルドして、アンカー・目次のリンク・RSS・日付・サムネイル・複数号の開巻を確かめる
 #   bundle exec ruby tools/check_renewal.rb
 # 図版とアイコンの寸法・画像リンクの移動はブラウザでも確認すること
 
@@ -39,6 +39,8 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     Nokogiri::HTML(File.read(path))
   end
   link_path = ->(url, href) { URI::DEFAULT_PARSER.unescape(URI.join("https://example.test#{url}", href).path) }
+  posts_by_id = site.posts.docs.to_h { |post| [post.id, post] }
+  markdown = site.find_converter_instance(Jekyll::Converters::Markdown)
 
   site.posts.docs.each do |post|
     next unless post.data['author_note'] || post.data['author_list'].any? { |author| author['note'] }
@@ -138,15 +140,21 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     body.css('.vol-lead-label, .vol-card .card-heading').each do |heading|
       check.call(heading.name == 'h2', "#{index.url}: 目次の記事名が h2 になっていない")
     end
-    if index.url == '/articles/0060/0060-index.html'
-      summary_links = body.css('.vol-card .card-summary a[href]').map { |a| a['href'] }
-      expected_links = %w[
-        https://tatsu-zine.com/books/naruhounix
-        https://yokohamarb.doorkeeper.jp/
-        https://yokohamarb.doorkeeper.jp/events/87100
-        https://cosen.se/ruby-no-kai/
-      ]
-      check.call((expected_links - summary_links).empty?, "#{index.url}: 目次の紹介文のリンクが欠落")
+    Array(index.data['articles_in_volume']).grep(Hash).each do |entry|
+      post = posts_by_id[entry['id']]
+      next if post&.data&.fetch('tags', [])&.include?('ForeWord')
+
+      comment = Nokogiri::HTML.fragment(markdown.convert(entry['comment'].to_s))
+      expected_links = comment.css('a[href]').map { |a| a['href'] }.grep(%r{\Ahttps?://}i)
+      next if expected_links.empty?
+
+      destination = post&.url || entry['url']
+      card_link = body.css('.vol-card-link[href]').find do |link|
+        post ? link_path.call(index.url, link['href']) == URI::DEFAULT_PARSER.unescape(destination) : link['href'] == destination
+      end
+      actual_links = card_link&.ancestors('.vol-card')&.first&.css('.card-summary a[href]')&.map { |a| a['href'] } || []
+      missing_links = expected_links - actual_links
+      check.call(missing_links.empty?, "#{index.url}: #{entry['id'] || destination} の紹介文のリンクが欠落（#{missing_links.join(', ')}）")
     end
     if (afterword = body.at_css('.vol-extras .vol-card:has(.vol-card-link[href$="0065-EditorsNote.html"])'))
       intro = afterword.at_css('.card-summary')&.text.to_s
@@ -234,4 +242,4 @@ Dir.mktmpdir('rubima-kaikan-check-') do |root|
 end
 
 abort failures.join("\n") unless failures.empty?
-puts "OK: #{checks} checks（アンカー・RSS・公開日・サムネイル・複数号の開巻）"
+puts "OK: #{checks} checks（アンカー・目次のリンク・RSS・公開日・サムネイル・複数号の開巻）"

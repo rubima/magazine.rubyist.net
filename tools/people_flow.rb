@@ -77,6 +77,8 @@ def fm_line(key, values) = "#{key}: #{values.join(', ')}\n"
 
 NOTE_TITLE_RE = /\A\#{2,4}\s*(?:記事本文の)?(?:著者について|著者紹介|筆者について|筆者紹介|書いた人|書いた人たち|執筆者紹介|著者プロフィール|著者・訳者について)\s*\z/
 HEADING_RE = /\A(\#{1,6})\s/
+TRANSLATION_ROLE_RE = /\s*[(（]\s*(訳・編集|翻訳|訳|編集|編)\s*[)）]\s*\z/
+TRANSLATION_ROLES = { "翻訳" => "訳", "編" => "編集" }.freeze
 
 # 著者節を見つけて、人ごとの紹介文に割る。割れなければ nil
 def profiles_from(body, author_keys, names_of)
@@ -129,7 +131,10 @@ def profiles_from(body, author_keys, names_of)
     if b[:head].nil?
       lead = b[:lines].index { |l| !l.strip.empty? }
       t = lead && b[:lines][lead].strip
-      b = b.merge(lines: b[:lines][(lead + 1)..]) if t && t.size <= 60 && !t.match?(/[。、]/) && names_hit.(t)
+      if t && t.size <= 60 && !t.match?(/[。、]/) && names_hit.(t)
+        b = b.merge(head: t.match?(TRANSLATION_ROLE_RE) ? t : nil, lines: b[:lines][(lead + 1)..])
+        blocks[0] = b
+      end
     end
     # 頭の行が名前（「湊（[@ueferi](…)）」のように ID 添えも含む）なら紹介文に入れない。名前でなければ紹介文の一行目
     body_text = (b[:head] && !names_of[author_keys.first].any? { |n| plain.(b[:head]).include?(n) } ? "#{b[:head]}\n" : "") + b[:lines].join
@@ -143,6 +148,8 @@ def profiles_from(body, author_keys, names_of)
         kept << b
         next
       end
+      return nil if assigned.key?(k) && [heads[k], b[:head]].compact.any? { |head| head.match?(TRANSLATION_ROLE_RE) }
+
       assigned[k] = b[:lines].join.strip
       heads[k] = b[:head]
     end
@@ -164,11 +171,24 @@ def profiles_from(body, author_keys, names_of)
   end
   return nil if assigned.values.any?(&:empty?)
 
+  # 役割つきの署名は、名前の完全一致で書き手を一人に絞れるときだけ移す
+  roles = {}
+  blocks.each do |b|
+    match = b[:head]&.match(TRANSLATION_ROLE_RE)
+    next unless match
+
+    name = normalize_signature(clean(match.pre_match))
+    owners = names_of.select { |_, names| names.any? { |n| normalize_signature(clean(n)) == name } }.keys
+    return nil if name.empty? || owners.size != 1 || heads[owners.first] != b[:head]
+
+    roles[owners.first] = TRANSLATION_ROLES.fetch(match[1], match[1])
+  end
+
   # 本文から節を外す。後ろに罫線が来るなら空行を一つ残す（段落の直下の ---- は見出しになる・#108）
   keep = kept.map { |b| "#{'#' * [level + 1, 3].max} #{b[:head]}\n#{b[:lines].join.rstrip}\n\n" }
   rest = lines[0...start] + keep + lines[finish..]
   rest_body = rest.join.gsub(/\n{3,}(?=-{4,})/, "\n\n")
-  [assigned, rest_body, heads, kept.map { |b| b[:head] }]
+  [assigned, rest_body, heads, kept.map { |b| b[:head] }, roles]
 end
 
 posts = Dir[File.join(ROOT, "articles", VOL, "_posts", "*.md")].sort
@@ -193,6 +213,10 @@ def clean(raw)
   s = s.gsub(/(?<![A-Za-z0-9_])@[A-Za-z0-9_-]+/, "").gsub(/__|\*\*|[*`]/, "").sub(/\A.*?(?:和訳・編集|訳・編|編集・訳した人|翻訳|編訳|編集|訳)\s*[:：]\s*/, "")
   s = s.gsub(/[(（]\s*[)）]/, "")   # ID を外したあとに残る空の括弧（「湊（@id）」→「湊（）」）
   s.strip.sub(/(?:さん|氏)\z/, "").strip
+end
+
+def normalize_signature(name)
+  name.downcase.gsub(/[\s　]/, "")
 end
 
 # 一人ぶんの authors: の項目
@@ -317,10 +341,17 @@ posts.each do |path|
     end
     moved = profiles_from(body, keys, names_of)
     if moved
-      assigned, body, heads, kept = moved
+      assigned, body, heads, kept, roles = moved
       authors.each do |e|
         key = e["name"]
         e["profile"] = assigned[key] if assigned[key]
+        if (role = roles[key])
+          e["role"] = role
+          credits.reject! do |credit|
+            credit["role"] == "訳・編集" &&
+              (credit["name"] == key || (e["github"] && e["github"].casecmp?(credit["github"].to_s)))
+          end
+        end
         # 名乗りは記事中の署名を尊重: 著者節の小見出しに名前が書いてあればそれを使う（ID だけの頭は今の名乗りのまま）
         # 小見出し・箇条書きの頭が名前だけの短い行の時だけ。今の名乗りを縮めたり、空白の有無だけ違ったりする時は変えない
         signed = heads[key] && clean(heads[key])
@@ -333,6 +364,8 @@ posts.each do |path|
       renamed = authors.map { |e| e["name"] } - keys
       report << "  #{rel}: 著者節の署名で名乗りを変えた → #{renamed.join(', ')}" if renamed.any?
       report << "  #{rel}: 書き手でない塊を本文に残した → #{kept.join(', ')}" if kept.any?
+    elsif body.each_line.any? { |line| line.match?(HEADING_RE) && line.match?(TRANSLATION_ROLE_RE) }
+      report << "  ⚠ #{rel}: 訳・編集の役割を移せなかった。本文の署名を確認"
     end
   end
 

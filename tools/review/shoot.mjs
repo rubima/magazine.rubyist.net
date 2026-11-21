@@ -14,6 +14,7 @@
 //   - 横にはみ出す（ページ幅より広い要素。どの要素かも書く）
 //   - 読めない画像（顔・サムネイル・本文の写真）
 //   - 書いた人のいる記事なのに、文末の枠や柱の「書いた人」が出ていない
+//   - 本文目次の撤去で、元の目次や直前の見出しへのアンカーを失っている
 //   - 顔の数が authors: の GitHub の人数より少ない
 //   - 号のページ: 目次のカードの題が空・紹介文がはみ出す
 
@@ -69,8 +70,8 @@ async function settle(page) {
 }
 
 // 画面の検査（ページの中で測る）
-async function inspect(page, kind, label) {
-  return page.evaluate(({ kind, label }) => {
+async function inspect(page, kind, label, sourceHtml) {
+  return page.evaluate(({ kind, label, sourceHtml }) => {
     const out = [];
     const W = document.documentElement.clientWidth;
     const desc = (el) => {
@@ -108,6 +109,22 @@ async function inspect(page, kind, label) {
     }
     if (broken.length > 5) out.push({ level: "warn", msg: `${label}: 読めない画像がほかに ${broken.length - 5} 枚` });
     if (kind === "article") {
+      const source = new DOMParser().parseFromString(sourceHtml, "text/html");
+      for (const toc of source.querySelectorAll("#post-body ul, #post-body ol#markdown-toc")) {
+        const generated = toc.id === "markdown-toc";
+        const stub = toc.children.length === 1 && /^table of contents?$/i.test(toc.textContent.trim());
+        if (!generated && !stub) continue;
+
+        const heading = toc.previousElementSibling;
+        const hasTocHeading = heading && /^H[1-6]$/.test(heading.tagName) &&
+          /^(この(ページ|記事)の)?目次$/.test(heading.textContent.trim());
+        const expected = [toc.id, hasTocHeading && heading.id].filter(Boolean);
+        for (const id of expected) {
+          if (!document.getElementById(id)?.getClientRects().length) {
+            out.push({ level: "error", msg: `${label}: 旧目次のアンカー #${id} に飛べない` });
+          }
+        }
+      }
       if (!document.querySelector(".article-end .author-entry")) out.push({ level: "error", msg: `${label}: 文末の「書いた人」の枠が無い` });
       // 柱の「書いた人」は狭い画面用（.mobile-rail）と広い画面用の二つある。どちらかが見えていればよい
       const railShown = [...document.querySelectorAll(".rail-author")].some((el) => el.offsetHeight > 0);
@@ -122,7 +139,7 @@ async function inspect(page, kind, label) {
       }
     }
     return out;
-  }, { kind, label });
+  }, { kind, label, sourceHtml });
 }
 
 const results = [];
@@ -145,7 +162,8 @@ for (const p of pages) {
       continue;
     }
     await settle(page);
-    for (const w of await inspect(page, p.kind, mode === "desk" ? "1440px" : "390px")) warnings.push({ from: "画面", ...w });
+    const sourceHtml = p.kind === "article" ? await res.text() : "";
+    for (const w of await inspect(page, p.kind, mode === "desk" ? "1440px" : "390px", sourceHtml)) warnings.push({ from: "画面", ...w });
     if (checkOnly) { await page.close(); continue; }
     const file = `${id}-${mode}.jpg`;
     if (p.kind === "volume") {
