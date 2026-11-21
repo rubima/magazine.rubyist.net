@@ -4,6 +4,13 @@ title: Rubyist インタビュー特別編 小崎資広さん 前編
 short_title: Rubyist インタビュー特別編 小崎資広さん 前編
 created_on: 2014-04-05
 tags: 0046 SpecialInterviewKosaki
+authors:
+  - name: 卜部
+    github: shyouhei
+    role: 聞き手
+guests:
+  - name: 小崎資広
+    github: kosaki
 ---
 {% include base.html %}
 
