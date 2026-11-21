@@ -49,6 +49,8 @@
 #   号 index: hero_image（/images/ からの相対パス）, hero_caption（その写真の添え書き）, special_title（特集号の背表紙の題）
 #   記事:     thumbnail_text（画像なしタイルの短語）, pickup（true で号内の先頭へ。トップの最新号の一覧に効く。写真の順には効かない）
 
+require "cgi"
+
 module Rubima
   class HomeData < Jekyll::Generator
     safe true
@@ -326,6 +328,7 @@ module Rubima
     # articles_in_volume の無い号（WIP 号）は同じディレクトリの記事を新しい順に。
     # 本文に目次を書いている号（0064 号まで）は articles_in_volume に移すまで空（本文の目次がそのまま出る）
     DIFFICULTY_NOTE_RE = /[（(]\s*難易度\s*[：:].*?[)）]/m
+    TOC_COMMENT_LINK_RE = %r{\[([^\]]+)\]\((https?://[^\s()]+)\)}i
 
     def toc_of(idx, by_dir)
       dir = idx.relative_path[VOLUME_DIR_RE, 1]
@@ -355,10 +358,12 @@ module Rubima
     end
 
     def curated_entry(x)
-      summary = x["comment"].to_s.gsub(DIFFICULTY_NOTE_RE, "").gsub(/\[([^\]]*)\]\([^)]*\)/, '\1').strip
-      summary = nil if summary.empty?
+      comment = x["comment"].to_s.gsub(DIFFICULTY_NOTE_RE, "").strip
+      summary_html = unless comment.empty?
+        CGI.escapeHTML(comment).gsub(TOC_COMMENT_LINK_RE) { %(<a href="#{Regexp.last_match(2)}">#{Regexp.last_match(1)}</a>) }
+      end
       authors = x["authors"].to_s.strip
-      common = { "summary" => summary, "authors_text" => (authors.empty? ? nil : authors), "no_authors" => x["authors"] == "" }
+      common = { "summary_html" => summary_html, "authors_text" => (authors.empty? ? nil : authors), "no_authors" => x["authors"] == "" }
       if x["id"]
         post = @by_id[x["id"].to_s]
         return { "kind" => "missing", "id" => x["id"].to_s } unless post

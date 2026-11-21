@@ -49,6 +49,17 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  function removeTocElement(el) {
+    if (!el.id) {
+      el.remove();
+      return;
+    }
+    var anchor = document.createElement('span');
+    anchor.id = el.id;
+    anchor.className = 'toc-anchor';
+    el.replaceWith(anchor);
+  }
+
   // md 自前の目次の残骸を片付ける: 「- Table of content\n  {:toc}」は {:toc} が字下げされていて
   // kramdown に効かず、箇条書きの一行として出てしまう（約 200 記事）。目次はサイドに作るので、
   // その一行と直前の「目次」見出しを本文から外す（md は無改造のまま）
@@ -56,8 +67,8 @@ document.addEventListener('DOMContentLoaded', function () {
     Array.prototype.forEach.call(body.querySelectorAll('ul'), function (ul) {
       if (ul.children.length !== 1 || !/^table of contents?$/i.test(ul.textContent.trim())) return;
       var prev = ul.previousElementSibling;
-      if (prev && /^H[2-4]$/.test(prev.tagName) && prev.textContent.trim() === '目次') prev.remove();
-      ul.remove();
+      if (prev && /^H[2-4]$/.test(prev.tagName) && prev.textContent.trim() === '目次') removeTocElement(prev);
+      removeTocElement(ul);
     });
   }
 
@@ -70,8 +81,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (mdToc) {
       deepToc = true;
       var mdTocHead = mdToc.previousElementSibling;
-      if (mdTocHead && /^H[1-6]$/.test(mdTocHead.tagName) && /^(この(ページ|記事)の)?目次$/.test(mdTocHead.textContent.trim())) mdTocHead.remove();
-      mdToc.remove();
+      if (mdTocHead && /^H[1-6]$/.test(mdTocHead.tagName) && /^(この(ページ|記事)の)?目次$/.test(mdTocHead.textContent.trim())) removeTocElement(mdTocHead);
+      removeTocElement(mdToc);
     }
   }
 

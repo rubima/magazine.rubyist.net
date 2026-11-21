@@ -72,18 +72,19 @@ articles_in_volume:
 {%- if toc_rows.size > 0 -%}
 <div class="vol-cards vol-cards-4 vol-extras">
 {%- for e in toc_rows -%}
+<div class="card vol-card vol-card-text">
 {%- if e.external -%}
-<a class="card vol-card vol-card-text" href="{{ e.url }}" target="_blank" rel="noopener"><h2 class="card-heading">{{ e.title }}<span class="vol-extra-out" aria-label="（外部サイト）">↗</span></h2>
+<h2 class="card-heading"><a class="vol-card-link" href="{{ e.url }}" target="_blank" rel="noopener">{{ e.title }}<span class="vol-extra-out" aria-label="（外部サイト）">↗</span></a></h2>
 {%- else -%}
-<a class="card vol-card vol-card-text" href="{{ base }}{{ e.post.url }}"><h2 class="card-heading">{% if e.kind == "afterword" %}編集後記{% else %}{{ e.title }}{% endif %}</h2>
+<h2 class="card-heading"><a class="vol-card-link" href="{{ base }}{{ e.post.url }}">{% if e.kind == "afterword" %}編集後記{% else %}{{ e.title }}{% endif %}</a></h2>
 {%- endif -%}
-{%- assign extra_summary = e.summary -%}
 {%- assign extra_excerpt = false -%}
-{%- if e.kind == "afterword" -%}
-{%- assign extra_summary = e.summary | default: e.post.summary -%}
-{%- if e.summary == nil and e.post.summary_source == "lead" -%}{%- assign extra_excerpt = true -%}{%- endif -%}
+{%- assign extra_summary = e.summary_html -%}
+{%- if e.kind == "afterword" and extra_summary == nil -%}
+{%- if e.post.summary -%}{%- assign extra_summary = e.post.summary | escape -%}{%- endif -%}
+{%- if e.post.summary_source == "lead" -%}{%- assign extra_excerpt = true -%}{%- endif -%}
 {%- endif -%}
-{%- if extra_summary -%}<p class="card-summary">{{ extra_summary | escape }}{%- if extra_excerpt -%}{%- assign ending = extra_summary | slice: -1, 1 -%}{%- unless ending == "…" -%}…{%- endunless -%}{%- endif -%}</p>{%- endif -%}
+{%- if extra_summary -%}<p class="card-summary">{{ extra_summary }}{%- if extra_excerpt -%}{%- assign ending = extra_summary | slice: -1, 1 -%}{%- unless ending == "…" -%}…{%- endunless -%}{%- endif -%}</p>{%- endif -%}
 {%- comment -%} 書いた人: 編集後記は記事の著者（るびま編集部）を必ず。ほかは目次原稿の authors の字 → "" なら出さない → 記事の著者 {%- endcomment -%}
 {%- assign row_authors = e.post.author_list -%}
 {%- if e.kind != "afterword" and e.authors_text -%}<p class="tile-authors">{%- if row_authors.size > 0 -%}<span class="chip-stack">{%- for a in row_authors limit:2 -%}{% include author_face.html a=a %}{%- endfor -%}</span>{%- endif -%}<span class="chip-name">{{ e.authors_text }}</span></p>
@@ -91,7 +92,7 @@ articles_in_volume:
 {%- elsif row_authors.size > 0 -%}{%- include tile_authors.html authors=row_authors -%}
 {%- endif -%}
 {%- if forloop.last -%}<span class="vol-extra-end-rule" aria-hidden="true"></span>{%- endif -%}
-</a>
+</div>
 {%- endfor -%}
 </div>
 {%- endif -%}
