@@ -67,7 +67,7 @@
 
         {%- comment -%} 狭い画面だけ: 著者（開いたまま）・目次（畳む）・共有（画面下に浮かぶ） {%- endcomment %}
         <div class="mobile-rail article-chrome">
-          {%- if page.author_list.size > 0 %}
+          {%- if page.author_list.size > 0 or page.credit_list.size > 0 %}
           <div class="mr-box">{% include article/rail_author.html %}</div>
           {%- endif %}
           <details class="mr-box mr-toc" id="toc-box" hidden>
@@ -82,7 +82,7 @@
             {%- comment -%} 柱が貼り付いたら（＝記事の頭が画面から去ったら）一番上に題を出す。押すとページの先頭へ（Issue #93・js/renewal.js） {%- endcomment %}
             {%- comment -%} 巻頭言は <title> と同じ「0055 号 巻頭言：題」（題は _plugins/home_data.rb の headline。無い号は「NNNN 号 巻頭言」のまま。2026-11-20 taea 判） {%- endcomment %}
             <div class="rail-title"><a href="#" tabindex="-1">{{ page.title }}{% if page.headline %}：{{ page.headline | escape }}{% endif %}{% include icon_chevron.html dir="up" %}</a></div>
-            {%- if page.author_list.size > 0 %}
+            {%- if page.author_list.size > 0 or page.credit_list.size > 0 %}
             {% include article/rail_author.html %}
             {%- endif %}
             <nav class="rail-toc" id="side-toc" hidden><h4>目次</h4></nav>
