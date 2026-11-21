@@ -4,6 +4,32 @@ title: RegionalRubyKaigi レポート (55) 松江 Ruby 会議 07
 short_title: RegionalRubyKaigi レポート (55) 松江 Ruby 会議 07
 created_on: 2015-12-06
 tags: 0052 MatsueRubyKaigi07Report regionalRubyKaigi
+authors:
+  - name: 佐田 明弘
+    github: sada
+    profile: |
+      Matsue.rb にひっそりといるプログラマ。
+  - name: 西田 雄也
+    github: nishidayuya
+    profile: |
+      プログラマ。
+      Redmine は職場ではもちろん、結婚式のタスク管理以降、家族でも使っている。
+      2014-12 に [redmine_text_format_converter](https://github.com/nishidayuya/redmine_text_format_converter) というプラグインを開発し、Redmine の書式を Textile から Markdown に変換して管理下の全てのプロジェクトを Markdown へ移行させました。
+  - name: 橋本 将
+    github: sho-h
+    profile: |
+      Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます。[松江 Ruby 会議 05](http://magazine.rubyist.net/?0050-MatsueRubyKaigi05) からまさか 3 号連続での掲載になるとは思わなかった... (要は貯めてた訳ですが、やっと全部終わってほっとしています)。
+  - name: 本多 展幸
+    github: nobyuki
+    profile: |
+      プログラミング教育おじさん。
+  - name: 井上 裕之
+    profile: |
+      Ruby といろんなものをまぜるが好き。
+  - name: 木村 友哉
+    github: tomo-k
+    profile: |
+      Apple 信者な Rubyist。
 ---
 {% include base.html %}
 
@@ -405,33 +431,4 @@ paiza (プログラマー向け転職サービス) で、気軽にコーディ�
 [フェンリル株式会社](http://www.fenrir-inc.com/)
 [株式会社モンスターラボ](http://monstar-lab.com/)
 [株式会社 ティーエム 21](http://www.tm-21.co.jp/)
-
-## 著者について
-
-### 西田 雄也 ([@nishidayuya](https://twitter.com/nishidayuya))
-
-プログラマ。
-Redmine は職場ではもちろん、結婚式のタスク管理以降、家族でも使っている。
-2014-12 に [redmine_text_format_converter](https://github.com/nishidayuya/redmine_text_format_converter) というプラグインを開発し、Redmine の書式を Textile から Markdown に変換して管理下の全てのプロジェクトを Markdown へ移行させました。
-
-### 佐田 明弘 ([@sada4](https://twitter.com/sada4))
-
-Matsue.rb にひっそりといるプログラマ。
-
-### 井上 裕之 ([@ino_h](https://twitter.com/ino_h))
-
-Ruby といろんなものをまぜるが好き。
-
-### 本多 展幸 ([@nobyuki](https://twitter.com/nobyuki))
-
-プログラミング教育おじさん。
-
-### 木村 友哉 ([@tomo-k](https://github.com/tomo-k))
-
-Apple 信者な Rubyist。
-
-### 橋本 将 ([@sho_hashimoto](https://twitter.com/sho_hashimoto))
-
-Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます。[松江 Ruby 会議 05](http://magazine.rubyist.net/?0050-MatsueRubyKaigi05) からまさか 3 号連続での掲載になるとは思わなかった... (要は貯めてた訳ですが、やっと全部終わってほっとしています)。
-
 
