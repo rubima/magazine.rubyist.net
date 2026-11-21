@@ -132,7 +132,7 @@ Title: [Improvement of REXML and speed up using StringScanner](https://rubykaigi
 
 Pure Ruby でもパース処理がここまで速くなるよ！というのをお話しできればと考えています。
 
-### <img width="40px" height="40px" alt="Dmitry Pogrebnoy icon" src="https://media.licdn.com/dms/image/v2/D5603AQENhFZZdpbrIA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1718241617900?e=1747267200&v=beta&t=lF96tF3k77eB9GnZBz-KDbguSUWIvsHuPrgi7O2izf8"/> Dmitry Pogrebnoy ( It will be my first time speaking at RubyKaigi 2025 )
+### <img width="40px" height="40px" alt="Dmitry Pogrebnoy icon" src="https://avatars.githubusercontent.com/u/39134692"/> Dmitry Pogrebnoy ( It will be my first time speaking at RubyKaigi 2025 )
 
 Title: [Demystifying Ruby Debuggers: A Deep Dive into Internals](https://rubykaigi.org/2025/presentations/DmitryPogrebnoy.html)
 
@@ -251,7 +251,7 @@ Title: [Analyzing Ruby Code in IRB](https://rubykaigi.org/2025/presentations/tom
 IRB が入力された Ruby のコードをどう解析しているかをおさらいしつつ、今後どう変えていくべきか話します。
 どの手法がどんなコードに弱いのか、なども交えて紹介するので、ちょっと変わったコードが好きな人は是非楽しみに。
 
-### <img width="40px" height="40px" alt="Yuhei Okazaki icon" src="https://www.portfolio.y-uuu.net/_next/image?url=%2Fimages%2Fprofile.png&w=1920&q=75"/> Yuhei Okazaki ( 1 回目です。 )
+### <img width="40px" height="40px" alt="Yuhei Okazaki icon" src="https://avatars.githubusercontent.com/u/8074640"/> Yuhei Okazaki ( 1 回目です。 )
 
 Title: [Porting PicoRuby to Another Microcontroller: ESP32](https://rubykaigi.org/2025/presentations/Y_uuu.html)
 
