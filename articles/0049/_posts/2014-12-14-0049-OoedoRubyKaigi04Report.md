@@ -4,6 +4,11 @@ title: RegionalRubyKaigi レポート (45) 大江戸 Ruby 会議 04
 short_title: RegionalRubyKaigi レポート (45) 大江戸 Ruby 会議 04
 created_on: 2014-12-14
 tags: 0049 OoedoRubyKaigi04Report regionalRubyKaigi
+authors:
+  - name: ヨシオリ
+    github: yoshiori
+    profile: |
+      Asakusa.rb の中では結構古参だけど、幽霊部員。すいません＞＜
 ---
 {% include base.html %}
 
@@ -275,11 +280,4 @@ TechCrunch Japan の編集長であり、今では TOEIC 990点満点の男、 @
 @igaiga さん 撮影 [https://www.flickr.com/photos/igaiga/sets/72157644163563563/](https://www.flickr.com/photos/igaiga/sets/72157644163563563/)
 
 @hsbt さん 撮影 [https://www.flickr.com/photos/hsbt/sets/72157644118433822/](https://www.flickr.com/photos/hsbt/sets/72157644118433822/)
-
-## 著者について
-
-### ヨシオリ ([@yoshiori](https://twitter.com/yoshiori/))
-
-Asakusa.rb の中では結構古参だけど、幽霊部員。すいません＞＜
-
 

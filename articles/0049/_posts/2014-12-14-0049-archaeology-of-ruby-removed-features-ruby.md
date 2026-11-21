@@ -4,6 +4,9 @@ title: Ruby 考古学 消された機能編
 short_title: Ruby 考古学 消された機能編
 created_on: 2014-12-14
 tags: 0049 archaeology
+authors:
+  - name: 西山 和広
+    github: znz
 ---
 {% include base.html %}
 
