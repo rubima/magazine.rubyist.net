@@ -4,6 +4,15 @@ title: RegionalRubyKaigi レポート (49) 神奈川 Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (49) 神奈川 Ruby 会議 01
 created_on: 2015-05-10
 tags: 0050 KanagawaRubyKaigi01Report regionalRubyKaigi
+authors:
+  - name: miyohide
+    github: miyohide
+    profile: |
+      とある SIer にて働く Rubyist 。趣味はマラソン。トークセッションでは喋るたびに笑いを起こす。
+  - name: snowcrush
+    github: minoritea
+    profile: |
+      Web 系企業で生存戦略に悩む Rubyist 。最近はボードゲームにハマっている。
 ---
 {% include base.html %}
 
@@ -121,15 +130,4 @@ yokohama.rb は「横浜周辺の Ruby 技術者が集まって Ruby に関し�
 ## まとめ
 
 神奈川 Ruby 会議 01 では、ペアプロにより参加者同士が打ち解けたあと、 Ruby との接し方について各登壇者が自らの思いをそれぞれ発表されてました。なお、ほとんどのセッションでは動画撮影が行われていますので、ぜひともそちらも合わせて見ていただければと思います。
-
-## 著者について
-
-### みよひで ( [@miyohide](https://twitter.com/miyohide) )
-
-とある SIer にて働く Rubyist 。趣味はマラソン。トークセッションでは喋るたびに笑いを起こす。
-
-### とくだ ( [@snowcrush](https://twitter.com/snowcrush) )
-
-Web 系企業で生存戦略に悩む Rubyist 。最近はボードゲームにハマっている。
-
 

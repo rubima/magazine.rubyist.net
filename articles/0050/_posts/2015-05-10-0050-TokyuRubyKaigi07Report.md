@@ -4,6 +4,28 @@ title: RegionalRubyKaigi レポート (47) TokyuRuby 会議 07
 short_title: RegionalRubyKaigi レポート (47) TokyuRuby 会議 07
 created_on: 2015-05-10
 tags: 0050 TokyuRubyKaigi07Report regionalRubyKaigi
+authors:
+  - name: 三浦 美咲樹
+    github: yukaina
+    profile: |
+      ![yukaina.png]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/yukaina.png)TokyuRuby 会議 07 抽選 &amp; 受付係。<br />
+      普段は Ruby on Rails でストックフォトサイトの開発しています。
+      <br />
+  - name: 影山 勝彦
+    github: kishima
+    profile: |
+      ![kishima3.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/kishima3.jpg)TokyuRuby 会議 07 るびまレポート&amp;会計係。
+      <br />
+      組み込み技術系サラリーマン。Ruby や Android 関係に興味あり。最近は欧州辺りで仕事していることが多いです。
+      <br />
+  - name: 櫻井 達生
+    github: tatsuosakurai
+    profile: |
+      ![tatsuoSakurai.png]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/tatsuoSakurai.png)TokyuRuby 会議 07 実行委員長。<br />
+      岩手県生まれ東京育ち系 Rubyist。チーム関係に興味あり。趣味は映画鑑賞と徒歩とボルダリング。
+      <br />
+      tokyu.rb, #tkbb, #tkbjs, #crara4, デザインビギナーズ, 株式会社万葉 所属。
+      <br />
 ---
 {% include base.html %}
 
@@ -87,7 +109,6 @@ TokyuRuby 会議に初めて参加される方は驚かれるのですが、お�
 | 11| Yusuke Ando| Ruby ウルトラクイズ 2014 春|
 | 12| 高橋一生| wercker 使ってありがとうと言われるまで (仮)|
 
-
 ----
 : ![tdakak01.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/tdakak01.jpg)
 
@@ -121,7 +142,6 @@ Ruby や GitHub といった技術的な内容も多く、記憶が飛んでし�
 | 9| willnet| 流しの Ruby エンジニアになろう！|
 | 10| こしば としあき| 「やったこと無いからできません。わかりません。見積もれません。計画できません。」|
 | 11| takkanm| Culture|
-
 
 ----
 : ![hg01.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/hg01.jpg)
@@ -224,28 +244,4 @@ tdakak さんが初参加にして突然の LT 王に選ばれるという劇的
 [https://www.flickr.com/photos/koichiroo/sets/72157643894260863](https://www.flickr.com/photos/koichiroo/sets/72157643894260863)<br />
 他にもたくさんの TokyuRuby 会議 07 の写真が掲載されています。よろしかったらご覧下さい。<br />
 ※公開に問題があるようでしたらご連絡下さい。
-
-## 著者について
-
-### 三浦 美咲樹 (@yukaina)
-
-![yukaina.png]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/yukaina.png)TokyuRuby 会議 07 抽選 &amp; 受付係。<br />
-普段は Ruby on Rails でストックフォトサイトの開発しています。
-<br />
-
-### 影山 勝彦 (@kishima)
-
-![kishima3.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/kishima3.jpg)TokyuRuby 会議 07 るびまレポート&amp;会計係。
-<br />
-組み込み技術系サラリーマン。Ruby や Android 関係に興味あり。最近は欧州辺りで仕事していることが多いです。
-<br />
-
-### 櫻井 達生 (@tatsuoSakurai)
-
-![tatsuoSakurai.png]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/tatsuoSakurai.png)TokyuRuby 会議 07 実行委員長。<br />
-岩手県生まれ東京育ち系 Rubyist。チーム関係に興味あり。趣味は映画鑑賞と徒歩とボルダリング。
-<br />
-tokyu.rb, #tkbb, #tkbjs, #crara4, デザインビギナーズ, 株式会社万葉 所属。
-<br />
-
 

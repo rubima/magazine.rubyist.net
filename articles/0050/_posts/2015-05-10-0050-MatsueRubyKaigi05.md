@@ -4,6 +4,34 @@ title: RegionalRubyKaigi レポート (46) 松江 Ruby 会議 05
 short_title: RegionalRubyKaigi レポート (46) 松江 Ruby 会議 05
 created_on: 2015-05-10
 tags: 0050 MatsueRubyKaigi05 regionalRubyKaigi
+authors:
+  - name: 橋本 将
+    github: sho-h
+    profile: |
+      Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます
+  - name: 本多 展幸
+    github: nobyuki
+    profile: |
+      プログラミング教育おじさん
+  - name: 吉岡 隆行
+    github: yoshiokaCB
+    profile: |
+      松江 Ruby 会議 05 実行委員長（中年）
+  - name: 野坂 秀和
+    github: hnozaka
+    profile: |
+      Ruby とサッカーをこよなく愛する中年プログラマー
+  - name: 倉橋 徹
+    github: ToruKurahashi
+    profile: |
+      ルービー大好き！
+  - name: 石原 佑季子
+    profile: |
+      松江 Ruby 会議 05 で初めてスタッフをしました
+  - name: 内部 高志
+    github: Takashi-U
+    profile: |
+      Matsue.rb の非公式ゆるキャラ
 ---
 {% include base.html %}
 
@@ -127,35 +155,4 @@ Ruby.Jr は来年度も開催される予定とのことです。Smalruby は 20
 ### 懇親会 ( 20:00〜22:30 )
 
 懇親会には講演者・参加者・スタッフ、総勢 24 名にご参加いただきました。ライブコーディングイベントの懇親会らしく、コードに関する話もあり、次回のイベントについての話、飲み会らしい他愛もない話などで大いに盛り上がりました。
-
-## 著者について
-
-### 吉岡 隆行 ([@yoshiokaCB](https://github.com/yoshiokaCB))
-
-松江 Ruby 会議 05 実行委員長（中年）
-
-### 倉橋 徹 ([@torukurahashi](https://twitter.com/torukurahashi))
-
-ルービー大好き！
-
-### 野坂 秀和 ([@hnozaka](https://twitter.com/hnozaka))
-
-Ruby とサッカーをこよなく愛する中年プログラマー
-
-### 内部 高志 ([@Takashi_U](https://twitter.com/Takashi_U))
-
-Matsue.rb の非公式ゆるキャラ
-
-### 本多 展幸 ([@nobyuki](https://twitter.com/nobyuki))
-
-プログラミング教育おじさん
-
-### 石原 佑季子 ([@IshiharaYukiko](https://twitter.com/IshiharaYukiko))
-
-松江 Ruby 会議 05 で初めてスタッフをしました
-
-### 橋本 将 ([@sho_hashimoto](https://twitter.com/sho_hashimoto))
-
-Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます
-
 
