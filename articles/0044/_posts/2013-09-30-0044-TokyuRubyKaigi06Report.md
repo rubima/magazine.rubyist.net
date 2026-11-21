@@ -7,7 +7,6 @@ tags: 0044 TokyuRubyKaigi06Report regionalRubyKaigi
 authors:
   - name: 三浦 美咲樹
     github: yukaina
-    x: yukaina
     profile: |
       ![yukaina.png]({{base}}{{site.baseurl}}/images/0044-TokyuRubyKaigi06Report/yukaina.png)TokyuRuby会議01から、受付担当。<br />
       普段はRuby on Railsでストックフォトサイトの開発しています。

@@ -1,13 +1,17 @@
 ---
-
 layout: post
 title: 書籍紹介『シンプリシティ―持続可能かつ人間的で効果的なソフトウェア開発』
 short_title: 書籍紹介『シンプリシティ―持続可能かつ人間的で効果的なソフトウェア開発』
 tags: "0066"
-post_author: snoozer05
 created_on: 2026-05-29
+authors:
+  - name: しまだ
+    github: snoozer05
+    profile: |
+      @snoozer05。Rubyist。株式会社えにしテック代表取締役。一般社団法人日本 Ruby の会理事。
+      詳しくは https://snoozer05.org。
+      これまでに携わった Ruby 関連の書籍は『Ruby on Rails パフォーマンスアポクリファ』『Ruby のしくみ』『なるほど Unix プロセス』『Ruby 逆引きレシピ』。[ピッケル本 5 版](https://www.snoozer05.org/pickaxe) の翻訳はもう一息...(角谷さんが共訳者に加わってくれました...!)
 ---
-
 {% include base.html %}
 
 ## 書籍紹介『シンプリシティ―持続可能かつ人間的で効果的なソフトウェア開発』
@@ -168,10 +172,3 @@ Rubyist Magazine 読者の皆さまからのご応募をお待ちしておりま
 
 応募締切 (とその後の抽選) から発送まで待てない方は是非、[オライリー・ジャパンさまのページ](https://www.oreilly.co.jp/books/9784814401710/) にあるリンク先から紙もしくは電子書籍で本書をご購入ください (**Kindle 版の販売予定はありません**)。
 
-## 著者について
-
-### しまだ
-
-@snoozer05。Rubyist。株式会社えにしテック代表取締役。一般社団法人日本 Ruby の会理事。
-詳しくは https://snoozer05.org。
-これまでに携わった Ruby 関連の書籍は『Ruby on Rails パフォーマンスアポクリファ』『Ruby のしくみ』『なるほど Unix プロセス』『Ruby 逆引きレシピ』。[ピッケル本 5 版](https://www.snoozer05.org/pickaxe) の翻訳はもう一息...(角谷さんが共訳者に加わってくれました...!)

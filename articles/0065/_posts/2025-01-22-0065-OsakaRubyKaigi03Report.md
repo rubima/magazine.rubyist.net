@@ -2,9 +2,13 @@
 layout: post
 title: RegionalRubyKaigi レポート (88) 大阪 Ruby 会議 03
 short_title: RegionalRubyKaigi レポート (88) 大阪 Ruby 会議 03
-post_author: ydah
 tags: "0065 OsakaRubyKaigi03Report regionalRubyKaigi"
 created_on: 2025-02-15
+authors:
+  - name: ydah
+    github: ydah
+    profile: |
+      大阪市在住、新米 Ruby コミッタ。最近は怪談を聞きながらプログラミングするのが好き。
 ---
 {% include base.html %}
 
@@ -319,12 +323,7 @@ has_many の dependent は正しく使い分けよう、create と create! の�
 
 [株式会社アジャイルウェア](https://agileware.jp/) [株式会社インゲージ](https://ingage.co.jp/) [株式会社エイチーム](https://www.a-tm.co.jp/) [株式会社ナレッジラボ](https://knowledgelabo.com/) [BouqueTec 株式会社](https://www.instagram.com/bouquetec_com/) [ポノス株式会社](https://www.ponos.jp/) [リバティ・フィッシュ株式会社](https://www.libertyfish.co.jp/) [株式会社 Ruby 開発](https://www.ruby-dev.jp/)
 
-## 著者について
-
-### 高田 雄大 ([@ydah](https://twitter.com/ydah_))
-
-大阪市在住、新米 Ruby コミッタ。最近は怪談を聞きながらプログラミングするのが好き。
-
 ### Special Thanx
 
 本記事の執筆にあたり、フォトグラファーとして大阪 Ruby 会議 03 の運営に参加いただいた [@shutooike](https://twitter.com/shutooike) さんに写真を提供いただきました。ありがとうございました。
+

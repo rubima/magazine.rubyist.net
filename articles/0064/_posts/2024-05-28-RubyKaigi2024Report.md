@@ -3,10 +3,11 @@ layout: post
 title: RubyKaigi 2024 フォトレポート
 short_title: Rubykaigi 2024 report
 tags: "0064"
-post_author: neko314
 created_on: 2024-08-01
+authors:
+  - name: neko314
+    github: neko314
 ---
-
 {% include base.html %}
 
 ## はじめに

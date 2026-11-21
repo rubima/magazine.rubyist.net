@@ -4,6 +4,14 @@ title: RegionalRubyKaigi レポート (60) 川崎 Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (60) 川崎 Ruby 会議 01
 created_on: 2017-03-26
 tags: 0055 KawasakiRubyKaigi01Report regionalRubyKaigi
+authors:
+  - name: snowcrush
+    github: minoritea
+    profile: |
+      プログラマ。Ruby 好きですがお仕事では Go 言語も書いていたり。
+  - name: 近藤
+    profile: |
+      趣味で Ruby を書いています。kawasaki.rb には 2014 年から参加。
 ---
 {% include base.html %}
 
@@ -278,11 +286,4 @@ kawasaki.rb の日頃の活動をご覧いただくという「kwsk バザー」
 
 川崎 Ruby 会議 01 のスポンサーとして素敵な T シャツを提供いただいた[株式会社 spice life](http://spicelife.jp/) 様、
 そして川崎 Ruby 会議 01 の成功に向けてご助力いただいた皆様に、実行委員一同感謝いたします。
-
-## 著者について
-
-* 徳田農 (@snowcrush) -- プログラマ。Ruby 好きですがお仕事では Go 言語も書いていたり。
-* 近藤悠太郎 -- 趣味で Ruby を書いています。kawasaki.rb には 2014 年から参加。
-
-
 

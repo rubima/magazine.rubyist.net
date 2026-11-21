@@ -3,8 +3,13 @@ layout: post
 title: RegionalRubyKaigi レポート (74) TokyuRuby会議13 レポート
 short_title: RegionalRubyKaigi レポート (74) TokyuRuby会議13 レポート
 tags: 0060 tqrk regionalRubyKaigi
-post_author: igaiga
 created_on: 2019-08-18
+authors:
+  - name: igaiga
+    github: igaiga
+    profile: |
+      TokyuRuby会議13 レポート係。
+      フリーランスのRailsエンジニア。著書に [Railsの教科書](https://tatsu-zine.com/books/rails-textbook) 、[ゼロからわかるRuby超入門](https://www.amazon.co.jp/dp/4297101238) 、 [RubyとRailsの学習ガイド](https://igaigarb.booth.pm/items/1312664) があります。
 ---
 {% include base.html %}
 
@@ -108,8 +113,3 @@ TokyuRuby 会議 12 では @koichiroo 、
 お酒持ち込みのハッカソンも開催予定。 東急沿線でなくとも乗り入れ線沿線や、職場が沿線だったりする方も、全く関係が無い方も誰でも参加可能です。
 お気軽に [Facebook](https://www.facebook.com/groups/928069233888488/) グループよりお越しください。
 
-## 著者について
-
-五十嵐 邦明 (@igaiga555)
-TokyuRuby会議13 レポート係。
-フリーランスのRailsエンジニア。著書に [Railsの教科書](https://tatsu-zine.com/books/rails-textbook) 、[ゼロからわかるRuby超入門](https://www.amazon.co.jp/dp/4297101238) 、 [RubyとRailsの学習ガイド](https://igaigarb.booth.pm/items/1312664) があります。

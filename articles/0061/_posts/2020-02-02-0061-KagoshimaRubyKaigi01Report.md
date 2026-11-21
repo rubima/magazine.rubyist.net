@@ -3,8 +3,12 @@ layout: post
 title: RegionalRubyKaigi レポート (79) 鹿児島Ruby会議01
 short_title: 鹿児島Ruby会議01レポート
 tags: 0061 regionalRubyKaigi
-post_author: kurotaky
 created_on: 2020-02-02
+authors:
+  - name: kurotaky
+    github: kurotaky
+    profile: |
+      GMOペパボ株式会社SUZURI事業部エンジニアリングリード、最近はethereum.rbのメンテナをしている。
 ---
 {% include base.html %}
 
@@ -235,7 +239,3 @@ emorimaさんの発表で紹介されていた[#RubyFriends](http://rubyfriends.
 
 2020年の6月頃に[Rails Girls Kagoshima 1stも開催予定](https://twitter.com/railsgirls_kago/status/1219125183207723008)となり、ますます盛り上がりをみせてきた鹿児島のRubyコミュニティ、これからも盛り上がっていくことを楽しみにしています！
 
-## 著者について
-
-[@kurotaky](https://twitter.com/kurotaky)
-GMOペパボ株式会社SUZURI事業部エンジニアリングリード、最近はethereum.rbのメンテナをしている。

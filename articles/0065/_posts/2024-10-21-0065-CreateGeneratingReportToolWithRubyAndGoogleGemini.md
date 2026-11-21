@@ -3,8 +3,12 @@ layout: post
 title: 日報が面倒なので、RubyとGoogle Geminiを使って生成するツールを作成しました
 short_title: Generating Report Tool With Ruby and Gemini
 tags: "0065"
-post_author: BlazingRockStorm
 created_on: 2025-02-15
+authors:
+  - name: ホアンクアン
+    github: BlazingRockStorm
+    profile: |
+      ホアン・クアン ([@BlazingRockStorm](https://github.com/BlazingRockStorm/))。ベトナムのハノイから出身。5年ぐらい日本に住んでいる。エンジニア、ドラマー・パーカッショニスト、折り紙のインスタグラマー。
 ---
 {% include base.html %}
 
@@ -247,6 +251,3 @@ READMEを書くのも面倒なので、AIを使って簡単に生成します。
 
 最後までお読みいただき、ありがとうございます。
 
-## 筆者について
-
-ホアン・クアン ([@BlazingRockStorm](https://github.com/BlazingRockStorm/))。ベトナムのハノイから出身。5年ぐらい日本に住んでいる。エンジニア、ドラマー・パーカッショニスト、折り紙のインスタグラマー。

@@ -4,6 +4,15 @@ title: RegionalRubyKaigi レポート (67) 福岡Ruby会議02
 short_title: RegionalRubyKaigi レポート (67) 福岡Ruby会議02
 created_on: 2018-02-11
 tags: 0057 FukuokaRubyKaigi02Report regionalRubyKaigi
+authors:
+  - name: nagachika
+    github: nagachika
+    profile: |
+      Ruby 安定版メンテナ。 [PB memo](https://d.hatena.ne.jp/nagachika) というブログで毎日 CRuby のコミットの解説を書いています。
+  - name: bake0937
+    github: bake0937
+    profile: |
+      北海道出身。大学時代はJava、前職ではVB.NetとPL/SQL、今は仕事で主にRuby、PHP、JavaScriptを書いてます。
 ---
 {% include base.html %}
 
@@ -315,17 +324,4 @@ Ruby には TracePoint というデバッガやプロファイラから利用す
 ここで笹田さんは高速化を考える時の戦略として、処理には偏りがあるのでよく使われるケースを高速化しめったに使われないケースは遅いままにする、または少し遅くなっても許容するという考え方を披露し、これをトレース機構にあてはめて、trace 命令の埋め込みをやめることでトレース機能を使わない時には不要な分岐処理をしないようにして高速化したことを報告されました。
 トレース機能を使わない時は高速化するかわりに、トレース機能の on/off を切り替える時に、VM 命令を全て trace 機能つきの命令に書き換えるという重い処理を行うため、頻繁にトレース機能の on/off を行うプログラムは遅くなってしまうそうで、当初はマイクロベンチマークで約4万倍遅くなっていたものを、いくつか命令書き換えの遅延をする最適化を導入することで200倍遅い状態にまでは改善しているとのことです。
 Ruby インタプリタ本体の高度な内容でしたが、大部分のユーザーにとっては2.5以降少し高速化されるということで、楽しみです。
-
-### 著者について
-
-* [@nagachika](https://twitter.com/nagachika)
-
-
-Ruby 安定版メンテナ。 [PB memo](https://d.hatena.ne.jp/nagachika) というブログで毎日 CRuby のコミットの解説を書いています。
-
-* 岡部恭平 ([@bake0937](https://twitter.com/bake0937))
-
-
-北海道出身。大学時代はJava、前職ではVB.NetとPL/SQL、今は仕事で主にRuby、PHP、JavaScriptを書いてます。
-
 

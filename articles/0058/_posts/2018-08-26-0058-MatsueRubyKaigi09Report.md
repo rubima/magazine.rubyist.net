@@ -4,6 +4,27 @@ title: RegionalRubyKaigi レポート (68) 松江 Ruby 会議 09
 short_title: RegionalRubyKaigi レポート (68) 松江 Ruby 会議 09
 created_on: 2018-08-26
 tags: 0058 MatsueRubyKaigi09Report regionalRubyKaigi
+authors:
+  - name: 佐田
+    github: sada
+    profile: |
+      Matsue.rbにひっそりといるプログラマ。
+  - name: 西田
+    github: nishidayuya
+    profile: |
+      プログラマ。最近はコマンドによる変更のコミットに使う[git-cococo](https://github.com/nishidayuya/git-cococo)を作った。
+  - name: 橋本
+    github: sho-h
+    profile: |
+      Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます。
+  - name: 木村
+    github: tomo-k
+    profile: |
+      Apple 信者な Rubyist。
+  - name: 吉岡
+    github: yoshiokaCB
+    profile: |
+      コミュニティー（勉強会）おじさん。松江Ruby会議09 実行委員長。
 ---
 {% include base.html %}
 
@@ -173,24 +194,3 @@ Rubyを使っていても普段あまり気にしていない部分を再確認�
 
 [エクスウェア株式会社](https://www.xware.co.jp/), [ファーエンドテクノロジー株式会社](https://www.farend.co.jp), [株式会社ネットワーク応用通信研究所](http://www.netlab.jp/), [株式会社Misoca](https://www.misoca.jp), [株式会社イーストバック](http://www.eastback.co.jp/)
 
-## 著者について
-
-### 西田 雄也 ([@nishidayuya](https://twitter.com/nishidayuya))
-
-プログラマ。最近はコマンドによる変更のコミットに使う[git-cococo](https://github.com/nishidayuya/git-cococo)を作った。
-
-### 佐田 明弘 ([@sada4](https://twitter.com/sada4))
-
-Matsue.rbにひっそりといるプログラマ。
-
-### 吉岡 隆行 ([@yoshioka_cb](https://twitter.com/yoshioka_cb))
-
-コミュニティー（勉強会）おじさん。松江Ruby会議09 実行委員長。
-
-### 木村 友哉([@tomo-k](https://github.com/tomo-k))
-
-Apple 信者な Rubyist。
-
-### 橋本 将 ([@sho_hashimoto](https://twitter.com/sho_hashimoto))
-
-Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます。

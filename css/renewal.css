@@ -491,7 +491,7 @@
   .highlight :is(.gp, .go) { color: var(--code-comment); }
   .highlight .gp { font-weight: 700; }
   .post-body iframe { max-width: 100%; }
-  .post-body table { border-collapse: collapse; display: block; overflow-x: auto; }
+  .post-body table { border-collapse: collapse; display: block; overflow-x: auto; margin: 0 0 1.1em; }   /* 表の下も段落と同じだけ空ける（後ろの文が貼り付いていた・2026-11-21） */
   .post-body th, .post-body td { border: 1px solid var(--color-border); padding: 6px 12px; font-size: 14.5px; }
 
   /* ============================================================
@@ -529,6 +529,7 @@
     padding: 0 24px;
     font-size: 18px;
     line-height: 1.95;
+    overflow-wrap: break-word;   /* 生の URL や長い文中の code が、狭い画面で箱を突き破らないように（はみ出す語だけ折る。表の列の幅は変えない） */
   }
   .article-body h2 {
     margin: 60px 0 30px;   /* PC 幅。罫線の上を詰め、罫線の下（見出しの懐）を広く。スマホは下の 480px 以下で 80 / 36 のまま */
@@ -542,9 +543,11 @@
     font-feature-settings: var(--feature-serif);
   }
   /* 記事の頭の h2 は冒頭写真（無ければメタ下の罫線）の直後なので、区切りの罫線と上 padding は要らない */
-  .article-body > h2:first-child { border-top: none; padding-top: 0; }
+  .article-body > h2:nth-child(1 of :where(:not(.toc-anchor))) { border-top: none; padding-top: 0; }
   /* 冒頭写真が無い記事は、メタ下の罫線から本文の頭までを詰める（写真がある時は h2 の上マージンのまま） */
-  .article-shell:not(:has(.article-hero-img.has-img)) .article-body:not(.author-note, .author-note-shared) > :first-child { margin-top: 64px; }   /* 文末の著者紹介（同じ .article-body）には効かせない */
+  .article-shell:not(:has(.article-hero-img.has-img)) .article-body:not(.author-note, .author-note-shared) > :nth-child(1 of :where(:not(.toc-anchor))) { margin-top: 64px; }   /* 文末の著者紹介（同じ .article-body）には効かせない */
+  /* 頭の写真の下で本文が段落から始まると、写真（と添え書き）に貼り付く（見出しなら自分の上の空きで離れる）。0063 RubyKaigi 2023 Recap 等・2026-11-21 */
+  .article-shell:has(.article-hero-img.has-img) .article-body:not(.author-note, .author-note-shared) > :nth-child(1 of :where(:not(.toc-anchor))):not(h2, h3, h4) { margin-top: 40px; }
   .article-body h3 {
     margin: 62px 0 22px;   /* 行間 1.6 → 1.4 で削れたハーフレディング（約 2px）を足し戻し */
     font-family: var(--font-sans);
@@ -554,6 +557,7 @@
   }
   /* 目次から飛んだ見出しを画面の天井に貼り付かせない（柱の sticky の位置 40px と揃える） */
   .article-body :is(h2, h3) { scroll-margin-top: 40px; }
+  .toc-anchor { position: absolute; scroll-margin-top: 40px; }
   .article-body h4 { margin: 47px 0 17px; font-size: 18px; line-height: 1.4; }   /* 1.7 → 1.4 の削れ（約 3px）を足し戻し */
   /* 文字を伴う見出しの話者アイコン（JS が判定）だけを一行に並べる。画像だけの見出しは図版のまま */
   .article-body img.heading-icon {
@@ -565,7 +569,11 @@
     border-radius: 8px;
   }
   .article-body p { margin: 0 0 30px; }
+  .article-body table { margin-bottom: 30px; }   /* 段落と同じ空き */
   .article-body img { margin: 44px auto; border-radius: var(--radius-card); }
+  .article-body td img { margin: 0; }
+  /* ツイートの埋め込みの下の空き。X の部品が style 属性で上下 10px を書き込むので !important でしか効かない（2026-11-21 taea 判: 下を倍に） */
+  .article-body .twitter-tweet-rendered { margin-bottom: 20px !important; }   /* 表で写真を並べた記事（0060 長野 等）。一枚ずつの上下の空きを枡の中では外す（2026-11-21） */
   .article-body a { text-decoration: none; border-bottom: 1px solid transparent; }
   .article-body a:hover { border-bottom-color: currentColor; }
   .article-body pre { margin: 0 0 30px; font-size: 14.5px; }   /* 下の空きを段落と同じ 30px に（UA 既定の 1em だと次の段落に詰まる） */
@@ -627,6 +635,8 @@
   .article-body sup[role="doc-noteref"]:target a.footnote,
   .article-body .footnotes li:target::before { background: var(--fn-lit-bg); color: var(--fn-lit-fg); }
 
+  /* 脚注の前に md の「----」を置いた記事（約 155 本）は、脚注の上の罫線と二重になるので md の方を消す（2026-11-21） */
+  .article-body hr:has(+ .footnotes) { display: none; }
   .article-body .footnotes {
     margin: 72px 0 0;
     padding-top: 28px;
@@ -672,24 +682,30 @@
   .article-sign > .noface { font-size: 20px; background: var(--color-tint); }
 
   /* 本文から切り出した著者紹介（_plugins/author_note.rb）。中身は md 由来なので .article-body の組版に乗せて小さくする */
-  .author-note-title { margin: 0 0 18px; font-size: 11px; letter-spacing: 0.2em; color: var(--color-accent); }
-  /* 著者ごとの塊。連名は人の間に罫線を引く */
-  .author-entry + .author-entry, .author-note-shared { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+  .author-note-title { margin: 0 0 18px; font-size: 11px; letter-spacing: 0.2em; color: var(--color-accent); scroll-margin-top: 40px; }   /* 柱の「ほか N 人」「登場する人」から飛んでくる */
+  /* 著者ごとの塊。二人からは横に二枚ずつ並べ、間に縦罫。三人目からは段を変えて横罫を引く。一人なら横いっぱい（2026-11-20） */
+  .author-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .author-entry { min-width: 0; }
+  .author-entry:only-child { grid-column: 1 / -1; }
+  .author-entry:nth-child(odd):not(:only-child) { padding-right: 28px; }
+  .author-entry:nth-child(even) { padding-left: 28px; border-left: 1px solid var(--color-border); }
+  .author-entry:nth-child(n+3) { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+  .author-note-shared { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border); }
   /* 書いた人の後に続く「登場する人」の見出し（Issue #80 / #101）。書いた人の塊と罫線で分ける */
-  .author-entry + .author-note-title { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+  .author-grid + .author-note-title { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); }
   /* 聞き手・訳・編集は名前の札だけ */
   /* 聞き手・訳・編集の札（著者枠と柱の「書いた人」の名前の後ろ。名前の頭を揃える） */
   .sign-role { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--color-border); border-radius: 4px;
     font-size: 11px; font-weight: 400; line-height: 1.6; color: var(--color-text-sub); vertical-align: 0.15em; white-space: nowrap; }
-  /* 著者枠の名前の横の X / GitHub / HP（媒体ごとに ID を出す。Issue #78 / #101） */
-  .sign-name { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; row-gap: 2px; }
+  /* 著者枠の名前の下の GitHub（Issue #78 / #101）。名前と ID は別の行。X は出さない（2026-11-20 taea 判） */
+  .sign-name { display: flex; flex-direction: column; align-items: flex-start; row-gap: 2px; }
   .sign-links { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; font-weight: 400; }
   .sign-links a { display: inline-flex; align-items: center; gap: 5px; color: var(--color-text-sub); }
   .sign-links a:hover { color: var(--color-accent); }
   .sign-links svg { width: 13px; height: 13px; flex-shrink: 0; fill: currentColor; }
-  .article-sign + .author-note { margin-top: 0; }
-  .article-body:is(.author-note, .author-note-shared) { max-width: none; padding-right: 0; padding-left: 0; font-size: 15px; line-height: 1.9; }
-  .article-body.author-note { padding-left: 70px; }
+  /* 紹介文は顔の下に、顔の左端に揃えて置く */
+  .article-sign + :is(.author-note, .sign-bio) { margin-top: 16px; }
+  .article-body:is(.author-note, .author-note-shared) { max-width: none; padding-right: 0; padding-left: 0; font-size: 15px; line-height: 1.75;   /* 紹介文は本文より少し詰める（2026-11-20） */ }
   .article-body:is(.author-note, .author-note-shared) ul { padding-left: 1.4em; }
   :is(.author-note, .author-note-shared) > :last-child, :is(.author-note, .author-note-shared) dd:last-child { margin-bottom: 0; }
   .article-body:is(.author-note, .author-note-shared) :is(p, ul, dl, dd) { margin-bottom: 12px; }
@@ -701,7 +717,12 @@
   /* 照合できなかった節は人名が h3 / h4 のまま並ぶ */
   .article-body:is(.author-note, .author-note-shared) :is(h2, h3, h4) { margin: 18px 0 4px; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.6; }
   .article-body:is(.author-note, .author-note-shared) :is(h2, h3, h4):first-child { margin-top: 0; }
-  @media (max-width: 480px) { .article-body.author-note { padding-left: 0; } }
+  /* スマホは一枚ずつ縦に積み、横罫で分ける */
+  @media (max-width: 480px) {
+    .author-grid { grid-template-columns: 1fr; }
+    .author-grid > .author-entry:nth-child(n) { padding-right: 0; padding-left: 0; border-left: 0; }
+    .author-entry + .author-entry { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+  }
 
   /* ---------- 記事の頭の肩書きとメタ（Issue #93）: 項目の間に短い縦罫。肩書き（号 | シリーズ）とメタで共用 ---------- */
   /* 罫は項目の枠線でなく、項目の前に置く 1px の棒（::before）。枠線だと罫の長さが行の高さ（line-height）に
@@ -776,6 +797,10 @@
   }
   .rail-toc li.h3 { margin-left: 14px; }
   .rail-toc li.h3::before { top: calc(0.8em - 1.5px); width: 3px; height: 3px; }
+  /* md に目次を書いた記事だけ h4 以下も拾う（js/renewal.js の deepToc）。一段ずつ下げ、字も一回り小さく */
+  .rail-toc li:is(.h4, .h5, .h6) { margin-left: 28px; font-size: 0.92em; }
+  .rail-toc li:is(.h5, .h6) { margin-left: 42px; }
+  .rail-toc li:is(.h4, .h5, .h6)::before { top: calc(0.8em - 1.5px); width: 3px; height: 3px; }
   .rail-toc a { color: var(--color-text); transition: color 0.15s ease; }
   .rail-toc a:hover { color: var(--color-accent); }
   /* いま読んでいる節（JS が li に .is-current。押した時もスクロールで読み進めた時も付け替わる） */
@@ -1761,8 +1786,8 @@
   /* 文末の箱: 著者・編集後記 */
   .end-box { padding: 30px 32px; border-radius: var(--radius-card); background: var(--color-bg-soft); }
   .article-sign { display: flex; align-items: center; gap: 18px; }
-  .sign-name { font-size: 15.5px; font-weight: 700; }
-  .sign-bio { font-size: 15px; line-height: 1.9; }
+  .sign-name { font-size: 15.5px; font-weight: 700; line-height: 1.45; }
+  .sign-bio { font-size: 15px; line-height: 1.75; }
   .afterword { margin-top: 26px; font-size: 15.5px; line-height: 1.95; }
   .afterword::before {
     content: "編集後記";
@@ -1779,9 +1804,16 @@
 
   /* ---------- _includes/article/rail_author.html ---------- */
   .rail-author-label { margin-bottom: 8px; font-size: 10.5px; letter-spacing: 0.1em; color: var(--color-text-sub); }
-  .who + .rail-author-label, .who-bio + .rail-author-label { margin-top: 18px; }   /* 書いた人の後の「登場する人」 */
+  .who + .rail-author-label, .who-bio + .rail-author-label, .rail-more + .rail-author-label { margin-top: 18px; }   /* 書いた人の後の「登場する人」 */
+  /* 三人目からの書き手は顔を重ねた一行に（rail_author.html）。押すと文末の書いた人の枠へ */
+  .rail-more { display: flex; align-items: center; gap: 8px; color: var(--color-text-sub); }
+  .rail-more img, .rail-more .noface { width: 28px; height: 28px; border-radius: 50%; background: var(--color-bg-soft); }
+  .rail-more .noface { font-size: 12px; background: var(--color-tint); }
+  .rail-more-label { font-size: 13px; font-weight: 700; transition: color 0.15s ease; }
+  .rail-more:hover .rail-more-label { color: var(--color-accent); }
   /* 登場する人（顔を重ねて一列 + 名前一行。文末の枠へ飛ぶ） */
-  .rail-guests { display: flex; flex-direction: column; gap: 6px; color: var(--color-text); }
+  .rail-guests { display: flex; align-items: center; gap: 8px; color: var(--color-text); }   /* 顔の右に名前（「ほか N 人」と同じ並び・2026-11-21 taea 判）。人が多ければ名前は右の幅で折れる */
+  .rail-guests .chip-stack { flex-shrink: 0; }
   .rail-guests:hover .rail-guests-names { color: var(--color-accent); }
   .rail-guests img, .rail-guests .noface { width: 28px; height: 28px; border-radius: 50%; background: var(--color-bg-soft); }
   .rail-guests .noface { font-size: 12px; background: var(--color-tint); }
@@ -2171,19 +2203,30 @@
   .vol-cards-4 .card:nth-child(4n+1)::after { left: 0; }
   /* 横に並んだカードは段の高さに揃って伸びる（grid の stretch）。中身を縦に積み、著者の欄だけ底へ寄せて、隣どうしの著者の高さを揃える */
   .vol-card { display: flex; flex-direction: column; }
+  /* 題のリンクでカード全体を押せるようにし、紹介文のリンクはその手前に置く */
+  .vol-card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .vol-card .card-summary a { position: relative; z-index: 2; text-decoration: underline; }
+  .vol-card .card-summary a:hover { color: var(--color-accent); }
+  .vol-card .card-summary:has(a) { -webkit-line-clamp: unset; }
   .vol-card > .tile-authors { margin-top: auto; }
   .vol-card .card-date { font-variant-numeric: tabular-nums; }
   /* 説明文はふだんは灰、カードに触れた時（キーボードで止まった時も）だけ墨に */
   .vol-card .card-summary { transition: color 0.2s ease; }
   .vol-card:hover .card-summary,
-  .vol-card:focus-visible .card-summary { color: var(--color-text); }
+  .vol-card:focus-within .card-summary { color: var(--color-text); }
+  /* 著者欄も同じく: 名前は墨に、顔は少し大きく（2026-11-20 taea 案）。巻頭言の行・常設記事のカードも。
+     重なりをほどくと名前の字が横にずれて揺れるので、場所を取らない scale だけにする */
+  .vol-toc .tile-authors { transition: color 0.2s ease; }
+  .vol-toc .tile-authors :is(img, .noface) { transition: scale 0.25s ease; }
+  .vol-toc :is(.vol-lead:hover, .vol-lead:focus-visible, .vol-card:hover, .vol-card:focus-within) .tile-authors { color: var(--color-text); }
+  .vol-toc :is(.vol-lead:hover, .vol-lead:focus-visible, .vol-card:hover, .vol-card:focus-within) .tile-authors :is(img, .noface) { scale: 1.12; }
   /* 大きい段: 写真は横長に、題は記事ページの題と同じ明朝で */
   /* 大きい段は列の間を広く（48 → 80px）。縦罫は列の間の真ん中、二段目の横罫は列の間ぶん左へ */
   .vol-cards-feature { column-gap: 80px; }
   .vol-cards-feature .card::before { left: -40px; }
   .vol-cards-feature .card:nth-child(n+3)::after { left: -80px; }
   .vol-cards-feature .card:nth-child(2n+1)::after { left: 0; }
-  .vol-cards-feature .card-thumb { aspect-ratio: 3 / 2; margin-bottom: 20px; }
+  .vol-cards-feature .card-thumb { aspect-ratio: 2 / 1; margin-bottom: 20px; }   /* 写真の無い札との丈の差を詰めるため横長に（3:2 → 2:1・2026-11-20 taea 案） */
   .vol-cards-feature .card-heading {
     margin-bottom: 12px;
     font-family: var(--font-serif);
@@ -2194,9 +2237,9 @@
     font-feature-settings: var(--feature-serif);
   }
   .vol-cards-feature .card-summary { margin-bottom: 14px; font-size: 14px; }
-  /* 中・小の段（3 列・4 列）: 写真の無い記事（.vol-card-text）は色面を置かず、題と説明文で読ませる（2026-11-18 taea 案）。
+  /* 写真の無い記事（.vol-card-text）は、どの段でも色面を置かず、題と説明文で読ませる（中・小の段 2026-11-18、大きい段も 2026-11-20 taea 判）。
      題と説明文の字は写真の有る無しで変えず、段ごとに一つ。説明文は写真のある記事は 3 行まで、無い記事は 8 行まで */
-  /* 写真は大きい段と同じ 3:2 に浅く切る（トップのカードの 4:3 より低く。説明文を出すぶんカードの丈を抑える） */
+  /* 中・小の段の写真は 3:2 に浅く切る（トップのカードの 4:3 より低く。説明文を出すぶんカードの丈を抑える。大きい段は 2:1） */
   .vol-cards-3 .card-thumb,
   .vol-cards-4 .card-thumb { aspect-ratio: 3 / 2; }
   .vol-cards-3 .card-heading { margin-bottom: 12px; font-size: 20px; line-height: 1.55; }
@@ -2211,8 +2254,8 @@
   /* 常設記事・外部リンク・編集後記も上の小さい記事と同じ 4 列に。外部リンクだけ印を添える */
   .vol-extra-out { margin-left: 6px; font-weight: 400; color: var(--color-text-sub); transition: color 0.2s ease; }
   .vol-extras .card:hover .vol-extra-out,
-  .vol-extras .card:focus-visible .card-heading,
-  .vol-extras .card:focus-visible .vol-extra-out { color: var(--color-accent); }
+  .vol-extras .card:focus-within .card-heading,
+  .vol-extras .card:focus-within .vol-extra-out { color: var(--color-accent); }
   /* 最後のカードの右が空き枠なら、その間にも縦罫を引く。折り返しの横罫とは別に置く */
   .vol-extra-end-rule { position: absolute; top: 0; bottom: 0; right: -24px; border-right: 1px solid var(--color-border); pointer-events: none; }
   .vol-extras .card:nth-child(4n) .vol-extra-end-rule { display: none; }

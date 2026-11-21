@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# リニューアルの退行検査。実記事を一時ビルドして、アンカー・RSS・日付・サムネイル・複数号の開巻を確かめる
+# リニューアルの退行検査。実記事を一時ビルドして、アンカー・目次のリンク・RSS・日付・サムネイル・複数号の開巻を確かめる
 #   bundle exec ruby tools/check_renewal.rb
 # 図版とアイコンの寸法・画像リンクの移動はブラウザでも確認すること
 
@@ -39,6 +39,8 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     Nokogiri::HTML(File.read(path))
   end
   link_path = ->(url, href) { URI::DEFAULT_PARSER.unescape(URI.join("https://example.test#{url}", href).path) }
+  posts_by_id = site.posts.docs.to_h { |post| [post.id, post] }
+  markdown = site.find_converter_instance(Jekyll::Converters::Markdown)
 
   site.posts.docs.each do |post|
     next unless post.data['author_note'] || post.data['author_list'].any? { |author| author['note'] }
@@ -75,7 +77,9 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
 
     expected = Nokogiri::HTML.fragment(originals.fetch(url)).text
     actual = Nokogiri::HTML.fragment(item.at_xpath('description').text).text
-    check.call(actual == expected, "#{url}: 全文 RSS に内容の欠落")
+    # 記事の頭（authors: の profile）へ移した紹介文は、RSS では本文の後ろに「書いた人」として足し直す（Issue #101）。
+    # 欠落を見る検査なので、元の本文が頭からそっくり入っていればよい
+    check.call(actual.rstrip.start_with?(expected.rstrip), "#{url}: 全文 RSS に内容の欠落")
   end
 
   # Liquid 側の並びとは別に、公開日 → ファイル名の日付 → パスの正解を作って比べる
@@ -110,11 +114,11 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
   end
 
   site.posts.docs.select { |post| post.data['wip'] }.each do |index|
-    tiles = document.call(index.url).css('.vol-toc .vol-cards:not(.vol-extras) a.vol-card')   # 公開日順の記事カード（常設記事と編集後記を除く）
+    tiles = document.call(index.url).css('.vol-toc .vol-cards:not(.vol-extras) .vol-card')   # 公開日順の記事カード（常設記事と編集後記を除く）
     check.call(!tiles.empty?, "#{index.url}: 目次のカードが一枚も無い")   # class が変わって空振りしていないかの番
     by_url = site.posts.docs.to_h { |post| [post.url, post] }
     days = tiles.map do |tile|
-      post = by_url.fetch(link_path.call(index.url, tile['href']))
+      post = by_url.fetch(link_path.call(index.url, tile.at_css('.vol-card-link')['href']))
       day = post.data['published_on']
       check.call(tile.at_css('.card-date time').text == day, "#{index.url}: 公開日の誤表示（#{post.url}）")
       day
@@ -136,11 +140,27 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     body.css('.vol-lead-label, .vol-card .card-heading').each do |heading|
       check.call(heading.name == 'h2', "#{index.url}: 目次の記事名が h2 になっていない")
     end
-    if (afterword = body.at_css('.vol-extras a[href$="0065-EditorsNote.html"]'))
+    Array(index.data['articles_in_volume']).grep(Hash).each do |entry|
+      post = posts_by_id[entry['id']]
+      next if post&.data&.fetch('tags', [])&.include?('ForeWord')
+
+      comment = Nokogiri::HTML.fragment(markdown.convert(entry['comment'].to_s))
+      expected_links = comment.css('a[href]').map { |a| a['href'] }.grep(%r{\Ahttps?://}i)
+      next if expected_links.empty?
+
+      destination = post&.url || entry['url']
+      card_link = body.css('.vol-card-link[href]').find do |link|
+        post ? link_path.call(index.url, link['href']) == URI::DEFAULT_PARSER.unescape(destination) : link['href'] == destination
+      end
+      actual_links = card_link&.ancestors('.vol-card')&.first&.css('.card-summary a[href]')&.map { |a| a['href'] } || []
+      missing_links = expected_links - actual_links
+      check.call(missing_links.empty?, "#{index.url}: #{entry['id'] || destination} の紹介文のリンクが欠落（#{missing_links.join(', ')}）")
+    end
+    if (afterword = body.at_css('.vol-extras .vol-card:has(.vol-card-link[href$="0065-EditorsNote.html"])'))
       intro = afterword.at_css('.card-summary')&.text.to_s
       check.call(intro == '0065 号の刊行と Ruby リリース 30 周年の節目に、編集部から感謝と年末のご挨拶をお届けします。', "#{index.url}: 編集後記が目次の紹介文と一致しない（本文抜粋や省略記号が混ざっている）")
     end
-    if (afterword = body.at_css('.vol-extras a[href$="0044-EditorsNote.html"]'))
+    if (afterword = body.at_css('.vol-extras .vol-card:has(.vol-card-link[href$="0044-EditorsNote.html"])'))
       excerpt = afterword.at_css('.card-summary')&.text.to_s
       check.call(excerpt.start_with?('そういえば Windows 8 の次は'), "#{index.url}: 紹介文がない編集後記を本文から抜粋できていない")
       check.call(excerpt.end_with?('…') && !excerpt.end_with?('……') && !excerpt.include?('郡司'), "#{index.url}: 編集後記の本文抜粋に名前が混ざるか省略記号が欠落・重複")
@@ -222,4 +242,4 @@ Dir.mktmpdir('rubima-kaikan-check-') do |root|
 end
 
 abort failures.join("\n") unless failures.empty?
-puts "OK: #{checks} checks（アンカー・RSS・公開日・サムネイル・複数号の開巻）"
+puts "OK: #{checks} checks（アンカー・目次のリンク・RSS・公開日・サムネイル・複数号の開巻）"

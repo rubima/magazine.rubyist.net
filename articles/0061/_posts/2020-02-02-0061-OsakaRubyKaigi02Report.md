@@ -2,11 +2,13 @@
 layout: post
 title: RegionalRubyKaigi レポート (77) 大阪Ruby会議02
 short_title: 大阪Ruby会議02
-post_author: 510_five
 tags: 0061 regionalRubyKaigi
 created_on: 2020-02-02
+authors:
+  - name: 五島 僚太郎
+    profile: |
+      有限会社SCC大阪で社内のICT化促進やシステム運用を担当、受託開発も行ってます。<br>
 ---
-
 {% include base.html %}
 
 ## {% post_title articles/0061/2020-02-02-0061-OsakaRubyKaigi02Report %}
@@ -237,8 +239,3 @@ Ruby3系に向けて、型解析機能の構想と進捗、便利さ、つらみ
 
 [株式会社アジャイルウェア](https://agileware.jp/)　[株式会社インゲージ](https://ingage.co.jp/) [株式会社エイチーム](https://www.a-tm.co.jp/)　[エネチェンジ株式会社](https://enechange.jp/)　[株式会社Ruby開発](https://www.ruby-dev.jp/)
 
-## 著者について
-
-### 五島 僚太郎([@510\_five](https://twitter.com/510_five))
-
-有限会社SCC大阪で社内のICT化促進やシステム運用を担当、受託開発も行ってます。<br>

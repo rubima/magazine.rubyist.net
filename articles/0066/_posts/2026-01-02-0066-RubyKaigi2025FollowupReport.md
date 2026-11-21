@@ -3,8 +3,12 @@ layout: post
 title: RubyKaigi 2025 follow up 運営記録
 short_title: RubyKaigi 2025 follow up 運営記録
 tags: "0066"
-post_author: alitaso345
 created_on: 2026-01-02
+authors:
+  - name: 丸山 有彗
+    github: alitaso345
+    profile: |
+      RubyKaigi2025 Follow up 運営メンバー
 ---
 {% include base.html %}
 
@@ -220,7 +224,3 @@ RubyKaigi 参加者の皆さんは名札を持ってきてくださる方が多�
 
 来年以降も継続していきたいと考えていますので、ご興味のある方は ruby-jp Slack の \#rubykaigi\_followup 運営 を覗いてみてください。
 
-## 著者について
-丸山 有彗 ([@alitaso346](https://x.com/alitaso346))
-
-RubyKaigi2025 Follow up 運営メンバー

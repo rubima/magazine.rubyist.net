@@ -3,8 +3,12 @@ layout: post
 title: Rails Girls Nagasaki 2nd 開催レポート
 short_title: Rails Girls Nagasaki 2nd レポート
 tags: 0065 RailsGirlsReport
-post_author: siroemk
 created_on: 2025-04-26
+authors:
+  - name: siroemk
+    github: siroemk
+    profile: |
+      siro ([@siroemk](https://x.com/siroemk)) 長崎出身のエンジニア。Ruby が好きです。Rails Girls Nagasaki 2nd オーガナイザー。
 ---
 {% include base.html %}
 
@@ -95,5 +99,3 @@ LT が終わったらワークショップ後半がスタート。Web アプリ�
 
 <img src="{{base}}{{site.baseurl}}/images/0065-RailsGirlsNagasaki2ndReport/completed.jpg" width="500px" alt="集合写真">
 
-## 著者について
-siro ([@siroemk](https://x.com/siroemk)) 長崎出身のエンジニア。Ruby が好きです。Rails Girls Nagasaki 2nd オーガナイザー。

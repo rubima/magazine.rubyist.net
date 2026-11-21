@@ -2,10 +2,16 @@
 <div class="rail-author">
   <p class="rail-author-label">書いた人</p>
   {%- assign byline = page.author_list | concat: page.credit_list -%}
-  {%- for a in byline %}
+  {%- comment -%} 二人までは顔・名前・GitHub の行で。三人目からは顔を重ねた「ほか N 人」の一行にまとめ、文末の書いた人の枠へ飛ばす
+      （柱の丈を書き手の数で伸ばさない。目次を押し下げない。2026-11-20 taea 判） {%- endcomment %}
+  {%- for a in byline limit:2 %}
   <div class="who">{% include author_face.html a=a %}<span class="who-name">{% include author_byline.html a=a %}</span></div>
   {%- if a.bio %}<p class="who-bio">{{ a.bio }}</p>{% endif %}
   {%- endfor %}
+  {%- if byline.size > 2 %}
+  {%- assign more = byline.size | minus: 2 %}
+  <a class="rail-more" href="#written-by"><span class="chip-stack">{%- for a in byline offset:2 limit:5 -%}{% include author_face.html a=a %}{%- endfor -%}</span><span class="rail-more-label">ほか {{ more }} 人</span></a>
+  {%- endif %}
   {%- if page.guest_list.size > 0 %}
   <p class="rail-author-label">登場する人</p>
   {%- comment -%} 登場する人は顔を一列に重ね、名前は一行（何人いても目次を狭めない。ID・紹介は文末の枠へ。2026-11-17 taea 判） {%- endcomment %}

@@ -3,8 +3,12 @@ layout: post
 title: あなたもできる「超絶技巧 Ruby 意味不明コーディング」ことはじめ
 short_title: あなたもできる TRICK
 tags: "0065"
-post_author: betachelsea
 created_on: 2025-07-14
+authors:
+  - name: beta_chelsea
+    github: betachelsea
+    profile: |
+      [@beta_chelsea](https://x.com/beta_chelsea): 教育系スタートアップにて、Rails 製の自社サービス開発保守を担当しています。他活動として、Rails Gilrs コーチ経験、フィヨルドブートキャンプメンター参加、Kaigi on Rails Team 参加。
 ---
 {% include base.html %}
 
@@ -261,9 +265,6 @@ end;
 
 ##  謝辞
 本記事の執筆は、「Rubyist なにかやる合宿 2025」での neko314 さんからのお声がけと、参加者のみなさんからの励ましによって実現しました。貴重な機会をいただき、ありがとうございました！
-
-## 著者について
-[@beta_chelsea](https://x.com/beta_chelsea): 教育系スタートアップにて、Rails 製の自社サービス開発保守を担当しています。他活動として、Rails Gilrs コーチ経験、フィヨルドブートキャンプメンター参加、Kaigi on Rails Team 参加。
 
 [^1]: ソースコードを成形する詳しい方法については、超絶技巧本の第 2 章「アスキーアートでプログラミング」を参照してください。
 [^2]: 演算子 `"&&"` について: [演算子式 (Ruby 3.4 リファレンスマニュアル)](https://docs.ruby-lang.org/ja/3.4/doc/spec=2foperator.html#and)

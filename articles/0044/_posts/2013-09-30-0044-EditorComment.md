@@ -7,7 +7,6 @@ tags: 0044 EditorComment
 authors:
   - name: 郡司啓
     github: gunjisatoshi
-    x: gunjisatoshi
     profile: |
       ふつうの Rubyist Magazine 編集者。今年は編集ばかりしていてあまり記事を投稿できなかったので、次の 1 年はもっと記事を投稿できるように頑張ります。
 ---

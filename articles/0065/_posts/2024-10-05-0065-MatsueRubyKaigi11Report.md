@@ -3,8 +3,27 @@ layout: post
 title: RegionalRubyKaigi レポート (85) 松江 Ruby 会議 11
 short_title: RegionalRubyKaigi レポート (85) 松江 Ruby 会議 11
 tags: "0065 MatsueRubyKaigi11Report regionalRubyKaigi"
-post_author: sada, nishidayuya, teeta32, telegib, 藤井 貴
 created_on: 2024-11-23
+authors:
+  - name: 佐田 明弘
+    github: sada
+    profile: |
+      Matsue.rb 代表。松江 Ruby 会議 11 実行委員長。
+  - name: 西田 雄也
+    github: nishidayuya
+    profile: |
+      Matz-e 市在住の Rubyist ．
+  - name: 高田 芳和
+    github: teeta32
+    profile: |
+      松江市在住、Matsue.rb 定例会に通っています。
+  - name: 伊東 亮
+    github: telegib
+    profile: |
+      出雲市在住 Ruby プログラマ。誕生石も Ruby です。
+  - name: 藤井 貴
+    profile: |
+      日々、Ruby でコードを書いている。松江 Ruby 会議 07 以来の参加。
 ---
 {% include base.html %}
 
@@ -208,24 +227,3 @@ Ruby のドキュメント生成ツールとしては RDoc と YARD が代表的
 
 ![12_qa.jpg]({{base}}{{site.baseurl}}/images/0065-MatsueRubyKaigi11Report/12_ashiato.jpg)
 
-## 著者について
-
-### 佐田 明弘 ([@sada4](https://x.com/sada4))
-
-Matsue.rb 代表。松江 Ruby 会議 11 実行委員長。
-
-### 西田 雄也 ([@nishidayuya](https://x.com/nishidayuya))
-
-Matz-e 市在住の Rubyist ．
-
-### 高田 芳和 ([@teeta32](https://x.com/teeta32))
-
-松江市在住、Matsue.rb 定例会に通っています。
-
-### 伊東 亮 ([@telegib](https://x.com/telegib))
-
-出雲市在住 Ruby プログラマ。誕生石も Ruby です。
-
-### 藤井 貴
-
-日々、Ruby でコードを書いている。松江 Ruby 会議 07 以来の参加。

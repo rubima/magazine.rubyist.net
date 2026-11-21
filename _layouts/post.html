@@ -80,7 +80,8 @@
         <div class="article-rail-col article-chrome">
           <aside class="article-rail">
             {%- comment -%} 柱が貼り付いたら（＝記事の頭が画面から去ったら）一番上に題を出す。押すとページの先頭へ（Issue #93・js/renewal.js） {%- endcomment %}
-            <div class="rail-title"><a href="#" tabindex="-1">{{ page.title }}{% include icon_chevron.html dir="up" %}</a></div>
+            {%- comment -%} 巻頭言は <title> と同じ「0055 号 巻頭言：題」（題は _plugins/home_data.rb の headline。無い号は「NNNN 号 巻頭言」のまま。2026-11-20 taea 判） {%- endcomment %}
+            <div class="rail-title"><a href="#" tabindex="-1">{{ page.title }}{% if page.headline %}：{{ page.headline | escape }}{% endif %}{% include icon_chevron.html dir="up" %}</a></div>
             {%- if page.author_list.size > 0 %}
             {% include article/rail_author.html %}
             {%- endif %}
@@ -89,7 +90,7 @@
           </aside>
         </div>
 
-        <article class="article-body post-body" id="post-body">
+        <article class="article-body post-body" id="post-body"{% if page.message_list %} data-message-list{% endif %}>
           {% if page.article_content != nil %}{{ page.article_content }}{% else %}{{ content }}{% endif %}
         </article>
 
@@ -100,37 +101,40 @@
           <div class="end-box">
             {%- for anchor in page.author_note_anchors %}<span id="{{ anchor | escape }}"></span>{% endfor %}
             {%- if byline.size > 0 or page.author_note %}
-            <p class="author-note-title">書いた人</p>
+            <p class="author-note-title" id="written-by">書いた人</p>
             {%- endif %}
+            {%- comment -%} 二人からは横に二枚ずつ並べて縦罫で分ける。一人なら横いっぱい。紹介文は顔の下に、顔の左端に揃えて置く（2026-11-20 taea 判） {%- endcomment %}
+            {%- if byline.size > 0 %}
+            <div class="author-grid">
             {%- for a in byline %}
             <div class="author-entry">
               {%- for anchor in a.note_anchors %}<span id="{{ anchor | escape }}"></span>{% endfor %}
               <div class="article-sign">
                 {% include author_face.html a=a %}
-                <div>
-                  <p class="sign-name"><span>{{ a.display }}{% if a.role %}<span class="sign-role">{{ a.role }}</span>{% endif %}</span>{% include author_links.html a=a %}</p>
-                  {%- if a.bio and a.note == nil and page.author_note == nil %}<p class="sign-bio">{{ a.bio }}</p>{% endif %}
-                </div>
+                <p class="sign-name"><span>{{ a.display }}{% if a.role %}<span class="sign-role">{{ a.role }}</span>{% endif %}</span>{% include author_links.html a=a %}</p>
               </div>
+              {%- if a.bio and a.note == nil and page.author_note == nil %}<p class="sign-bio">{{ a.bio }}</p>{% endif %}
               {%- comment -%} 本文から切り出した著者紹介（_plugins/author_note.rb）。あれば台帳の bio より優先 {%- endcomment %}
               {%- if a.note %}<div class="article-body author-note">{{ a.note }}</div>{% endif %}
             </div>
             {%- endfor %}
+            </div>
+            {%- endif %}
             {%- comment -%} 登場する人（Hotlinks のインタビューの相手など。Issue #80 / #101）。紹介文は frontmatter の profiles か台帳の bio {%- endcomment %}
             {%- if page.guest_list.size > 0 %}
             <p class="author-note-title" id="guests">登場する人</p>
+            <div class="author-grid">
             {%- for a in page.guest_list %}
             <div class="author-entry">
               <div class="article-sign">
                 {% include author_face.html a=a %}
-                <div>
-                  <p class="sign-name"><span>{{ a.display }}</span>{% include author_links.html a=a %}</p>
-                  {%- if a.bio and a.note == nil %}<p class="sign-bio">{{ a.bio }}</p>{% endif %}
-                </div>
+                <p class="sign-name"><span>{{ a.display }}</span>{% include author_links.html a=a %}</p>
               </div>
+              {%- if a.bio and a.note == nil %}<p class="sign-bio">{{ a.bio }}</p>{% endif %}
               {%- if a.note %}<div class="article-body author-note">{{ a.note }}</div>{% endif %}
             </div>
             {%- endfor %}
+            </div>
             {%- endif %}
             {%- comment -%} 人に割り振れなかった残り（Special Thanx 等。照合できない節は丸ごと） {%- endcomment %}
             {%- if page.author_note %}

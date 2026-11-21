@@ -3,8 +3,11 @@ layout: post
 title: Rails Girls Kagoshima 2nd 開催レポート
 short_title: Rails Girls Kagoshima 2nd
 tags: 0063 RailsGirlsReport
-post_author: hayapi_ppb
 created_on: 2023-10-17
+authors:
+  - name: はやぴ
+    profile: |
+      はやぴ [@hayapi_ppb](https://twitter.com/hayapi_ppb) GMOペパボ株式会社 CTO室鹿児島エンジニアリングチーム サブマネージャー
 ---
 {% include base.html %}
 
@@ -61,6 +64,3 @@ Rails Girls のワークショップは、プログラミング未経験の方�
 後日アンケートを取ったところ、「参加者、コーチ、運営の方々等皆さんが優しく明るく接してくれたため、楽しく参加することが出来た」「たくさん交流ができてアットホームな雰囲気で楽しかった」「頂いた資料や教科書など見て勉強してみようと思う」等の嬉しい感想をいただきました。次回以降も参加者が楽しみながら学べるイベントにできるように取り組んで参ります。
 今回ご参加いただいた方の大半はプログラムを書いたことがない方でしたが、今回のワークショップを通してプログラミングに興味を持ってもらい、学習を行ったり別のエンジニアイベントに参加してみるきっかけになるとありがたいです。
 
-## 書いた人
-
-はやぴ [@hayapi_ppb](https://twitter.com/hayapi_ppb) GMOペパボ株式会社 CTO室鹿児島エンジニアリングチーム サブマネージャー

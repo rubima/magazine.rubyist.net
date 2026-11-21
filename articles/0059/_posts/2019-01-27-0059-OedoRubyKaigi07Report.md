@@ -3,8 +3,16 @@ layout: post
 title: RegionalRubyKaigi レポート (72) 大江戸 Ruby 会議 07
 short_title: RegionalRubyKaigi レポート (72) 大江戸 Ruby 会議 07
 tags: 0059 OedoRubyKaigi07Report regionalRubyKaigi
-post_author: lime1024, emorima
 created_on: 2019-01-27
+authors:
+  - name: lime1024
+    github: lime1024
+    profile: |
+      FJORD BOOT CAMP在籍中。美味しいものと料理が好き。旦那と[esa](https://esa.io/)で料理レシピを共有している。
+  - name: emorima
+    github: emorima
+    profile: |
+      酒とRubyと時々(福山)雅治。るびま執筆中も雅治Tシャツを着用。加圧トレーニングにハマっており、8年目に突入。
 ---
 {% include base.html %}
 
@@ -188,13 +196,7 @@ Ruby 3に向けて、非互換なコードを自動で変換してくれるツ�
 
 Asakusa.rb はメンバーの分布が広く、アフリカ大陸と南極大陸以外は実質浅草であることを地図で示し、また、世界中のAsakusa.rbの仲間たちからビデオレターが届き会場が湧きました。
 
-## 著者について
-### 江森 真由美[@emorima](https://twitter.com/emorima)
-酒とRubyと時々(福山)雅治。るびま執筆中も雅治Tシャツを着用。加圧トレーニングにハマっており、8年目に突入。
-
-### 桐山 藍[@lime1024](https://twitter.com/lime1024)
-FJORD BOOT CAMP在籍中。美味しいものと料理が好き。旦那と[esa](https://esa.io/)で料理レシピを共有している。
-
 ### Special Thanx
 @hsbt, @ujm, @284km, @yu_suke1994
 写真提供等、ありがとうございました！
+

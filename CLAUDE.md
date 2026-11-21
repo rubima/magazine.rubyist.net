@@ -68,10 +68,9 @@ _includes/
                    「この号はただいま編集中です」のお知らせは、題字の段の紹介文の下（volume/hero.html）と本文の最後（post.html）に置く
   volume/        … 号のページの部品: hero（頭。ヘッダ直下に号の写真 最大 5 枚を一列で右から左へ流す飾りの帯 → 題字の段
                    〔誌名・発行年月・号数 | 縦罫 | 誌の紹介〕。本文の誌の紹介の一文は post.html が外す）/ toc_card（目次の記事一枚。
-                   トップと同じ .card。大きい段（2 列）の写真の無い記事は桜鼠の色面 .card-word。中・小の段（3 列・4 列）の写真の無い記事は
-                   色面を置かず題と説明文だけ。題と説明文の字は写真の有る無しで変えず段ごとに一つ。難易度は日付の隣に小さな字）
+                   トップと同じ .card。写真の無い記事はどの段でも色面を置かず題と説明文だけ（.vol-card-text）。題と説明文の字は写真の有る無しで変えず段ごとに一つ。難易度は日付の隣に小さな字）
   icon_wip.html  … 「編集中」の印（Material Icons の construction＝工事の道具をインライン SVG・単色。鉛筆は Edit ボタンに見えるのでやめた）。編集中のお知らせ（volume/wip_note.html。題字の段の紹介文の下と本文の最後の二か所・赤枠赤字）で使う
-  tile_authors.html … 号の目次のカードの著者欄（顔を 3 人まで重ねて名前は全員）
+  tile_authors.html … 号の目次のカードの著者欄（author_chip.html の wide を着る。トップのカードと同じ: 1 名 A / 2 名 A・B / 3 名以上は顔 2 つ重ね「A ほか」）
   series_row.html … シリーズ一覧の一枚（地色の板。名前 → 紹介 → 最新 4 本のタイル → 本数とすべて読む。写真の無い記事は題と説明文だけ）
   listing_head.html … 一覧ページの頭（バックナンバー・シリーズ一覧・シリーズページ。Issue #37）
   volume_spread.html … バックナンバー一覧の号の見開き（一号一行。左に号の写真 3 枚、右に号数と目次の抜粋 6 本）
@@ -93,7 +92,7 @@ _plugins/
   home_data.rb       … トップのデータ供給（site.data.home）。記事に first_image / published_on /
                        author_list / volume_num を足す。号 index には volume（号の概要）と volume_toc（役どころで分けた目次。
                        編集後記の本文の HTML つき）を配る（Issue #4）。任意 frontmatter: 号 index の hero_image /
-                       hero_caption / special_title、記事の thumbnail_text・afterword（文末の「編集後記」。post.html が読む）
+                       hero_caption / special_title、記事の thumbnail_text・thumbnail_image（本文の一枚目がカードに向かない時にタイル・号の写真に使う一枚）・message_list（寄せられたコメント集。「コメント」「メッセージ」の節の「### 名前」＋本文を js/renewal.js が Hotlinks と同じ dl に組み替える）・afterword（文末の「編集後記」。post.html が読む）
                        （全部無くても動く）
   author_note.rb     … 本文の「著者について」節をビルド時に切り出し、文末の著者枠へ移す（Issue #44）。md は無改造。
                        連名は人名見出しを台帳と照合して著者ごとに割り振る（a.note）。一人でも照合できなければ塊のまま。
@@ -114,7 +113,7 @@ _plugins/
   staging_noindex.rb … CF のビルド（環境変数 WORKERS_CI）の時だけ全ページ noindex + _headers の X-Robots-Tag +
                        robots.txt を出す。本家・ローカルでは何もしない（手元で試すなら RUBIMA_STAGING=1）
 css/renewal.css  … リニューアルの全スタイル。素の CSS 一本・ビルド無し（旧 theme.css 等は未使用のまま残置）
-js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格 + md 自前目次の残骸掃除 + 狭幅 SHARE の出し入れ
+js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格 + md 自前目次の掃除（効いている目次は外して柱を深く） + 狭幅 SHARE の出し入れ
                    + トップの本棚（スクロール・ポップ）+ ヘッダ右端の配色スイッチ（Issue #7）
                    + トップのヒーローのスライドショー（Issue #29-1。最大 5 枚・hero_image は 1 枚目に固定）
                    + バックナンバー一覧の年の目次で、読んでいる年を灯す（Issue #37）
@@ -123,6 +122,11 @@ tools/
                      images/ogp/ をコミットする運用。--force で全焼き直し）
   kaikan.rb        … 開巻: 記事はあるが index の無い号に WIP index を生成
   check_renewal.rb … 実記事の一時ビルドでアンカー・RSS・公開日・サムネイル・複数号の開巻を検査（bundle exec ruby tools/check_renewal.rb）
+  people_flow.rb   … 号の流し込み（Issue #114）: 記事の authors: / guests: と号の articles_in_volume を一度に書く。
+                     先に people_census.rb → people_ids.rb（名寄せ。判定の正本は people_merges.yml）。全号が済んだら撤去（#101）
+  review/          … 検分帳（Issue #114）: pages.rb（ページの一覧とデータの警告）→ shoot.mjs（Playwright で撮って画面を測る。
+                     横はみ出し・読めない画像・書いた人の枠の欠け。--check-only で測るだけ）→ sheet.html（Artifact の本体。判定は db の verdicts）。
+                     開発用の Node（cd tools/review && npm install）。サイトのビルドには使わない。出力は tmp/review/（git に入らない）
 .github/workflows/
   kaikan.yml       … 開巻の自動 PR（新しい号の最初の記事 push で発火）
 articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（*-index.md）
@@ -198,7 +202,9 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 - **記事本文（.article-body）は reset の外**。20 年分の md が UA 既定の余白（ul の字下げ等）に頼っているので、
   記事の飾り（見出し・サイドバー・文末・レコメンド）だけに `.article-chrome` を貼って素に戻している
 - **md 自前の目次 `- Table of content` + `{:toc}` は約 200 記事で効いていない**（`{:toc}` が字下げされていて kramdown が拾わない）。
-  サイドに目次を作るので、js/renewal.js がその一行と直前の「目次」見出しを本文から外している
+  サイドに目次を作るので、js/renewal.js がその一行と直前の「目次」見出しを本文から外している。
+  **効いている約 200 記事（`#markdown-toc`）も本文から外し、その記事だけ柱の目次を h4 以下まで深くする**
+  （柱は普段 h2・h3 だけ。md の目次は h4 以下も拾うので、ただ外すと 151 本で道案内が欠ける。2026-11-20 taea 判）
 - 「描画据え置き」工事（HTML の class や CSS の書き方が変わるリファクタ）の検収は `tools/shot-compare.sh`
   （Chrome headless 決定論スクショ + ImageMagick 画素比較。使い方はスクリプト冒頭）。
   既定でライト / ダーク両方撮る。`PAGES` / `RESP_PAGES` で撮るページを差し替えられる。
@@ -229,6 +235,9 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
   （ヒーローのスライド操作が JS 無しでも見えていた。Tailwind 時代からの見落とし・2026-11-15 に直した）
 - **案A の面（.site-header / .home / .site-footer / 記事の飾り .article-chrome）の中だけ余白とリンクを素に戻している**（preflight を
   入れていないため。renewal.css の components 層の `:where(...)` リセット）。この外に案A の部品を持ち出す時は余白に注意
+- **横のはみ出しの犯人は要素とは限らない**。本文に生で書いた長い URL や長い文中の code は、折れない文字として箱を突き破る
+  （要素の幅を測っても見つからない）。`.article-body` の `overflow-wrap: break-word` で折っている（2026-11-19。それまでスマホで 5 本はみ出していた）。
+  `tools/review/shoot.mjs` は子を一つずつ隠してはみ出しが消える枝を辿るので、文字が犯人でも名指しできる
 
 ## 関連ドキュメント（taea.esa.io）
 

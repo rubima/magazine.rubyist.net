@@ -3,10 +3,13 @@ layout: post
 title: mruby Girls Matsue 1st 開催レポート
 short_title: mruby Girls Matsue 1st レポート
 tags: 0066 mrubyGirlsReport
-post_author: ksbmyk
 created_on: 2026-06-05
+authors:
+  - name: chobishiba
+    github: ksbmyk
+    profile: |
+      Rubyist & Creative Coder
 ---
-
 ## mruby Girls Matsue 1st とは
 
 PicoRuby の作者である [hasumikin](https://x.com/hasumikin) さん、Rails Girls Japan の [emorima](https://x.com/emorima) さん、そして LED で光らせることを楽しんでいた私 chobishiba の 3 人で組み込み Ruby プログラミングのコミュニティ「mruby Girls」を立ち上げました。
@@ -75,11 +78,6 @@ PicoRuby の作者である [hasumikin](https://x.com/hasumikin) さん、Rails 
 PicoRuby は今どんどん開発が進んでいて、始めやすくなっています。[mruby Girls](https://mrubygirls.github.io/) のサイトでもガイドを更新していくので、ぜひみなさんも PicoRuby をはじめてみてください。
 
 <img src="{{base}}{{site.baseurl}}/images/0066-mrubyGirlsMatsue1stReport/group-photo.jpg" width="500px" alt="集合写真">
-
-## 書いた人
-### chobishiba([@chobishiba](https://x.com/chobishiba)) 
-
-Rubyist & Creative Coder
 
 ----
 

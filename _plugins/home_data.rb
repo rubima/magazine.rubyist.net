@@ -49,6 +49,8 @@
 #   号 index: hero_image（/images/ からの相対パス）, hero_caption（その写真の添え書き）, special_title（特集号の背表紙の題）
 #   記事:     thumbnail_text（画像なしタイルの短語）, pickup（true で号内の先頭へ。トップの最新号の一覧に効く。写真の順には効かない）
 
+require "cgi"
+
 module Rubima
   class HomeData < Jekyll::Generator
     safe true
@@ -116,7 +118,7 @@ module Rubima
     end
 
     def decorate(post)
-      post.data["first_image"] = first_image(post)
+      post.data["first_image"] = thumbnail_image(post) || first_image(post)
       post.data["published_on"] ||= published_on(post) # 本体は _plugins/published_on.rb（post_read で決まる）
       dir = post.relative_path[VOLUME_DIR_RE, 1]
       if dir =~ /\A\d{4}\z/
@@ -169,6 +171,16 @@ module Rubima
     # 保険（published_on.rb が先に決めているので普段は通らない）
     def published_on(post)
       (Rubima::PublishedOn.parse_created_on(post.data["created_on"]) || post.date).strftime("%Y-%m-%d")
+    end
+
+    # 任意 frontmatter の thumbnail_image:（/images/ からの相対パス）。本文の一枚目がカードに向かない記事
+    # （真っ黒なゲーム画面など）で、タイル・号の写真に使う一枚を指す（2026-11-20 taea 案）。無ければ本文の一枚目
+    def thumbnail_image(post)
+      path = post.data["thumbnail_image"].to_s.strip.sub(%r{\A/?images/}, "")
+      return nil if path.empty?
+      return path if File.exist?(File.join(@site.source, "images", path))
+      Jekyll.logger.warn "Thumbnail:", "thumbnail_image の #{path} がありません（#{post.relative_path}）"
+      nil
     end
 
     # 本文の最初の画像。リンク切れを掴まないよう実在を確かめる
@@ -274,8 +286,8 @@ module Rubima
       }
     end
 
-    # トップのヒーローのスライドショー（Issue #29-1・2026-11-03 ねこさんと合意）。
-    # 号内記事の冒頭画像を最大 SLIDE_MAX 枚。hero_image（＝この号の表紙）があれば 1 枚目に固定して、
+    # トップのヒーローのスライドショー（Issue #29-1・2026-11-03 ねこさんと合意）。号のページの頭の帯・バックナンバーの見開きも同じ顔ぶれ。
+    # 号内記事の冒頭画像を最大 SLIDE_MAX 枚。足りなければ本文の写真を記事を順に回って足す。hero_image（＝この号の表紙）があれば 1 枚目に固定して、
     # 残りを後ろで回す。リンク先はどの写真も号（Magazine ページ）——記事へは号の目次から辿る（2026-11-03 taea）。
     # 静止 1 枚で出す場所（号の一覧など）は photo を使う。
     # url はその写真の記事（号のページの頭の写真はここへ飛ぶ・Issue #4）。hero_image は記事に紐づかないので url 無し
@@ -285,12 +297,29 @@ module Rubima
       if (cover = idx.data["hero_image"])
         slides << { "image" => cover, "caption" => idx.data["hero_caption"] }
       end
-      members.each do |p|
-        img = p.data["first_image"]
-        next if img.nil? || slides.any? { |s| s["image"] == img }
+      add = lambda do |p, img|
+        return if img.nil? || slides.any? { |s| s["image"] == img }
         slides << { "image" => img, "caption" => "#{p.data["title"]} より", "url" => p.url }
       end
+      # 一巡目: 記事ごとの冒頭画像
+      members.each { |p| add.(p, p.data["first_image"]) }
+      # 足りなければ、記事を順に回って本文の写真を一枚ずつ足す（川崎①・RubyConf①・川崎②・RubyConf②…。2026-11-20 taea 判）。
+      # 二枚目より後はスライドの画面写し・図・グラフが混じりやすいので、写真らしい jpg だけ拾う
+      pools = members.map { |p| [p, photos_of(p) - [p.data["first_image"]]] }
+      while slides.size < SLIDE_MAX && pools.any? { |(_, pool)| pool.any? }
+        pools.each do |(p, pool)|
+          add.(p, pool.shift)
+          break if slides.size >= SLIDE_MAX
+        end
+      end
       slides.first(SLIDE_MAX)
+    end
+
+    # 本文の写真（jpg）を出てくる順に。実在するものだけ
+    def photos_of(post)
+      post.content.to_s.scan(IMAGE_RE).map(&:first).uniq.select do |path|
+        path.match?(/\.jpe?g\z/i) && !path.include?("title_mark") && File.exist?(File.join(@site.source, "images", path))
+      end
     end
 
     # ---- 号のページの目次（Issue #4）----
@@ -299,6 +328,7 @@ module Rubima
     # articles_in_volume の無い号（WIP 号）は同じディレクトリの記事を新しい順に。
     # 本文に目次を書いている号（0064 号まで）は articles_in_volume に移すまで空（本文の目次がそのまま出る）
     DIFFICULTY_NOTE_RE = /[（(]\s*難易度\s*[：:].*?[)）]/m
+    TOC_COMMENT_LINK_RE = %r{\[([^\]]+)\]\((https?://[^\s()]+)\)}i
 
     def toc_of(idx, by_dir)
       dir = idx.relative_path[VOLUME_DIR_RE, 1]
@@ -328,10 +358,12 @@ module Rubima
     end
 
     def curated_entry(x)
-      summary = x["comment"].to_s.gsub(DIFFICULTY_NOTE_RE, "").gsub(/\[([^\]]*)\]\([^)]*\)/, '\1').strip
-      summary = nil if summary.empty?
+      comment = x["comment"].to_s.gsub(DIFFICULTY_NOTE_RE, "").strip
+      summary_html = unless comment.empty?
+        CGI.escapeHTML(comment).gsub(TOC_COMMENT_LINK_RE) { %(<a href="#{Regexp.last_match(2)}">#{Regexp.last_match(1)}</a>) }
+      end
       authors = x["authors"].to_s.strip
-      common = { "summary" => summary, "authors_text" => (authors.empty? ? nil : authors), "no_authors" => x["authors"] == "" }
+      common = { "summary_html" => summary_html, "authors_text" => (authors.empty? ? nil : authors), "no_authors" => x["authors"] == "" }
       if x["id"]
         post = @by_id[x["id"].to_s]
         return { "kind" => "missing", "id" => x["id"].to_s } unless post

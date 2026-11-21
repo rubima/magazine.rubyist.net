@@ -4,6 +4,9 @@ title: 0055号 アクセスランキング
 short_title: 0055号 アクセスランキング
 created_on: 2017-03-26
 tags: 0055 RubyistMagazineRanking
+authors:
+  - name: みよひで
+    github: miyohide
 ---
 {% include base.html %}
 

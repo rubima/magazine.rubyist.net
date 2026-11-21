@@ -2,7 +2,7 @@ require 'yaml'
 require 'date'
 
 class Checker
-  # post_author や created_on を求め始めた号
+  # 著者（authors: / 移行中は post_author）や created_on を求め始めた号
   NEW_HEADER_SINCE = 59
   # この号からは公開日を git のマージ日から引くので created_on を求めない（_plugins/published_on.rb）
   GIT_PUBLISHED_SINCE = 67
@@ -88,7 +88,7 @@ class Checker
     end
   end
 
-  # 59 号以降の記事に post_author / created_on があるかを見る（目次と編集後記は除く。created_on は 0066 号まで）
+  # 59 号以降の記事に著者（authors: / post_author）と created_on があるかを見る（目次と編集後記は除く。created_on は 0066 号まで）
   def check_new_header
     return unless volume && volume.to_i >= NEW_HEADER_SINCE
     return if index_or_editors_note?
@@ -101,10 +101,19 @@ class Checker
     check_created_on
   end
 
+  # 著者は記事の「authors:」に書く（Issue #101）。post_author + 台帳は全号の流し込み（Issue #114）が済むまでの移行中の形
   def check_post_author
+    authors = @header['authors']
+    unless authors.nil?
+      ok = authors.is_a?(Array) && !authors.empty? &&
+           authors.all? { |a| a.is_a?(Hash) && !a['name'].to_s.strip.empty? }
+      @errors << "#{fname}の「authors:」は「- name: 名前」の並びで書いてください（一人以上）。" unless ok
+      return
+    end
+
     raw = @header['post_author']
     if raw.nil? || raw.to_s.strip.empty?
-      @errors << "#{fname}のヘッダに「post_author:」が存在しません。追加してください。"
+      @errors << "#{fname}のヘッダに「authors:」が存在しません。「authors:\n  - name: 名前」の形で追加してください。"
       return
     end
 

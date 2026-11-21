@@ -2,11 +2,11 @@
 layout: post
 title: RegionalRubyKaigi レポート (90) 東京 Ruby 会議 12
 short_title: RegionalRubyKaigi レポート (90) 東京 Ruby 会議 12
-post_author: tokyorubykaigi12
 tags: "0065 regionalRubyKaigi"
 created_on: 2025-09-05
+authors:
+  - name: 東京 Ruby 会議 12 実行委員会 ＆ 参加者のみなさま
 ---
-
 {% include base.html %}
 
 ## {% post_title articles/0065/2025-01-27-0065-TokyoRubyKaigi12Report %}
