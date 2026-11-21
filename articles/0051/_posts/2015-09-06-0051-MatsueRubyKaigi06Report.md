@@ -4,6 +4,26 @@ title: RegionalRubyKaigi レポート (51) 松江 Ruby 会議 06
 short_title: RegionalRubyKaigi レポート (51) 松江 Ruby 会議 06
 created_on: 2015-09-06
 tags: 0051 MatsueRubyKaigi06Report regionalRubyKaigi
+authors:
+  - name: 佐田 明弘
+    github: sada
+    profile: |
+      Matsue.rb にひっそりといるプログラマ。
+  - name: 西田 雄也
+    github: nishidayuya
+    profile: |
+      もうすぐ「プログラマー 35 歳定年説」の該当プログラマ。
+  - name: 橋本 将
+    github: sho-h
+    profile: |
+      Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます
+  - name: 本多 展幸
+    github: nobyuki
+    profile: |
+      プログラミング教育おじさん
+  - name: 井上 裕之
+    profile: |
+      Ruby といろんなものをまぜるが好き。
 ---
 {% include base.html %}
 
@@ -241,27 +261,4 @@ session2 については、残念ながら必要なファイルがインター�
 (T シャツは[株式会社 spice life さんのオリジナル T シャツ作成サービス tmix](http://tmix.jp)からご提供いただきました！)
 
 ![08_party01.jpg]({{base}}{{site.baseurl}}/images/0051-MatsueRubyKaigi06Report/08_party01.jpg) ![08_party02.jpg]({{base}}{{site.baseurl}}/images/0051-MatsueRubyKaigi06Report/08_party02.jpg)
-
-## 著者について
-
-### 西田 雄也 ([@nishidayuya](https://twitter.com/nishidayuya))
-
-もうすぐ「プログラマー 35 歳定年説」の該当プログラマ。
-
-### 佐田 明弘 ([@sada4](https://twitter.com/sada4))
-
-Matsue.rb にひっそりといるプログラマ。
-
-### 井上 裕之 ([@ino_h](https://twitter.com/ino_h))
-
-Ruby といろんなものをまぜるが好き。
-
-### 本多 展幸 ([@nobyuki](https://twitter.com/nobyuki))
-
-プログラミング教育おじさん
-
-### 橋本 将 ([@sho_hashimoto](https://twitter.com/sho_hashimoto))
-
-Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます
-
 

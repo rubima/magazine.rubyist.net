@@ -4,6 +4,13 @@ title: RegionalRubyKaigi レポート (50) TokyuRuby 会議 08
 short_title: RegionalRubyKaigi レポート (50) TokyuRuby 会議 08
 created_on: 2015-09-06
 tags: 0051 TokyuRubyKaigi08Report regionalRubyKaigi
+authors:
+  - name: yukaina
+    github: yukaina
+    profile: |
+      ![yukaina.png]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/yukaina.png)TokyuRuby 会議 08 抽選 &amp; 受付係。<br />
+      普段は Ruby on Rails でストックフォトサイトの開発しています。<br />
+      嫁が今回の LT 王( [@publichtml](https://twitter.com/publichtml) )になりました。<br />
 ---
 {% include base.html %}
 
@@ -265,13 +272,4 @@ TokyuRuby 会議 08 では [@ginkouno](https://twitter.com/ginkouno) が実行�
 他にもたくさんの TokyuRuby 会議 08 の写真が掲載されています。よろしかったらご覧下さい。<br />
 
 ----
-
-#### 著者について
-
-### 三浦 美咲樹 ( [@yukaina](https://twitter.com/yukaina) )
-
-![yukaina.png]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/yukaina.png)TokyuRuby 会議 08 抽選 &amp; 受付係。<br />
-普段は Ruby on Rails でストックフォトサイトの開発しています。<br />
-嫁が今回の LT 王( [@publichtml](https://twitter.com/publichtml) )になりました。<br />
-
 

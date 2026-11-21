@@ -4,6 +4,9 @@ title: 0051 号 アクセスランキング
 short_title: 0051 号 アクセスランキング
 created_on: 2015-09-06
 tags: 0051 RubyistMagazineRanking
+authors:
+  - name: 郡司
+    github: gunjisatoshi
 ---
 {% include base.html %}
 
