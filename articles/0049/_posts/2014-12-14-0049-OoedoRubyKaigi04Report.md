@@ -230,6 +230,7 @@ TechCrunch Japan の編集長であり、今では TOEIC 990点満点の男、 @
 ## mruby hacking guide, @_ksss_
 
 ![13919602771_be66915056.jpg](http://farm8.staticflickr.com/7426/13919602771_be66915056.jpg)
+
 [資料](https://speakerdeck.com/ksss/mruby-hacking-guide)
 @_ksss_ はイベント全体でも何度も名前の出てきた RHG(Ruby Hacking Guide) をもじって mruby hacking guide というタイトルで発表しました。
 

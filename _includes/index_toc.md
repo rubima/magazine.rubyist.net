@@ -63,14 +63,10 @@ articles_in_volume:
 {%- for e in toc.middle -%}{%- include volume/toc_card.html e=e summary=true mix=true -%}{%- endfor -%}
 </div>
 {%- endif -%}
-{%- if toc.rest.size > 0 -%}
-<div class="vol-cards vol-cards-4">
-{%- for e in toc.rest -%}{%- include volume/toc_card.html e=e mix=true -%}{%- endfor -%}
-</div>
-{%- endif -%}
+{%- comment -%} 常設記事・外部リンク・編集後記は、小さいカードの段があればその格子の続きに詰める（段の空き枠を埋める・2026-11-23 taea 判）。
+無ければ自前の 4 列の格子で組む {%- endcomment -%}
 {%- assign toc_rows = toc.extras | concat: toc.afterwords -%}
-{%- if toc_rows.size > 0 -%}
-<div class="vol-cards vol-cards-4 vol-extras">
+{%- capture extra_cards -%}
 {%- for e in toc_rows -%}
 <div class="card vol-card vol-card-text">
 {%- if e.external -%}
@@ -94,6 +90,15 @@ articles_in_volume:
 {%- if forloop.last -%}<span class="vol-extra-end-rule" aria-hidden="true"></span>{%- endif -%}
 </div>
 {%- endfor -%}
+{%- endcapture -%}
+{%- if toc.rest.size > 0 -%}
+<div class="vol-cards vol-cards-4{% if toc_rows.size > 0 %} vol-extras{% endif %}">
+{%- for e in toc.rest -%}{%- include volume/toc_card.html e=e mix=true -%}{%- endfor -%}
+{{ extra_cards }}
+</div>
+{%- elsif toc_rows.size > 0 -%}
+<div class="vol-cards vol-cards-4 vol-extras">
+{{ extra_cards }}
 </div>
 {%- endif -%}
 </div>

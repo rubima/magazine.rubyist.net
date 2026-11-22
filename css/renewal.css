@@ -840,7 +840,10 @@
   .rail-title > a:is(:hover, :focus-visible) svg { opacity: 0.8; transform: none; }
   .article-rail.is-stuck .rail-title { grid-template-rows: 1fr; opacity: 1; }
   /* 開いた時だけ、題の下に罫線と余白（畳んでいる間は高さ 0 なので付けない） */
-  .article-rail.is-stuck .rail-title > a { padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--color-border); }
+  .article-rail.is-stuck .rail-title > a { padding-bottom: 18px; border-bottom: 1px solid var(--color-border); }
+  /* 題の下の空きは次の枠の上に持たせる: 書いた人の枠は貼り付いた時だけ上に 20px、目次はもともと上に 20px（padding）。
+     題の側に margin を持たせると、書いた人の無い記事（0049 RubyKaigi2014 等）で目次の上が二重に空いていた（2026-11-23 taea 判） */
+  .article-rail.is-stuck .rail-author { padding-top: 20px; }
   @media (prefers-reduced-motion: reduce) { .rail-title, .rail-title svg { transition: none; } }
 
   /* 狭い画面だけ現れる三枠（著者・目次・共有） */

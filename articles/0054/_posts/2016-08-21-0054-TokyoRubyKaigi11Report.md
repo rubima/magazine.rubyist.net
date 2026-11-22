@@ -90,7 +90,8 @@ mruby/c においては3つの重要な技術的要素があります。1つ目�
 3つ目は Boot についてです。組み込みシステムでは Boot 処理が大切です。というのも、mruby/c は IoT の文脈等で動くことを想定しており、システムが動作すべきタイミングで即座に処理ができないといけません。そこで Boot 処理は非常に短くある必要があります。
 
 mruby/c は絶賛開発中であり、まだ多くのクラスやメソッドが実装されていません。しかし mruby が動作しない環境で動作するなど利点も多くあり、協力者を募集しているとのことでした。mruby、mruby/c 共に OSS として公開されていますので、興味がある方は是非ご覧ください。
-![DSC05568_.JPG]({{base}}{{site.baseurl}}/images/0054-TokyoRubyKaigi11Report/DSC05568_.JPG)
+
+![DSC05568\_.JPG]({{base}}{{site.baseurl}}/images/0054-TokyoRubyKaigi11Report/DSC05568_.JPG)
 
 ### Rubyに型があると便利か - 栗原 勇樹さん
 

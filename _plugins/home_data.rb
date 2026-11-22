@@ -51,6 +51,7 @@
 #             thumbnail_text（画像なしタイルの短語）, pickup（true で号内の先頭へ。トップの最新号の一覧に効く。写真の順には効かない）
 
 require "cgi"
+require "digest"
 
 module Rubima
   class HomeData < Jekyll::Generator
@@ -310,11 +311,16 @@ module Rubima
     SLIDE_MAX = 5
     def slides_of(idx, members)
       slides = []
+      seen = {} # 同じ絵（中身が同じファイル）は一度だけ。別の記事の画像ディレクトリに同じ表紙が置かれていることがある（0049 号「Ruby のしくみ」）
       if (cover = idx.data["hero_image"])
         slides << { "image" => cover, "caption" => idx.data["hero_caption"] }
       end
       add = lambda do |p, img|
         return if img.nil? || slides.any? { |s| s["image"] == img }
+        file = File.join(@site.source, "images", img)
+        key = File.exist?(file) ? Digest::MD5.file(file).hexdigest : img
+        return if seen[key]
+        seen[key] = true
         slides << { "image" => img, "caption" => "#{p.data["title"]} より", "url" => p.url }
       end
       # 一巡目: 記事ごとの冒頭画像
