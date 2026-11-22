@@ -51,6 +51,8 @@
           {%- if page.author_list.size > 0 %}<li class="meta-author"><span class="meta-faces">{% for a in page.author_list limit:3 %}{% include author_face.html a=a %}{% endfor %}</span>{% include author_names.html authors=page.author_list %}</li>{% endif %}
           <li><time datetime="{{ page.published_on }}">{{ page.published_on }}</time> 掲載</li>
           {%- if page.updated_on %}<li>{{ page.updated_on }} 更新</li>{% endif %}
+          {%- comment -%} 訳の記事（frontmatter の translation: { id, label }。0049 Bangalore と英語版を結ぶ・2026-11-23 taea 判） {%- endcomment %}
+          {%- if page.translation.id %}{% assign tr = site.posts | where_exp: "p", "p.id == page.translation.id" | first %}{% if tr %}<li><a class="meta-translation" href="{{ base }}{{ site.baseurl }}{{ tr.url }}" hreflang="{% if page.translation.label == 'English' %}en{% else %}ja{% endif %}">{{ page.translation.label | escape }}</a></li>{% endif %}{% endif %}
           {%- comment -%} 過去の号の目次から引いた難易度（_plugins/difficulty.rb・Issue #36）。0066 号から廃止 {%- endcomment %}
           {%- if page.difficulty %}<li>難易度：{{ page.difficulty | escape }}</li>{% endif %}
         </ul>

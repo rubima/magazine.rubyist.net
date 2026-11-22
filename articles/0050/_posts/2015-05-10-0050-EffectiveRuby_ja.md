@@ -5,8 +5,8 @@ short_title: 書籍紹介『Effective Ruby』
 created_on: 2015-05-10
 tags: 0050 EffectiveRuby_ja
 authors:
-  - name: るびま編集部
-    github: rubima
+  - name: takkanm
+    github: takkanm
 ---
 {% include base.html %}
 
