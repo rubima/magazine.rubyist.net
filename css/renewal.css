@@ -704,6 +704,8 @@
   .author-entry:nth-child(n+3) { margin-top: 24px; padding-top: 24px; }
   .author-entry:nth-child(even):nth-child(n+3)::before { top: 24px; }
   .author-entry:nth-child(odd):nth-child(n+3)::after { content: ""; position: absolute; top: 0; left: 0; width: 200%; border-top: 1px solid var(--color-border); }
+  /* 最後の段が一人だけの時も、空き枠との境に縦罫（上の段の縦罫の続き） */
+  .author-entry:nth-child(odd):nth-child(n+3):last-child::before { content: ""; position: absolute; top: 24px; bottom: 0; right: 0; border-right: 1px solid var(--color-border); }
   .author-note-shared { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border); }
   /* 書いた人の後に続く「登場する人」の見出し（Issue #80 / #101）。書いた人の塊と罫線で分ける */
   .author-grid + .author-note-title { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); }
@@ -736,6 +738,7 @@
     .author-grid { grid-template-columns: 1fr; }
     .author-grid > .author-entry:nth-child(n) { padding-right: 0; padding-left: 0; }
     .author-grid > .author-entry:nth-child(n)::before, .author-grid > .author-entry:nth-child(n)::after { content: none; }
+    .author-grid > .author-entry:nth-child(n):last-child::before { content: none; }
     .author-entry + .author-entry { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border); }
   }
 
