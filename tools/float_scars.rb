@@ -66,6 +66,13 @@ POST_TITLE = /\A(?:\[WIP\]\s*)?\{%\s*post_title\s[^%]*%\}\s*\z/
 
 def norm(s) = s.to_s.gsub(/[[:space:]]+/, "")
 
+def near_title?(n, t)
+  return false if n.size < 8 # 「編集後記」「書籍紹介」のような短い字は節の見出しのこともあるので題とみなさない
+  return true if t.include?(n) || n.include?(t)
+  pre = n.each_char.zip(t.each_char).take_while { |a, b| a == b }.size
+  pre >= [6, (n.size * 0.6).ceil].max
+end
+
 # 触ってはいけない行（コードの中）の印
 def code_mask(lines)
   fence = nil
@@ -146,8 +153,21 @@ def fix(src, title_keys)
       next if mask[i] || i.zero? || mask[i - 1]
       next unless l =~ /\A:[ \t]+(\S.*)\z/m
       body = $1
-      unless lines[i - 1].match?(NO_DT)
-        eyes << "colon #{head.lines.size + i + 1}行目 「: 」の前が #{lines[i - 1].strip[0, 30].inspect}（dt になり得るので触らない）" if body.match?(/\A\[?!\[/)
+      prev = lines[i - 1]
+      unless prev.match?(NO_DT)
+        next unless body.match?(/\A\[?!\[/)
+        if blank?(prev) || (prev =~ /\A:[ \t]+(\S.*)/ && !$1.match?(/\A\[?!\[/))
+          eyes << "colon #{head.lines.size + i + 1}行目 「: 写真」の前が #{prev.strip[0, 30].inspect}（本物の dl の続きかもしれないので触らない）"
+          next
+        end
+        # 文（または前の写真）にくっついた「: 写真」→ 写真を独立の段落にする。間の <br /> だけの行は消す
+        if prev.match?(SPACER) && i >= 2 && !blank?(lines[i - 2])
+          del[i - 1] = true
+          lines[i] = l.sub(/\A:[ \t]+/, "")
+        else
+          lines[i] = "\n" + l.sub(/\A:[ \t]+/, "")
+        end
+        hits["colon"] << i
         next
       end
       if body.match?(/\A\[?!\[/)
@@ -176,15 +196,8 @@ def fix(src, title_keys)
         j = k + 1
       end
       count = run.sum { |r| spacer_units(lines[r]) }
-      prev = i.positive? ? lines[i - 1] : nil
-      above = (0...i).reverse_each.map { |k| lines[k] }.find { |x| !blank?(x) }
-      below = ((run.last + 1)...lines.size).map { |k| lines[k] }.find { |x| !blank?(x) }
-      if count >= 2 || [above, below].compact.any? { |x| x.match?(IMG_LINE) }
-        (run.first..run.last).each { |r| del[r] = true }
-        hits["br"] << [run.first, count]
-      else
-        eyes << "br  #{head.lines.size + i + 1}行目 一つだけの空きの行 #{lines[i].strip.inspect}（前: #{prev.to_s.strip[0, 30].inspect}）"
-      end
+      (run.first..run.last).each { |r| del[r] = true unless del[r] }
+      hits["br"] << [run.first, count]
       i = run.last + 1
     end
   end
@@ -196,9 +209,17 @@ def fix(src, title_keys)
     if first
       lv, text = lines[first].match(ATX).values_at(1, 3)
       titled = text.match?(POST_TITLE) || title_keys.include?(norm(text))
-      if titled && lv.size == 2
+      level = ->(i) { lines[i].match(ATX)[1].size }
+      nxt = hs[1]
+      # 題に近い字の h2（「〜参加記」「関西 Ruby 会議 06」等）: 題に含まれる・題を含む・頭の 6 割以上が題と同じ。
+      # しかも次の見出しが一段深い（題の下に「はじめに」をぶら下げる組み）時だけ題とみなす
+      near = !titled && lv.size == 2 && nxt && level[nxt] > 2 && title_keys.any? { |t| near_title?(norm(text), t) }
+      if near
+        titled = true
+        eyes << "heading 題に近い h2 を題とみなす（#{text[0, 40]}）"
+      end
+      if titled && lv.size <= 2
         del[first] = true
-        level = ->(i) { lines[i].match(ATX)[1].size }
         rest = hs.drop(1)
         lead = rest.take_while { |i| level[i] > 2 }
         setext = lines.each_index.any? { |i| !mask[i] && i.positive? && lines[i].match?(/\A=+\s*\z/) && !blank?(lines[i - 1]) }
@@ -224,6 +245,7 @@ touched = Hash.new(0)
 FILES.each do |f|
   src = File.read(f)
   fm = (YAML.safe_load(src[/\A---\n(.*?)\n---\n/m, 1].to_s, permitted_classes: [Date]) rescue nil) || {}
+  next if Array(fm["tags"]).include?("index") # 号の目次（index）は記事でないので触らない
   keys = [fm["title"], fm["short_title"]].compact.map { |t| norm(t) }.reject(&:empty?)
   dst, hits, eyes = fix(src, keys)
   next if hits.empty? && eyes.empty?
