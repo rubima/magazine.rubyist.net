@@ -7,9 +7,16 @@ tags: 0050 ShibuyaRubyKaigi01Report regionalRubyKaigi
 authors:
   - name: hokkai7go
     github: hokkai7go
+    profile: |
+      北海道から出てきた Rubyist です。Chef や Ansible を書くことが多いです
   - name: chiastolite
     github: chiastolite
+    profile: |
+      Shibuya.rb 参加当初から高円寺→新宿→恵比寿と流浪してようやく渋谷の Rubyist になりました。
   - name: 5704x3
+    profile: |
+      渋谷でインフラエンジニアやっています。渋谷 Ruby 会議 01 では記録役として写真の撮影とビデオを回したりしていました。
+      最近は本当にスイッチやルーターと戯れる毎日です。
 ---
 {% include base.html %}
 
@@ -197,21 +204,3 @@ Grape だけでは、外部連携まわりなどで辛くなることがある�
 * @cnosuke
 * @chiastolite
 * @bash0C7(アドバイザー)
-
-
-## るびま班
-
-### @hokkai7go
-
-北海道から出てきた Rubyist です。Chef や Ansible を書くことが多いです
-
-### @5704x3
-
-渋谷でインフラエンジニアやっています。渋谷 Ruby 会議 01 では記録役として写真の撮影とビデオを回したりしていました。
-最近は本当にスイッチやルーターと戯れる毎日です。
-
-### @chiastolite
-
-Shibuya.rb 参加当初から高円寺→新宿→恵比寿と流浪してようやく渋谷の Rubyist になりました。
-
-

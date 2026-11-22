@@ -89,6 +89,17 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  // 写真だけの段落（書影を二つ三つ続けた {% isbn_image_right %} 等。昔は右に回り込んで横に並んでいた）は横に並べる（.img-row）。
+  // 文の混じる段落は触らない。CSS の :has() では地の文の有無を見分けられないので JS で印を付ける（2026-11-23 taea 判）
+  if (body) {
+    Array.prototype.forEach.call(body.querySelectorAll('p'), function (p) {
+      var kids = Array.prototype.slice.call(p.children);
+      if (kids.length < 2 || p.textContent.trim()) return;
+      var only = kids.every(function (k) { return k.tagName === 'IMG' || (k.tagName === 'A' && k.children.length === 1 && k.firstElementChild.tagName === 'IMG'); });
+      if (only && p.querySelector('img.right, img.left')) p.classList.add('img-row');
+    });
+  }
+
   function removeTocElement(el) {
     if (!el.id) {
       el.remove();
