@@ -139,7 +139,7 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
   site.posts.docs.select { |post| post.data['tags'].include?('index') }.each do |index|
     page = document.call(index.url)
     controls = page.css('button.vol-reel-toggle')
-    expected_controls = index.data['volume']['slides'].size > 1 ? 1 : 0
+    expected_controls = index.data['volume']['slides'].size >= 3 ? 1 : 0 # 3 枚に満たない号は帯を出さない（_includes/volume/hero.html）
     check.call(controls.size == expected_controls, "#{index.url}: 写真帯の操作ボタンの数が合わない")
     controls.each do |control|
       check.call(control['type'] == 'button' && control.key?('hidden'), "#{index.url}: 写真帯の操作が JS より前に出ている")
