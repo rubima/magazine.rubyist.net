@@ -29,21 +29,36 @@ document.addEventListener('DOMContentLoaded', function () {
       var img = b.querySelector && b.querySelector('img');
       // 見出しの中のアイコンや、width 指定の小さい画像（アバター等）は冒頭写真にしない
       var small = img && parseInt(img.getAttribute('width'), 10) < 320;
-      if (img && (/^H[1-6]$/.test(b.tagName) || small)) continue;
+      // isbn_image の書影（class right / left。元は本文の脇に回り込ませた小さな絵）も上げない（2026-11-23 taea 判）
+      var aside = img && (img.classList.contains('right') || img.classList.contains('left'));
+      if (img && (/^H[1-6]$/.test(b.tagName) || small || aside)) continue;
       if (img && img.src.indexOf('title_mark') === -1) {
         // 書影などのリンクを保つ。画像以外の内容を含むリンクは本文に残す
         var link = img.closest('a');
         if (link && (link.textContent.trim() || link.querySelectorAll('img').length !== 1)) continue;
-        hero.appendChild(link || img);
+        var moved = link || img;
+        var home = { parent: moved.parentNode, next: moved.nextSibling, block: b, blockParent: b.parentNode, blockNext: b.nextSibling };
+        hero.appendChild(moved);
         hero.classList.add('has-img');
         // alt を添え書きに（ファイル名めいた alt は出さない）
         var alt = (img.getAttribute('alt') || '').trim();
+        var cap = null;
         if (alt && !/\.(jpe?g|png|gif|webp)$/i.test(alt)) {
-          var cap = document.createElement('figcaption');
+          cap = document.createElement('figcaption');
           cap.textContent = alt;
           hero.appendChild(cap);
         }
         if (!b.textContent.trim() && b.children.length === 0) b.remove();
+        // 元の幅が冒頭写真の枠の 8 割に満たない写真は引き伸ばされて粗く見えるので、本文の元の位置へ戻す（2026-11-23 taea 判。
+        // 寸法は読み込むまで分からないので、上げてから測る）
+        var demote = function () {
+          if (!img.naturalWidth || img.naturalWidth >= hero.clientWidth * 0.8) return;
+          if (!home.block.parentNode) home.blockParent.insertBefore(home.block, home.blockNext);
+          home.parent.insertBefore(moved, home.next && home.next.parentNode === home.parent ? home.next : null);
+          if (cap) cap.remove();
+          hero.classList.remove('has-img');
+        };
+        if (img.complete) demote(); else img.addEventListener('load', demote, { once: true });
         break;
       }
     }

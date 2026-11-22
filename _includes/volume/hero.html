@@ -13,7 +13,7 @@
 {%- assign n = shots.size -%}
 <header class="vol-hero{% if n == 0 %} vol-hero-nophoto{% endif %}">
   {%- if n == 1 %}
-  <div class="vol-reel vol-reel-still" aria-hidden="true"><img src="{{ base }}{{ site.baseurl }}/images/{{ shots[0].image }}" alt="" decoding="async"></div>
+  {% assign still = shots[0].image %}<div class="vol-reel vol-reel-still" aria-hidden="true"><img src="{{ base }}{{ site.baseurl }}/images/{{ still }}"{% include img_pos.html image=still %} alt="" decoding="async"></div>
   {%- elsif n > 1 %}
   {%- assign reps = 6 | plus: n | minus: 1 | divided_by: n -%}
   {%- assign per_half = n | times: reps -%}

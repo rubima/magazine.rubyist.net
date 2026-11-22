@@ -24,7 +24,7 @@
   <div class="recommend-grid">
     {%- if latest %}
     <a class="reco-latest" href="{{ base }}{{ latest.url }}">
-      {%- if latest.photo %}<div class="reco-latest-img"><img src="{{ base }}{{ site.baseurl }}/images/{{ latest.photo }}" alt="" loading="lazy"></div>{% endif %}
+      {%- if latest.photo %}<div class="reco-latest-img"><img src="{{ base }}{{ site.baseurl }}/images/{{ latest.photo }}"{% include img_pos.html image=latest.photo %} alt="" loading="lazy"></div>{% endif %}
       <p class="reco-latest-title">最新号{% if latest.num %} {{ latest.num }}{% endif %} を読む</p>
       <p class="reco-latest-desc">{% for p in latest.posts limit: 2 %}{{ p.title }}{% unless forloop.last %}、{% endunless %}{% endfor %}{% if latest.posts.size > 2 %}、ほか全 {{ latest.posts.size }} 篇{% endif %}</p>
     </a>
