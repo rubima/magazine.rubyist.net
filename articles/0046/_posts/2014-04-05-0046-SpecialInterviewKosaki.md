@@ -59,7 +59,7 @@ guests:
 ### プロフィール
 
 #### 生年月日、出身地、家族構成
-: ![DSCI3729.JPG](http://lh6.googleusercontent.com/-9lL2AR860Xg/UoYvoRbqjII/AAAAAAAA12A/TMSjJLrZglk/s400/DSCI3729.JPG)
+![DSCI3729.JPG](http://lh6.googleusercontent.com/-9lL2AR860Xg/UoYvoRbqjII/AAAAAAAA12A/TMSjJLrZglk/s400/DSCI3729.JPG)
 
 __卜部__ 本日はよろしくお願いします。最初にプロフィールを簡単に聞かせてください。
 
@@ -227,7 +227,7 @@ __卜部__ 確かに。昔は ruby.h が小さかったから良かったのか�
 ### Ruby に関して
 
 #### Rubyist になったきっかけ
-: ![DSCI3741.JPG](http://lh3.googleusercontent.com/-AKpoaN5mMZs/UoYvwljWClI/AAAAAAAA13k/yiXjB5qu6Kw/s400/DSCI3741.JPG)
+![DSCI3741.JPG](http://lh3.googleusercontent.com/-AKpoaN5mMZs/UoYvwljWClI/AAAAAAAA13k/yiXjB5qu6Kw/s400/DSCI3741.JPG)
 
 __卜部__ そもそも Ruby をやるようになったきっかけは？
 
@@ -343,7 +343,7 @@ __小崎__ 文法は完全に理解してないですよ。複雑な事はして
 ### プログラミング全般
 
 #### Ruby 以外のプログラミング言語あるいはテストの話
-: ![DSCI3743.JPG](http://lh3.googleusercontent.com/-HkeMMmEOldc/UoYvx1ZhIqI/AAAAAAAA13w/-z5sn2ash1Y/s400/DSCI3743.JPG)
+![DSCI3743.JPG](http://lh3.googleusercontent.com/-HkeMMmEOldc/UoYvx1ZhIqI/AAAAAAAA13w/-z5sn2ash1Y/s400/DSCI3743.JPG)
 
 __卜部__ Ruby 以外のプログラミング言語は何を？
 

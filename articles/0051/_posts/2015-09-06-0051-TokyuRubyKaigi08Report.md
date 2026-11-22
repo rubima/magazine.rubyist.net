@@ -92,7 +92,7 @@ TokyuRuby 会議 08 の T シャツスポンサーである spice life 社のサ
 また、社員の皆さんは、tmix 製の T シャツを着てお仕事をされているそうです。<br />
 
 ----
-: ![tatsuosakurai.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/tatsuosakurai.jpg)<br />
+![tatsuosakurai.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/tatsuosakurai.jpg)<br />
 
 つづいて、二番手の実行委員は 07 では実行委員長を務めた<br />
 __tatsuoSakurai(櫻井達生)による「KPT@home」__<br />
@@ -109,7 +109,7 @@ __沢田正 ([@cesare](https://twitter.com/cesare))「会社員→フリーラ�
 沢田さんの、これまでの道のりについて始まり、チームプレイのほうが性に合っているということで会社員 (予) へとのこと。<br />
 
 ----
-: ![ginkouno.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/ginkouno.jpg)<br />
+![ginkouno.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/ginkouno.jpg)<br />
 
 午後に入ると、参加者の酔いもピークになりかけているころ、いつものこれまでの TokyuRuby 会議なら、まだ始まる時間ということに気がつき、実働 8 時間の長さを実感していました。<br />
 まだまだ折り返したばかりのところで、TokyuRuby 会議 08 の実行委員長である [@ginkouno](https://twitter.com/ginkouno) の<br />
@@ -170,7 +170,7 @@ LT「 Rails マダムへの道」の参加者の食いつき具合から、反�
 基調講演では、「(前回の飯王)カッパさんごめんなさい。」で始まり、低糖質のご飯を作るにあたって、何を参考にしてきたのか、次回の TokyuRuby 会議の参戦目標について等、お話していただきました。<br />
 
 #### LT 王
-: ![LT_王になるための武器.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/LT_王になるための武器.jpg)
+![LT_王になるための武器.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/LT_王になるための武器.jpg)
 
 [@publichtml](https://twitter.com/publichtml) さん<br />
 入籍後の絶妙なタイミングでの TokyuRuby 会議ということもあり、<br />

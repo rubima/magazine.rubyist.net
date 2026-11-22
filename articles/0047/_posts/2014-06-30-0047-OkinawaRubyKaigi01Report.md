@@ -10,16 +10,14 @@ authors:
 {% include base.html %}
 
 
-## {% post_title articles/0047/2014-06-30-0047-OkinawaRubyKaigi01Report %}
-
 書いた人: [@cota2n](https://twitter.com/cota2n), [@hanachin_](https://github.com/hanachin), [@kimihito_](https://twitter.com/kimihito_)
 
-### はじめに
+## はじめに
 
 Okinawa.rb の発起人である[@yasulab](https://twitter.com/yasulab)さんが中心となって、沖縄初の「沖縄Ruby会議01」が開催されました。
 
-### 開催概要
-: ![okrk-all.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/okrk-all.jpg)
+## 開催概要
+![okrk-all.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/okrk-all.jpg)
 
 開催日
 : 2014-03-01(土) 13:00 - 18:00
@@ -77,7 +75,7 @@ Okinawa.rb の発起人である[@yasulab](https://twitter.com/yasulab)さんが
 ### 『Rubyを使って3人/日でアプリをリリースしよう』([動画1](http://www.ustream.tv/recorded/44347244)[動画2](http://www.ustream.tv/recorded/44347759))
 
 #### [@masuidrive](https://twitter.com/masuidrive)
-: ![masuidrive.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/masuidrive.jpg)
+![masuidrive.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/masuidrive.jpg)
 
 風呂グラマーとして有名な@masuidriveさん。[wri.pe](https://wri.pe/)を作る過程、ローンチ後の運用部分などのお話を伺いました。「自分が普段使うものを作ろう」と、メモアプリであるwri.peの基本機能を3日で実装したそうです。プレスを打つ、運用、顧客対応などの広い範囲を経験できたことから、何か小さなものでもいいからプロダクトを作ってみることを薦めていました。
 
@@ -98,7 +96,7 @@ Okinawa.rb の発起人である[@yasulab](https://twitter.com/yasulab)さんが
 ### 『Emacsの普通の使い方』([資料](http://kinjo.github.io/okrk01/#/title))
 
 #### [@libkinjo](https://twitter.com/libkinjo)
-: ![libkinjo.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/libkinjo.jpg)
+![libkinjo.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/libkinjo.jpg)
 
 Rubyではirbやpryを使って対話的にプログラムを記述することが出来ますが、@libkinjoさんはEmacsのscratchバッファでelispと対話するようにRubyとも対話したいと考えました。
 comint.elとinf-ruby.elを使ってEmacsバッファ内でRubyのコードを実行し、結果を受け取るデモを実際に動かして頂きました。
@@ -142,7 +140,7 @@ comint.elとinf-ruby.elを使ってEmacsバッファ内でRubyのコードを実
 ### 『rcairoでものづくり』([資料](http://www.slideshare.net/mgwsuzuki/ruby-kaigi-rcairo))
 
 #### [@mgwsuzuki](https://twitter.com/mgwsuzuki)
-: ![rcairo.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/rcairo.jpg)
+![rcairo.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/rcairo.jpg)
 
 2Dグラフィックス用のCライブラリである[cairo](http://cairographics.org/)をRubyでバインディングした[rcairo](https://github.com/rcairo/rcairo)を使って、マイコンボードケースを自動設計を行うプログラムをRubyで作成し、実際にケースを作ってみたという発表でした。今後はGitHubに箱の自動設計のプログラム公開し、パラメータをPull Requestすることで簡単にマイコンボードなどのケースを作れるようにしたいとおっしゃっていました。
 
@@ -157,7 +155,7 @@ comint.elとinf-ruby.elを使ってEmacsバッファ内でRubyのコードを実
 ### 『組み込みにもiOSにもrubyで幸せ（仮）』([資料](http://www.slideshare.net/shumach217/ruby01-31912722))
 
 #### [@shumach217](https://twitter.com/shumach217)
-: ![happy_ruby.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/happy_ruby.jpg)
+![happy_ruby.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/happy_ruby.jpg)
 
 組み込み開発で行われる実機テストを手作業・目視確認からRSpec + Turnipを使った自動化に変更したお話から、iOSの開発においても同様なアプローチができるのではないかと考え、turnipの記述でiOSのデバイスをリモート操作できるテストフレームワークを作成中とのことでした。
 
@@ -174,7 +172,7 @@ comint.elとinf-ruby.elを使ってEmacsバッファ内でRubyのコードを実
 ### 『The Payment System by Ruby』([動画](http://www.ustream.tv/recorded/44351293))
 
 #### [@sowawa](https://twitter.com/sowawa)
-: ![webpay.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/webpay.jpg)
+![webpay.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/webpay.jpg)
 
 開発者向けクレジット決済サービス、[WebPay](https://webpay.jp/)を開発しているウェブペイ株式会社のスポンサーセッションでは、Rubyでセキュアなプログラミングを行う際の注意点を紹介していただきました。シンボルはGCされないので、ユーザー入力をto_symするとメモリリークが起きてしまう問題が起きてしまうという例を取り上げ、シンボルの扱いに注意するようにとのことでした。5分という短いセッションながらも内容が濃いお話でした。
 
@@ -217,7 +215,7 @@ comint.elとinf-ruby.elを使ってEmacsバッファ内でRubyのコードを実
 ### 『るびまの話』
 
 #### [@gunjisatoshi](https://twitter.com/gunjisatoshi)
-: ![gunjisatoshi.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/gunjisatoshi.jpg)
+![gunjisatoshi.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/gunjisatoshi.jpg)
 
 沖縄のRubyistもお世話になっている、[Rubyist Magazine](http://magazine.rubyist.net/)、略称「るびま」の話。
 なんと今年の9月に10周年になるそうです。
@@ -255,7 +253,7 @@ comint.elとinf-ruby.elを使ってEmacsバッファ内でRubyのコードを実
 ### 『カスタムマッチャーを流行らせたい』([資料](https://speakerdeck.com/moro/suggestion-for-rspec-custom-matcher))
 
 #### [@moro](https://twitter.com/moro)
-: ![moro.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/moro.jpg)
+![moro.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/moro.jpg)
 
 RSpecのカスタムマッチャーで、アプリケーションロジックをテストするための語彙を作ると、アプリケーションロジックをテストしやすくなる!楽しくなる!という話でした。
 
@@ -274,7 +272,7 @@ RSpecのカスタムマッチャーで、アプリケーションロジックを
 ### 『mrubyを使うポイント』
 
 #### [田中 和明 准教授](http://www.kyutech.ac.jp/professors/iizuka/i4/i4-2/entry-714.html)
-: ![mruby.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/mruby.jpg)
+![mruby.jpg](https://raw.githubusercontent.com/kimihito/rubima/img-size500/articles/draft/regional_rubykaigi_report/okinawarubykaigi01_hiki/mruby.jpg)
 
 オープンソースでの開発がすすむ軽量rubyこと[mruby](http://www.mruby.org/)を使うポイントについて講演していただきました。
 

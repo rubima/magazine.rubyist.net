@@ -80,7 +80,7 @@ TokyuRuby 会議に初めて参加される方は驚かれるのですが、お�
 希望された数人に前へ出てもらい、プレモルの「美味しい注ぎ方」でグラスに注がれたプレモルと、缶のプレモルを飲み比べました。美味しい注ぎ方、美味しい！　<br />
 
 ----
-: ![suntory02.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/suntory02.jpg)
+![suntory02.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/suntory02.jpg)
 
 そして、もう一つキャンペーンのご案内 LT もありましたが、参加されたみなさまは、応募ハガキ、もちろん応募されましたよね？
 
@@ -110,7 +110,7 @@ TokyuRuby 会議に初めて参加される方は驚かれるのですが、お�
 | 12| 高橋一生| wercker 使ってありがとうと言われるまで (仮)|
 
 ----
-: ![tdakak01.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/tdakak01.jpg)
+![tdakak01.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/tdakak01.jpg)
 
 受付時からプレモルを振る舞われているとはいえ、まだまだはじまったばかり、<br />
 Ruby や GitHub といった技術的な内容も多く、記憶が飛んでしまう前にいろいろ有用な話が聞けました。<br />
@@ -144,7 +144,7 @@ Ruby や GitHub といった技術的な内容も多く、記憶が飛んでし�
 | 11| takkanm| Culture|
 
 ----
-: ![hg01.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/hg01.jpg)
+![hg01.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/hg01.jpg)
 
 この時間になるとアルコールの回り具合いも前半戦より進んで、ますますテンションが高くなってきましたが、後半戦開始早々 yui-knk さんの経理から pry のコミッターになりエンジニアになった話で始まり、
 2 人目平栗さんの「31 歳無職、ベンチャーへ行く」なんかは、会場が静かに聴き入ってしまうくらいカッコいいお話でした。<br />
@@ -182,7 +182,7 @@ TokyuRuby 会議では恒例の飯 (お持ち寄り料理) も、これまで以
 : TokyuRuby 会議 03 からはじまった、お持ち寄り料理に参加者が投票を行い、一番票を集めた料理を提供していただいた参加者に贈られる TokyuRuby 会議の称号です。
 
 #### 無冠の飯王が飯王に！
-: ![kwappa01.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/kwappa01.jpg)
+![kwappa01.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/kwappa01.jpg)
 
 回を追う毎に飯王争奪戦がレベルアップしています。<br />
 前飯王の @2celeb さんとの激戦の末、 @kwappa さんが新飯王の座に着きました。<br />

@@ -49,7 +49,7 @@ guests:
 ### プログラミング全般 (承前)
 
 #### パソコンに初めて触ったのは
-: ![DSCI3731.JPG](http://lh4.googleusercontent.com/-igPlgADdzEg/UoYvp9DOtGI/AAAAAAAA12Q/JySumrdBZdY/s400/DSCI3731.JPG)
+![DSCI3731.JPG](http://lh4.googleusercontent.com/-igPlgADdzEg/UoYvp9DOtGI/AAAAAAAA12Q/JySumrdBZdY/s400/DSCI3731.JPG)
 
 __卜部__ 初めてコードを書いたのは、いつぐらいですか？
 
@@ -332,7 +332,7 @@ __卜部__ まああんまり無いですよね。
 __小崎__ 「テレビは全般的に見てきたのでどのサブシステムでもだいたいわかります」さらに「は？」とか言われて。
 
 #### HPC 部隊で何でも屋さんに
-: ![DSCI3802.JPG](http://lh5.googleusercontent.com/-4peAOjNZ1XU/UoYw18YXToI/AAAAAAAA2GY/t2uyLTbG3CM/s400/DSCI3802.JPG)
+![DSCI3802.JPG](http://lh5.googleusercontent.com/-4peAOjNZ1XU/UoYw18YXToI/AAAAAAAA2GY/t2uyLTbG3CM/s400/DSCI3802.JPG)
 
 __卜部__ 富士通では何をやってきたんですか？
 
@@ -669,7 +669,7 @@ __中村__ 僕、がばっと変えることが多いんで、コミット数は
 __小崎__ [ながちかさんのやつ](http://d.hatena.ne.jp/nagachika/)見てたりすると、nari3 無双の日があったりして、すごく多く感じるけども。
 
 #### 開発環境
-: ![DSCI3807.JPG](http://lh6.googleusercontent.com/-kyT78JUKjmo/UoYw4thJcPI/AAAAAAAA-T8/Z2VUThUFyTY/s400/DSCI3807.JPG)
+![DSCI3807.JPG](http://lh6.googleusercontent.com/-kyT78JUKjmo/UoYw4thJcPI/AAAAAAAA-T8/Z2VUThUFyTY/s400/DSCI3807.JPG)
 
 __卜部__ 使ってるマシンのスペックは？
 

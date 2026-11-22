@@ -40,9 +40,7 @@ authors:
 
 書いた人 : 西田 雄也 さん、佐田 明弘 さん、井上 裕之 さん、本多 展幸 さん、木村 友哉 さん、橋本 将 さん
 
-## {% post_title articles/0052/2015-12-06-0052-MatsueRubyKaigi07Report %}
-
-### はじめに
+## はじめに
 
 2015 年 9 月 26 日 (土) に松江 Ruby 会議 07 が開催されました。今年のテーマは松江 Ruby 会議の発表を通して、一人でも多くの人に Ruby の楽しさを知ってもらいながら、Matsue.rb をよりにぎやかにするというものでした。今年は合計 66 名の方々に参加いただきました。また、YouTube の合計視聴数は 161 名 (2015 年 9 月 28 日現在) でした。
 
@@ -55,7 +53,7 @@ authors:
 * 公式タグ・Twitter: [#matrk07](https://twitter.com/hashtag/matrk07)
 
 
-### Redmine の歴史とアーキテクチャ (ゲスト講演)
+## Redmine の歴史とアーキテクチャ (ゲスト講演)
 
 * 発表者
   * Toshi MARUYAMA 氏 ([@marutosijp](https://twitter.com/marutosijp))
@@ -133,7 +131,7 @@ Redmine が Rails 5 に対応するための課題として、strong parameter �
 
 大きなプロジェクトが長期に渡ってメンテナンスし続けることの大変さが理解できるご講演でした。
 
-### 昼休憩 (LT)
+## 昼休憩 (LT)
 
 お昼ごはんを食べながら、山口友洋氏 ([@tgucchi](https://github.com/tgucchi)) の司会で以下の 5 件の LT の発表が行われました。
 
@@ -162,7 +160,7 @@ Redmine が Rails 5 に対応するための課題として、strong parameter �
 ![03_lt04.jpg]({{base}}{{site.baseurl}}/images/0052-MatsueRubyKaigi07Report/03_lt04.jpg)
 ![03_lt05.jpg]({{base}}{{site.baseurl}}/images/0052-MatsueRubyKaigi07Report/03_lt05.jpg)
 
-### Ruby にみるプログラミングの進化 (基調講演)
+## Ruby にみるプログラミングの進化 (基調講演)
 
 * 発表者
   * まつもとゆきひろ氏 ([@yukihiro_matz](https://twitter.com/yukihiro_matz))
@@ -218,7 +216,7 @@ Redmine が Rails 5 に対応するための課題として、strong parameter �
 ただ、そのような時代がきても、Ruby でプログラミングの楽しさを知った Rubyist たちは、娯楽としてのプログラミングを続けているような気がします。
 Happy Hacking!
 
-### matsuerb.products (2014..2015)
+## matsuerb.products (2014..2015)
 
 * 発表者
   * 橋本 将氏 ([@sho_hashimoto](https://twitter.com/sho_hashimoto))
@@ -240,7 +238,7 @@ Happy Hacking!
 
 最後に橋本氏は未完成のものもある状態のため、俺たちの 2015 年 (の成果がわかる) のはこれからだ！　と締めくくって滑っていました。
 
-### スプラウト.rb 〜 2 年目に突入 !!! 〜
+## スプラウト.rb 〜 2 年目に突入 !!! 〜
 
 * 発表者
   * 松岡 香里 氏 ([@kaorim8](https://twitter.com/kaorim8))
@@ -278,7 +276,7 @@ Sprout.rb は早くも 1 周年を迎えたそうで松岡氏は "コミュニ�
 最後に松岡さんから Sprout.rb の位置付けについておっしゃったことで、既存コミュニティの最初のハードルが高いと思う人の第一歩として活動できたらよいとのことでした。
 今回の発表を見て、とても暖かい雰囲気のコミュニティであることが良く伝わってきました。
 
-### プログラミングコンテスト 結果紹介
+## プログラミングコンテスト 結果紹介
 
 * 発表者
   * 吉岡隆行氏 ([@murateku](https://twitter.com/murateku))、内部 高志氏 ([@Takashi-U](https://github.com/Takashi-U))、倉橋 徹氏 ([@ToruKurahashi](https://github.com/ToruKurahashi))、本多 展幸氏 ([@nobyuki](https://twitter.com/nobyuki))、橋本 将氏 ([@sho_hashimoto](https://twitter.com/sho_hashimoto)) と受賞者の皆さん
@@ -328,7 +326,7 @@ gets;a=gets("").split.sort;b=[];c="";while w=a.shift;d=w.reverse;(i=a.index d)?(
 
 paiza オンラインハッカソンは次回開催予定もあるとの事ですので、もし興味のある方で参加に遅れたという方は是非参加してみてください。
 
-### 学校で使用しているシステムについての話 〜わんわんクラブお仕事おたすけシステム〜
+## 学校で使用しているシステムについての話 〜わんわんクラブお仕事おたすけシステム〜
 
 * 発表者
   * 藤井貴氏
@@ -349,7 +347,7 @@ paiza オンラインハッカソンは次回開催予定もあるとの事で�
 
 システムの更新作業は後輩の学生に引き継がれるため、システムの今後の改善点をあげ、後輩に期待しながら講演を終えられました。
 
-### スモウルビー
+## スモウルビー
 
 * 発表者
   * 高尾宏治 氏 ([@takaokouji](https://twitter.com/takaokouji))
@@ -371,7 +369,7 @@ Ruby プログラミング少年団理事長、副理事長のお二人による
 
 また、身近に高校生以下のプログラミングに興味がありそうな方がいらっしゃいましたら、[本セッションの動画](https://www.youtube.com/watch?v=y-trBvQ0NLg)と[スモウルビー甲子園公式サイト](https://smalruby-koshien.jp)のリンクをご紹介してみてはいかがでしょうか。2016/01/10 まで応募を受け付けているとの事です。
 
-### Ruby Quiz
+## Ruby Quiz
 ![10_rubyquiz.jpg]({{base}}{{site.baseurl}}/images/0052-MatsueRubyKaigi07Report/10_rubyquiz.jpg)
 
 観客・スタッフ全員参加型の Ruby Quiz を開催しました。
