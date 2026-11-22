@@ -33,7 +33,8 @@ authors:
 ## はじめに
 
 2014 年 11 月 1 日に Shibuya.rb の初の地域 Ruby 会議である「渋谷 Ruby 会議 01」を開催しました。 余談ですが今回の開催が Shibuya.rb の記念すべき (無理矢理カウントを合わせたら) 40 回目の開催でした。
-: ![tyabe.jpg]({{base}}{{site.baseurl}}/images/0050-ShibuyaRubyKaigi01Report/tyabe.jpg)
+
+![tyabe.jpg]({{base}}{{site.baseurl}}/images/0050-ShibuyaRubyKaigi01Report/tyabe.jpg)
 
 ## Unconference ～ shibuyarb lunch
 

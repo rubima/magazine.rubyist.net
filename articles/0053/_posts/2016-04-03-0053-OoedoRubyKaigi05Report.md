@@ -29,8 +29,6 @@ authors:
 {% include base.html %}
 
 
-## 大江戸 Ruby 会議 05
-
 2015 年 11 月 08 日 (日) に大江戸 Ruby 会議 05 が開催されました。合計 228 名の方々に参加いただきました。
 
 * 日時: 2015/11/08 (日)
@@ -40,16 +38,16 @@ authors:
 * 主催: Asakusa.rb
 
 
-### はじめに
+## はじめに
 ![open.jpg]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/open.jpg)
 
 毎年大人気である大江戸 Ruby 会議。この記事では、その第五回である大江戸 Ruby 会議 05 の様子について、レポートします[^1]。
 
 長年 Ruby コミッタとして活躍されている、なかむら(う)さんによる基調講演から始まり、発表者全員 Ruby のコミッタで行われた LT、お馴染みになってきた最近 Asakusa.rb で活動している人達が繰り広げる NinjaTalk、そして実はこの会議の公式アカウント([@oedorubykaigi](https://twitter.com/oedorubykaigi))を担当していた江渡浩一郎さんによる特別講演と、大江戸 Ruby 会議だからこそ実現できる盛り沢山な内容でした。
 
-### Keynote
+## Keynote
 
-#### あいおーのはなし
+### あいおーのはなし
 ![unak.jpg]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/unak.jpg)
 
 * 発表者
@@ -60,13 +58,13 @@ authors:
 
 エモい話ではなくテッキーな話を依頼された、というなかむら（う）さんは、Ruby の IO について基調講演を行いました。Ruby 1.9 から POSIX I/O ベースになり利便性があがったものの、Windows での対応にとても苦労が多いとのこと。今後の提案を「ぼくのかんがえたさいきょうのあいおーじっそうあん」と題して、Perl の I/O 実装を参考にした RubyIO （仮称）の提案をし、2.3 の次のバージョンへの導入を目指すと意気込みを語ってくれました。Ruby の深い部分を、軽快な小ネタを挟みながらわかりやすく解説していました。
 
-### Ruby Committers' Lightning Talks
+## Ruby Committers' Lightning Talks
 
 まずは LT から開始しました。
 LT の順番は、Array#shuffle で直前に決められており、
 プログラムにある順番ではないのですが、ここではプログラムの順番でご紹介します。
 
-#### The Kaigi Must Go On
+### The Kaigi Must Go On
 ![a_matsuda.JPG]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/a_matsuda.JPG)
 
 * 発表者
@@ -75,7 +73,7 @@ LT の順番は、Array#shuffle で直前に決められており、
   * [https://speakerdeck.com/a_matsuda/the-kaigi-must-go-on](https://speakerdeck.com/a_matsuda/the-kaigi-must-go-on)
 
 
-#### mruby で mackerel のプラグインを作るはなし
+### mruby で mackerel のプラグインを作るはなし
 ![hsbt.JPG]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/hsbt.JPG)
 
 * 発表者
@@ -84,7 +82,7 @@ LT の順番は、Array#shuffle で直前に決められており、
   * [http://www.slideshare.net/hsbt/mruby-mackerel](http://www.slideshare.net/hsbt/mruby-mackerel)
 
 
-#### Best Commits of the year 2015
+### Best Commits of the year 2015
 ![nobu.JPG]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/nobu.JPG)
 
 * 発表者
@@ -93,7 +91,7 @@ LT の順番は、Array#shuffle で直前に決められており、
   * [https://speakerdeck.com/n0kada/my-best-commits-of-the-year-2015](https://speakerdeck.com/n0kada/my-best-commits-of-the-year-2015)
 
 
-#### TODO
+### TODO
 ![zzak.JPG]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/zzak.JPG)
 
 * 発表者
@@ -101,7 +99,7 @@ LT の順番は、Array#shuffle で直前に決められており、
 * スライド非公開
 
 
-#### 超簡単! 英語でバグレポート
+### 超簡単! 英語でバグレポート
 ![akr.jpg]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/akr.jpg)
 
 * 発表者
@@ -110,7 +108,7 @@ LT の順番は、Array#shuffle で直前に決められており、
   * [http://www.a-k-r.org/pub/2015-11-08-oedo-rubykaigi-05-akr.pdf](http://www.a-k-r.org/pub/2015-11-08-oedo-rubykaigi-05-akr.pdf)
 
 
-#### Information Security Programming in Ruby
+### Information Security Programming in Ruby
 ![nahi.JPG]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/nahi.JPG)
 
 * 発表者
@@ -119,7 +117,7 @@ LT の順番は、Array#shuffle で直前に決められており、
   * [https://docs.google.com/presentation/d/1ZzyRp_xzbcHP5LJGHB-iDkj3bxDj0h1p97dEkxmZJUE/preview#slide=id.p](https://docs.google.com/presentation/d/1ZzyRp_xzbcHP5LJGHB-iDkj3bxDj0h1p97dEkxmZJUE/preview#slide=id.p)
 
 
-#### Go で拡張ライブラリを書くはなし
+### Go で拡張ライブラリを書くはなし
 ![naruse.JPG]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/naruse.JPG)
 
 * 発表者
@@ -128,7 +126,7 @@ LT の順番は、Array#shuffle で直前に決められており、
   * [https://speakerdeck.com/naruse/writing-extension-libraries-in-go](https://speakerdeck.com/naruse/writing-extension-libraries-in-go)
 
 
-#### Re: Power Assert in Ruby
+### Re: Power Assert in Ruby
 ![k_tsj.JPG]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/k_tsj.JPG)
 
 * 発表者
@@ -137,7 +135,7 @@ LT の順番は、Array#shuffle で直前に決められており、
   * [https://speakerdeck.com/k_tsj/re-power-assert-in-ruby](https://speakerdeck.com/k_tsj/re-power-assert-in-ruby)
 
 
-#### Ruby で実は writev(2)が使われているはなし
+### Ruby で実は writev(2)が使われているはなし
 ![mmasaki.JPG]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/mmasaki.JPG)
 
 * 発表者
@@ -146,7 +144,7 @@ LT の順番は、Array#shuffle で直前に決められており、
   * [http://www.slideshare.net/masakimatsushita/rubywritev2](http://www.slideshare.net/masakimatsushita/rubywritev2)
 
 
-#### 超絶技巧プログラミングと Ruby 3.0
+### 超絶技巧プログラミングと Ruby 3.0
 ![mame.JPG]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/mame.JPG)
 
 * 発表者
@@ -155,7 +153,7 @@ LT の順番は、Array#shuffle で直前に決められており、
   * [http://www.slideshare.net/mametter/ruby-30-ruby-05-lt](http://www.slideshare.net/mametter/ruby-30-ruby-05-lt)
 
 
-#### Functional Music Composition
+### Functional Music Composition
 ![nagachika.JPG]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/nagachika.JPG)
 
 * 発表者
@@ -164,11 +162,11 @@ LT の順番は、Array#shuffle で直前に決められており、
   * [https://speakerdeck.com/nagachika/functional-music-composition](https://speakerdeck.com/nagachika/functional-music-composition)
 
 
-### Ninja Talks 1
+## Ninja Talks 1
 
 Asakusa.rb のメンバーによる Ninja Talk、その 1 グループ目です。
 
-#### Rails on Two DBs
+### Rails on Two DBs
 ![knk.jpg]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/knk.jpg)
 
 * 発表者
@@ -179,7 +177,7 @@ Asakusa.rb のメンバーによる Ninja Talk、その 1 グループ目です�
 
 Rails で複数のサービスを運営している時に、ユーザーテーブルなどを他のサービスから利用したい場合の対処方法についての発表でした。Rails のみで複数のデータベースを扱えるものの、複雑なアソシエーションがうまく動かないなど、Rails コントリビューターならではの突っ込んだ解説を聞けました。
 
-#### 強羅で温泉に浸かりながらカードゲームのルールエンジンについて考えてみた
+### 強羅で温泉に浸かりながらカードゲームのルールエンジンについて考えてみた
 ![youchan.JPG]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/youchan.JPG)
 
 * 発表者
@@ -190,7 +188,7 @@ Rails で複数のサービスを運営している時に、ユーザーテー�
 
 カードゲームのルールの解説し、それを Ruby で作成した DSL で表現する方法についての発表でした。最後に Slack をユーザーインターフェースにして大富豪が動くデモがありました。カードゲームの状態遷移の解説が興味深い話でした。
 
-#### SQL 脳から見た Ruby
+### SQL 脳から見た Ruby
 ![yancya.jpg]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/yancya.jpg)
 
 * 発表者
@@ -204,7 +202,7 @@ Rubyist であり、PostgreSQList でもある小栁さんは、
 大変面白いアイデアの数々をご紹介してくれました。
 架空のタクシー会社の料金を SQL で解いてみるなど、面白い実践例が聞けました。
 
-#### 詳解 Burn
+### 詳解 Burn
 ![remone.jpg]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/remone.jpg)
 
 * 発表者
@@ -217,11 +215,11 @@ Rubyist であり、PostgreSQList でもある小栁さんは、
 会場で DSL を使って音楽を奏でるというとても面白い発表をしてくれました。
 Burn の開発は海外でも取り上げられ、台湾の Rubyist とも繋がることができたというとてもいいお話が聞けました。
 
-### Ninja Talks 2
+## Ninja Talks 2
 
 Asakusa.rb のメンバーによる Ninja Talk、その 2 グループ目です。
 
-#### 「Ember コミュニティとわたし」
+### 「Ember コミュニティとわたし」
 ![tricknotes.JPG]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/tricknotes.JPG)
 
 * 発表者
@@ -233,7 +231,7 @@ Asakusa.rb のメンバーによる Ninja Talk、その 2 グループ目です�
 Ember.js コミュニティに焦点を当て 2 部構成で話してくれました。
 1 部は「Ember.js の背景」創始者を筆頭にコミュニティ主導で開発するスタイルで、コンポーネントごとにエキスパートがいて、今後の展望は各々のブログで公開されているそうです。第 2 部の「Ember.js と私」は Ember.js への愛が溢れるお話でした。
 
-#### 「地獄のニューヨーク」
+### 「地獄のニューヨーク」
 ![yuki24.jpg]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/yuki24.jpg)
 
 * 発表者
@@ -245,7 +243,7 @@ Ember.js コミュニティに焦点を当て 2 部構成で話してくれま�
 を受けて、最近まで暮らしていたニューヨークでの話をしてくれました。
 ある人には地獄、でも他の人にも地獄とは限らない。話の断片だけを見て結論を出すのは良くない、ということを話してくれました。質疑応答では Ruby カンファレンスらしからぬ海外の保険事情に関する質問が殺到しました。
 
-#### And they lived happily ever after with ruby?
+### And they lived happily ever after with ruby?
 ![yamaz.jpg]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/yamaz.jpg)
 
 * 発表者
@@ -258,7 +256,7 @@ Ember.js コミュニティに焦点を当て 2 部構成で話してくれま�
 起業の初期から投資などをうけることはプレッシャーにもなる、 だからエンジニアとしての立場を
 生かしたビジネスのやりかたをするのが良いということを言われていたのがとても印象的でした。
 
-#### WebSocket for Web Rubyists
+### WebSocket for Web Rubyists
 ![ryudoawaru.jpg]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/ryudoawaru.jpg)
 
 * 発表者
@@ -271,9 +269,9 @@ Rails で WebSocket を使用してアプリケーションを構築するため
 WebSocket を使うための各種 gem、Rails 5 から追加される ActionCable それぞれの比較と、cookie/URL/header それぞれを利用した認証処理実装時の注意点について解説してくれたことが印象的でした。
 Mu-Fan Teng さんは RubyConf Taiwan や Rails Girls Taipei の主催もしていて、台湾での Ruby の活動も紹介されていました。
 
-### Special Talk
+## Special Talk
 
-#### 共創コミュニティのデザイン
+### 共創コミュニティのデザイン
 ![eto.jpg]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/eto.jpg)
 
 * 発表者
@@ -283,7 +281,7 @@ Mu-Fan Teng さんは RubyConf Taiwan や Rails Girls Taipei の主催もして�
 
 特別講演の江渡浩一郎さんは、自身の経歴を踏まえて、これまでの活動を紹介してくれました。日本科学未来館の「インターネット物理モデル」の展示や、2002 年に開発した qwikWeb という Wiki とメーリングリストを融合したシステムを紹介しました。また、「パターン、Wiki、XP」を著し Wiki の良さを伝えるためその歴史的経緯を明らかにしたこと、いま携わっているニコニコ学会βなどを紹介し、その裏にあった意図を教えてくれました。質疑応答では、開発を終了してしまった qwikWeb はオーパーツのようだったが、思想を引き継いだツールはあるのかとの質問に、（今は亡き） Google Wave は良かったと思う、いまなら GitHub もいいのでは、と回答していました。
 
-### 懇親会
+## 懇親会
 ![party.jpg]({{base}}{{site.baseurl}}/images/0053-OoedoRubyKaigi05Report/party.jpg)
 
 懇親会はメディアテクノロジーラボ様のご好意でリクルート本社ビルのラウンジにて行いました。100 名近い Rubyist たちと寿司、刺身、フルーツと美味しいお酒を堪能しました。akr さんの飛び入り LT が聞けました。

@@ -15,8 +15,6 @@ authors:
 ---
 {% include base.html %}
 
-# Yokohama.rbの紹介と第100回レポート
-
 横浜で行われる老舗の地域.rb  "[Yokohama.rb](https://yokohamarb.doorkeeper.jp/)" がついに  [第100回](https://yokohamarb.doorkeeper.jp/events/87100) を迎えました。本記事ではYokohama.rbの紹介と第100回の様子をお伝えします。
 
 ## Yokohama.rbについて

@@ -111,7 +111,6 @@ photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums
 サイクルが小さくなってくるとコミュニケーションのやり方がより良い方向に変わってきて、お客様のレスポンスが上がる、機能の実現にかかる時間が短くなるなどお客様にとってわかりやすいメリットになっていく。開発者も機能の実現に対して知りたいことを早く知ることができるため、ストレスが少ない開発ができるよい循環が早さを生み出しているようです。
 
 お客様にとってこのメリットがわかりやすいかたちで実現されるとプロジェクトがよりよい方向に進んでいく、というのは、中の人の一人として実感しているところでもあります。やはり、モノの開発の進捗ができたもので確認できるっていうのはお客様にとってわかりやすいので、改めて重要なんだなと思いました。
-<br />
 
 photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums/5920171787238053505/5920172145008264354?authkey=CPKEwsbvycXi_gE&pid=5920172145008264354&oid=106947570136338985096)
 
@@ -128,7 +127,6 @@ Ruby コミッターである西山さんの発表は、[うさぎと亀が動�
 
 筆者もるびまの移行時に編集に参加していたのですが、西山さんと柴田さんの問題の発見と解決が非常に早く、移行後の最初のリリースも今現在も大きな問題はなく、るびまが安定して運用されています。縁の下の力持ちな人がいると助かります。感謝、感謝ですね！
 
-<br />
 photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums/5920171787238053505/5920172260528120562?authkey=CPKEwsbvycXi_gE&pid=5920172260528120562&oid=106947570136338985096)
 
 ## No Test No Ruby by 福井　修さん( [@iR3](https://twitter.com/iR3))
@@ -142,7 +140,6 @@ photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums
 
 私は [turnip](https://github.com/jnicklas/turnip) をまだちゃんと触ったことないんですが良さそうですね。まだちゃんと触ってない方は、福井さんの書かれた [『エンドツーエンドテストの自動化は Cucumber から Turnip へ』](http://magazine.rubyist.net/?0042-FromCucumberToTurnip) を見に行きましょう。
 
-<br />
 photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918238179145421954?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918238179145421954&oid=106027193808506964705)
 
 ## @jugyo さんを支える技術 by jugyo さん( [@jugyo](https://twitter.com/jugyo) )
@@ -158,7 +155,6 @@ jugyo さんを支えているのは主に、OSS、Ruby、[github](https://githu
 
 ただ、仕事をするうえではいわゆる「技術」だけでなく、人と人との関係や目的を見失わずになるべく自分にとってよいボジションに身を置けるように意識されているとのことで、開発力だけでなくそういう行動が jugyo さんを支えているんだな、とわかる発表でした。また、jugyo さんのキャラからあふれる面白さの中に、環境を自分で選ぶ強さみたいなものを感じました。
 
-<br />
 photo by [Nobihiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918238403561133922?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918238403561133922&oid=106027193808506964705)
 
 ## No Sugar 〜私はどのようにして Rails 開発に貢献したか〜 by 梶原　寿宣さん( [@kennyj_jp](https://twitter.com/kennyj_jp) )
@@ -180,7 +176,6 @@ photo by [Nobihiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 
 印象に残ったのは、何かを「選ぶこと」「捨てること」は為すべきことへの集中につながる、ということ。やはり断捨離って大事なんですね。でも、梶原さん、睡眠は十分にとってくださいね。睡眠大事よ！
 
-<br />
 photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918239391218834962?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918239391218834962&oid=106027193808506964705)
 
 ## 平凡なエンジニアと Rails by Jun Fukaya さん( [@fukajun](https://twitter.com/fukajun) )
@@ -196,7 +191,6 @@ photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 
 一人で何もかもやってみるというのは悩みも多くなりますが、発見が非常に多いので怖れずにやってみるのがいいと思います(私は業務でしかできていませんが)。コミュニティをうまく活用し、なければ作ってしまえばいいじゃないというのが fukajun さんらしい感じですね。人は世間の荒波にもまれ、いじられて成長するってことですね。
 
-<br />
 photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918247794493886226?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918247794493886226&oid=106027193808506964705)
 
 ## 京都の大学生が Rubyist として生活費を稼ぎながら生きていくためにしたこと by 足立　壮大さん( [@takehiro0740](https://twitter.com/takehiro0740) )
@@ -214,7 +208,6 @@ photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 
 学生さんや、リモートで働いてみたいと考えている方には非常に参考になる話だったのではないでしょうか。ひとつの仕事のかたちとして、「リモートで働く」というのがもっと一般化されるといいですね。また、コミュニケーションツールや利用しているツールが一箇所にまとまっているっていうのは本当に助かります。環境を作る際には是非参考にしたいですね。
 
-<br />
 photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918248192021514866?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918248192021514866&oid=106027193808506964705)
 
 ## スイーツタイム presented by ひがきさん( [@higaki](https://twitter.com/higaki) )
@@ -238,7 +231,6 @@ photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 ## Lightning Talk
 
 今回のLTは割と掲載して大丈夫か？というキワドい内容が多かったので簡単にw
-<br />
 
 1. .Netで仕事するプログラマがスクリプト言語として使うRuby by [shin_asou](https://twitter.com/shin_asou) さん
   * パッケージ開発で Ruby 使ってくれない……じゃ、コードのジェネレータとして使う！
@@ -299,7 +291,6 @@ photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 
 私もこしばさんの姿勢を見習って次に本気を出す機会を作らないと……
 
-<br />
 photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918252481329456722?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918252481329456722&oid=106027193808506964705)
 
 ## Hobby.new("Ruby").to_work by Tomohiro Hashidate さん( [@joker1007](https://twitter.com/joker1007) )
@@ -317,7 +308,6 @@ photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 
 最も大事なことは「自分を売り込むことだ」ということで発表を締めくくった橋立さん。自分を売り込む、最初の一歩ってちょっと難しいですよね。でも大丈夫。そんなあなたのために [Ruby 関西](http://rubykansai.doorkeeper.jp/)ってコミュニティが(ry
 
-<br />
 photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums/5920171787238053505/5920172968758501810?authkey=CPKEwsbvycXi_gE&pid=5920172968758501810&oid=106947570136338985096)
 
 ## RubyKaigi.rebuild(as: intl_conf) by Shintaro Kakutani さん( [@kakutani](https://twitter.com/kakutani) )
@@ -364,7 +354,6 @@ photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums
 
 過去に開催したものとは違うよ、と言っても再構築って過去の実績があればあるほど難しいと思うんです。それをかなりの変化を取り込んだうえで開催した角谷さんはじめ日本 Ruby の会、RubyKaigi を運営していたスタッフの方々には頭が下がります。ありがとうございます。
 
-<br />
 photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918431713149084098?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918431713149084098&oid=106027193808506964705)
 
 ## 開催してみて

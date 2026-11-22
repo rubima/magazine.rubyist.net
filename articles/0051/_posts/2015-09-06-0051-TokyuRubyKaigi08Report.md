@@ -72,7 +72,8 @@ TokyuRuby 会議は、Ruby に興味のあるエンジニアが集うTokyu.rb �
 実行委員長からの諸注意等と挨拶の後、終焉を告げる者の募集がありました。<br />
 (5 分間の銅鑼を使ったタイマー係)<br />
 今回は、参加者のみなさんで持ち寄ったお酒で乾杯！<br />
-: ![終焉を告げる銅鑼を鳴らす者.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/終焉を告げる銅鑼を鳴らす者.jpg)
+
+![終焉を告げる銅鑼を鳴らす者.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/終焉を告げる銅鑼を鳴らす者.jpg)
 
 ### LT
 
@@ -155,7 +156,8 @@ TokyuRuby 会議ではおなじみの抽選 LT です。LT 発表者ではない
 #### 酒王
 
 [@tagomoris](https://twitter.com/tagomoris) さん
-: ![酒王.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/酒王.jpg)<br />
+
+![酒王.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/酒王.jpg)<br />
 
 たくさんの種類の素敵なお酒を持ってきていただき、基調講演では Ruby Conf サンディエゴに行かれた際の食べ物とお酒のお話をしてくださいました。<br />
 そちらで仕入れたフルーツワインが獲得票を延ばしたのかもしれないですね！<br />
@@ -232,8 +234,8 @@ TokyuRuby 会議、念願の「鏡開き」のために、樽酒( 1.8L )を提�
 
 
 とのことでした。
-<br />
-: ![鏡開き.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/鏡開き.jpg)<br />
+
+![鏡開き.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/鏡開き.jpg)<br />
 
 ### 会場スポンサー
 

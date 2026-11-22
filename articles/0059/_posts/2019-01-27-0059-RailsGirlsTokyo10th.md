@@ -12,8 +12,6 @@ authors:
 ---
 {% include base.html %}
 
-# Rails Girls Tokyo 10th レポート
-
 ## はじめに
 
 2018年10月12日（金）と13日（土）に[株式会社クックパッド様](https://info.cookpad.com/)にて、Rails Girls Tokyo 10th が開催されました。この記事は2日目のワークショップにコーチとして参加した筆者 katorie がイベントの概要と個人的な感想をまとめたものです。

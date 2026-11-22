@@ -13,15 +13,13 @@ authors:
 
 書いた人：ogom
 
-## 関西 Ruby 会議 06
-
-### はじめに
+## はじめに
 
 2015 年 7 月 11 日に開催された関西 Ruby 会議 06 の当日の様子をレポートしたものです。
 
 ![P1030151](http://regional.rubykaigi.org/kansai06/assets/img/report/P1030151.JPG)
 
-### 開催概要
+## 開催概要
 
 開催日
 :  2015 年 7 月 11 日 (土)
@@ -47,7 +45,7 @@ authors:
 まとめ
 :  [スライドまとめ](http://matome.naver.jp/odai/2143661425669201301)
 
-### オープニング
+## オープニング
 
 参加者が 230 名も登録されていましたが、手慣れたメンバーと当日スタッフの連携でスムーズに受付ができました。<br />
 会場は大通りから少し中に入った所なので、当日スタッフが道案内をしてくれたのもよかったです。
@@ -61,7 +59,7 @@ Doorkeeper で募集をしていたので、みなさん「アプリでチェッ
 マイクランナーも傾斜のある階段を俊敏に駆け回っていました。
 ![03-P1030145.JPG]({{base}}{{site.baseurl}}/images/0051-KansaiRubyKaigi06Report/03-P1030145.JPG)
 
-#### Ruby にみるプログラミングスタイルの進化
+### Ruby にみるプログラミングスタイルの進化
 
 基調講演: まつもと ゆきひろ さん
 
@@ -97,7 +95,7 @@ DSL (抽象化を一段上げる) や、メタプロも活用の貢献も大き�
 
 ![P1030476](http://regional.rubykaigi.org/kansai06/assets/img/report/P1030476.JPG)
 
-### スポンサー LT
+## スポンサー LT
 
 スポンサーの特別枠で 5 人の LT がありました。<br />
 Ruby ビジネスフォーラムではスーツ率が高いそうです。
@@ -109,7 +107,7 @@ Ruby ビジネスフォーラムではスーツ率が高いそうです。
 ![m-P1030568.JPG]({{base}}{{site.baseurl}}/images/0051-KansaiRubyKaigi06Report/m-P1030568.JPG)
 ![m-P1030571.JPG]({{base}}{{site.baseurl}}/images/0051-KansaiRubyKaigi06Report/m-P1030571.JPG)
 
-### Rails ガイドを支える技術
+## Rails ガイドを支える技術
 
 講演: @yasulab さん
 
@@ -121,7 +119,7 @@ Rails ガイドを継続的に更新していく技術をデモンストレー�
 「夜中の 3 時までコミットしていました。」…… 会場からの大きな拍手！　 ( 88888888 )
 ![10-P1030540.JPG]({{base}}{{site.baseurl}}/images/0051-KansaiRubyKaigi06Report/10-P1030540.JPG)
 
-### 200 万 Web サイトを支える ロリポップ！　と mruby
+## 200 万 Web サイトを支える ロリポップ！　と mruby
 
 講演: @harasou5 さん
 
@@ -132,7 +130,7 @@ _mod_mruby_ の紹介で、ヒゲの松本さんの紹介に会場は「？？�
 (スライドの_まつもと ゆきひろ さん_と_松本 亮介さん_にはどちらもヒゲがあります。)
 ![12-P1030564.JPG]({{base}}{{site.baseurl}}/images/0051-KansaiRubyKaigi06Report/12-P1030564.JPG)
 
-### スモウルビー 1.0：小学 3 年生から始める Ruby プログラミング
+## スモウルビー 1.0：小学 3 年生から始める Ruby プログラミング
 
 講演: @takaokouji さん
 
@@ -144,7 +142,7 @@ _mod_mruby_ の紹介で、ヒゲの松本さんの紹介に会場は「？？�
 限られた時間でゲームを作り、そのゲームもライブでクリアするパフォーマンスで盛り上がりました。
 ![14-P1030575.JPG]({{base}}{{site.baseurl}}/images/0051-KansaiRubyKaigi06Report/14-P1030575.JPG)
 
-### RSpec、Minitest、使うならどっち？
+## RSpec、Minitest、使うならどっち？
 
 講演: 伊藤 淳一 さん
 
@@ -156,7 +154,7 @@ _伊藤 淳一 さん_は主観的に選ぶなら _RSpec_ だそうです。<br 
 「_Minitest_ は DIYer 気質が強い方に好まれる。」という分析 (仮説)
 ![16-P1030593.JPG]({{base}}{{site.baseurl}}/images/0051-KansaiRubyKaigi06Report/16-P1030593.JPG)
 
-### Rails パフォーマンス基本のキ
+## Rails パフォーマンス基本のキ
 
 講演: @joker1007 さん
 
@@ -168,7 +166,7 @@ _伊藤 淳一 さん_は主観的に選ぶなら _RSpec_ だそうです。<br 
 「最も大事なことは、壊れた窓を放置しない」の言葉は身に突き刺さりました。
 ![18-P1030610.JPG]({{base}}{{site.baseurl}}/images/0051-KansaiRubyKaigi06Report/18-P1030610.JPG)
 
-### API server/client development using JSON Schema
+## API server/client development using JSON Schema
 
 講演: @izumin5210 さん
 
@@ -180,39 +178,39 @@ JSON Schema は YAML で記述できます。(JSON は _{}_ と _""_ の入力�
 _SOAP_ おじさんからの _まさかり_ がくるそうですが、きちんと議論をしたいそうです。
 ![20-P1030620.JPG]({{base}}{{site.baseurl}}/images/0051-KansaiRubyKaigi06Report/20-P1030620.JPG)
 
-### LT 大会
+## LT 大会
 
-#### サーバサイドなおじさんが SPA を趣味で初めて作ってみたときにわかった n のこと (仮)
+### サーバサイドなおじさんが SPA を趣味で初めて作ってみたときにわかった n のこと (仮)
 
 LT: @muryoimpl さん
 
 ![P1030645](http://regional.rubykaigi.org/kansai06/assets/img/report/P1030645.JPG)
 
-#### 受託開発と RubyGems
+### 受託開発と RubyGems
 
 LT: @koic さん
 
 ![P1030663](http://regional.rubykaigi.org/kansai06/assets/img/report/P1030663.JPG)
 
-#### 派遣エンジニアが業務に Ruby を取り入れるまで
+### 派遣エンジニアが業務に Ruby を取り入れるまで
 
 LT: @hayabusa333 さん
 
 ![P1030679](http://regional.rubykaigi.org/kansai06/assets/img/report/P1030679.JPG)
 
-#### インフラの人が Chef や Serverspec (ほか) が Ruby だったおかげですこしプログラムをするようになった
+### インフラの人が Chef や Serverspec (ほか) が Ruby だったおかげですこしプログラムをするようになった
 
 LT: @sawanoboly さん
 
 ![P1030710](http://regional.rubykaigi.org/kansai06/assets/img/report/P1030710.JPG)
 
-#### ActiveAdmin Better Practices
+### ActiveAdmin Better Practices
 
 LT: @ShinsukeKuroki さん
 
 ![P1030723](http://regional.rubykaigi.org/kansai06/assets/img/report/P1030723.JPG)
 
-### キーワードパラメータを支える技術
+## キーワードパラメータを支える技術
 
 基調講演: 笹田 耕一 さん
 
@@ -236,7 +234,7 @@ _笹田 耕一 さん_をイベントに招待すると _Ruby_ のクオリテ�
 また、質問タイムには積極的に手を挙げて会場を盛り上げて頂きました。
 ![25-P1030633.JPG]({{base}}{{site.baseurl}}/images/0051-KansaiRubyKaigi06Report/25-P1030633.JPG)
 
-### クロージング
+## クロージング
 
 大勢の参加者や発表者、スタッフ・スポンサーのおかげで関西では最大級の _Ruby_ のイベントは大成功に終わりました。<br />
 アフターパーティーも 70 名の参加者で賑わいました。(席に座らずあちこちで立ち話で盛り上がるほどでした。)
@@ -245,14 +243,14 @@ _笹田 耕一 さん_をイベントに招待すると _Ruby_ のクオリテ�
 ![m-P1030888.JPG]({{base}}{{site.baseurl}}/images/0051-KansaiRubyKaigi06Report/m-P1030888.JPG)
 ![m-P1030892.JPG]({{base}}{{site.baseurl}}/images/0051-KansaiRubyKaigi06Report/m-P1030892.JPG)
 
-### ノベルティ
+## ノベルティ
 
 関西 Ruby 会議 06 のノベルティーです。T シャツとバック、ステッカーの 3 種です。<br />
 (ステッカーは前夜祭と懇親会でのみ配られたレアアイテムです。)
 
 ![novelty](http://regional.rubykaigi.org/kansai06/assets/img/report/novelty.jpg)
 
-### るびま 担当
+## るびま 担当
 
 レポート: 尾篭 盛 (ogom)
 
