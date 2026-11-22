@@ -23,15 +23,31 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   if (body && hero) {
-    var blocks = Array.prototype.slice.call(body.children, 0, 8);
+    // 上げるのは本文の頭の写真だけ: 地の文を読む前（見出し・「書いた人：」の行・収録メモの dl・md の目次・罫線の間）にある写真。
+    // 文の後ろの写真は文脈の中の一枚なので動かさない（2026-11-23 taea 判。それまでは全記事で頭から 8 塊の中の最初の写真を上げていた）。
+    // Hotlinks（data-hotlinks）だけは今まで通り: 「はじめに」の文の後ろの顔写真を頭に上げる
+    var anyLead = body.hasAttribute('data-hotlinks');
+    var lead = /^(書いた人|著者|筆者|文|写真|編集|聞き手|written by)\s*[：:]/i;
+    var blocks = Array.prototype.slice.call(body.children, 0, anyLead ? 8 : 12);
     for (var i = 0; i < blocks.length; i++) {
       var b = blocks[i];
       var img = b.querySelector && b.querySelector('img');
+      if (!img) {
+        if (anyLead) continue;
+        var text = b.textContent.trim();
+        var skip = /^(H[1-6]|HR|DL|SPAN|SCRIPT)$/.test(b.tagName) || b.id === 'markdown-toc' || !text ||
+          (b.tagName === 'P' && lead.test(text)) ||
+          (b.tagName === 'UL' && /^table of contents?$/i.test(text));
+        if (skip) continue;
+        break; // 地の文に当たった。これより後ろの写真は上げない
+      }
       // 見出しの中のアイコンや、width 指定の小さい画像（アバター等）は冒頭写真にしない
       var small = img && parseInt(img.getAttribute('width'), 10) < 320;
       // isbn_image の書影（class right / left。元は本文の脇に回り込ませた小さな絵）も上げない（2026-11-23 taea 判）
       var aside = img && (img.classList.contains('right') || img.classList.contains('left'));
       if (img && (/^H[1-6]$/.test(b.tagName) || small || aside)) continue;
+      if (!anyLead && b.textContent.trim()) break; // 写真が文と同じ段落にある＝地の文の中の写真
+      if (!anyLead && b.querySelectorAll('img').length > 1) break; // 写真が並ぶ段落（組み写真）は一枚だけ抜くと崩れる
       if (img && img.src.indexOf('title_mark') === -1) {
         // 書影などのリンクを保つ。画像以外の内容を含むリンクは本文に残す
         var link = img.closest('a');
@@ -49,16 +65,25 @@ document.addEventListener('DOMContentLoaded', function () {
           hero.appendChild(cap);
         }
         if (!b.textContent.trim() && b.children.length === 0) b.remove();
-        // 元の幅が冒頭写真の枠の 8 割に満たない写真は引き伸ばされて粗く見えるので、本文の元の位置へ戻す（2026-11-23 taea 判。
-        // 寸法は読み込むまで分からないので、上げてから測る）
-        var demote = function () {
-          if (!img.naturalWidth || img.naturalWidth >= hero.clientWidth * 0.8) return;
+        // 元の幅が冒頭写真の枠の 8 割に満たない写真は引き伸ばされて粗く見えるので、本文の元の位置へ戻す。
+        // Hotlinks だけは頭に残し、引き伸ばさず元の大きさで置く（.is-natural）。読めない絵はどの記事でも本文へ戻す
+        // （2026-11-23 taea 判。寸法は読み込むまで分からないので、上げてから測る）
+        var sendBack = function () {
           if (!home.block.parentNode) home.blockParent.insertBefore(home.block, home.blockNext);
           home.parent.insertBefore(moved, home.next && home.next.parentNode === home.parent ? home.next : null);
           if (cap) cap.remove();
-          hero.classList.remove('has-img');
+          hero.classList.remove('has-img', 'is-natural');
         };
-        if (img.complete) demote(); else img.addEventListener('load', demote, { once: true });
+        var measure = function () {
+          if (!img.naturalWidth) return sendBack();
+          if (img.naturalWidth >= hero.clientWidth * 0.8) return;
+          if (anyLead) hero.classList.add('is-natural'); else sendBack();
+        };
+        if (img.complete) measure();
+        else {
+          img.addEventListener('load', measure, { once: true });
+          img.addEventListener('error', sendBack, { once: true });
+        }
         break;
       }
     }
