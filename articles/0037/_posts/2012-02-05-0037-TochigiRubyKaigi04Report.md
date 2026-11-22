@@ -4,19 +4,19 @@ title: RegionalRubyKaigi レポート (27) とちぎ Ruby 会議 04
 short_title: RegionalRubyKaigi レポート (27) とちぎ Ruby 会議 04
 created_on: 2012-02-05
 tags: 0037 TochigiRubyKaigi04Report regionalRubyKaigi
+authors:
+  - name: とちぎ Ruby 会議 04 実行委員会
 ---
 {% include base.html %}
 
 
-## とちぎ Ruby 会議 04
-
-### はじめに
+## はじめに
 
 12 月 3 日(土)は前日の夜から冷たい雨が降っていました。当日朝は JR 宇都宮線ダイヤが乱れてたりして、参加者のみなさんが無事に着けるか[心配](http://togetter.com/li/222458)でしたが、無事に開催することができました。
 
 今回の会場は東那須野公民館で、ここは[とちぎ Ruby 会議 01 ](http://jp.rubyist.net/magazine/?0026-TochigiRubyKaigi01Report)が開催された場所でもあります。
 
-### とちぎ Ruby 会議 04 について
+## とちぎ Ruby 会議 04 について
 
 開催日
 : 2011 年 12 月 3 日(土) 13:00 - 17:00

@@ -4,6 +4,13 @@ title: RubyMotion のご紹介
 short_title: RubyMotion のご紹介
 created_on: 2012-09-05
 tags: 0039 IntroductionToRubyMotion
+authors:
+  - name: 海老沢 聡
+    github: satococoa
+    profile: |
+      原宿のとある会社でスマートフォンアプリの開発をしています。現在 Rails + RubyMotion でアプリ開発中。
+
+      先日 RubyMotion で開発した自身初の iPhone アプリをリリースし、見事 AppStore 無料のトップを頂きました！
 ---
 {% include base.html %}
 
@@ -631,12 +638,4 @@ spec の実行結果に色を付ける gem です。
 RubyMotion は若くて勢いのあるプロジェクトです。バグも相当減ってきた実感がありますし、次々と便利で新しい機能が追加されています。近々デバッガやdefine_methodの追加などの大きなアップデートも控えています。
 
 RubyMotion やこの記事を通じて、多くの方が楽しく iOS アプリの開発ができるようになることを願っています。
-
-## 著者について
-
-海老沢 聡 ([@satococoa](https://twitter.com/satococoa/))  
-原宿のとある会社でスマートフォンアプリの開発をしています。現在 Rails + RubyMotion でアプリ開発中。
-
-先日 RubyMotion で開発した自身初の iPhone アプリをリリースし、見事 AppStore 無料のトップを頂きました！
-
 

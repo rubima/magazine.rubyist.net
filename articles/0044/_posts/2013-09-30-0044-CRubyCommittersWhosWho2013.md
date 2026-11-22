@@ -11,16 +11,14 @@ authors:
 {% include base.html %}
 
 
-## CRuby Committers Who's Who
-
-### はじめに
+## はじめに
 
 この記事は 2013 年 5 月 30 日から 6 月 1 日にかけて開催された [RubyKaigi 2013](http://rubykaigi.org/2013/) で筆者が行った発表 [CRuby Committers Who's Who in 2013](http://rubykaigi.org/2013/talk/S79) を再現して加筆したものです。
 
 この発表後の反響をきいてみると、普段 Ruby を利用していても CRuby そのものの開発がどのように行なわれているのか、どんな人が Ruby を開発しているのかというのは、著者が思っていた以上に知られていないようでした。
 そこで発表時からさらに数名のコミッターの紹介を追加して、どんな人が Ruby を開発しているのかその雰囲気を紹介してみたいと思います。
 
-### CRuby の開発について
+## CRuby の開発について
 
 筆者が 2011 年の RubyKaigi 2011 の LT で「[ruby-trunk-changes 統計版](http://rubykaigi.org/2011/ja/schedule/details/17M10_01)」という発表をした当時、平均 1 日 9.2 回コミットがありました。
 RubyKaigi 2013 での発表( 2013 年 5 月)時点の過去 1 年間の平均は 1 日 12.4 回になっていました。およそ 35% も変更頻度が増えています。
@@ -33,7 +31,7 @@ RubyKaigi 2013 での発表( 2013 年 5 月)時点の過去 1 年間の平均は
 CRuby の開発の議論は主にメーリングリスト(ruby-core および ruby-dev)や Redmine による BTS 上で行なわれています(IRC や Twitter 上での場外乱闘もままありますが)。新機能の追加など重要な議題はコミッターが実際に集る開発者会議で Matz の采配を仰いだり開発者間で議論してアイデアを出し合ったりします。やはり実際に顔を合わせて議論すると話が早いようで、開発者会議後はどっと機能追加や仕様変更が行なわれる傾向にあります。
 また開発者会議は主に日本語で行なわれていますが、Redmine 上での議論は英語のほうが流量が多く、日本語の ML だけ購読していると最新の機能の議論などには乗り遅れること必至という状態です。
 
-### CRubyコミッター紳士名鑑
+## CRubyコミッター紳士名鑑
 
 svn.ruby-lang.org に登録されている SSH 鍵の情報によると現在 82 名(?)のコミット権を持つアカウントが存在するそうです。現在は既にあまり活発に活動されていないかたもいるので、ここ 1 年くらいに限定すると活動しているのはそのうち 40 名ちょっとくらいです。
 
@@ -41,7 +39,7 @@ svn.ruby-lang.org に登録されている SSH 鍵の情報によると現在 82
 
 また、筆者が CRuby のコミットを観察してきた経験を生かし、その人のコミットのなかから印象深いものを選んで一緒に紹介してみます。
 
-#### ![0ec4920185b657a03edf01fff96b4e9b.jpg](http://www.gravatar.com/avatar/0ec4920185b657a03edf01fff96b4e9b.jpg) matz
+### ![0ec4920185b657a03edf01fff96b4e9b.jpg](http://www.gravatar.com/avatar/0ec4920185b657a03edf01fff96b4e9b.jpg) matz
 
 まずはいわずと知れた「Rubyのパパ」Matz です。
 もちろん Matz も CRuby のコミッターです。CRuby の開発においては最近はあまり直接コミットをすることはなくて、主に新機能や仕様変更の提案について OK か NG かを判定するというのが主な仕事です。
@@ -66,7 +64,7 @@ Matz 先生 「うむ(カチャカチャカチャ。ッタァーン!)」
 
 ところでこのコミットにはコミットログが書かれていません。コミットログなしでコミットして許されるのも matz だけだと思います(と、発表時に発言したら irc で「いや、許されないだろ」とツッコミが入ってました。次回は何卒一言お願いします)。
 
-#### ![f1d6cc2b735bfd82c8773172da2aeab9.jpg](http://www.gravatar.com/avatar/f1d6cc2b735bfd82c8773172da2aeab9.jpg) nobu
+### ![f1d6cc2b735bfd82c8773172da2aeab9.jpg](http://www.gravatar.com/avatar/f1d6cc2b735bfd82c8773172da2aeab9.jpg) nobu
 
 パッチモンスターこと nobu、なかださんです。
 なかださんは CRuby に対して最も多くのコミットをしているコミッターで、不具合の報告をすると既にそれを修正するパッチを持っていてどこからかそれを取り出してくるということから「パッチ袋を持っている」「パッチモンスター」と呼ばれるようになりました。
@@ -104,7 +102,7 @@ TH_PUSH_TAG() で rb_vm_tag の linked list に繋ぐ処理までは rb_jmpbuf_t
 
 とまあ大変こみ入った問題でした。デバッグも大変だったと思います。よくこんなのに気がついたなーと思います。すごいですね。
 
-#### ![308cbef6e86dfc49cce3b2d4cf42aedc.jpg](http://www.gravatar.com/avatar/308cbef6e86dfc49cce3b2d4cf42aedc.jpg) ko1
+### ![308cbef6e86dfc49cce3b2d4cf42aedc.jpg](http://www.gravatar.com/avatar/308cbef6e86dfc49cce3b2d4cf42aedc.jpg) ko1
 
 次は ko1 ことささださんです。
 
@@ -132,7 +130,7 @@ RGenGC はインタプリタ全体でオブジェクトの取り扱いに変更�
 ささださんが主にターゲットとしているのは、Refinements とか prepend のように言語仕様に関わる部分よりは、デバッグやプロファイルをサポートする機能であることが多いです。
 CRuby そのものに興味がある人間からすると非常に魅力的で興味深い機能追加をたくさんされています。
 
-#### ![b11f10c4cd9d53970e7be20caa43f940.jpg](http://www.gravatar.com/avatar/b11f10c4cd9d53970e7be20caa43f940.jpg) akr
+### ![b11f10c4cd9d53970e7be20caa43f940.jpg](http://www.gravatar.com/avatar/b11f10c4cd9d53970e7be20caa43f940.jpg) akr
 
 次は akr さんこと田中哲さんです。
 akr さんは組込みクラスの Time や socket, stringio, open-uri, pathname など数々のライブラリのメンテタでもありますが、それに限らず広範囲に修正を行なっています。
@@ -161,7 +159,7 @@ akr さんのコミットは1つではなくて、同じテーマに沿った一
 
 ちなみにこの一連の修正については akr さんの RubyKaigi 2013 の Keynote [Fight with Diversity](http://rubykaigi.org/2013/talk/S82) で詳しく語られていますので、ぜひ動画でご覧ください。
 
-#### ![8cbb39dadafaf2287a83a13ee4981ec9.jpg](http://www.gravatar.com/avatar/8cbb39dadafaf2287a83a13ee4981ec9.jpg) usa
+### ![8cbb39dadafaf2287a83a13ee4981ec9.jpg](http://www.gravatar.com/avatar/8cbb39dadafaf2287a83a13ee4981ec9.jpg) usa
 
 次は usa さんです。
 usa さんは Windows のプラットフォームメンテナです。また安定版ブランチ 1.9.3 のブランチメンテナでもあります。
@@ -174,7 +172,7 @@ usa さんは Windows のプラットフォームメンテナとして、Unix �
 
 Ruby は UNIX の文化圏で産まれた言語なので、UNIX 的な環境を前提とした機能が多くて、それを Windows でも動くようにするためには少数のコミッタによって大きな労力がはらわれています。
 
-#### ![9361878d459f1709feec780518946ee5.jpg](http://www.gravatar.com/avatar/9361878d459f1709feec780518946ee5.jpg) naruse
+### ![9361878d459f1709feec780518946ee5.jpg](http://www.gravatar.com/avatar/9361878d459f1709feec780518946ee5.jpg) naruse
 
 次は naruse さんです。
 成瀬さんは CRuby の Multilingualization(多言語化)や正規表現エンジン(鬼雲。鬼雲は田中さんという別のかたがメンテされていますが、CRubyに修正を取り込んだりするのは主に成瀬さんが行なっています)、拡張ライブラリ nkf のメンテナです。
@@ -191,7 +189,7 @@ Ruby は 1.9 から文字列がエンコーディングを持つようになり�
 また成瀬さんはテストがエラーになった時にその原因を追求して修正し、テストが常にグリーンになるように努めるという活動も熱心に行なっていらっしゃいます。
 CI はエラーが発生している状態が続くと、他の変更によるエラーを見逃しやすくなったり、後から不具合の原因のコミットを調査する時にもわかりにくくなってしまいますので、CI をグリーンに保つというのは非常に重要なことで、環境依存や稀に起きるエラーの対処などにもかなり労力を割いています。
 
-#### ![02da662c083396641da96c1d32fc86ed.jpg](http://www.gravatar.com/avatar/02da662c083396641da96c1d32fc86ed.jpg) kosaki
+### ![02da662c083396641da96c1d32fc86ed.jpg](http://www.gravatar.com/avatar/02da662c083396641da96c1d32fc86ed.jpg) kosaki
 
 次は kosaki さんです。
 kosaki さんは「ガチャピン先生」という愛称で親しまれている愛されキャラですが、CRuby のコミッターの他に Linux Kernel の開発者としても活躍されていて、主にメモリ管理を担当されているとのことです。
@@ -207,7 +205,7 @@ Kernel のシステムコールの仕様を変更するという方法で修正�
 
 このシステムコールの挙動は CRuby の実装の都合には合わなかったものの、不具合と言えるものではなく、カーネル開発者の間では互換性を崩すことが問題視されたそうで、この変更を入れることを説得するのには苦労されたとのことです。
 
-#### ![9f859654c118bcd2f67cc763baf0de7a.jpg](http://www.gravatar.com/avatar/9f859654c118bcd2f67cc763baf0de7a.jpg) nari
+### ![9f859654c118bcd2f67cc763baf0de7a.jpg](http://www.gravatar.com/avatar/9f859654c118bcd2f67cc763baf0de7a.jpg) nari
 
 次は Mr. GC こと nari さんです。 CRuby の GC (Garbage Collector) の開発をされています。 LazySweep や Bitmap Marking など Ruby の GC を改造して効率化する仕事をされています。
 一部では Lazy Sweep により SEGV が誘発されるので Lazy Sweep を止めることができるようにするパッチが当てられているというのをきいたことがありますけど……。
@@ -220,14 +218,14 @@ r37432 は Kernel#__dir__ というメソッドを追加して、実行中のス
 Kernel#__dir__ は 2.0.0から使えます。Load Path の設定などで比較的使いたくなる場面が多いので便利なメソッドです。
 GC の権化のように思われている nari さんですが、こんな変更も行なっているということで紹介してみました。
 
-#### ![7fe945668a4fc098e886e20dea71d2ee.jpg](http://www.gravatar.com/avatar/7fe945668a4fc098e886e20dea71d2ee.jpg) zzak
+### ![7fe945668a4fc098e886e20dea71d2ee.jpg](http://www.gravatar.com/avatar/7fe945668a4fc098e886e20dea71d2ee.jpg) zzak
 
 次は zzak さんです。zzak さんは比較的最近コミット件を取得されたかたで、主にソースコード内にコメントとして埋め込まれた RDoc のドキュメントのメンテナンスを行なっていて、最近活発に活動されているコミッターのひとりです。
 特に海外からのドキュメントの追加や修正の pull request は多くて、現在は主に zzak さんがこれを対処してくれています。
 
 ドキュメントの修正が主ということでどれか1つのコミットを選ぶということができませんでしたが、るりまとの協調や Ruby の開発への貢献についてカンファレンスで発表するなど精力的に活動されています。
 
-#### ![18a797893e6768e048c1d15429f96bb4.jpg.jpg](http://www.gravatar.com/avatar/18a797893e6768e048c1d15429f96bb4.jpg.jpg) shugo
+### ![18a797893e6768e048c1d15429f96bb4.jpg.jpg](http://www.gravatar.com/avatar/18a797893e6768e048c1d15429f96bb4.jpg.jpg) shugo
 
 次は shugo こと前田さんです。
 前田さんは mod_ruby や eruby といったプロジェクトの開発者であり、Ruby 本体ではセキュリティモデルのメンテナであり、古くは Continuation の発案者でもあります。
@@ -244,28 +242,28 @@ GC の権化のように思われている nari さんですが、こんな変�
 Github 上でのこのコミットの差分を表示したスクリーンショットを取ってみました。これでも実は全体の 2/3 くらいです。赤く色付けされているのが削除された行なので、こうしてみると折角作った実装をかなりの量削ることになってしまったのがわかります。
 現在 2.1 では Module のスコープ内でも Module#using が利用できるようになり、Refinements の機能が復活しつつあるので、2.1 のリリースをお楽しみに。
 
-#### ![f24ff61beb80aa5f13371aa22a35619c.jpg](http://www.gravatar.com/avatar/f24ff61beb80aa5f13371aa22a35619c.jpg) mame
+### ![f24ff61beb80aa5f13371aa22a35619c.jpg](http://www.gravatar.com/avatar/f24ff61beb80aa5f13371aa22a35619c.jpg) mame
 
 mame さんは 2.0.0 のリリースマネージャであり、キーワード引数、private 定数、Range#bsearch などの提案&amp;実装を行ったコミッターです。
 趣味では Quine や競技プログラミングの道を邁進していて、「超絶技巧プログラマ」「変態(褒め言葉)」としても有名です。最近発表された[Quineリレー](http://d.hatena.ne.jp/ku-ma-me/20130715/p1)では海外にまでその名を轟かせているようです。正直読んでもなにがなんだかわかりません。
 
 最近はこれらの趣味と本業で忙しいようで、Ruby 2.0.0 のメンテナンスは nagachika (著者) が、2.1.0 のリリースマネージャは naruse さんが引き継いでいます。
 
-#### ![eabad423977cfc6873b8f5df62b848a6.jpg](http://www.gravatar.com/avatar/eabad423977cfc6873b8f5df62b848a6.jpg) hsbt
+### ![eabad423977cfc6873b8f5df62b848a6.jpg](http://www.gravatar.com/avatar/eabad423977cfc6873b8f5df62b848a6.jpg) hsbt
 
 hsbt さんは 2013 年 2 月 23 日 Ruby 生誕 20 周年パーティーの日に開催された開発者会議で www.ruby-lang.org の環境移行などを提案してコミッターになりました。
 その後 www.ruby-lang.org の移行、Redmine の改修、サーバ管理業などなどまさに CRuby の開発を支える縁の下の力持ちとして八面六臂の活躍をされています。著者もリリースのたびにお世話になっています。最近は ruby-lang.org が乗っていたサーバの故障で FTP やメーリングリストに[障害が発生した時](https://www.ruby-lang.org/ja/news/2013/08/06/status-issue/)にもその復旧に奔走されていました。本当にお疲れさまです。 Ruby を使っている人は皆 hsbt さんに足を向けて眠れません。
 
 また hsbt さんは [http://ci.hsbt.org/](http://ci.hsbt.org/) というサイトで CRuby の trunk の最新版でメジャーな Ruby のプロジェクトのテストが動くかをチェックする Jenkins による自動テストを管理されていて、trunk の変更により動かなくなるプロダクトがないか監視するのに一役買っています。
 
-#### ![e7cff3cfd41c495e1012227d7dc24202.jpg](http://www.gravatar.com/avatar/e7cff3cfd41c495e1012227d7dc24202.jpg) luislavena
+### ![e7cff3cfd41c495e1012227d7dc24202.jpg](http://www.gravatar.com/avatar/e7cff3cfd41c495e1012227d7dc24202.jpg) luislavena
 
 luislavena さんは Windows 版の Ruby のパッケージのひとつ RubyInstaller の作者の方です。 Windows 上で動作する CRuby は大きく分けて mswin 版、 mingw 版、 cygwin 版などがありますが RubyInstaller は MinGW を使ってビルドされているパッケージです。
 また luislavena さんは RubyInstaller のパッケージのビルドとテストを自動的に実施する ci.rubyinstaller.org というサイトをメンテナンスされています。最近 rubyci.org にも mswin 版の環境が追加されて(そちらは unak さんがメンテナンスされています) Windows 版の CI が増えていますが、それまでは ci.rubyinstaller.org が唯一の Windows 版の CRuby の CI でした。
 開発環境として Linux や Mac OS X を常用しているコミッターがうっかり Windows 環境を壊してしまうという事態はよく起きるので、それに一早く気づくためには非常に有用です。もっともこちらを常時チェックしている人はあまり居ないかもしれませんけど。
 安定版ブランチメンテナとしても、rubyci.org と並んでバックポートで何か壊していないかチェックするために非常に助かっているサービスです。
 
-#### ![bcb6acc9d0d9bef99e033b36c3d32ca9.jpg](http://www.gravatar.com/avatar/bcb6acc9d0d9bef99e033b36c3d32ca9.jpg) charliesome
+### ![bcb6acc9d0d9bef99e033b36c3d32ca9.jpg](http://www.gravatar.com/avatar/bcb6acc9d0d9bef99e033b36c3d32ca9.jpg) charliesome
 
 charliesome さんは数年前からちょくちょくメーリングリストやチケットで CRuby のコア部分について不具合報告や提案でパッチを送ってきていた方で、最近(と言ってももう去年のことでした)コミット権を取得されています。
 送られていたパッチをみると CRuby の内部の構造にはかなり詳しいようで、最近はメソッドキャッシュの改善など、インタプリタのコアな部分に手を入れるコミットをしています。
@@ -281,7 +279,7 @@ CRuby のインタプリタにおいてメソッドの探索というのは重�
 
 [https://rubylts.com/](https://rubylts.com/)
 
-#### svn
+### svn
 
 最後に svn さんを紹介します。
 svn さんは長年にわたって、ほぼ毎日コミットしている古株のコミッターで、version.h というヘッダに定義されている更新日付を更新するという仕事を黙々と続けています。
@@ -290,7 +288,7 @@ svn さんは他のコミッターがその日最初にコミットするとす�
 
 RubyKaigi での発表のあと、この直前のコミットをした usa さんにきいたところによると、実は svn さんにキリ番を取らせるためにわざと調節していたんだそうです。
 
-#### ![5cf8f058a4c094bb708174fb43e7a387.jpg](http://www.gravatar.com/avatar/5cf8f058a4c094bb708174fb43e7a387.jpg) nagachika
+### ![5cf8f058a4c094bb708174fb43e7a387.jpg](http://www.gravatar.com/avatar/5cf8f058a4c094bb708174fb43e7a387.jpg) nagachika
 
 一番最後に自己紹介になります。著者は現在安定版 2.0.0 ブランチのメンテナとして、不具合修正等をバックポートして、パッケージをリリースする仕事をしています。
 また CRuby の trunk へのコミットを毎日読んで、日本語でブログに短い解説を書く ruby-trunk-changes という活動をしています。
@@ -300,7 +298,7 @@ RubyKaigi での発表のあと、この直前のコミットをした usa さ�
 ruby-trunk-changes は最初日々の変更を読むことで勉強になるかなと思って始めたことですが、長く続けていると次第に Ruby の変更についての外部記憶みたいなものになっていて、不具合っぽい挙動や欲しい新機能の話を聴いたら、心当たりのあるキーワードで検索してみると解説が書いてあって、それtrunk で直してるとか、その機能 trunk にはあるよとかわかって便利なので自分でも重宝しています。
 ruby の最新動向に興味のある方はぜひ subscribe してみてください。
 
-#### 謝辞
+### 謝辞
 
 本記事で紹介できたのは、最近活動しているコミッターのなかでも一部です。他にも添付ライブラリのメンテナのかたや Windows 環境の面倒をみてくださっているかた、サーバの管理などバックヤードを支えている方もいらっしゃいます。紹介から漏れてしまったのはひとえに筆者の力不足と寝不足によるもので申し訳ありません。
 またコミッターではなくても CRuby へパッチを送ってきてくれたり、不具合報告をしたり、その不具合報告の対応をしてくれるコントリビュータのかたも多数いらっしゃいます。

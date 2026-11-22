@@ -4,6 +4,14 @@ title: あなたが南米のRubyカンファレンスに参加するべきn個�
 short_title: あなたが南米のRubyカンファレンスに参加するべきn個の理由【前編】
 created_on: 2012-02-05
 tags: 0037 RubyOnSouthAmerica
+authors:
+  - name: yhara
+    github: yhara
+    profile: |
+      [(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。
+  - name: nari3
+    profile: |
+      同じく[(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。
 ---
 {% include base.html %}
 
@@ -520,14 +528,6 @@ eto さんと nari3 はもう発表は終わりだが、僕は RubyConf Uruguay 
 ## 次回予告
 
 次回、ウルグアイ編。海のような川、椰子の木、チビート、NP 困難、サッカー観戦、Maquinas de Turing、そして、飛行機に乗り遅れる二人。お楽しみに！[^49]
-
-### 著者について
-
-yhara (原 悠)
-: [(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。
-
-nari3 (中村 成洋)
-: 同じく[(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。
 
 [^1]: 結局 RubyConf UY の方は発表しなかった
 [^2]: 急に二人旅になったので実はかなり不安だった

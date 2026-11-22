@@ -4,6 +4,9 @@ title: エンドツーエンドテストの自動化は Cucumber から Turnip �
 short_title: エンドツーエンドテストの自動化は Cucumber から Turnip へ
 created_on: 2013-05-29
 tags: 0042 FromCucumberToTurnip
+authors:
+  - name: 福井修
+    github: ir3
 ---
 {% include base.html %}
 

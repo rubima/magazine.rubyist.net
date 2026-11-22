@@ -4,16 +4,16 @@ title: RegionalRubyKaigi レポート (36) ぐんま Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (36) ぐんま Ruby 会議 01
 created_on: 2013-05-29
 tags: 0042 GunmaRubyKaigi01Report regionalRubyKaigi
+authors:
+  - name: ぐんま Ruby 会議 01 実行委員会
 ---
 {% include base.html %}
 
 
 書いた人：中内章一、米澤慎
 
-## {% post_title articles/0042/2013-05-29-0042-GunmaRubyKaigi01Report %}
-
-### 開催概要
-: ![002_s.jpg]({{base}}{{site.baseurl}}/images/0042-GunmaRubyKaigi01Report/002_s.jpg)
+## 開催概要
+![002_s.jpg]({{base}}{{site.baseurl}}/images/0042-GunmaRubyKaigi01Report/002_s.jpg)
 
 開催日
 :  2013/03/09(日)
@@ -30,16 +30,17 @@ tags: 0042 GunmaRubyKaigi01Report regionalRubyKaigi
 公式ハッシュタグ
 :  #guruby
 
-### はじめに
+## はじめに
 
 群馬で毎月勉強会を開催している 「guRubyの会」 (guRuby) が中心となって、はじめての“ぐんま”でのRuby会議が開催されました。会全体のテーマは「puts "Hello, World!"」とプログラミング入門のような空気の会議と思わせつつ、講演に対するテーマは“Rubyに関わり見てきた世界、ソフトウェア開発に対する世界観”とかなり斜め上なものでした。
-: ![001_s.jpg]({{base}}{{site.baseurl}}/images/0042-GunmaRubyKaigi01Report/001_s.jpg)
+
+![001_s.jpg]({{base}}{{site.baseurl}}/images/0042-GunmaRubyKaigi01Report/001_s.jpg)
 
 ぐんまのソウルフードを食べる昼食イベントや、[toRuby](http://pub.cozmixng.org/~the-rwiki/rw-cgi.rb?cmd=view;name=toRuby), [Gunma.web](http://gunma-web.org/) など guRuby 周辺のコミュニティの応援もあり、参加人数は当初の予定人数をはるかに上回る人数で大盛況の会議になりました。
 
-### Yugui
+## Yugui
 
-#### Mad Web Programmer
+### Mad Web Programmer
 
 * [http://yugui.jp/articles/874](http://yugui.jp/articles/874)
 
@@ -51,9 +52,9 @@ Yugui さんが考えるソフトウエア開発者としての世界観とし�
 
 Yugui さんご自身が「flgを使った処理になる」という御本人の属性を語られたところは、その属性への興味がゴシップ的に扱われることを全く感じさせない説得力に満ちていました。Yugui さんのソフトウエア開発者として立ち位置、思いがストレートに伝わってくる素晴らしい講演でした。
 
-### 須藤功平
+## 須藤功平
 
-#### プログラマー
+### プログラマー
 
 * [http://slide.rabbit-shocker.org/authors/kou/gurk-01/](http://slide.rabbit-shocker.org/authors/kou/gurk-01/)
 
@@ -63,9 +64,9 @@ Yugui さんと同じ年齢の須藤さんの発表。Ruby は「応援したい
 
 ソフトウェア開発に対する世界観は、自分が「なぜプログラマーなのか」というところから自分の思い描いている“世界”を説明され、同じ問題に対してつまずく人を減らしたい、そういう人がいなくなる世界を思い描いて日々活動をされているようです。須藤さんは問題に対して回避ではなく、向き合う。見て見ぬフリをしない。とことん原因を突き詰めたい。ソースコードレベルまでつきあうためにもプログラマーなのだと話されていました。随所に自社のツールを使った事例 ([groonga](http://groonga.org/ja/),  [grntest](https://github.com/groonga/grntest), [ruby milter](http://milter-manager.sourceforge.net/dev/reference/ja/ruby-milter-tutorial.html)) を交えながらも、自社の製品も含OBめて、ソースコードで話せるようフリーなソフトウェアにこだわっている仕事をされている様子が伺えました。須藤さんはつまずく人がいなくなって自分が必要とされなくなったら、パンを焼きたいそうです。どんなパンができるか楽しみです。
 
-### 大場光一郎
+## 大場光一郎
 
-#### サラリーマン
+### サラリーマン
 
 * [https://speakerdeck.com/koichiro/salaryman](https://speakerdeck.com/koichiro/salaryman)
 
@@ -77,10 +78,10 @@ Yugui さんと同じ年齢の須藤さんの発表。Ruby は「応援したい
 
 現在までの経歴の中、SIer 業界でよく行われている『納品したらそこで終わり』という開発を経験され、それまでしてきたことに対しての達成感を味わうことができた。継続的に改善できるようなサービスを運営している会社への転職はこれまでのキャリアを棚卸しできた良い機会だったようです。『サラリーマンの世界』ではバズワードになっている領域は伸びる可能性がある。キャリアにつなげやすい領域を見つけ、選択する事が重要だと話をされていました。X68000、Meadow、RWiki、JRuby、Rails、クラウド、ソーシャルゲームと着実にキャリアを積まれてきたように見えます。その選択こそが現在の大場さんを形作っているのかもしれません。
 
-### 早川真也
+## 早川真也
 
-#### フリーランスとして。
-: ![006_s.jpg]({{base}}{{site.baseurl}}/images/0042-GunmaRubyKaigi01Report/006_s.jpg)
+### フリーランスとして。
+![006_s.jpg]({{base}}{{site.baseurl}}/images/0042-GunmaRubyKaigi01Report/006_s.jpg)
 
 群馬枠 1 人目は、プラチナスポンサーにもなっているツルマウソフトの早川真也さんの発表。これまでの活動を振り返りつつ、仕事に関わるときの姿勢や考え方など、またその中で悩んできたことを赤裸々に語っていました。さまざまな分野の本質を吸収しながら、『これ』といった自分の強みを見つけて武器にすることが大切だとおっしゃってました。
 
@@ -88,9 +89,9 @@ Yugui さんと同じ年齢の須藤さんの発表。Ruby は「応援したい
 
 最後に仕事とは別に社会貢献したいということで新しい入力デバイスを海外から調達して自作を行っているそうです。新しいイノベーションにつながる何かになると面白いかもしれないですね。
 
-### 寺嶋裕也
+## 寺嶋裕也
 
-#### 群馬県民
+### 群馬県民
 
 * [http://www.slideshare.net/e2esound.com/ss-17075330](http://www.slideshare.net/e2esound.com/ss-17075330)
 
@@ -98,10 +99,11 @@ Yugui さんと同じ年齢の須藤さんの発表。Ruby は「応援したい
 
 群馬枠 2 人目は東京では [Mitaka.rb](http://groups.google.co.jp/group/mitakarb) などに所属していた、ぐんまに戻ってきて 18 ヶ月目の寺嶋裕也さんの発表。メインはぐんまの観光紹介としながらも、過疎化の進む地方での IT インフラの厳しさ、地方で仕事するという環境の難しさなど、実際に体験された話を聞くことができました。仕事の多くは東京の会社から依頼されるのものなので、実際の運用では距離的な問題で大変苦労されているようでした。厳しい状況の中、自分の地元が廃れていくのは忍びないという思いから、その好転を意識して活動されているそうです。情報の活性化を行い、東京圏から多くの「外貨」を収集する等、地域の職の多様化に自分のできる範囲のことで貢献したいとおっしゃっていました。道は険しそうですが、いまはまだ少ない地元から発注がすこしずつでも増えていけば、寺嶋さんの夢はそう遠くないと感じました。
 
-### LT
+## LT
 
 LT (ライトニングトークス) は、招待トーカーの「アーティスト」関将俊さんから始まり、計6名の方が話をされました。
-: ![008_s.jpg]({{base}}{{site.baseurl}}/images/0042-GunmaRubyKaigi01Report/008_s.jpg)
+
+![008_s.jpg]({{base}}{{site.baseurl}}/images/0042-GunmaRubyKaigi01Report/008_s.jpg)
 
 * 「アーティスト」 関 将俊
 * 「自由ソフトウェア GnuPG と Gnuk Token」 g新部 裕
@@ -125,15 +127,16 @@ LT (ライトニングトークス) は、招待トーカーの「アーティ�
 
 このように LT はぐんまに関連のある方の登壇で、これぞ地域 Ruby 会議の LT と言える内容でした。
 
-### 勉強会
+## 勉強会
 
 2011 年、RubyKaigi で行われた「[ゆRuby](http://atnd.org/events/17851)」と同じ形式で、Yugui さんの書かれた『初めてのRuby』をご本人に朗読してもらいながら、南齋さんの司会で進行する勉強会でした。
-: ![009_s.jpg]({{base}}{{site.baseurl}}/images/0042-GunmaRubyKaigi01Report/009_s.jpg)
+
+![009_s.jpg]({{base}}{{site.baseurl}}/images/0042-GunmaRubyKaigi01Report/009_s.jpg)
 
 約 2 年かけて読んできた『初めてのRuby』もこの日で読み終わりました。その最後をこのぐんま Ruby 会議に設定できたのは偶然とは思えないタイミングの良さですね。最後に著者の Yugui さんから、この本は「Reference Manual を読むための導入という位置づけにある」とのコメントがありました。参加者のみなさんも各々、または隣の方とペアで写経をして理解を深めていたようでした。
 
-### さいごに
-: ![010_s.jpg]({{base}}{{site.baseurl}}/images/0042-GunmaRubyKaigi01Report/010_s.jpg)
+## さいごに
+![010_s.jpg]({{base}}{{site.baseurl}}/images/0042-GunmaRubyKaigi01Report/010_s.jpg)
 
 いきなり発表資料を表示していた PC がロックするトラブルがありましたが、司会の金子さんの巧みな話術で笑いに昇華させたオープニングから、和やかでありつつも内容の濃い会になったと思います。最後、実行委員長の南齋さんが
 

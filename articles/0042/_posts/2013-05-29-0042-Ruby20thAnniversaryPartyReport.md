@@ -4,6 +4,10 @@ title: Ruby 20 周年記念パーティーレポート ―― プログラミン
 short_title: Ruby 20 周年記念パーティーレポート ―― プログラミング初心者の運営スタッフが見た Ruby コミュニティ
 created_on: 2013-05-29
 tags: 0042 Ruby20thAnniversaryPartyReport
+authors:
+  - name: 鈴木雄大
+    profile: |
+      とある炎上プロジェクトの火消しの為に独学で SQL を学び、気がついたら DBA に。プログラミングを学ぶにあたり、どの言語を勉強しようか迷っていた所、Rubyist の影響を受けて Ruby を勉強し始め、今に至る。
 ---
 {% include base.html %}
 
@@ -14,15 +18,13 @@ tags: 0042 Ruby20thAnniversaryPartyReport
 
 書いた人：鈴木雄大([@nekogeruge_987](http://twitter.com/nekogeruge_987))
 
-## Ruby 20 周年記念パーティーレポート
-
 2013 年 2 月 23 日、Ruby の 20 歳の誕生日 (の前日) を祝う会が開催され、ボランティアスタッフとして参加してきましたので、レポートさせていただきます。
 
 筆者は Ruby はおろか、プログラミングを本格的に勉強し始めて 1 年経っていない Newbie です。shibuya.rb や東京 Ruby 会議などの Ruby に関するイベントや勉強会へ参加するうちに、自身も Ruby コミュニティに貢献したいと考えるようになり、今回のイベントのボランティアスタッフに応募しました。 
 
 イベントスタッフであったために全ての講演を見られなかった事もあり、内容は薄いのですが、プログラミング初心者の視点から Ruby コミュニティの印象をレポートさせていただきます。読んでいただけると幸いです。
 
-### 開催概要
+## 開催概要
 
 開催日
 :  2013 年 2 月 23 日 (土)
@@ -62,7 +64,8 @@ tags: 0042 Ruby20thAnniversaryPartyReport
 ### Matz と RubyFriends
 
 交流フリータイム中、Matz がドリンクを取りにきたのを見計らい、[RubyFrinds](http://rubyfriends.com/) をお願いした所、快く応じてくれました！
-: [![matz.jpg]({{base}}{{site.baseurl}}/images/0042-Ruby20thAnniversaryPartyReport/matz.jpg)](http://instagram.com/p/WELiSDn9RR/)
+
+[![matz.jpg]({{base}}{{site.baseurl}}/images/0042-Ruby20thAnniversaryPartyReport/matz.jpg)](http://instagram.com/p/WELiSDn9RR/)
 
 私が Matz に RubyFriends をお願いしたのがきっかけとなり、「俺も俺も」と人が集まり始め、あれよあれよと RubyFriends 大会となりました。さらにプチサイン会も始まり、技術書や中には Mac にサインしてもらっている強者もいました。自分も「たのしい Ruby」を持ってくれば良かったと後悔。Matz は気さくにサインや撮影に応じてくれたので、Matz が参加するイベントでは積極的に話しかけることをおすすめします。またサインしてもらう物を用意しておくとベターです。
 
@@ -79,7 +82,8 @@ tags: 0042 Ruby20thAnniversaryPartyReport
 ## 撤収
 
 スタッフとしての締めの仕事は会場の撤収です。撤収は会場を提供いただいた[楽天の吉岡さん](http://d.hatena.ne.jp/hyoshiok/)の仕切りにより、スムーズに完了しました。Rubyist は勉強会等イベント参加率が高そうなので、全体的に運営は小慣れているように感じました。スタッフを示すネックストラップは記念にいただきました。[RubyWorld Conference 2012](http://www.rubyworld-conf.org/ja/) のもので、「[秘密結社鷹の爪](http://xn--u9j429qiq1a.jp/)」などで有名な小野亮さんのイラスト入りです。
-: [![strap.jpg]({{base}}{{site.baseurl}}/images/0042-Ruby20thAnniversaryPartyReport/strap.jpg)](http://instagram.com/p/XwOHo1n9So/)
+
+[![strap.jpg]({{base}}{{site.baseurl}}/images/0042-Ruby20thAnniversaryPartyReport/strap.jpg)](http://instagram.com/p/XwOHo1n9So/)
 
 ## 感想
 
@@ -90,14 +94,8 @@ Ruby 20 周年記念パーティーにスタッフとして参加することで
 Ruby コミュニティは初心者も寛容に受け入れてくれる雰囲気があると思います。「自分は初心者だから」と気が引けている方がこのレポートを読んで、色々な Ruby コミュニティのイベントに積極的に関わるきっかけになれば幸いです。
 
 ここまでお読みいただき、ありがとうございました。またどこかの Ruby コミュニティのイベントでお会いしましょう！
-: [![staffs.jpg]({{base}}{{site.baseurl}}/images/0042-Ruby20thAnniversaryPartyReport/staffs.jpg)](http://instagram.com/p/WERk7JImMK/)
+
+[![staffs.jpg]({{base}}{{site.baseurl}}/images/0042-Ruby20thAnniversaryPartyReport/staffs.jpg)](http://instagram.com/p/WERk7JImMK/)
 
 撮影: [@kawaguti](http://twitter.com/kawaguti) さん
-
-## 著者について
-
-### 鈴木雄大 ([@nekogeruge_987](https://twitter.com/nekogeruge_987))
-
-とある炎上プロジェクトの火消しの為に独学で SQL を学び、気がついたら DBA に。プログラミングを学ぶにあたり、どの言語を勉強しようか迷っていた所、Rubyist の影響を受けて Ruby を勉強し始め、今に至る。
-
 

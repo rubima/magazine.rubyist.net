@@ -4,6 +4,14 @@ title: あなたが南米のRubyカンファレンスに参加するべきn個�
 short_title: あなたが南米のRubyカンファレンスに参加するべきn個の理由【後編】
 created_on: 2012-05-22
 tags: 0038 RubyOnSouthAmerica
+authors:
+  - name: yhara
+    github: yhara
+    profile: |
+      [(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。弊社は[鰻を食べたいプログラマを募集](http://www.wantedly.com/projects/478)しているようですよ。松江または東京に近い方はぜひ。
+  - name: nari3
+    profile: |
+      [(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。一緒に鰻食べましょう :)
 ---
 {% include base.html %}
 
@@ -626,14 +634,6 @@ RubyConf UY は [11 月 2、3 日](https://twitter.com/#!/rubyconfuruguay/status
 もし今年 (以降) 参加したいという方がいれば、筆者 (yutaka.hara.gmail.com) までご一報いただきたい。「日本から Rubyist が行くよ」と伝えれば、僕たちがバーベキューやサッカーに連れて行ってもらったようなイベントにきっと混ぜてもらえることと思う。せっかくなら、南米 RubyConf の旅を 120% 楽しんできて欲しい。
 
 それでは、日本と世界の Rubyist の親交が深まることを願って…ご愛読ありがとうございました[^43]。
-
-### 著者について
-
-yhara (原 悠)
-: [(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。弊社は[鰻を食べたいプログラマを募集](http://www.wantedly.com/projects/478)しているようですよ。松江または東京に近い方はぜひ。
-
-nari3 (中村 成洋)
-: [(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。一緒に鰻食べましょう :)
 
 ----
 
