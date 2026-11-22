@@ -47,9 +47,11 @@
 #
 # 任意の frontmatter（無くても全部フォールバックが効く）:
 #   号 index: hero_image（/images/ からの相対パス）, hero_caption（その写真の添え書き）, special_title（特集号の背表紙の題）
-#   記事:     thumbnail_text（画像なしタイルの短語）, pickup（true で号内の先頭へ。トップの最新号の一覧に効く。写真の順には効かない）
+#   記事:     thumbnail_position（縦長の写真をタイルで切る位置。CSS の object-position の値。例 "50% 20%"＝顔が上にある写真）,
+#             thumbnail_text（画像なしタイルの短語）, pickup（true で号内の先頭へ。トップの最新号の一覧に効く。写真の順には効かない）
 
 require "cgi"
+require "digest"
 
 module Rubima
   class HomeData < Jekyll::Generator
@@ -91,6 +93,7 @@ module Rubima
 
       site.data["home"] = {
         "posts" => posts,
+        "image_positions" => image_positions(posts),   # 写真の道 → 切る位置。_includes/img_pos.html が引く
         "series_posts" => series_posts(site, posts),
         "latest" => published.first,
         "recent" => articles.first(8),
@@ -110,6 +113,20 @@ module Rubima
     def series_posts(site, posts)
       Array(site.data["series"]).to_h do |series|
         [series["tag"], posts.select { |p| tags_of(p).include?(series["tag"]) }]
+      end
+    end
+
+    # thumbnail_position の書かれた記事の冒頭写真 → その位置。カード・スライドショー・号の写真帯など、どこに出ても同じ所で切る
+    POSITION_RE = /\A[0-9a-z%. -]{1,40}\z/
+    def image_positions(posts)
+      posts.each_with_object({}) do |p, h|
+        pos = p.data["thumbnail_position"].to_s.strip
+        next if pos.empty? || p.data["first_image"].nil?
+        unless pos.match?(POSITION_RE)
+          Jekyll.logger.warn "Thumbnail:", "thumbnail_position が読めません: #{pos.inspect}（#{p.relative_path}）"
+          next
+        end
+        h[p.data["first_image"]] = pos
       end
     end
 
@@ -294,11 +311,16 @@ module Rubima
     SLIDE_MAX = 5
     def slides_of(idx, members)
       slides = []
+      seen = {} # 同じ絵（中身が同じファイル）は一度だけ。別の記事の画像ディレクトリに同じ表紙が置かれていることがある（0049 号「Ruby のしくみ」）
       if (cover = idx.data["hero_image"])
         slides << { "image" => cover, "caption" => idx.data["hero_caption"] }
       end
       add = lambda do |p, img|
         return if img.nil? || slides.any? { |s| s["image"] == img }
+        file = File.join(@site.source, "images", img)
+        key = File.exist?(file) ? Digest::MD5.file(file).hexdigest : img
+        return if seen[key]
+        seen[key] = true
         slides << { "image" => img, "caption" => "#{p.data["title"]} より", "url" => p.url }
       end
       # 一巡目: 記事ごとの冒頭画像
@@ -315,11 +337,37 @@ module Rubima
       slides.first(SLIDE_MAX)
     end
 
-    # 本文の写真（jpg）を出てくる順に。実在するものだけ
+    # 本文の写真（jpg）を出てくる順に。実在するものだけ。
+    # 長い辺が PHOTO_MIN に満たない絵（書いた人の顔アイコン・小さな切れ端）は写真帯に向かないので拾わない（2026-11-23 taea 判）。
+    # 300 にすると昔の記事の 320×240 の写真まで落ちるので、アイコン（80〜128px 角）だけを落とす寸法にしてある
+    PHOTO_MIN = 200
     def photos_of(post)
       post.content.to_s.scan(IMAGE_RE).map(&:first).uniq.select do |path|
-        path.match?(/\.jpe?g\z/i) && !path.include?("title_mark") && File.exist?(File.join(@site.source, "images", path))
+        file = File.join(@site.source, "images", path)
+        next false unless path.match?(/\.jpe?g\z/i) && !path.include?("title_mark") && File.exist?(file)
+        w, h = jpeg_size(file)
+        w.nil? || [w, h].max >= PHOTO_MIN
       end
+    end
+
+    # JPEG の寸法を SOF の段から読む（gem を足さない）。読めなければ nil（＝拾う側に倒す）
+    def jpeg_size(file)
+      File.open(file, "rb") do |f|
+        return nil unless f.read(2) == "\xFF\xD8".b
+        loop do
+          marker = f.read(2) or return nil
+          return nil unless marker.getbyte(0) == 0xFF
+          code = marker.getbyte(1)
+          len = f.read(2)&.unpack1("n") or return nil
+          if (0xC0..0xCF).cover?(code) && ![0xC4, 0xC8, 0xCC].include?(code)
+            h, w = f.read(5).unpack("Cnn").drop(1)
+            return [w, h]
+          end
+          f.seek(len - 2, IO::SEEK_CUR)
+        end
+      end
+    rescue StandardError
+      nil
     end
 
     # ---- 号のページの目次（Issue #4）----

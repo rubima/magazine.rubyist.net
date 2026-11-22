@@ -4,6 +4,14 @@ title: Rails Girls Tokyo 6th 開催レポート
 short_title: Rails Girls Tokyo 6th 開催レポート
 created_on: 2016-08-21
 tags: 0054 RailsGirlsReport
+authors:
+  - name: attsumi
+    github: attsumi
+    profile: |
+      デザイナー。Rails girls kyoto#4 &amp; Tokyo#6 コーチ。
+      [attsumi.com ](http://attsumi.com)
+
+      Photo by @emorima
 ---
 {% include base.html %}
 
@@ -66,13 +74,4 @@ Rails Girls は初心者女性向けプログラミングワークショップ�
 ## 最後に
 
 個人的な意見ですが、アプリが完成しても・しなくても、内容が理解できても・できなくても、「楽しかったなぁ」という体験を持って帰ってもらえればいいなと思います。最初の一歩を踏み出すのは勇気がいることですが、誰かの「つくること」への後押しができていると嬉しいなと思います。
-
-## 書いた人
-
-attsumi ( [@atttsumi ](https://twitter.com/atttsumi) )
-デザイナー。Rails girls kyoto#4 &amp; Tokyo#6 コーチ。
-[attsumi.com ](http://attsumi.com)
-
-Photo by @emorima 
-
 

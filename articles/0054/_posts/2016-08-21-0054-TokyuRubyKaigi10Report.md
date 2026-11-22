@@ -4,6 +4,12 @@ title: RegionalRubyKaigi レポート (59) TokyuRuby 会議 10
 short_title: RegionalRubyKaigi レポート (59) TokyuRuby 会議 10
 created_on: 2016-08-21
 tags: 0054 TokyuRubyKaigi10Report regionalRubyKaigi
+authors:
+  - name: 五十嵐 邦明
+    github: igaiga
+    profile: |
+      TokyuRuby 会議 10 レポート係。<br />
+      株式会社spice life CTO。 [自作の T シャツが作れるサービス TMIX](http://tmix.jp/) 、[T シャツ販売サービスSTEERS](https://steers.jp/)、アーティストの素材で T シャツを作れる [Disco Curly Fries](http://discocurlyfries.com/) を開発しています。全国の Ruby イベントのスタッフ T シャツを TMIX でスポンサーすべくく活動しています。
 ---
 {% include base.html %}
 
@@ -168,13 +174,6 @@ TokyuRuby会議 10 は休憩時間にかわるがわる野良発表が行われ�
 [https://www.flickr.com/photos/koichiroo/sets/72157669191123525](https://www.flickr.com/photos/koichiroo/sets/72157669191123525)<br />
 他にもたくさんの TokyuRuby 会議 10 の写真が掲載されています。よろしかったらご覧下さい。<br />
 ※公開に問題があるようでしたらご連絡下さい。
-
-## 著者について
-
-### 五十嵐 邦明 (@igaiga555)
-
-TokyuRuby 会議 10 レポート係。<br />
-株式会社spice life CTO。 [自作の T シャツが作れるサービス TMIX](http://tmix.jp/) 、[T シャツ販売サービスSTEERS](https://steers.jp/)、アーティストの素材で T シャツを作れる [Disco Curly Fries](http://discocurlyfries.com/) を開発しています。全国の Ruby イベントのスタッフ T シャツを TMIX でスポンサーすべくく活動しています。
 
 ----
 

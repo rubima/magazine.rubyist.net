@@ -26,6 +26,7 @@
      トークン名は温存したので、記事・号・シリーズの各ページも同じ紙の上に乗る */
   --color-text: #1f1e1b;          /* 墨 */
   --color-text-sub: #726e64;      /* 墨のうすいの: 日付・補足 */
+  --color-text-quote: #4d4a43;    /* 引用の字: 墨と薄墨の間（2026-11-23 taea 判） */
   --color-bg: #faf9f5;            /* 生成り: 明るい紙の地色 */
   --color-bg-soft: #f1efe7;       /* 一段深い紙: 帯・カード地 */
   --color-accent: #ae1a2f;        /* Ruby 赤: 差し色（文字・線。ダークでは読みやすさのためピンクへ振れる） */
@@ -103,6 +104,7 @@
   /* 夜の書斎（仮仕立て 2026-09-19）: 生成りの紙をそのまま暗がりへ。無彩色の黒でなく、わずかに茶へ寄せる */
   --color-text: #e8e5dc;
   --color-text-sub: #a29d90;
+  --color-text-quote: #c6c2b6;
   --color-bg: #1b1a17;
   --color-bg-soft: #24221e;
   --color-accent: #ef8396;
@@ -140,6 +142,7 @@
     color-scheme: dark;
     --color-text: #e8e5dc;
     --color-text-sub: #a29d90;
+    --color-text-quote: #c6c2b6;
     --color-bg: #1b1a17;
     --color-bg-soft: #24221e;
     --color-accent: #ef8396;
@@ -444,8 +447,8 @@
   .post-body blockquote {
     margin: 1.2em 0;
     padding: 0 1.2em;
-    border-left: 3px solid var(--color-accent);
-    color: var(--color-text-sub);
+    border-left: 4px solid var(--color-border);   /* 罫線と同じ灰（赤から改める・2026-11-23 taea 判） */
+    color: var(--color-text-quote);
   }
   /* コード（Issue #93 の続き）: 本家の syntax.css は読まず（renewal_head.html）、色はすべて上の --code-* から。
      板は地より一段白い紙に細い罫。ハイライトの有無（pre.highlight / 素の pre）で見た目を変えない */
@@ -521,6 +524,9 @@
   .article-hero-img:not(.has-img) { display: none; }
   .article-hero-img img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
   .article-hero-img figcaption { padding-top: 10px; font-size: 13.5px; color: var(--color-text-sub); }
+  /* 小さい写真（Hotlinks の昔の顔写真 320〜400px 等）は引き伸ばさず元の大きさで真ん中に。添え書きも写真の幅に揃える（JS が付ける） */
+  .article-hero-img.is-natural { width: fit-content; max-width: 100%; margin-inline: auto; }
+  .article-hero-img.is-natural img { width: auto; max-width: 100%; }
 
   /* 本文: 画面の中央、一段組。2026-10-08 に 16px → 18px、行間は字が大きいぶん締めた（2.1 → 1.95） */
   .article-body {
@@ -572,6 +578,9 @@
   .article-body table { margin-bottom: 30px; }   /* 段落と同じ空き */
   .article-body img { margin: 44px auto; border-radius: var(--radius-card); }
   .article-body td img { margin: 0; }
+  /* 書影を続けた段落（JS が .img-row を付ける）は横に並べ、底を揃える。狭い画面では折り返す */
+  .article-body p.img-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 16px 24px; margin: 44px 0; }
+  .article-body p.img-row img { margin: 0; }
   /* ツイートの埋め込みの下の空き。X の部品が style 属性で上下 10px を書き込むので !important でしか効かない（2026-11-21 taea 判: 下を倍に） */
   .article-body .twitter-tweet-rendered { margin-bottom: 20px !important; }   /* 表で写真を並べた記事（0060 長野 等）。一枚ずつの上下の空きを枡の中では外す（2026-11-21） */
   .article-body a { text-decoration: none; border-bottom: 1px solid transparent; }
@@ -685,11 +694,18 @@
   .author-note-title { margin: 0 0 18px; font-size: 11px; letter-spacing: 0.2em; color: var(--color-accent); scroll-margin-top: 40px; }   /* 柱の「ほか N 人」「登場する人」から飛んでくる */
   /* 著者ごとの塊。二人からは横に二枚ずつ並べ、間に縦罫。三人目からは段を変えて横罫を引く。一人なら横いっぱい（2026-11-20） */
   .author-grid { display: grid; grid-template-columns: 1fr 1fr; }
-  .author-entry { min-width: 0; }
+  /* 罫は疑似要素で引く（2026-11-23 taea 判）: 縦罫は段の中身の高さだけ（横罫と交わらず上下に空きを残す）、
+     横罫は段の頭の枚（奇数番目）から二枚ぶん横いっぱい（奇数人の最後の段でも右端まで伸びる） */
+  .author-entry { position: relative; min-width: 0; }
   .author-entry:only-child { grid-column: 1 / -1; }
   .author-entry:nth-child(odd):not(:only-child) { padding-right: 28px; }
-  .author-entry:nth-child(even) { padding-left: 28px; border-left: 1px solid var(--color-border); }
-  .author-entry:nth-child(n+3) { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+  .author-entry:nth-child(even) { padding-left: 28px; }
+  .author-entry:nth-child(even)::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; border-left: 1px solid var(--color-border); }
+  .author-entry:nth-child(n+3) { margin-top: 24px; padding-top: 24px; }
+  .author-entry:nth-child(even):nth-child(n+3)::before { top: 24px; }
+  .author-entry:nth-child(odd):nth-child(n+3)::after { content: ""; position: absolute; top: 0; left: 0; width: 200%; border-top: 1px solid var(--color-border); }
+  /* 最後の段が一人だけの時も、空き枠との境に縦罫（上の段の縦罫の続き） */
+  .author-entry:nth-child(odd):nth-child(n+3):last-child::before { content: ""; position: absolute; top: 24px; bottom: 0; right: 0; border-right: 1px solid var(--color-border); }
   .author-note-shared { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border); }
   /* 書いた人の後に続く「登場する人」の見出し（Issue #80 / #101）。書いた人の塊と罫線で分ける */
   .author-grid + .author-note-title { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); }
@@ -720,7 +736,9 @@
   /* スマホは一枚ずつ縦に積み、横罫で分ける */
   @media (max-width: 480px) {
     .author-grid { grid-template-columns: 1fr; }
-    .author-grid > .author-entry:nth-child(n) { padding-right: 0; padding-left: 0; border-left: 0; }
+    .author-grid > .author-entry:nth-child(n) { padding-right: 0; padding-left: 0; }
+    .author-grid > .author-entry:nth-child(n)::before, .author-grid > .author-entry:nth-child(n)::after { content: none; }
+    .author-grid > .author-entry:nth-child(n):last-child::before { content: none; }
     .author-entry + .author-entry { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border); }
   }
 
@@ -741,6 +759,7 @@
   }
   /* 著者の小さな顔。共著は少し重ねる。縁取りは帯の地色で抜く。寸法は親から（onerror で img が span.noface に化けるため） */
   .meta-author { display: inline-flex; align-items: center; gap: 8px; }
+  .meta-translation { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }   /* 訳の記事へ（日本語 ⇄ English） */
   .meta-faces { display: inline-flex; }
   .meta-faces > img, .meta-faces > .noface { width: 22px; height: 22px; border-radius: 50%; background: var(--color-bg); box-shadow: 0 0 0 2px var(--color-bg-soft); }
   .meta-faces > .noface { font-size: 10px; background: var(--color-tint); }
@@ -837,7 +856,10 @@
   .rail-title > a:is(:hover, :focus-visible) svg { opacity: 0.8; transform: none; }
   .article-rail.is-stuck .rail-title { grid-template-rows: 1fr; opacity: 1; }
   /* 開いた時だけ、題の下に罫線と余白（畳んでいる間は高さ 0 なので付けない） */
-  .article-rail.is-stuck .rail-title > a { padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--color-border); }
+  .article-rail.is-stuck .rail-title > a { padding-bottom: 18px; border-bottom: 1px solid var(--color-border); }
+  /* 題の下の空きは次の枠の上に持たせる: 書いた人の枠は貼り付いた時だけ上に 20px、目次はもともと上に 20px（padding）。
+     題の側に margin を持たせると、書いた人の無い記事（0049 RubyKaigi2014 等）で目次の上が二重に空いていた（2026-11-23 taea 判） */
+  .article-rail.is-stuck .rail-author { padding-top: 20px; }
   @media (prefers-reduced-motion: reduce) { .rail-title, .rail-title svg { transition: none; } }
 
   /* 狭い画面だけ現れる三枠（著者・目次・共有） */
@@ -2311,6 +2333,15 @@
     .vol-cards-feature .card-summary { font-size: 13.5px; line-height: 1.9; }
     .vol-extra-end-rule { right: -18px; }
     .vol-extras .card:nth-child(2n) .vol-extra-end-rule { display: none; }
+  }
+  /* 広い画面: 最後の段が半端でも、上の横罫は空き枠を含めた紙面の右端まで（空き枠の数 × (枠の幅 + 列の間)・2026-11-23 taea 判） */
+  @media (min-width: 901px) {
+    .vol-cards-4 .card:last-child:nth-child(4n+3)::after { right: calc(-1 * (100% + 48px)); }
+    .vol-cards-4 .card:last-child:nth-child(4n+2)::after { right: calc(-2 * (100% + 48px)); }
+    .vol-cards-4 .card:last-child:nth-child(4n+1)::after { right: calc(-3 * (100% + 48px)); }
+    .vol-cards-3 .card:last-child:nth-child(3n+2)::after { right: calc(-1 * (100% + 48px)); }
+    .vol-cards-3 .card:last-child:nth-child(3n+1)::after { right: calc(-2 * (100% + 48px)); }
+    .vol-cards-feature .card:last-child:nth-child(2n+1)::after { right: calc(-1 * (100% + 80px)); }
   }
   /* 2 列の最終行が一枚だけでも、上の横罫は空き枠を含めた紙面の右端まで */
   @media (min-width: 481px) and (max-width: 900px) {

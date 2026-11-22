@@ -51,6 +51,8 @@
           {%- if page.author_list.size > 0 %}<li class="meta-author"><span class="meta-faces">{% for a in page.author_list limit:3 %}{% include author_face.html a=a %}{% endfor %}</span>{% include author_names.html authors=page.author_list %}</li>{% endif %}
           <li><time datetime="{{ page.published_on }}">{{ page.published_on }}</time> 掲載</li>
           {%- if page.updated_on %}<li>{{ page.updated_on }} 更新</li>{% endif %}
+          {%- comment -%} 訳の記事（frontmatter の translation: { id, label }。0049 Bangalore と英語版を結ぶ・2026-11-23 taea 判） {%- endcomment %}
+          {%- if page.translation.id %}{% assign tr = site.posts | where_exp: "p", "p.id == page.translation.id" | first %}{% if tr %}<li><a class="meta-translation" href="{{ base }}{{ site.baseurl }}{{ tr.url }}" hreflang="{% if page.translation.label == 'English' %}en{% else %}ja{% endif %}">{{ page.translation.label | escape }}</a></li>{% endif %}{% endif %}
           {%- comment -%} 過去の号の目次から引いた難易度（_plugins/difficulty.rb・Issue #36）。0066 号から廃止 {%- endcomment %}
           {%- if page.difficulty %}<li>難易度：{{ page.difficulty | escape }}</li>{% endif %}
         </ul>
@@ -67,7 +69,7 @@
 
         {%- comment -%} 狭い画面だけ: 著者（開いたまま）・目次（畳む）・共有（画面下に浮かぶ） {%- endcomment %}
         <div class="mobile-rail article-chrome">
-          {%- if page.author_list.size > 0 %}
+          {%- if page.author_list.size > 0 or page.credit_list.size > 0 %}
           <div class="mr-box">{% include article/rail_author.html %}</div>
           {%- endif %}
           <details class="mr-box mr-toc" id="toc-box" hidden>
@@ -82,7 +84,7 @@
             {%- comment -%} 柱が貼り付いたら（＝記事の頭が画面から去ったら）一番上に題を出す。押すとページの先頭へ（Issue #93・js/renewal.js） {%- endcomment %}
             {%- comment -%} 巻頭言は <title> と同じ「0055 号 巻頭言：題」（題は _plugins/home_data.rb の headline。無い号は「NNNN 号 巻頭言」のまま。2026-11-20 taea 判） {%- endcomment %}
             <div class="rail-title"><a href="#" tabindex="-1">{{ page.title }}{% if page.headline %}：{{ page.headline | escape }}{% endif %}{% include icon_chevron.html dir="up" %}</a></div>
-            {%- if page.author_list.size > 0 %}
+            {%- if page.author_list.size > 0 or page.credit_list.size > 0 %}
             {% include article/rail_author.html %}
             {%- endif %}
             <nav class="rail-toc" id="side-toc" hidden><h4>目次</h4></nav>
@@ -90,7 +92,7 @@
           </aside>
         </div>
 
-        <article class="article-body post-body" id="post-body"{% if page.message_list %} data-message-list{% endif %}>
+        <article class="article-body post-body" id="post-body"{% if page.message_list %} data-message-list{% endif %}{% if page.tags contains 'Hotlinks' %} data-hotlinks{% endif %}>
           {% if page.article_content != nil %}{{ page.article_content }}{% else %}{{ content }}{% endif %}
         </article>
 

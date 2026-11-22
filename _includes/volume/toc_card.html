@@ -16,7 +16,7 @@ include.mix（中・小の段＝3 列・4 列）: 説明文を出す。
 {%- if include.mix -%}{%- assign show_summary = true -%}{%- endif -%}
 {%- assign text_only = true -%}{%- if p.first_image -%}{%- assign text_only = false -%}{%- endif -%}
 <div class="card vol-card{% if text_only %} vol-card-text{% endif %}">
-{%- if p.first_image -%}<div class="card-thumb"><img src="{{ base }}{{ site.baseurl }}/images/{{ p.first_image }}" alt="" loading="lazy"></div>{%- endif -%}
+{%- if p.first_image -%}<div class="card-thumb"><img src="{{ base }}{{ site.baseurl }}/images/{{ p.first_image }}"{% include img_pos.html image=p.first_image %} alt="" loading="lazy"></div>{%- endif -%}
 <p class="card-date"><time datetime="{{ p.published_on }}">{{ p.published_on }}</time>{%- if p.difficulty %} · 難易度：{{ p.difficulty | escape }}{% endif -%}</p>
 <h2 class="card-heading"><a class="vol-card-link" href="{{ base }}{{ p.url }}">{{ e.title }}</a></h2>
 {%- if show_summary and e_summary -%}<p class="card-summary">{{ e_summary }}</p>{%- endif -%}

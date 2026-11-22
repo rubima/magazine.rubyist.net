@@ -4,6 +4,10 @@ title: よちよち.rb みんなで LT デビューしよう会 イベントレ�
 short_title: よちよち.rb みんなで LT デビューしよう会 イベントレポート
 created_on: 2015-05-10
 tags: 0050 YochiyochiRbLtEventReport
+authors:
+  - name: 大塚
+    profile: |
+      株式会社万葉、よちよち.rb 所属。普段は[こんな](https://twitter.com/altarf8/status/577447922410737666)感じで活動しています。
 ---
 {% include base.html %}
 
@@ -318,11 +322,4 @@ LT の緊張から開放されてゆったりとした雰囲気の中、社内 L
 
 主催のゆかおさんを始め、発表者・聞き手として参加した皆様お疲れ様でした！
 ![Gathering.JPG]({{base}}{{site.baseurl}}/images/0050-YochiyochiRbLtEventReport/Gathering.JPG)
-
-## 著者について
-
-### 大塚隆弘 ([@ohtsuka_t](https://twitter.com/ohtsuka_t))
-
-株式会社万葉、よちよち.rb 所属。普段は[こんな](https://twitter.com/altarf8/status/577447922410737666)感じで活動しています。
-
 

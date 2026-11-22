@@ -4,6 +4,28 @@ title: RegionalRubyKaigi レポート (47) TokyuRuby 会議 07
 short_title: RegionalRubyKaigi レポート (47) TokyuRuby 会議 07
 created_on: 2015-05-10
 tags: 0050 TokyuRubyKaigi07Report regionalRubyKaigi
+authors:
+  - name: 三浦 美咲樹
+    github: yukaina
+    profile: |
+      ![yukaina.png]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/yukaina.png)TokyuRuby 会議 07 抽選 &amp; 受付係。<br />
+      普段は Ruby on Rails でストックフォトサイトの開発しています。
+      <br />
+  - name: 影山 勝彦
+    github: kishima
+    profile: |
+      ![kishima3.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/kishima3.jpg)TokyuRuby 会議 07 るびまレポート&amp;会計係。
+      <br />
+      組み込み技術系サラリーマン。Ruby や Android 関係に興味あり。最近は欧州辺りで仕事していることが多いです。
+      <br />
+  - name: 櫻井 達生
+    github: tatsuosakurai
+    profile: |
+      ![tatsuoSakurai.png]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/tatsuoSakurai.png)TokyuRuby 会議 07 実行委員長。<br />
+      岩手県生まれ東京育ち系 Rubyist。チーム関係に興味あり。趣味は映画鑑賞と徒歩とボルダリング。
+      <br />
+      tokyu.rb, #tkbb, #tkbjs, #crara4, デザインビギナーズ, 株式会社万葉 所属。
+      <br />
 ---
 {% include base.html %}
 
@@ -58,7 +80,7 @@ TokyuRuby 会議に初めて参加される方は驚かれるのですが、お�
 希望された数人に前へ出てもらい、プレモルの「美味しい注ぎ方」でグラスに注がれたプレモルと、缶のプレモルを飲み比べました。美味しい注ぎ方、美味しい！　<br />
 
 ----
-: ![suntory02.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/suntory02.jpg)
+![suntory02.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/suntory02.jpg)
 
 そして、もう一つキャンペーンのご案内 LT もありましたが、参加されたみなさまは、応募ハガキ、もちろん応募されましたよね？
 
@@ -87,9 +109,8 @@ TokyuRuby 会議に初めて参加される方は驚かれるのですが、お�
 | 11| Yusuke Ando| Ruby ウルトラクイズ 2014 春|
 | 12| 高橋一生| wercker 使ってありがとうと言われるまで (仮)|
 
-
 ----
-: ![tdakak01.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/tdakak01.jpg)
+![tdakak01.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/tdakak01.jpg)
 
 受付時からプレモルを振る舞われているとはいえ、まだまだはじまったばかり、<br />
 Ruby や GitHub といった技術的な内容も多く、記憶が飛んでしまう前にいろいろ有用な話が聞けました。<br />
@@ -122,9 +143,8 @@ Ruby や GitHub といった技術的な内容も多く、記憶が飛んでし�
 | 10| こしば としあき| 「やったこと無いからできません。わかりません。見積もれません。計画できません。」|
 | 11| takkanm| Culture|
 
-
 ----
-: ![hg01.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/hg01.jpg)
+![hg01.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/hg01.jpg)
 
 この時間になるとアルコールの回り具合いも前半戦より進んで、ますますテンションが高くなってきましたが、後半戦開始早々 yui-knk さんの経理から pry のコミッターになりエンジニアになった話で始まり、
 2 人目平栗さんの「31 歳無職、ベンチャーへ行く」なんかは、会場が静かに聴き入ってしまうくらいカッコいいお話でした。<br />
@@ -162,14 +182,14 @@ TokyuRuby 会議では恒例の飯 (お持ち寄り料理) も、これまで以
 : TokyuRuby 会議 03 からはじまった、お持ち寄り料理に参加者が投票を行い、一番票を集めた料理を提供していただいた参加者に贈られる TokyuRuby 会議の称号です。
 
 #### 無冠の飯王が飯王に！
-: ![kwappa01.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/kwappa01.jpg)
+![kwappa01.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/kwappa01.jpg)
 
 回を追う毎に飯王争奪戦がレベルアップしています。<br />
 前飯王の @2celeb さんとの激戦の末、 @kwappa さんが新飯王の座に着きました。<br />
 @kwappa さんは 4 連続 2 位の無冠の飯王 (@2celeb さんがこれまで 4 連続無敗の飯王) でしたが、<br />
 5 回目にしてついに王座を奪取した劇的な交代となります。<br />
 飯王発表の瞬間、新飯王 @kwappa さんから喜びの声があがり、その後は前飯王と互いの勇姿をたたえ合う会話がはずんでいました！　おめでとうございます！！　<br />
-<br />
+
 飯王喜びのブログは↓になります。<br />
 [TokyuRubyKaigi 07 ( #tqrk07 ) に参加して飯王になってきたよ | Kwappa 研究開発室](http://randd.kwappa.net/2014/03/30/590)
 
@@ -184,7 +204,7 @@ tdakak さんによる「お母さんエンジニアと働き方」が LT 王に
 働き方・その選択肢について、「子供と一緒にごはんを食べられる働き方をしたい」という素朴な気持ちや<br />
 リモートならではの失敗談をまじえつつ自分の言葉で語ったことが、多くの参加者の共感を得て投票につながったのではないでしょうか。<br />
 過去の LT 王含む強豪たちの中、なんと初参加での LT 王獲得でした。おめでとうございます！！　<br />
-<br />
+
 LT 王が話された内容も当日の感想もブログにしてくださっていますので↓どうぞ<br />
 [TokyuRuby 会議 07 で働き方について話してきました - かまずにまるのみ。](http://tdak.hateblo.jp/entry/20140330/1396163615)
 
@@ -224,28 +244,4 @@ tdakak さんが初参加にして突然の LT 王に選ばれるという劇的
 [https://www.flickr.com/photos/koichiroo/sets/72157643894260863](https://www.flickr.com/photos/koichiroo/sets/72157643894260863)<br />
 他にもたくさんの TokyuRuby 会議 07 の写真が掲載されています。よろしかったらご覧下さい。<br />
 ※公開に問題があるようでしたらご連絡下さい。
-
-## 著者について
-
-### 三浦 美咲樹 (@yukaina)
-
-![yukaina.png]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/yukaina.png)TokyuRuby 会議 07 抽選 &amp; 受付係。<br />
-普段は Ruby on Rails でストックフォトサイトの開発しています。
-<br />
-
-### 影山 勝彦 (@kishima)
-
-![kishima3.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/kishima3.jpg)TokyuRuby 会議 07 るびまレポート&amp;会計係。
-<br />
-組み込み技術系サラリーマン。Ruby や Android 関係に興味あり。最近は欧州辺りで仕事していることが多いです。
-<br />
-
-### 櫻井 達生 (@tatsuoSakurai)
-
-![tatsuoSakurai.png]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/tatsuoSakurai.png)TokyuRuby 会議 07 実行委員長。<br />
-岩手県生まれ東京育ち系 Rubyist。チーム関係に興味あり。趣味は映画鑑賞と徒歩とボルダリング。
-<br />
-tokyu.rb, #tkbb, #tkbjs, #crara4, デザインビギナーズ, 株式会社万葉 所属。
-<br />
-
 

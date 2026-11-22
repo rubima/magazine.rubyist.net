@@ -4,6 +4,13 @@ title: RegionalRubyKaigi レポート (50) TokyuRuby 会議 08
 short_title: RegionalRubyKaigi レポート (50) TokyuRuby 会議 08
 created_on: 2015-09-06
 tags: 0051 TokyuRubyKaigi08Report regionalRubyKaigi
+authors:
+  - name: yukaina
+    github: yukaina
+    profile: |
+      ![yukaina.png]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/yukaina.png)TokyuRuby 会議 08 抽選 &amp; 受付係。<br />
+      普段は Ruby on Rails でストックフォトサイトの開発しています。<br />
+      嫁が今回の LT 王( [@publichtml](https://twitter.com/publichtml) )になりました。<br />
 ---
 {% include base.html %}
 
@@ -65,7 +72,8 @@ TokyuRuby 会議は、Ruby に興味のあるエンジニアが集うTokyu.rb �
 実行委員長からの諸注意等と挨拶の後、終焉を告げる者の募集がありました。<br />
 (5 分間の銅鑼を使ったタイマー係)<br />
 今回は、参加者のみなさんで持ち寄ったお酒で乾杯！<br />
-: ![終焉を告げる銅鑼を鳴らす者.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/終焉を告げる銅鑼を鳴らす者.jpg)
+
+![終焉を告げる銅鑼を鳴らす者.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/終焉を告げる銅鑼を鳴らす者.jpg)
 
 ### LT
 
@@ -75,7 +83,7 @@ TokyuRuby 会議は、Ruby に興味のあるエンジニアが集うTokyu.rb �
 今回のるびまでは、そちらにフォーカスしてご紹介します。<br />
 
 ----
-![igaiga555.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/igaiga555.jpg)<br />
+![igaiga555.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/igaiga555.jpg)
 実行委員のトップバッターとして、<br />
 __いがいが(五十嵐邦明)「そろそろ TDD について一言いっておくか」__<br />
 TDD といっても、「tmix driven development」<br />
@@ -85,7 +93,7 @@ TokyuRuby 会議 08 の T シャツスポンサーである spice life 社のサ
 また、社員の皆さんは、tmix 製の T シャツを着てお仕事をされているそうです。<br />
 
 ----
-: ![tatsuosakurai.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/tatsuosakurai.jpg)<br />
+![tatsuosakurai.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/tatsuosakurai.jpg)
 
 つづいて、二番手の実行委員は 07 では実行委員長を務めた<br />
 __tatsuoSakurai(櫻井達生)による「KPT@home」__<br />
@@ -96,13 +104,13 @@ Rubyistが家でもKPTを取り入れてみたというお話<br />
 初めて株式会社万葉さんへいらっしゃる方も安心ですね！<br />
 
 ----
-![cesare.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/cesare.jpg)<br />
+![cesare.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/cesare.jpg)
 午前の最後には、<br />
 __沢田正 ([@cesare](https://twitter.com/cesare))「会社員→フリーランス→経営者→会社員 (予) だけど質問ある？」__<br />
 沢田さんの、これまでの道のりについて始まり、チームプレイのほうが性に合っているということで会社員 (予) へとのこと。<br />
 
 ----
-: ![ginkouno.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/ginkouno.jpg)<br />
+![ginkouno.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/ginkouno.jpg)
 
 午後に入ると、参加者の酔いもピークになりかけているころ、いつものこれまでの TokyuRuby 会議なら、まだ始まる時間ということに気がつき、実働 8 時間の長さを実感していました。<br />
 まだまだ折り返したばかりのところで、TokyuRuby 会議 08 の実行委員長である [@ginkouno](https://twitter.com/ginkouno) の<br />
@@ -113,7 +121,7 @@ LT が終了するまでに正解をツイートした方になんと賞品に�
 残念ながら見事正解された方はおらず、賞品は LT 王への賞品となりました。<br />
 
 ----
-![publichtml.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/publichtml.jpg)<br />
+![publichtml.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/publichtml.jpg)
 そして、実行委員の最後として、<br />
 [@publichtml](https://twitter.com/publichtml) __「私とRubyと彼氏(仮)」__<br />
 __(仮)__はタイトルに対してではなく「彼氏」についての仮。<br />
@@ -148,14 +156,15 @@ TokyuRuby 会議ではおなじみの抽選 LT です。LT 発表者ではない
 #### 酒王
 
 [@tagomoris](https://twitter.com/tagomoris) さん
-: ![酒王.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/酒王.jpg)<br />
+
+![酒王.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/酒王.jpg)
 
 たくさんの種類の素敵なお酒を持ってきていただき、基調講演では Ruby Conf サンディエゴに行かれた際の食べ物とお酒のお話をしてくださいました。<br />
 そちらで仕入れたフルーツワインが獲得票を延ばしたのかもしれないですね！<br />
 
 #### 飯王
 
-![飯王.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/飯王.jpg)<br />
+![飯王.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/飯王.jpg)
 [@NEKOTENI](https://twitter.com/NEKOTENI) さん<br />
 LT「 Rails マダムへの道」の参加者の食いつき具合から、反響が一層増したのかもしれません！<br />
 「低糖質の食べ物」<br />
@@ -163,7 +172,7 @@ LT「 Rails マダムへの道」の参加者の食いつき具合から、反�
 基調講演では、「(前回の飯王)カッパさんごめんなさい。」で始まり、低糖質のご飯を作るにあたって、何を参考にしてきたのか、次回の TokyuRuby 会議の参戦目標について等、お話していただきました。<br />
 
 #### LT 王
-: ![LT_王になるための武器.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/LT_王になるための武器.jpg)
+![LT_王になるための武器.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/LT_王になるための武器.jpg)
 
 [@publichtml](https://twitter.com/publichtml) さん<br />
 入籍後の絶妙なタイミングでの TokyuRuby 会議ということもあり、<br />
@@ -211,7 +220,7 @@ TokyuRubyKaigi07 から引き続き、今回も [@yucao24hours](https://twitter.
 
 ### [ NEW ] 樽酒スポンサー
 
-![樽酒1_8L.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/樽酒1_8L.jpg)<br />
+![樽酒1_8L.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/樽酒1_8L.jpg)
 株式会社 万葉 様<br />
 TokyuRuby 会議、念願の「鏡開き」のために、樽酒( 1.8L )を提供していただきました！<br />
 鏡開き前には「樽酒スポンサーセッション」もありました。<br />
@@ -225,8 +234,8 @@ TokyuRuby 会議、念願の「鏡開き」のために、樽酒( 1.8L )を提�
 
 
 とのことでした。
-<br />
-: ![鏡開き.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/鏡開き.jpg)<br />
+
+![鏡開き.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/鏡開き.jpg)
 
 ### 会場スポンサー
 
@@ -243,7 +252,7 @@ TokyuRuby 会議 08 では [@ginkouno](https://twitter.com/ginkouno) が実行�
 
 ## まとめ
 
-![LT王.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/LT王.jpg)<br />
+![LT王.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/LT王.jpg)
 実働8時間という長丁場でしたが、いざ終わってみると、あっという間に過ぎ去った一日でした。<br />
 それにしても、LT 登壇者だけでなく参加者のほとんどの方に LT をしていただき、これまで以上に、たくさんのお話が聞けたのではないでしょうか。<br />
 そのような激戦にも関わらず、人生をネタに捧げた実行委員( [@publichtml](https://twitter.com/publichtml) )が LT 王をとってしまうという展開に申し訳ないと思いつつも、めでたいことでしたのでお許しください。<br /><br />
@@ -265,13 +274,4 @@ TokyuRuby 会議 08 では [@ginkouno](https://twitter.com/ginkouno) が実行�
 他にもたくさんの TokyuRuby 会議 08 の写真が掲載されています。よろしかったらご覧下さい。<br />
 
 ----
-
-#### 著者について
-
-### 三浦 美咲樹 ( [@yukaina](https://twitter.com/yukaina) )
-
-![yukaina.png]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/yukaina.png)TokyuRuby 会議 08 抽選 &amp; 受付係。<br />
-普段は Ruby on Rails でストックフォトサイトの開発しています。<br />
-嫁が今回の LT 王( [@publichtml](https://twitter.com/publichtml) )になりました。<br />
-
 

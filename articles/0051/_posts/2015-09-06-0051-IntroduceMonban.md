@@ -4,6 +4,9 @@ title: Monban どうでしょう
 short_title: Monban どうでしょう
 created_on: 2015-09-06
 tags: 0051 IntroduceMonban
+authors:
+  - name: kbaba1001
+    github: kbaba1001
 ---
 {% include base.html %}
 

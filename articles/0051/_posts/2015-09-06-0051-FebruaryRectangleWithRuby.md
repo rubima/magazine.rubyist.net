@@ -4,6 +4,13 @@ title: Ruby で暦を研究する
 short_title: Ruby で暦を研究する
 created_on: 2015-09-06
 tags: 0051 FebruaryRectangleWithRuby
+authors:
+  - name: m.sotta
+    github: swallow-life
+    profile: |
+      ふつうのプログラマ兼ソフトウェアエンジニア兼システムエンジニア。
+      カウンセリング、リーダーシップ、パターンランゲージなどが好き。
+      最近読んだおもしろい本は『[火星の人](http://www.hayakawa-online.co.jp/product/books/11971.html)』、感動した本は『[きみは赤ちゃん](http://books.bunshun.jp/ud/book/num/9784163900704)』。
 ---
 {% include base.html %}
 
@@ -799,12 +806,6 @@ Ruby は生き残っているのでしょうか？
 最後になりますが、
 いつも陽に陰に支えてくれる妻と本記事が掲載される頃には産まれているはずの子供に
 本記事を捧げたいと思います。 (読んでくれるかな？)
-
-## 著者について
-
-ふつうのプログラマ兼ソフトウェアエンジニア兼システムエンジニア。
-カウンセリング、リーダーシップ、パターンランゲージなどが好き。
-最近読んだおもしろい本は『[火星の人](http://www.hayakawa-online.co.jp/product/books/11971.html)』、感動した本は『[きみは赤ちゃん](http://books.bunshun.jp/ud/book/num/9784163900704)』。
 
 ----
 

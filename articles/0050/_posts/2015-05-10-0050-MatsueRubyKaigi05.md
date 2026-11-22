@@ -4,13 +4,39 @@ title: RegionalRubyKaigi レポート (46) 松江 Ruby 会議 05
 short_title: RegionalRubyKaigi レポート (46) 松江 Ruby 会議 05
 created_on: 2015-05-10
 tags: 0050 MatsueRubyKaigi05 regionalRubyKaigi
+authors:
+  - name: 橋本 将
+    github: sho-h
+    profile: |
+      Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます
+  - name: 本多 展幸
+    github: nobyuki
+    profile: |
+      プログラミング教育おじさん
+  - name: 吉岡 隆行
+    github: yoshiokaCB
+    profile: |
+      松江 Ruby 会議 05 実行委員長（中年）
+  - name: 野坂 秀和
+    github: hnozaka
+    profile: |
+      Ruby とサッカーをこよなく愛する中年プログラマー
+  - name: 倉橋 徹
+    github: ToruKurahashi
+    profile: |
+      ルービー大好き！
+  - name: 石原 佑季子
+    profile: |
+      松江 Ruby 会議 05 で初めてスタッフをしました
+  - name: 内部 高志
+    github: Takashi-U
+    profile: |
+      Matsue.rb の非公式ゆるキャラ
 ---
 {% include base.html %}
 
 
-## {% post_title articles/0050/2015-05-10-0050-MatsueRubyKaigi05 %}
-
-### はじめに
+## はじめに
 
 2014 年 3 月 15 日 (土)、松江 Ruby 会議 05 が開催されました。毎月開催している松江 Ruby の定例会での活動成果報告がテーマです。日頃書いているプログラムのライブコーディング形式での発表でした。
 
@@ -22,7 +48,7 @@ tags: 0050 MatsueRubyKaigi05 regionalRubyKaigi
 * 公式タグ・ Twitter：#matrk05
 
 
-### 午前の部 (11:00〜13:00)
+## 午前の部 (11:00〜13:00)
 
 昼食の際に交流を兼ねて LT 大会を行いました。
 
@@ -33,11 +59,11 @@ tags: 0050 MatsueRubyKaigi05 regionalRubyKaigi
 * 「 Chef 使うなら知っておくと便利な n 個の Cookbook 」西田 雄也 氏 ( [@nishidayuya](https://twitter.com/nishidayuya) )
 
 
-### 開会 ( 13:25〜13:30 )
+## 開会 ( 13:25〜13:30 )
 
 オーガナイザの吉岡氏による開会の挨拶です。今回のテーマ「ライブコーディング」について趣旨・目的などのお話がありました。
 
-### 基調講演「Prepend your class」( 13:20〜14:05 )
+## 基調講演「Prepend your class」( 13:20〜14:05 )
 
 まつもとゆきひろ氏の講演です。
 
@@ -49,7 +75,7 @@ tags: 0050 MatsueRubyKaigi05 regionalRubyKaigi
 
 基調講演からコードを交えてのお話をいただき、「ライブコーディング」イベントのワクワク感が一気に高まりました。
 
-### ゲスト講演「 DXRuby のご紹介」( 14:11〜15:00 )
+## ゲスト講演「 DXRuby のご紹介」( 14:11〜15:00 )
 
 Windows 上で DirectX を Ruby から利用できるようにするライブラリ「 DXRuby 」作者の [@mirichi](https://twitter.com/mirichi) 氏によるゲスト講演です。島根県内では Ruby 合宿や中学生 Ruby 教室など、様々な場面で幅広く利用されている DXRuby について、開発者本人による紹介と、実際に DXRuby を使ったライブコーディングを披露頂きました。「 Ruby 初心者の時にライブラリを作ったので DXRuby は自然と初心者向きになった」など、氏の DXRuby に対する熱い思いを聞くことが出来た上、講演の場でリアルタイムに DXRuby を使ってわずか 10 分少々で、しかも 58 行という短さでブロック崩しゲームを作るライブコーディングはまさに圧巻でした。
 
@@ -57,14 +83,14 @@ Windows 上で DirectX を Ruby から利用できるようにするライブラ
 
 講演のスライドは、[「 DXRuby のご紹介」 ( Slideshare )](http://www.slideshare.net/mirichi_/ruby05-dxruby-32491538) で公開されています。
 
-### 「ちょっとるりまでも更新してみようか」(ライブコー...ドキュメンティング)  ( 15:00〜15:35 )
+## 「ちょっとるりまでも更新してみようか」(ライブコー...ドキュメンティング)  ( 15:00〜15:35 )
 
 橋本氏による「るりま」の更新のお話です。
 更新のための準備 (環境設定) から実際の作業まで実演されました。
 途中「俺が書いたんだぜ！」的な自慢が入ったり、やることが高度過ぎでポカーンとなったり、更新したはずの情報がうまくい反映されないトラブルがありつつも、発表内容の性質からは考えられないくらい盛り上がりを見せました。
 また、 2008 年から 6 年間、継続して「るりま」を更新してこられた橋本氏の「るりま」を始めたきっかけなどのお話も聞けました！
 
-### 「 RubyMotion いつやるの？」(ライブコーディング)  ( 15:40〜16:10 )
+## 「 RubyMotion いつやるの？」(ライブコーディング)  ( 15:40〜16:10 )
 
 iOS アプリを作成するツール「 RubyMotion 」でゼロから RSS リーダーを作るデモです。
 
@@ -76,7 +102,7 @@ iOS アプリを作成するツール「 RubyMotion 」でゼロから RSS リ�
 
 テーブルビューの UI が表示される最初の雛形部分を作るまでの、コーディングでしたので、 Ruby で書けて幸せという部分ではありませんが、その分、 RubyMotion に興味はあるけれども (有料だし) 導入してまで試したくは無いという人には、雰囲気を味わえる良い機会になったと思います。
 
-### 「 Module#prepend と Refinements で遊ぶ」(ライブコーディング)  ( 16:20〜16:50 )
+## 「 Module#prepend と Refinements で遊ぶ」(ライブコーディング)  ( 16:20〜16:50 )
 
 前田修吾氏によるライブコーディングです。簡単なプログラムを複雑に作りますというところから会場をなごませつつ、 2.0.0 から入った機能である Module#prepend、Refinements を使って元のクラスに変更を加えずに特定のメソッドの前後に処理を挟み込む機能と、一度に複数のクラスを拡張できる機能を持つ aspect 指向的なライブラリを 30 分で見事に書き上げられました。
 
@@ -84,7 +110,7 @@ iOS アプリを作成するツール「 RubyMotion 」でゼロから RSS リ�
 
 当日書かれたコードは、[前田修吾氏の日記](http://shugo.net/jit/20140315.html)にて公開されています。
 
-### 「 takaokouji と rockzero のぶつかり稽古」(ライブコーディング)  (17:00〜17:25)
+## 「 takaokouji と rockzero のぶつかり稽古」(ライブコーディング)  (17:00〜17:25)
 
 師匠役の高尾氏が作成したテストを満たすように弟子役の岩石嶺君
 がコードを作成するという、テストファースト形式のぶつかり稽古でした。
@@ -94,11 +120,11 @@ iOS アプリを作成するツール「 RubyMotion 」でゼロから RSS リ�
 
 ちなみに、嶺君は出題の待ち時間に 4x4 のルービックキューブをいじっていたのですが、講演終了までにはそちらも完成させていました。すごい！
 
-### クロージング ( 17:27〜17:30 )
+## クロージング ( 17:27〜17:30 )
 
 オーガナイザの吉岡氏によるクロージングの挨拶です。それぞれの発表についてのコメントと夕方の部、懇親会の説明の後に閉会となりました。
 
-### 夕方の部: Ruby.Jr 発表会 ( 18:00〜19:30 )
+## 夕方の部: Ruby.Jr 発表会 ( 18:00〜19:30 )
 
 [Ruby.Jr](http://www1.city.matsue.shimane.jp/jigyousha/sangyou/ruby/rubyjr.html) は、平成 20 年度から松江市主催で実施されている中学生 Ruby 教室の発展的な取り組みとして本年度から開催された、毎月 1 回全 7 回の中学・高校生を対象としたプログラミング教室です。
 
@@ -114,7 +140,7 @@ Ruby.Jr は来年度も開催される予定とのことです。Smalruby は 20
 * Github の Smalruby プロジェクト: [https://github.com/smalruby](https://github.com/smalruby)
 
 
-### 夕方の部:ライブコーディング大喜利 ( 18:00〜19:30 )
+## 夕方の部:ライブコーディング大喜利 ( 18:00〜19:30 )
 
 [Ruby.Jr](http://www1.city.matsue.shimane.jp/jigyousha/sangyou/ruby/rubyjr.html) の裏番として、懇親会 0 次会、通称「ライブコーディング大喜利」を開催しました。
 
@@ -124,38 +150,7 @@ Ruby.Jr は来年度も開催される予定とのことです。Smalruby は 20
 
 そういった中でも、オシムチックなお題に対して前向きにご協力頂いた慈悲深い 4 人のプログラマーと、身内だからといって容赦の無いツッコミを浴びせる仲間たち、そしてそのやり取りを笑って見てくれる観客たちの一体感を、僅かな時間でも共有できたことは成果に値するのではないかと、この企画の立案者ではなく開催のため人一倍苦労に苦労を重ねた「内部氏」が感じていたと聞いています。来年はぜひ期待して下さい。
 
-### 懇親会 ( 20:00〜22:30 )
+## 懇親会 ( 20:00〜22:30 )
 
 懇親会には講演者・参加者・スタッフ、総勢 24 名にご参加いただきました。ライブコーディングイベントの懇親会らしく、コードに関する話もあり、次回のイベントについての話、飲み会らしい他愛もない話などで大いに盛り上がりました。
-
-## 著者について
-
-### 吉岡 隆行 ([@yoshiokaCB](https://github.com/yoshiokaCB))
-
-松江 Ruby 会議 05 実行委員長（中年）
-
-### 倉橋 徹 ([@torukurahashi](https://twitter.com/torukurahashi))
-
-ルービー大好き！
-
-### 野坂 秀和 ([@hnozaka](https://twitter.com/hnozaka))
-
-Ruby とサッカーをこよなく愛する中年プログラマー
-
-### 内部 高志 ([@Takashi_U](https://twitter.com/Takashi_U))
-
-Matsue.rb の非公式ゆるキャラ
-
-### 本多 展幸 ([@nobyuki](https://twitter.com/nobyuki))
-
-プログラミング教育おじさん
-
-### 石原 佑季子 ([@IshiharaYukiko](https://twitter.com/IshiharaYukiko))
-
-松江 Ruby 会議 05 で初めてスタッフをしました
-
-### 橋本 将 ([@sho_hashimoto](https://twitter.com/sho_hashimoto))
-
-Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます
-
 

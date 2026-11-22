@@ -4,6 +4,11 @@ title: Ruby 初級者のための class << self の話 (または特異クラス
 short_title: Ruby 初級者のための class << self の話 (または特異クラスとメタクラス)
 created_on: 2014-04-05
 tags: 0046 SingletonClassForBeginners
+authors:
+  - name: sunaot
+    github: sunaot
+    profile: |
+      日本 Ruby の会、Asakusa.rb 所属 (先日ひさしぶりに参加した)。Rubyist Magazine 編集者。記事公開時点では Perl の会社ですっかり Ruby の仕事が多くなってきたプログラマ。[sunaot@github](https://github.com/sunaot) | [sunaot@twitter](https://twitter.com/sunaot)
 ---
 {% include base.html %}
 
@@ -258,12 +263,6 @@ Bar.bye       #=> good bye
 ## まとめ
 
 Ruby で特異クラスと特異メソッドの記法を使ってメタクラス[^2]へアクセスし、クラスメソッドとして働くメソッド定義ができることを順に見てきました。ふだん何気なく使っているものや読んでいるコードの仕組みを調べるおもしろさが少しでも伝わったなら、この記事の目論みは成功です。Enjoy programming!! :)
-
-## 著者について
-
-### たなべすなお (Sunao Tanabe / @sunaot)
-
-日本 Ruby の会、Asakusa.rb 所属 (先日ひさしぶりに参加した)。Rubyist Magazine 編集者。記事公開時点では Perl の会社ですっかり Ruby の仕事が多くなってきたプログラマ。[sunaot@github](https://github.com/sunaot) | [sunaot@twitter](https://twitter.com/sunaot)
 
 ----
 

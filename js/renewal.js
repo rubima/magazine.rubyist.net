@@ -23,30 +23,81 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   if (body && hero) {
-    var blocks = Array.prototype.slice.call(body.children, 0, 8);
+    // 上げるのは本文の頭の写真だけ: 地の文を読む前（見出し・「書いた人：」の行・収録メモの dl・md の目次・罫線の間）にある写真。
+    // 文の後ろの写真は文脈の中の一枚なので動かさない（2026-11-23 taea 判。それまでは全記事で頭から 8 塊の中の最初の写真を上げていた）。
+    // Hotlinks（data-hotlinks）だけは今まで通り: 「はじめに」の文の後ろの顔写真を頭に上げる
+    var anyLead = body.hasAttribute('data-hotlinks');
+    var lead = /^(書いた人|著者|筆者|文|写真|編集|聞き手|written by)\s*[：:]/i;
+    var blocks = Array.prototype.slice.call(body.children, 0, anyLead ? 8 : 12);
     for (var i = 0; i < blocks.length; i++) {
       var b = blocks[i];
       var img = b.querySelector && b.querySelector('img');
+      if (!img) {
+        if (anyLead) continue;
+        var text = b.textContent.trim();
+        var skip = /^(H[1-6]|HR|DL|SPAN|SCRIPT)$/.test(b.tagName) || b.id === 'markdown-toc' || !text ||
+          (b.tagName === 'P' && lead.test(text)) ||
+          (b.tagName === 'UL' && /^table of contents?$/i.test(text));
+        if (skip) continue;
+        break; // 地の文に当たった。これより後ろの写真は上げない
+      }
       // 見出しの中のアイコンや、width 指定の小さい画像（アバター等）は冒頭写真にしない
       var small = img && parseInt(img.getAttribute('width'), 10) < 320;
-      if (img && (/^H[1-6]$/.test(b.tagName) || small)) continue;
+      // isbn_image の書影（class right / left。元は本文の脇に回り込ませた小さな絵）も上げない（2026-11-23 taea 判）
+      var aside = img && (img.classList.contains('right') || img.classList.contains('left'));
+      if (img && (/^H[1-6]$/.test(b.tagName) || small || aside)) continue;
+      if (!anyLead && b.textContent.trim()) break; // 写真が文と同じ段落にある＝地の文の中の写真
+      if (!anyLead && b.querySelectorAll('img').length > 1) break; // 写真が並ぶ段落（組み写真）は一枚だけ抜くと崩れる
       if (img && img.src.indexOf('title_mark') === -1) {
         // 書影などのリンクを保つ。画像以外の内容を含むリンクは本文に残す
         var link = img.closest('a');
         if (link && (link.textContent.trim() || link.querySelectorAll('img').length !== 1)) continue;
-        hero.appendChild(link || img);
+        var moved = link || img;
+        var home = { parent: moved.parentNode, next: moved.nextSibling, block: b, blockParent: b.parentNode, blockNext: b.nextSibling };
+        hero.appendChild(moved);
         hero.classList.add('has-img');
         // alt を添え書きに（ファイル名めいた alt は出さない）
         var alt = (img.getAttribute('alt') || '').trim();
+        var cap = null;
         if (alt && !/\.(jpe?g|png|gif|webp)$/i.test(alt)) {
-          var cap = document.createElement('figcaption');
+          cap = document.createElement('figcaption');
           cap.textContent = alt;
           hero.appendChild(cap);
         }
         if (!b.textContent.trim() && b.children.length === 0) b.remove();
+        // 元の幅が冒頭写真の枠の 8 割に満たない写真は引き伸ばされて粗く見えるので、本文の元の位置へ戻す。
+        // Hotlinks だけは頭に残し、引き伸ばさず元の大きさで置く（.is-natural）。読めない絵はどの記事でも本文へ戻す
+        // （2026-11-23 taea 判。寸法は読み込むまで分からないので、上げてから測る）
+        var sendBack = function () {
+          if (!home.block.parentNode) home.blockParent.insertBefore(home.block, home.blockNext);
+          home.parent.insertBefore(moved, home.next && home.next.parentNode === home.parent ? home.next : null);
+          if (cap) cap.remove();
+          hero.classList.remove('has-img', 'is-natural');
+        };
+        var measure = function () {
+          if (!img.naturalWidth) return sendBack();
+          if (img.naturalWidth >= hero.clientWidth * 0.8) return;
+          if (anyLead) hero.classList.add('is-natural'); else sendBack();
+        };
+        if (img.complete) measure();
+        else {
+          img.addEventListener('load', measure, { once: true });
+          img.addEventListener('error', sendBack, { once: true });
+        }
         break;
       }
     }
+  }
+
+  // 写真だけの段落（書影を二つ三つ続けた {% isbn_image_right %} 等。昔は右に回り込んで横に並んでいた）は横に並べる（.img-row）。
+  // 文の混じる段落は触らない。CSS の :has() では地の文の有無を見分けられないので JS で印を付ける（2026-11-23 taea 判）
+  if (body) {
+    Array.prototype.forEach.call(body.querySelectorAll('p'), function (p) {
+      var kids = Array.prototype.slice.call(p.children);
+      if (kids.length < 2 || p.textContent.trim()) return;
+      var only = kids.every(function (k) { return k.tagName === 'IMG' || (k.tagName === 'A' && k.children.length === 1 && k.firstElementChild.tagName === 'IMG'); });
+      if (only && p.querySelector('img.right, img.left')) p.classList.add('img-row');
+    });
   }
 
   function removeTocElement(el) {
@@ -86,13 +137,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // 寄せられたコメント集（frontmatter に message_list: true の記事。0064 20 周年のたより・0065 Ruby 30 周年 等）:
-  // 「コメント」「メッセージ」の見出し（h2）の下の「### 名前」＋本文を、Hotlinks の対話と同じ dl（名前＝dt・本文＝dd）に組み替える。
+  // 寄せられたコメント集（frontmatter に message_list: true の記事。0048 10 周年のたより・0064 20 周年のたより・0065 Ruby 30 周年 等）:
+  // 「コメント」「メッセージ」「〜より」（たより・応募より・編集者より）の見出し（h2）の下の「### 名前」＋本文を、Hotlinks の対話と同じ dl（名前＝dt・本文＝dd）に組み替える。
   // 名前は見出しでなくなるので柱の目次にも並ばない。md は無改造のまま（2026-11-21 taea 案）
   if (body && body.hasAttribute('data-message-list')) {
     var inMessages = false, msgList = null;
     Array.prototype.slice.call(body.children).forEach(function (el) {
-      if (el.tagName === 'H2') { inMessages = /コメント|メッセージ|たより/.test(el.textContent); msgList = null; return; }
+      if (el.tagName === 'H2') { inMessages = /コメント|メッセージ|より/.test(el.textContent); msgList = null; return; }
       if (!inMessages || el.tagName !== 'H3' || !el.parentNode) return;
       var dt = document.createElement('dt');
       dt.innerHTML = el.innerHTML;
@@ -581,6 +632,36 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   if (motion.addEventListener) motion.addEventListener('change', stopOnReduce);
   else if (motion.addListener) motion.addListener(stopOnReduce);
+
+  // 写真の列は「半分」を二つ並べて半分ずつ送るので、半分が窓より狭いとループの終わりに右端が空く
+  // （縦長の写真の号・広い画面。0048 号・1920px で最大 約 214px。PR #111 のレビュー 4 件目）。
+  // 写真が読めてから半分の幅を測り、窓に届くまで半分の中身を繰り返して足す。速さは写真一枚あたりで据え置く
+  var track = reel.querySelector('.vol-reel-track');
+  var unitN = parseInt(getComputedStyle(reel).getPropertyValue('--reel-n'), 10) || 0;
+  var unit = Array.prototype.slice.call(track.children, 0, unitN);
+  var reps = 1;
+  function fill() {
+    var half = 0;   // 写真が全部読めてから測る（読めていない写真は幅 0 で、足しすぎる）
+    for (var i = 0; i < unitN * reps; i++) {
+      var im = track.children[i];
+      half += im.getBoundingClientRect().width + (parseFloat(getComputedStyle(im).marginRight) || 0);
+    }
+    if (!half || half >= reel.clientWidth) return;
+    var need = Math.ceil(reel.clientWidth / (half / reps));
+    var frag = document.createDocumentFragment();
+    for (var k = 0; k < need * 2; k++) unit.forEach(function (im) { frag.appendChild(im.cloneNode(false)); });
+    track.replaceChildren(frag);
+    reps = need;
+    reel.style.setProperty('--reel-n', unitN * reps);
+  }
+  function whenLoaded() {
+    if (unit.every(function (im) { return im.complete; })) fill();
+  }
+  if (unitN) {
+    unit.forEach(function (im) { if (!im.complete) { im.addEventListener('load', whenLoaded); im.addEventListener('error', whenLoaded); } });
+    window.addEventListener('resize', whenLoaded);
+    whenLoaded();
+  }
 
   setPlaying(!motion.matches);
   toggle.hidden = false;

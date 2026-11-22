@@ -21,7 +21,7 @@
       <div class="hero-show" role="region" aria-roledescription="carousel" aria-label="{% if latest.num %}{{ latest.num }} 号{% else %}この号{% endif %}の写真">
         <figure class="hero-frame">
         {%- for s in slides %}
-          <a class="hero-slide{% if forloop.first %} is-active{% endif %}" href="{{ base }}{{ latest.url }}"{% unless forloop.first %} tabindex="-1" aria-hidden="true"{% endunless %}><img src="{{ base }}{{ site.baseurl }}/images/{{ s.image }}" alt="{{ s.caption | remove: ' より' | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async"></a>
+          <a class="hero-slide{% if forloop.first %} is-active{% endif %}" href="{{ base }}{{ latest.url }}"{% unless forloop.first %} tabindex="-1" aria-hidden="true"{% endunless %}><img src="{{ base }}{{ site.baseurl }}/images/{{ s.image }}"{% include img_pos.html image=s.image %} alt="{{ s.caption | remove: ' より' | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async"></a>
         {%- endfor %}
         </figure>
         <div class="hero-foot">
