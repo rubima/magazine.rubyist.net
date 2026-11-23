@@ -8,6 +8,8 @@ authors:
   - name: 郡司啓
     github: gunjisatoshi
     profile: |
+      [@gunjisatoshi](https://twitter.com/gunjisatoshi)
+
       Rubyist Magazine 編集者のひとり。最近は本業のほうが若干忙しく、実は今年はあんまり編集にも関われていなかったりします (すいません)。
 ---
 {% include base.html %}

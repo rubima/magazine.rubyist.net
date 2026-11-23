@@ -8,6 +8,8 @@ authors:
   - name: 郡司啓
     github: gunjisatoshi
     profile: |
+      [@gunjisatoshi](http://twitter.com/gunjisatoshi/)
+
       <span id="郡司啓-gunjisatoshi"></span>
 
       [Asakusa.rb](http://asakusa.rubyist.net/) の花火担当（と言いつつ告知が遅れて今年の花火大会は人が集まりませんでした。すみません）。Asakusa.rb は毎週火曜日 19:30 頃から東京下町のどこかで開催されていますので、お近くをお通りの方は是非お立ち寄りを。

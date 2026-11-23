@@ -8,6 +8,8 @@ authors:
   - name: igaiga
     github: igaiga
     profile: |
+      五十嵐 邦明 (@igaiga555)
+
       TokyuRuby会議12 レポート係。
       フリーランスのRailsエンジニア。著書に[Railsの教科書](https://tatsu-zine.com/books/rails-textbook) 、[ゼロからわかるRuby超入門](https://www.amazon.co.jp/dp/4297101238)があります。
 ---

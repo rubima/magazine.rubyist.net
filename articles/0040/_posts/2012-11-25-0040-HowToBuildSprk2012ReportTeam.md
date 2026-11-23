@@ -8,6 +8,8 @@ authors:
   - name: 前鼻 毅
     github: sandinist
     profile: |
+      @sandinist
+
       [Ruby 札幌](http://ruby-sapporo.org/)、アジャイル札幌、[CLR/H](http://clr-h.jp/) で活動中。Ruby を使って開発するお仕事をしていたが、最近は Objective-C での開発が中心。Ruby Ruined My Life と感じる日々を過ごしている。
 ---
 {% include base.html %}

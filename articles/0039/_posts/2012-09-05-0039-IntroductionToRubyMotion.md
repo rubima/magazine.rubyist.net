@@ -8,6 +8,8 @@ authors:
   - name: 海老沢 聡
     github: satococoa
     profile: |
+      [@satococoa](https://twitter.com/satococoa/)
+
       原宿のとある会社でスマートフォンアプリの開発をしています。現在 Rails + RubyMotion でアプリ開発中。
 
       先日 RubyMotion で開発した自身初の iPhone アプリをリリースし、見事 AppStore 無料のトップを頂きました！

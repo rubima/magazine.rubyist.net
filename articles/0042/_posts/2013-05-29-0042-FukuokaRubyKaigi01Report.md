@@ -7,7 +7,11 @@ tags: 0042 FukuokaRubyKaigi01Report regionalRubyKaigi
 authors:
   - name: morygonzalez
     github: morygonzalez
+    profile: |
+      [@morygonzalez](https://twitter.com/morygonzalez)
   - name: Spring_MT
+    profile: |
+      [@Spring_MT](https://twitter.com/Spring_MT)
 ---
 {% include base.html %}
 

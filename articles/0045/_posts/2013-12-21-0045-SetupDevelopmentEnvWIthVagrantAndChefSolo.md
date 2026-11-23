@@ -7,6 +7,8 @@ tags: 0045 SetupDevelopmentEnvWIthVagrantAndChefSolo
 authors:
   - name: 春山 誠
     profile: |
+      [@Spring_MT](https://twitter.com/Spring_MT)
+
       Fukuoka.rb所属(だったんですが、東京に引っ越したので現在は不定)<br />
       Perlがメインの会社にいますが、今は主にRuby書いてます。
 ---

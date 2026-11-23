@@ -8,21 +8,31 @@ authors:
   - name: 西田 雄也
     github: nishidayuya
     profile: |
+      [@nishidayuya](https://twitter.com/nishidayuya)
+
       もうすぐ「プログラマー 35 歳定年説」の該当プログラマ。
   - name: 佐田 明弘
     github: sada
     profile: |
+      [@sada4](https://twitter.com/sada4)
+
       Matsue.rb にひっそりといるプログラマ。
   - name: 井上 裕之
     profile: |
+      [@ino_h](https://twitter.com/ino_h)
+
       Ruby といろんなものをまぜるが好き。
   - name: 本多 展幸
     github: nobyuki
     profile: |
+      [@nobyuki](https://twitter.com/nobyuki)
+
       プログラミング教育おじさん
   - name: 橋本 将
     github: sho-h
     profile: |
+      [@sho_hashimoto](https://twitter.com/sho_hashimoto)
+
       Matsue.rb の雑用係。[定例会](https://matsue.rubyist.net/schedule/)にはだいたい出席してます
 ---
 {% include base.html %}

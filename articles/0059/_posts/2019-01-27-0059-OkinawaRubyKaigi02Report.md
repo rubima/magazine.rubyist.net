@@ -7,12 +7,18 @@ created_on: 2019-01-27
 authors:
   - name: kousy
     profile: |
+      [@kou_sy](https://twitter.com/kou_sy)
+
       琉球大学理学部4年次のWebエンジニア
   - name: 仲座 李香
     profile: |
+      [@The_Na_Ka](https://twitter.com/The_Na_Ka)
+
       沖縄の女性エンジニアを増やして仲間を作りたい人
   - name: 島袋 雄太
     profile: |
+      [@shima_beee](https://twitter.com/shima_beee)
+
       駆け出しエンジニア
 ---
 {% include base.html %}

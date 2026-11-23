@@ -8,23 +8,31 @@ authors:
   - name: 菅井祐太朗
     github: hokkai7go
     profile: |
+      @hokkai7go
+
       <span id="菅井祐太朗-hokkai7go"></span>
 
       株式会社万葉所属。初めてのレポート班長、はじめての実行委員でした。仕事で Ruby を使えるようになって本当によかった。
   - name: 津田均
     profile: |
+      @tendon0
+
       <span id="津田均-tendon0"></span>
 
       株式会社ブレインパッド所属。レポート班はもとより、Ruby コミュニティへの参加も初めてで緊張しましたが、メンバーのお陰で楽しく取り組めました！
   - name: 小芝美由紀
     github: ksbmyk
     profile: |
+      @chobishiba
+
       <span id="小芝美由紀-chobishiba"></span>
 
       株式会社万葉所属。初レポート業楽しかったです。素敵な機会ありがとうございました。
   - name: 小澤昌樹
     github: ozamasa
     profile: |
+      @ozamasa
+
       <span id="小澤昌樹-ozamasa"></span>
 
       アヴァシス株式会社所属。長野県で Ruby を広める活動中。”非日常の”レポート業、とても楽しみました。
@@ -36,6 +44,8 @@ authors:
       株式会社万葉所属。Rails な毎日。初めてのレポート業はメンバーにも恵まれ楽しくできました。
   - name: 牧野裕之
     profile: |
+      @kuromatu
+
       <span id="牧野裕之-kuromatu"></span>
 
       一応の #tkrk10 実行委員。株式会社 VOYAGE GROUP 所属。仕事で Ruby を失ってはじめて気付く大切さを日々実感中。

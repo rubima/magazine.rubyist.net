@@ -8,6 +8,8 @@ authors:
   - name: もとひろ みきこ
     github: motohiro-mm
     profile: |
+      [@motohiromm](https://x.com/motohiromm)
+
       TokyuRuby 会議 16 るびま担当。Rails エンジニア。FjordBootCamp 卒業生。
 ---
 {% include base.html %}

@@ -8,6 +8,8 @@ authors:
   - name: 丸山 有彗
     github: alitaso345
     profile: |
+      [@alitaso346](https://x.com/alitaso346)
+
       RubyKaigi2025 Follow up 運営メンバー
 ---
 {% include base.html %}

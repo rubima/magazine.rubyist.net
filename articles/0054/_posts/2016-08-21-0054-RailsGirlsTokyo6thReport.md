@@ -8,6 +8,8 @@ authors:
   - name: attsumi
     github: attsumi
     profile: |
+      [@atttsumi ](https://twitter.com/atttsumi)
+
       デザイナー。Rails girls kyoto#4 &amp; Tokyo#6 コーチ。
       [attsumi.com](https://www.attsumi.com/)
 

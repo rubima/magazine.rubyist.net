@@ -8,18 +8,26 @@ authors:
   - name: 佐田 明弘
     github: sada
     profile: |
+      [@sada4](https://twitter.com/sada4)
+
       Matsue.rb 代表。松江 Ruby 会議 10 実行委員長。
   - name: 西田 雄也
     github: nishidayuya
     profile: |
+      [@nishidayuya](https://twitter.com/nishidayuya)
+
       松江の Rubyist ．ぷよぷよで娘たちにボコボコにされる．
   - name: 原 悠
     github: yhara
     profile: |
+      [@yhara](https://twitter.com/yhara)
+
       Shiika の作者。最近の興味はスキューブとヨーヨー。
   - name: 野坂 秀和
     github: hnozaka
     profile: |
+      [@hnozaka](https://twitter.com/hnozaka)
+
       Ruby とサッカーをこよなく愛する松江市在住の Ruby プログラマ。
   - name: 田中 健
     profile: |
@@ -27,6 +35,8 @@ authors:
   - name: 高田 芳和
     github: teeta32
     profile: |
+      [@teeta32](https://twitter.com/teeta32)
+
       松江在住のエンジニア。最近、Matsue.rb に通っている。
 ---
 {% include base.html %}

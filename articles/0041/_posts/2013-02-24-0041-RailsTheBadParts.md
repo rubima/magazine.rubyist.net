@@ -8,6 +8,8 @@ authors:
   - name: 浦嶌 啓太
     github: ursm
     profile: |
+      [ursm](http://coderwall.com/ursm)
+
       (株)永和システムマネジメント サービスプロバイディング事業部チーフプログラマ。好きな Linux ディストリビューションは [Funtoo Linux](http://www.funtoo.org/)。
 ---
 {% include base.html %}

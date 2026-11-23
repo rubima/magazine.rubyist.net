@@ -8,6 +8,8 @@ authors:
   - name: 佐藤竜之介
     github: tricknotes
     profile: |
+      [@tricknotes](https://github.com/tricknotes)
+
       <span id="佐藤竜之介tricknotes"></span>
 
       [Ruby札幌](http://ruby-sapporo.org/)所属、[Sapporo.js](http://sapporojs.org/)主催。

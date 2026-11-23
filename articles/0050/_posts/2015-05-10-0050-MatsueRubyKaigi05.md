@@ -8,25 +8,37 @@ authors:
   - name: 吉岡 隆行
     github: yoshiokaCB
     profile: |
+      [@yoshiokaCB](https://github.com/yoshiokaCB)
+
       松江 Ruby 会議 05 実行委員長（中年）
   - name: 倉橋 徹
     github: ToruKurahashi
     profile: |
+      [@torukurahashi](https://twitter.com/torukurahashi)
+
       ルービー大好き！
   - name: 野坂 秀和
     github: hnozaka
     profile: |
+      [@hnozaka](https://twitter.com/hnozaka)
+
       Ruby とサッカーをこよなく愛する中年プログラマー
   - name: 内部 高志
     github: Takashi-U
     profile: |
+      [@Takashi_U](https://twitter.com/Takashi_U)
+
       Matsue.rb の非公式ゆるキャラ
   - name: 本多 展幸
     github: nobyuki
     profile: |
+      [@nobyuki](https://twitter.com/nobyuki)
+
       プログラミング教育おじさん
   - name: 石原 佑季子
     profile: |
+      [@IshiharaYukiko](https://twitter.com/IshiharaYukiko)
+
       松江 Ruby 会議 05 で初めてスタッフをしました
   - name: 橋本 将
     github: sho-h

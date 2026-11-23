@@ -8,12 +8,16 @@ authors:
   - name: 三浦 美咲樹
     github: yukaina
     profile: |
+      @yukaina
+
       ![yukaina.png]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/yukaina.png)TokyuRuby 会議 07 抽選 &amp; 受付係。<br />
       普段は Ruby on Rails でストックフォトサイトの開発しています。
       <br />
   - name: 影山 勝彦
     github: kishima
     profile: |
+      @kishima
+
       ![kishima3.jpg]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/kishima3.jpg)TokyuRuby 会議 07 るびまレポート&amp;会計係。
       <br />
       組み込み技術系サラリーマン。Ruby や Android 関係に興味あり。最近は欧州辺りで仕事していることが多いです。
@@ -21,6 +25,8 @@ authors:
   - name: 櫻井 達生
     github: tatsuosakurai
     profile: |
+      @tatsuoSakurai
+
       ![tatsuoSakurai.png]({{base}}{{site.baseurl}}/images/0050-TokyuRubyKaigi07Report/tatsuoSakurai.png)TokyuRuby 会議 07 実行委員長。<br />
       岩手県生まれ東京育ち系 Rubyist。チーム関係に興味あり。趣味は映画鑑賞と徒歩とボルダリング。
       <br />

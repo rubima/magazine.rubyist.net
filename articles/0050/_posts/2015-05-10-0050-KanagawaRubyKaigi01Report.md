@@ -8,10 +8,14 @@ authors:
   - name: snowcrush
     github: minoritea
     profile: |
+      とくだ ( [@snowcrush](https://twitter.com/snowcrush) )
+
       Web 系企業で生存戦略に悩む Rubyist 。最近はボードゲームにハマっている。
   - name: miyohide
     github: miyohide
     profile: |
+      みよひで ( [@miyohide](https://twitter.com/miyohide) )
+
       とある SIer にて働く Rubyist 。趣味はマラソン。トークセッションでは喋るたびに笑いを起こす。
 ---
 {% include base.html %}

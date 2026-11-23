@@ -8,6 +8,8 @@ authors:
   - name: 赤松 祐希
     github: ukstudio
     profile: |
+      [@ukstudio](http://twitter.com/ukstudio)
+
       フリーランスの Ruby プログラマ。最近は主に[株式会社スケールアウト](http://scaleout.jp/)のお手伝いをさせてもらってます。あと、Ruby での TDD 入門本を現在執筆中です。落ちなければ来年ぐらいには出る気がします。みんな買ってね。
 ---
 {% include base.html %}

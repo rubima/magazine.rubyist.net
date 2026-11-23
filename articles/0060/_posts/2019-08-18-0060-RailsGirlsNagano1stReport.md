@@ -8,6 +8,8 @@ authors:
   - name: cobachie
     github: cobachie
     profile: |
+      [@co_bachie](https://twitter.com/co_bachie)
+
       長野県松本市在住の Rails プログラマ。
 
       近くに Ruby コミュニティがあるといいなあという気持ちで活動中です。

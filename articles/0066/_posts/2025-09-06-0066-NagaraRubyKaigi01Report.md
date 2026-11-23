@@ -8,6 +8,8 @@ authors:
   - name: 湊
     github: ueferi
     profile: |
+      [@ueferi](https://github.com/ueferi)
+
       - ながらRuby会議01実行委員。nagara.rbメンバー。
       - X: [@ueferi](https://x.com/ueferi)
 ---

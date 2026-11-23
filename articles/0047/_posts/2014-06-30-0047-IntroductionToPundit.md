@@ -7,6 +7,8 @@ tags: 0047 IntroductionToPundit
 authors:
   - name: 鈴木雄大
     profile: |
+      [@nekogeruge_987](https://twitter.com/nekogeruge_987)
+
       (有) エクスヴィジョンズ所属。最近Webサービス企業から小規模SIerに転職し、Ruby、Railsの受託開発の仕事をしています。Hubotに会社の雑務を行わせるのがマイブーム。
 ---
 {% include base.html %}

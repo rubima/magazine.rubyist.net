@@ -8,6 +8,8 @@ authors:
   - name: ヨシオリ
     github: yoshiori
     profile: |
+      [@yoshiori](https://twitter.com/yoshiori/)
+
       Asakusa.rb の中では結構古参だけど、幽霊部員。すいません＞＜
 ---
 {% include base.html %}
