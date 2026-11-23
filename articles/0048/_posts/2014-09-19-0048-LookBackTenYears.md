@@ -7,7 +7,6 @@ tags: 0048 LookBackTenYears
 authors:
   - name: zunda
     github: zunda
-    x: zundan
     role: まとめ
 ---
 {% include base.html %}

@@ -6,7 +6,6 @@ created_on: 2013-05-29
 tags: 0042 Ruby20thAnniversaryPartyReport
 authors:
   - name: 鈴木雄大
-    x: nekogeruge_987
     profile: |
       <span id="鈴木雄大-nekogeruge_987"></span>
 

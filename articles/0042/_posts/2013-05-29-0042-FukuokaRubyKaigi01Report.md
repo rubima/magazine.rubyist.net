@@ -8,7 +8,6 @@ authors:
   - name: morygonzalez
     github: morygonzalez
   - name: Spring_MT
-    x: Spring_MT
 ---
 {% include base.html %}
 

@@ -165,6 +165,10 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 - **文末のあいさつだけに名がある人**（例: 0040 岡山 Ruby 会議 01 の「最後に　実行委員長　山口真央」）。レポートの書き手とは言えない
 - 敬称（「高井さん」）や、サービス上の別名（Flickr の「recompile_net」）のままの名前。台帳（`tools/people_merges.yml`）の本名に寄せる
 
+**書く欄は `name` / `github` / `role`（と `profile`）だけ。`x:` は書かない**（2026-11-23 廃止）。X のハンドルは表示に使わない
+（署名に出すのは GitHub だけ・顔も GitHub だけ）ので、本文に「@handle」があっても frontmatter には持ち込まず、
+名寄せ帳（`tools/people_merges.yml` の `x:`）に置く。`tools/check_renewal.rb` が frontmatter の `x:` を見つけると落ちる。
+
 **個人が分からない時だけ**団体名（「〇〇 Ruby 会議 NN 実行委員会」）のまま。迷ったら本家の号の目次の「書いた人 :」を基準にする。
 
 **検分・レビューで直す時の作法**

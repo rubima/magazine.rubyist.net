@@ -12,14 +12,12 @@ authors:
 
       株式会社万葉所属。初めてのレポート班長、はじめての実行委員でした。仕事で Ruby を使えるようになって本当によかった。
   - name: 津田均
-    x: tendon0
     profile: |
       <span id="津田均-tendon0"></span>
 
       株式会社ブレインパッド所属。レポート班はもとより、Ruby コミュニティへの参加も初めてで緊張しましたが、メンバーのお陰で楽しく取り組めました！
   - name: 小芝美由紀
     github: ksbmyk
-    x: chobishiba
     profile: |
       <span id="小芝美由紀-chobishiba"></span>
 
@@ -37,7 +35,6 @@ authors:
 
       株式会社万葉所属。Rails な毎日。初めてのレポート業はメンバーにも恵まれ楽しくできました。
   - name: 牧野裕之
-    x: kuromatu
     profile: |
       <span id="牧野裕之-kuromatu"></span>
 
