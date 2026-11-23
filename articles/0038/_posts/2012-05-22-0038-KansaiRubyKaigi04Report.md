@@ -9,6 +9,7 @@ authors:
     github: muryoimpl
   - name: shizuto_a
   - name: spring_aki
+    github: springaki
   - name: 深谷淳
     github: fukajun
 ---
