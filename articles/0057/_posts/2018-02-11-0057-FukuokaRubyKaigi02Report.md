@@ -8,10 +8,14 @@ authors:
   - name: nagachika
     github: nagachika
     profile: |
+      [@nagachika](https://twitter.com/nagachika)
+
       Ruby 安定版メンテナ。 [PB memo](https://d.hatena.ne.jp/nagachika) というブログで毎日 CRuby のコミットの解説を書いています。
   - name: bake0937
     github: bake0937
     profile: |
+      岡部恭平 ([@bake0937](https://twitter.com/bake0937))
+
       北海道出身。大学時代はJava、前職ではVB.NetとPL/SQL、今は仕事で主にRuby、PHP、JavaScriptを書いてます。
 ---
 {% include base.html %}

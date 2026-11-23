@@ -8,6 +8,8 @@ authors:
   - name: sunaot
     github: sunaot
     profile: |
+      たなべすなお (Sunao Tanabe / @sunaot)
+
       日本 Ruby の会、Asakusa.rb 所属 (先日ひさしぶりに参加した)。Rubyist Magazine 編集者。記事公開時点では Perl の会社ですっかり Ruby の仕事が多くなってきたプログラマ。[sunaot@github](https://github.com/sunaot) | [sunaot@twitter](https://twitter.com/sunaot)
 ---
 {% include base.html %}

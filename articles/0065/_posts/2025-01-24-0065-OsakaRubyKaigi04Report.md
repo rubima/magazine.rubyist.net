@@ -8,6 +8,8 @@ authors:
   - name: ydah
     github: ydah
     profile: |
+      高田 雄大 ([@ydah](https://twitter.com/ydah_))
+
       大阪市在住、新米 Ruby コミッタ。parse.y に最近住み始めました。
 ---
 {% include base.html %}

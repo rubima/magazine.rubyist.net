@@ -8,6 +8,8 @@ authors:
   - name: kurotaky
     github: kurotaky
     profile: |
+      [@kurotaky](https://twitter.com/kurotaky)
+
       GMOペパボ株式会社SUZURI事業部エンジニアリングリード、最近はethereum.rbのメンテナをしている。
 ---
 {% include base.html %}

@@ -8,12 +8,16 @@ authors:
   - name: 石倉 昇
     github: noboru-i
     profile: |
+      [@noboru_i](https://x.com/noboru_i)
+
       北陸 Ruby 会議 01 の写真係 兼 レポート係。
       フルリモート会社員。
       オープニングからスポンサーセッションのレポートを担当しました。
   - name: cotton
     github: cottondesu
     profile: |
+      [@cotton_desu](https://x.com/cotton_desu)
+
       北陸 Ruby 会議 01 のスピーカーサポーター 兼 レポート係。
       ときどき出社するリモート会社員。
       「Ruby DSL で Minecraft を改造できるようにする 〜パパの Ruby、娘の Minecraft〜」
@@ -21,6 +25,8 @@ authors:
   - name: 東 大樹
     github: taiju
     profile: |
+      [@taiju](https://x.com/taiju)
+
       北陸 Ruby 会議 01 のスタッフ。今回のイベントでは Ruby コミュニティイベントでの初登壇もさせていただきました。
       LT ～クロージングまでのレポートを担当しました。
 ---

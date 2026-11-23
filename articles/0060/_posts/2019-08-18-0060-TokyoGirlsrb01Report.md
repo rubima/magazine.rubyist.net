@@ -8,11 +8,15 @@ authors:
   - name: rllllho
     github: rlho
     profile: |
+      りほ ([@rllllho](https://twitter.com/rllllho))
+
       9月に東京から大阪に移住予定のエンジニア。
       漫画とビールとご飯がすきです。
   - name: _risacan_
     github: risacan
     profile: |
+      りさきゃん ([@\_risacan\_](https://twitter.com/_risacan_))
+
       株式会社SmartHRのエンジニア。絵文字と柴犬とお絵かきが好き Yak Shaving Tシャツ発売中 !!
 ---
 {% include base.html %}

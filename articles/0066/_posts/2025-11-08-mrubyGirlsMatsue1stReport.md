@@ -8,6 +8,8 @@ authors:
   - name: chobishiba
     github: ksbmyk
     profile: |
+      [@chobishiba](https://x.com/chobishiba)
+
       Rubyist & Creative Coder
 ---
 ## mruby Girls Matsue 1st とは

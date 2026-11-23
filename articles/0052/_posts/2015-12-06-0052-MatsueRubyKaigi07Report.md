@@ -8,27 +8,39 @@ authors:
   - name: 西田 雄也
     github: nishidayuya
     profile: |
+      [@nishidayuya](https://twitter.com/nishidayuya)
+
       プログラマ。
       Redmine は職場ではもちろん、結婚式のタスク管理以降、家族でも使っている。
       2014-12 に [redmine_text_format_converter](https://github.com/nishidayuya/redmine_text_format_converter) というプラグインを開発し、Redmine の書式を Textile から Markdown に変換して管理下の全てのプロジェクトを Markdown へ移行させました。
   - name: 佐田 明弘
     github: sada
     profile: |
+      [@sada4](https://twitter.com/sada4)
+
       Matsue.rb にひっそりといるプログラマ。
   - name: 井上 裕之
     profile: |
+      [@ino_h](https://twitter.com/ino_h)
+
       Ruby といろんなものをまぜるが好き。
   - name: 本多 展幸
     github: nobyuki
     profile: |
+      [@nobyuki](https://twitter.com/nobyuki)
+
       プログラミング教育おじさん。
   - name: 木村 友哉
     github: tomo-k
     profile: |
+      [@tomo-k](https://github.com/tomo-k)
+
       Apple 信者な Rubyist。
   - name: 橋本 将
     github: sho-h
     profile: |
+      [@sho_hashimoto](https://twitter.com/sho_hashimoto)
+
       Matsue.rb の雑用係。[定例会](https://matsue.rubyist.net/schedule/)にはだいたい出席してます。[松江 Ruby 会議 05]({{base}}{% post_url articles/0050/2015-05-10-0050-MatsueRubyKaigi05 %}) からまさか 3 号連続での掲載になるとは思わなかった... (要は貯めてた訳ですが、やっと全部終わってほっとしています)。
 ---
 {% include base.html %}

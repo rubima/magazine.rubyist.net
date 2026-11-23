@@ -7,6 +7,8 @@ tags: 0050 YochiyochiRbLtEventReport
 authors:
   - name: 大塚隆弘
     profile: |
+      [@ohtsuka_t](https://twitter.com/ohtsuka_t)
+
       株式会社万葉、よちよち.rb 所属。普段は[こんな](https://twitter.com/altarf8/status/577447922410737666)感じで活動しています。
 ---
 {% include base.html %}

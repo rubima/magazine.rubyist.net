@@ -7,6 +7,8 @@ tags: 0042 Ruby20thAnniversaryPartyReport
 authors:
   - name: 鈴木雄大
     profile: |
+      [@nekogeruge_987](https://twitter.com/nekogeruge_987)
+
       <span id="鈴木雄大-nekogeruge_987"></span>
 
       とある炎上プロジェクトの火消しの為に独学で SQL を学び、気がついたら DBA に。プログラミングを学ぶにあたり、どの言語を勉強しようか迷っていた所、Rubyist の影響を受けて Ruby を勉強し始め、今に至る。

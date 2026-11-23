@@ -8,6 +8,8 @@ authors:
   - name: 海老沢 聡
     github: satococoa
     profile: |
+      [@satococoa](https://twitter.com/satococoa)
+
       [株式会社イグニス](http://1923.co.jp) 所属。
 
       [P4D デザイナー向けプログラム部](http://prog4designer.github.io) や [RubyMotion JP](http://rubymotion.jp) をやっています。

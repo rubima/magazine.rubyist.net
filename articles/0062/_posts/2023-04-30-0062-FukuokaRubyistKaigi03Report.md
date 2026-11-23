@@ -8,6 +8,8 @@ authors:
   - name: m-nishijima
     github: MasaminNishi
     profile: |
+      [@m-nishijima](https://github.com/MasayaNishijima)
+
       Ruby 歴 1 年の新米 Rubyist です。 学生時代は電気電子工学を専攻していたが、C 言語でプログラミングの面白さに触れそこから Ruby プログラマーへ。最近は分散型 SNS 熱が再燃し、お一人様サーバーを運用しています。
 ---
 {% include base.html %}

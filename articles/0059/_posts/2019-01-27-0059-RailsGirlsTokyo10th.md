@@ -8,6 +8,8 @@ authors:
   - name: katorie
     github: katorie
     profile: |
+      [@katorie](https://twitter.com/katorie)
+
       [株式会社ユビレジ](https://ubiregi.com)のエンジニア。Rails Girls Tokyo 2ndに参加したことがきっかけでプログラマに。趣味はお茶をいれること。
 ---
 {% include base.html %}

@@ -8,14 +8,20 @@ authors:
   - name: nobu09
     github: nobu09
     profile: |
+      [nobu09](https://x.com/nobu09_)
+
       Web エンジニア。Kaigi on Rails 2025 からオーガナイザーとして参加しています。Ruby コミュニティが好きです。この春、ひとり息子が中学生になりました。
   - name: mugi
     github: mugitti9
     profile: |
+      [mugi](https://x.com/mugi_1359)
+
       Web エンジニアとして、Rails を中心としたアプリケーション開発に携わっています。Ruby コミュニティのオープンで歓迎的な雰囲気が好きで、Kaigi on Rails 2024 からオーガナイザーとして参加しています。
   - name: nissyi
     github: nissyi-gh
     profile: |
+      [nissyi](https://x.com/yuta_onishi_97)
+
       2023 年より Kaigi on Rails オーガナイザーとして活動しています。元電車の運転士です。
 ---
 {% include base.html %}

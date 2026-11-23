@@ -7,6 +7,8 @@ created_on: 2020-02-02
 authors:
   - name: 五島 僚太郎
     profile: |
+      [@510\_five](https://twitter.com/510_five)
+
       有限会社SCC大阪で社内のICT化促進やシステム運用を担当、受託開発も行ってます。<br>
 ---
 {% include base.html %}

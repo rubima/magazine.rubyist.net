@@ -8,9 +8,13 @@ authors:
   - name: snowcrush
     github: minoritea
     profile: |
+      徳田農 (@snowcrush)
+
       プログラマ。Ruby 好きですがお仕事では Go 言語も書いていたり。
   - name: 近藤
     profile: |
+      近藤悠太郎
+
       趣味で Ruby を書いています。kawasaki.rb には 2014 年から参加。
 ---
 {% include base.html %}

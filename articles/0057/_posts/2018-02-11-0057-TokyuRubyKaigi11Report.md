@@ -8,6 +8,8 @@ authors:
   - name: yukaina
     github: yukaina
     profile: |
+      三浦 美咲樹 ( [@yukaina](https://twitter.com/yukaina) )
+
       ![yukaina.png]({{base}}{{site.baseurl}}/images/0057-TokyuRubyKaigi11Report/yukaina.png)TokyuRuby 会議 11 るびま係。<br />
       普段は Ruby on Rails でストックフォトサイトの開発しています。<br />
 ---

@@ -8,6 +8,8 @@ authors:
   - name: nobu09_
     github: nobu09
     profile: |
+      [@nobu09_ ](https://twitter.com/nobu09_)
+
       Ruby/Railsを書いているwebエンジニアです。6歳のこどもがいて、子育てしながら日々奮闘しています。
 ---
 {% include base.html %}
