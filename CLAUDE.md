@@ -124,6 +124,8 @@ tools/
   check_renewal.rb … 実記事の一時ビルドでアンカー・RSS・公開日・サムネイル・複数号の開巻を検査（bundle exec ruby tools/check_renewal.rb）
   people_flow.rb   … 号の流し込み（Issue #114）: 記事の authors: / guests: と号の articles_in_volume を一度に書く。
                      先に people_census.rb → people_ids.rb（名寄せ。判定の正本は people_merges.yml）。全号が済んだら撤去（#101）
+  audit_nagashikomi.rb … 流し込み後の品質監査（Issue #114）: origin/master の元著者節から URL / @handle / 画像 / 見出し括弧書きが
+                     落ちていないか、people_merges.yml の確定 github: が漏れていないかを検査（bundle exec ruby tools/audit_nagashikomi.rb [号範囲]）
   review/          … 検分帳（Issue #114）: pages.rb（ページの一覧とデータの警告）→ shoot.mjs（Playwright で撮って画面を測る。
                      横はみ出し・読めない画像・書いた人の枠の欠け。--check-only で測るだけ）→ sheet.html（Artifact の本体。判定は db の verdicts）。
                      開発用の Node（cd tools/review && npm install）。サイトのビルドには使わない。出力は tmp/review/（git に入らない）
