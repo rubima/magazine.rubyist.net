@@ -68,6 +68,7 @@ TokyuRuby 会議は、Ruby に興味のあるエンジニアが集うTokyu.rb �
 ### 開場〜挨拶
 
 ![開会の挨拶08_01.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/開会の挨拶08_01.jpg)
+
 ----
 実行委員長からの諸注意等と挨拶の後、終焉を告げる者の募集がありました。<br />
 (5 分間の銅鑼を使ったタイマー係)<br />
@@ -151,6 +152,7 @@ TokyuRuby 会議ではおなじみの抽選 LT です。LT 発表者ではない
 ### 投票結果
 
 ![投票アプリ08.jpg]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/投票アプリ08.jpg)
+
 ----
 
 #### 酒王

@@ -220,13 +220,15 @@ def fix(src, title_keys)
     lines.each_with_index do |l, i|
       next if mask[i] || !l.match?(/\A\[\^[^\]]+\]:/)
       j = i + 1
-      while j < lines.size && !mask[j] && !blank?(lines[j]) && !lines[j].match?(/\A\[\^[^\]]+\]:/) && !lines[j].match?(/\A\s/)
-        lines[j] = "    " + lines[j]
-        hits["fn"] << j
-        j += 1
+      j += 1 while j < lines.size && !mask[j] && !blank?(lines[j]) && !lines[j].match?(/\A\[\^[^\]]+\]:/) && !lines[j].match?(/\A\s/)
+      # 崩れるのは続きの行の直後に次の定義が来る時だけ（最後の定義・空行で終わる定義は kramdown が正しく読む）
+      next unless j > i + 1 && j < lines.size && lines[j].match?(/\A\[\^[^\]]+\]:/)
+      (i + 1...j).each do |k|
+        lines[k] = "    " + lines[k]
+        hits["fn"] << k
       end
       # 字下げした続きの直後に次の定義が来ると、kramdown はそれも飲み込む。間に空行を一つ置く
-      lines[j] = "\n" + lines[j] if j > i + 1 && j < lines.size && lines[j].match?(/\A\[\^[^\]]+\]:/)
+      lines[j] = "\n" + lines[j]
     end
   end
 
