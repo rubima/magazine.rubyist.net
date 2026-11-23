@@ -14,8 +14,6 @@ authors:
   - name: 角田 祥太
     profile: |
       Rubyの勉強と子育てに奮闘中
-author_note_anchors:
-  - 書いた人
 ---
 {% include base.html %}
 

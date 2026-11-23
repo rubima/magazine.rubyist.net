@@ -34,15 +34,6 @@ authors:
       Matsue.rb の雑用係。[定例会](https://matsue.rubyist.net/schedule/)にはだいたい出席してます
 
       [@sho_hashimoto](https://twitter.com/sho_hashimoto)
-author_note_anchors:
-  - 著者について
-  - 吉岡-隆行-yoshiokacb
-  - 倉橋-徹-torukurahashi
-  - 野坂-秀和-hnozaka
-  - 内部-高志-takashi_u
-  - 本多-展幸-nobyuki
-  - 石原-佑季子-ishiharayukiko
-  - 橋本-将-sho_hashimoto
 ---
 {% include base.html %}
 

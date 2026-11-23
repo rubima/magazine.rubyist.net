@@ -25,8 +25,6 @@ authors:
     github: fukajun
     profile: |
       * EC サイトを Rails で開発しています。Ruby コミュニティ「[Sendagaya.rb](https://sendagayarb.doorkeeper.jp/)」の co-founder としてミートアップを開催中（毎週月曜日） 。お料理とワインが好きです。
-author_note_anchors:
-  - 書いた人
 ---
 {% include base.html %}
 

@@ -15,8 +15,6 @@ authors:
     github: zunda
     profile: |
       導線からユーザーインターフェースまで成り得ぬフルスタックエンジニアを目指して勉強中です。
-author_note_anchors:
-  - 執筆者
 ---
 {% include base.html %}
 

@@ -11,8 +11,6 @@ authors:
       ふつうのプログラマ兼ソフトウェアエンジニア兼システムエンジニア。
       カウンセリング、リーダーシップ、パターンランゲージなどが好き。
       最近読んだおもしろい本は『[火星の人](https://ndlsearch.ndl.go.jp/books/R100000002-I025641837)』、感動した本は『[きみは赤ちゃん](http://books.bunshun.jp/ud/book/num/9784163900704)』。
-author_note_anchors:
-  - 著者について
 ---
 {% include base.html %}
 

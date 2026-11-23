@@ -17,11 +17,6 @@ authors:
     github: chiastolite
     profile: |
       Shibuya.rb 参加当初から高円寺→新宿→恵比寿と流浪してようやく渋谷の Rubyist になりました。
-author_note_anchors:
-  - るびま班
-  - hokkai7go
-  - 5704x3
-  - chiastolite
 ---
 {% include base.html %}
 

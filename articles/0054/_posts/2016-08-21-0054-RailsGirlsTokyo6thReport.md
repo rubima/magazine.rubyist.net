@@ -12,8 +12,6 @@ authors:
       [attsumi.com](https://www.attsumi.com/)
 
       Photo by @emorima
-author_note_anchors:
-  - 書いた人
 ---
 {% include base.html %}
 

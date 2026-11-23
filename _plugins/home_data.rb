@@ -376,7 +376,11 @@ module Rubima
     # articles_in_volume の無い号（WIP 号）は同じディレクトリの記事を新しい順に。
     # 本文に目次を書いている号（0064 号まで）は articles_in_volume に移すまで空（本文の目次がそのまま出る）
     DIFFICULTY_NOTE_RE = /[（(]\s*難易度\s*[：:].*?[)）]/m
-    TOC_COMMENT_LINK_RE = %r{\[([^\]]+)\]\((https?://[^\s()]+)\)}i
+    # 目次の紹介文の中の「{{base}}{% post_url articles/NNNN/日付-名前 %}」（記事本文と同じ書き方）。紹介文は Liquid を通らないので、
+    # ここで記事の URL に解く。base はページごとに違うので印 TOC_BASE を置き、テンプレートが base に置き換える（0036・0045 号。2026-11-23）
+    TOC_BASE = "__RUBIMA_TOC_BASE__"
+    TOC_POST_URL_RE = /\{\{\s*base\s*\}\}\{%\s*post_url\s+(\S+?)\s*%\}/
+    TOC_COMMENT_LINK_RE = %r{\[([^\]]+)\]\(((?:https?://|#{TOC_BASE}/)[^\s()]+)\)}i
 
     def toc_of(idx, by_dir)
       dir = idx.relative_path[VOLUME_DIR_RE, 1]
@@ -407,6 +411,12 @@ module Rubima
 
     def curated_entry(x)
       comment = x["comment"].to_s.gsub(DIFFICULTY_NOTE_RE, "").strip
+      comment = comment.gsub(TOC_POST_URL_RE) do
+        path = Regexp.last_match(1)
+        target = @site.posts.docs.find { |p| p.relative_path.sub("/_posts/", "/").sub(/\.md\z/, "") == path }
+        Jekyll.logger.warn "TOC:", "目次の紹介文の post_url が見つかりません: #{path}" unless target
+        target ? TOC_BASE + target.url : Regexp.last_match(0)
+      end
       summary_html = unless comment.empty?
         CGI.escapeHTML(comment).gsub(TOC_COMMENT_LINK_RE) { %(<a href="#{Regexp.last_match(2)}">#{Regexp.last_match(1)}</a>) }
       end

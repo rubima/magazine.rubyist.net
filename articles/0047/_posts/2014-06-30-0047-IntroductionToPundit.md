@@ -8,8 +8,6 @@ authors:
   - name: 鈴木雄大
     profile: |
       (有) エクスヴィジョンズ所属。最近Webサービス企業から小規模SIerに転職し、Ruby、Railsの受託開発の仕事をしています。Hubotに会社の雑務を行わせるのがマイブーム。
-author_note_anchors:
-  - 著者について
 ---
 {% include base.html %}
 

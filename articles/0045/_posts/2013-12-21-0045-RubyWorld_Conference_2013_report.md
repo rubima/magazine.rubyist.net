@@ -9,8 +9,6 @@ authors:
     github: miyohide
     profile: |
       三好 秀徳 (@miyohide) : Yokohama.rb 所属。実況ツイートの中の人。数年前からランニングにハマっており、走れる Rubyist を目指している。
-author_note_anchors:
-  - 著者について
 ---
 {% include base.html %}
 

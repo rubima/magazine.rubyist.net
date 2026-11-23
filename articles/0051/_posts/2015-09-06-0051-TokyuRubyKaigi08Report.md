@@ -11,9 +11,6 @@ authors:
       ![yukaina.png]({{base}}{{site.baseurl}}/images/0051-TokyuRubyKaigi08Report/yukaina.png)TokyuRuby 会議 08 抽選 &amp; 受付係。<br />
       普段は Ruby on Rails でストックフォトサイトの開発しています。<br />
       嫁が今回の LT 王( [@publichtml](https://twitter.com/publichtml) )になりました。<br />
-author_note_anchors:
-  - 著者について
-  - 三浦-美咲樹--yukaina-
 ---
 {% include base.html %}
 

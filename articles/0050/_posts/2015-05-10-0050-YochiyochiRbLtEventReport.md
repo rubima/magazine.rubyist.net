@@ -8,9 +8,6 @@ authors:
   - name: 大塚隆弘
     profile: |
       株式会社万葉、よちよち.rb 所属。普段は[こんな](https://twitter.com/altarf8/status/577447922410737666)感じで活動しています。
-author_note_anchors:
-  - 著者について
-  - 大塚隆弘-ohtsuka_t
 ---
 {% include base.html %}
 

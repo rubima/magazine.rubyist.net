@@ -13,10 +13,6 @@ authors:
     github: miyohide
     profile: |
       とある SIer にて働く Rubyist 。趣味はマラソン。トークセッションでは喋るたびに笑いを起こす。
-author_note_anchors:
-  - 著者について
-  - みよひで--miyohide-
-  - とくだ--snowcrush-
 ---
 {% include base.html %}
 

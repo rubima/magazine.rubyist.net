@@ -3,7 +3,8 @@
 #
 # 記事（post.data）に足すもの:
 #   article_content   … 記事レイアウト用の本文（紹介を除いた HTML）。post.content は RSS 用に全文のまま残す
-#   author_note_anchors / author_list[n]["note_anchors"] … 移設した見出しの元の id
+#   author_note_anchors / author_list[n]["note_anchors"] … 移設した見出しの元の id。
+#                       ありふれた見出しの id（著者について 等）は、節が無い記事にも置く（keep_plain_anchors）
 #   author_list[n]["note"] … その人の紹介文。節の人名見出しを台帳と照合して、著者ごとに割り振る
 #   author_note       … 誰にも割り振れなかった残り（「Special Thanx」等。照合できない節は丸ごと）
 #
@@ -125,8 +126,24 @@ module Rubima
 
     def extract(post)
       from_profiles(post)
-      return if (Array(post.data["tags"]) & SKIP_TAGS).any?
+      cut_sections(post) unless (Array(post.data["tags"]) & SKIP_TAGS).any?
+      keep_plain_anchors(post)
+    end
 
+    # 「著者について」等のありふれた見出しの id（#著者について）を、どの記事でも記事末の書いた人の枠に置く。
+    # 流し込み（#114）で md から節が消えた記事でも、古いリンクの行き先が書いた人の枠になる。frontmatter には何も書かせない
+    # （2026-11-23 taea 判。PR #124 の author_note_anchors を手で書く案の代わり）。本文に同じ id が残っていれば置かない
+    def keep_plain_anchors(post)
+      return if Array(post.data["tags"]).include?("index")
+      return if Array(post.data["author_list"]).empty? && !post.data["author_note"]
+
+      html = (post.data["article_content"] || post.content).to_s
+      present = html.scan(/\bid\s*=\s*["']([^"']+)["']/).flatten.map { |id| CGI.unescapeHTML(id) }
+      anchors = Array(post.data["author_note_anchors"])
+      post.data["author_note_anchors"] = anchors + (PLAIN_TITLES - present - anchors)
+    end
+
+    def cut_sections(post)
       html = post.content.to_s
       found = sections(html).reject { |_, _, _, inner| text_of(inner).empty? || text_of(inner).size > MAX_CHARS || byline?(inner, post) }
       return if found.empty?

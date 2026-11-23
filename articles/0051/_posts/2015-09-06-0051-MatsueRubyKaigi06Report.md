@@ -24,13 +24,6 @@ authors:
     github: sho-h
     profile: |
       Matsue.rb の雑用係。[定例会](https://matsue.rubyist.net/schedule/)にはだいたい出席してます
-author_note_anchors:
-  - 著者について
-  - 西田-雄也-nishidayuya
-  - 佐田-明弘-sada4
-  - 井上-裕之-ino_h
-  - 本多-展幸-nobyuki
-  - 橋本-将-sho_hashimoto
 ---
 {% include base.html %}
 

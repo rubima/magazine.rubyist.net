@@ -9,8 +9,6 @@ authors:
     github: remore
     profile: |
       さわだけい([@remore](https://twitter.com/remore)) は物好き以上オタク未満のプログラマ。週末のコントラバスの練習時間が心のオアシス。
-author_note_anchors:
-  - 著者について
 ---
 {% include base.html %}
 

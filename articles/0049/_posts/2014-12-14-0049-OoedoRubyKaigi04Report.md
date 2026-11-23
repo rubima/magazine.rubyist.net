@@ -9,9 +9,6 @@ authors:
     github: yoshiori
     profile: |
       Asakusa.rb の中では結構古参だけど、幽霊部員。すいません＞＜
-author_note_anchors:
-  - 著者について
-  - ヨシオリ-yoshiori
 ---
 {% include base.html %}
 

@@ -9,8 +9,6 @@ authors:
     github: suneo3476
     profile: |
       suneo3476 ([@suneo3476Doc](https://twitter.com/suneo3476Doc)): Hamamatsu.rb メンバー、参加レポート担当。現在は静岡大学の情報系大学院生。
-author_note_anchors:
-  - 著者について
 ---
 {% include base.html %}
 

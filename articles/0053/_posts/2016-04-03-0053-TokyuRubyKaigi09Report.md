@@ -10,9 +10,6 @@ authors:
     profile: |
       ![igaiga.png]({{base}}{{site.baseurl}}/images/0053-TokyuRubyKaigi09Report/igaiga.png) TokyuRuby 会議 09 撮影&amp;レポート係。<br />
       株式会社spice life CTO。 [自作のTシャツが作れるサービスTMIX](http://tmix.jp/) を開発しています。全国の Ruby イベントのスタッフ T シャツを TMIX でスポンサーすべくく活動しています。
-author_note_anchors:
-  - 著者について
-  - 五十嵐-邦明-igaiga555
 ---
 {% include base.html %}
 

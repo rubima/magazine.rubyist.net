@@ -30,14 +30,6 @@ authors:
     github: sho-h
     profile: |
       Matsue.rb の雑用係。[定例会](https://matsue.rubyist.net/schedule/)にはだいたい出席してます。[松江 Ruby 会議 05]({{base}}{% post_url articles/0050/2015-05-10-0050-MatsueRubyKaigi05 %}) からまさか 3 号連続での掲載になるとは思わなかった... (要は貯めてた訳ですが、やっと全部終わってほっとしています)。
-author_note_anchors:
-  - 著者について
-  - 西田-雄也-nishidayuya
-  - 佐田-明弘-sada4
-  - 井上-裕之-ino_h
-  - 本多-展幸-nobyuki
-  - 木村-友哉-tomo-k
-  - 橋本-将-sho_hashimoto
 ---
 {% include base.html %}
 
