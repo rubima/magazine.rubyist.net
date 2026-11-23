@@ -427,8 +427,11 @@ module Rubima
         return { "kind" => "missing", "id" => x["id"].to_s } unless post
 
         common.merge("kind" => kind_of(post), "post" => post, "title" => x["title"] || post.data["title"])
-      else
+      elsif x["url"]
         common.merge("kind" => "extra", "url" => x["url"], "title" => x["title"], "external" => true)
+      else
+        # id も url も無い行は、行き先の無いお知らせ（RubyNews の休載など）。題と紹介文だけ出す
+        common.merge("kind" => "extra", "title" => x["title"], "nolink" => true)
       end
     end
 

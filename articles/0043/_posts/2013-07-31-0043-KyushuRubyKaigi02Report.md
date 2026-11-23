@@ -8,6 +8,8 @@ authors:
   - name: 永井 秀利
     github: h-nagai
     profile: |
+      <span id="永井-秀利"></span>
+
       Ruby/Tk メンテナ …… なんですが，わかる人にはわかる色んな意味でゴメンナサイ，ゴメンナサイ，ゴメンナサイ．．．
 ---
 {% include base.html %}

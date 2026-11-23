@@ -8,6 +8,8 @@ authors:
   - name: 前田修吾
     github: shugo
     profile: |
+      <span id="前田修吾"></span>
+
       1975 年生まれのプログラマ。最近よく聴くアルバムは 1/30 にリリースされた Cloudberry Jam の『Now and Then』 (「Give Me the Night」のカバーが格好いい) と Yuri Popoff の『Lua no Ceu Congadeiro』。
 
       URL: [http://shugo.net](http://shugo.net)

@@ -8,6 +8,8 @@ authors:
   - name: 小岩秀和
     github: koiwa
     profile: |
+      <span id="小岩秀和-koiwa"></span>
+
       北海道でサーバやネットワークのコンサル、提案、構築、運用などをおこなってます。フリーソフトウェアを用いたシステム構築が得意技。ごくたまに、Ruby でスクリプトを書きます。妻と娘と BOYCOMBAT とホッピーとバーボンを愛する、どこにでもいる男です。
 
       株式会社エストコスモ所属、一般社団法人 LOCAL 理事、KaigiFreaks、88nite、奥野一門

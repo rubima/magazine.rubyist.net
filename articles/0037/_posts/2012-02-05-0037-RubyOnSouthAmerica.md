@@ -8,9 +8,14 @@ authors:
   - name: yhara
     github: yhara
     profile: |
+      yhara (原 悠)
+
       [(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。
   - name: nari3
+    role: 注釈
     profile: |
+      nari3 (中村 成洋)
+
       同じく[(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。
 ---
 {% include base.html %}
