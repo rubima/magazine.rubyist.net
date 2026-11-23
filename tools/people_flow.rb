@@ -127,19 +127,24 @@ def profiles_from(body, author_keys, names_of)
   kept = []   # 書き手でない小見出しの塊（「### Special Thanx」等）は本文に残す
   if blocks.size == 1 && author_keys.size == 1
     b = blocks.first
-    # 地の文の頭が名前（ID）だけの短い一行なら落とす（「[@kurotaky](…)」の下に紹介が続く書き方）
+    # 地の文の頭が名前（ID）だけの短い一行なら見出し扱いに移す（「[@kurotaky](…)」の下に紹介が続く書き方）。
+    # 画像行 ![...] やリンク付き単独行は落とさず後段の head_annotation で判定する
     if b[:head].nil?
       lead = b[:lines].index { |l| !l.strip.empty? }
       t = lead && b[:lines][lead].strip
-      if t && t.size <= 60 && !t.match?(/[。、]/) && names_hit.(t)
-        b = b.merge(head: t.match?(TRANSLATION_ROLE_RE) ? t : nil, lines: b[:lines][(lead + 1)..])
+      if t && !t.start_with?("![") && t.size <= 80 && !t.match?(/[。、]/) && names_hit.(t)
+        b = b.merge(head: t, lines: b[:lines][(lead + 1)..])
         blocks[0] = b
       end
     end
-    # 頭の行が名前（「湊（[@ueferi](…)）」のように ID 添えも含む）なら紹介文に入れない。名前でなければ紹介文の一行目
-    body_text = (b[:head] && !names_of[author_keys.first].any? { |n| plain.(b[:head]).include?(n) } ? "#{b[:head]}\n" : "") + b[:lines].join
+    # 頭の行が名前なら見出しとして heads に渡し（書き添えは後段で profile の頭に残す）、名前でなければ紹介文の一行目
+    if b[:head] && names_of[author_keys.first].any? { |n| plain.(b[:head]).include?(n) }
+      body_text = b[:lines].join
+      heads[author_keys.first] = b[:head]
+    else
+      body_text = (b[:head] ? "#{b[:head]}\n" : "") + b[:lines].join
+    end
     assigned[author_keys.first] = body_text.strip
-    heads[author_keys.first] = b[:head] if b[:head] && names_of[author_keys.first].any? { |n| plain.(b[:head]).include?(n) }
   else
     blocks.each do |b|
       k = author_keys.find { |key| names_of[key].any? { |n| plain.(b[:head]).include?(n) } }
@@ -196,15 +201,48 @@ abort "articles/#{VOL}/_posts が無い" if posts.empty?
 report = []
 new_people = {}
 
-# この記事での名乗り: この記事に書かれた呼び名のうち一番長いもの（日本語の名前を先に。英数だけのハンドルはその次）
-def byline_in(p, url)
-  raws = p["articles"].select { |a| a["url"] == url }.flat_map { |a| a["mentions"] }.map { |m| m["raw"].to_s }
+# この記事での名乗り: 記事本文（署名・著者節）の呼び名を優先し、本文に無い時だけ号の目次（index_body）を使う（2026-11-24 taea 判）。
+# 同じ階層に複数ある場合は日本語の名前を先に最長を選ぶ。
+def pick_byline_from(raws, p)
   names = raws.map { |r| clean(r) }.reject(&:empty?)
   ja = names.reject { |n| n.match?(/\A[\x21-\x7e]+\z/) }
-  # 英数だけの名乗り（「書いた人: hsbt」）でも、その記事に書かれていればそれを使う。どこにも無ければ一番多い呼ばれ方。
-  # 「@handle さん」としか書かれていない人（呼ばれ方が一つも無い）は、その ID を名乗りにする（clean が @handle を外すので拾い直す）
-  ja.max_by(&:size) || names.max_by(&:size) || display_name(p) ||
+  ja.max_by(&:size) || names.max_by(&:size) ||
     raws.filter_map { |r| r[/(?<![A-Za-z0-9_])@([A-Za-z0-9_-]+)/, 1] }.first
+end
+
+def byline_in(p, url)
+  mentions = p["articles"].select { |a| a["url"] == url }.flat_map { |a| a["mentions"] }
+  body_raws = mentions.reject { |m| m["source"] == "index_body" }.map { |m| m["raw"].to_s }
+  all_raws = mentions.map { |m| m["raw"].to_s }
+  pick_byline_from(body_raws, p) || pick_byline_from(all_raws, p) || display_name(p)
+end
+
+# 著者節の見出し・先頭行にあった「名前以外の書き添え」（X アカウント・リンク・所属・別名）を抽出して返す。
+# 単純な名前だけ（frontmatter の name: と一致）や役割だけの括弧（(訳) 等）なら nil を返す（2026-11-24 taea 判）。
+def head_annotation(head, author_name)
+  return nil if head.nil?
+
+  h = head.strip.sub(/\A#+\s*/, "").sub(/\A[*-]\s+/, "").strip
+  h = h.sub(/\A(?:__|\*\*)(.+)(?:__|\*\*)\z/, '\1').strip
+  h = h.sub(TRANSLATION_ROLE_RE, "").strip
+  h = h.sub(/\s*<br\s*\/?>\s*\z/i, "").strip
+  return nil if h.empty?
+
+  # 役割表記以外の括弧やリンク・@handle・URL を一切含まず、clean 結果が name: と一致するなら重複なので省く
+  has_extra = h.match?(/\[[^\]]+\]\([^)]+\)|https?:\/\/|@[A-Za-z0-9_]+|[(（][^)）]+[)）]/)
+  return nil if !has_extra && normalize_signature(clean(h)) == normalize_signature(author_name.to_s)
+
+  # 「名前 (書き添え)」で前段が name: と一致（かつ前段にリンク・@が無い）なら括弧の中身だけを取り出す
+  if (m = h.match(/\A(.+?)\s*[(（]\s*(.+?)\s*[)）]\s*\z/))
+    lead, inner = m[1].strip, m[2].strip
+    if !lead.match?(/\[[^\]]+\]\([^)]+\)|https?:\/\/|@[A-Za-z0-9_]+/) &&
+       normalize_signature(clean(lead)) == normalize_signature(author_name.to_s)
+      return nil if inner.empty? || inner.match?(/\A(?:著|訳|翻訳|編集|編|訳・編集)\z/)
+      return inner
+    end
+  end
+
+  h
 end
 
 def clean(raw)
@@ -365,8 +403,14 @@ posts.each do |path|
         signed = heads[key] && clean(heads[key])
         squash = ->(t) { t.gsub(/[\s　]/, "") }
         if signed && !signed.empty? && signed.size <= 20 && !signed.match?(/[、。,<>\t]|は$|は、/) &&
-           (signed.match?(/[^\x00-\x7f]/) || signed.include?(" ")) && !squash.(key).include?(squash.(signed))
+           (signed.match?(/[^\x00-\x7f]/) || signed.include?(" ") || signed.include?("/")) && !squash.(key).include?(squash.(signed))
           e["name"] = signed
+        end
+        # 見出し・先頭行にあった書き添え（X アカウント・リンク・所属・別名）を profile: の頭に 1 行で残す
+        if e["profile"] && (ann = head_annotation(heads[key], e["name"]))
+          unless e["profile"].include?(ann)
+            e["profile"] = "#{ann}\n\n#{e["profile"]}"
+          end
         end
       end
       renamed = authors.map { |e| e["name"] } - keys
@@ -377,9 +421,9 @@ posts.each do |path|
     end
   end
 
-  # 名乗りは目次を優先（目次に名前のある記事だけ）。目次の名前と書き手は、名寄せの呼ばれ方・GitHub・X で付き合わせ、
-  # 付き合わせられない人だけ並び順で当てる
-  if (tn = toc_names[slug]) && tn.any? && !existing.include?("rubima")
+  # 本文に名乗りが無い記事だけ目次の名乗りで補う（本文の署名・著者節がある記事は目次の略称で上書きしない・2026-11-24 taea 判）
+  has_body_byline = rs.any? { |r, _, src| r == "author" && src != "index_body" } || (moved && moved[2].any?)
+  if !has_body_byline && (tn = toc_names[slug]) && tn.any? && !existing.include?("rubima")
     squash = ->(t) { t.to_s.gsub(/[\s　]/, "").downcase }
     aliases = lambda do |e|
       p = people.find { |q| q["articles"].any? { |a| a["url"] == url } && (q["variants"].map(&:first).include?(e["name"]) || (e["github"] && ids.dig(q["slug"], "github", "id") == e["github"])) }
@@ -435,8 +479,8 @@ if index_path
             next
           end
           entries << cur
-        elsif cur && l.match?(/\A\s*(?:書いた|訳した|翻訳した|編集した|和訳・編集した|編集・訳した)人\s*[:：]/)
-          # authors は持たない（団体名義も含めて記事の authors: から引く）。訳した人・編集した人の行も同じ（0025〜0034 号）
+        elsif cur && l.match?(/\A\s*(?:(?:書いた|訳した|翻訳した|編集した|和訳・編集した|編集・訳した|まとめた)人|取りまとめ)\s*[:：]/)
+          # authors は持たない（団体名義も含めて記事の authors: から引く）。訳した人・編集した人・まとめた人の行も同じ
         elsif cur && !l.strip.empty?
           # 折り返した段落の行は、日本語どうしなら詰めてつなぐ（英数の境目だけ空白）
           prev = cur["comment"]
