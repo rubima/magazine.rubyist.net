@@ -24,6 +24,9 @@ articles_in_volume:
 - authors キーがある場合は目次に表示します
 - comment キーがある場合は目次に表示します
 
+行き先の無いお知らせ（連載の休載など）の場合、
+- id も url も書かず、title キーだけ指定します (必須)。目次にはリンク無しで題と comment だけ出ます
+
 【リニューアル】出力をリストから「雑誌の目次」の組みに変更（Issue #4）。
 振り分けは _plugins/home_data.rb が済ませて page.volume_toc に配る（目次原稿の順は変えない）:
 - 巻頭言 … 一番上に一行で。題は巻頭言の本文の頭の見出しから引く。目次原稿の紹介文（comment）は出さない
@@ -68,8 +71,10 @@ articles_in_volume:
 {%- assign toc_rows = toc.extras | concat: toc.afterwords -%}
 {%- capture extra_cards -%}
 {%- for e in toc_rows -%}
-<div class="card vol-card vol-card-text">
-{%- if e.external -%}
+<div class="card vol-card vol-card-text{% if e.nolink %} vol-card-nolink{% endif %}">
+{%- if e.nolink -%}
+<h2 class="card-heading">{{ e.title }}</h2>
+{%- elsif e.external -%}
 <h2 class="card-heading"><a class="vol-card-link" href="{{ e.url }}" target="_blank" rel="noopener">{{ e.title }}<span class="vol-extra-out" aria-label="（外部サイト）">↗</span></a></h2>
 {%- else -%}
 <h2 class="card-heading"><a class="vol-card-link" href="{{ base }}{{ e.post.url }}">{% if e.kind == "afterword" %}編集後記{% else %}{{ e.title }}{% endif %}</a></h2>
