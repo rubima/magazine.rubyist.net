@@ -4,6 +4,12 @@ title: 標準添付ライブラリ紹介 【第 15 回】 tmpdir, tempfile
 short_title: 標準添付ライブラリ紹介 【第 15 回】 tmpdir, tempfile
 created_on: 2010-03-16
 tags: 0029 BundledLibraries
+authors:
+  - name: 西山
+    github: znz
+    profile: |
+      西山和広。
+      最近は文字コード関連やフォント関連も勉強中。
 ---
 {% include base.html %}
 
@@ -336,11 +342,6 @@ make_err.close(true)
 
 今回は tmpdir と tempfile を紹介しました。
 一時ファイルなどを使うときは、自分で独自実装をせず既存のライブラリを使い、セキュリティや削除されずにゴミファイルが残る可能性を考慮した使い方をすると良いと思います。
-
-## 著者について
-
-西山和広。
-最近は文字コード関連やフォント関連も勉強中。
 
 ## 標準添付ライブラリ紹介 連載一覧
 

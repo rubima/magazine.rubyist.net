@@ -4,12 +4,21 @@ title: RegionalRubyKaigi レポート (16) Tokyu Ruby 会議 02
 short_title: RegionalRubyKaigi レポート (16) Tokyu Ruby 会議 02
 created_on: 2011-01-31
 tags: 0032 TokyuRubyKaigi02Report regionalRubyKaigi
+authors:
+  - name: 河野 誠
+    github: ginkouno
+    profile: |
+      @ginkouno
+
+      Tokyu.rb主催の一人。
+
+      日常業務はRuby on RailsでのBtoBサービスの構築・運用。
 ---
 {% include base.html %}
 
 
 ## はじめに
-: ![tokyu02_1.jpg]({{base}}{{site.baseurl}}/images/0032-TokyuRubyKaigi02Report/tokyu02_1.jpg)
+![tokyu02_1.jpg]({{base}}{{site.baseurl}}/images/0032-TokyuRubyKaigi02Report/tokyu02_1.jpg)
 
 2010 年 5 月 29 日( Go !肉!の日)に、TokyuRuby 会議 02 が開催されました。TokyuRuby 会議 01 と同じくお酒＆食べ物持ち込み歓迎の LT 大会で、01 を上回る人数の方々に発表・参加して頂き、楽しい大会となりました。ありがとうございました。
 
@@ -28,7 +37,7 @@ tags: 0032 TokyuRubyKaigi02Report regionalRubyKaigi
 :  45 人
 
 ### 会場について
-: ![tokyu02_2.jpg]({{base}}{{site.baseurl}}/images/0032-TokyuRubyKaigi02Report/tokyu02_2.jpg)
+![tokyu02_2.jpg]({{base}}{{site.baseurl}}/images/0032-TokyuRubyKaigi02Report/tokyu02_2.jpg)
 
 今回の会場も前回と同じく、大田区大森東地域センターです。2 部屋あり、一部屋が LT 本会場、もう一部屋が受付/ハッカソン会場になっています。
 
@@ -71,12 +80,14 @@ kuko
 前回参加頂いた方は、既に楽しみ方を心得ているようで、席を確保するなり飲み始めたり、手作りの料理を持参する方も多くいらっしゃいました。
 
 前半から既に会場には熱気と酒気が漂い、独特の雰囲気に包まれていました。
-: ![tokyu02_3.jpg]({{base}}{{site.baseurl}}/images/0032-TokyuRubyKaigi02Report/tokyu02_3.jpg)
+
+![tokyu02_3.jpg]({{base}}{{site.baseurl}}/images/0032-TokyuRubyKaigi02Report/tokyu02_3.jpg)
 
 #### 抽選 LT
 
 kishima さん作成のプログラムによる厳正なるアミダクジにより決定された 5 人の方は、まるで心得ていたかのようにスムーズに発表していきます。
-: ![tokyu02_4.jpg]({{base}}{{site.baseurl}}/images/0032-TokyuRubyKaigi02Report/tokyu02_4.jpg)
+
+![tokyu02_4.jpg]({{base}}{{site.baseurl}}/images/0032-TokyuRubyKaigi02Report/tokyu02_4.jpg)
 
 #### 後半戦
 
@@ -133,14 +144,5 @@ Tokyu.rb は東急沿線に住まう Rubyist の憩いの場として 1.5 ヶ月
 東急沿線でなくとも乗り入れ線沿線や、職場が沿線だったりする方も、もっと言えば誰でも参加可能です。お気軽にお越しください。
 
 * [Tokyu.rb](http://qwik.jp/tokyurb)
-
-
-## 著者について
-
-### 河野 誠(@ginkouno)
-
-Tokyu.rb主催の一人。
-
-日常業務はRuby on RailsでのBtoBサービスの構築・運用。
 
 

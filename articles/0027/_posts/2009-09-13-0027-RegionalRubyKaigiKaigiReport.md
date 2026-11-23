@@ -4,6 +4,24 @@ title: RegionalRubyKaigi レポート (特別編) RegionalRubyKaigiKaigi
 short_title: RegionalRubyKaigi レポート (特別編) RegionalRubyKaigiKaigi
 created_on: 2009-09-13
 tags: 0027 RegionalRubyKaigiKaigiReport regionalRubyKaigi
+authors:
+  - name: tanabe sunao
+    github: sunaot
+    profile: |
+      [blog.hacklife.net](http://blog.hacklife.net)。Ruby 歴は約 4 年。好きなメソッドは、Expectations::Suite#expect 。
+  - name: Rust/OGAWA
+    github: rust
+    profile: |
+      conceal_rs
+
+      Ruby on Railsで300万人規模のサービスを開発・運用しているエンジニア。コミュニティ活動という飲み会が大好きなので、様々なコミュニティの勉強会に顔を出しています。今回は各地のRegional RubyKaigiを主催された方々や、これからやりたいという人達の話を聞けて、自分ももっと広がっていかないとなーと思いました。
+  - name: 榊祐介
+    github: ysakaki
+    profile: |
+      アプリケーションプラス株式会社所属。「おいしいRuby」がテーマな Mitaka.rb 主催者。三鷹プログラマーズカフェ運営。10 年ほど WEB アプリケーションの開発に携わる。 Rails は 2006 年から使用している。
+
+      * URL：[http://d.hatena.ne.jp/onering/](http://d.hatena.ne.jp/onering/)
+      * Twitter：[http://twitter.com/ysakaki](http://twitter.com/ysakaki)
 ---
 {% include base.html %}
 
@@ -153,24 +171,6 @@ Regional RubyKaigi と名乗るための前提としては、
 
 
 よかったらお近くのものから足を運んでみてください。みなさまのお越しをお待ちしております。各 Regional RubyKaigi についての最新情報は、[RubyKaigi 日記](http://rubykaigi.tdiary.net/)でも随時お知らせしていく予定です。
-
-## 著者について
-
-### tanabe sunao
-
-[blog.hacklife.net](http://blog.hacklife.net)。Ruby 歴は約 4 年。好きなメソッドは、Expectations::Suite#expect 。
-
-### Rust/OGAWA(conceal_rs)
-
-Ruby on Railsで300万人規模のサービスを開発・運用しているエンジニア。コミュニティ活動という飲み会が大好きなので、様々なコミュニティの勉強会に顔を出しています。今回は各地のRegional RubyKaigiを主催された方々や、これからやりたいという人達の話を聞けて、自分ももっと広がっていかないとなーと思いました。
-
-### 榊祐介 (さかきゆうすけ)
-
-アプリケーションプラス株式会社所属。「おいしいRuby」がテーマな Mitaka.rb 主催者。三鷹プログラマーズカフェ運営。10 年ほど WEB アプリケーションの開発に携わる。 Rails は 2006 年から使用している。
-
-* URL：[http://d.hatena.ne.jp/onering/](http://d.hatena.ne.jp/onering/)
-* Twitter：[http://twitter.com/ysakaki](http://twitter.com/ysakaki)
-
 
 ## 写真の出典
 

@@ -12,6 +12,7 @@ authors:
 
       [(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。弊社は[鰻を食べたいプログラマを募集](http://www.wantedly.com/projects/478)しているようですよ。松江または東京に近い方はぜひ。
   - name: nari3
+    github: authorNari
     role: 注釈
     profile: |
       nari3 (中村 成洋)

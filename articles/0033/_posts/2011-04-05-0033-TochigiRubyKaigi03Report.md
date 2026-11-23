@@ -4,13 +4,18 @@ title: RegionalRubyKaigi レポート (19) とちぎ Ruby 会議 03
 short_title: RegionalRubyKaigi レポート (19) とちぎ Ruby 会議 03
 created_on: 2011-04-05
 tags: 0033 TochigiRubyKaigi03Report regionalRubyKaigi
+authors:
+  - name: 渋川よしき
+    github: shibukawa
+  - name: 米澤慎
+    github: vestige
+  - name: 佐々木揚
+  - name: 中内章一
 ---
 {% include base.html %}
 
 
-## Regional RubyKaigi レポート とちぎ Ruby 会議 03
-
-### はじめに
+## はじめに
 
 順番が前後しますが、最後の中内実行委員長の挨拶も引用しながら、とちぎ Ruby 会議 03 が開催に至るまでを紹介します。
 
@@ -19,9 +24,10 @@ tags: 0033 TochigiRubyKaigi03Report regionalRubyKaigi
 その 50 回を記念して何か開催しようという話が出て、そこから、03 をやろうという流れになりました。50 回記念ということで、還暦を迎えられた、とちぎ Ruby の池澤さんと、とちぎ Ruby 会議 03 直前に最年少コミッターになった、栃木県の sora_h 君の年の差約 50 歳のコラボを行いました。
 
 50 回目を記念したイベントではありますが、「ふつうの toRuby を体験してもらう」という、趣旨で開催しました。参加された方々にも楽しんでもらえた会にできたのではないかと思います。
-: ![DSC_0029.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0029.jpg)
 
-### とちぎ Ruby 会議 03 について
+![DSC_0029.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0029.jpg)
+
+## とちぎ Ruby 会議 03 について
 
 * 開催日: 2011/02/26 (土) 13:00〜16:45
 * 開催場所: 西那須野公民館
@@ -36,14 +42,15 @@ tags: 0033 TochigiRubyKaigi03Report regionalRubyKaigi
   * [Ustream 配信した動画その 2](http://www.ustream.tv/recorded/12947503)
 
 
-### 振り返り
+## 振り返り
 
 まずはとちぎ Ruby 会議が始まる前に、いつもの toRuby のメンバーが集まって、50 回の振り返りをしました。「あのイベントの時はあの人が来てくれたんだよね」とか、「ここで○○さんが toRuby に来るきっかけになったんですよね」など、多くの話題が出ました。このような場っていいですよね。改めて、とちぎ Ruby の歴史の長さを感じることができました。
-: ![DSC_0039.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0039.jpg)
 
-### 一般講演
+![DSC_0039.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0039.jpg)
 
-#### 詳解！ Decimal (斎藤ただしさん)
+## 一般講演
+
+### 詳解！ Decimal (斎藤ただしさん)
 
 茨城の Tsukuba.rb から来られた斉藤ただしさんからは、Decimal クラスの紹介がありました。Decimal クラスというのは、多倍長十進小数演算です。まるめ誤差が発生する仕組み、多倍長の計算に興味を持ったきっかけ、Decimal クラスの設計、実装についての説明がありました。
 
@@ -56,9 +63,10 @@ tags: 0033 TochigiRubyKaigi03Report regionalRubyKaigi
 * [発表資料](http://www.slideshare.net/tadd/decimal-7089783)
 
 : ![DSC_0064.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0064.jpg)
-: ![DSC_0067.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0067.jpg)
 
-#### ぼくとわたしの Vim &amp;&amp; 詳解！ parallel_test (sora_h さん)
+![DSC_0067.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0067.jpg)
+
+### ぼくとわたしの Vim &amp;&amp; 詳解！ parallel_test (sora_h さん)
 
 この 2 月に Ruby 界隈を賑わせた話題としては、sora_h さんの最年少 Ruby コミッター就任でしょう。その sora_h さんが、自分の開発環境の好きな開発環境として、Vim の紹介があり、その後、隠し球としてコミッターに就任するきっかけとなった、並列テストの話がありました。
 
@@ -72,9 +80,10 @@ Ruby のパラレルテストを実装しようとしたきっかけは、「Rub
 * [発表資料 2](http://www.slideshare.net/sorah/ruby-testall-parallel-running)
 
 : ![DSC_0097.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0097.jpg)
-: ![DSC_0101.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0101.jpg)
 
-#### 10 年前の Ruby、10 年後の Ruby (それでも石は廻っている) arton (田島あきお) さん
+![DSC_0101.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0101.jpg)
+
+### 10 年前の Ruby、10 年後の Ruby (それでも石は廻っている) arton (田島あきお) さん
 
 最初の toRuby 拡大版で、HTML ベースの Ruby アプリケーション (Windows用) の紹介をしてくれた arton さんが、再び栃木の地で発表してくださいました。
 
@@ -88,16 +97,17 @@ arton さんが後半で説明されていたのは「おもちゃ」である�
 
 : ![DSC_0132.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0132.jpg)
 
-#### リファクタリングの感情 越水智之さん
+### リファクタリングの感情 越水智之さん
 
 toRuby でも独特な雰囲気を持ち続けている tko こと越水さんの発表で、内容も独特なものでした。
 
 まずはリファクタリングを巡る様々な感情についての紹介がありました。越水さんがリファクタリングが必要なコードを見たときに、最初に覚える感情は「怒り」だそうです。これが燃料となるそうです。その後は「悲しみ」、「哀れみ」、最後に「慈悲」を感じるとのことです。経験のあるプログラマーほど「きまぐれ」と言われるのは、「コードを見たときに感じる気持ちが強く、感情が乱されるからだろう」と考察されていました。また、Kent Beck が「どうしたらリファクタリングをマスターしたと言えるのか」と聞かれたときに「諦観」という言葉を使って説明した、ということも紹介されていました。
 
 後半は急に雰囲気が変わり、日本の Ruby 界のイケメン紹介でした。資料は公開されるのでしょうか？　もし「自分はイケメンだと思うのだけど、紹介されなかった」と苦情のある方は、とちぎ Ruby の事務局まで。
-: ![DSC_0164.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0164.jpg)
 
-#### 50 回をふりかえって 池澤一廣さん
+![DSC_0164.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0164.jpg)
+
+### 50 回をふりかえって 池澤一廣さん
 
 まず、池澤さんが普段されている仕事の紹介がありました。Excel を使ってアニメーションを見せながら、データ解析を見せるという「Excel 芸」や、大規模なデータの処理などです。ネタ晴らしはなかったのですが、恐らく Excel 芸は Ruby から COM 経由で Excel を操作していて、大規模なデータも池澤さんが作成されている Ruby 製の統計分析ツールの成果だと思われます。
 
@@ -106,11 +116,12 @@ toRuby でも独特な雰囲気を持ち続けている tko こと越水さん�
 池澤さん自身の振り返りとして、00 年代は今までの 50 年間を超える、濃い 10 年だったそうです。演劇、ダンス、社会学、toRuby。さまざまなことに挑戦しつつも、いろいろな所で、同じような相似形のものが見えていたそうです。10 年代は「救世主は現れない」「自分達で自分達の生きやすい世界を作るしかない」ということを 00 年代からの学びで感じられているそうです。toRuby はそのための実験であり、今後挑戦していくことは「eXtreme Social Design」だそうです。
 
 最後に、還暦を迎えられた池澤さんに対して、お花が贈られました。おめでとうございます。
-: ![DSC_0202.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0202.jpg)
 
-### ライトニングトークス
+![DSC_0202.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0202.jpg)
 
-#### track8 さん / "Darkness on the Edge of Gunma"
+## ライトニングトークス
+
+### track8 さん / "Darkness on the Edge of Gunma"
 
 群馬で Ruby の勉強会「guRuby」を主催されている、track8 さんの発表です。懇親会でも track8 さんの同僚も来られていて、群馬でも確実に人の輪が広がっていっているのを感じました。
 
@@ -122,7 +133,7 @@ toRuby でも独特な雰囲気を持ち続けている tko こと越水さん�
 
 : ![DSC_0219.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0219.jpg)
 
-#### リック・サンダースさん / "去年の社会人一年生の Ruby 研修"
+### リック・サンダースさん / "去年の社会人一年生の Ruby 研修"
 
 社会人 1 年生のリックさんの発表でした。リックさんが挑戦されて、成長のきっかけになったのが、ポケモンカードの大会の日程を調べるツールだそうです。本家のサイトが使いにくかったということで、ウェブの情報をスクレイピングして、検索しやすいツールを作られたとのことでした。他の人にも使ってもらえるように、 Windows の GUI のツールに仕上げ、技術面はもちろんのこと「意見をいただくことのありがたさ」「できないことはできない」「役に立てるのはうれしい」と、社会人との飛躍ができたという発表でした。
 
@@ -132,14 +143,15 @@ toRuby でも独特な雰囲気を持ち続けている tko こと越水さん�
 
 : ![DSC_0227.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0227.jpg)
 
-#### Glass_sagaさん / "Reudy on Ruby1.9"
+### Glass_sagaさん / "Reudy on Ruby1.9"
 
 人工無能の Reudy の 1.9 対応と、より Ruby らしく動作するようにといったリファクタリングをしたという報告でした。Reudy の動作の原理の紹介があり、いかに人間的な振る舞いをするのか、ということを丁寧に紹介されていました。
 
 一番聞いている人達が湧いたのは、Twitter で自分が follow から外された時にそれを通知する、「りむられったー」だった気がします。
-: ![DSC_0245.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0245.jpg)
 
-#### 坪井創吾さん / "王子様本の Ruby1.9 対応を調べる"
+![DSC_0245.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0245.jpg)
+
+### 坪井創吾さん / "王子様本の Ruby1.9 対応を調べる"
 
 咳さん研究家の坪井さんの発表でした。咳さんから「Ruby 1.9 対応を調べてくれない？」と聞かれた坪井さんは、「改訂→売り上げアップ」「とちぎ Ruby のコミュニティを拡大する」という裏の要件・ミッションを感じ取った坪井さんは、さまざまな現代的な技術を駆使して、王子様本 (dRuby 本) から、ソースコードの抽出に挑戦した、というお話でした。結局、坪井さんは何冊 dRuby 本を買われたのでしょうか？
 
@@ -147,7 +159,7 @@ toRuby でも独特な雰囲気を持ち続けている tko こと越水さん�
 
 : ![DSC_0250.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0250.jpg)
 
-#### 樽家昌也さん / "Ruby と構文解析と私"
+### 樽家昌也さん / "Ruby と構文解析と私"
 
 「実は半分のプログラマーは構文解析をしたことがある」という前提のもと、構文解析周りの紹介をされていました。Ruby には字句解析の定番はなく、正規表現の strscan を使うことが多いとのことでした。そこで様々な改善に取り組み、C バックエンドの Rex、再帰下降型の PEG などを使われたと言うことで、メリットやデメリットなどを紹介されていました。
 
@@ -155,7 +167,7 @@ toRuby でも独特な雰囲気を持ち続けている tko こと越水さん�
 
 : ![DSC_0276.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0276.jpg)
 
-#### 五十嵐邦明 (igaiga) さん / "北陸.rb x 高専カンファレンス - 学生さんと一緒に Ruby イベントを つくっている"
+### 五十嵐邦明 (igaiga) さん / "北陸.rb x 高専カンファレンス - 学生さんと一緒に Ruby イベントを つくっている"
 
 前回のとちぎ Ruby 会議でタイマーを提供してくださった、タイマー職人のいがいがさんの発表です。いがいがさんは、高専生を中心とした「高専カンファレンス」に積極的にコミットされています。なかなかシャイで外に出てくるのが敷居の高い高専生が、最初に参加する勉強会となり、高専生とコミュニティを繋ぎたい、というのが動機だそうです。高専生が聞きたいと思っている話は、学校の先生では話がしにくい「社会人の転職話」だそうです。
 
@@ -165,18 +177,20 @@ toRuby でも独特な雰囲気を持ち続けている tko こと越水さん�
 
 : ![DSC_0285.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0285.jpg)
 
-### ふつうの勉強会
-: ![DSC_0326.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0326.jpg)
+## ふつうの勉強会
+![DSC_0326.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0326.jpg)
 
 とちぎ Ruby 伝統の、ふつうの勉強会です。今回はとちぎ Ruby 会議スペシャルということで、「Ruby レシピブック 303 の技」を教科書に、執筆者の高橋さん自らの朗読で行われました。一番揉めそうな所ということで、ソースコードの文字コードのレシピと、Float の丸めのレシピを使って勉強会をしました。
 
 まずはレシピ 19 のソースコードの文字コードの解説でした。1.8 では文字コードをあまり厳密に扱ってこなかったそうです。1.9 からはここに手が入り (リリース直前まで色々揉めていたような？)、Emacs などと同じようなマジックコメントを使って指定するようになりました。1.9 からは「指定されたコードでは表現できないはずの文字が出現したら、エラーとする」といったように、処理が厳密になったそうです。このような本に書かれていない所まで解説がありました。
 
 お次はレシピ 149 の数字の丸め。ここでは「このような丸めを Float で行うのはおかしい」といった指摘があったり、すべてを受け流すことなく意見を聞く高橋さんの姿が印象的でした。それなりに時間をとって行いましたが、4 ページしか進んでいません。小さいところで大きく盛り上がるのはとちぎ Ruby の「ふつう」の姿です。toRuby のふつうが多くの方に伝わったのではないか、と思います。
-: ![DSC_0341.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0341.jpg)
-: ![DSC_0346.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0346.jpg)
 
-### 執筆、編集者
+![DSC_0341.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0341.jpg)
+
+![DSC_0346.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0346.jpg)
+
+## 執筆、編集者
 
 * 渋川よしき
 * 米澤慎
@@ -184,7 +198,7 @@ toRuby でも独特な雰囲気を持ち続けている tko こと越水さん�
 * 中内章一
 
 
-#### 写真提供
+### 写真提供
 
 * 佐々木揚
 

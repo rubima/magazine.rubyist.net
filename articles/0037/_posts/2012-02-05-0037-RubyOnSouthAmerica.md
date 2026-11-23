@@ -12,6 +12,7 @@ authors:
 
       [(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。
   - name: nari3
+    github: authorNari
     role: 注釈
     profile: |
       nari3 (中村 成洋)

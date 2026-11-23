@@ -4,6 +4,11 @@ title: Ruby 仮想マシン・ガチンコバトル (2008 年 12 月版)
 short_title: Ruby 仮想マシン・ガチンコバトル (2008 年 12 月版)
 created_on: 2009-02-07
 tags: 0025 TheGreatRubyShootout
+authors:
+  - name: Antonio Cangiano
+  - name: 桑田誠
+    github: kwatch
+    role: 訳
 ---
 {% include base.html %}
 
@@ -192,6 +197,7 @@ __追記 (2008 年 12 月 10 日)__:
 また [RSS フィード](http://feeds.feedburner.com/ZenAndTheArtOfRubyProgramming)も購読してみてください。
 
 (編集：くげ)
+
 ----
 
 [^1]: 訳注: "your mileage may vary." って何???

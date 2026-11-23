@@ -154,7 +154,8 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
       post = posts_by_id[entry['id']]
       next if post&.data&.fetch('tags', [])&.include?('ForeWord')
 
-      comment = Nokogiri::HTML.fragment(markdown.convert(entry['comment'].to_s))
+      # 難易度の括弧は日付の隣に字だけで出す（difficulty.rb が中のリンクを外す・0033 号の ktkr）。紹介文のリンクには数えない
+      comment = Nokogiri::HTML.fragment(markdown.convert(entry['comment'].to_s.sub(/[（(]\s*難易度\s*[：:].*[)）]\s*\z/, '')))
       expected_links = comment.css('a[href]').map { |a| a['href'] }.grep(%r{\Ahttps?://}i)
       next if expected_links.empty?
 

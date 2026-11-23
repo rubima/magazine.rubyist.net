@@ -435,8 +435,8 @@ if index_path
             next
           end
           entries << cur
-        elsif cur && (w = l.match(/\A\s*書いた人\s*[:：]\s*(.+)/))
-          # authors は持たない（団体名義も含めて記事の authors: から引く）
+        elsif cur && l.match?(/\A\s*(?:書いた|訳した|翻訳した|編集した|和訳・編集した|編集・訳した)人\s*[:：]/)
+          # authors は持たない（団体名義も含めて記事の authors: から引く）。訳した人・編集した人の行も同じ（0025〜0034 号）
         elsif cur && !l.strip.empty?
           # 折り返した段落の行は、日本語どうしなら詰めてつなぐ（英数の境目だけ空白）
           prev = cur["comment"]

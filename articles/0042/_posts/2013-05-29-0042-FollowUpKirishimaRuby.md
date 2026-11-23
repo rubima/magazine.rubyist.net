@@ -6,6 +6,7 @@ created_on: 2013-05-29
 tags: 0042 FollowUpKirishimaRuby
 authors:
   - name: nari
+    github: authorNari
     profile: |
       nari。
       ただの GC 好き。
