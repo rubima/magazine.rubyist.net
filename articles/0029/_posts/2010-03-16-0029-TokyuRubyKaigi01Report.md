@@ -8,6 +8,8 @@ authors:
   - name: Rust/OGAWA
     github: rust
     profile: |
+      @conceal_rs
+
       300 万人規模の携帯向けメーリングリストサービスを Ruby on Rails で構築・運用している人。
 
       Tokyu.rb 所属と言うか主催

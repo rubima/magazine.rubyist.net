@@ -8,6 +8,8 @@ authors:
   - name: 郡司啓
     github: gunjisatoshi
     profile: |
+      [@gunjisatoshi](http://twitter.com/gunjisatoshi/)
+
       [Asakusa.rb](http://asakusa.rubyist.net/) のすみっこで Twitter 実況中継する係りの人。Asakusa.rb は毎週火曜日 19:30 頃から開催されていますので、ご興味のある方でお近くをお通りの際は是非お立ち寄りを。
 ---
 {% include base.html %}

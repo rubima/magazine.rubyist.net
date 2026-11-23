@@ -8,18 +8,26 @@ authors:
   - name: 郡司啓
     github: gunjisatoshi
     profile: |
+      [@gunjisatoshi](http://twitter.com/gunjisatoshi/)
+
       Asakusa.rb のすみっこで Twitter 実況中継する係りの人。回り回って、るびまのレポートを書くことに。
   - name: 角谷信太郎
     github: kakutani
     profile: |
+      [@kakutani](http://twitter.com/kakutani/)
+
       自称 Asakusa.rb 幹部。初代インターホン係。(株)永和システムマネジメント勤務。日本 Ruby の会理事。東京 Ruby 会議01 実行委員長。大江戸 Ruby 会議01 実行委員長。日本 Ruby 会議 2011 副実行委員長。
   - name: 菅井祐太朗
     github: hokkai7go
     profile: |
+      [@hokkai7go](http://twitter.com/hokkai7go/)
+
       仕事でも Ruby を使えたらいいなぁと考えている新社会人 LOCAL 所属。この春からAsakusa.rb に join
   - name: 寺田玄太郎
     github: hibariya
     profile: |
+      [@hibariya](http://twitter.com/hibariya/)
+
       Asakusa.rb のインターホン係(補欠)。(株)永和システムマネジメント勤務。Ruby のことが大好き。
 ---
 {% include base.html %}

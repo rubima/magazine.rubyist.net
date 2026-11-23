@@ -8,6 +8,8 @@ authors:
   - name: 河野 誠
     github: ginkouno
     profile: |
+      @ginkouno
+
       Tokyu.rb主催の一人。
 
       日常業務はRuby on RailsでのBtoBサービスの構築・運用。

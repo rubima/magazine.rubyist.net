@@ -12,6 +12,8 @@ authors:
   - name: Rust/OGAWA
     github: rust
     profile: |
+      conceal_rs
+
       Ruby on Railsで300万人規模のサービスを開発・運用しているエンジニア。コミュニティ活動という飲み会が大好きなので、様々なコミュニティの勉強会に顔を出しています。今回は各地のRegional RubyKaigiを主催された方々や、これからやりたいという人達の話を聞けて、自分ももっと広がっていかないとなーと思いました。
   - name: 榊祐介
     github: ysakaki
