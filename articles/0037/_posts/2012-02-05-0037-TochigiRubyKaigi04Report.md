@@ -5,7 +5,8 @@ short_title: RegionalRubyKaigi レポート (27) とちぎ Ruby 会議 04
 created_on: 2012-02-05
 tags: 0037 TochigiRubyKaigi04Report regionalRubyKaigi
 authors:
-  - name: とちぎ Ruby 会議 04 実行委員会
+  - name: 佐々木 揚
+    x: you_ssk
 ---
 {% include base.html %}
 

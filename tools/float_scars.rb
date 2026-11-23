@@ -4,9 +4,9 @@
 #   bundle exec ruby tools/float_scars.rb 0045-0054 --write    # md を書き換える
 #   bundle exec ruby tools/float_scars.rb all                  # 全号を数える（0045 / 0045-0054 / all / ファイルのパスを並べて渡せる）
 #   bundle exec ruby tools/float_scars.rb 0045 --verbose       # 一か所ずつ行番号つきで出す
-#   bundle exec ruby tools/float_scars.rb all --only=heading   # 傷の種類を絞る（dl,colon,br,heading をカンマで）
+#   bundle exec ruby tools/float_scars.rb all --only=heading   # 傷の種類を絞る（dl,colon,br,heading,hr をカンマで）
 #
-# 拭う傷は三つ（どれも機械で決め打ちできる形だけ。迷う形は「人の目」に出して触らない）:
+# 拭う傷は五つ（どれも機械で決め打ちできる形だけ。迷う形は「人の目」に出して触らない）:
 #   dl      写真の次の行が「: 」だけ → kramdown が写真を dt・空の dd の定義リストにする（画面に「:」と空の箱が出る）。
 #           その「:」の行を消す。写真は一枚ずつの段落になる。写真以外の後ろの「: 」（API の一覧などの本物の dl）は触らない
 #   colon   見出し・罫線（----）・Liquid だけの行の次が「: ![写真](…)」→ dt の無い dd になれず、段落の頭に「:」が出る。行頭の「: 」だけ落とす。
@@ -17,6 +17,9 @@
 #   heading 本文の頭の h2 がページの題と同じ（{% post_title … %}、または title / short_title と同じ字）なら消す。
 #           消した後、次の h2 より前にある見出し（題の下の「はじめに」など）が全部 h3 より深ければ、一番浅いものが h2 になるまで上げる。
 #           h2 が一つも残らなければ全体が対象になる。題のすぐ下が h2 の記事・h1 のある記事・setext 見出しのある記事は上げない
+#   hr      Hiki の罫線「----」（ちょうど 4 つ）が上の行に空行なしでくっついている → kramdown は上の行を setext の h2 にする
+#           （写真や「本当にありがとうございました。」が見出しになって柱の目次に並ぶ）か、上の段落の続きの字「—-」にする。
+#           罫線の前に空行を一つ入れて hr に戻す（0037 RubyOnSouthAmerica 等。2026-11-23）
 #
 # 本文（frontmatter より下）だけを見る。``` / ~~~ / {% highlight %} の中と字下げ 4 つ以上の行は触らない。
 # 何度流しても結果は変わらない（直した後の md にはもう当たらない）。
@@ -25,7 +28,7 @@ require "yaml"
 require "date"
 
 ROOT = File.expand_path("..", __dir__)
-KINDS = %w[dl colon br heading].freeze
+KINDS = %w[dl colon br heading hr].freeze
 
 args = ARGV.dup
 WRITE = args.delete("--write")
@@ -34,7 +37,7 @@ only = args.find { |a| a.start_with?("--only=") }
 args.delete(only) if only
 ONLY = only ? only.sub("--only=", "").split(",") : KINDS
 abort "知らない種類: #{(ONLY - KINDS).join(",")}" unless (ONLY - KINDS).empty?
-abort "使い方: ruby tools/float_scars.rb <0045 | 0045-0054 | all | path...> [--write] [--verbose] [--only=dl,colon,br,heading]" if args.empty?
+abort "使い方: ruby tools/float_scars.rb <0045 | 0045-0054 | all | path...> [--write] [--verbose] [--only=dl,colon,br,heading,hr]" if args.empty?
 
 def files_for(arg)
   all = Dir[File.join(ROOT, "articles/*/_posts/*.md")].sort
@@ -202,6 +205,15 @@ def fix(src, title_keys)
     end
   end
 
+  if ONLY.include?("hr")
+    lines.each_with_index do |l, i|
+      next if mask[i] || i.zero? || mask[i - 1]
+      next unless l.match?(/\A----[ \t]*\n?\z/) && !blank?(lines[i - 1])
+      lines[i] = "\n" + l
+      hits["hr"] << i
+    end
+  end
+
   shift = 0
   if ONLY.include?("heading")
     hs = lines.each_index.select { |i| !mask[i] && lines[i].match?(ATX) }
@@ -257,6 +269,7 @@ FILES.each do |f|
     case k
     when "dl" then "dl #{hits[k].size}"
     when "colon" then "colon #{hits[k].size}"
+    when "hr" then "hr #{hits[k].size}"
     when "br" then "br #{hits[k].size} 塊（空き #{hits[k].sum { |_, c| c }} 個）"
     when "heading"
       _, sh, n, deep = hits[k][0]

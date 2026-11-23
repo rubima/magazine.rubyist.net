@@ -739,6 +739,7 @@ feature ファイル作成や step_definitions ファイル作成時の定型部
 2001年まだマイナーだったRubyで英会話学校向け教材配信システムを構築[^16]
 して以来Ruby大好きしてます。関西OPENSOURCE+FREEWARE2002[^17]からRuby関西[^18]を立ち上げたり
 2006年は[IVIA](http://www.ivia.or.jp)の監事したり2007年からは東京に移り2009年から[iRubySystems](http://irubysystems.com)やってます。2012年RubyKaja[^19]のひとりです。
+
 ----
 
 [^1]: 組み合わせテスト (Association Test) と呼ばれることもあります
