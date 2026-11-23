@@ -5,7 +5,7 @@ short_title: RegionalRubyKaigi レポート (05) 仙台 Ruby 会議 01
 created_on: 2009-06-30
 tags: 0026 SendaiRubyKaigi01Report regionalRubyKaigi
 authors:
-  - name: 宗形
+  - name: monya_kata
     profile: |
       仙台市在住のフリーランス。色々なものを「創る人」でありたいと、Web を作ったりぬいぐるみを作ったり文章を書いたり絵を描いたり、たまにプログラム書いたりしています。今回レポート作成のために Ustream やプレゼン資料を見直して、仙台 Ruby 会議 01 の最高に楽しい時間を思い出すことができました。執筆の機会を与えてくださった関係者の皆様に感謝します。ありがとうございました。
 ---

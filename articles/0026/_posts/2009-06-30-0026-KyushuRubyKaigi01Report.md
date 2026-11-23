@@ -4,6 +4,7 @@ title: RegionalRubyKaigi レポート (04) 九州 Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (04) 九州 Ruby 会議 01
 created_on: 2009-06-30
 tags: 0026 KyushuRubyKaigi01Report regionalRubyKaigi
+thumbnail_image: 0026-KyushuRubyKaigi01Report/kyushu01-poster.jpg
 authors:
   - name: 永井 秀利
     github: h-nagai
