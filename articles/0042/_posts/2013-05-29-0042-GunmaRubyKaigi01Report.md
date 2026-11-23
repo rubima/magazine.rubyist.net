@@ -5,7 +5,9 @@ short_title: RegionalRubyKaigi レポート (36) ぐんま Ruby 会議 01
 created_on: 2013-05-29
 tags: 0042 GunmaRubyKaigi01Report regionalRubyKaigi
 authors:
-  - name: ぐんま Ruby 会議 01 実行委員会
+  - name: 中内章一
+  - name: 米澤慎
+    github: vestige
 ---
 {% include base.html %}
 
