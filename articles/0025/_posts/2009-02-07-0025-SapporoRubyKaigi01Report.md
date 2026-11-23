@@ -5,14 +5,14 @@ short_title: RegionalRubyKaigi レポート (02) 札幌 Ruby 会議 01
 created_on: 2009-02-07
 tags: 0025 SapporoRubyKaigi01Report regionalRubyKaigi
 authors:
-  - name: 荒井
-    profile: |
-      札幌の会社勤務のプログラマ。仕事は"まだ" Java 中心で Ruby は素人。
   - name: Maimuzo
     github: maimuzo
     profile: |
       札幌在住のフリーランサーです。最近 Rails と Flex 使って仕事しています。
       [北から南や西を見て思うこと ](http://fromnorth.blogspot.com/)という個人のブログと、[Ruby on Rails プラグイン まとめ wiki](http://www13.atwiki.jp/maimuzo/)というWikiを運営しています。最近はLTでも発表した [GEMSPEC.INFO](http://gemspec.info/) という RubyGems の情報集約サイトを作っています。
+  - name: 荒井
+    profile: |
+      札幌の会社勤務のプログラマ。仕事は"まだ" Java 中心で Ruby は素人。
 ---
 {% include base.html %}
 

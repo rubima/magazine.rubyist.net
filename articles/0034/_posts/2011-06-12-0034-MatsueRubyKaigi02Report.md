@@ -6,8 +6,12 @@ created_on: 2011-06-12
 tags: 0034 MatsueRubyKaigi02Report regionalRubyKaigi
 authors:
   - name: 野田哲夫
+    profile: |
+      島根大学
   - name: 高尾宏治
     role: 編集
+    profile: |
+      Matsue.rb
 ---
 {% include base.html %}
 

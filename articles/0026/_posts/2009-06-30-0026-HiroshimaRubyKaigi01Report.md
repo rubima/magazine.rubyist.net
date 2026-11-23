@@ -5,12 +5,12 @@ short_title: RegionalRubyKaigi レポート (08) 広島 Ruby 会議 01
 created_on: 2009-06-30
 tags: 0026 HiroshimaRubyKaigi01Report regionalRubyKaigi
 authors:
-  - name: こまつ
-    profile: |
-      株式会社メディアフロントの人。
   - name: にしゅぅ
     profile: |
       観葉植物のネット販売とシステム作りの人。
+  - name: こまつ
+    profile: |
+      株式会社メディアフロントの人。
 ---
 {% include base.html %}
 

@@ -5,7 +5,7 @@ short_title: RegionalRubyKaigi レポート (特別編) RegionalRubyKaigiKaigi
 created_on: 2009-09-13
 tags: 0027 RegionalRubyKaigiKaigiReport regionalRubyKaigi
 authors:
-  - name: たなべ
+  - name: tanabe sunao
     github: sunaot
     profile: |
       [blog.hacklife.net](http://blog.hacklife.net)。Ruby 歴は約 4 年。好きなメソッドは、Expectations::Suite#expect 。

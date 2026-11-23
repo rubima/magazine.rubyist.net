@@ -8,6 +8,10 @@ authors:
   - name: nari
     github: authorNari
     profile: |
+      ![profile_kao.png]({{base}}{{site.baseurl}}/images/0025-RareAreGCTalk/profile_kao.png)
+
+      [nari](http://d.hatena.ne.jp/authorNari/)
+
       [ネットワーク応用通信研究所](http://www.netlab.jp/)に所属。GC好き。
 
       リアルGC（掃除）はそれ程得意ではない。

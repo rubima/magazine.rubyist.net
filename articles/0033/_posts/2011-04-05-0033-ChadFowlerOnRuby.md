@@ -18,6 +18,7 @@ authors:
       [日本Ruby会議 2011](http://rubykaigi.org/2011/ja) の実行委員や[大江戸 Ruby 会議01](http://regional.rubykaigi.org/oedo01) の実行委員長をやったり、るびまのRSpecの連載記事を途中で長期間放り出したりしています。チャド先輩へのインタビューをるびまに掲載できてとても嬉しいです。[@kakutani](http://twitter.com/kakutani), [http://kakutani.com](http://kakutani.com)
 guests:
   - name: Chad Fowler
+    github: chad
 ---
 {% include base.html %}
 
