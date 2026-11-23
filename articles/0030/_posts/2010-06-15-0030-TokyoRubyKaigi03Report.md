@@ -7,10 +7,14 @@ tags: 0030 TokyoRubyKaigi03Report regionalRubyKaigi
 authors:
   - name: 橋本明彦
     profile: |
+      Asakusa.rb／福岡Rubyビジネス拠点推進会議
+
       1959 年東京生まれ。Fortran のプログラマとして職業人生活をスタート。半導体設計・製造分野のシミュレータ、ツール等の開発にたずさわる。一時オープンソースを推進する政府系組織に関わり、それ以降コミュニティにもお邪魔している。
   - name: 高井直人
     github: takai
     profile: |
+      Akasaka.rb
+
       1977 年横浜生まれ。大学在学中からネットワークや Web 技術にたずさわる。 Web 制作会社などを経て、現在はシステムインテグレータに勤務。社内開発環境の標準化などに従事している。
 ---
 {% include base.html %}
