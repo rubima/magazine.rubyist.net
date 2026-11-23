@@ -6,6 +6,7 @@ created_on: 2013-02-24
 tags: 0041 CodePostMortem
 authors:
   - name: 関将俊
+    github: seki
 ---
 {% include base.html %}
 
