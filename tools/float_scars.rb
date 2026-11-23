@@ -4,9 +4,9 @@
 #   bundle exec ruby tools/float_scars.rb 0045-0054 --write    # md を書き換える
 #   bundle exec ruby tools/float_scars.rb all                  # 全号を数える（0045 / 0045-0054 / all / ファイルのパスを並べて渡せる）
 #   bundle exec ruby tools/float_scars.rb 0045 --verbose       # 一か所ずつ行番号つきで出す
-#   bundle exec ruby tools/float_scars.rb all --only=heading   # 傷の種類を絞る（dl,colon,br,heading,hr をカンマで）
+#   bundle exec ruby tools/float_scars.rb all --only=heading   # 傷の種類を絞る（dl,colon,br,heading,hr,fn をカンマで）
 #
-# 拭う傷は五つ（どれも機械で決め打ちできる形だけ。迷う形は「人の目」に出して触らない）:
+# 拭う傷は六つ（どれも機械で決め打ちできる形だけ。迷う形は「人の目」に出して触らない）:
 #   dl      写真の次の行が「: 」だけ → kramdown が写真を dt・空の dd の定義リストにする（画面に「:」と空の箱が出る）。
 #           その「:」の行を消す。写真は一枚ずつの段落になる。写真以外の後ろの「: 」（API の一覧などの本物の dl）は触らない
 #   colon   見出し・罫線（----）・Liquid だけの行の次が「: ![写真](…)」→ dt の無い dd になれず、段落の頭に「:」が出る。行頭の「: 」だけ落とす。
@@ -20,6 +20,8 @@
 #   hr      Hiki の罫線「----」（ちょうど 4 つ）が上の行に空行なしでくっついている → kramdown は上の行を setext の h2 にする
 #           （写真や「本当にありがとうございました。」が見出しになって柱の目次に並ぶ）か、上の段落の続きの字「—-」にする。
 #           罫線の前に空行を一つ入れて hr に戻す（0037 RubyOnSouthAmerica 等。2026-11-23）
+#   fn      脚注の定義「[^n]: …」の次の行が字下げ無しの続き（割れた URL・コマンド等）→ kramdown がそれ以降の定義を飲み込み、
+#           本文の [^n+1] から先が生の字で出る。続きの行を 4 字下げて定義の中に戻し、次の定義との間に空行を置く（0037 / 0038 Hotlinks 等。2026-11-23）
 #
 # 本文（frontmatter より下）だけを見る。``` / ~~~ / {% highlight %} の中と字下げ 4 つ以上の行は触らない。
 # 何度流しても結果は変わらない（直した後の md にはもう当たらない）。
@@ -28,7 +30,7 @@ require "yaml"
 require "date"
 
 ROOT = File.expand_path("..", __dir__)
-KINDS = %w[dl colon br heading hr].freeze
+KINDS = %w[dl colon br heading hr fn].freeze
 
 args = ARGV.dup
 WRITE = args.delete("--write")
@@ -37,7 +39,7 @@ only = args.find { |a| a.start_with?("--only=") }
 args.delete(only) if only
 ONLY = only ? only.sub("--only=", "").split(",") : KINDS
 abort "知らない種類: #{(ONLY - KINDS).join(",")}" unless (ONLY - KINDS).empty?
-abort "使い方: ruby tools/float_scars.rb <0045 | 0045-0054 | all | path...> [--write] [--verbose] [--only=dl,colon,br,heading,hr]" if args.empty?
+abort "使い方: ruby tools/float_scars.rb <0045 | 0045-0054 | all | path...> [--write] [--verbose] [--only=dl,colon,br,heading,hr,fn]" if args.empty?
 
 def files_for(arg)
   all = Dir[File.join(ROOT, "articles/*/_posts/*.md")].sort
@@ -214,6 +216,20 @@ def fix(src, title_keys)
     end
   end
 
+  if ONLY.include?("fn")
+    lines.each_with_index do |l, i|
+      next if mask[i] || !l.match?(/\A\[\^[^\]]+\]:/)
+      j = i + 1
+      while j < lines.size && !mask[j] && !blank?(lines[j]) && !lines[j].match?(/\A\[\^[^\]]+\]:/) && !lines[j].match?(/\A\s/)
+        lines[j] = "    " + lines[j]
+        hits["fn"] << j
+        j += 1
+      end
+      # 字下げした続きの直後に次の定義が来ると、kramdown はそれも飲み込む。間に空行を一つ置く
+      lines[j] = "\n" + lines[j] if j > i + 1 && j < lines.size && lines[j].match?(/\A\[\^[^\]]+\]:/)
+    end
+  end
+
   shift = 0
   if ONLY.include?("heading")
     hs = lines.each_index.select { |i| !mask[i] && lines[i].match?(ATX) }
@@ -270,6 +286,7 @@ FILES.each do |f|
     when "dl" then "dl #{hits[k].size}"
     when "colon" then "colon #{hits[k].size}"
     when "hr" then "hr #{hits[k].size}"
+    when "fn" then "fn #{hits[k].size} 行"
     when "br" then "br #{hits[k].size} 塊（空き #{hits[k].sum { |_, c| c }} 個）"
     when "heading"
       _, sh, n, deep = hits[k][0]

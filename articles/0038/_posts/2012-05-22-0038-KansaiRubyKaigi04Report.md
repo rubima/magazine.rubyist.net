@@ -5,7 +5,16 @@ short_title: RegionalRubyKaigi レポート (28) 関西 Ruby 会議 04
 created_on: 2012-05-22
 tags: 0038 KansaiRubyKaigi04Report regionalRubyKaigi
 authors:
-  - name: 関西 Ruby 会議 04 実行委員会
+  - name: muryoimpl
+    github: muryoimpl
+    x: muryoimpl
+  - name: shizuto_a
+    x: shizuto_a
+  - name: spring_aki
+    x: spring_aki
+  - name: 深谷淳
+    github: fukajun
+    x: fukajun
 ---
 {% include base.html %}
 
