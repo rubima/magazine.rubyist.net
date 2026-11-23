@@ -33,6 +33,8 @@ authors:
       * koz.masumitsu@gmail.com
       * Skype,Twitter, Linkedin -&gt; Kozmasumitsu
       * Cell 86-139-2153-1014
+guests:
+  - name: バオ＝クゲン
 ---
 {% include base.html %}
 
