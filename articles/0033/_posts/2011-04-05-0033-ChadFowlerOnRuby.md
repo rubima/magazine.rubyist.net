@@ -9,9 +9,13 @@ authors:
   - name: O-Show
     github: O-Show
     role: 訳
+    profile: |
+      アプレンティスRubyist。RubyKaigiは2010が初参加で、以来Rubyistを自称するようになりました。[ブログ](http://keijinsonyaban.blogspot.com/)でRubyやGit関連記事の翻訳をあげています。Gitが「難解だから」と忌避されると潜在的Rubyistが減りそうな気がしてならない今日この頃。 Twitter:[@oshow](http://twitter.com/oshow)
   - name: かくたに
     github: kakutani
     role: 訳
+    profile: |
+      [日本Ruby会議 2011](http://rubykaigi.org/2011/ja) の実行委員や[大江戸 Ruby 会議01](http://regional.rubykaigi.org/oedo01) の実行委員長をやったり、るびまのRSpecの連載記事を途中で長期間放り出したりしています。チャド先輩へのインタビューをるびまに掲載できてとても嬉しいです。[@kakutani](http://twitter.com/kakutani), [http://kakutani.com](http://kakutani.com)
 guests:
   - name: Chad Fowler
 ---
@@ -246,15 +250,3 @@ __――Ruby はどこへ向かっているのでしょうか？　言語やコ�
 Chad の写真は、James Dunhcan Davidson が撮影したもので、彼の許可を得て掲載しています。''
 
 ----
-
-## 訳者について
-
-### O-Show
-
-アプレンティスRubyist。RubyKaigiは2010が初参加で、以来Rubyistを自称するようになりました。[ブログ](http://keijinsonyaban.blogspot.com/)でRubyやGit関連記事の翻訳をあげています。Gitが「難解だから」と忌避されると潜在的Rubyistが減りそうな気がしてならない今日この頃。 Twitter:[@oshow](http://twitter.com/oshow)
-
-### かくたに
-
-[日本Ruby会議 2011](http://rubykaigi.org/2011/ja) の実行委員や[大江戸 Ruby 会議01](http://regional.rubykaigi.org/oedo01) の実行委員長をやったり、るびまのRSpecの連載記事を途中で長期間放り出したりしています。チャド先輩へのインタビューをるびまに掲載できてとても嬉しいです。[@kakutani](http://twitter.com/kakutani), [http://kakutani.com](http://kakutani.com)
-
-
