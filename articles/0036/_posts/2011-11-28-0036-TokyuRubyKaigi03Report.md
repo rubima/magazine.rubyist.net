@@ -5,7 +5,8 @@ short_title: RegionalRubyKaigi レポート (25) TokyuRuby 会議 03
 created_on: 2011-11-28
 tags: 0036 TokyuRubyKaigi03Report regionalRubyKaigi
 authors:
-  - name: TokyuRuby 会議 03 実行委員会
+  - name: 河野 誠
+    github: ginkouno
     profile: |
       Tokyu.rb 主催者の １ 人。しゃぶしゃぶ・すきやき手配担当。
       TokyuRuby 会議 01 〜 03 実行委員長。普段は Rails でサービスを作る仕事をしている。
