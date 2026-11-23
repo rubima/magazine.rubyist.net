@@ -6,6 +6,7 @@ created_on: 2012-09-05
 tags: 0039 MetPragdaveAtAsakusarb
 authors:
   - name: たなべ
+    github: sunaot
     profile: |
       たなべすなお (Sunao Tanabe / @sunaot) 。日本 Ruby の会、Asakusa.rb 所属。Rubyist Magazine 編集者。記事公開時点では Perl の会社で Ruby の仕事をしているプログラマ。
 ---

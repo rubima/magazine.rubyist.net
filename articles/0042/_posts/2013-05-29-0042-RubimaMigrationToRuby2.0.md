@@ -6,6 +6,7 @@ created_on: 2013-05-29
 tags: 0042 RubimaMigrationToRuby2.0
 authors:
   - name: たなべ
+    github: sunaot
 ---
 {% include base.html %}
 
