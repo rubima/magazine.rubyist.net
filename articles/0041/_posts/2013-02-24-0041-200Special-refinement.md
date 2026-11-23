@@ -4,6 +4,13 @@ title: Refinementsとは何だったのか
 short_title: Refinementsとは何だったのか
 created_on: 2013-02-24
 tags: 0041 200Special
+authors:
+  - name: 前田修吾
+    github: shugo
+    profile: |
+      1975 年生まれのプログラマ。最近よく聴くアルバムは 1/30 にリリースされた Cloudberry Jam の『Now and Then』 (「Give Me the Night」のカバーが格好いい) と Yuri Popoff の『Lua no Ceu Congadeiro』。
+
+      URL: [http://shugo.net](http://shugo.net)
 ---
 {% include base.html %}
 
@@ -154,13 +161,4 @@ Refinements の導入に際しては、以下のような批判がありまし�
 Ruby に対する筆者の主な提案実績には、continuation と protected があります (もっと有益な機能も提案した気がするのですが、思い出せません)。「二度あることは三度ある」、「三度目の正直」という二つの諺がありますが、 Refinements はどちらのケースでしょうね。
 
 「面白そうだけど怪しげな機能の提案」をモットーにこれからも頑張りますので、次回作にご期待ください。
-
-## 著者について
-
-### 前田修吾
-
-1975 年生まれのプログラマ。最近よく聴くアルバムは 1/30 にリリースされた Cloudberry Jam の『Now and Then』 (「Give Me the Night」のカバーが格好いい) と Yuri Popoff の『Lua no Ceu Congadeiro』。
-
-URL: [http://shugo.net](http://shugo.net)
-
 

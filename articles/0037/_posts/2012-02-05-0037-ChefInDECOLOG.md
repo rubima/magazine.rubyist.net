@@ -4,6 +4,8 @@ title: Chef でサーバ管理を楽チンにしよう！ (第 2 回)
 short_title: Chef でサーバ管理を楽チンにしよう！ (第 2 回)
 created_on: 2012-02-05
 tags: 0037 ChefInDECOLOG
+authors:
+  - name: 諸富洋
 ---
 {% include base.html %}
 

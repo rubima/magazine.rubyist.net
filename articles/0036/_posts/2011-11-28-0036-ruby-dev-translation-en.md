@@ -4,6 +4,9 @@ title: Introducing ruby-dev Translation
 short_title: Introducing ruby-dev Translation
 created_on: 2011-11-28
 tags: 0036 ruby
+authors:
+  - name: yhara
+    github: yhara
 ---
 {% include base.html %}
 

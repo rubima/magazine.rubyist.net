@@ -4,13 +4,14 @@ title: RegionalRubyKaigi レポート (32) 札幌 Ruby 会議 2012
 short_title: RegionalRubyKaigi レポート (32) 札幌 Ruby 会議 2012
 created_on: 2012-11-25
 tags: 0040 SapporoRubyKaigi2012Report regionalRubyKaigi
+authors:
+  - name: にく
+    github: niku
 ---
 {% include base.html %}
 
 
-## {% post_title articles/0040/2012-11-25-0040-SapporoRubyKaigi2012Report %}
-
-### 開催概要
+## 開催概要
 
 開催日
 :  2012 年 09 月 14 日 (金) - 2012 年 09 月 16 日 (日)
@@ -30,7 +31,7 @@ tags: 0040 SapporoRubyKaigi2012Report regionalRubyKaigi
 公式ハッシュタグ
 : #sprk2012
 
-### はじめに
+## はじめに
 
 札幌 Ruby 会議も 4 回目の開催となりました。札幌 Ruby 会議としては初めて 3 日間開催を行い、参加者のべ 1000 人、うち海外からの参加者も 120 人という、大規模で国際的な Regional RubyKaigi となりました。
 
