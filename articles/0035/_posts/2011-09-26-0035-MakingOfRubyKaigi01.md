@@ -4,6 +4,9 @@ title: Making of RubyKaigi - Making of KaigiFreaks 配信班
 short_title: Making of RubyKaigi - Making of KaigiFreaks 配信班
 created_on: 2011-09-26
 tags: 0035 MakingOfRubyKaigi01
+authors:
+  - name: 鈴木則夫
+    github: suzuki
 ---
 {% include base.html %}
 

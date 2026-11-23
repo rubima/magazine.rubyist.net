@@ -4,6 +4,14 @@ title: あなたが南米のRubyカンファレンスに参加するべきn個�
 short_title: あなたが南米のRubyカンファレンスに参加するべきn個の理由【前編】
 created_on: 2012-02-05
 tags: 0037 RubyOnSouthAmerica
+authors:
+  - name: yhara
+    github: yhara
+    profile: |
+      [(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。
+  - name: nari3
+    profile: |
+      同じく[(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。
 ---
 {% include base.html %}
 
@@ -100,6 +108,7 @@ Ruby アソシエーションに、アルゼンチンから一通のメールが
 RubyConf AR/UY に日本から参加したのは、僕と nari3 を含めて 3 人しかいない。残りの一人が [@eto](https://twitter.com/#!/eto) こと江渡浩一郎さんである。eto さんは我々よりも早く南米入りしていて、既に RubyConf Brazil で発表されていた。著書である『パターン、Wiki、XP』の話をされたようだ。
 
 {% isbn_image_right('4774138975') %}
+
 ----
 
 空港で車に乗せてもらい、街へと向かう。車は左ハンドルである。でも、オーストラリア製で、右ハンドルにも付け替えられるらしい。カーナビがスペイン語を喋る。
@@ -119,6 +128,7 @@ RubyConf AR/UY に日本から参加したのは、僕と nari3 を含めて 3 �
 
 ![P1010161.JPG.jpg](http://route477.net/files/rubima37/P1010161.JPG.jpg)
 ![DSC_0037.JPG.jpg](http://route477.net/files/rubima37/DSC_0037.JPG.jpg)
+
 ----
 
 ここでしばらく地元の Rubyist の人たちと会話。プログラマはだいたいみんな英語を話せるようだ。アルゼンチン生まれの人もいれば、アメリカから移住してきた人もいる。市内には中国系や韓国系の人が多く集まる場所もあるらしい (日本人は、そういえば旅行中ほとんど見なかった)。
@@ -127,6 +137,7 @@ RubyConf AR/UY に日本から参加したのは、僕と nari3 を含めて 3 �
 
 ![20111106121003_original.jpg.jpg](http://route477.net/files/rubima37/20111106121003_original.jpg.jpg)
 ![20111106150538_original.jpg.jpg](http://route477.net/files/rubima37/20111106150538_original.jpg.jpg)
+
 ----
 アルゼンチンの誰かが、日本について「地球上に、それより遠くに行けない場所があるなんて不思議な気分だ」と言っていた。確かにそうだ。アフリカもヨーロッパも、ここに比べれば相対的に近いのだ。
 
@@ -154,18 +165,21 @@ RubyConf AR/UY に日本から参加したのは、僕と nari3 を含めて 3 �
 ![P1010162.JPG.jpg](http://route477.net/files/rubima37/P1010162.JPG.jpg)
 ![P1010163.JPG.jpg](http://route477.net/files/rubima37/P1010163.JPG.jpg)
 ![P1010164.JPG.jpg](http://route477.net/files/rubima37/P1010164.JPG.jpg)
+
 ----
 
 入ったのはアルゼンチンの地ビールが飲める店。7種類の地ビールを少しずつ試せるセットがあったので、eto さんと僕はそれを注文してみた。どれも互いに似てない個性的な味わいで美味しかった。
 
 ![P1010165.JPG.jpg](http://route477.net/files/rubima37/P1010165.JPG.jpg)
 ![P1010167.JPG.jpg](http://route477.net/files/rubima37/P1010167.JPG.jpg)
+
 ----
 
 nari3 が、向かいに座った [@bendycode](https://twitter.com/#!/bendycode) から「 RubyConf での[君の発表](http://confreaks.net/videos/663-rubyconf2011-parallel-worlds-of-cruby-s-gc)を見て、今回スペイン語で発表する勇気をもらったよ」とか言われている。いい話だ[^13]。彼はアメリカのウィスコンシン州 (五大湖のあたり、寒い地方) に住んでいて、今回はチリとウルグアイの RubyConf で発表するらしい。奥さんがスペイン語話者で、スペイン語を練習しているのだそうだ。
 
 ![P1010169.JPG.jpg](http://route477.net/files/rubima37/P1010169.JPG.jpg)
 ![P1010166.JPG.jpg](http://route477.net/files/rubima37/P1010166.JPG.jpg)
+
 ----
 
 宿に帰ってからは、スライド調整の続きをするが、あまり進まず。
@@ -186,6 +200,7 @@ nari3 が、向かいに座った [@bendycode](https://twitter.com/#!/bendycode)
 
 ![P1010170.JPG.jpg](http://route477.net/files/rubima37/P1010170.JPG.jpg)
 ![P1010171.JPG.jpg](http://route477.net/files/rubima37/P1010171.JPG.jpg)
+
 ----
 
 再び車に乗り、どんどんと郊外へ。まっすぐな道で、周りには牧場が見えたりする。
@@ -193,6 +208,7 @@ nari3 が、向かいに座った [@bendycode](https://twitter.com/#!/bendycode)
 ![P1010172.JPG.jpg](http://route477.net/files/rubima37/P1010172.JPG.jpg)
 ![P1010173.JPG.jpg](http://route477.net/files/rubima37/P1010173.JPG.jpg)
 ![P1010174.JPG.jpg](http://route477.net/files/rubima37/P1010174.JPG.jpg)
+
 ----
 
 #### 昼
@@ -202,6 +218,7 @@ nari3 が、向かいに座った [@bendycode](https://twitter.com/#!/bendycode)
 ![P1010176.JPG.jpg](http://route477.net/files/rubima37/P1010176.JPG.jpg)
 ![P1010175.JPG.jpg](http://route477.net/files/rubima37/P1010175.JPG.jpg)
 ![P1010182.JPG.jpg](http://route477.net/files/rubima37/P1010182.JPG.jpg)
+
 ----
 
 見たこともない花 (実？) をつけた木があって、植生の違い[^16]も感じた。
@@ -209,6 +226,7 @@ nari3 が、向かいに座った [@bendycode](https://twitter.com/#!/bendycode)
 ![P1010178.JPG.jpg](http://route477.net/files/rubima37/P1010178.JPG.jpg)
 ![P1010180.JPG.jpg](http://route477.net/files/rubima37/P1010180.JPG.jpg)
 ![P1010184.JPG.jpg](http://route477.net/files/rubima37/P1010184.JPG.jpg)
+
 ----
 
 南米のこの辺りでは、[マテ茶](http://ja.wikipedia.org/wiki/%E3%83%9E%E3%83%86%E8%8C%B6)というお茶がポピュラーらしい。専用のカップとストローで飲む。まずカップにお茶の葉を入れて、ストローでつぶす (たたく)。そのあとお湯を入れて、ストローで飲む。味は緑茶に似てるけど、もっと野性味濃い感じ。なかなかおいしいですよ[^17]。
@@ -218,6 +236,7 @@ nari3 が、向かいに座った [@bendycode](https://twitter.com/#!/bendycode)
 ![P1010179.JPG.jpg](http://route477.net/files/rubima37/P1010179.JPG.jpg)
 ![P1010201.JPG.jpg](http://route477.net/files/rubima37/P1010201.JPG.jpg)
 ![P1010203.JPG.jpg](http://route477.net/files/rubima37/P1010203.JPG.jpg)
+
 ----
 
 ちなみに、上の「ワンマン」と書かれたTシャツを着てるのが Michel さんである。どこで買ったの (笑)。
@@ -227,6 +246,7 @@ nari3 が、向かいに座った [@bendycode](https://twitter.com/#!/bendycode)
 ![P1010177.JPG.jpg](http://route477.net/files/rubima37/P1010177.JPG.jpg)
 ![P1010181.JPG.jpg](http://route477.net/files/rubima37/P1010181.JPG.jpg)
 ![P1010183.JPG.jpg](http://route477.net/files/rubima37/P1010183.JPG.jpg)
+
 ----
 
 上の写真の白くて長いものはフランスパンで、これにソーセージ[^20]を挟んでサンドイッチにして食べるのである。塩味が効いていてとてもおいしい。
@@ -234,6 +254,7 @@ nari3 が、向かいに座った [@bendycode](https://twitter.com/#!/bendycode)
 ![P1010186.JPG.jpg](http://route477.net/files/rubima37/P1010186.JPG.jpg)
 ![P1010189.JPG.jpg](http://route477.net/files/rubima37/P1010189.JPG.jpg)
 ![P1010190.JPG.jpg](http://route477.net/files/rubima37/P1010190.JPG.jpg)
+
 ----
 
 ここまでの文章で、「〜という会話をした」みたいな記述が何度かあるので、yhara は英語が堪能であるという誤解を抱かれているかもしれない。実際には、相手がゆっくり話しかけてくれる分にはなんとかなるのだけど、英語ができる人どうしで全力で喋っていると聞き取れない。話に入れない[^21]。スピードの問題なのか、語彙の問題なのか分からないけど。
@@ -243,6 +264,7 @@ nari3 が、向かいに座った [@bendycode](https://twitter.com/#!/bendycode)
 ![P1010188.JPG.jpg](http://route477.net/files/rubima37/P1010188.JPG.jpg)
 ![P1010187.JPG.jpg](http://route477.net/files/rubima37/P1010187.JPG.jpg)
 ![P1010199.JPG.jpg](http://route477.net/files/rubima37/P1010199.JPG.jpg)
+
 ----
 
 昼飯のあとはサッカーが始まった。僕は参加しなかったが、どうも nari3 がなかなかいい活躍をしたよう[^22]だ(翌日のプレゼンでアイスブレイクに[使われてたりした](http://www.flickr.com/photos/ceneon/6329029746/in/pool-1817972@N23/)[^23])。
@@ -250,6 +272,7 @@ nari3 が、向かいに座った [@bendycode](https://twitter.com/#!/bendycode)
 ![P1010194.JPG.jpg](http://route477.net/files/rubima37/P1010194.JPG.jpg)
 ![P1010197.JPG.jpg](http://route477.net/files/rubima37/P1010197.JPG.jpg)
 ![P1010193.JPG.jpg](http://route477.net/files/rubima37/P1010193.JPG.jpg)
+
 ----
 
 MacRuby 開発者の一人 [@merbist](https://twitter.com/#!/merbist) は、奥さんと娘さんと一緒に来ていた[^24]。この前 Twitter で、「うちの娘はまだ 1 歳半にもならないけど、既に 3 つの大陸と 3 度の夏をエンジョイしてる」って[書いてて](https://twitter.com/#!/merbist/status/150455815122329600)面白かった[^25]。
@@ -257,6 +280,7 @@ MacRuby 開発者の一人 [@merbist](https://twitter.com/#!/merbist) は、奥�
 ![P1010192.JPG.jpg](http://route477.net/files/rubima37/P1010192.JPG.jpg)
 ![P1010198.JPG.jpg](http://route477.net/files/rubima37/P1010198.JPG.jpg)
 ![P1010200.JPG.jpg](http://route477.net/files/rubima37/P1010200.JPG.jpg)
+
 ----
 
 天気もよく、気候もよく、ワイン[^26]とかビールとか謎のアルコール(ハーブが入ったやつ)とかで適度に酔っぱらっていい気分になったけど、一方で翌日のプレゼンが気になってしまう。何しろ初日の 1 人目なので、会場で内職するという技が使えないのだ。
@@ -266,6 +290,7 @@ MacRuby 開発者の一人 [@merbist](https://twitter.com/#!/merbist) は、奥�
 ![P1010205.JPG.jpg](http://route477.net/files/rubima37/P1010205.JPG.jpg)
 ![P1010209.JPG.jpg](http://route477.net/files/rubima37/P1010209.JPG.jpg)
 ![P1010207.JPG.jpg](http://route477.net/files/rubima37/P1010207.JPG.jpg)
+
 ----
 
 帰りは、ふたたび草原の中を走って帰宅。
@@ -289,6 +314,7 @@ MacRuby 開発者の一人 [@merbist](https://twitter.com/#!/merbist) は、奥�
 ホテルの朝食をいただく。果物とかパンとか卵とかハムとか。オレンジジュースが感動的においしい[^28]。
 
 ![20111107085031_original.jpg.jpg](http://route477.net/files/rubima37/20111107085031_original.jpg.jpg)
+
 ----
 
 eto さん、Konstantin と一緒にタクシーで会場まで移動。と思ったが、運転手さんが何か言っている。が、スペイン語なのでよく分からない…。あとで助手席に座っていた eto さんに聞いたところによれば、どうも Google Maps に載っていた住所が間違っていたようで、実際にそこまで行って、「ほら、ここじゃないだろ？今から正しいところに連れてってやるよ」という流れだったらしい。
@@ -313,6 +339,7 @@ eto さん、Konstantin と一緒にタクシーで会場まで移動。と思�
 終わってから飲んだコーヒーは、びっくりするほどおいしかった。
 
 ![20111108090254_original.jpg.jpg](http://route477.net/files/rubima37/20111108090254_original.jpg.jpg)
+
 ----
 
 コーヒーについては、美味いのは気のせいではなかったようだ。南米で飲んだコーヒーは雑味がなく、ブラックでも飲みやすかった。別にコーヒー専門店に行ったわけではなく、カンファレンスのロビーにある無料のコーヒーでもそうなのだから、多分適当に淹れても美味いのだろう。豆が新鮮だから、ということなのだろうか。
@@ -328,6 +355,7 @@ eto さん、Konstantin と一緒にタクシーで会場まで移動。と思�
 
 ![P1010215.JPG.jpg](http://route477.net/files/rubima37/P1010215.JPG.jpg)
 ![20111108150715_original.jpg.jpg](http://route477.net/files/rubima37/20111108150715_original.jpg.jpg)
+
 ----
 
 とりあえず飲み物ということで、水を頼む。日本だとお冷やが出てくるが、海外の多くの国では水道水がそのまま飲めないので、水も注文することになる。炭酸入りと、炭酸なしが選べて、スペイン語では「コン・ガス」と「シン・ガス」という。何回も頼んだのでさすがに覚えた。
@@ -358,6 +386,7 @@ eto さんは鶏肉、nari3 はトンカツ、僕はラビオリを頼んだ[^33
 ![P1010216.JPG.jpg](http://route477.net/files/rubima37/P1010216.JPG.jpg)
 ![P1010217.JPG.jpg](http://route477.net/files/rubima37/P1010217.JPG.jpg)
 ![P1010219.JPG.jpg](http://route477.net/files/rubima37/P1010219.JPG.jpg)
+
 ----
 
 とりあえずホテルへ、ということで、移動のために地下鉄に乗る[^35]。
@@ -365,11 +394,13 @@ eto さんは鶏肉、nari3 はトンカツ、僕はラビオリを頼んだ[^33
 ![P1010220.JPG.jpg](http://route477.net/files/rubima37/P1010220.JPG.jpg)
 ![P1010221.JPG.jpg](http://route477.net/files/rubima37/P1010221.JPG.jpg)
 ![DSC_0038.JPG.jpg](http://route477.net/files/rubima37/DSC_0038.JPG.jpg)
+
 ----
 
 この日は GitHub の drinkup があった。要するに支払いが GitHub 社持ちの飲み会 (!) である。僕と eto さんはこの日の午前にプレゼンを終わらせたのだが、nari3 は 2 日目なのでホテルで準備。eto さんと 2 人で参加した。
 
 ![c7216ce06a9842556b33e27f440b0856ff1af174_wmeg.jpg](http://route477.net/files/rubima37/c7216ce06a9842556b33e27f440b0856ff1af174_wmeg.jpg)
+
 ----
 
 会場はバー的なところ。ビールを頼んで瓶を受け取る。人がいっぱいで座れないくらいになってる中、参加者といろいろ話す。昔日本に留学してた人がいたり、住所について「4 つの島のうちのどれなのか」と聞かれたり。
@@ -379,6 +410,7 @@ eto さんは鶏肉、nari3 はトンカツ、僕はラビオリを頼んだ[^33
 技術書はやっぱり英語の本を読むことが多いようだ。「日本語が分かれば、もっとたくさんの本が読めるんだろうけど…」「いやぁ、もう英語の Ruby 本の方が多いんじゃないかな」「それを聞いて安心したよ」そんな会話をした。
 
 ![P1010227.JPG.jpg](http://route477.net/files/rubima37/P1010227.JPG.jpg)
+
 ----
 
 しばらくして、おなかが減ったので eto さんと何か食べに行くことに。ホテルで nari3 を拾い、受付でおすすめのレストランを尋ねる eto さん。この辺すごく旅慣れているという感じで、お世話になりっぱなし[^36]。
@@ -395,11 +427,13 @@ RubyConf AR 2 日目。相変わらずホテルの朝食が美味い。今日は
 
 ![P1010229.JPG.jpg](http://route477.net/files/rubima37/P1010229.JPG.jpg)
 ![P1010230.JPG.jpg](http://route477.net/files/rubima37/P1010230.JPG.jpg)
+
 ----
 
 2 日目はライトニングトークがある。RubyKaigi のように事前申し込み制ではなく、当日の午前中に紙が貼られて、そこに名前を書いていくスタイル。
 
 ![P1010228.JPG.jpg](http://route477.net/files/rubima37/P1010228.JPG.jpg)
+
 ----
 
 RubyConf AR の[プログラム](http://rubyconfargentina.org/en/agenda)を眺めてみると、国外からの招待講演者がとても多いことに気づく。実際、各プレゼンの前には、それぞれ別のスタッフがスピーカーを紹介する。どうも、各スタッフが「この人に話してほしい」という人を連れてくるシステムだったようだ。
@@ -411,6 +445,7 @@ RubyConf や RubyKaigi はマルチトラックで、同時に 2 つ以上のプ
 午前はアーロンさんのプレゼンがあった。最近[リリースされた](http://weblog.rubyonrails.org/2012/1/20/rails-3-2-0-faster-dev-mode-routing-explain-queries-tagged-logger-store) Rails 3.2 から採用されている新しいルータ、[Journey](https://github.com/rails/journey) の解説。
 
 ![P1010234.JPG.jpg](http://route477.net/files/rubima37/P1010234.JPG.jpg)
+
 ----
 
 Graphviz による図を多用したスライドで、話もすごく分かりやすかった。でも、意外なことに、わりと緊張するタイプだそうな[^39]。余裕たっぷりに見えるのは、充分に練習しているからなのかも。
@@ -432,6 +467,7 @@ Graphviz による図を多用したスライドで、話もすごく分かり�
 ![P1010235.JPG.jpg](http://route477.net/files/rubima37/P1010235.JPG.jpg)
 ![menu1.jpg](http://route477.net/files/rubima37/menu1.jpg)
 ![menu2.jpg](http://route477.net/files/rubima37/menu2.jpg)
+
 ----
 
 #### 午後
@@ -440,6 +476,7 @@ Graphviz による図を多用したスライドで、話もすごく分かり�
 
 ![P1010256.JPG.jpg](http://route477.net/files/rubima37/P1010256.JPG.jpg)
 ![P1010232.JPG.jpg](http://route477.net/files/rubima37/P1010232.JPG.jpg)
+
 ----
 
 休憩時間に、@chaddepue に「ドメイン買収について詳しい人を知らないか？」という相談を受ける。彼は [Inaka Networks](http://inakanetworks.com/) という会社をやっていて、inaka.com を取りたいのだが、日本で取られたまま特に利用されない状態になっているらしい(読者の方で、ドメイン買収に詳しい人がいたら yhara(at)kmc.gr.jp までご連絡ください)。「Inaka」は現地で何か意味のある言葉なのかと思ったら、日本語の「田舎」から取ったらしい。田舎には country と hometown の 2 つの意味があるよ、とかいう話をする。
@@ -447,6 +484,7 @@ Graphviz による図を多用したスライドで、話もすごく分かり�
 ![P1010257.JPG.jpg](http://route477.net/files/rubima37/P1010257.JPG.jpg)
 ![P1010261.JPG.jpg](http://route477.net/files/rubima37/P1010261.JPG.jpg)
 ![P1010263.JPG.jpg](http://route477.net/files/rubima37/P1010263.JPG.jpg)
+
 ----
 
 最後から 2 番目の枠[^41]は、nari3 の発表だ。
@@ -457,16 +495,19 @@ Graphviz による図を多用したスライドで、話もすごく分かり�
 ![P1010264.JPG.jpg](http://route477.net/files/rubima37/P1010264.JPG.jpg)
 ![P1010265.JPG.jpg](http://route477.net/files/rubima37/P1010265.JPG.jpg)
 ![P1010266.JPG.jpg](http://route477.net/files/rubima37/P1010266.JPG.jpg)
+
 ----
 
 ここで、最後のプレゼンの前にプレゼントのコーナー。抽選で何名かに技術書が当たる。万が一スペイン語の本が当たったらどうしよう、とかどきどきしたが、幸い (?) そんなことは無かった。
 
 ![P1010267.JPG.jpg](http://route477.net/files/rubima37/P1010267.JPG.jpg)
+
 ----
 
 RubyConf AR 最後の発表者は、GitHub 創業者の一人である [@mojombo](https://twitter.com/mojombo) こと Tom Preston-Werner。前日にカフェで鞄をスられたので、「君たちだけのための新しいスライドだよ！」という衝撃のイントロ。
 
 ![P1010268.JPG.jpg](http://route477.net/files/rubima37/P1010268.JPG.jpg)
+
 ----
 
 内容は GitHub という会社の運営方針の話。あと社内の風景の紹介も少し。
@@ -475,6 +516,7 @@ RubyConf AR 最後の発表者は、GitHub 創業者の一人である [@mojombo
 ![P1010271.JPG.jpg](http://route477.net/files/rubima37/P1010271.JPG.jpg)
 ![P1010275.JPG.jpg](http://route477.net/files/rubima37/P1010275.JPG.jpg)
 ![P1010280.JPG.jpg](http://route477.net/files/rubima37/P1010280.JPG.jpg)
+
 ----
 
 これで、全てのプログラムが終了。
@@ -482,11 +524,13 @@ RubyConf AR 最後の発表者は、GitHub 創業者の一人である [@mojombo
 Michel さんがふたたび壇上に上がって、閉会の挨拶をした。
 
 ![P1010282.JPG.jpg](http://route477.net/files/rubima37/P1010282.JPG.jpg)
+
 ----
 
 そして、「Ruby Ruby Ruby」が大音量で流れて、感動のフィナーレ[^45]。
 
 ![P1010283.JPG.jpg](http://route477.net/files/rubima37/P1010283.JPG.jpg)
+
 ----
 
 会場の外に出ても、みんななかなか帰らない。それだけいいイベントだったってことだと思う。第一回 RubyConf AR、大成功ではないか。
@@ -494,6 +538,7 @@ Michel さんがふたたび壇上に上がって、閉会の挨拶をした。
 ![P1010284.JPG.jpg](http://route477.net/files/rubima37/P1010284.JPG.jpg)
 ![P1010285.JPG.jpg](http://route477.net/files/rubima37/P1010285.JPG.jpg)
 ![P1010286.JPG.jpg](http://route477.net/files/rubima37/P1010286.JPG.jpg)
+
 ----
 
 我々も人が少なくなるまでここにいて、地元の人と写真撮ったりした。
@@ -507,6 +552,7 @@ eto さんのチョイスで、「熟成肉」というのを注文してみる�
 ![P1010287.JPG.jpg](http://route477.net/files/rubima37/P1010287.JPG.jpg)
 ![P1010288.JPG.jpg](http://route477.net/files/rubima37/P1010288.JPG.jpg)
 ![P1010289.JPG.jpg](http://route477.net/files/rubima37/P1010289.JPG.jpg)
+
 ----
 
 ここは有名店なので、地球の歩き方にも載っている。「オリジナルの付け合わせが何種類も付いてくるのが特徴」…うん、サラダを注文したのは完全に余計だった。
@@ -520,14 +566,6 @@ eto さんと nari3 はもう発表は終わりだが、僕は RubyConf Uruguay 
 ## 次回予告
 
 次回、ウルグアイ編。海のような川、椰子の木、チビート、NP 困難、サッカー観戦、Maquinas de Turing、そして、飛行機に乗り遅れる二人。お楽しみに！[^49]
-
-### 著者について
-
-yhara (原 悠)
-: [(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。
-
-nari3 (中村 成洋)
-: 同じく[(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。
 
 [^1]: 結局 RubyConf UY の方は発表しなかった
 [^2]: 急に二人旅になったので実はかなり不安だった

@@ -98,6 +98,13 @@ def convert(src)
   m = src.match(/\A(---\n.*?\n---\n)(.*)\z/m) or return [src, 0, []]
   head, body = m[1], m[2]
   blocks = paragraphs(body.lines)
+  # 写真・Liquid だけの行のすぐ下から発言が始まる段落（旧 Hiki の回り込みの名残）は、写真を独立の段落として前に出す
+  blocks = blocks.flat_map do |kind, para|
+    next [[kind, para]] unless kind == :para
+    k = para.index { |l, code| code || !(l.match?(IMG_LINE) || l.match?(LIQUID_ONLY)) }
+    next [[kind, para]] unless k&.positive? && !para[k][1] && para[k][0].match?(TALK)
+    [[:para, para[0...k]], [:blank, ["\n"]], [:para, para[k..]]]
+  end
   talks = blocks.count { |k, p| k == :para && talk_para?(p) }
   return [src, 0, []] if talks < MIN_TALKS
 
@@ -129,6 +136,8 @@ def convert(src)
       eyes << "#{line_no + 1}行目 発言の頭が組みに化けそう: #{said.strip[0, 30].inspect}" if said.match?(BLOCKY)
       e.drop(1).each { |c| eyes << "#{line_no + 1}行目 発言の途中に写真・Liquid の行: #{c.strip[0, 40].inspect}" if c.match?(IMG_LINE) || c.match?(LIQUID_ONLY) }
       n += 1
+      # 名前が「----」だけ（名無しの聞き手）だと dt の行が罫線（hr）に化ける。尻の一字だけ \ で逃がす（出る字は同じ「—-」）
+      name = "#{name[0..-2]}\\#{name[-1]}" if name.match?(/\A[-=*_ ]+\z/)
       ["#{name}\n", ": #{said}", *e.drop(1)]
     end
     pieces.each_with_index do |pc, i|

@@ -4,15 +4,20 @@ title: RubyMotion Kaigi 2013 レポート
 short_title: RubyMotion Kaigi 2013 レポート
 created_on: 2013-07-31
 tags: 0043 RubyMotionKaigi2013Report
+authors:
+  - name: 海老沢 聡
+    github: satococoa
+    profile: |
+      [株式会社イグニス](http://1923.co.jp) 所属。
+
+      [P4D デザイナー向けプログラム部](http://prog4designer.github.io) や [RubyMotion JP](http://rubymotion.jp) をやっています。
 ---
 {% include base.html %}
 
 
-## RubyMotion Kaigi 2013 レポート
-
 書いた人 : 海老沢 聡 ([@satococoa](https://twitter.com/satococoa))
 
-### はじめに
+## はじめに
 
 この記事は [RubyKaigi 2013](http://rubykaigi.org/2013) 前日の 5/29(水) に開催された [RubyMotion Kaigi 2013](http://connpass.com/event/2095/) のレポート記事です。
 
@@ -20,7 +25,7 @@ RubyMotion Kaigi 2013 は日本では初めて開催された RubyMotion のカ�
 
 Usteam 上で [動画](http://www.ustream.tv/channel/rubymotion-kaigi-2013) が公開されています。そちらも合わせてご覧頂けると幸いです。
 
-### 開催概要
+## 開催概要
 
 開催日
 :  2013 年 5 月 29 日 (水)
@@ -34,7 +39,7 @@ Usteam 上で [動画](http://www.ustream.tv/channel/rubymotion-kaigi-2013) が�
 公式ページ
 :  [RubyMotion Kaigi 2013](http://connpass.com/event/2095/)
 
-### 開催までの流れ
+## 開催までの流れ
 
 日本の RubyMotion ユーザのコミュニティである [RubyMotion JP](http://rubymotion.jp) では月に 1 回 "RubyMotion もくもく会" と称し、RubyMotion に関することを自由に実践する勉強会を開催しています。
 
@@ -46,11 +51,11 @@ Usteam 上で [動画](http://www.ustream.tv/channel/rubymotion-kaigi-2013) が�
 
 また、以前から RubyMotion に関するイベントを開催されている福岡のコミュニティとも協力したいと思い Ruby Business Commons 最首さんにも声をかけさせていただき、とても快くご協力いただきました。
 
-### 当日の様子
+## 当日の様子
 
 平日の夕方 18:30 という比較的早い時間からの開催ではありましたが、多くの方に集まっていただき RubyMotion への関心の高さが感じられました。
 
-##### 基調講演: Laurent Sansonetti (@lrz) さん
+#### 基調講演: Laurent Sansonetti (@lrz) さん
 
 なんと、冒頭は日本語で自己紹介をしてくれました。その様子はぜひ USTREAM で公開されている[録画](http://www.ustream.tv/recorded/33482193)をご覧頂ければ幸いです。
 
@@ -68,7 +73,7 @@ Q. CRuby 2.0 の機能 (Refinements, Keyword Arguments, ..etc.) は RubyMotion �
 Q. Objective-C 由来のメソッド等はなぜ (ruby の慣習に沿ったスネークケースではなく) キャメルケースなのか？
 : A. 全部スネークケースにするのは可能ではあるが、内部的にとても複雑になってしまうため Objective-C 由来のオブジェクトはキャメルケースのままにすることにした。
 
-##### 日本における RubyMotion の現状: Ruby Business Commons 最首さん
+#### 日本における RubyMotion の現状: Ruby Business Commons 最首さん
 
 RubyMotion のみに関わらず、mruby, mobiruby, Unity など、組み込みやスマートフォンという大きな括りで昨今 Ruby が注目を浴びているというお話をしていただきました。
 
@@ -76,7 +81,7 @@ RubyMotion のみに関わらず、mruby, mobiruby, Unity など、組み込み�
 
 最首さんご自身でも RubyMotion を使って iOS アプリケーションを開発してみたそうで、その生産性に好印象を持ったそうです。
 
-##### RubyMotion 2.0: @watson1978 さん
+#### RubyMotion 2.0: @watson1978 さん
 
 [RubyMotion 2.0](https://speakerdeck.com/watson/rubymotion-2-dot-0)
 
@@ -111,7 +116,7 @@ _Weak Reference_
 
 弱参照をサポートする機能です。RubyMotion には ARC 同様のリファレンスカウンタによる GC が実装されています。オブジェクトを代入する際には自動的にリファレンスカウンタが上がるようになっているのですが、この `WeakRef` を使用することで、リファレンスカウンタを上げずにオブジェクトを参照することが出来ます。
 
-##### 実践 RubyMotion: @naoya_ito さん
+#### 実践 RubyMotion: @naoya_ito さん
 
 [実践 RubyMotion](https://speakerdeck.com/naoya/shi-jian-rubymotion)
 
@@ -145,7 +150,7 @@ RubyMotion のメモリ管理についての説明もありました。
 
 RubyMotion についての説明はここまでで、あとは実際に RubyMotion で開発する上での Tips や、定番のライブラリの紹介等がありました。
 
-##### That Objective-C guy think about RubyMotion: @mfks17 さん
+#### That Objective-C guy think about RubyMotion: @mfks17 さん
 
 [That Objective-C guy think about RubyMotion](https://speakerdeck.com/mfks17/that-objective-c-guy-think-about-rubymotion)
 
@@ -164,11 +169,11 @@ Objective-C で開発する際は OCUnit(SenTestingKit)、Kiwi、GHUnit など�
 
 @mfks17 さんは今後 iOS のアプリケーション開発に関する勉強会の立ち上げを考えているとのことです。
 
-##### LT1 / #inspect 2013 - RubyMotion Conrefence の感想: 井上さん
+#### LT1 / #inspect 2013 - RubyMotion Conrefence の感想: 井上さん
 
 [#inspect 2013 - RubyMotion Conrefence](http://www.rubymotion.com/conference/) に参加した日本人全 4 名のうちの一人、井上さんによる発表でした。カンファレンスに参加した経緯やカンファレンスでの印象に残った発表などについてお話しいただきました。
 
-##### LT2 / Dive into Joybox: @yonekawa さん
+#### LT2 / Dive into Joybox: @yonekawa さん
 
 [Dive into Joybox](https://speakerdeck.com/yonekawa/dive-into-joybox)
 
@@ -180,7 +185,7 @@ RubyMotion でゲーム開発をするというテーマで発表していただ
 
 まだまだ仕事で使用するには機能が不足しているとのことですが、今後の開発に期待したいところです。
 
-##### LT3 / RubyMotionについて本気出して考えてみました: @ainame さん
+#### LT3 / RubyMotionについて本気出して考えてみました: @ainame さん
 
 [RubyMotionについて本気出して考えてみました](https://speakerdeck.com/ainame/rubymotionnituiteben-qi-chu-sitekao-etemimasita)
 
@@ -204,7 +209,7 @@ Emacs 用の RubyMotion の拡張である [motion-mode.el](https://github.com/a
 
 @ainame さんは最近 [RubyMotionTokyo](http://rubymotion-tokyo.doorkeeper.jp) というコミュニティを立ち上げられました。都内で隔週で meetup を開催されているので RubyMotion に関心のある方はぜひ参加されてはいかがでしょうか。
 
-##### LT4 / RubyMotion meets IRC: @ninjinkun さん
+#### LT4 / RubyMotion meets IRC: @ninjinkun さん
 
 [RubyMotion meets IRC](https://speakerdeck.com/ninjinkun/rubymotion-meets-irc)
 
@@ -218,7 +223,7 @@ Emacs 用の RubyMotion の拡張である [motion-mode.el](https://github.com/a
 
 View は小さな HTML テンプレートエンジンを実装し、UIWebView 上にクライアントサイドの HTML テンプレートを描画することで実装しているそうで、これも実際に動作しているところをデモしていただきました。
 
-##### Laurent さんへの Q&amp;A コーナー
+#### Laurent さんへの Q&amp;A コーナー
 
 最後に 20 分ほど Laurent さんへの質問を受け付けるコーナーを設けました。
 
@@ -240,7 +245,7 @@ Q. RubyMotion のユーザはどのくらいいるのか？
 Q. 円安により RubyMotion が手に入りにくくなってしまったが、今後割引などは予定されているか？
 : A. RubyKaigi 割引で RubyKaigi 期間中は 15% 引きにする。
 
-### 参加レポートなどのまとめ
+## 参加レポートなどのまとめ
 
 * [ツイートまとめ (Togetter)](http://togetter.com/li/510492)
 * [Ustream](http://www.ustream.tv/channel/rubymotion-kaigi-2013)
@@ -252,7 +257,7 @@ Q. 円安により RubyMotion が手に入りにくくなってしまったが�
   * [RubyMotion Kaigi 2013に参加してきました - rochefort's blog](http://rochefort.hatenablog.com/entry/2013/05/30/004541)
 
 
-### その後の RubyMotion コミュニティの盛り上がり
+## その後の RubyMotion コミュニティの盛り上がり
 
 継続的に開催されている RubyMotion 関連のコミュニティ / 勉強会は従来は [RubyMotion もくもく会](http://connpass.com/series/130/) しかありませんでしたが、この RubyMotion Kaigi 2013 の後に 2 つのコミュニティが立ち上がりました。
 
@@ -267,13 +272,4 @@ Q. 円安により RubyMotion が手に入りにくくなってしまったが�
 最後に、発表や当日スタッフをしていただいた皆様をはじめ RubyMotion Kaigi 2013 にご協力いただいた全ての皆様、そして参加者の皆様に感謝の言葉を述べることで本レポートのまとめとしたいと思います。
 
 ありがとうございました。
-
-### 著者について
-
-海老沢 聡 ([@satococoa](https://twitter.com/satococoa))
-
-[株式会社イグニス](http://1923.co.jp) 所属。
-
-[P4D デザイナー向けプログラム部](http://prog4designer.github.io) や [RubyMotion JP](http://rubymotion.jp) をやっています。
-
 

@@ -4,6 +4,13 @@ title: Sinatra 再入門、 Padrino / Rack / その先の何か
 short_title: Sinatra 再入門、 Padrino / Rack / その先の何か
 created_on: 2011-11-28
 tags: 0036 SinatraReintroduction
+authors:
+  - name: 近藤うちお
+    github: udzura
+    profile: |
+      近藤うちお ([@udzura](http://twitter.com/udzura) / [udzura.jp](http://udzura.jp))
+
+      [富士山マガジンサービス](http://www.fujisan.co.jp)で Rails や Groovy などのプログラマをやりつつ、Padrino framework のドキュメント邦訳、rspec-padrino などの gem の開発をしています。US ローファイロックが好き。[ブログ](http://blog.udzura.jp)もやっています。
 ---
 {% include base.html %}
 
@@ -719,12 +726,6 @@ Padrino に関しては、[拙ブログ "BLOG.UDZURA.JP"](http://blog.udzura.jp/
 関西在住の方はぜひご参加を検討してみてください。
 
 Enjoy hacking Sinatra!
-
-## 著者について
-
-近藤うちお ([@udzura](http://twitter.com/udzura) / [udzura.jp](http://udzura.jp))
-
-[富士山マガジンサービス](http://www.fujisan.co.jp)で Rails や Groovy などのプログラマをやりつつ、Padrino framework のドキュメント邦訳、rspec-padrino などの gem の開発をしています。US ローファイロックが好き。[ブログ](http://blog.udzura.jp)もやっています。
 
 [^1]: Windows においても、たとえば NogakuDo (http://www.artonx.org/data/nougakudo/jman.html) に同梱されている Ruby などであれば問題なく動くと思われますし、NogakuDo ならば Windows 向けの高速な Rack 対応サーバ (Ennou) も入るそうなので、Rails のみならず Sinatra も高速に動作させられることと思います。もし動かなければ作者の arton さんにフィードバックを送ることも出来るでしょう。
 [^2]: どこかの誰かは「二郎だ」などと喩えていましたけどね……(w

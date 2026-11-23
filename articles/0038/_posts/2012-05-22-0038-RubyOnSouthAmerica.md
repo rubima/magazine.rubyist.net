@@ -4,6 +4,14 @@ title: あなたが南米のRubyカンファレンスに参加するべきn個�
 short_title: あなたが南米のRubyカンファレンスに参加するべきn個の理由【後編】
 created_on: 2012-05-22
 tags: 0038 RubyOnSouthAmerica
+authors:
+  - name: yhara
+    github: yhara
+    profile: |
+      [(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。弊社は[鰻を食べたいプログラマを募集](http://www.wantedly.com/projects/478)しているようですよ。松江または東京に近い方はぜひ。
+  - name: nari3
+    profile: |
+      [(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。一緒に鰻食べましょう :)
 ---
 {% include base.html %}
 
@@ -31,6 +39,7 @@ tags: 0038 RubyOnSouthAmerica
 
 ![P1010291.JPG.jpg](http://route477.net/files/rubima37/P1010291.JPG.jpg)
 ![P1010290.JPG.jpg](http://route477.net/files/rubima37/P1010290.JPG.jpg)
+
 ----
 
 これを渡ると対岸はウルグアイ。フライトは 1 時間くらいらしい。
@@ -40,6 +49,7 @@ tags: 0038 RubyOnSouthAmerica
 航空会社は [Pluna](http://www.flypluna.com/country.html)。ウルグアイの代表的な航空会社[らしい](http://en.wikipedia.org/wiki/Pluna)。機体のグラデーションがとても美しい。
 
 ![P1010292.JPG.jpg](http://route477.net/files/rubima37/P1010292.JPG.jpg)
+
 ----
 
 ラプラタ河を斜めに飛び、ウルグアイの首都モンテビデオへ。機内でガイドブックの絶景写真を見ながら、eto さんと「行きたいですねぇ」とか言ったり。
@@ -51,6 +61,7 @@ tags: 0038 RubyOnSouthAmerica
 
 ![P1010293.JPG.jpg](http://route477.net/files/rubima37/P1010293.JPG.jpg)
 ![P1010294.JPG.jpg](http://route477.net/files/rubima37/P1010294.JPG.jpg)
+
 ----
 
 空港で RubyConf UY のスタッフ陣に出迎えてもらう。人が多いと思ったら、そのうちの 2 人はブラジルから来た学生だったらしい。2 台の車で移動することに。
@@ -60,6 +71,7 @@ tags: 0038 RubyOnSouthAmerica
 ![P1010295.JPG.jpg](http://route477.net/files/rubima37/P1010295.JPG.jpg)
 ![P1010296.JPG.jpg](http://route477.net/files/rubima37/P1010296.JPG.jpg)
 ![P1010297.JPG.jpg](http://route477.net/files/rubima37/P1010297.JPG.jpg)
+
 ----
 
 少し走ると海沿いに出た。…と思ったらまたもや川。そうだった。地図で見ると、この辺は海に出るぎりぎりのところみたい。
@@ -67,6 +79,7 @@ tags: 0038 RubyOnSouthAmerica
 ![P1010298.JPG.jpg](http://route477.net/files/rubima37/P1010298.JPG.jpg)
 ![P1010299.JPG.jpg](http://route477.net/files/rubima37/P1010299.JPG.jpg)
 ![P1010300.JPG.jpg](http://route477.net/files/rubima37/P1010300.JPG.jpg)
+
 ----
 
 ブエノスアイレスとはまた植生が違って、なんだか南国のリゾートっていう感じ[^5]。
@@ -74,6 +87,7 @@ tags: 0038 RubyOnSouthAmerica
 ![P1010302.JPG.jpg](http://route477.net/files/rubima37/P1010302.JPG.jpg)
 ![P1010303.JPG.jpg](http://route477.net/files/rubima37/P1010303.JPG.jpg)
 ![P1010304.JPG.jpg](http://route477.net/files/rubima37/P1010304.JPG.jpg)
+
 ----
 
 取ってもらったホテルは「[プラザ・フエルテ](http://www.plazafuerte.com/index.cfm?idioma=eng)」というところ。内装が素晴らしいんですが、写真を取り忘れた。うーん、最初からリポートするつもりで撮らないとダメですね…。来年行く人はぜひ気をつけてください。サイトに動画があったので貼っておきます。
@@ -88,6 +102,7 @@ tags: 0038 RubyOnSouthAmerica
 ![DSC_0044.JPG.jpg](http://route477.net/files/rubima37/DSC_0044.JPG.jpg)
 ![DSC_0074.JPG.jpg](http://route477.net/files/rubima37/DSC_0074.JPG.jpg)
 ![DSC_0075.JPG.jpg](http://route477.net/files/rubima37/DSC_0075.JPG.jpg)
+
 ----
 
 エレベーターが、すごく由緒ありそうな感じで格好良かった[^7]。
@@ -95,6 +110,7 @@ tags: 0038 RubyOnSouthAmerica
 ![P1010365.JPG.jpg](http://route477.net/files/rubima37/P1010365.JPG.jpg)
 ![P1010366.JPG.jpg](http://route477.net/files/rubima37/P1010366.JPG.jpg)
 ![DSC_0076.JPG.jpg](http://route477.net/files/rubima37/DSC_0076.JPG.jpg)
+
 ----
 
 ホテルでしばし休憩。このあとは、モンテビデオのコワーキングスペースに案内してくれるらしい。Pablo さんがホテルに来られて、近くの駐車場[^8]まで歩いて移動。宿は治安の良いところに取ったけど、念のため荷物やカメラはしっかり持った方がいい、とのアドバイスを受ける。リュックを前に回して気をつけながら歩く。
@@ -106,6 +122,7 @@ tags: 0038 RubyOnSouthAmerica
 
 ![P1010305.JPG.jpg](http://route477.net/files/rubima37/P1010305.JPG.jpg)
 ![P1010306.JPG.jpg](http://route477.net/files/rubima37/P1010306.JPG.jpg)
+
 ----
 
 再び海もとい河沿いを走って、さらに郊外へ向かう。
@@ -113,6 +130,7 @@ tags: 0038 RubyOnSouthAmerica
 ![P1010307.JPG.jpg](http://route477.net/files/rubima37/P1010307.JPG.jpg)
 ![P1010308.JPG.jpg](http://route477.net/files/rubima37/P1010308.JPG.jpg)
 ![P1010309.JPG.jpg](http://route477.net/files/rubima37/P1010309.JPG.jpg)
+
 ----
 
 #### 午後
@@ -122,6 +140,7 @@ tags: 0038 RubyOnSouthAmerica
 ![P1010314.JPG.jpg](http://route477.net/files/rubima37/P1010314.JPG.jpg)
 ![P1010315.JPG.jpg](http://route477.net/files/rubima37/P1010315.JPG.jpg)
 ![P1010316.JPG.jpg](http://route477.net/files/rubima37/P1010316.JPG.jpg)
+
 ----
 
 あと、Michel さんのいる [Cytrusbyte](http://citrusbyte.com/) も入っていた。Cytrusbyte はいろんなところにオフィスがあるんだな。
@@ -131,6 +150,7 @@ tags: 0038 RubyOnSouthAmerica
 ![P1010312.JPG.jpg](http://route477.net/files/rubima37/P1010312.JPG.jpg)
 ![P1010310.JPG.jpg](http://route477.net/files/rubima37/P1010310.JPG.jpg)
 ![P1010311.JPG.jpg](http://route477.net/files/rubima37/P1010311.JPG.jpg)
+
 ----
 
 ウルグアイの通貨 (UY ペソ) を持ってなかったので、例のブラジルからの 2 人組と一緒に現金を手に入れに行く。 2 人はもちろんポルトガル語を話せるんだけど、旅行中はスペイン語で会話するんだって言ってた、ような気がする。その方が面倒が少なかったりするのだろうか。
@@ -142,12 +162,14 @@ tags: 0038 RubyOnSouthAmerica
 ![P1010317.JPG.jpg](http://route477.net/files/rubima37/P1010317.JPG.jpg)
 ![P1010318.JPG.jpg](http://route477.net/files/rubima37/P1010318.JPG.jpg)
 ![chivitos.jpg](http://route477.net/files/rubima37/chivitos.jpg)
+
 ----
 
 Michel さん、nari3、eto さんと食べながら雑談をする。eto さんはアメリカ経由ではなく、ドバイ経由で南米に飛んだので、アフリカの砂漠やブラジルのアマゾンが機上から見えたらしい。Google Earth のように (笑)。「砂漠を上から見るとシムシティみたいだよね」「河がないんで、上級者向けマップですね」みたいなどうでもいい話をする[^14]。チビートは頑張ったけど完食ならず、1/4 くらい残しました。ごめんなさい…[^15]。
 
 ![20111110145105_original.jpg.jpg](http://route477.net/files/rubima37/20111110145105_original.jpg.jpg)
 ![20111110163806_original.jpg.jpg](http://route477.net/files/rubima37/20111110163806_original.jpg.jpg)
+
 ----
 
 コワーキングスペースにいた人から、「日本に行ってみたいんだけど、東京は安全なのか？」という質問を受ける。そりゃ、そう思うよなぁ[^16]。
@@ -180,6 +202,7 @@ Michel さん、nari3、eto さんと食べながら雑談をする。eto さん
 ![IMG_120517231757795.jpg.jpg](http://route477.net/files/rubima37/IMG_120517231757795.jpg.jpg)
 ![IMG_120517232013528.jpg.jpg](http://route477.net/files/rubima37/IMG_120517232013528.jpg.jpg)
 ![IMG_120517232441429.jpg.jpg](http://route477.net/files/rubima37/IMG_120517232441429.jpg.jpg)
+
 ----
 
 RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、カンファレンスのプログラムが「表と天地逆に」印刷してある。こうしておくと、首に下げたままプログラムを見ることができると。なるほど賢い。
@@ -239,6 +262,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![DSC_0049.JPG.jpg](http://route477.net/files/rubima37/DSC_0049.JPG.jpg)
 ![DSC_0050.JPG.jpg](http://route477.net/files/rubima37/DSC_0050.JPG.jpg)
 ![DSC_0051.JPG.jpg](http://route477.net/files/rubima37/DSC_0051.JPG.jpg)
+
 ----
 
 実はサッカーの試合を生で見るのはこれが初めて[^21]だった。初めてがウルグアイ vs チリとか、人生分からないものだ。観客はほとんどウルグアイの人で、写真右端の赤いエリアがチリ。
@@ -246,6 +270,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![DSC_0055.JPG.jpg](http://route477.net/files/rubima37/DSC_0055.JPG.jpg)
 ![DSC_0052.JPG.jpg](http://route477.net/files/rubima37/DSC_0052.JPG.jpg)
 ![DSC_0054.JPG.jpg](http://route477.net/files/rubima37/DSC_0054.JPG.jpg)
+
 ----
 
 みんな点が入ると喜んだり、チャンスを逃すと悲しんだり。でも結果的には、ウルグアイ 4 対チリ 0 という大勝利だった[^22]。
@@ -261,6 +286,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 チューリングマシンが「maquinas de Turing」とかなってて格好いい。
 
 ![DSC_0064.JPG.jpg](http://route477.net/files/rubima37/DSC_0064.JPG.jpg)
+
 ----
 
 ウルグアイでも Heroku 提供の Drinkup があるということで、一応顔を出してみたけど、疲れていたのですぐ帰宅してしまった。あと、サッカーに行ってたせいで飲み会も後半ぽかったし。
@@ -269,6 +295,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![P1010323.JPG.jpg](http://route477.net/files/rubima37/P1010323.JPG.jpg)
 ![P1010325.JPG.jpg](http://route477.net/files/rubima37/P1010325.JPG.jpg)
 ![P1010327.JPG.jpg](http://route477.net/files/rubima37/P1010327.JPG.jpg)
+
 ----
 
 この日はちゃんとベッドで寝た。やっぱり、自分の出番が終わると気楽になるね。
@@ -283,6 +310,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![P1010368.JPG.jpg](http://route477.net/files/rubima37/P1010368.JPG.jpg)
 ![P1010385.JPG.jpg](http://route477.net/files/rubima37/P1010385.JPG.jpg)
 ![P1010386.JPG.jpg](http://route477.net/files/rubima37/P1010386.JPG.jpg)
+
 ----
 
 パンとかチーズとかを自分で取るスタイル。果物が美味しい。
@@ -301,6 +329,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![DSC_0067.JPG.jpg](http://route477.net/files/rubima37/DSC_0067.JPG.jpg)
 ![DSC_0072.JPG.jpg](http://route477.net/files/rubima37/DSC_0072.JPG.jpg)
 ![DSC_0071.JPG.jpg](http://route477.net/files/rubima37/DSC_0071.JPG.jpg)
+
 ----
 
 1 日目は Pablo さんが送ってくれたのだが、2 日目はどうやら送迎はなさそうだった (分かってなかった)。1 日目はスピーカだったから送ってくれた、ってことだったのね。タクシーを拾って会場まで移動。
@@ -321,6 +350,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 
 ![P1010331.JPG.jpg](http://route477.net/files/rubima37/P1010331.JPG.jpg)
 ![P1010332.JPG.jpg](http://route477.net/files/rubima37/P1010332.JPG.jpg)
+
 ----
 
 この日のオープンニングは、トップスポンサーである Cubox 社の紹介ビデオから。かっこいい広告。
@@ -333,6 +363,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 
 ![P1010346.JPG.jpg](http://route477.net/files/rubima37/P1010346.JPG.jpg)
 ![P1010352.JPG.jpg](http://route477.net/files/rubima37/P1010352.JPG.jpg)
+
 ----
 
 ロビーには、Kinect で画像を操作できるデモの展示があった。指さしでカーソル移動、手を広げると一覧表示、みたいな感じ。面白かったが、10 人とかたくさんの人がいっせいに横切るとソフトが落ちてしまうバグがあったらしい。デバッグに人手が要りそうなバグである (物理的な意味で)。
@@ -340,6 +371,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![P1010347.JPG.jpg](http://route477.net/files/rubima37/P1010347.JPG.jpg)
 ![P1010350.JPG.jpg](http://route477.net/files/rubima37/P1010350.JPG.jpg)
 ![P1010348.JPG.jpg](http://route477.net/files/rubima37/P1010348.JPG.jpg)
+
 ----
 
 #### 午後
@@ -356,6 +388,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 
 ![20111112170317_original.jpg.jpg](http://route477.net/files/rubima37/20111112170317_original.jpg.jpg)
 ![20111112171545_original.jpg.jpg](http://route477.net/files/rubima37/20111112171545_original.jpg.jpg)
+
 ----
 
 最後の発表は、Pivotal Labs の Ian McFarland による基調講演 (録画はあるんだけど、音声がとぎれとぎれになってしまっているので閲覧は厳しいかも) 。
@@ -374,6 +407,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![P1010353.JPG.jpg](http://route477.net/files/rubima37/P1010353.JPG.jpg)
 ![P1010354.JPG.jpg](http://route477.net/files/rubima37/P1010354.JPG.jpg)
 ![P1010355.JPG.jpg](http://route477.net/files/rubima37/P1010355.JPG.jpg)
+
 ----
 
 モンテビデオの夜。
@@ -381,6 +415,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![P1010356.JPG.jpg](http://route477.net/files/rubima37/P1010356.JPG.jpg)
 ![P1010357.JPG.jpg](http://route477.net/files/rubima37/P1010357.JPG.jpg)
 ![P1010358.JPG.jpg](http://route477.net/files/rubima37/P1010358.JPG.jpg)
+
 ----
 
 歩くのが怖いという感じではないが、それでもショーウィンドウには鉄格子がかかっていたりする。夜の一人歩きは避けた方が良いのかも。
@@ -388,11 +423,13 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![P1010360.JPG.jpg](http://route477.net/files/rubima37/P1010360.JPG.jpg)
 ![P1010361.JPG.jpg](http://route477.net/files/rubima37/P1010361.JPG.jpg)
 ![P1010362.JPG.jpg](http://route477.net/files/rubima37/P1010362.JPG.jpg)
+
 ----
 
 ホテルに戻る。eto さんは翌日からブラジルに行くので、「Hasta la vista (また会う日まで)」。
 
 ![P1010367.JPG.jpg](http://route477.net/files/rubima37/P1010367.JPG.jpg)
+
 ----
 
 ### 11/14 月 - モンテビデオ散策
@@ -404,6 +441,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![P1010382.JPG.jpg](http://route477.net/files/rubima37/P1010382.JPG.jpg)
 ![P1010384.JPG.jpg](http://route477.net/files/rubima37/P1010384.JPG.jpg)
 ![P1010372.JPG.jpg](http://route477.net/files/rubima37/P1010372.JPG.jpg)
+
 ----
 
 新聞を読むふりなどしてみた。もちろん、中身はスペイン語なので「Mexico」ぐらいしか読めるところがない。
@@ -411,6 +449,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![P1010378.JPG.jpg](http://route477.net/files/rubima37/P1010378.JPG.jpg)
 ![P1010381.JPG.jpg](http://route477.net/files/rubima37/P1010381.JPG.jpg)
 ![P1010380.JPG.jpg](http://route477.net/files/rubima37/P1010380.JPG.jpg)
+
 ----
 
 アルゼンチンへの飛行機は夕方発。16 時にホテルで Michel さんと待ち合わせ、飛行機でアルゼンチンまで一緒にいく約束になっている。それまでは特に予定がない。
@@ -419,6 +458,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![P1010369.JPG.jpg](http://route477.net/files/rubima37/P1010369.JPG.jpg)
 ![P1010371.JPG.jpg](http://route477.net/files/rubima37/P1010371.JPG.jpg)
 ![P1010388.JPG.jpg](http://route477.net/files/rubima37/P1010388.JPG.jpg)
+
 ----
 
 宿をチェックアウトし、荷物を預けて nari3 と散歩に出る。「そういえば、ウルグアイ入国のときに、『滞在中は常に持ち歩いてください』って書かれた書類を書いたよね」と言ってみると、「え、そんなのありましたっけ？」との答え。大事な物から順に捨てる男、中村成洋[^27]。革新的なガベージコレクタを生み出すためには、多少の犠牲 (誤判定) は仕方ないのかも知れない[^28]。
@@ -431,6 +471,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![P1010393.JPG.jpg](http://route477.net/files/rubima37/P1010393.JPG.jpg)
 ![P1010394.JPG.jpg](http://route477.net/files/rubima37/P1010394.JPG.jpg)
 ![P1010395.JPG.jpg](http://route477.net/files/rubima37/P1010395.JPG.jpg)
+
 ----
 
 海 (河) が近いのを知っていたので、河辺に寄ってみることに。地元のおじさんに話しかけられたんだけど、何を話したんだか忘れてしまったなぁ[^30]。自転車レースがあるのか、たくさんのレーサーが練習 (？) しているのを見かけた。
@@ -438,6 +479,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![P1010396.JPG.jpg](http://route477.net/files/rubima37/P1010396.JPG.jpg)
 ![P1010398.JPG.jpg](http://route477.net/files/rubima37/P1010398.JPG.jpg)
 ![P1010400.JPG.jpg](http://route477.net/files/rubima37/P1010400.JPG.jpg)
+
 ----
 
 河辺から戻って、市場へ向かう。この落書きはパックマンか？[^31]
@@ -445,6 +487,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![P1010392.JPG.jpg](http://route477.net/files/rubima37/P1010392.JPG.jpg)
 ![P1010410.JPG.jpg](http://route477.net/files/rubima37/P1010410.JPG.jpg)
 ![P1010415.JPG.jpg](http://route477.net/files/rubima37/P1010415.JPG.jpg)
+
 ----
 
 神殿みたいな建物があったり、このあたりは独特な町並み。
@@ -452,6 +495,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![P1010411.JPG.jpg](http://route477.net/files/rubima37/P1010411.JPG.jpg)
 ![P1010414.JPG.jpg](http://route477.net/files/rubima37/P1010414.JPG.jpg)
 ![P1010413.JPG.jpg](http://route477.net/files/rubima37/P1010413.JPG.jpg)
+
 ----
 
 メルカド・デル・プエルトに到着。直訳すると「港の市場」か。近くに港があり、そこからアーロンさんが話していた ([前編]({{base}}{% post_url articles/0037/2012-02-05-0037-RubyOnSouthAmerica %})参照) アルゼンチンまでの船が出るのだろう。
@@ -461,6 +505,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![P1010419.JPG.jpg](http://route477.net/files/rubima37/P1010419.JPG.jpg)
 ![P1010420.JPG.jpg](http://route477.net/files/rubima37/P1010420.JPG.jpg)
 ![20111113124231_original.jpg.jpg](http://route477.net/files/rubima37/20111113124231_original.jpg.jpg)
+
 ----
 
 買い物を終えて、やることも無くなったので、ふたたび徒歩でホテルへ向かう。
@@ -468,6 +513,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![P1010422.JPG.jpg](http://route477.net/files/rubima37/P1010422.JPG.jpg)
 ![P1010423.JPG.jpg](http://route477.net/files/rubima37/P1010423.JPG.jpg)
 ![P1010424.JPG.jpg](http://route477.net/files/rubima37/P1010424.JPG.jpg)
+
 ----
 
 右端の落書き、写真を撮ったんだけど、あとで地球の歩き方を見たら同じ落書きの写真が載ってた (笑)。
@@ -492,6 +538,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![P1010434.JPG.jpg](http://route477.net/files/rubima37/P1010434.JPG.jpg)
 ![P1010435.JPG.jpg](http://route477.net/files/rubima37/P1010435.JPG.jpg)
 ![P1010439.JPG.jpg](http://route477.net/files/rubima37/P1010439.JPG.jpg)
+
 ----
 
 ここで面白かったのは、具として Arroz、つまり米が選べること。サラダに米、って日本人的に想像できなかったんだけど、
@@ -500,6 +547,7 @@ RubyConf UY の名札 (写真右端) は、2 つ折りになった内側に、�
 ![P1010441.JPG.jpg](http://route477.net/files/rubima37/P1010441.JPG.jpg)
 ![P1010440.JPG.jpg](http://route477.net/files/rubima37/P1010440.JPG.jpg)
 ![P1010443.JPG.jpg](http://route477.net/files/rubima37/P1010443.JPG.jpg)
+
 ----
 
 時間が余ったので、[テアトロ ソリス](http://www.tripadvisor.jp/Attraction_Review-g294323-d314193-Reviews-Teatro_Solis-Montevideo_Montevideo_Department.html) (劇場) に入ってみる。ホールは見れなかったけど、階段に劇の写真が貼ってあってそれを眺めたりした。あと売店があって、メモ帳をひとつ買った。
@@ -521,6 +569,7 @@ nari3 が「飲み会はそこで終わったのか？」と聞くと、3 時は
 
 ![20111113181037_original.jpg.jpg](http://route477.net/files/rubima37/20111113181037_original.jpg.jpg)
 ![P1010446.JPG.jpg](http://route477.net/files/rubima37/P1010446.JPG.jpg)
+
 ----
 
 #### 夜
@@ -543,6 +592,7 @@ nari3 が「飲み会はそこで終わったのか？」と聞くと、3 時は
 何かの間違いだろう、と思っていたら、nari3 が飛行機が切り離されるところを目撃[^36]。完全に乗り過ごしたらしい。日本の空港のように甘くはないのね…。
 
 ![IMG_120517233031719.jpg.jpg](http://route477.net/files/rubima37/IMG_120517233031719.jpg.jpg)
+
 ----
 
 サービスカウンターに案内され、ダメもとで「日本語分かる人いませんか」と聞いてみるが居ないとのこと。こういうシチュエーションになると、語彙が足らないのか会話がかなり難しい (アメリカは英語が通じるから南米より楽だろう、と思っていると、ネイティブすぎて逆についていけなかったりする) 。
@@ -554,12 +604,14 @@ nari3 が「飲み会はそこで終わったのか？」と聞くと、3 時は
 1 時間ほど待って、ロス行きの飛行機に乗る。帰りが 1 日遅くなるので、会社には nari3 が連絡してくれた。ソフトバンクの、1 日いくらの海外ローミングを使用しているらしい。
 
 ![DSC_0077.JPG.jpg](http://route477.net/files/rubima37/DSC_0077.JPG.jpg)
+
 ----
 
 LAX (ロサンゼルス国際空港) に着いて、まずは ANA の発着する建物まで歩く。
 カウンターで「お待ちしておりました」と言われる。事情を話すと、「空港で 1 日過ごして夜中発の便に乗る」「LA で一泊して翌日の同時刻の便に乗る」という二択を提示される。一泊するなら、空港近くの宿を手配してくれるとのこと。迷ったが、ここから夜中まで寝ずに空港内で時間を潰すのは体力的に厳しいと思い、ホテルをお願いすることに。
 
 ![IMG_120517232748213.jpg.jpg](http://route477.net/files/rubima37/IMG_120517232748213.jpg.jpg)
+
 ----
 
 余談だけど、この ANA のスタッフさんの英語は非常に印象深かった。発音がまるっきり日本語なんだけど、アメリカでの仕事を完璧にこなせるであろう英語力で。例えば、「飛行機に乗り遅れた乗客が 2 人いて、部屋が空いているか確認してほしい。部屋はダブルベッドかシングル 2 つが良い」という 2 つの文を「however」で繋ぐって発想は自分の中になかった (発音は「ハウエバー」だったけどね[^38]) 。
@@ -567,6 +619,7 @@ LAX (ロサンゼルス国際空港) に着いて、まずは ANA の発着す�
 スタッフさんにお礼を言って、巡回バスに乗り空港近くのホテルへ。5 分か 10 分くらいだったかな。チェックインすると、部屋に入れるのは 14 時までとのことで、しばらくロビーで時間を潰す。
 
 ![20111114125305_original.jpg.jpg](http://route477.net/files/rubima37/20111114125305_original.jpg.jpg)
+
 ----
 
 14 時になって、部屋に入る。やれやれ、といった感じ。部屋はとても良い雰囲気で、これで 80 ドルならリーズナブルだなと思ったが、ANA の紹介なので割り引かれてるんだろう。nari3 がテレビを付けたが、夫の浮気について弁護士を挟んで妻と愛人が口論する内容で、「もう流暢な英語は聞きたくねぇ！」という気分になって消してしまった[^39]。
@@ -580,6 +633,7 @@ LAX (ロサンゼルス国際空港) に着いて、まずは ANA の発着す�
 散歩がてらに歩いてみる。
 
 ![DSC_0078.JPG.jpg](http://route477.net/files/rubima37/DSC_0078.JPG.jpg)
+
 ----
 
 道はまっすぐ行くだけだったので、すぐに店が見つかった。
@@ -592,6 +646,7 @@ LAX (ロサンゼルス国際空港) に着いて、まずは ANA の発着す�
 ホテルの 1F にカフェ的なところがあったので、そこでパックの果物 (ホテル価格) を買って朝食にする[^40]。
 
 ![P1010448.JPG.jpg](http://route477.net/files/rubima37/P1010448.JPG.jpg)
+
 ----
 
 さすがにこれ以上のトラブルは御免なので、万全を期して早めに空港へ向かう。
@@ -626,14 +681,6 @@ RubyConf UY は [11 月 2、3 日](https://twitter.com/#!/rubyconfuruguay/status
 もし今年 (以降) 参加したいという方がいれば、筆者 (yutaka.hara.gmail.com) までご一報いただきたい。「日本から Rubyist が行くよ」と伝えれば、僕たちがバーベキューやサッカーに連れて行ってもらったようなイベントにきっと混ぜてもらえることと思う。せっかくなら、南米 RubyConf の旅を 120% 楽しんできて欲しい。
 
 それでは、日本と世界の Rubyist の親交が深まることを願って…ご愛読ありがとうございました[^43]。
-
-### 著者について
-
-yhara (原 悠)
-: [(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。弊社は[鰻を食べたいプログラマを募集](http://www.wantedly.com/projects/478)しているようですよ。松江または東京に近い方はぜひ。
-
-nari3 (中村 成洋)
-: [(株)ネットワーク応用通信研究所](http://netlab.jp/)所属。一緒に鰻食べましょう :)
 
 ----
 

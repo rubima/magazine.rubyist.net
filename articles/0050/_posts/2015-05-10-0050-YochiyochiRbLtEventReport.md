@@ -30,6 +30,7 @@ author_note_anchors:
 LT に慣れること、そして人前で話すことに慣れよう！　ということを目的としています。
 
 ![Tomy.JPG]({{base}}{{site.baseurl}}/images/0050-YochiyochiRbLtEventReport/Tomy.JPG)
+
 ----
 ![Audience.JPG]({{base}}{{site.baseurl}}/images/0050-YochiyochiRbLtEventReport/Audience.JPG)
 
