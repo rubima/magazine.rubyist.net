@@ -9,6 +9,9 @@ authors:
     github: gunjisatoshi
     profile: |
       Rubyist Magazine 編集者のひとり。最近は本業のほうが若干忙しく、実は今年はあんまり編集にも関われていなかったりします (すいません)。
+author_note_anchors:
+  - 著者について
+  - 郡司啓-gunjisatoshi
 ---
 {% include base.html %}
 

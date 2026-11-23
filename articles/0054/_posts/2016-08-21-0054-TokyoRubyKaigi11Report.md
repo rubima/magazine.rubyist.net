@@ -5,16 +5,18 @@ short_title: RegionalRubyKaigi レポート (58) 東京 Ruby 会議 11
 created_on: 2016-08-21
 tags: 0054 TokyoRubyKaigi11Report regionalRubyKaigi
 authors:
-  - name: zunda
-    github: zunda
-    profile: |
-      導線からユーザーインターフェースまで成り得ぬフルスタックエンジニアを目指して勉強中です。
   - name: 津田均
     profile: |
       大規模分散処理技術について勉強中のソフトウェアエンジニアです。昔、某天丼チェーン店で働いていました。
   - name: 染谷洋平
     profile: |
       元々はスマホ広告の運用から広告プロダクトの企画/立案までを行ない、最近は Ruby をメインに新サービス開発中。
+  - name: zunda
+    github: zunda
+    profile: |
+      導線からユーザーインターフェースまで成り得ぬフルスタックエンジニアを目指して勉強中です。
+author_note_anchors:
+  - 執筆者
 ---
 {% include base.html %}
 

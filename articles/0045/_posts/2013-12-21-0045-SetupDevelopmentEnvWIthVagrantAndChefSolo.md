@@ -9,6 +9,8 @@ authors:
     profile: |
       Fukuoka.rb所属(だったんですが、東京に引っ越したので現在は不定)<br />
       Perlがメインの会社にいますが、今は主にRuby書いてます。
+author_note_anchors:
+  - 筆者について
 ---
 {% include base.html %}
 

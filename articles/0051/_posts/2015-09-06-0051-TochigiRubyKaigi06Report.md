@@ -8,12 +8,14 @@ authors:
   - name: 大垣 昌紀
     profile: |
       東京在住。でも心はtoRuby。
-  - name: 角田 祥太
-    profile: |
-      Rubyの勉強と子育てに奮闘中
   - name: 稲見 宏之
     profile: |
       栃木を愛するWEB系エンジニア
+  - name: 角田 祥太
+    profile: |
+      Rubyの勉強と子育てに奮闘中
+author_note_anchors:
+  - 書いた人
 ---
 {% include base.html %}
 

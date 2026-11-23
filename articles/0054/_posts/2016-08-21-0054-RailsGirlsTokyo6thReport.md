@@ -9,9 +9,11 @@ authors:
     github: attsumi
     profile: |
       デザイナー。Rails girls kyoto#4 &amp; Tokyo#6 コーチ。
-      [attsumi.com ](http://attsumi.com)
+      [attsumi.com](https://www.attsumi.com/)
 
       Photo by @emorima
+author_note_anchors:
+  - 書いた人
 ---
 {% include base.html %}
 

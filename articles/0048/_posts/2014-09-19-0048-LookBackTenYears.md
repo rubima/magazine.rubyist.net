@@ -8,6 +8,58 @@ authors:
   - name: zunda
     github: zunda
     role: まとめ
+    profile: |
+      [@zundan](https://twitter.com/zundan)
+  - name: ささだ
+    github: ko1
+    role: 寄稿
+  - name: すぎむし
+    role: 寄稿
+  - name: 青木峰郎
+    role: 寄稿
+  - name: 西山
+    github: znz
+    role: 寄稿
+  - name: まつもとゆきひろ
+    role: 寄稿
+  - name: sorah
+    github: sorah
+    role: 寄稿
+  - name: 浜地慎一郎
+    role: 寄稿
+  - name: 高橋征義
+    github: takahashim
+    role: 寄稿
+  - name: 須藤功平
+    github: kou
+    role: 寄稿
+  - name: nari
+    role: 寄稿
+  - name: もろはし
+    role: 寄稿
+  - name: 原 悠
+    github: yhara
+    role: 寄稿
+  - name: おんがえし
+    github: ongaeshi
+    role: 寄稿
+  - name: こしば としあき
+    role: 寄稿
+  - name: かくたに
+    github: kakutani
+    role: 寄稿
+  - name: 卜部
+    github: shyouhei
+    role: 寄稿
+  - name: hokkai7go
+    github: hokkai7go
+    role: 寄稿
+  - name: 郡司
+    github: gunjisatoshi
+    role: 寄稿
+  - name: たなべ
+    github: sunaot
+    role: 寄稿
 ---
 {% include base.html %}
 

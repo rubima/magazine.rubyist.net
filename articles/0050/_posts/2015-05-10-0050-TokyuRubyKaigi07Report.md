@@ -26,6 +26,11 @@ authors:
       <br />
       tokyu.rb, #tkbb, #tkbjs, #crara4, デザインビギナーズ, 株式会社万葉 所属。
       <br />
+author_note_anchors:
+  - 著者について
+  - 三浦-美咲樹-yukaina
+  - 影山-勝彦-kishima
+  - 櫻井-達生-tatsuosakurai
 ---
 {% include base.html %}
 

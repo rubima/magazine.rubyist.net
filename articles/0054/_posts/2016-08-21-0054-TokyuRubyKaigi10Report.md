@@ -9,7 +9,10 @@ authors:
     github: igaiga
     profile: |
       TokyuRuby 会議 10 レポート係。<br />
-      株式会社spice life CTO。 [自作の T シャツが作れるサービス TMIX](http://tmix.jp/) 、[T シャツ販売サービスSTEERS](https://steers.jp/)、アーティストの素材で T シャツを作れる [Disco Curly Fries](http://discocurlyfries.com/) を開発しています。全国の Ruby イベントのスタッフ T シャツを TMIX でスポンサーすべくく活動しています。
+      株式会社spice life CTO。 [自作の T シャツが作れるサービス TMIX](http://tmix.jp/) 、[T シャツ販売サービスSTEERS](https://prtimes.jp/main/html/rd/p/000000008.000005150.html)、アーティストの素材で T シャツを作れる [Disco Curly Fries](https://www.atpress.ne.jp/news/103133) を開発しています。全国の Ruby イベントのスタッフ T シャツを TMIX でスポンサーすべくく活動しています。
+author_note_anchors:
+  - 著者について
+  - 五十嵐-邦明-igaiga555
 ---
 {% include base.html %}
 

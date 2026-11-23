@@ -5,7 +5,8 @@ short_title: RegionalRubyKaigi レポート (41) 関西 Ruby 会議 05
 created_on: 2013-12-21
 tags: 0045 KansaiRubyKaigi05Report regionalRubyKaigi
 authors:
-  - name: 関西 Ruby 会議レポート班
+  - name: 無量井
+    github: muryoimpl
 ---
 {% include base.html %}
 
