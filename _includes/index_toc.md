@@ -75,7 +75,7 @@ articles_in_volume:
 <h2 class="card-heading"><a class="vol-card-link" href="{{ base }}{{ e.post.url }}">{% if e.kind == "afterword" %}編集後記{% else %}{{ e.title }}{% endif %}</a></h2>
 {%- endif -%}
 {%- assign extra_excerpt = false -%}
-{%- assign extra_summary = e.summary_html -%}
+{%- assign extra_summary = e.summary_html -%}{%- if extra_summary -%}{%- assign extra_summary = extra_summary | replace: "__RUBIMA_TOC_BASE__", base -%}{%- endif -%}
 {%- if e.kind == "afterword" and extra_summary == nil -%}
 {%- if e.post.summary -%}{%- assign extra_summary = e.post.summary | escape -%}{%- endif -%}
 {%- if e.post.summary_source == "lead" -%}{%- assign extra_excerpt = true -%}{%- endif -%}

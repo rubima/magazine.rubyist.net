@@ -5,25 +5,25 @@ short_title: RegionalRubyKaigi レポート (51) 松江 Ruby 会議 06
 created_on: 2015-09-06
 tags: 0051 MatsueRubyKaigi06Report regionalRubyKaigi
 authors:
-  - name: 佐田 明弘
-    github: sada
-    profile: |
-      Matsue.rb にひっそりといるプログラマ。
   - name: 西田 雄也
     github: nishidayuya
     profile: |
       もうすぐ「プログラマー 35 歳定年説」の該当プログラマ。
-  - name: 橋本 将
-    github: sho-h
+  - name: 佐田 明弘
+    github: sada
     profile: |
-      Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます
+      Matsue.rb にひっそりといるプログラマ。
+  - name: 井上 裕之
+    profile: |
+      Ruby といろんなものをまぜるが好き。
   - name: 本多 展幸
     github: nobyuki
     profile: |
       プログラミング教育おじさん
-  - name: 井上 裕之
+  - name: 橋本 将
+    github: sho-h
     profile: |
-      Ruby といろんなものをまぜるが好き。
+      Matsue.rb の雑用係。[定例会](https://matsue.rubyist.net/schedule/)にはだいたい出席してます
 ---
 {% include base.html %}
 

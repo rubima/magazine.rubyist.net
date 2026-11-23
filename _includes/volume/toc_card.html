@@ -10,7 +10,7 @@ include.mix（中・小の段＝3 列・4 列）: 説明文を出す。
 {%- endcomment -%}
 {%- assign e = include.e -%}
 {%- assign p = e.post -%}
-{%- assign e_summary = e.summary_html -%}
+{%- assign e_summary = e.summary_html -%}{%- if e_summary -%}{%- assign e_summary = e_summary | replace: "__RUBIMA_TOC_BASE__", base -%}{%- endif -%}
 {%- if e_summary == nil and p.summary -%}{%- assign e_summary = p.summary | escape -%}{%- endif -%}
 {%- assign show_summary = include.summary -%}
 {%- if include.mix -%}{%- assign show_summary = true -%}{%- endif -%}

@@ -9,22 +9,22 @@ authors:
     github: kei-s
     profile: |
       * Ruby on Rails での EC サイト開発、システム運用を行っています。Web+DB PRESS 誌にて一年間 Ruby に関する連載を担当(共著)しました。好きな小説家は舞城王太郎。
-  - name: 寺嶋章子
-    github: shokola
-    profile: |
-      * 昨年エンジニアになりました。普段は子育てしながら、リモートで働いています。
-  - name: 深谷淳
-    github: fukajun
-    profile: |
-      * EC サイトを Rails で開発しています。Ruby コミュニティ「[Sendagaya.rb](https://sendagayarb.doorkeeper.jp/)」の co-founder としてミートアップを開催中（毎週月曜日） 。お料理とワインが好きです。
-  - name: 橋本諭
-    github: stshsmt
-    profile: |
-      * 遅れてきた新人 Rails おじさん。現在は Rails での EC サイト開発に奮闘中。
   - name: 高橋一生
     github: 1syo
     profile: |
       * 2008 年頃から Ruby on Rails で仕事をしています。現在は EC サイトを Rails で開発しています。
+  - name: 寺嶋章子
+    github: shokola
+    profile: |
+      * 昨年エンジニアになりました。普段は子育てしながら、リモートで働いています。
+  - name: 橋本諭
+    github: stshsmt
+    profile: |
+      * 遅れてきた新人 Rails おじさん。現在は Rails での EC サイト開発に奮闘中。
+  - name: 深谷淳
+    github: fukajun
+    profile: |
+      * EC サイトを Rails で開発しています。Ruby コミュニティ「[Sendagaya.rb](https://sendagayarb.doorkeeper.jp/)」の co-founder としてミートアップを開催中（毎週月曜日） 。お料理とワインが好きです。
 ---
 {% include base.html %}
 

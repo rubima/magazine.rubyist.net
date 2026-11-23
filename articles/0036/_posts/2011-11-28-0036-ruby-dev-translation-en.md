@@ -7,6 +7,9 @@ tags: 0036 ruby
 authors:
   - name: yhara
     github: yhara
+  - name: Chris White
+    github: cwgem
+    role: 訳
 ---
 {% include base.html %}
 

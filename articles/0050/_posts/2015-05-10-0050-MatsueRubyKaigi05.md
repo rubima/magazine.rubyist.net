@@ -5,33 +5,35 @@ short_title: RegionalRubyKaigi レポート (46) 松江 Ruby 会議 05
 created_on: 2015-05-10
 tags: 0050 MatsueRubyKaigi05 regionalRubyKaigi
 authors:
-  - name: 橋本 将
-    github: sho-h
-    profile: |
-      Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます
-  - name: 本多 展幸
-    github: nobyuki
-    profile: |
-      プログラミング教育おじさん
   - name: 吉岡 隆行
     github: yoshiokaCB
     profile: |
       松江 Ruby 会議 05 実行委員長（中年）
-  - name: 野坂 秀和
-    github: hnozaka
-    profile: |
-      Ruby とサッカーをこよなく愛する中年プログラマー
   - name: 倉橋 徹
     github: ToruKurahashi
     profile: |
       ルービー大好き！
-  - name: 石原 佑季子
+  - name: 野坂 秀和
+    github: hnozaka
     profile: |
-      松江 Ruby 会議 05 で初めてスタッフをしました
+      Ruby とサッカーをこよなく愛する中年プログラマー
   - name: 内部 高志
     github: Takashi-U
     profile: |
       Matsue.rb の非公式ゆるキャラ
+  - name: 本多 展幸
+    github: nobyuki
+    profile: |
+      プログラミング教育おじさん
+  - name: 石原 佑季子
+    profile: |
+      松江 Ruby 会議 05 で初めてスタッフをしました
+  - name: 橋本 将
+    github: sho-h
+    profile: |
+      Matsue.rb の雑用係。[定例会](https://matsue.rubyist.net/schedule/)にはだいたい出席してます
+
+      [@sho_hashimoto](https://twitter.com/sho_hashimoto)
 ---
 {% include base.html %}
 
