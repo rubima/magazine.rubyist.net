@@ -165,6 +165,9 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 - **文末のあいさつだけに名がある人**（例: 0040 岡山 Ruby 会議 01 の「最後に　実行委員長　山口真央」）。レポートの書き手とは言えない
 - 敬称（「高井さん」）や、サービス上の別名（Flickr の「recompile_net」）のままの名前。台帳（`tools/people_merges.yml`）の本名に寄せる
 
+**人数は最大 6 人**（`authors:` の数。語り手の `guests:` は別に数える・2026-11-23 taea 判）。7 人以上になる時は個人を並べず、
+元の目次の署名（団体名）で畳む。例: 0035 rk10interview は聞き手 6 人で上限ちょうど。
+
 **書く欄は `name` / `github` / `role`（と `profile`）だけ。`x:` は書かない**（2026-11-23 廃止）。X のハンドルは表示に使わない
 （署名に出すのは GitHub だけ・顔も GitHub だけ）ので、本文に「@handle」があっても frontmatter には持ち込まず、
 名寄せ帳（`tools/people_merges.yml` の `x:`）に置く。`tools/check_renewal.rb` が frontmatter の `x:` を見つけると落ちる。
