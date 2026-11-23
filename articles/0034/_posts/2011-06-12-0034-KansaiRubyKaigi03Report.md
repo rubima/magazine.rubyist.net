@@ -4,6 +4,12 @@ title: RegionalRubyKaigi レポート (22) 関西 Ruby 会議 03
 short_title: RegionalRubyKaigi レポート (22) 関西 Ruby 会議 03
 created_on: 2011-06-12
 tags: 0034 KansaiRubyKaigi03Report regionalRubyKaigi
+authors:
+  - name: Aki
+  - name: ひがきまさる
+    github: higaki
+  - name: 今井伸広
+    github: no6v
 ---
 {% include base.html %}
 
@@ -17,7 +23,7 @@ tags: 0034 KansaiRubyKaigi03Report regionalRubyKaigi
 ![KanRK03.jpg]({{base}}{{site.baseurl}}/images/0034-KansaiRubyKaigi03Report/KanRK03.jpg)
 
 ## 開催概要
-: ![ATC.jpg]({{base}}{{site.baseurl}}/images/0034-KansaiRubyKaigi03Report/ATC.jpg)
+![ATC.jpg]({{base}}{{site.baseurl}}/images/0034-KansaiRubyKaigi03Report/ATC.jpg)
 
 日時
 : 2010 年 11 月 5 日 (金) 13:00 - 18:00

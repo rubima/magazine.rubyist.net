@@ -4,6 +4,8 @@ title: RegionalRubyKaigi レポート (11) 関西 Ruby 会議 02
 short_title: RegionalRubyKaigi レポート (11) 関西 Ruby 会議 02
 created_on: 2010-03-16
 tags: 0029 KansaiRubyKaigi02Report regionalRubyKaigi
+authors:
+  - name: Tagawa
 ---
 {% include base.html %}
 

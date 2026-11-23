@@ -4,12 +4,28 @@ title: RegionalRubyKaigi レポート (23) 大江戸 Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (23) 大江戸 Ruby 会議 01
 created_on: 2011-06-12
 tags: 0034 OoedoRubyKaigi01Report regionalRubyKaigi
+authors:
+  - name: 郡司啓
+    github: gunjisatoshi
+    profile: |
+      Asakusa.rb のすみっこで Twitter 実況中継する係りの人。回り回って、るびまのレポートを書くことに。
+  - name: 角谷信太郎
+    github: kakutani
+    profile: |
+      自称 Asakusa.rb 幹部。初代インターホン係。(株)永和システムマネジメント勤務。日本 Ruby の会理事。東京 Ruby 会議01 実行委員長。大江戸 Ruby 会議01 実行委員長。日本 Ruby 会議 2011 副実行委員長。
+  - name: 菅井祐太朗
+    github: hokkai7go
+    profile: |
+      仕事でも Ruby を使えたらいいなぁと考えている新社会人 LOCAL 所属。この春からAsakusa.rb に join
+  - name: 寺田玄太郎
+    github: hibariya
+    profile: |
+      Asakusa.rb のインターホン係(補欠)。(株)永和システムマネジメント勤務。Ruby のことが大好き。
 ---
 {% include base.html %}
 
 
-## {% post_title articles/0034/2011-06-12-0034-OoedoRubyKaigi01Report %}
-: ![桜](http://farm6.static.flickr.com/5022/5626685003_40c4e1d11a.jpg)
+![桜](http://farm6.static.flickr.com/5022/5626685003_40c4e1d11a.jpg)
 
 開催日
 : 2011-04-10(日) 13:25 - 16:30
@@ -369,38 +385,23 @@ kdmsnr さんによる「[ユーザーストーリー ビギンズナイト](htt
 
 @hsbtさん 撮影 [http://www.flickr.com/photos/hsbt/sets/72157626467412016/](http://www.flickr.com/photos/hsbt/sets/72157626467412016/)
 
-## 書いた人たち
-
-#### 菅井祐太朗([@hokkai7go](http://twitter.com/hokkai7go/))
-
-仕事でも Ruby を使えたらいいなぁと考えている新社会人 LOCAL 所属。この春からAsakusa.rb に join
-
-#### 郡司啓([@gunjisatoshi](http://twitter.com/gunjisatoshi/))
-
-Asakusa.rb のすみっこで Twitter 実況中継する係りの人。回り回って、るびまのレポートを書くことに。
-
-#### 寺田玄太郎([@hibariya](http://twitter.com/hibariya/))
-
-Asakusa.rb のインターホン係(補欠)。(株)永和システムマネジメント勤務。Ruby のことが大好き。
-
-#### 角谷信太郎([@kakutani](http://twitter.com/kakutani/))
-
-自称 Asakusa.rb 幹部。初代インターホン係。(株)永和システムマネジメント勤務。日本 Ruby の会理事。東京 Ruby 会議01 実行委員長。大江戸 Ruby 会議01 実行委員長。日本 Ruby 会議 2011 副実行委員長。
-
 ----
 
 [^1]: 集会のこと
 [^2]: Web アプリケーション開発フレームワークとして有名な「[Ruby on Rails](http://rubyonrails.org/)」のソースコードに機能追加やバグ修正などの貢献を
-行った人のこと
+    行った人のこと
+
 [^3]: たくさんのデータを複数ページに
 自動的に分けて表示できる機能
 [^4]: ソースコードを介したコミュニケーションができる、
-プログラマのためのソーシャルコーディングサービス
+    プログラマのためのソーシャルコーディングサービス
+
 [^5]: Ahead-Of-Time、
 プログラムの実行前に事前にコンパイルするコンパイラのこと
 [^6]: 画像プロセッサ(GPU)を使った汎用計算
 [^7]: 自由に構成を変えられる集積回路
 [^8]: ガベージコレクション。プログラムが使用しなくなったメモリ領域を自動的に開放する機能
 [^9]: アクセスが許可されていないメモリに
-アクセスしようとすると発生するエラー
+    アクセスしようとすると発生するエラー
+
 [^10]: モデルの関連も加味した CRUD 画面を簡単に作ってくれるプラグイン。現時点では Rails3 非対応

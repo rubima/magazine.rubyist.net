@@ -4,12 +4,17 @@ title: RegionalRubyKaigi レポート (10) とちぎ Ruby 会議 02
 short_title: RegionalRubyKaigi レポート (10) とちぎ Ruby 会議 02
 created_on: 2010-03-16
 tags: 0029 TochigiRubyKaigi02Report regionalRubyKaigi
+authors:
+  - name: 渋川よしき
+    github: shibukawa
+  - name: 佐々木揚
+  - name: 中内章一
 ---
 {% include base.html %}
 
 
 ## はじめに
-: ![4132935299_0f521ae0a8.jpg](http://farm3.static.flickr.com/2552/4132935299_0f521ae0a8.jpg)
+![4132935299_0f521ae0a8.jpg](http://farm3.static.flickr.com/2552/4132935299_0f521ae0a8.jpg)
 
 10/24 にとちぎ Ruby 会議 02 が開催されました。
 
@@ -46,7 +51,7 @@ tags: 0029 TochigiRubyKaigi02Report regionalRubyKaigi
 Ruby のイベントでよくあるような技術話でもなく、単なる精神論でもなく、仕事を通じて感じている、ストレートな気持ちについて話を聞くことができるという、めずらしいセッションになりました。
 
 ### 角征典さん
-: ![4041405089_026eaa2914.jpg](http://farm3.static.flickr.com/2735/4041405089_026eaa2914.jpg)
+![4041405089_026eaa2914.jpg](http://farm3.static.flickr.com/2735/4041405089_026eaa2914.jpg)
 
 * [資料](http://www.slideshare.net/kdmsnr/20091024tork02waicrew)
 
@@ -62,7 +67,7 @@ Martin Fowler の Wiki(Bliki) の翻訳で有名な角征典さんです。ワ�
 ちなみに、営業代行は助走期間が取れず、顧客の考えを理解する期間が短いのと、主婦の内職みたいな安く請け負う人との価格競争になってしまう二点の理由から、なかなかうまくいかない、とのことです。
 
 ### やまだあきらさん
-: ![4041405213_3e1128de88.jpg](http://farm3.static.flickr.com/2765/4041405213_3e1128de88.jpg)
+![4041405213_3e1128de88.jpg](http://farm3.static.flickr.com/2765/4041405213_3e1128de88.jpg)
 
 * [資料](http://www.slideshare.net/cezve/20091024-tochigirubykaigi02)
 
@@ -80,7 +85,7 @@ NEC などで働かれたのちに、まつもとさんのいるネットワー�
 また、新しい技術が宣伝されるような時には大抵「これができるようになります」という宣伝がされますが、やまださんは「きっとこれはできないだろう」という逆向き予想を立てるそうです。
 
 ### 須藤功平さん
-: ![4040516251_394fce14f5.jpg](http://farm4.static.flickr.com/3521/4040516251_394fce14f5.jpg)
+![4040516251_394fce14f5.jpg](http://farm4.static.flickr.com/3521/4040516251_394fce14f5.jpg)
 
 * [資料](http://www.clear-code.com/archives/TochigiRubyKaigi02/)
 
@@ -96,7 +101,7 @@ NEC などで働かれたのちに、まつもとさんのいるネットワー�
 社内システムではさらに活用が進んでいて、ブログ (tDiary) や Wiki、コミットメールなどの各種情報共有のための社内システムは基本的に Ruby で構成されているそうです。
 
 ### 和田卓人さん
-: ![4041263962_360eb80f6c.jpg](http://farm3.static.flickr.com/2680/4041263962_360eb80f6c.jpg)
+![4041263962_360eb80f6c.jpg](http://farm3.static.flickr.com/2680/4041263962_360eb80f6c.jpg)
 
 * [資料](http://www.slideshare.net/t_wada/twada-tochigirubykaigi02)
 
@@ -112,7 +117,7 @@ NEC などで働かれたのちに、まつもとさんのいるネットワー�
 ソフトウェアの会社なので、重要なのは技術。だけど、新しいモノが出続けるし、油断するとすぐに流されてしまう、というのを「逆方向のエスカレータを進む」というメタファーで説明されていました。
 
 ### 島田浩二さん
-: ![4042152192_67aa0a087c.jpg](http://farm3.static.flickr.com/2762/4042152192_67aa0a087c.jpg)
+![4042152192_67aa0a087c.jpg](http://farm3.static.flickr.com/2762/4042152192_67aa0a087c.jpg)
 
 * [資料](http://www.slideshare.net/snoozer05/our-strategy-to-survive-in-this-hard-worldtochigirubykaigi02)
 
@@ -130,7 +135,7 @@ NEC などで働かれたのちに、まつもとさんのいるネットワー�
 いつものライトニングトークスです。今回はライトニングトークス論で有名な懸田さんに LT の説明を、RubyKaigi09 でタイマーの力で LT の座を力ずくで奪い取った件でおなじみのいがいがさんにタイマーをそれぞれアウトソーシングしました。また、今回はドラは用意せずに、「時間が来たら拍手をお願いします」作戦で行いました。拍手されるとしゃべる気力が一気に萎えます。効果絶大でした。
 
 ### 懸田剛さん
-: ![4041405947_b1c83c972e.jpg](http://farm3.static.flickr.com/2453/4041405947_b1c83c972e.jpg)
+![4041405947_b1c83c972e.jpg](http://farm3.static.flickr.com/2453/4041405947_b1c83c972e.jpg)
 
 * [資料](http://www.slideshare.net/kkd/whats-lightning-talks)
 
@@ -140,7 +145,7 @@ NEC などで働かれたのちに、まつもとさんのいるネットワー�
 会場には「ライトニングトークスは初めて」という方が 2 名いたので、お願いしてよかったと思います。直前の依頼にもかかわらず、対応して頂いた懸田さん、ありがとうございました。
 
 ### 渋川よしきさん(儲かるドキュメント)
-: ![4040520159_09c87f6f27.jpg](http://farm3.static.flickr.com/2651/4040520159_09c87f6f27.jpg)
+![4040520159_09c87f6f27.jpg](http://farm3.static.flickr.com/2651/4040520159_09c87f6f27.jpg)
 
 * [資料](http://blog.shibu.jp/article/33176833.html)
 
@@ -156,7 +161,7 @@ Sphinx は(ユニットテストのように)成長するドキュメントを�
 あわせて読みたい[「ディレクターズカット版」](http://blog.shibu.jp/article/33190421.html)。
 
 ### 設楽 洋爾さん (クラウド時代の企業向けWebサイト構築手法のご提案)
-: ![4041406151_76f8551cfd.jpg](http://farm3.static.flickr.com/2578/4041406151_76f8551cfd.jpg)
+![4041406151_76f8551cfd.jpg](http://farm3.static.flickr.com/2578/4041406151_76f8551cfd.jpg)
 
 * [資料](http://www.slideshare.net/dara/20091024-the-way-we-are-working-on-our-website)
 
@@ -174,7 +179,7 @@ Sphinx は(ユニットテストのように)成長するドキュメントを�
 高井さんの発表後に、スライドの中の 1 ページだけが Twitter で[公開](http://kakutani.tumblr.com/post/223336394/tumblr-ks1nwbmgxt1qz5o3qo1-500-png)されました。これを見て内容を想像してください……というのはむずかしいですよね、やっぱり。
 
 ### 池澤 一廣さん(Ruby で描くビジネスモデル)
-: ![4042152806_ea46a8d867.jpg](http://farm3.static.flickr.com/2559/4042152806_ea46a8d867.jpg)
+![4042152806_ea46a8d867.jpg](http://farm3.static.flickr.com/2559/4042152806_ea46a8d867.jpg)
 
 * [資料](http://www.slideshare.net/toRuby/ruby-2373963)
 
@@ -188,7 +193,7 @@ Ruby 会議 08 で鮮烈 LT デビューを果たされた池澤さんです。�
 インターネットのビジネスというと「広告モデル」「寄付」という形が多いですが、「マメさが重要」「実は適正価格」というのは余り語られてこなかった視点かもしれません。
 
 ### 佐藤 基裕さん (雑談コミュニケーションのススメ(インド人編))
-: ![4042152960_c2dd51a656.jpg](http://farm3.static.flickr.com/2560/4042152960_c2dd51a656.jpg)
+![4042152960_c2dd51a656.jpg](http://farm3.static.flickr.com/2560/4042152960_c2dd51a656.jpg)
 
 * [資料](http://www.slideshare.net/toRuby/lt-2610517)
 
@@ -198,7 +203,7 @@ Ruby 会議 08 で鮮烈 LT デビューを果たされた池澤さんです。�
 コミュニケーションの技術として、雑談の大切さや、伝える、聞き出す技術などを挙げられていました。特に聞き出すの部分では「人間性」や「悩み」を聞くことの大切さに触れられていました。また、話題も、親密度との関連で、日々のことから、最終的には国ごとの違いを楽しむところまで段階がある、とのことでした。自分の国のことも、他の国の人に話をしようとすると新しい再発見があったりして面白いですよね。
 
 ### 江渡 浩一郎(儲かる Wiki)
-: ![4041406861_60df380fe2.jpg](http://farm3.static.flickr.com/2441/4041406861_60df380fe2.jpg)
+![4041406861_60df380fe2.jpg](http://farm3.static.flickr.com/2441/4041406861_60df380fe2.jpg)
 
 * [資料](http://www.slideshare.net/toRuby/wiki-2453083)
 
@@ -210,7 +215,7 @@ Ruby 会議 08 で鮮烈 LT デビューを果たされた池澤さんです。�
 qwikWeb を開発され、本も書かれ、これからも「作ることと見ることの境界をなくす」という目標のために力を入れていく、と決意を語られていました。
 
 ### いがいがさん(五十嵐 邦明さん) (Rinda の TupleSpace でタイマー "TwYM" をバージョンアップ)
-: ![4042153410_d5bbfb88e9.jpg](http://farm3.static.flickr.com/2657/4042153410_d5bbfb88e9.jpg)
+![4042153410_d5bbfb88e9.jpg](http://farm3.static.flickr.com/2657/4042153410_d5bbfb88e9.jpg)
 
 * [資料](http://www.slideshare.net/igaiga/rindatuplespacetwym)
 
@@ -224,7 +229,7 @@ qwikWeb を開発され、本も書かれ、これからも「作ることと見
 いがいがさんの発想で「なるほど」と思ったのは、「中の人との関連を前面に押し出す」というものでした。今回は咳さんの TupleSpace を利用してタイマーを改良する、ということをされていました。確かに、当落を判定する人の興味を引いて、当選確率が上がるかも知れませんね。次はどんな進化を遂げるのか楽しみです。
 
 ### 関 将俊さん(無題)
-: ![4042153742_3a1631f74e.jpg](http://farm3.static.flickr.com/2611/4042153742_3a1631f74e.jpg)
+![4042153742_3a1631f74e.jpg](http://farm3.static.flickr.com/2611/4042153742_3a1631f74e.jpg)
 
 * [資料](http://www.slideshare.net/mseki/untitled-2352532)
 
@@ -236,7 +241,7 @@ qwikWeb を開発され、本も書かれ、これからも「作ることと見
 ちなみに、事前のスケジュールでは「未定編」だったのですが、当日タイトル変更があり「無題」になりました。
 
 ### xibbar (藤岡岳之)さん 田舎で Ruby
-: ![4041407711_f1fbdbe048.jpg](http://farm4.static.flickr.com/3496/4041407711_f1fbdbe048.jpg)
+![4041407711_f1fbdbe048.jpg](http://farm4.static.flickr.com/3496/4041407711_f1fbdbe048.jpg)
 
 * [資料](http://www.slideshare.net/xibbar/ruby02-lt)
 
@@ -248,7 +253,7 @@ xibbar さんは福島で Ruby を使ったソフトウェア開発の会社を�
 xibbar さんのポリシーとしては、田舎で仕事をする、社長が 1 ヶ月いなくても回る会社作りをする、という点。その代わり、顧客は地元に限定しないということでやられているそうです。また、代理店営業をすることで、開発に集中しているそうです。その際は、代理店をいかに儲けさせるかを考えるとのことです。
 
 ### 角谷 信太郎さん (日本 Ruby の会第 6 期の活動について)
-: ![4042154328_d5704dd4c6.jpg](http://farm3.static.flickr.com/2699/4042154328_d5704dd4c6.jpg)
+![4042154328_d5704dd4c6.jpg](http://farm3.static.flickr.com/2699/4042154328_d5704dd4c6.jpg)
 
 * [資料](http://www.slideshare.net/kakutani/allabout-ruby-no-kai-season6tochigirubykaigi02-edit)
 
@@ -264,7 +269,7 @@ xibbar さんのポリシーとしては、田舎で仕事をする、社長が 
 また、[かずひこさんのるびまの記事](http://jp.rubyist.net/magazine/?0027-WhatWeCanDo)を参照されて、一人一人が行動することによって Ruby 界全体が良くなっていくということを言われていましたが、これは Rubyist に限らず、すべてのオープンソース系コミュニティに通じることかな、と思いました。
 
 ## いつもの勉強会
-: ![4041408421_6c09606cd9.jpg](http://farm3.static.flickr.com/2715/4041408421_6c09606cd9.jpg)
+![4041408421_6c09606cd9.jpg](http://farm3.static.flickr.com/2715/4041408421_6c09606cd9.jpg)
 
 前回同様、「いつものとちぎ Ruby を味わってもらおう」というセッションです。途中で困っている人がいないか見回りをちょこちょこしていたのですが、みんなお互いに教え合っていて、手助けはほぼ不要でした。
 
@@ -275,14 +280,14 @@ xibbar さんのポリシーとしては、田舎で仕事をする、社長が 
 進め方は、米澤さんが本を途中まで読んで、その後は一斉に本のサンプルを打ち込んで動かしてみる、という、いつもの方法です。みんなが一緒にコードを打つというと、みんな同じぐらいの知識がないとうまいいかないのでは？と思われる方もいるかもしれませんが、今までの経験上、例えレベル差があっても、お互いに教え合ったりしていい雰囲気が生まれることが多いです。また、実際にトラブルに遭遇すると、ちょっと上級の人がいないと解決に時間がかかったりしてしまうこともありますので、いろんな人が参加する方がいいかな、と思います。ぜひ、みなさんも挑戦してみてください。
 
 ## KPT
-: ![4041279974_71fd78b593.jpg](http://farm3.static.flickr.com/2522/4041279974_71fd78b593.jpg)
+![4041279974_71fd78b593.jpg](http://farm3.static.flickr.com/2522/4041279974_71fd78b593.jpg)
 
 片づけもしつつ、みんなで振り返りを行いました。楽しい、また来る、という書き込みも多く見られました。要望としては、もうちょっと儲かる Ruby の所で、社長同士の絡みがみたかった、パネルっぽく、というのもありました。また、今回はおみやげのお菓子もいつも以上に大入りでした。LT の拍手が良かったという意見や、未だシークレットな高井さんのメソッドが良かった、という感想もありました。
 
 KPT は毎度やっていますが、その場でフィードバックが即座に得られますし、次に繋がる意見がたくさん出るため、「また次も頑張ろう」という気になります。
 
 ## 締めのご挨拶(中内さん)
-: ![4041408949_1b1a0600e7.jpg](http://farm3.static.flickr.com/2547/4041408949_1b1a0600e7.jpg)
+![4041408949_1b1a0600e7.jpg](http://farm3.static.flickr.com/2547/4041408949_1b1a0600e7.jpg)
 
 後日中内さんに、この時の気持ちについて伺いました。
 

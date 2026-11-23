@@ -4,6 +4,11 @@ title: 海外記事翻訳シリーズ 【第 1 回】 RSpec ベストプラク�
 short_title: 海外記事翻訳シリーズ 【第 1 回】 RSpec ベストプラクティス
 created_on: 2011-01-31
 tags: 0032 TranslationArticle
+authors:
+  - name: Jared Carroll
+  - name: 桑田誠
+    github: kwatch
+    role: 訳
 ---
 {% include base.html %}
 

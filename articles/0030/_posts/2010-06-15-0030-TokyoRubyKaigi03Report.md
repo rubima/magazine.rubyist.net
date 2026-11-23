@@ -4,12 +4,20 @@ title: RegionalRubyKaigi レポート (14) 東京 Ruby 会議 03
 short_title: RegionalRubyKaigi レポート (14) 東京 Ruby 会議 03
 created_on: 2010-06-15
 tags: 0030 TokyoRubyKaigi03Report regionalRubyKaigi
+authors:
+  - name: 橋本明彦
+    profile: |
+      1959 年東京生まれ。Fortran のプログラマとして職業人生活をスタート。半導体設計・製造分野のシミュレータ、ツール等の開発にたずさわる。一時オープンソースを推進する政府系組織に関わり、それ以降コミュニティにもお邪魔している。
+  - name: 高井直人
+    github: takai
+    profile: |
+      1977 年横浜生まれ。大学在学中からネットワークや Web 技術にたずさわる。 Web 制作会社などを経て、現在はシステムインテグレータに勤務。社内開発環境の標準化などに従事している。
 ---
 {% include base.html %}
 
 
 ## はじめに
-: ![tokyo03_rubima.jpg]({{base}}{{site.baseurl}}/images/0030-TokyoRubyKaigi03Report/tokyo03_rubima.jpg)
+![tokyo03_rubima.jpg]({{base}}{{site.baseurl}}/images/0030-TokyoRubyKaigi03Report/tokyo03_rubima.jpg)
 
 2010 年 2 月 28 日、東京の青山にあるオラクル青山センターには、朝からの雨にもかかわらず、10 時 20 分からの開始を待たずに参加者が集まり始めました。参加者たちが期待にあふれる顔をしている反面、スタッフには不安な空気が流れています。
 
@@ -126,16 +134,5 @@ Ruby でゲームプログラミング体験
 * 資料:「[open3 のはなし](http://www.a-k-r.org/pub/tokyo-rubykaigi-03-akr-2010.pdf)」
 * 動画: [http://www.ustream.tv/channel/tokyorubykaigi03](http://www.ustream.tv/channel/tokyorubykaigi03)
 * 写真: [http://www.flickr.com/photos/tags/tokyorubykaigi03](http://www.flickr.com/photos/tags/tokyorubykaigi03)
-
-
-## 著者について
-
-### 橋本明彦 (Asakusa.rb／福岡Rubyビジネス拠点推進会議)
-
-1959 年東京生まれ。Fortran のプログラマとして職業人生活をスタート。半導体設計・製造分野のシミュレータ、ツール等の開発にたずさわる。一時オープンソースを推進する政府系組織に関わり、それ以降コミュニティにもお邪魔している。
-
-### 高井直人 (Akasaka.rb)
-
-1977 年横浜生まれ。大学在学中からネットワークや Web 技術にたずさわる。 Web 制作会社などを経て、現在はシステムインテグレータに勤務。社内開発環境の標準化などに従事している。
 
 

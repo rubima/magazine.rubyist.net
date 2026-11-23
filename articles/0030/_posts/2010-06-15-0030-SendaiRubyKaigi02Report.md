@@ -4,12 +4,18 @@ title: RegionalRubyKaigi レポート (15) 仙台 Ruby 会議 02
 short_title: RegionalRubyKaigi レポート (15) 仙台 Ruby 会議 02
 created_on: 2010-06-15
 tags: 0030 SendaiRubyKaigi02Report regionalRubyKaigi
+authors:
+  - name: 五十嵐
+    github: igaiga
+  - name: 片平
+  - name: 櫻井洋志
+  - name: 宗形
 ---
 {% include base.html %}
 
 
 ## はじめに
-: ![4447978886_960a176f5d.jpg](http://farm5.static.flickr.com/4038/4447978886_960a176f5d.jpg)
+![4447978886_960a176f5d.jpg](http://farm5.static.flickr.com/4038/4447978886_960a176f5d.jpg)
 
 2010 年 3 月 20 日に仙台 Ruby 会議 02 が開催されました。今回のテーマは「Ruby とビジネス」。[日本 Ruby 会議 2009](http://rubykaigi.org/2009/ja) の田舎 Ruby 親方会議以来、この話題は意識されつづけており、ぜひとも取り上げたいテーマでした。田舎 Ruby 親方とは「[地方でRubyで仕事をしている個人事業者、または同じくらいの規模の法人経営者](http://gihyo.jp/news/report/01/rubykaigi2009/0004)」のことです。
 
@@ -53,7 +59,7 @@ Ustream
 ## プログラム
 
 ### Ruby 起業家を 8 年こなしてわかった ５ つのこと
-: ![4453332662_1f15299606.jpg](http://farm5.static.flickr.com/4009/4453332662_1f15299606.jpg)
+![4453332662_1f15299606.jpg](http://farm5.static.flickr.com/4009/4453332662_1f15299606.jpg)
 
 発表者
 :  藤岡岳之 (xibbar) / [日本 Ruby の会](http://jp.rubyist.net/) [有限会社ラビックス](http://www.rabbix.jp/)
@@ -113,7 +119,7 @@ Ustream
 (レポート担当 : 宗形)
 
 ### Ruby の教えてくれたこと
-: ![4453336092_87774a4857.jpg](http://farm5.static.flickr.com/4017/4453336092_87774a4857.jpg)
+![4453336092_87774a4857.jpg](http://farm5.static.flickr.com/4017/4453336092_87774a4857.jpg)
 
 発表者
 :  大場寧子 / [株式会社万葉](http://everyleaf.com/)
@@ -266,7 +272,7 @@ jpmobile の今後について、Rails 依存部分とそれ以外の分離、Ra
 (レポート担当 : 片平)
 
 ### パネルディスカッション
-: ![4447277847_ac877a4629.jpg](http://farm5.static.flickr.com/4024/4447277847_ac877a4629.jpg)
+![4447277847_ac877a4629.jpg](http://farm5.static.flickr.com/4024/4447277847_ac877a4629.jpg)
 
 パネラー
 : 

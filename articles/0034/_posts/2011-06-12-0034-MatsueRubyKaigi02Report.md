@@ -4,17 +4,13 @@ title: RegionalRubyKaigi レポート (21) 松江 Ruby 会議 02
 short_title: RegionalRubyKaigi レポート (21) 松江 Ruby 会議 02
 created_on: 2011-06-12
 tags: 0034 MatsueRubyKaigi02Report regionalRubyKaigi
+authors:
+  - name: 野田哲夫
+  - name: 高尾宏治
+    role: 編集
 ---
 {% include base.html %}
 
-
-## 書いた人
-
-記述
-:  島根大学　野田先生
-
-編集
-:  Matsue.rb 高尾宏治
 
 ## はじめに
 

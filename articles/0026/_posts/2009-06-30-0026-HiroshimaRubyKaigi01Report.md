@@ -4,11 +4,16 @@ title: RegionalRubyKaigi レポート (08) 広島 Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (08) 広島 Ruby 会議 01
 created_on: 2009-06-30
 tags: 0026 HiroshimaRubyKaigi01Report regionalRubyKaigi
+authors:
+  - name: こまつ
+    profile: |
+      株式会社メディアフロントの人。
+  - name: にしゅぅ
+    profile: |
+      観葉植物のネット販売とシステム作りの人。
 ---
 {% include base.html %}
 
-
-## {% post_title articles/0026/2009-06-30-0026-HiroshimaRubyKaigi01Report %}
 
 書いた人: にしゅぅ と こまつ
 
@@ -78,15 +83,4 @@ Ruby をこれから始めようという参加者も多く、Ruby の魅力に�
 広島は中国地方では大きな都市であるにもかかわらず、あまり Ruby のコミュニティ活動が盛んではなく、地味な活動が続いていました。これを機に、今後は広島でも Ruby の知名度の向上やコミュニティ活動、ビジネスにも裾野を広げて行けたらと期待しています。
 
 スピーカーの方々、お手伝い頂いたスタッフの皆様、ご参加頂いた皆様、ありがとうございました。
-
-## 著者について
-
-### にしゅぅ
-
-観葉植物のネット販売とシステム作りの人。
-
-### こまつ
-
-株式会社メディアフロントの人。
-
 

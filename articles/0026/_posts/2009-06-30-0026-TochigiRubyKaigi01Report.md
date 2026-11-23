@@ -4,13 +4,23 @@ title: RegionalRubyKaigi レポート (07) とちぎ Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (07) とちぎ Ruby 会議 01
 created_on: 2009-06-30
 tags: 0026 TochigiRubyKaigi01Report regionalRubyKaigi
+authors:
+  - name: 渋川よしき
+    github: shibukawa
+    profile: |
+      餃子とジャズと焼きそばで有名 (とちぎテレビ談) なウツノミヤ在住のプログラマです。仕事の中心は Python で、趣味で触る時間が長いのも Django と jQuery ですが、Ruby 界はアクティブな人が多いので、そこに参加するために Ruby を嗜んでいます。好きなメソッドは method_missing で、使っている処理系は JRuby on Windows Vista 。Ruby 歴は YARPC あたりから細々と。
+
+      写真協力
+
+      * [中内さん](http://www.flickr.com/photos/mame_n/sets/72157614213400443/)
+      * [原さん](http://www.flickr.com/photos/35956825@N03/sets/72157614732671082/)
+      * [佐々木さん](http://www.flickr.com/photos/you_ssk/sets/72157614258124615/)
+      * [高井さん](http://www.flickr.com/photos/recompile_net/sets/72157614271688180/)
 ---
 {% include base.html %}
 
 
 書いた人: 渋川よしき
-
-## {% post_title articles/0026/2009-06-30-0026-TochigiRubyKaigi01Report %}
 
 ## はじめに
 ![3324123913_6fe266f7bb.jpg]({{base}}{{site.baseurl}}/images/0026-TochigiRubyKaigi01Report/3324123913_6fe266f7bb.jpg)
@@ -208,19 +218,4 @@ taken by [recompile_net](http://www.flickr.com/photos/recompile_net/)
 ![3298856090_4341c1566d.jpg]({{base}}{{site.baseurl}}/images/0026-TochigiRubyKaigi01Report/3298856090_4341c1566d.jpg)
 
 taken by [shibukawa](http://www.flickr.com/photos/shibukawa/)
-
-## 著者について
-
-### 渋川よしき
-
-餃子とジャズと焼きそばで有名 (とちぎテレビ談) なウツノミヤ在住のプログラマです。仕事の中心は Python で、趣味で触る時間が長いのも Django と jQuery ですが、Ruby 界はアクティブな人が多いので、そこに参加するために Ruby を嗜んでいます。好きなメソッドは method_missing で、使っている処理系は JRuby on Windows Vista 。Ruby 歴は YARPC あたりから細々と。
-
-写真協力
-
-* [中内さん](http://www.flickr.com/photos/mame_n/sets/72157614213400443/)
-* [原さん](http://www.flickr.com/photos/35956825@N03/sets/72157614732671082/)
-* [佐々木さん](http://www.flickr.com/photos/you_ssk/sets/72157614258124615/)
-* [高井さん](http://www.flickr.com/photos/recompile_net/sets/72157614271688180/)
-
-
 
