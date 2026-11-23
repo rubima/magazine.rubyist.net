@@ -24,9 +24,6 @@ authors:
       <span id="小芝美由紀-chobishiba"></span>
 
       株式会社万葉所属。初レポート業楽しかったです。素敵な機会ありがとうございました。
-  - name: 五十嵐邦明
-    github: igaiga
-    role: 撮影
 ---
 {% include base.html %}
 

@@ -10,9 +10,6 @@ authors:
     profile: |
       Tokyu.rb 主催者の １ 人。しゃぶしゃぶ・すきやき手配担当。
       TokyuRuby 会議 01 〜 03 実行委員長。普段は Rails でサービスを作る仕事をしている。
-  - name: koichiroo
-    x: koichiroo
-    role: 撮影
 ---
 {% include base.html %}
 

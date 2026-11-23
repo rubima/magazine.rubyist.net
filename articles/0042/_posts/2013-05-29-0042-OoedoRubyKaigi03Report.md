@@ -23,15 +23,6 @@ authors:
       <span id="joker1007-asakusarb"></span>
 
       昨年末に引っ越して浅草在住になり、Asakusa.rb に参加するようになりました。浅草は食事処が沢山あって気に入ってます。今回、大江戸 Ruby 会議にスタッフとして参加できた事を嬉しく思っています。
-  - name: koichiroo
-    x: koichiroo
-    role: 撮影
-  - name: kakutani
-    github: kakutani
-    role: 撮影
-  - name: hsbt
-    github: hsbt
-    role: 撮影
 ---
 {% include base.html %}
 

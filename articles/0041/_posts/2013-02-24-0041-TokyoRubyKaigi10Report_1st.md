@@ -42,12 +42,6 @@ authors:
       <span id="牧野裕之-kuromatu"></span>
 
       一応の #tkrk10 実行委員。株式会社 VOYAGE GROUP 所属。仕事で Ruby を失ってはじめて気付く大切さを日々実感中。
-  - name: 五十嵐邦明
-    github: igaiga
-    role: 撮影
-  - name: sora_h
-    x: sora_h
-    role: 撮影
 ---
 {% include base.html %}
 

@@ -15,12 +15,6 @@ authors:
   - name: 深谷淳
     github: fukajun
     x: fukajun
-  - name: koichiroo
-    x: koichiroo
-    role: 撮影
-  - name: iR3
-    github: ir3
-    role: 撮影
 ---
 {% include base.html %}
 
