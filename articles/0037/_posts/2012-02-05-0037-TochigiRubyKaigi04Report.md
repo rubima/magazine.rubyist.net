@@ -6,7 +6,6 @@ created_on: 2012-02-05
 tags: 0037 TochigiRubyKaigi04Report regionalRubyKaigi
 authors:
   - name: 佐々木 揚
-    x: you_ssk
 ---
 {% include base.html %}
 

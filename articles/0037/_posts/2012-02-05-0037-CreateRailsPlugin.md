@@ -8,6 +8,8 @@ authors:
   - name: 山本 和久
     github: kazuhisa
     profile: |
+      <span id="35-歳にして最近バイクの免許を取りたいと思ってる"></span>
+
       岡山 Ruby / Ruby on Rails 勉強会のスタッフの一人。仕事は Ruby on Rails を使用した Web サービスの作成。
 
       35 歳にして最近バイクの免許を取りたいと思ってる。

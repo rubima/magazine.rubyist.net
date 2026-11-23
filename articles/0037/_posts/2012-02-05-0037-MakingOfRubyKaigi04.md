@@ -5,9 +5,9 @@ short_title: Making of RubyKaigi - Making of KaigiFreaks レポート班
 created_on: 2012-02-05
 tags: 0037 MakingOfRubyKaigi04
 authors:
+  - name: O-Show
   - name: takkanm
     github: takkanm
-  - name: O-Show
 ---
 {% include base.html %}
 

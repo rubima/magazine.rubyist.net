@@ -8,13 +8,19 @@ authors:
   - name: 菅井祐太朗
     github: hokkai7go
     profile: |
+      <span id="菅井祐太朗-hokkai7go"></span>
+
       株式会社万葉所属。今回を持って二回に分けてお送りした東京 Ruby 会議 10 のレポートも終わりです。気がつけばもう RubyKaigi の季節ですね。今回もガッツリ楽しみます。
   - name: 津田均
     profile: |
+      <span id="津田均-tendon0"></span>
+
       株式会社ブレインパッド所属。レポート班はもとより、Ruby コミュニティへの参加も初めてで緊張しましたが、メンバーのお陰で楽しく取り組めました！
   - name: 小芝美由紀
     github: ksbmyk
     profile: |
+      <span id="小芝美由紀-chobishiba"></span>
+
       株式会社万葉所属。初レポート業楽しかったです。素敵な機会ありがとうございました。
 ---
 {% include base.html %}

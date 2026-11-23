@@ -7,6 +7,8 @@ tags: 0035 AloneFramework
 authors:
   - name: 東裕人
     profile: |
+      東裕人（ひがしひろひと）
+
       有限会社アイナス所属。組込エンジニア。島根県の片田舎で、犬と暮らしながら ARM チップ上で Ruby と Qt (QtRuby) を動かしたりしている。最近のお気に入り CPU は TI の MSP430 。
 ---
 {% include base.html %}

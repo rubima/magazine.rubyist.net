@@ -7,14 +7,10 @@ tags: 0038 KansaiRubyKaigi04Report regionalRubyKaigi
 authors:
   - name: muryoimpl
     github: muryoimpl
-    x: muryoimpl
   - name: shizuto_a
-    x: shizuto_a
   - name: spring_aki
-    x: spring_aki
   - name: 深谷淳
     github: fukajun
-    x: fukajun
 ---
 {% include base.html %}
 

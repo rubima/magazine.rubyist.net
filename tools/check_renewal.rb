@@ -252,5 +252,12 @@ Dir.mktmpdir('rubima-kaikan-check-') do |root|
   check.call(status.success? && missing.strip.empty?, '開巻: 生成済みの号を再検出している')
 end
 
+# 書いた人（authors: / guests:）に x: を書かない（表示に使わない。X のハンドルは tools/people_merges.yml に置く・2026-11-23 taea 判）
+x_in_frontmatter = Dir.glob(File.join(ROOT, 'articles', '**', '*.md')).select do |path|
+  text = File.read(path)
+  text.start_with?('---') && text.split(/^---\s*$/, 3)[1].to_s.match?(/^\s+x:\s/)
+end
+check.call(x_in_frontmatter.empty?, "書いた人: frontmatter に x: がある（people_merges.yml へ）: #{x_in_frontmatter.map { |p| p.delete_prefix("#{ROOT}/") }.join(', ')}")
+
 abort failures.join("\n") unless failures.empty?
 puts "OK: #{checks} checks（アンカー・目次のリンク・RSS・公開日・サムネイル・複数号の開巻）"
