@@ -8,15 +8,30 @@ authors:
   - name: 郡司啓
     github: gunjisatoshi
     profile: |
+      <span id="gunjisatoshi-asakusarb"></span>
+
       前回の大江戸 Ruby 会議 01 に引き続き、レポート班として参加しました。Asakusa.rb は怖くないので、大江戸 Ruby 会議 03 に参加して興味を持たれた方は、普段の meetup にも是非顔を出してみてください。
   - name: 菅井祐太朗
     github: hokkai7go
     profile: |
+      <span id="hokkai7go-asakusarb"></span>
+
       おうちからは会場まで徒歩 5 分で付きました。というのも前回の大江戸 Ruby 会議で清澄白河・門前仲町あたりの魅力について教えてもらったからなのでした。
   - name: joker1007
     github: joker1007
     profile: |
+      <span id="joker1007-asakusarb"></span>
+
       昨年末に引っ越して浅草在住になり、Asakusa.rb に参加するようになりました。浅草は食事処が沢山あって気に入ってます。今回、大江戸 Ruby 会議にスタッフとして参加できた事を嬉しく思っています。
+  - name: koichiroo
+    x: koichiroo
+    role: 撮影
+  - name: kakutani
+    github: kakutani
+    role: 撮影
+  - name: hsbt
+    github: hsbt
+    role: 撮影
 ---
 {% include base.html %}
 

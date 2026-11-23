@@ -8,6 +8,8 @@ authors:
   - name: yhara
     github: yhara
     profile: |
+      yhara (原 悠)
+
       ネットワーク応用通信研究所所属。滋賀県から松江に来て4年目になる。[BiwaScheme](http://www.biwascheme.org/)もよろしくね。
 ---
 {% include base.html %}

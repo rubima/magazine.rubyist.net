@@ -8,6 +8,8 @@ authors:
   - name: 郡司啓
     github: gunjisatoshi
     profile: |
+      <span id="郡司啓"></span>
+
       1975 年生まれ。Asakusa.rb 所属。本職は某メーカー勤務の営業マン。るびまはいつも楽しく読ませていただいていたのですが、いつのまにか記事を編集したり投稿させていただくようになりました。
 ---
 {% include base.html %}

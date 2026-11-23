@@ -8,7 +8,9 @@ authors:
   - name: 佐藤竜之介
     github: tricknotes
     profile: |
-      [Ruby札幌](http://ruby-sapporo.org/)所属、[Sapporo.js](http://sapporojs.org/)主催。
+      <span id="佐藤竜之介tricknotes"></span>
+
+      [Ruby札幌](http://ruby-sapporo.org/)所属、[Sapporo.js](https://github.com/sapporojs)主催。
       札幌在住の Ruby と JavaScript が好きなプログラマ。
       [GitHub](https://github.com/) をもっと楽しくつかうためのアプリケーションである [NotHub](http://nothub.org) を運営している。
 ---

@@ -8,6 +8,8 @@ authors:
   - name: 郡司啓
     github: gunjisatoshi
     profile: |
+      <span id="郡司啓-gunjisatoshi"></span>
+
       [Asakusa.rb](http://asakusa.rubyist.net/) の黒こしょうせんべい担当。Asakusa.rb は毎週火曜日 19:30 頃から東京下町のどこかで開催されていますので、お近くをお通りの方は是非お立ち寄りを。
 ---
 {% include base.html %}

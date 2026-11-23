@@ -10,7 +10,7 @@ authors:
     profile: |
       近藤うちお ([@udzura](http://twitter.com/udzura) / [udzura.jp](http://udzura.jp))
 
-      [富士山マガジンサービス](http://www.fujisan.co.jp)で Rails や Groovy などのプログラマをやりつつ、Padrino framework のドキュメント邦訳、rspec-padrino などの gem の開発をしています。US ローファイロックが好き。[ブログ](http://blog.udzura.jp)もやっています。
+      [富士山マガジンサービス](http://www.fujisan.co.jp)で Rails や Groovy などのプログラマをやりつつ、Padrino framework のドキュメント邦訳、rspec-padrino などの gem の開発をしています。US ローファイロックが好き。[ブログ](https://udzura.hatenablog.jp/)もやっています。
 ---
 {% include base.html %}
 

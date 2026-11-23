@@ -5,10 +5,10 @@ short_title: RegionalRubyKaigi レポート (34) 福岡 Ruby 会議 01
 created_on: 2013-05-29
 tags: 0042 FukuokaRubyKaigi01Report regionalRubyKaigi
 authors:
-  - name: 福岡 Ruby 会議 01 実行委員会
+  - name: morygonzalez
     github: morygonzalez
-    profile: |
-      __[@morygonzalez](https://twitter.com/morygonzalez) ＆ [@Spring_MT](https://twitter.com/Spring_MT)__
+  - name: Spring_MT
+    x: Spring_MT
 ---
 {% include base.html %}
 

@@ -7,6 +7,8 @@ tags: 0037 TochigiRubyKaigi04Report regionalRubyKaigi
 authors:
   - name: 佐々木 揚
     x: you_ssk
+  - name: 高井さん
+    role: 写真提供
 ---
 {% include base.html %}
 

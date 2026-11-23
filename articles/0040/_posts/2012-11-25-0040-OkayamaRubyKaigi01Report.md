@@ -5,7 +5,8 @@ short_title: RegionalRubyKaigi レポート (30) 岡山 Ruby 会議 01
 created_on: 2012-11-25
 tags: 0040 OkayamaRubyKaigi01Report regionalRubyKaigi
 authors:
-  - name: 岡山 Ruby 会議 01 実行委員会
+  - name: 山口真央
+    x: gutch_jp
 ---
 {% include base.html %}
 

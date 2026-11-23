@@ -9,6 +9,9 @@ authors:
     github: ginkouno
     profile: |
       河野　誠。Tokyu.rb 主催者の 1 人。しゃぶしゃぶ・すきやき手配担当。TokyuRuby 会議 01 〜 04 実行委員長。普段は Rails でサービスを作る仕事をしている。
+  - name: koichiroo
+    x: koichiroo
+    role: 撮影
 ---
 {% include base.html %}
 
