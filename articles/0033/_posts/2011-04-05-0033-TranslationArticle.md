@@ -8,6 +8,9 @@ authors:
   - name: 桑田誠
     github: kwatch
     role: 訳
+    profile: |
+      桑田誠。
+      『[新・のび太と鉄人兵団](http://movie.goo.ne.jp/contents/movies/MOVCSTD17913/)』はドラえもん映画として[ひさびさの傑作](http://blog.goo.ne.jp/hballoon/e/819a9fd171a3c4cfb4b35b929ab3368c)。[ネットでの評判も高い](http://coco.to/movie/7990)ので、見てない人はぜひ。
 ---
 {% include base.html %}
 
@@ -217,11 +220,6 @@ The Body must respond to each and must only yield String values. The Body itself
 Some parts of this specification are adopted from PEP333: Python Web Server Gateway Interface v1.0 ([www.python.org/dev/peps/pep-0333/](http://www.python.org/dev/peps/pep-0333/)). I'd like to thank everyone involved in that effort. 
 
 本仕様のいくつかの部分は、PEP333: Python Web Server Gateway Interface v1.0[^7] ([www.python.org/dev/peps/pep-0333/](http://www.python.org/dev/peps/pep-0333/)) から取り込まれた。その仕様策定に尽力された方全員に感謝の意を表する。
-
-## 訳者について
-
-桑田誠。
-『[新・のび太と鉄人兵団](http://movie.goo.ne.jp/contents/movies/MOVCSTD17913/)』はドラえもん映画として[ひさびさの傑作](http://blog.goo.ne.jp/hballoon/e/819a9fd171a3c4cfb4b35b929ab3368c)。[ネットでの評判も高い](http://coco.to/movie/7990)ので、見てない人はぜひ。
 
 ## バックナンバー
 

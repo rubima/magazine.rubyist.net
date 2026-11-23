@@ -248,5 +248,3 @@ __――Ruby はどこへ向かっているのでしょうか？　言語やコ�
 原文へのフィードバックは [Chad 宛のメール](mailto:michael@pragprog.com?subject=chad-fowler) か、PragPub の[フォーラム](http://forums.pragprog.com/forums/134)へお寄せください。訳文へのフィードバックは[るびま編集部](mailto:magazine@ruby-no-kai.org)までメールでお願いします。
 
 Chad の写真は、James Dunhcan Davidson が撮影したもので、彼の許可を得て掲載しています。''
-
-----
