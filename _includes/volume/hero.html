@@ -6,6 +6,7 @@
 1 枚の号は流さずに一枚を横いっぱいに。2 枚以上は右下のボタンで一時停止・再生できる。
 動きを減らす設定の人には止めて見せる（再生ボタンで動かせる）。JS が動くまでは静止・ボタンは隠す。
 その下に題字の段: 左に誌名・発行年月・大きな号数、縦の罫を挟んで右に誌の紹介（全号共通の一文）。
+紹介の下に、目次原稿にあるその号だけの添え書き（v.lead。0016 号の「いつの間にか二周年。」）があれば同じ字で続ける。
 写真の無い号（特集号・古い号に多い）は題字の段だけ。編集中の号（wip）は発行年月の場所に同じ字の組みで「編集中」（編集中のお知らせは紹介の下と本文の最後に。volume/wip_note.html）
 {%- endcomment -%}
 {%- assign v = include.v -%}
@@ -44,6 +45,7 @@
     </div>
     <div class="vol-hero-side">
       <p class="vol-hero-copy">『るびま』は、Ruby に関する技術記事はもちろんのこと、Rubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。</p>
+      {%- if v.lead %}<div class="vol-hero-copy vol-hero-lead">{{ v.lead }}</div>{% endif %}
       {%- if v.wip %}{% include volume/wip_note.html at="top" %}{% endif %}
     </div>
   </div>
