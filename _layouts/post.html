@@ -7,13 +7,14 @@
     {% if page.tags contains 'index' %}
     {%- comment -%} 号のページ（Issue #4）: 窓幅いっぱいの頭（題字と号の写真）の下に、目次原稿の本文を 1080px の紙面で流す。
         目次そのものは本文の中の {% raw %}{% include index_toc.md %}{% endraw %} が組む（本文に目次を書いている古い号はそのまま出る）。
-        目次原稿の頭の誌の紹介（「『るびま』は、…ウェブ雑誌です。」・70 号が同じ一文）は頭の題字の段に移したので、本文からは外す（md は無改造） {%- endcomment %}
+        目次原稿の頭の誌の紹介（「『るびま』は、…ウェブ雑誌です。」・70 号が同じ一文）は頭の題字の段に移したので、本文からは外す（md は無改造）。
+        その後ろの号だけの添え書き（page.volume.lead。0016 号の「いつの間にか二周年。」）も題字の段の紹介の下へ移して外す {%- endcomment %}
     {%- capture vol_copy %}<p>『るびま』は、Ruby に関する技術記事はもちろんのこと、Rubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。</p>{% endcapture %}
     <main class="volume">
       {% include volume/hero.html v=page.volume %}
       <div class="volume-main">
         <div class="post-body">
-          {{ content | volume_content | remove: vol_copy }}
+          {{ content | volume_content | remove: vol_copy | remove: page.volume.lead }}
         </div>
         {%- if page.wip %}{% include volume/wip_note.html at="bottom" %}{% endif %}
       </div>

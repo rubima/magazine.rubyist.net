@@ -40,6 +40,8 @@
 #
 # 号 index（post.data）に足すもの（号のページ・Issue #4）:
 #   volume     … その号の概要（下の volumes の 1 件と同じ形。WIP 号にも配る）。号のページの頭（_includes/volume/hero.html）が使う
+#                lead … 目次原稿の誌の紹介の一文と最初の見出しの間にある、その号だけの添え書き（HTML。0016 号の「いつの間にか二周年。」等）。
+#                       題字の段の紹介の下に出し、本文からは外す（post.html）。番号の付いた号だけ
 #   volume_toc … 号のページの目次（_includes/index_toc.md が使う）。目次原稿の順のまま、役どころで分けたもの:
 #                  forewords（巻頭言）/ features・middle・rest（記事。上ほど大きく組む）/ extras（常設記事・外部リンク）/
 #                  afterwords（編集後記。常設記事と同じ一行で出す）/ missing（id の合わない行）
@@ -313,6 +315,7 @@ module Rubima
                           elsif photo_post then "#{photo_post.data["title"]} より"
                           end,
         "slides" => slides_of(idx, photo_order),
+        "lead" => (lead_of(idx) if num),
         # 装丁（RULES 7）: 地色 = 号数 % 3、節目（創刊号 + 10号毎）は赤、判型 = 号数 % 4
         "bind" => if num.nil? then "wide"
                   elsif n == 1 || (n % 10).zero? then "red"
@@ -328,6 +331,18 @@ module Rubima
     # 静止 1 枚で出す場所（号の一覧など）は photo を使う。
     # url はその写真の記事（号のページの頭の写真はここへ飛ぶ・Issue #4）。hero_image は記事に紐づかないので url 無し
     SLIDE_MAX = 5
+    # 目次原稿の頭の誌の紹介（『るびま』は、…）の後ろ、最初の見出し・include の前にある段落。無ければ nil。
+    # 本文と同じ Markdown の変換を通すので、post.html は同じ HTML を本文から remove できる
+    VOL_COPY_RE = /\A『るびま』は、/
+    def lead_of(idx)
+      lines = idx.content.to_s.lines
+      start = lines.index { |l| l.strip.match?(VOL_COPY_RE) } or return nil
+      body = lines[(start + 1)..].take_while { |l| !l.match?(/\A\s*(?:#|\{%)/) }.join.strip
+      return nil if body.empty?
+
+      @site.find_converter_instance(Jekyll::Converters::Markdown).convert(body).strip
+    end
+
     def slides_of(idx, members)
       slides = []
       seen = {} # 同じ絵（中身が同じファイル）は一度だけ。別の記事の画像ディレクトリに同じ表紙が置かれていることがある（0049 号「Ruby のしくみ」）
