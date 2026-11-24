@@ -1227,7 +1227,7 @@
     border-top: 1px solid var(--color-border);
   }
 
-  /* 背表紙: 天地の箔押し線 + 丸背の陰。号数は縦書き・上寄り */
+  /* 背表紙: 天地の箔押し線。陰は付けず地色はベタ（Issue #25）。号数は縦書き・上寄り */
   .spine {
     position: relative;
     flex: 0 0 27px;
@@ -1245,10 +1245,9 @@
     --foil: rgba(160, 140, 90, 0.5);
     background-image:
       linear-gradient(var(--foil), var(--foil)),
-      linear-gradient(var(--foil), var(--foil)),
-      linear-gradient(to right, rgba(31,30,27,0.04), rgba(31,30,27,0) 25%, rgba(31,30,27,0) 70%, rgba(31,30,27,0.05));
-    background-size: calc(100% - 10px) 1px, calc(100% - 10px) 1px, 100% 100%;
-    background-position: 5px 4px, 5px calc(100% - 4px), 0 0;
+      linear-gradient(var(--foil), var(--foil));
+    background-size: calc(100% - 10px) 1px, calc(100% - 10px) 1px;
+    background-position: 5px 4px, 5px calc(100% - 4px);
     background-repeat: no-repeat;
   }
   .spine:hover,
@@ -2377,21 +2376,12 @@
   /* ---------- _includes/home/hero.html（トップ 1. 最新号） ---------- */
   .hero-band { padding-top: 64px; padding-bottom: 78px; background: var(--color-bg-soft); }
   .hero-grid { display: grid; grid-template-columns: 5fr 6fr; align-items: center; gap: 64px; }
-  .hero-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; font-size: 12px; }
-  .hero-badge {
-    padding: 4px 13px 5px;
-    border-radius: 4px;
-    background: var(--color-text);
-    font-size: 11px;
-    line-height: 1.95;
-    letter-spacing: 0.18em;
-    color: var(--color-bg);
-  }
-  /* 誌名と発行年月はバックナンバー一覧の見開きの題字（.bn-mast）と同じ組み */
-  .hero-mast { font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
-  .hero-date { letter-spacing: 0.08em; color: var(--color-text-sub); }
-  .hero-date::before { content: "—"; margin-right: 14px; color: var(--color-border); }
+  /* 題字は号のページの題字の段（.vol-mast）と同じ組み: 誌名を大きく字間を開けて一行 → 発行年月 → 大きな号数（Issue #115） */
+  .hero-eyebrow { display: flex; flex-direction: column; gap: 6px; margin-bottom: 0; }
+  .hero-mast { font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: 0.38em; text-transform: uppercase; }
+  .hero-date { font-size: 12.5px; letter-spacing: 0.08em; color: var(--color-text-sub); }
   .hero-title {
+    margin-top: -6px;   /* 大きな数字は行の上に空きを抱えているので、負の余白で発行年月に寄せる（.vol-title と同じ考え） */
     margin-bottom: 26px;
     font-family: var(--font-display);
     font-size: 46px;
@@ -2428,10 +2418,12 @@
   @media (max-width: 900px) {
     .hero-band { padding-top: 40px; padding-bottom: 56px; }
     .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .hero-title { font-size: 34px; }
+    .hero-mast { font-size: 17px; }
+    .hero-title { margin-top: 2px; font-size: 34px; }
     .hero-title .vol-num-digits { font-size: 88px; }
   }
   @media (max-width: 480px) {
+    .hero-mast { font-size: 14px; }
     .hero-title { font-size: 29px; }
     .hero-title .vol-num-digits { font-size: 72px; }
     .hero-title .vol-num-go { font-size: 20px; }
