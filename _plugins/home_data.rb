@@ -5,7 +5,9 @@
 #   published_on … 公開日 "YYYY-MM-DD"（_plugins/published_on.rb が決める。0067 号から git のマージ日、それより前は created_on）
 #   first_image  … 本文冒頭の画像（/images/ からの相対パス。実在確認済み。無ければ nil）
 #   volume_num   … 所属号 "0065"（articles/NNNN/ 配下の記事だけ）
-#   volume_url   … その号の目次の URL（記事の頭の「NNNN 号」のリンク先）
+#   volume_url   … その号の目次の URL（記事の頭の「NNNN 号」のリンク先・文末のおすすめの「NNNN 号の記事」）
+#   toc_child    … 号の目次（articles_in_volume）に載っていない記事（true）。本編からリンクされる子ページ
+#                  （連載の 2 ページ目・添削のソース等）。シリーズの一覧とおすすめに出さない。目次の無い号（WIP・未移行）は判定しない
 #   author_list  … post_author をカンマで割って authors.yml と突き合わせた配列（name / fullname / display / handle / profile_url / initial / icon / github / x / bio）
 #   credit_list / guest_list … 役割つきの人（聞き手・訳・編集）と登場する人。author_list と同じ形（Issue #80 / #101）
 #
@@ -25,7 +27,7 @@
 # site.data.home に足すもの:
 #   posts    … 全記事の新しい順。一覧・レコメンド・RSS の並びはここから取る
 #                （Liquid の sort は1キーで同日の順が崩れるので、公開日 → ファイル名の日付 → パスの3段で一度だけ数える）
-#   series_posts … シリーズ台帳の tag → そのシリーズの記事（posts と同じ順）
+#   series_posts … シリーズ台帳の tag → そのシリーズの記事（posts と同じ順。toc_child は除く）
 #   latest   … 最新号（wip でない一番新しい号 index）+ 号内記事 + 代表写真
 #   recent   … 最新記事（号 index・巻頭言・編集後記を除く新しい順）
 #   hotlinks / regional … タグで絞った新しい順
@@ -81,6 +83,7 @@ module Rubima
       # 記事の頭の「NNNN 号」が指す号の目次。URL は号で違う（0063 号までは NNNN-index.html、0064 号からは index.html）ので決め打ちしない
       index_url = indexes.to_h { |idx| [idx.relative_path[VOLUME_DIR_RE, 1], idx.url] }
       site.posts.docs.each { |p| p.data["volume_url"] = index_url[p.relative_path[VOLUME_DIR_RE, 1]] }
+      mark_toc_children(indexes, by_dir)
       # 号のページ（Issue #4）: 頭に出す概要と、役どころで分けた目次を号 index に配る
       @by_id = posts.to_h { |p| [p.id, p] }
       indexes.zip(volumes).each do |idx, vol|
@@ -112,7 +115,23 @@ module Rubima
 
     def series_posts(site, posts)
       Array(site.data["series"]).to_h do |series|
-        [series["tag"], posts.select { |p| tags_of(p).include?(series["tag"]) }]
+        [series["tag"], posts.select { |p| tags_of(p).include?(series["tag"]) && !p.data["toc_child"] }]
+      end
+    end
+
+    # 号の目次（articles_in_volume）に載っていない同じ号の記事に toc_child を付ける。
+    # 編集部が目次に載せたものが表の記事、載っていないものは本編からリンクされる子ページ（0015 CGI 入門の 1・2 ページ、
+    # 添削のソース等）。frontmatter に印は書かせない。目次の無い号（WIP 号・まだ流し込んでいない号）は判定しない
+    def mark_toc_children(indexes, by_dir)
+      indexes.each do |idx|
+        curated = Array(idx.data["articles_in_volume"]).filter_map { |x| x["id"] if x.is_a?(Hash) }
+        next if curated.empty?
+
+        Array(by_dir[idx.relative_path[VOLUME_DIR_RE, 1]]).each do |p|
+          next if tags_of(p).include?("index") || curated.include?(p.id)
+
+          p.data["toc_child"] = true
+        end
       end
     end
 
