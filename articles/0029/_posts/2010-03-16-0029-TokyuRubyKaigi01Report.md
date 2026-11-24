@@ -59,7 +59,7 @@ Tokyu.rb と肉は切っても切り離せない関係だったので、この�
 * 酒の勢いでなるべく多くの方に発表していただくために、抽選 LT をおこなう。
 * サブ会場を用意して、LT らしく現地で資料作成やメイン会場の様子をまったりと楽しむことが出来るようにする。
 
-: ![03sub.jpg]({{base}}{{site.baseurl}}/images/0029-TokyuRubyKaigi01Report/03sub.jpg)
+![03sub.jpg]({{base}}{{site.baseurl}}/images/0029-TokyuRubyKaigi01Report/03sub.jpg)
 
 LT 大会はともかく、花見大会の様相を呈するなど、RegionalRubyKaigi に新たな風を巻き起こしたのではないかと少し思っています。
 またずっとサブ会場にいらした方もいて、それはそれで別の楽しみ方だったのではと思っています。
