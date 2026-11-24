@@ -4,6 +4,18 @@ title: 標準添付ライブラリ紹介 【第 8 回】 uri, pathname
 short_title: 標準添付ライブラリ紹介 【第 8 回】 uri, pathname
 created_on: 2006-07-13
 tags: 0015 BundledLibraries
+authors:
+  - name: 西山
+    github: znz
+    profile: |
+      西山和広。
+      [Ruby hotlinks 五月雨版](http://www.rubyist.net/~kazu/samidare/)
+      や
+      [Ruby リファレンスマニュアル](http://www.ruby-lang.org/ja/man/)
+      のメンテナをやっています。
+      [Ruby リファレンスマニュアル](http://www.ruby-lang.org/ja/man/)
+      はいつでも[執筆者募集中](ruby-man:執筆者募集)です。
+      何かあれば、マニュアル執筆編集に関する議論をするためのメーリングリスト rubyist@freeml.com ([参加方法](http://www.freeml.com/ctrl/html/MLInfoForm/rubyist)) へどうぞ。
 ---
 {% include base.html %}
 
@@ -490,17 +502,6 @@ each の中で URI オブジェクトと Pathname オブジェクトが同じよ
 * [ruby-man:open-uri](ruby-man:open-uri)
 * [ruby-man:pathname](ruby-man:pathname)
 
-
-## 著者について
-
-西山和広。
-[Ruby hotlinks 五月雨版](http://www.rubyist.net/~kazu/samidare/)
-や
-[Ruby リファレンスマニュアル](http://www.ruby-lang.org/ja/man/)
-のメンテナをやっています。
-[Ruby リファレンスマニュアル](http://www.ruby-lang.org/ja/man/)
-はいつでも[執筆者募集中](ruby-man:執筆者募集)です。
-何かあれば、マニュアル執筆編集に関する議論をするためのメーリングリスト rubyist@freeml.com ([参加方法](http://www.freeml.com/ctrl/html/MLInfoForm/rubyist)) へどうぞ。
 
 ## 標準添付ライブラリ紹介 連載一覧
 

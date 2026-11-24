@@ -4,6 +4,9 @@ title: 0018-RubyEventCheck
 short_title: 0018-RubyEventCheck
 created_on: 2007-02-28
 tags: 0018 RubyEventCheck
+authors:
+  - name: うえだ
+    role: 編集
 ---
 {% include base.html %}
 

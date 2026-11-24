@@ -4,6 +4,9 @@ title: 書籍紹介『Rubyist Magazine 出張版　正しい Ruby コードの�
 short_title: 書籍紹介『Rubyist Magazine 出張版　正しい Ruby コードの書き方講座』
 created_on: 2007-09-29
 tags: 0021 Book
+authors:
+  - name: 青木峰郎
+    github: aamine
 ---
 {% include base.html %}
 

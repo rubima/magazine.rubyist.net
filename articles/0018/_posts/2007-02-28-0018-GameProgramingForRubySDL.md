@@ -4,6 +4,11 @@ title: Ruby/SDLで始めるゲームプログラミング【前編】
 short_title: Ruby/SDLで始めるゲームプログラミング【前編】
 created_on: 2007-02-28
 tags: 0018 GameProgramingForRubySDL
+authors:
+  - name: yhara
+    github: yhara
+    profile: |
+      [京大マイコンクラブ](http://www.kmc.gr.jp/)に所属する大学院生。好きなゲームのジャンルは音ゲーと落ちゲー。
 ---
 {% include base.html %}
 
@@ -1090,7 +1095,3 @@ screen = SDL.set_video_mode(SCREEN_W, SCREEN_H, 16, video_mode)
 [Ruby/SDL Users](http://mono.kmc.gr.jp/proj/rubysdl/)
 : Ruby/SDL の関連情報についてまとめたページです。まだ出来立てですが、[Ruby/SDL を利用した作品へのリンク集](http://mono.kmc.gr.jp/proj/rubysdl/?Works)などがあります。
 
-## 筆者について
-
-yhara
-: [京大マイコンクラブ](http://www.kmc.gr.jp/)に所属する大学院生。好きなゲームのジャンルは音ゲーと落ちゲー。

@@ -4,13 +4,17 @@ title: 書籍紹介『Ruby on Windows -- Rubyist Magazine 出張版』
 short_title: 書籍紹介『Ruby on Windows -- Rubyist Magazine 出張版』
 created_on: 2008-03-31
 tags: 0023 Book
+authors:
+  - name: cuzic
+    github: cuzic
+  - name: くげ
+    role: 編集
 ---
 {% include base.html %}
 
 
 編集：くげ
 
-## 書籍紹介 『Ruby on Windows -- Rubyist Magazine 出張版』
 {% isbn_image('4839926689', '') %}
 
 書名
