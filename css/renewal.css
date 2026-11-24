@@ -1227,7 +1227,7 @@
     border-top: 1px solid var(--color-border);
   }
 
-  /* 背表紙: 天地の箔押し線。陰は付けず地色はベタ（Issue #25）。号数は縦書き・上寄り */
+  /* 背表紙: 天地の箔押し線 + 丸背の陰。陰は前の半分の濃さ（Issue #25。ベタはさびしいので薄く残す）。号数は縦書き・上寄り */
   .spine {
     position: relative;
     flex: 0 0 27px;
@@ -1245,9 +1245,10 @@
     --foil: rgba(160, 140, 90, 0.5);
     background-image:
       linear-gradient(var(--foil), var(--foil)),
-      linear-gradient(var(--foil), var(--foil));
-    background-size: calc(100% - 10px) 1px, calc(100% - 10px) 1px;
-    background-position: 5px 4px, 5px calc(100% - 4px);
+      linear-gradient(var(--foil), var(--foil)),
+      linear-gradient(to right, rgba(31,30,27,0.02), rgba(31,30,27,0) 25%, rgba(31,30,27,0) 70%, rgba(31,30,27,0.025));
+    background-size: calc(100% - 10px) 1px, calc(100% - 10px) 1px, 100% 100%;
+    background-position: 5px 4px, 5px calc(100% - 4px), 0 0;
     background-repeat: no-repeat;
   }
   .spine:hover,
