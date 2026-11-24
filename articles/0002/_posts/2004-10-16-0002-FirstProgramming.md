@@ -25,7 +25,7 @@ __「今までプログラムには興味があったけど難しそうでなか
 プログラミングははじめてだけど HTML くらいなら知っているというような、ある程度コンピュータを使い慣れている方が対象です。
 
 ### プログラムは魔法！？
-: ![mage_s.png]({{base}}{{site.baseurl}}/images/0002-FirstProgramming/mage_s.png)
+![mage_s.png]({{base}}{{site.baseurl}}/images/0002-FirstProgramming/mage_s.png)
 
 プログラムはコンピュータを使う人にとって魔法です。その魔法は__○○○の血を引いた者にしか使うことのできない摩訶不思議な超能力__ではありません。決められたルールを覚えれば誰にでも唱えることのできる呪文です。
 
@@ -444,7 +444,7 @@ sleep(60) # 60秒間停止
 
 
 ### 演算
-: ![hebi_s.gif]({{base}}{{site.baseurl}}/images/0002-FirstProgramming/hebi_s.gif)
+![hebi_s.gif]({{base}}{{site.baseurl}}/images/0002-FirstProgramming/hebi_s.gif)
 
 プログラムの中では簡単に四則演算を行うことができます。次のプログラムを実行するとそれぞれの演算結果が表示されます。
 
@@ -548,7 +548,7 @@ puts num * 2
 {% endraw %}
 {% endhighlight %}
 
-: ![fat_s.png]({{base}}{{site.baseurl}}/images/0002-FirstProgramming/fat_s.png)
+![fat_s.png]({{base}}{{site.baseurl}}/images/0002-FirstProgramming/fat_s.png)
 
 プログラムを実行したら、数字を入力して Enter キーを押してください。例え
 ば 100 と入力すれば 200 という数字が表示されると思います。
@@ -832,7 +832,8 @@ end
 ```
 
 _※プログラムの各行の頭にある数字と縦棒は説明しやすくするための行番号なので、プログラムには書き込まないでくださいね。_
-: ![robo_s.png]({{base}}{{site.baseurl}}/images/0002-FirstProgramming/robo_s.png)
+
+![robo_s.png]({{base}}{{site.baseurl}}/images/0002-FirstProgramming/robo_s.png)
 
 3 行目で変数 r に 1 か 2 か 3 のどれかの数字が代入されます。6 行目と 8 行目ではじめてみる elsif というコードがあります。これは 4 行目の if に対応していて 4 行目の if の条件が成立しなかった場合に elsif までプログラムの処理がジャンプしてきます。 elsif の行までくると if 文と同じようにここで条件判定が行われます。つまりこの if から end までの処理はこういう意味です。 
 

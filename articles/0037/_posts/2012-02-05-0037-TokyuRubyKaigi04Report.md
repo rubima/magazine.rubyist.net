@@ -60,7 +60,7 @@ __前半戦 LT 一覧__
 * 卜部昌平 : 5 分間でだいたい分かる正規表現とは何か
 * do_aki : PHPer が Ruby を変えてみる (仮)
 
-: ![image00.jpg]({{base}}{{site.baseurl}}/images/0037-TokyuRubyKaigi04Report/image00.jpg)
+![image00.jpg]({{base}}{{site.baseurl}}/images/0037-TokyuRubyKaigi04Report/image00.jpg)
 
 前回同様、開場と同時にザ・プレミアムモルツがウェルカムドリンクとして配られました。
 開始時間の 10 分前位には席が参加者でほぼ満たされ、そしてその参加者の方々の大半は既にビールを伴った時間を過ごし始めておりました。
@@ -95,7 +95,7 @@ __後半選 LT 一覧__
 * takai : なぜベストを尽くさないのか ―― 私がクックパッドへ転職した理由
 * nay3 (大場寧子) : 全ての P... を生まれる前に消し去りたい。
 
-: ![image07.jpg]({{base}}{{site.baseurl}}/images/0037-TokyuRubyKaigi04Report/image07.jpg)
+![image07.jpg]({{base}}{{site.baseurl}}/images/0037-TokyuRubyKaigi04Report/image07.jpg)
 
 後半になってまいりますと、発表者の方もだいぶ酔いが回っており、発表も更にスムーズになりました。また発表者・参加者含めリラックス度が増し、心理的にも物理的にも互いの距離感が縮まっていったような感じを受けました。
 なかなかこの雰囲気は説明しにくいのですが、参加して下さった方々の tweet が Togetter に纏められておりますので、参考までに URL を記載させて頂きます。

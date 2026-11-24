@@ -63,7 +63,7 @@ __前半戦 LT 一覧__
 * kwappa: 仕事で Ruby を書いてみた (仮)
 * 2celeb (高木): Rubyist の為の構造化クッキング
 
-: ![image03.jpg]({{base}}{{site.baseurl}}/images/0036-TokyuRubyKaigi03Report/image03.jpg)
+![image03.jpg]({{base}}{{site.baseurl}}/images/0036-TokyuRubyKaigi03Report/image03.jpg)
 
 トップバッターのサントリー様 LT ですが、本来であれば「ザ・プレミアムモルツを楽しむ会」では 15 分プレゼンなどを行う事が普通であるところを、一緒に盛り上がろうということで、LT 枠にて参加して頂きました。更に会場スポンサーである EC ナビ様 （現 VOYAGE GROUP 様） LT が続き、いよいよ今回の募集に応募して下さった方々の LT が始まります。
 
@@ -94,7 +94,7 @@ __後半選 LT 一覧__
 * こしばとしあき: 東京 Ruby 会議の作り方
 * あんどうやすし (technohippy): マイ・フェア・カリスマ
 
-: ![image02.jpg]({{base}}{{site.baseurl}}/images/0036-TokyuRubyKaigi03Report/image02.jpg)
+![image02.jpg]({{base}}{{site.baseurl}}/images/0036-TokyuRubyKaigi03Report/image02.jpg)
 
 後半も予定よりも 30 分ほど早くプログラムが進行していたこともあり、前回・前々回の LT にて爆笑プレゼンで最多得票を得た「カリスマ」 technohippy 氏のプレゼンを残し、途中で「発表希望者は早いもの順で発表できる」という自由参加の AcceptLT を実施することになりました。
 

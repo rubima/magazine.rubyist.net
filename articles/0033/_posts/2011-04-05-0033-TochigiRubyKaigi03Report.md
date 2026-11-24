@@ -62,7 +62,7 @@ authors:
 
 * [発表資料](http://www.slideshare.net/tadd/decimal-7089783)
 
-: ![DSC_0064.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0064.jpg)
+![DSC_0064.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0064.jpg)
 
 ![DSC_0067.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0067.jpg)
 
@@ -79,7 +79,7 @@ Ruby のパラレルテストを実装しようとしたきっかけは、「Rub
 * [発表資料 1](http://www.slideshare.net/sorah/vim-7111377)
 * [発表資料 2](http://www.slideshare.net/sorah/ruby-testall-parallel-running)
 
-: ![DSC_0097.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0097.jpg)
+![DSC_0097.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0097.jpg)
 
 ![DSC_0101.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0101.jpg)
 
@@ -95,7 +95,7 @@ arton さんが後半で説明されていたのは「おもちゃ」である�
 
 * [発表資料](http://www.slideshare.net/artonx/decades-around-here)
 
-: ![DSC_0132.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0132.jpg)
+![DSC_0132.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0132.jpg)
 
 ### リファクタリングの感情 越水智之さん
 
@@ -131,7 +131,7 @@ toRuby でも独特な雰囲気を持ち続けている tko こと越水さん�
 
 * [発表資料](http://www.slideshare.net/track8/darkness-on-the-edge-of-gunma)
 
-: ![DSC_0219.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0219.jpg)
+![DSC_0219.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0219.jpg)
 
 ### リック・サンダースさん / "去年の社会人一年生の Ruby 研修"
 
@@ -141,7 +141,7 @@ toRuby でも独特な雰囲気を持ち続けている tko こと越水さん�
 
 * [発表資料](http://www.slideshare.net/toRuby/t-ruby)
 
-: ![DSC_0227.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0227.jpg)
+![DSC_0227.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0227.jpg)
 
 ### Glass_sagaさん / "Reudy on Ruby1.9"
 
@@ -157,7 +157,7 @@ toRuby でも独特な雰囲気を持ち続けている tko こと越水さん�
 
 * [発表資料](http://www.slideshare.net/toRuby/ruby19)
 
-: ![DSC_0250.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0250.jpg)
+![DSC_0250.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0250.jpg)
 
 ### 樽家昌也さん / "Ruby と構文解析と私"
 
@@ -165,7 +165,7 @@ toRuby でも独特な雰囲気を持ち続けている tko こと越水さん�
 
 * [発表資料](http://www.slideshare.net/tarui/tork03-lt)
 
-: ![DSC_0276.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0276.jpg)
+![DSC_0276.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0276.jpg)
 
 ### 五十嵐邦明 (igaiga) さん / "北陸.rb x 高専カンファレンス - 学生さんと一緒に Ruby イベントを つくっている"
 
@@ -175,7 +175,7 @@ toRuby でも独特な雰囲気を持ち続けている tko こと越水さん�
 
 * [発表資料](http://www.slideshare.net/igaiga/ruby-7075645)
 
-: ![DSC_0285.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0285.jpg)
+![DSC_0285.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0285.jpg)
 
 ## ふつうの勉強会
 ![DSC_0326.jpg]({{base}}{{site.baseurl}}/images/0033-TochigiRubyKaigi03Report/DSC_0326.jpg)
