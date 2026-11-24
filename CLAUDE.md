@@ -83,6 +83,7 @@ _includes/
   icon_chevron.html … 矢印はこれ一本（Material Icons の chevron をインライン SVG）
   share_links.html … 共有ボタン3つ（X / Facebook / はてブ）。フッタと記事サイドバーで共用
   article/       … 記事ページの部品: rail_author（書いた人）/ recommend（最新号・同じシリーズ・最新記事）
+                   / backnumber（連載一覧。書いた人の枠の後ろ・Issue #137）
 _data/
   series.yml     … シリーズ台帳（26本）。1件足すと /series/<tag>/ ページ・一覧・ナビに自動反映
   authors.yml    … 著者台帳。キーは記事 frontmatter の post_author と完全一致。
@@ -98,6 +99,9 @@ _plugins/
                        連名は人名見出しを台帳と照合して著者ごとに割り振る（a.note）。一人でも照合できなければ塊のまま。
                        台帳の bio より優先。長い節と Hotlinks（ゲスト紹介）は本文に残す。
                        article_content だけを加工し、post.content は RSS 用に全文を保持。元の見出し id は移設先に引き継ぐ
+  backnumber.rb      … 本文の末尾の「… 連載一覧」「バックナンバー」節（箇条書き一つ）をビルド時に切り出し、文末の書いた人の後ろへ移す（Issue #137）。
+                       md は無改造・post.content は RSS 用に全文のまま。連載名の繰り返しを畳み「【第 N 回】」を回の数字に分け、今の回を灯す。
+                       元の見出し id は移設先に引き継ぐ。形の違う節は本文に残す
   foreword_title.rb  … 巻頭言の記事ページで、本文の頭の見出し（題）を外す（記事の頭の題に出すので二度出さない）。md は無改造。
                        題（headline）は home_data.rb が md の頭の見出し（# / ## / ###）から拾う。記事の頭の題は headline だけ、
                        <title>・og:title・RSS は「NNNN 号 巻頭言：題」。題の無い 0026・0044・0056 号は「NNNN 号 巻頭言」のまま

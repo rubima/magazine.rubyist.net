@@ -1,0 +1,22 @@
+{%- comment -%} 連載の一覧（Issue #137）: 本文の末尾の「連載一覧」「バックナンバー」節を _plugins/backnumber.rb が切り出し、ここで書いた人の枠の後ろに組む。
+    記事を読み終えるまで割り込まないよう文末へ。連載名を頭に一度だけ出し、各回は「回の数字 | 題」の一行。今読んでいる回は灯してリンクを外す。
+    回が多い連載（Hotlinks は 39 回）は広い画面で二段に流す。見出しの id は元の本文のもの（#rubyist-hotlinks-連載一覧 等の古いリンクの行き先）
+    include.series = 記事の属するシリーズ（_data/series.yml の1件。あればシリーズのページへの道を添える） {%- endcomment -%}
+{%- assign bk = page.backnumber -%}
+<nav class="backnumber"{% if bk.id %} aria-labelledby="{{ bk.id | escape }}"{% endif %}>
+  <p class="backnumber-kicker">連載一覧<span class="backnumber-count">全 {{ bk.items.size }} 回</span></p>
+  <h2 class="backnumber-title"{% if bk.id %} id="{{ bk.id | escape }}"{% endif %}>{{ bk.title | escape }}</h2>
+  <ol class="backnumber-list{% if bk.items.size >= 8 %} is-long{% endif %}" role="list">
+    {%- for i in bk.items %}
+    {%- capture row %}<span class="backnumber-num">{% if i.num %}{{ i.num }}{% endif %}</span><span class="backnumber-label">{{ i.label | escape }}</span>{% endcapture %}
+    {%- if i.current %}
+    <li class="is-current" aria-current="page">{{ row }}<span class="backnumber-here">この記事</span></li>
+    {%- else %}
+    <li><a href="{{ i.href | escape }}">{{ row }}</a></li>
+    {%- endif %}
+    {%- endfor %}
+  </ol>
+  {%- if include.series %}
+  <p class="backnumber-more"><a class="section-more" href="{{ base }}{{ site.baseurl }}/series/{{ include.series.tag }}/">{{ include.series.title }} のページへ{% include icon_chevron.html %}</a></p>
+  {%- endif %}
+</nav>
