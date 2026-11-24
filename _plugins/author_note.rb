@@ -21,7 +21,7 @@ module Rubima
     TITLE_RE = /\A(?:#{PLAIN_TITLES.join("|")})(?:\z|[\s　（(:：]|というか)/
     HEADING_RE = %r{<h([1-6])\b[^>]*>(.*?)</h\1>}m
     # 節はここで終わる（見出し以外の境界）。kramdown の脚注は本文の末尾に付き、古い連載は文末にページ送りがある
-    STOP_RE = %r{<div class="footnotes"|<hr\s*/?>|<p>(?:(?!</p>).)*(?:前|次)ページへ}m
+    STOP_RE = %r{<div class="footnotes"|<hr\s*/?>|<p>(?:(?!</p>).)*(?:前|次)の?ページへ}m
     SKIP_TAGS = %w[index Hotlinks].freeze
     MAX_CHARS = 1200
 
