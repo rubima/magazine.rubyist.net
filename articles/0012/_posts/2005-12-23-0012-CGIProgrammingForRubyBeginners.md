@@ -4,6 +4,8 @@ title: Ruby ビギナーのための CGI 入門 【第 2 回】 フォームを�
 short_title: Ruby ビギナーのための CGI 入門 【第 2 回】 フォームを利用した CGI プログラム
 created_on: 2005-12-23
 tags: 0012 CGIProgrammingForRubyBeginners
+authors:
+  - name: speakillof
 ---
 {% include base.html %}
 

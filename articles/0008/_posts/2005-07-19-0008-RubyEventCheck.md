@@ -4,6 +4,9 @@ title: 0008-RubyEventCheck
 short_title: 0008-RubyEventCheck
 created_on: 2005-07-19
 tags: 0008 RubyEventCheck
+authors:
+  - name: るびま編集部
+    github: rubima
 ---
 {% include base.html %}
 

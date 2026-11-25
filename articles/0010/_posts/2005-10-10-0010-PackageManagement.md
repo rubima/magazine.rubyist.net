@@ -4,6 +4,14 @@ title: シリーズ パッケージマネジメント 【第 2 回】 RubyGems (
 short_title: シリーズ パッケージマネジメント 【第 2 回】 RubyGems (2)
 created_on: 2005-10-10
 tags: 0010 PackageManagement
+authors:
+  - name: Chad Fowler
+    github: chad
+  - name: babie
+    role: 訳・編集
+  - name: すぎむし
+    github: SugHimsi
+    role: 訳・編集
 ---
 {% include base.html %}
 

@@ -4,6 +4,18 @@ title: シリーズ パッケージマネジメント 【第 1 回】 RubyGems (
 short_title: シリーズ パッケージマネジメント 【第 1 回】 RubyGems (1)
 created_on: 2005-05-09
 tags: 0006 PackageManagement
+authors:
+  - name: Chad Fowler
+    github: chad
+    profile: |
+      Chad Fowler はある巨大な多国籍企業のソフトウェア開発者 兼 マネージャーです。
+      最近はインドに住んで働いており、オフショア・ソフトウェア開発センターを設置し率いています。
+      また、Ruby Central の共同設立者でもあります。
+      Ruby Central は非営利企業で、
+      毎年行われる インターナショナル Ruby カンファレンス を主催し、
+      Ruby コミュニティを支援しています。
+  - name: babie
+    role: 訳・編集
 ---
 {% include base.html %}
 
@@ -220,15 +232,6 @@ $ gem install redcloth --version ">= 3.0.0"
 RubyGems のダウンロード数は 4 万件、
 ライブラリとアプリケーションのリモート・インストール数は 30 万件を超えるまでになっています。
 初期リリースから 1.0 までの進化の過程を追ってみようと思います。
-
-## 著者について
-
-Chad Fowler はある巨大な多国籍企業のソフトウェア開発者 兼 マネージャーです。
-最近はインドに住んで働いており、オフショア・ソフトウェア開発センターを設置し率いています。
-また、Ruby Central の共同設立者でもあります。
-Ruby Central は非営利企業で、 
-毎年行われる インターナショナル Ruby カンファレンス を主催し、
-Ruby コミュニティを支援しています。
 
 ## 次回予告
 

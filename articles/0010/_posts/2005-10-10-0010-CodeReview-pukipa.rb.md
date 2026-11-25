@@ -4,6 +4,9 @@ title: あなたの Ruby コードを添削します 【第 1 回】 pukipa.rb -
 short_title: あなたの Ruby コードを添削します 【第 1 回】 pukipa.rb - ソースコード：pukipa.rb
 created_on: 2005-10-10
 tags: 0010 CodeReview
+authors:
+  - name: 青木峰郎
+    github: aamine
 ---
 {% include base.html %}
 

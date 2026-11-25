@@ -4,6 +4,8 @@ title: 世界の Rubyist
 short_title: 世界の Rubyist
 created_on: 2006-02-20
 tags: 0013 WorldRubyistReport
+authors:
+  - name: あらいしゅんいち
 ---
 {% include base.html %}
 
@@ -173,7 +175,8 @@ Cc: arai.shunichi@fuji.waseda.jp
 
 地図など
 : 
-:  ![officemap.jpg](http://www.moodindigo.org/blog/archives/images/officemap.jpg)
+
+![officemap.jpg](http://www.moodindigo.org/blog/archives/images/officemap.jpg)
 :  [http://www.mapion.co.jp/c/f?uc=1&amp;grp=all&amp;nl=33/34/58.984&amp;el=130/24/07.261&amp;scl=10000&amp;bid=Mlink](http://www.mapion.co.jp/c/f?uc=1&grp=all&nl=33/34/58.984&el=130/24/07.261&scl=10000&bid=Mlink)
 
 ## おわりに

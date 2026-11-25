@@ -4,6 +4,13 @@ title: 解説 Ruby Refactoring Browser - Emacs でリファクタリング
 short_title: 解説 Ruby Refactoring Browser - Emacs でリファクタリング
 created_on: 2005-10-10
 tags: 0010 RubyRefactoringBrowser
+authors:
+  - name: 大林一平
+    profile: |
+      私（大林）は京都で大学院生をしています。専門は数学です。
+      また KMC（[京大マイコンクラブ](http://www.kmc.gr.jp)）部員でもあります。
+      Ruby Refactoring Browser の主要開発者です。 Ruby Refactoring Browser は
+      最初 KMC 内部のプロジェクトとして開発を開始しました。
 ---
 {% include base.html %}
 
@@ -444,13 +451,6 @@ Ruby Refactoring Browser で Ruby プログラミングがさらに楽しくな�
 さて、次回は Ruby Refactoring Browser の機能を様々な IDE やエディタから利用できる
 ようにする方法を解説する予定です。「エディタのプラグインを書く人」というかなり
 狭い範囲をターゲットにした解説をします。
-
-## 著者について
-
-私（大林）は京都で大学院生をしています。専門は数学です。
-また KMC（[京大マイコンクラブ](http://www.kmc.gr.jp)）部員でもあります。
-Ruby Refactoring Browser の主要開発者です。 Ruby Refactoring Browser は
-最初 KMC 内部のプロジェクトとして開発を開始しました。
 
 ## 解説 Ruby Refactoring Browser 連載一覧
 

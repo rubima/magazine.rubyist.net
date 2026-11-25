@@ -4,6 +4,21 @@ title: 標準添付ライブラリ紹介 【第 6 回】 委譲
 short_title: 標準添付ライブラリ紹介 【第 6 回】 委譲
 created_on: 2005-12-23
 tags: 0012 BundledLibraries
+authors:
+  - name: 西山
+    github: znz
+    profile: |
+      西山和広。
+      [Ruby hotlinks 五月雨版](http://www.rubyist.net/~kazu/samidare/)
+      や
+      [Ruby リファレンスマニュアル](http://www.ruby-lang.org/ja/man/)
+      のメンテナをやっています。
+      [Ruby リファレンスマニュアル](http://www.ruby-lang.org/ja/man/)
+      はいつでも[執筆者募集中](ruby-man:執筆者募集)です。
+      何かあれば、マニュアル執筆編集に関する議論をするためのメーリングリスト rubyist@freeml.com（[参加方法](http://www.freeml.com/ctrl/html/MLInfoForm/rubyist)）へどうぞ。
+  - name: ささだ
+    github: ko1
+    role: 編集
 ---
 {% include base.html %}
 
@@ -502,17 +517,6 @@ Ruby で委譲を利用する、もっと色々な使用例を見たいと思っ
 * [ruby-man:delegate.rb](ruby-man:delegate.rb)
 * [RAA の gonzui](http://raa.ruby-lang.org/gonzui/)
 
-
-## 著者について
-
-西山和広。
-[Ruby hotlinks 五月雨版](http://www.rubyist.net/~kazu/samidare/)
-や
-[Ruby リファレンスマニュアル](http://www.ruby-lang.org/ja/man/)
-のメンテナをやっています。
-[Ruby リファレンスマニュアル](http://www.ruby-lang.org/ja/man/)
-はいつでも[執筆者募集中](ruby-man:執筆者募集)です。
-何かあれば、マニュアル執筆編集に関する議論をするためのメーリングリスト rubyist@freeml.com（[参加方法](http://www.freeml.com/ctrl/html/MLInfoForm/rubyist)）へどうぞ。
 
 ## 標準添付ライブラリ紹介 連載一覧
 

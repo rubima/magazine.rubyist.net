@@ -4,6 +4,9 @@ title: 0012-RubyEventCheck
 short_title: 0012-RubyEventCheck
 created_on: 2005-12-23
 tags: 0012 RubyEventCheck
+authors:
+  - name: るびま編集部
+    github: rubima
 ---
 {% include base.html %}
 

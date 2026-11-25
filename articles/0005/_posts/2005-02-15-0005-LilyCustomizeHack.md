@@ -4,6 +4,14 @@ title: lily でブログカスタマイズ 【最終回】
 short_title: lily でブログカスタマイズ 【最終回】
 created_on: 2005-02-15
 tags: 0005 LilyCustomizeHack
+authors:
+  - name: ふしはらかん
+    profile: |
+      ![food.jpg]({{base}}{{site.baseurl}}/images/0005-LilyCustomizeHack/food.jpg)
+      なまえ：ふしはらかん。
+      [http://www.mikihoshi.com/d/](http://www.mikihoshi.com/d/) にて日記を書いてます。
+
+      年明けから思いがけず多忙な日々が続き、プリキュア最終回のショックも重なって丸々半日ほど体内時計がずれたのですが、後番組のプリキュア Max Heart を見てすっかり元気になり、現金な体だと我がことながら苦笑しています。
 ---
 {% include base.html %}
 
@@ -383,13 +391,6 @@ lily でブログのデザインをカスタマイズするため、flavour と�
 
 今回はブログとしての使用法に注力して記述してきましたが、本来 lily は軽量の CMS を想定して開発しています。現在開発中の lily2 では、blosxom 互換の仕様のうち、良いところだけを引き継ぎ、パワーユーザから初心者の方まで色々な使い方の出来る多目的なツールに生まれ変わろうとしている最中です。拙作 [wema](http://www.mikihoshi.com/wema2/test/) ともども、どこかで皆さんのお役に立てれば幸いです。
 
-## 著者について
-
-![food.jpg]({{base}}{{site.baseurl}}/images/0005-LilyCustomizeHack/food.jpg)
-なまえ：ふしはらかん。
-[http://www.mikihoshi.com/d/](http://www.mikihoshi.com/d/) にて日記を書いてます。
-
-年明けから思いがけず多忙な日々が続き、プリキュア最終回のショックも重なって丸々半日ほど体内時計がずれたのですが、後番組のプリキュア Max Heart を見てすっかり元気になり、現金な体だと我がことながら苦笑しています。
 ----
 
 [^1]: lily.cfgにパスワードを書くことになるので、見られると困る方、隠したかの分からない方はdelicious.rbに直接書くことをお奨めします

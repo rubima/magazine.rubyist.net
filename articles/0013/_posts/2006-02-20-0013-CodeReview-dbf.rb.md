@@ -4,6 +4,9 @@ title: 0013-CodeReview-dbf.rb
 short_title: 0013-CodeReview-dbf.rb
 created_on: 2006-02-20
 tags: 0013 CodeReview
+authors:
+  - name: 青木峰郎
+    github: aamine
 ---
 {% include base.html %}
 

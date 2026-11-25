@@ -4,6 +4,13 @@ title: 解説 Ruby Refactoring Browser - Ruby Refactoring Browser の組み込�
 short_title: 解説 Ruby Refactoring Browser - Ruby Refactoring Browser の組み込み
 created_on: 2005-11-16
 tags: 0011 RubyRefactoringBrowser
+authors:
+  - name: 大林一平
+    profile: |
+      私 (大林) は京都で大学院生をしています。専門は数学です。
+      また KMC (京大マイコンクラブ) 部員でもあります。
+      Ruby Refactoring Browser の主要開発者です。
+      Ruby Refactoring Browser は最初 KMC 内部のプロジェクトとして開発を開始しました。
 ---
 {% include base.html %}
 
@@ -799,13 +806,6 @@ lib/rrb/cui_interface.rb、lib/rrb/emacs_interface.rb は Ruby 側の例とし�
 
 様々な環境で Ruby Refactoring Browser が使えるようになることを
 願っています。
-
-## 著者について
-
-私 (大林) は京都で大学院生をしています。専門は数学です。
-また KMC (京大マイコンクラブ) 部員でもあります。
-Ruby Refactoring Browser の主要開発者です。
-Ruby Refactoring Browser は最初 KMC 内部のプロジェクトとして開発を開始しました。
 
 ## 解説 Ruby Refactoring Browser 連載一覧
 
