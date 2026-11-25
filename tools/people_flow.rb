@@ -458,8 +458,20 @@ if index_path
   unless data["articles_in_volume"]
     lines = body.lines
     toc = lines.index { |l| l.strip == "## 目次" }
+    # 0001〜0007 号は「## 目次」が無く、「## Rubyist Magazine NNNN 号」の見出しの下に目次が並ぶ（次号予告・おねがいも ### で並ぶ）。
+    # 見出しと誌の紹介の一文・添え書きは残し、最初の ### の前に include を置く（0005 号〜。五束目まで 0008 号以降は「## 目次」）
+    old_style = false
+    unless toc
+      toc = lines.index { |l| l.match?(/\A## Rubyist Magazine\s+\S+/) }
+      old_style = !toc.nil?
+    end
     if toc
-      finish = ((toc + 1)...lines.size).find { |j| lines[j].match?(/\A## /) } || lines.size
+      finish = if old_style
+                 ((toc + 1)...lines.size).find { |j| lines[j].match?(/\A\#{2,3}\s+(?:次号予告|おねがい)/) || lines[j].match?(/\A## /) } || lines.size
+               else
+                 ((toc + 1)...lines.size).find { |j| lines[j].match?(/\A## /) } || lines.size
+               end
+      first_entry = old_style ? ((toc + 1)...finish).find { |j| lines[j].match?(/\A\#{3,4}\s/) } || finish : nil
       entries = []
       cur = nil
       lines[(toc + 1)...finish].each do |l|
@@ -493,7 +505,7 @@ if index_path
       aiv = "articles_in_volume:\n" + entries.map do |e|
         e.slice("id", "url", "title", "authors", "comment").each_with_index.map { |(k, v), i| "#{i.zero? ? '- ' : '  '}#{k}: #{yaml_scalar(v)}\n" }.join
       end.join
-      new_body = lines[0..toc].join + "\n{% include index_toc.md %}\n\n" + lines[finish..].join
+      new_body = (old_style ? lines[0...first_entry].join.rstrip + "\n" : lines[0..toc].join) + "\n{% include index_toc.md %}\n\n" + lines[finish..].join
       report << "#{index_path.sub("#{ROOT}/", '')}: 目次 #{entries.size} 本を articles_in_volume へ"
       File.write(index_path, "---\n#{fm}#{aiv}---\n#{new_body}") unless DRY
     end
