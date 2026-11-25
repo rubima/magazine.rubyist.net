@@ -10,6 +10,7 @@
 // 6) トップのヒーローのスライドショー（Issue #29-1）: 冒頭写真を 6 秒ごとに入れ替え。一時停止・ドット付き
 // 7) バックナンバー一覧の年の目次（Issue #37）: 読んでいる年を灯す
 // 8) 号の写真帯（Issue #4）: 一時停止・途中から再生。動きを減らす設定では静止から始める
+// 9) 本文の外部リンクを新しいタブで開く（Issue #133）
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.getElementById('post-body');
   var hero = document.getElementById('post-hero');
@@ -688,4 +689,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   setPlaying(!motion.matches);
   toggle.hidden = false;
+})();
+
+// ---------- 本文の外部リンクを新しいタブで（Issue #133） ----------
+// 本文（.post-body。記事・号の目次原稿・FAQ 等。記事の著者枠の紹介文 .article-body も）の中で、るびまの外へ出るリンクだけに
+// target="_blank" rel="noopener noreferrer" を付ける。サイト内（相対パス・同じホスト・本家の magazine.rubyist.net の絶対 URL）と
+// mailto: 等は従来どおり。md は無改造のまま。原稿に target が書いてあればそれを尊重する
+(function () {
+  var home = ['magazine.rubyist.net', location.host];
+  document.querySelectorAll('.post-body a[href], .article-body a[href]').forEach(function (a) {
+    if (a.hasAttribute('target')) return;
+    if (!/^https?:$/.test(a.protocol)) return;
+    if (home.indexOf(a.host) !== -1) return;
+    a.target = '_blank';
+    var rel = (a.getAttribute('rel') || '').split(/\s+/).filter(Boolean);
+    ['noopener', 'noreferrer'].forEach(function (r) { if (rel.indexOf(r) === -1) rel.push(r); });
+    a.setAttribute('rel', rel.join(' '));
+  });
 })();

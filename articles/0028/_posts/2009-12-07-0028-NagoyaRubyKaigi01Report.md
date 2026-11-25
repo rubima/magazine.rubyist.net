@@ -82,7 +82,7 @@ authors:
 * __A3__ (40 分) 製造業向け 3D データ変換ソリューションにおける Ruby 活用事例：内山 滋 &lt;[株式会社エリジオン](http://www.elysium.co.jp/)&gt;
   * 静岡の企業で 3D データの変換やチェックの一部に Ruby を活用しているという事例紹介。Ruby が好きだからではなく、他の言語とも比べた結果 Ruby がよかったから開発に導入したというビジネス利用ならではの話が新鮮でした。
 
-: ![61_large.jpg]({{base}}{{site.baseurl}}/images/0028-NagoyaRubyKaigi01Report/61_large.jpg)
+![61_large.jpg]({{base}}{{site.baseurl}}/images/0028-NagoyaRubyKaigi01Report/61_large.jpg)
 
 ### 昼食 (12:10 〜 13:00)
 

@@ -1227,7 +1227,7 @@
     border-top: 1px solid var(--color-border);
   }
 
-  /* 背表紙: 天地の箔押し線 + 丸背の陰。号数は縦書き・上寄り */
+  /* 背表紙: 天地の箔押し線 + 丸背の陰。陰は前の半分の濃さ（Issue #25。ベタはさびしいので薄く残す）。号数は縦書き・上寄り */
   .spine {
     position: relative;
     flex: 0 0 27px;
@@ -1246,7 +1246,7 @@
     background-image:
       linear-gradient(var(--foil), var(--foil)),
       linear-gradient(var(--foil), var(--foil)),
-      linear-gradient(to right, rgba(31,30,27,0.04), rgba(31,30,27,0) 25%, rgba(31,30,27,0) 70%, rgba(31,30,27,0.05));
+      linear-gradient(to right, rgba(31,30,27,0.02), rgba(31,30,27,0) 25%, rgba(31,30,27,0) 70%, rgba(31,30,27,0.025));
     background-size: calc(100% - 10px) 1px, calc(100% - 10px) 1px, 100% 100%;
     background-position: 5px 4px, 5px calc(100% - 4px), 0 0;
     background-repeat: no-repeat;
@@ -1832,6 +1832,47 @@
   .source-link a:hover { color: var(--color-accent); }
   .source-link svg { width: 16px; height: 16px; flex-shrink: 0; fill: currentColor; }
 
+  /* ---------- _includes/article/backnumber.html（連載一覧。書いた人の後ろ・Issue #137） ---------- */
+  /* 札「連載一覧 全 N 回」→ 明朝の連載名 → 「回の数字 | 題」の行を細い罫で積む。今の回は赤い点と「この記事」で灯す。
+     書いた人の箱（地色の板）と並ぶので、こちらは板を敷かず罫だけ（箱が二つ続くと重い） */
+  .backnumber { margin-top: 56px; }
+  .backnumber-kicker { display: flex; align-items: baseline; gap: 12px; font-size: 11px; letter-spacing: 0.2em; color: var(--color-accent); }
+  .backnumber-count { letter-spacing: 0.08em; color: var(--color-text-sub); }
+  .backnumber-title {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+    scroll-margin-top: 40px;
+  }
+  .backnumber-list { margin-top: 18px; border-top: 1px solid var(--color-border); list-style: none; }
+  /* 回が多い連載は広い画面で二段に流す（上から下へ読んで、右の段へ） */
+  .backnumber-list.is-long { column-count: 2; column-gap: 40px; }
+  .backnumber-list li { break-inside: avoid; border-bottom: 1px solid var(--color-border); }
+  .backnumber-list a, .backnumber-list .is-current {
+    display: grid;
+    grid-template-columns: 2.2em minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 10px;
+    padding: 9px 2px;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .backnumber-list a { color: var(--color-text); transition: color 0.2s ease; }
+  .backnumber-list a:hover { color: var(--color-accent); }
+  .backnumber-num { font-size: 12.5px; font-variant-numeric: tabular-nums; text-align: right; color: var(--color-text-sub); }
+  .backnumber-list .is-current { font-weight: 700; }
+  .backnumber-list .is-current .backnumber-num { color: var(--color-accent); }
+  .backnumber-here { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; color: var(--color-accent); white-space: nowrap; }
+  .backnumber-here::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .backnumber-more { margin-top: 18px; text-align: right; }
+  @media (max-width: 900px) {
+    .backnumber-list.is-long { column-count: 1; }
+  }
+
   /* ---------- _includes/article/rail_author.html ---------- */
   .rail-author-label { margin-bottom: 8px; font-size: 10.5px; letter-spacing: 0.1em; color: var(--color-text-sub); }
   .who + .rail-author-label, .who-bio + .rail-author-label, .rail-more + .rail-author-label { margin-top: 18px; }   /* 書いた人の後の「登場する人」 */
@@ -1899,8 +1940,11 @@
     .listing-lead { font-size: 14px; }
   }
 
-  /* ---------- backnumbers.md（左の柱に年の目次、右に年ごとの段。Issue #37） ---------- */
-  .bn-layout { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 32px; }
+  /* ---------- backnumbers.md（右の柱に年の目次、左に年ごとの段。Issue #37 / #112） ---------- */
+  /* 年の目次は HTML では先（狭幅では頭に一列で出す）、広い画面では右の柱へ回す（Issue #112: 号の見開きを読む目が先に左から入る） */
+  .bn-layout { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 48px; }
+  .bn-layout > .bn-years { grid-column: 2; grid-row: 1; }
+  .bn-layout > .backnumbers { grid-column: 1; grid-row: 1; }
   /* 年の目次 = 年表: 縦の一本線に年ごとの点（───●───●───）。画面の脇に貼り付き、
      読んでいる年（JS が li に .is-current）は点が Ruby 赤で塗られて一回り大きくなり、字が墨になる */
   .bn-years {
@@ -2005,6 +2049,7 @@
   /* 狭幅: 柱を立てる幅が無いので、年の目次は頭に一列（折り返す）で畳む。灯しはしない */
   @media (max-width: 900px) {
     .bn-layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .bn-layout > .bn-years, .bn-layout > .backnumbers { grid-column: auto; grid-row: auto; }
     .bn-years { position: static; max-height: none; overflow: visible; }
     /* 狭幅の年表は横に寝かせて折り返す。線は引かず、点と年の組を並べる */
     .bn-years ol { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; }
@@ -2377,22 +2422,17 @@
   /* ---------- _includes/home/hero.html（トップ 1. 最新号） ---------- */
   .hero-band { padding-top: 64px; padding-bottom: 78px; background: var(--color-bg-soft); }
   .hero-grid { display: grid; grid-template-columns: 5fr 6fr; align-items: center; gap: 64px; }
-  .hero-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; font-size: 12px; }
-  .hero-badge {
-    padding: 4px 13px 5px;
-    border-radius: 4px;
-    background: var(--color-text);
-    font-size: 11px;
-    line-height: 1.95;
-    letter-spacing: 0.18em;
-    color: var(--color-bg);
-  }
-  /* 誌名と発行年月はバックナンバー一覧の見開きの題字（.bn-mast）と同じ組み */
-  .hero-mast { font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
-  .hero-date { letter-spacing: 0.08em; color: var(--color-text-sub); }
-  .hero-date::before { content: "—"; margin-right: 14px; color: var(--color-border); }
+  /* 題字は号のページの題字の段（.vol-mast）と同じ字の組み: 誌名を字間を開けて → 発行年月 → 大きな号数（Issue #115）。
+     誌名は号のページより一回り小さく（号数も 136 → 104px と小さいので釣り合わせる）。
+     誌名と発行年月は一行に並べ、発行年月は右端（記事の一覧の右端）に揃え、間を細い罫でつなぐ。スマホは入りきらないので縦に積む */
+  .hero-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+  .hero-mast { font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: 0.38em; text-transform: uppercase; }
+  /* 罫と発行年月は真ん中揃えから 1px 下げると誌名と釣り合う（目で見て決めた・2026-11-24 taea 判） */
+  .hero-date { position: relative; top: 1px; display: flex; flex: 1; align-items: center; gap: 14px; font-size: 12.5px; letter-spacing: 0.08em; color: var(--color-text-sub); }
+  .hero-date::before { content: ""; flex: 1; border-top: 1px solid var(--color-border); }
   .hero-title {
-    margin-bottom: 26px;
+    margin-top: -6px;   /* 大きな数字は行の上に空きを抱えているので、負の余白で発行年月に寄せる（.vol-title と同じ考え） */
+    margin-bottom: 12px;
     font-family: var(--font-display);
     font-size: 46px;
     font-weight: 600;
@@ -2404,7 +2444,7 @@
   .hero-title .vol-num-digits { font-size: 104px; }
   .hero-title .vol-num-go { font-size: 24px; }
   .hero-title a:hover { color: var(--color-accent); }
-  .hero-list { margin-bottom: 38px; list-style: none; border-top: 1px solid var(--color-border); }
+  .hero-list { margin-bottom: 24px; list-style: none; border-top: 1px solid var(--color-border); }
   .hero-list > li { border-bottom: 1px solid var(--color-border); }
   .hero-list > li > a {
     display: flex;
@@ -2428,10 +2468,15 @@
   @media (max-width: 900px) {
     .hero-band { padding-top: 40px; padding-bottom: 56px; }
     .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .hero-title { font-size: 34px; }
+    .hero-mast { font-size: 14px; }
+    .hero-title { margin-top: 2px; font-size: 34px; }
     .hero-title .vol-num-digits { font-size: 88px; }
   }
   @media (max-width: 480px) {
+    .hero-eyebrow { flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 0; }
+    .hero-date { top: 0; flex: none; }
+    .hero-date::before { content: none; }
+    .hero-mast { font-size: 12.5px; }
     .hero-title { font-size: 29px; }
     .hero-title .vol-num-digits { font-size: 72px; }
     .hero-title .vol-num-go { font-size: 20px; }
