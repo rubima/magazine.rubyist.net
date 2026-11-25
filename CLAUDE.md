@@ -126,6 +126,9 @@ tools/
                      images/ogp/ をコミットする運用。--force で全焼き直し）
   kaikan.rb        … 開巻: 記事はあるが index の無い号に WIP index を生成
   check_renewal.rb … 実記事の一時ビルドでアンカー・RSS・公開日・サムネイル・複数号の開巻を検査（bundle exec ruby tools/check_renewal.rb）
+  rubimakun/       … るびまくんの下書きを組む台本（Issue #27）。形の正本は poses.js（ES3 で書く。Illustrator と node が同じものを読む）。
+                     preview.js で SVG の下見、build.sh で Illustrator に組んで .ai に保存（macOS + Illustrator。組む時に Illustrator が前に出る）。
+                     出力は proto/rubimakun/。taea が .ai を手で仕上げ始めたら台本は用済み（流し直すと上書きする）
   people_flow.rb   … 号の流し込み（Issue #114）: 記事の authors: / guests: と号の articles_in_volume を一度に書く。
                      先に people_census.rb → people_ids.rb（名寄せ。判定の正本は people_merges.yml）。全号が済んだら撤去（#101）
   audit_nagashikomi.rb … 流し込み後の品質監査（Issue #114）: origin/master の元著者節から URL / @handle / 画像 / 見出し括弧書きが
