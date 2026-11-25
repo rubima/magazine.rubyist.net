@@ -4,6 +4,11 @@ title: Ruby/SDL で始めるゲームプログラミング【後編】
 short_title: Ruby/SDL で始めるゲームプログラミング【後編】
 created_on: 2007-05-18
 tags: 0019 GameProgramingForRubySDL
+authors:
+  - name: yhara
+    github: yhara
+    profile: |
+      [京大マイコンクラブ](http://www.kmc.gr.jp/)に所属する大学院生。最近はまっているゲームは [blocksum](http://infotech.rim.zenno.info/products/blocksum/ja/)。
 ---
 {% include base.html %}
 
@@ -857,11 +862,6 @@ save_data.save
 
 [Ruby/SDL Users](http://mono.kmc.gr.jp/proj/rubysdl/)
 : Ruby/SDL の関連情報についてまとめたページです。[Ruby/SDL を利用した作品へのリンク集](http://mono.kmc.gr.jp/proj/rubysdl/?Works)や[逆引き Ruby/SDL](http://mono.kmc.gr.jp/proj/rubysdl/?GyakubikiRubySDL) などのコンテンツがあります。
-
-## 著者について
-
-yhara
-:  [京大マイコンクラブ](http://www.kmc.gr.jp/)に所属する大学院生。最近はまっているゲームは [blocksum](http://infotech.rim.zenno.info/products/blocksum/ja/)。
 
 ----
 

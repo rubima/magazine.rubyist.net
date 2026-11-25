@@ -4,6 +4,11 @@ title: RegionalRubyKaigi レポート (01) 東京 Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (01) 東京 Ruby 会議 01
 created_on: 2008-10-01
 tags: 0024 TokyoRubyKaigi01Report regionalRubyKaigi
+authors:
+  - name: tanabe sunao
+    github: sunaot
+    profile: |
+      [blog.hacklife.net](http://blog.hacklife.net)。Ruby 歴は約 4 年。好きなメソッドは、Expectations::Suite#expect 。
 ---
 {% include base.html %}
 
@@ -320,11 +325,4 @@ LT での発表に代表されるように、Ruby を楽しむ人と場が多い
 
 地元に近い（かもしれない）、チケット代がかからないなど参加にあたってのハードルが本体の Ruby 会議より低くなっていますので、
 次回以降の東京 Ruby 会議、そして各地の Ruby 会議の開催を知る機会があれば、ぜひ一度のぞいてみてください。
-
-## 著者について
-
-### tanabe sunao
-
-[blog.hacklife.net](http://blog.hacklife.net)。Ruby 歴は約 4 年。好きなメソッドは、Expectations::Suite#expect 。
-
 

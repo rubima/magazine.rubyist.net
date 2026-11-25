@@ -4,13 +4,16 @@ title: 書籍紹介『みんなの Python』
 short_title: 書籍紹介『みんなの Python』
 created_on: 2006-09-20
 tags: 0016 Book
+authors:
+  - name: ささだ
+    github: ko1
+    role: 編集
 ---
 {% include base.html %}
 
 
 編集：ささだ
 
-## 書籍紹介『みんなの Python』
 {% isbn_image('479733665X', '') %}
 
 書名

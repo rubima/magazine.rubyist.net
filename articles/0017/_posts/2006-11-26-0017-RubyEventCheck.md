@@ -4,6 +4,9 @@ title: 0017-RubyEventCheck
 short_title: 0017-RubyEventCheck
 created_on: 2006-11-26
 tags: 0017 RubyEventCheck
+authors:
+  - name: るびま編集部
+    github: rubima
 ---
 {% include base.html %}
 

@@ -98,7 +98,8 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
   site.data['series'].each do |series|
     url = "/series/#{series['tag']}/"
     tiles = document.call(url).css('.cards > a.card')   # シリーズページの記事はトップと同じカード（Issue #37）
-    posts = newest.select { |post| post.data['tags'].include?(series['tag']) }
+    # 号の目次に載っていない子ページ（toc_child。home_data.rb が付ける）はシリーズに出さない（PR #138）
+    posts = newest.select { |post| post.data['tags'].include?(series['tag']) && !post.data['toc_child'] }
     check.call(tiles.map { |tile| link_path.call(url, tile['href']) } == posts.map(&:url), "#{url}: 公開日順になっていない")
     tiles.zip(posts).each do |tile, post|
       check.call(tile.at_css('.card-date').text.split(' · ').first == post.data['published_on'], "#{url}: 公開日の誤表示（#{post.url}）")

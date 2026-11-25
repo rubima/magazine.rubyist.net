@@ -4,6 +4,12 @@ title: 0015-CodeReview-config
 short_title: 0015-CodeReview-config
 created_on: 2006-07-13
 tags: 0015 CodeReview
+authors:
+  - name: 青木峰郎
+    github: aamine
+  - name: ささだ
+    github: ko1
+    role: 編集
 ---
 {% include base.html %}
 

@@ -4,13 +4,16 @@ title: 書籍紹介『たのしい Ruby 第 2 版』
 short_title: 書籍紹介『たのしい Ruby 第 2 版』
 created_on: 2006-09-20
 tags: 0016 Book
+authors:
+  - name: ささだ
+    github: ko1
+    role: 編集
 ---
 {% include base.html %}
 
 
 編集：ささだ
 
-## 書籍紹介『たのしい Ruby 第 2 版』
 {% isbn_image('4797336617', '') %}
 
 書名
