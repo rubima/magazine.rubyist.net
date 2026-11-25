@@ -3,8 +3,22 @@ layout: post
 title: Kaigi on Rails 2024 開催レポート
 short_title: Kaigi on Rails 2024 開催レポート
 tags: "0065 KaigiOnRails2024Report KaigiOnRails"
-post_author: yuki-snow1823, nissyi-gh
 created_on: 2025-03-23
+authors:
+  - name: 堀越 優希
+    github: yuki-snow1823
+    profile: |
+      [ほりゆう](https://x.com/yuki82511988)
+
+      Kaigi on Rails オーガナイザーの 1 人。妻と Urawa.rb を主催しております。
+      去年は RubyKaigi がきっかけで英語の勉強にたくさん挑戦できました。
+      最近はもっぱら Cursor を触ってコーディングをしています。
+  - name: 大西 裕太
+    github: nissyi-gh
+    profile: |
+      [nissyi](https://x.com/yuta_onishi_97)
+
+      2023年よりKaigi on Rails オーガナイザーとして活動中。元電車の運転士。
 ---
 {% include base.html %}
 
@@ -123,14 +137,3 @@ Kaigi on Rails 2024 には、オフラインで約 700 人が参加しました�
 
 ![jptower.png]({{base}}{{site.baseurl}}/images/0065-KaigiOnRails2024Report/jptower.png)
 
-## 著者について
-
-### [ほりゆう](https://x.com/yuki82511988)
-
-Kaigi on Rails オーガナイザーの 1 人。妻と Urawa.rb を主催しております。
-去年は RubyKaigi がきっかけで英語の勉強にたくさん挑戦できました。
-最近はもっぱら Cursor を触ってコーディングをしています。
-
-### [nissyi](https://x.com/yuta_onishi_97)
-
-2023年よりKaigi on Rails オーガナイザーとして活動中。元電車の運転士。

@@ -4,6 +4,11 @@ title: RegionalRubyKaigi レポート (66) ぎんざ Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (66) ぎんざ Ruby 会議 01
 created_on: 2018-02-11
 tags: 0057 GinzaRubyKaigi01Report regionalRubyKaigi
+authors:
+  - name: suginoy
+    github: suginoy
+    profile: |
+      [@suginoy](https://github.com/suginoy) -- フリーランスで Web エンジニアを数年やっています。最近は Ruby on Rails を使ったサービスの開発に関わることが多いです。
 ---
 {% include base.html %}
 
@@ -145,10 +150,5 @@ Rails の ActiveRecord ライブラリに数多くのコミットを残してい
 * Organizers: [@ken1flan](https://github.com/ken1flan), [@willnet](https://github.com/willnet), [@y-yagi](https://github.com/y-yagi)
 * Illustration: [@ken1flan](https://github.com/ken1flan)
 * Design: [@ken_c_lo](https://github.com/ken_c_lo)
-
-
-### 著者について
-
-[@suginoy](https://github.com/suginoy) -- フリーランスで Web エンジニアを数年やっています。最近は Ruby on Rails を使ったサービスの開発に関わることが多いです。
 
 

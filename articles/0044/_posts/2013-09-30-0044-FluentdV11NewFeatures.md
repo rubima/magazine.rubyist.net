@@ -7,8 +7,9 @@ tags: 0044 FluentdV11NewFeatures
 authors:
   - name: 瀬尾 直利
     github: sonots
-    x: sonots
     profile: |
+      [@sonots](https://twitter.com/sonots)
+
       株式会社ディー・エヌ・エー所属。インフラアプリケーションエンジニア。Ruby で Fluentd クラスタ管理ツール [Haikanko](https://github.com/sonots/haikanko) やグラフツール [Yohoushi](http://yohoushi.github.io/yohoushi/jp/) などの開発をしている。このたび Fluentd コミッターの一員となりました。
 ---
 {% include base.html %}

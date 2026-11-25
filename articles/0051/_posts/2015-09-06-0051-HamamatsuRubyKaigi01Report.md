@@ -4,6 +4,11 @@ title: RegionalRubyKaigi レポート (52) 浜松 Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (52) 浜松 Ruby 会議 01
 created_on: 2015-09-06
 tags: 0051 HamamatsuRubyKaigi01Report regionalRubyKaigi
+authors:
+  - name: suneo3476
+    github: suneo3476
+    profile: |
+      suneo3476 ([@suneo3476Doc](https://twitter.com/suneo3476Doc)): Hamamatsu.rb メンバー、参加レポート担当。現在は静岡大学の情報系大学院生。
 ---
 {% include base.html %}
 
@@ -186,10 +191,5 @@ Ruby on Rails がきっかけの学生起業について、サービスの開始
 
 * [Hamamamatsu.rb](http://hamamatsu-rb.github.io/)
 * ハッシュタグ: #hmrb
-
-
-## 著者について
-
-suneo3476 ([@suneo3476Doc](https://twitter.com/suneo3476Doc)): Hamamatsu.rb メンバー、参加レポート担当。現在は静岡大学の情報系大学院生。
 
 

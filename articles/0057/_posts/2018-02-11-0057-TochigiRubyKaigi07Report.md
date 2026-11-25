@@ -4,6 +4,10 @@ title: RegionalRubyKaigi レポート (65) とちぎ Ruby 会議 07
 short_title: RegionalRubyKaigi レポート (65) とちぎ Ruby 会議 07
 created_on: 2018-02-11
 tags: 0057 TochigiRubyKaigi07Report regionalRubyKaigi
+authors:
+  - name: gdgdiler@toRuby
+    profile: |
+      著者連絡先: [@gdgdiler](http://twitter.com/gdgdiler)
 ---
 {% include base.html %}
 
@@ -151,9 +155,3 @@ LTの最後は@awazekiさんだったんですが、そのあとに@zzak_jpさ�
 講演してくださった方々、お出でいただいた方々、ご協力いただいた方々、そしてスタッフの方々、ありがとうごいました。またとちぎでお会いしましょう！
 
 いくぞーー！イーチ！ニーイ！サーン！ダーーッ！
-
-### 著者連絡先
-
-[@gdgdiler](http://twitter.com/gdgdiler)
-
-

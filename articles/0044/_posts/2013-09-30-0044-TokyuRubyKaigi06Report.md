@@ -7,8 +7,9 @@ tags: 0044 TokyuRubyKaigi06Report regionalRubyKaigi
 authors:
   - name: 三浦 美咲樹
     github: yukaina
-    x: yukaina
     profile: |
+      @yukaina
+
       ![yukaina.png]({{base}}{{site.baseurl}}/images/0044-TokyuRubyKaigi06Report/yukaina.png)TokyuRuby会議01から、受付担当。<br />
       普段はRuby on Railsでストックフォトサイトの開発しています。
 ---
@@ -74,7 +75,7 @@ TokyuRuby会議は、Rubyに興味のあるエンジニアが集うTokyu.rbが�
 会場スポンサーであるVOYAGE GROUPさんをはじめとする、酔いには負けないくらい聞きがいのあるLTが続きました。
 
 #### ザ・プレミアムモルツの美味しさの秘密 (ビールスポンサー サントリー 様)
-: ![9293646310_55cf711eb4.jpg](http://farm8.staticflickr.com/7417/9293646310_55cf711eb4.jpg)
+![9293646310_55cf711eb4.jpg](http://farm8.staticflickr.com/7417/9293646310_55cf711eb4.jpg)
 
 サントリーのビールは地下深くから汲み上げた良質の「天然水」で仕込まれているそうで、
 今回は、その天然水の効き水に、会場から4名挑戦！全員正解！<br />
@@ -89,20 +90,20 @@ TokyuRuby会議は、Rubyに興味のあるエンジニアが集うTokyu.rbが�
 (2013.12.31応募締め切りなので、まだの人は、ぜひ応募してくださいね！)
 
 #### 会場説明 (会場スポンサーVOYAGE GROUP 様)
-: ![9293547216_c3b32bb7da.jpg](http://farm3.staticflickr.com/2872/9293547216_c3b32bb7da.jpg)
+![9293547216_c3b32bb7da.jpg](http://farm3.staticflickr.com/2872/9293547216_c3b32bb7da.jpg)
 
 ふるきよき時代からのエンジニア、小芝さんから会場のご案内<br />
 (ほんとうに、いつもありがとうございます！)<br />
 
 #### Login Form from Scratch (takaiさん)
-: ![9293549856_2627588be3.jpg](http://farm3.staticflickr.com/2872/9293549856_2627588be3.jpg)
+![9293549856_2627588be3.jpg](http://farm3.staticflickr.com/2872/9293549856_2627588be3.jpg)
 
 安全なログインフォームの作り方についてのお話。<br />
 どれくらいの人がログインフォームを作っているのでしょうか？<br />
 一般的なフォーム、間違いがいっぱいあるそうで・・・
 
 #### require 'ginza' Rails::VERSION::STRING #=&gt; "4.0.0" (工藤研一さん)
-: ![IMG_0011.jpg]({{base}}{{site.baseurl}}/images/0044-TokyuRubyKaigi06Report/IMG_0011.jpg)
+![IMG_0011.jpg]({{base}}{{site.baseurl}}/images/0044-TokyuRubyKaigi06Report/IMG_0011.jpg)
 
 6/18日に行われた、ginza.rb 第0回のお話。<br />
 懇親会の方は、銀座という場所柄高そうなイメージですが、実際は2000円くらいとのこと。<br />
@@ -111,7 +112,7 @@ TokyuRuby会議は、Rubyに興味のあるエンジニアが集うTokyu.rbが�
 というが気の毒でした・・・
 
 #### サクラ大戦に学ぶプロジェクトマネジメント (久保優子(@kuko)さん)
-: ![IMG_0014.JPG]({{base}}{{site.baseurl}}/images/0044-TokyuRubyKaigi06Report/IMG_0014.JPG)
+![IMG_0014.JPG]({{base}}{{site.baseurl}}/images/0044-TokyuRubyKaigi06Report/IMG_0014.JPG)
 
 某社の歌って踊れる専務から、まじめなお話。<br />
 PMやるならサクラ大戦をやっておけ！<br />
@@ -120,40 +121,40 @@ PMやるならサクラ大戦をやっておけ！<br />
 やばい、LT王候補きたぁ〜と感じたLTでした。
 
 #### english.rb (willnetさん)
-: ![IMG_0043.JPG]({{base}}{{site.baseurl}}/images/0044-TokyuRubyKaigi06Report/IMG_0043.JPG)
+![IMG_0043.JPG]({{base}}{{site.baseurl}}/images/0044-TokyuRubyKaigi06Report/IMG_0043.JPG)
 
 ドヤリングが印象的な、英語でのLTでした。<br />
 「明日から本気出す。」ではなく、「今日から本気出せ！」<br />
 (「今日から本気出せ！」って言ってたのは司会か？)
 
 #### KeyRemap4MacBook.rb (@kei_qさん)
-: ![9293566764_5b4c66e965.jpg](http://farm4.staticflickr.com/3735/9293566764_5b4c66e965.jpg)<br />
+![9293566764_5b4c66e965.jpg](http://farm4.staticflickr.com/3735/9293566764_5b4c66e965.jpg)<br />
 
 keyremap4macbookの設定項目を自動生成してくれるKeyremacというgemを公開されたそうです。<br />
 しかし、白魔術版のHaskell版のKeyremacを作成中とのこと。
 
 #### Github APIを叩いてわかったこと (いろさん)
-: ![9290792729_3afe302f39.jpg](http://farm4.staticflickr.com/3720/9290792729_3afe302f39.jpg)<br />
+![9290792729_3afe302f39.jpg](http://farm4.staticflickr.com/3720/9290792729_3afe302f39.jpg)<br />
 
 Ruby会議で登壇された際に発表された内容について、資料集めについての裏事情でした。<br />
 スクリプトで「ちゃっちゃっちゃターン！」でいけるはずだったのに・・・・現実は厳しいんですよね・・・。
 
 #### Elixirの話 (tsukaさん)
-: ![9290794823_1c629794c4.jpg](http://farm4.staticflickr.com/3739/9290794823_1c629794c4.jpg)<br />
+![9290794823_1c629794c4.jpg](http://farm4.staticflickr.com/3739/9290794823_1c629794c4.jpg)<br />
 
 日本で初めての地域Elixirコミュニティー「shinjuku.ex」の紹介<br />
 Rubyっぽい書き方の出来る、関数型言語<br />
 Yokohama.rbでも、みんなでElixirをやったことがありました！
 
 #### 真のWebプログラマー向けのRubyMotion利用術 (Yuumi3さん)
-: ![9290796107_ef21101d2c.jpg](http://farm8.staticflickr.com/7345/9290796107_ef21101d2c.jpg)
+![9290796107_ef21101d2c.jpg](http://farm8.staticflickr.com/7345/9290796107_ef21101d2c.jpg)
 
 iPhone/iPadアプリ開発の書籍を執筆されたそうです。<br />
 WebプログラマーもRubyを使えば、Objective-Cを知らなくても
 iPhoneアプリの開発ができるフレームワークを作られたとのこと！<br />
 
 #### "uwaaaa"から英文に変わったコミットログを見て自分の書き方をまとめてみた (よしはらさん)
-: ![9290798579_8f4aa6acba.jpg](http://farm4.staticflickr.com/3817/9290798579_8f4aa6acba.jpg)<br />
+![9290798579_8f4aa6acba.jpg](http://farm4.staticflickr.com/3817/9290798579_8f4aa6acba.jpg)<br />
 
 ドラ娘:「いらっしゃいませ」<br />
 よしはらさん:「いらっしゃいます〜」<br />
@@ -170,7 +171,7 @@ TokyuRuby会議では、前半戦と後半戦との合間の休憩中に、
 LTをしてもらうということをしています。
 
 #### 抽選の様子
-: ![IMG_0095.JPG]({{base}}{{site.baseurl}}/images/0044-TokyuRubyKaigi06Report/IMG_0095.JPG)
+![IMG_0095.JPG]({{base}}{{site.baseurl}}/images/0044-TokyuRubyKaigi06Report/IMG_0095.JPG)
 
 抽選は、スタッフのkishimaさん作成の
 webrubyで作られた、新システムによる厳正に行われました。
@@ -232,13 +233,13 @@ Lチカのデモ成功！<br />
 おかげで、酔っぱらった司会からの依頼でレポート兼受付担当の私めは、後半戦開始早々は酒屋を探しにいっていて、少し聞きそびれてしまいました・・・orz<br />
 
 #### たんじょう日を祝ってくれると聞いて来ました (やまねゆりえさん)
-: ![9290820631_052c114133.jpg](http://farm6.staticflickr.com/5336/9290820631_052c114133.jpg)
+![9290820631_052c114133.jpg](http://farm6.staticflickr.com/5336/9290820631_052c114133.jpg)
 
 お誕生日ということで、お祝いには達人出版会で書籍を購入してくださいね！とのこと。
 お誕生日おめでとうございます！<br /><br />
 
 #### ルビーとビール (tagomorisさん)
-: ![9290825721_ae98cbf845.jpg](http://farm8.staticflickr.com/7355/9290825721_ae98cbf845.jpg)
+![9290825721_ae98cbf845.jpg](http://farm8.staticflickr.com/7355/9290825721_ae98cbf845.jpg)
 
 「プレモルうまぁ〜」を用意していたそうなのですが、サントリーさんは去った後・・・<br /> 
 今秋予定されているISUCONをいい感じにご紹介。<br /> 
@@ -250,20 +251,21 @@ Lチカのデモ成功！<br />
 
 自作OSを作成中で、デモも披露されました。<br />
 今後の予定では、mrubyの実装にも挑戦されるそうです！<br />
-: ![9293605676_0582604053.jpg](http://farm6.staticflickr.com/5346/9293605676_0582604053.jpg)
+
+![9293605676_0582604053.jpg](http://farm6.staticflickr.com/5346/9293605676_0582604053.jpg)
 
 そうそう、TokyuRuby会議06のスタッフTシャツのデザインをしていただきました！<br />
 すごくお気に入りなのです！感謝！感謝です！ 
 ![9290827571_2a67560cd7.jpg](http://farm4.staticflickr.com/3752/9290827571_2a67560cd7.jpg)
 
 #### TokyuRubyKaigi にエンパワーされた私 (hayabusa333さん)
-: ![9293608942_3696cb7025.jpg](http://farm8.staticflickr.com/7293/9293608942_3696cb7025.jpg)
+![9293608942_3696cb7025.jpg](http://farm8.staticflickr.com/7293/9293608942_3696cb7025.jpg)
 
 LTデビューはTokyuRubyKaigi05とのこと！<br />
 Ruby On Railsのお仕事の話があったそうですが、訳あって見なかったことしたとか・・・<br />
 
 #### Rubyで作った自社サービスだけで生活してるけど何か質問ある？ (新井俊一 (恐怖のひよこ大王)さん)
-: ![9293611802_37fdee1165.jpg](http://farm8.staticflickr.com/7413/9293611802_37fdee1165.jpg)
+![9293611802_37fdee1165.jpg](http://farm8.staticflickr.com/7413/9293611802_37fdee1165.jpg)
 
 九州からの参加！(ありがとうございます！)<br /> 
 自社サービスについて簡潔にご紹介していただいた後は、ほんとにたっぷり時間を残して、<br />
@@ -271,7 +273,7 @@ Ruby On Railsのお仕事の話があったそうですが、訳あって見な�
 会場からは、トラフィックは？回線は？社員へのお給料は？インフラは？九州での生活の質は？などの質問がありました。
 
 #### RUMBIE LAND (nariさん)
-: ![9293614282_230ea66df0.jpg](http://farm4.staticflickr.com/3716/9293614282_230ea66df0.jpg)
+![9293614282_230ea66df0.jpg](http://farm4.staticflickr.com/3716/9293614282_230ea66df0.jpg)
 
 島根からの参加！(ありがとうございます！) <br />
 「ゾンビに気をつけろ！」ということで、「ZOMBIE LAND」の話。<br />
@@ -279,19 +281,19 @@ Ruby On Railsのお仕事の話があったそうですが、訳あって見な�
 (_[https://twitter.com/home](https://twitter.com/home)_をうっかり使ってしまわないよう気をつけたいですね！ )
 
 #### Ride on Rails4 (さねまつさん)
-: ![9290844187_e69f8852b3.jpg](http://farm8.staticflickr.com/7412/9290844187_e69f8852b3.jpg)
+![9290844187_e69f8852b3.jpg](http://farm8.staticflickr.com/7412/9290844187_e69f8852b3.jpg)
 
 Rails4.1のお話と、「tachikoma」というgemのお話。<br />
 (tachikomaって、名前だけで気になりますね。)
 
 #### SiriとRuby (katsumaさん)
-: ![9293622896_4d5d2fb76b.jpg](http://farm3.staticflickr.com/2876/9293622896_4d5d2fb76b.jpg)
+![9293622896_4d5d2fb76b.jpg](http://farm3.staticflickr.com/2876/9293622896_4d5d2fb76b.jpg)
 
 TokyuRuby初参加！<br />
 Siriを使ったプログラムの話でしたが、iリモコン？・・・Siriというかリモコンがすげぇ〜という印象のLTでした。
 
 #### 俺の膵臓と入院生活が修羅場すぎる (2celeb (makoto takagi)さん)
-: ![9293624720_1761436282.jpg](http://farm8.staticflickr.com/7342/9293624720_1761436282.jpg)
+![9293624720_1761436282.jpg](http://farm8.staticflickr.com/7342/9293624720_1761436282.jpg)
 
 スクリーンに表示しようとしたところでシステムエラー発生で再起動してしまうトラブルがありましたが、
 エンジニアが入院するとこうなるというお話。<br />
@@ -323,7 +325,8 @@ Accept LTには、12名もの方が立候補！<br />
 1位 @2celebさん
 
 2位 @kwappaさん<br />
-: ![9290767735_9a87b01c17.jpg](http://farm6.staticflickr.com/5453/9290767735_9a87b01c17.jpg)
+
+![9290767735_9a87b01c17.jpg](http://farm6.staticflickr.com/5453/9290767735_9a87b01c17.jpg)
 
 安定の4連覇となった@2celebさん、2位も常連の@kwappaさん、<br />
 他にも持ち込んでくださった皆様、いつも美味しい食べ物ありがとうございます。<br />
@@ -394,6 +397,7 @@ __桜咲くニクの日(2014.03.29)__になりそうです。<br />
 東急沿線でなくとも乗り入れ線沿線や、職場が沿線だったりする方も、全く関係が無い方も誰でも参加可能です。<br />
 お気軽にお越しください。 
 [http://qwik.jp/tokyurb/](http://qwik.jp/tokyurb/)
+
 ----
 当レポートは、@koichirooさん撮影の写真を使ってます。<br />
 [http://www.flickr.com/photos/koichiroo/sets/72157634646305233/](http://www.flickr.com/photos/koichiroo/sets/72157634646305233/)<br />

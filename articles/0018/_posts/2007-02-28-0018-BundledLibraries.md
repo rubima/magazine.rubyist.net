@@ -4,6 +4,16 @@ title: 標準添付ライブラリ紹介 【第 11 回】 zlib
 short_title: 標準添付ライブラリ紹介 【第 11 回】 zlib
 created_on: 2007-02-28
 tags: 0018 BundledLibraries
+authors:
+  - name: 西山
+    github: znz
+    profile: |
+      西山和広。
+      [Ruby hotlinks 五月雨版](http://www.rubyist.net/~kazu/samidare/)や
+      現在の [Ruby リファレンスマニュアル](http://www.ruby-lang.org/ja/man/)のメンテナをやっています。
+
+      Ruby リファレンスマニュアルは現在青木さんによる新システムに移行準備中です。
+      手伝っていただける方は[るりま Wiki](http://doc.loveruby.net/wiki/) を参考にしてお手伝いをお願いします。
 ---
 {% include base.html %}
 
@@ -231,15 +241,6 @@ end
 
 ある程度大きなデータをインターネット経由で転送するときなどに使うと便利だと思います。
 実際に HTTP で Content-Encoding に使われるなど、zlib の圧縮方式は広く使われています。
-
-## 著者について
-
-西山和広。
-[Ruby hotlinks 五月雨版](http://www.rubyist.net/~kazu/samidare/)や
-現在の [Ruby リファレンスマニュアル](http://www.ruby-lang.org/ja/man/)のメンテナをやっています。
-
-Ruby リファレンスマニュアルは現在青木さんによる新システムに移行準備中です。
-手伝っていただける方は[るりま Wiki](http://doc.loveruby.net/wiki/) を参考にしてお手伝いをお願いします。
 
 ## 標準添付ライブラリ紹介 連載一覧
 

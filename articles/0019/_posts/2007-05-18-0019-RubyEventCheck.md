@@ -4,6 +4,10 @@ title: 0019-RubyEventCheck
 short_title: 0019-RubyEventCheck
 created_on: 2007-05-18
 tags: 0019 RubyEventCheck
+authors:
+  - name: しまだ
+    github: snoozer05
+    role: 編集
 ---
 {% include base.html %}
 

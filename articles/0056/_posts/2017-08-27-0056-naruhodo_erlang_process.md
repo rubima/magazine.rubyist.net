@@ -4,6 +4,13 @@ title: なるほど Erlang プロセス
 short_title: なるほど Erlang プロセス
 created_on: 2017-08-27
 tags: 0056 naruhodo_erlang_process
+authors:
+  - name: niku
+    github: niku
+    profile: |
+      ヽ（´・肉・｀）ノ [@niku_name](https://twitter.com/niku_name)
+
+      札幌に住んでいて、お仕事や趣味で Ruby を書いています。だいたい毎週木曜日に開催されている[サッポロビーム](http://sapporo-beam.github.io/)という ErlangVM について話す集まりに参加しています。たまに RubySapporo.beam というイベント ( [#1](https://rubysapporo.doorkeeper.jp/events/50956), [#2](https://rubysapporo.doorkeeper.jp/events/57253) ) を開催しています。
 ---
 {% include base.html %}
 
@@ -500,11 +507,4 @@ Ruby の _module_ に似た、 Elixir の _defmodule_ でモジュールを定�
 Erlang プロセスや OTP について深く知りたければ私は『[すごい Erlang ゆかいに学ぼう！](http://shop.ohmsha.co.jp/shopdetail/000000003873/) 』という本をおすすめします。この本、特に「第 12 章 - エラーとプロセス」を読んで得た知識を元にこの記事に書きました。
 
 また Elixir に興味が湧いた方には 『[プログラミングElixir](http://shop.ohmsha.co.jp/shopdetail/000000004675/)』をおすすめします。 この本にも当然 Erlang プロセスや OTP のことがしっかりと書かれているので Rubyist の方はこちらの本から読み始める方がとっつきやすいかもしれません。 私は最初この本から入りました。 
-
-## 著者について
-
-ヽ（´・肉・｀）ノ [@niku_name](https://twitter.com/niku_name)
-
-札幌に住んでいて、お仕事や趣味で Ruby を書いています。だいたい毎週木曜日に開催されている[サッポロビーム](http://sapporo-beam.github.io/)という ErlangVM について話す集まりに参加しています。たまに RubySapporo.beam というイベント ( [#1](https://rubysapporo.doorkeeper.jp/events/50956), [#2](https://rubysapporo.doorkeeper.jp/events/57253) ) を開催しています。
-
 

@@ -3,7 +3,8 @@
 #
 # 記事（post.data）に足すもの:
 #   article_content   … 記事レイアウト用の本文（紹介を除いた HTML）。post.content は RSS 用に全文のまま残す
-#   author_note_anchors / author_list[n]["note_anchors"] … 移設した見出しの元の id
+#   author_note_anchors / author_list[n]["note_anchors"] … 移設した見出しの元の id。
+#                       ありふれた見出しの id（著者について 等）は、節が無い記事にも置く（keep_plain_anchors）
 #   author_list[n]["note"] … その人の紹介文。節の人名見出しを台帳と照合して、著者ごとに割り振る
 #   author_note       … 誰にも割り振れなかった残り（「Special Thanx」等。照合できない節は丸ごと）
 #
@@ -20,7 +21,7 @@ module Rubima
     TITLE_RE = /\A(?:#{PLAIN_TITLES.join("|")})(?:\z|[\s　（(:：]|というか)/
     HEADING_RE = %r{<h([1-6])\b[^>]*>(.*?)</h\1>}m
     # 節はここで終わる（見出し以外の境界）。kramdown の脚注は本文の末尾に付き、古い連載は文末にページ送りがある
-    STOP_RE = %r{<div class="footnotes"|<hr\s*/?>|<p>(?:(?!</p>).)*(?:前|次)ページへ}m
+    STOP_RE = %r{<div class="footnotes"|<hr\s*/?>|<p>(?:(?!</p>).)*(?:前|次)の?ページへ}m
     SKIP_TAGS = %w[index Hotlinks].freeze
     MAX_CHARS = 1200
 
@@ -112,12 +113,39 @@ module Rubima
                      people.map { |a| "<p><strong>#{CGI.escapeHTML(a['display'].to_s)}</strong></p>\n#{a['note']}" }.join("\n")
     end
 
+    # 「### 書いた人」の下が書き手の名前だけの節は、紹介文ではなく本文の頭の署名（0057 とちぎ 07 等）。
+    # 文末へ運ぶと紹介文の欄に名前だけが出るので、本文に残す（2026-11-20）
+    def byline?(inner, post)
+      people = Array(post.data["author_list"]) + Array(post.data["credit_list"])
+      names = people.flat_map { |a| [a["display"], a["name"], a["github"], a["x"]] }.compact.map { |n| n.to_s.downcase.gsub(/\s+/, "") }
+      return false if names.empty?
+
+      tokens = CGI.unescapeHTML(text_of(inner)).downcase.split(/[、,，・\/／&＆\s]+|と(?=\S)/).map { |t| t.sub(/(?:さん|氏)\z/, "") }.reject(&:empty?)
+      tokens.any? && tokens.all? { |t| names.include?(t) }
+    end
+
     def extract(post)
       from_profiles(post)
-      return if (Array(post.data["tags"]) & SKIP_TAGS).any?
+      cut_sections(post) unless (Array(post.data["tags"]) & SKIP_TAGS).any?
+      keep_plain_anchors(post)
+    end
 
+    # 「著者について」等のありふれた見出しの id（#著者について）を、どの記事でも記事末の書いた人の枠に置く。
+    # 流し込み（#114）で md から節が消えた記事でも、古いリンクの行き先が書いた人の枠になる。frontmatter には何も書かせない
+    # （2026-11-23 taea 判。PR #124 の author_note_anchors を手で書く案の代わり）。本文に同じ id が残っていれば置かない
+    def keep_plain_anchors(post)
+      return if Array(post.data["tags"]).include?("index")
+      return if Array(post.data["author_list"]).empty? && !post.data["author_note"]
+
+      html = (post.data["article_content"] || post.content).to_s
+      present = html.scan(/\bid\s*=\s*["']([^"']+)["']/).flatten.map { |id| CGI.unescapeHTML(id) }
+      anchors = Array(post.data["author_note_anchors"])
+      post.data["author_note_anchors"] = anchors + (PLAIN_TITLES - present - anchors)
+    end
+
+    def cut_sections(post)
       html = post.content.to_s
-      found = sections(html).reject { |_, _, _, inner| text_of(inner).empty? || text_of(inner).size > MAX_CHARS }
+      found = sections(html).reject { |_, _, _, inner| text_of(inner).empty? || text_of(inner).size > MAX_CHARS || byline?(inner, post) }
       return if found.empty?
 
       post.data["author_note_anchors"] = found.flat_map do |from, to, _, _|

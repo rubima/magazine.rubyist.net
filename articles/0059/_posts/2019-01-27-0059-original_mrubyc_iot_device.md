@@ -3,8 +3,15 @@ layout: post
 title: mruby/cで始めるオリジナルIoTデバイス作り
 short_title: mruby/cで始めるオリジナルIoTデバイス作り
 tags: 0059 mrubyc_iot
-post_author: kishima
 created_on: 2019-01-27
+authors:
+  - name: kishima
+    github: kishima
+    profile: |
+      [@kishima](https://twitter.com/kishima)
+
+      組み込みソフト系サラリーマンです。Rubyは趣味として触れ合うことが多いです。
+      TokyuRuby会議のスタッフをしたり、Kawasaki.rbに時々参加したりしています。
 ---
 {% include base.html %}
 
@@ -428,9 +435,3 @@ done
 この記事では、WioLTEというモバイルデータ通信が可能なボード上で、mruby/cを使って開発を行う基本的な方法を紹介しました。
 環境をそろえるのが面倒だったりしますが、一度始めてしまえば意外とあっさり動くので、興味のある方はぜひトライしてみてほしいです。
 
-## 著者について
-
-[@kishima](https://twitter.com/kishima)
-
-組み込みソフト系サラリーマンです。Rubyは趣味として触れ合うことが多いです。
-TokyuRuby会議のスタッフをしたり、Kawasaki.rbに時々参加したりしています。

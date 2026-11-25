@@ -4,6 +4,15 @@ title: RubyMotion のご紹介
 short_title: RubyMotion のご紹介
 created_on: 2012-09-05
 tags: 0039 IntroductionToRubyMotion
+authors:
+  - name: 海老沢 聡
+    github: satococoa
+    profile: |
+      [@satococoa](https://twitter.com/satococoa/)
+
+      原宿のとある会社でスマートフォンアプリの開発をしています。現在 Rails + RubyMotion でアプリ開発中。
+
+      先日 RubyMotion で開発した自身初の iPhone アプリをリリースし、見事 AppStore 無料のトップを頂きました！
 ---
 {% include base.html %}
 
@@ -273,6 +282,7 @@ REPL で位置の調整を試してみましょう。
 ![screenshot1_small.png]({{base}}{{site.baseurl}}/images/0039-IntroductionToRubyMotion/screenshot1_small.png)
 
 [screenshot1.png]({{base}}{{site.baseurl}}/images/0039-IntroductionToRubyMotion/screenshot1.png)
+
 ----
 
 コマンドキーを押しながらシミュレータ上でポインタを動かすと、赤い枠線がポインタの下の UI 部品を囲み、それと同時に端末上のプロンプトが (main)&gt; から (#&lt;UILabel:0x6a015c0&gt;)&gt; に変わるのが確認できましたでしょうか？(0x6a015c0 は同じ数字ではなくても大丈夫です。)
@@ -631,12 +641,4 @@ spec の実行結果に色を付ける gem です。
 RubyMotion は若くて勢いのあるプロジェクトです。バグも相当減ってきた実感がありますし、次々と便利で新しい機能が追加されています。近々デバッガやdefine_methodの追加などの大きなアップデートも控えています。
 
 RubyMotion やこの記事を通じて、多くの方が楽しく iOS アプリの開発ができるようになることを願っています。
-
-## 著者について
-
-海老沢 聡 ([@satococoa](https://twitter.com/satococoa/))  
-原宿のとある会社でスマートフォンアプリの開発をしています。現在 Rails + RubyMotion でアプリ開発中。
-
-先日 RubyMotion で開発した自身初の iPhone アプリをリリースし、見事 AppStore 無料のトップを頂きました！
-
 

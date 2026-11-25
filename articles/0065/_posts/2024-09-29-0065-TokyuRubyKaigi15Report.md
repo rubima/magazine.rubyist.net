@@ -3,8 +3,12 @@ layout: post
 title: RegionalRubyKaigi レポート (87) TokyuRuby会議15 レポート
 short_title: RegionalRubyKaigi レポート (87) TokyuRuby会議15 レポート
 tags: 0065 tqrk regionalRubyKaigi
-post_author: shokola
 created_on: 2024-12-14
+authors:
+  - name: shokola
+    github: shokola
+    profile: |
+      寺嶋 章子 ([@shokolateday](http://twitter.com/shokolateday))  TokyuRuby 会議 15 レポート係。プロダクトデザイナ。
 ---
 {% include base.html %}
 
@@ -207,6 +211,3 @@ Tokyu 沿線(沿線に全く関係が無い方も OK )の技術者がオフラ�
 ご飯を楽しむのも良し、 Ruby 事情について熱く語るも良し、一緒に何かをするための Ruby 仲間を探すも良し。
 お気軽に [Facebook](https://www.facebook.com/groups/928069233888488/) グループよりお越しください。
 
-## 著者について
-
-寺嶋 章子 ([@shokolateday](http://twitter.com/shokolateday))  TokyuRuby 会議 15 レポート係。プロダクトデザイナ。

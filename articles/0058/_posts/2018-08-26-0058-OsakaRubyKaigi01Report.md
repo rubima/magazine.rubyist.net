@@ -4,6 +4,15 @@ title: RegionalRubyKaigi レポート (69) 大阪 Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (69) 大阪 Ruby 会議 01
 created_on: 2018-08-26
 tags: 0058 MatsueRubyKaigi09Report regionalRubyKaigi
+authors:
+  - name: ゆっき
+    profile: |
+      @yucky_sun(ゆっき)
+
+      Rails+Reactで遠隔診療サービスの「スマ診」でサーバサイドの開発担当。
+      Web開発のみならずIoTやVUI,VRなど新しい技術についてもこっそり勉強しています
+      個人的主観で書いたブログもあります。
+      (https://note.mu/yucky_sun/)
 ---
 {% include base.html %}
 
@@ -152,10 +161,3 @@ tags: 0058 MatsueRubyKaigi09Report regionalRubyKaigi
     メンタルをやられる結果になったので、そうならないようにするためにはどうしたらいいかをまとめてみました。
 
 
-## 著者について 
-
-  - @yucky_sun(ゆっき)
-    Rails+Reactで遠隔診療サービスの「スマ診」でサーバサイドの開発担当。
-    Web開発のみならずIoTやVUI,VRなど新しい技術についてもこっそり勉強しています
-    個人的主観で書いたブログもあります。
-    (https://note.mu/yucky_sun/)

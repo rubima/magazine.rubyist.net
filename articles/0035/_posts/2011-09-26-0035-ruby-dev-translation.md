@@ -4,6 +4,13 @@ title: ruby-dev translationのご紹介
 short_title: ruby-dev translationのご紹介
 created_on: 2011-09-26
 tags: 0035 ruby
+authors:
+  - name: yhara
+    github: yhara
+    profile: |
+      yhara (原 悠)
+
+      ネットワーク応用通信研究所所属。滋賀県から松江に来て4年目になる。[BiwaScheme](http://www.biwascheme.org/)もよろしくね。
 ---
 {% include base.html %}
 
@@ -147,11 +154,6 @@ Tweetボタン、Likeボタン等
 もし何かアイデアを思いついたら、Twitterの[@yhara](http://twitter.com/yhara)や[githubのITS](https://github.com/yhara/dev-ruby/issues)までご一報ください。
 
 ソースコードは[githubで公開](https://github.com/yhara/dev-ruby)しているので、パッチも歓迎です。WebフレームワークはRails3で、サーバは[Heroku](http://www.heorku.com)を使っています。
-
-### 著者について
-
-yhara(原 悠)
-: ネットワーク応用通信研究所所属。滋賀県から松江に来て4年目になる。[BiwaScheme](http://www.biwascheme.org/)もよろしくね。
 
 [^1]: JRubyやMacRuby、Rubinius等に対し、C言語で実装された「いわゆるRuby」のことをCRubyと呼びます
 [^2]: ドメインは@mrknさんが取得してくれました。ありがとうございます。

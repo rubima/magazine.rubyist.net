@@ -4,6 +4,9 @@ title: 0046 号 アクセスランキング
 short_title: 0046 号 アクセスランキング
 created_on: 2014-04-05
 tags: 0046 RubyistMagazineRanking
+authors:
+  - name: hsbt
+    github: hsbt
 ---
 {% include base.html %}
 

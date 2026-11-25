@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# リニューアルの退行検査。実記事を一時ビルドして、アンカー・RSS・日付・サムネイル・複数号の開巻を確かめる
+# リニューアルの退行検査。実記事を一時ビルドして、アンカー・目次のリンク・RSS・日付・サムネイル・複数号の開巻を確かめる
 #   bundle exec ruby tools/check_renewal.rb
 # 図版とアイコンの寸法・画像リンクの移動はブラウザでも確認すること
 
@@ -39,6 +39,8 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     Nokogiri::HTML(File.read(path))
   end
   link_path = ->(url, href) { URI::DEFAULT_PARSER.unescape(URI.join("https://example.test#{url}", href).path) }
+  posts_by_id = site.posts.docs.to_h { |post| [post.id, post] }
+  markdown = site.find_converter_instance(Jekyll::Converters::Markdown)
 
   site.posts.docs.each do |post|
     next unless post.data['author_note'] || post.data['author_list'].any? { |author| author['note'] }
@@ -56,6 +58,28 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     end
   end
 
+  # frontmatter の紹介文（authors: / guests: の profile）に脚注の印を持ち込まない。
+  # 印だけ本文の外へ出ると、本文の脚注の中身が参照を失って kramdown に捨てられる（0050 号 nomitory で踏みかけた）
+  site.posts.docs.each do |post|
+    (Array(post.data['authors']) + Array(post.data['guests'])).each do |person|
+      next unless person.is_a?(Hash)
+
+      check.call(!person['profile'].to_s.match?(/\[\^[^\]]+\](?!:)/), "#{post.url}: #{person['name']} の profile に脚注の印がある（本文の脚注が消える）")
+    end
+  end
+
+  # 巻頭言の題を記事の頭へ移しても、元の見出しに向けた URL が同じ id に着地する
+  site.posts.docs.select { |post| post.data['headline'] }.each do |post|
+    heading = Nokogiri::HTML.fragment(originals.fetch(post.url)).element_children.first
+    next unless heading && %w[h1 h2 h3].include?(heading.name) && heading['id']
+
+    id = heading['id']
+    page = document.call(post.url)
+    check.call(page.at_css('h1.article-title')['id'] == id, "#{post.url}: 巻頭言の題に元の id=#{id} が引き継がれていない")
+    check.call(page.css('[id]').count { |node| node['id'] == id } == 1, "#{post.url}: 巻頭言の id=#{id} が欠落または重複")
+    check.call(page.css('#post-body [id]').none? { |node| node['id'] == id }, "#{post.url}: 移した見出しが本文にも残っている（#{id}）")
+  end
+
   feed = Nokogiri::XML(File.read(File.join(dest, 'feed-articles.xml')))
   feed.xpath('//item').each do |item|
     url = URI::DEFAULT_PARSER.unescape(URI(item.at_xpath('link').text).path)
@@ -63,7 +87,9 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
 
     expected = Nokogiri::HTML.fragment(originals.fetch(url)).text
     actual = Nokogiri::HTML.fragment(item.at_xpath('description').text).text
-    check.call(actual == expected, "#{url}: 全文 RSS に内容の欠落")
+    # 記事の頭（authors: の profile）へ移した紹介文は、RSS では本文の後ろに「書いた人」として足し直す（Issue #101）。
+    # 欠落を見る検査なので、元の本文が頭からそっくり入っていればよい
+    check.call(actual.rstrip.start_with?(expected.rstrip), "#{url}: 全文 RSS に内容の欠落")
   end
 
   # Liquid 側の並びとは別に、公開日 → ファイル名の日付 → パスの正解を作って比べる
@@ -72,7 +98,8 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
   site.data['series'].each do |series|
     url = "/series/#{series['tag']}/"
     tiles = document.call(url).css('.cards > a.card')   # シリーズページの記事はトップと同じカード（Issue #37）
-    posts = newest.select { |post| post.data['tags'].include?(series['tag']) }
+    # 号の目次に載っていない子ページ（toc_child。home_data.rb が付ける）はシリーズに出さない（PR #138）
+    posts = newest.select { |post| post.data['tags'].include?(series['tag']) && !post.data['toc_child'] }
     check.call(tiles.map { |tile| link_path.call(url, tile['href']) } == posts.map(&:url), "#{url}: 公開日順になっていない")
     tiles.zip(posts).each do |tile, post|
       check.call(tile.at_css('.card-date').text.split(' · ').first == post.data['published_on'], "#{url}: 公開日の誤表示（#{post.url}）")
@@ -98,19 +125,92 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
   end
 
   site.posts.docs.select { |post| post.data['wip'] }.each do |index|
-    tiles = document.call(index.url).css('a.tile')
+    tiles = document.call(index.url).css('.vol-toc .vol-cards:not(.vol-extras) .vol-card')   # 公開日順の記事カード（常設記事と編集後記を除く）
+    check.call(!tiles.empty?, "#{index.url}: 目次のカードが一枚も無い")   # class が変わって空振りしていないかの番
     by_url = site.posts.docs.to_h { |post| [post.url, post] }
     days = tiles.map do |tile|
-      post = by_url.fetch(link_path.call(index.url, tile['href']))
+      post = by_url.fetch(link_path.call(index.url, tile.at_css('.vol-card-link')['href']))
       day = post.data['published_on']
-      check.call(tile.at_css('.tile-date').text == "#{day} 公開", "#{index.url}: 公開日の誤表示（#{post.url}）")
+      check.call(tile.at_css('.card-date time').text == day, "#{index.url}: 公開日の誤表示（#{post.url}）")
       day
     end
     check.call(days == days.sort.reverse, "#{index.url}: 公開日順になっていない")
   end
 
+  site.posts.docs.select { |post| post.data['tags'].include?('index') }.each do |index|
+    page = document.call(index.url)
+    controls = page.css('button.vol-reel-toggle')
+    expected_controls = index.data['volume']['slides'].size >= 3 ? 1 : 0 # 3 枚に満たない号は帯を出さない（_includes/volume/hero.html）
+    check.call(controls.size == expected_controls, "#{index.url}: 写真帯の操作ボタンの数が合わない")
+    controls.each do |control|
+      check.call(control['type'] == 'button' && control.key?('hidden'), "#{index.url}: 写真帯の操作が JS より前に出ている")
+      check.call(control.ancestors.none? { |node| node['aria-hidden'] == 'true' }, "#{index.url}: 写真帯の操作が読み上げから隠れている")
+    end
+    body = page.at_css('.volume .post-body')
+    check.call(body.css('h2, h3').none? { |h| ['目次', '公開済みの記事'].include?(h.text.strip) }, "#{index.url}: 不要な目次見出しが残っている")
+    body.css('.vol-lead-label, .vol-card .card-heading').each do |heading|
+      check.call(heading.name == 'h2', "#{index.url}: 目次の記事名が h2 になっていない")
+    end
+    Array(index.data['articles_in_volume']).grep(Hash).each do |entry|
+      post = posts_by_id[entry['id']]
+      next if post&.data&.fetch('tags', [])&.include?('ForeWord')
+
+      # 難易度の括弧は日付の隣に字だけで出す（difficulty.rb が中のリンクを外す・0033 号の ktkr）。紹介文のリンクには数えない
+      comment = Nokogiri::HTML.fragment(markdown.convert(entry['comment'].to_s.sub(/[（(]\s*難易度\s*[：:].*[)）]\s*\z/, '')))
+      expected_links = comment.css('a[href]').map { |a| a['href'] }.grep(%r{\Ahttps?://}i)
+      next if expected_links.empty?
+
+      destination = post&.url || entry['url']
+      card_link = body.css('.vol-card-link[href]').find do |link|
+        post ? link_path.call(index.url, link['href']) == URI::DEFAULT_PARSER.unescape(destination) : link['href'] == destination
+      end
+      actual_links = card_link&.ancestors('.vol-card')&.first&.css('.card-summary a[href]')&.map { |a| a['href'] } || []
+      missing_links = expected_links - actual_links
+      check.call(missing_links.empty?, "#{index.url}: #{entry['id'] || destination} の紹介文のリンクが欠落（#{missing_links.join(', ')}）")
+    end
+    if (afterword = body.at_css('.vol-extras .vol-card:has(.vol-card-link[href$="0065-EditorsNote.html"])'))
+      intro = afterword.at_css('.card-summary')&.text.to_s
+      check.call(intro == '0065 号の刊行と Ruby リリース 30 周年の節目に、編集部から感謝と年末のご挨拶をお届けします。', "#{index.url}: 編集後記が目次の紹介文と一致しない（本文抜粋や省略記号が混ざっている）")
+    end
+    if (afterword = body.at_css('.vol-extras .vol-card:has(.vol-card-link[href$="0044-EditorsNote.html"])'))
+      excerpt = afterword.at_css('.card-summary')&.text.to_s
+      check.call(excerpt.start_with?('そういえば Windows 8 の次は'), "#{index.url}: 紹介文がない編集後記を本文から抜粋できていない")
+      check.call(excerpt.end_with?('…') && !excerpt.end_with?('……') && !excerpt.include?('郡司'), "#{index.url}: 編集後記の本文抜粋に名前が混ざるか省略記号が欠落・重複")
+    end
+
+    # 目次見出しの削除・記事名の繰り上げで、既存の記事リンク先や節の id を失わない
+    original = Nokogiri::HTML.fragment(originals.fetch(index.url))
+    notice_headings = original.element_children.select { |node| %w[h2 h3].include?(node.name) && %w[次号予告 おねがい].include?(node.text.strip) }
+    notices = body.css('.vol-notice')
+    check.call(notices.size == notice_headings.size, "#{index.url}: 直書きの案内の数が変わっている")
+    notices.zip(notice_headings).each do |notice, heading|
+      next unless heading
+
+      following = heading.next_sibling
+      expected = +''
+      while following
+        level = following.name[/\Ah([1-6])\z/, 1]&.to_i
+        break if level && level <= heading.name.delete_prefix('h').to_i
+
+        expected << following.text
+        following = following.next_sibling
+      end
+      check.call(notice.at_css('.vol-notice-body').text.strip == expected.strip, "#{index.url}: #{heading.text.strip}の本文が欠落または別の節を含んでいる")
+    end
+    removed_ids = original.css('h2, h3').select { |h| ['目次', '公開済みの記事'].include?(h.text.strip) }.map { |h| h['id'] }
+    original_anchors = original.css('[id]').map { |node| node['id'] }.uniq
+    original_ids = original_anchors - removed_ids
+    ids = body.css('[id]').map { |node| node['id'] }
+    check.call((original_ids - ids).empty?, "#{index.url}: 目次以外の id が欠落")
+    links = ->(node) { node.css('a[href]').map { |a| URI::DEFAULT_PARSER.unescape(a['href']) } }
+    check.call(links.call(body) == links.call(original), "#{index.url}: 号の本文のリンクが変わっている")
+    links.call(original).select { |href| href.start_with?('#') && original_anchors.include?(href.delete_prefix('#')) }.each do |href|
+      check.call(ids.include?(href.delete_prefix('#')), "#{index.url}: 号の本文のリンク先が欠落（#{href}）")
+    end
+  end
+
   Dir.glob([File.join(dest, '{articles,series}', '**', '*.html'), File.join(dest, 'backnumbers.html')]).each do |path|
-    Nokogiri::HTML(File.read(path)).css('.tile-img img, .card-thumb img, .bn-photo img').each do |img|
+    Nokogiri::HTML(File.read(path)).css('.card-thumb img, .bn-photo img, .vol-reel img').each do |img|
       asset = URI::DEFAULT_PARSER.unescape(img['src'].split(/[?#]/).first)
       target = File.expand_path(asset, File.dirname(path))
       check.call(target.match?(/\.(jpe?g|png|gif|webp)\z/i) && File.file?(target), "#{path.delete_prefix(dest)}: 画像でない／存在しないサムネイル #{asset}")
@@ -153,5 +253,12 @@ Dir.mktmpdir('rubima-kaikan-check-') do |root|
   check.call(status.success? && missing.strip.empty?, '開巻: 生成済みの号を再検出している')
 end
 
+# 書いた人（authors: / guests:）に x: を書かない（表示に使わない。X のハンドルは tools/people_merges.yml に置く・2026-11-23 taea 判）
+x_in_frontmatter = Dir.glob(File.join(ROOT, 'articles', '**', '*.md')).select do |path|
+  text = File.read(path)
+  text.start_with?('---') && text.split(/^---\s*$/, 3)[1].to_s.match?(/^\s+x:\s/)
+end
+check.call(x_in_frontmatter.empty?, "書いた人: frontmatter に x: がある（people_merges.yml へ）: #{x_in_frontmatter.map { |p| p.delete_prefix("#{ROOT}/") }.join(', ')}")
+
 abort failures.join("\n") unless failures.empty?
-puts "OK: #{checks} checks（アンカー・RSS・公開日・サムネイル・複数号の開巻）"
+puts "OK: #{checks} checks（アンカー・目次のリンク・RSS・公開日・サムネイル・複数号の開巻）"

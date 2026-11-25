@@ -4,6 +4,11 @@ title: 8-bit風ゲームをつくるフレームワークburnの紹介
 short_title: 8-bit風ゲームをつくるフレームワークburnの紹介
 created_on: 2014-06-30
 tags: 0047 IntroductionToBurn
+authors:
+  - name: さわだけい
+    github: remore
+    profile: |
+      さわだけい([@remore](https://twitter.com/remore)) は物好き以上オタク未満のプログラマ。週末のコントラバスの練習時間が心のオアシス。
 ---
 {% include base.html %}
 
@@ -242,10 +247,6 @@ end
 burn は大変幸運なことに、[reddit で v0.1.3 のリリースをアナウンスした](http://www.reddit.com/r/programming/comments/226vf0/build_your_own_nes_rom_file_with_ruby/)ところホットエントリに入ったことがあり、海外の人に興味を持ってもらうことができました。逆に日本語での情報発信が全く出来ておらず、このるびま記事が日本語で書かれた初めての紹介ドキュメントです。なんて幸運な恵まれた gem でしょう。執筆の機会を頂いたるびま編集部の皆様に心から感謝します。
 
 burn は向こう 10 年とか 20 年とかのスパンで、長くゆっくりメンテナンスするつもりで開発を進めます。本稿執筆時点では .nes の ROM ファイル出力のみをサポートしていますが、将来的には CreateJS を使った Canvas アプリを出力したり、機能拡張して簡単なカーネルを作れるようになったりしても楽しそうかなと目論んでいます。特に誰も期待していないとは思いますが、burn の今後の開発にご期待ください。
-
-## 著者について
-
-さわだけい([@remore](https://twitter.com/remore)) は物好き以上オタク未満のプログラマ。週末のコントラバスの練習時間が心のオアシス。
 
 ----
 

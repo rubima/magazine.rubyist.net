@@ -3,8 +3,21 @@ layout: post
 title: TokyoGirls.rb Meetup vol.1 開催レポート
 short_title: TokyoGirls.rb Meetup vol.1 開催レポート
 tags: "0060"
-post_author: rllllho, risacan
 created_on: 2019-08-18
+authors:
+  - name: rllllho
+    github: rlho
+    profile: |
+      りほ ([@rllllho](https://twitter.com/rllllho))
+
+      9月に東京から大阪に移住予定のエンジニア。
+      漫画とビールとご飯がすきです。
+  - name: _risacan_
+    github: risacan
+    profile: |
+      りさきゃん ([@\_risacan\_](https://twitter.com/_risacan_))
+
+      株式会社SmartHRのエンジニア。絵文字と柴犬とお絵かきが好き Yak Shaving Tシャツ発売中 !!
 ---
 {% include base.html %}
 
@@ -242,11 +255,3 @@ TokyoGirls.rbでは次回の勉強会を企画しており、12月開催を予�
  - [Rubyでプログラミングの楽しさを知ろう 言語の特徴と魅力について Part2](https://logmi.jp/tech/articles/321632)
  - [チームの変化は成長のチャンス 育休復帰したエンジニアが考える、チーム開発とキャリアのこと](https://logmi.jp/tech/articles/321493)
 
-## 著者について
-### りほ ([@rllllho](https://twitter.com/rllllho))
-
-9月に東京から大阪に移住予定のエンジニア。
-漫画とビールとご飯がすきです。
-
-### りさきゃん ([@\_risacan\_](https://twitter.com/_risacan_))
-株式会社SmartHRのエンジニア。絵文字と柴犬とお絵かきが好き Yak Shaving Tシャツ発売中 !!

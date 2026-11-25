@@ -1,8 +1,6 @@
-{%- comment -%} 著者枠の名前の横に並べる X / GitHub（HP は持たない・2026-11-17。媒体ごとに ID を出す。Issue #78 / #101）。a = author_list の要素 {%- endcomment -%}
+{%- comment -%} 著者枠の名前の下に出す GitHub（Issue #78 / #101）。a = author_list の要素。
+    X は出さない（機械で拾った確かめていない ID が混じる・顔に要らない・紹介文にリンクを書く人も多い。2026-11-20 taea 判）。HP も持たない（2026-11-17） {%- endcomment -%}
 {%- assign a = include.a -%}
-{%- if a.x or a.github -%}
-<span class="sign-links">
-{%- if a.x %}<a href="https://x.com/{{ a.x }}" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>{{ a.x }}</a>{% endif -%}
-{%- if a.github %}<a href="https://github.com/{{ a.github }}" target="_blank" rel="noopener" aria-label="GitHub">{% include icon_github.html %}{{ a.github }}</a>{% endif -%}
-</span>
+{%- if a.github -%}
+<span class="sign-links"><a href="https://github.com/{{ a.github }}" target="_blank" rel="noopener" aria-label="GitHub">{% include icon_github.html %}{{ a.github }}</a></span>
 {%- endif -%}

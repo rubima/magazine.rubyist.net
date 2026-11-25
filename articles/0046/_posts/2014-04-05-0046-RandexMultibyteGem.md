@@ -4,6 +4,9 @@ title: Ruby 初心者の新卒エンジニアが gem パッケージ公開に至
 short_title: Ruby 初心者の新卒エンジニアが gem パッケージ公開に至るまで
 created_on: 2014-04-05
 tags: 0046 RandexMultibyteGem
+authors:
+  - name: deme0607
+    github: deme0607
 ---
 {% include base.html %}
 

@@ -4,6 +4,10 @@ title: Making of RubyKaigi - Making of KaigiFreaks レポート班
 short_title: Making of RubyKaigi - Making of KaigiFreaks レポート班
 created_on: 2012-02-05
 tags: 0037 MakingOfRubyKaigi04
+authors:
+  - name: O-Show
+  - name: takkanm
+    github: takkanm
 ---
 {% include base.html %}
 
@@ -82,7 +86,8 @@ RubyKaigi 直前号は、
 ## 当日レポート
 
 枠が長いセッションや海外の人の英語セッションを除いて、基本一人一セッションで記事を書いていました。当日はセッション単位で記事が書けたら、即本番サーバにアップロードする、本当にリアルタイムレポートをやることになります。大体の流れとしては、セッションを見ながらメモを取り、メモを参考に担当セッションの合間の時間で文章として仕上げてアップロードする形です。
-: ![dropbox.png]({{base}}{{site.baseurl}}/images/0037-MakingOfRubyKaigi04/dropbox.png)
+
+![dropbox.png]({{base}}{{site.baseurl}}/images/0037-MakingOfRubyKaigi04/dropbox.png)
 
 当日、レポート班メンバーは大ホール・小ホールとバラバラになるので Skype チャットを使って連絡を取り合いました。メモと清書用のテキストファイルは予め Dropbox の共有フォルダに発表枠ごとに作成しておき、そこで直接編集します。1 セッションに複数担当がつく場合は担当者の数だけメモ用ファイルを作るので、ファイルが同時に編集されることはありません (清書はメインの担当がやるので、清書用ファイルはセッション毎に常に 1 つです)。そして Web に掲載していいレベルになったら、Skype で声掛けをしてから本番サーバにデプロイします。
 

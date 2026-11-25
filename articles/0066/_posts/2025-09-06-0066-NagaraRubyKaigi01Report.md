@@ -3,8 +3,15 @@ layout: post
 title: RegionalRubyKaigi レポート (93) ながらRuby会議01
 short_title: RegionalRubyKaigi レポート (93) ながらRuby会議01
 tags: 0066 regionalRubyKaigi NagaraRubyKaigi01Report
-post_author: nagararubykaigi
 created_on: 2026-05-13
+authors:
+  - name: 湊
+    github: ueferi
+    profile: |
+      [@ueferi](https://github.com/ueferi)
+
+      - ながらRuby会議01実行委員。nagara.rbメンバー。
+      - X: [@ueferi](https://x.com/ueferi)
 ---
 {% include base.html %}
 
@@ -259,8 +266,3 @@ RuboCopコミッターとして毎日OSSに関わり続けているKoichi ITOさ
 
 ご参加いただいた皆さま、スポンサーの皆さま、そして日本Rubyの会の皆さま、本当にありがとうございました！
 
-## 著者紹介
-
-- **湊（[@ueferi](https://github.com/ueferi)）**
-  - ながらRuby会議01実行委員。nagara.rbメンバー。
-  - X: [@ueferi](https://x.com/ueferi)

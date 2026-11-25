@@ -4,6 +4,9 @@ title: 0049 号 アクセスランキング
 short_title: 0049 号 アクセスランキング
 created_on: 2014-12-14
 tags: 0049 RubyistMagazineRanking
+authors:
+  - name: takkanm
+    github: takkanm
 ---
 {% include base.html %}
 

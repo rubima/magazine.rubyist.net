@@ -4,21 +4,22 @@ title: RegionalRubyKaigi レポート (41) 関西 Ruby 会議 05
 short_title: RegionalRubyKaigi レポート (41) 関西 Ruby 会議 05
 created_on: 2013-12-21
 tags: 0045 KansaiRubyKaigi05Report regionalRubyKaigi
+authors:
+  - name: 無量井
+    github: muryoimpl
 ---
 {% include base.html %}
 
 
 書いた人：無量井 ([@muryoimpl](https://twitter.com/muryoimpl))
 
-## {% post_title articles/0045/2013-12-21-0045-KansaiRubyKaigi05Report %}
-
-### はじめに
+## はじめに
 
 5 回目の開催となりました関西 Ruby 会議。<br />
 これまでは [KOF](https://k-of.jp/) と併催というかたちでの開催でしたが、今回初めての単独開催に挑戦しました。これはその開催当日の様子を伝えるレポートです。
 
-#### 開催概要
-: ![all.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/all.jpg)
+### 開催概要
+![all.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/all.jpg)
 
 開催日
 :  2013 年 8 月 31 日 (土) 10:00 〜 18:00
@@ -44,11 +45,10 @@ tags: 0045 KansaiRubyKaigi05Report regionalRubyKaigi
 togetter
 :  [http://togetter.com/li/560708](http://togetter.com/li/560708)
 
-<br /><br /><br />
 　photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918489512970742642?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918489512970742642&oid=106027193808506964705)
 
-### テーマ: survive
-: ![survive.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/survive.jpg)
+## テーマ: survive
+![survive.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/survive.jpg)
 
 仕事で使う Ruby、趣味として使う Ruby、学びの道具として使う Ruby。
 
@@ -60,18 +60,15 @@ togetter
 
 photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums/5920171787238053505/5920172129063699042?authkey=CPKEwsbvycXi_gE&pid=5920172129063699042&oid=106947570136338985096)
 
-### 当日の様子
+## 当日の様子
 
 会場には関西地区からだけでなく全国各地から訪れたたくさんの Rubyist にご参加いただきました。ちょっとした電車のトラブルとかあって、開始時刻が遅れたのはご愛嬌(^_^;)
 
 ![kanpa.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/kanpa.jpg)
-: 
 
 ![kaigiscreen.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/kaigiscreen.jpg)
-: 
 
 ![scene1.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/scene1.jpg)
-: 
 
 左から photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums/5920171787238053505/5920172020302591426?authkey=CPKEwsbvycXi_gE&pid=5920172020302591426&oid=106947570136338985096)
 
@@ -79,16 +76,11 @@ photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums
 
 photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums/5920171787238053505/5920172041140296082?authkey=CPKEwsbvycXi_gE&pid=5920172041140296082&oid=106947570136338985096)
 
-<br /><br /><br /><br /><br /><br /><br /><br />
-
 ![receipt.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/receipt.jpg)
-: 
 
 ![frontview.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/frontview.jpg)
-: 
 
 ![rearview.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/rearview.jpg)
-: 
 
 左から photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums/5920171787238053505/5920171996777165090?authkey=CPKEwsbvycXi_gE&pid=5920171996777165090&oid=106947570136338985096)
 
@@ -96,16 +88,11 @@ photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 
 photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums/5920171787238053505/5920172172847773170?authkey=CPKEwsbvycXi_gE&pid=5920172172847773170&oid=106947570136338985096)
 
-<br /><br /><br /><br /><br /><br /><br /><br />
-
 ![meeting.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/meeting.jpg)
-: 
 
 ![committee.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/committee.jpg)
-: 
 
 ![setontable.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/setontable.jpg)
-: 
 
 左から photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums/5920171787238053505/5920171881746037650?authkey=CPKEwsbvycXi_gE&pid=5920171881746037650&oid=106947570136338985096)
 
@@ -114,7 +101,7 @@ photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums/5920171787238053505/5920172583283242194?authkey=CPKEwsbvycXi_gE&pid=5920172583283242194&oid=106947570136338985096)
 
 ## Rubyist によるアジャイル開発 by 川端光義さん( [@agilekawabata](https://twitter.com/agilekawabata) )
-: ![kawabata.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/kawabata.jpg)
+![kawabata.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/kawabata.jpg)
 
 いきなり「Ruby の話はしません。」から始まった発表は、川端さんの経営する[アジャイルウェア](http://agileware.jp)の事例紹介から普段の仕事のやり方やお客様の巻き込み方についてのお話でした。
 
@@ -125,12 +112,11 @@ photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums
 サイクルが小さくなってくるとコミュニケーションのやり方がより良い方向に変わってきて、お客様のレスポンスが上がる、機能の実現にかかる時間が短くなるなどお客様にとってわかりやすいメリットになっていく。開発者も機能の実現に対して知りたいことを早く知ることができるため、ストレスが少ない開発ができるよい循環が早さを生み出しているようです。
 
 お客様にとってこのメリットがわかりやすいかたちで実現されるとプロジェクトがよりよい方向に進んでいく、というのは、中の人の一人として実感しているところでもあります。やはり、モノの開発の進捗ができたもので確認できるっていうのはお客様にとってわかりやすいので、改めて重要なんだなと思いました。
-<br />
 
 photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums/5920171787238053505/5920172145008264354?authkey=CPKEwsbvycXi_gE&pid=5920172145008264354&oid=106947570136338985096)
 
 ## migrate to magazine.rubyist.net by Kazuhiro Nishiyama さん( [@znz](https://twitter.com/znz) )
-: ![nishiyama.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/nishiyama.jpg)
+![nishiyama.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/nishiyama.jpg)
 
 Ruby コミッターである西山さんの発表は、[うさぎと亀が動くプレゼンツール](http://rabbit-shocker.org/)を使って、[Rubyist Magazine](http://magazine.rubyist.net/) サーバの移行で実行したことについてお話いただきました。
 
@@ -142,11 +128,10 @@ Ruby コミッターである西山さんの発表は、[うさぎと亀が動�
 
 筆者もるびまの移行時に編集に参加していたのですが、西山さんと柴田さんの問題の発見と解決が非常に早く、移行後の最初のリリースも今現在も大きな問題はなく、るびまが安定して運用されています。縁の下の力持ちな人がいると助かります。感謝、感謝ですね！
 
-<br />
 photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums/5920171787238053505/5920172260528120562?authkey=CPKEwsbvycXi_gE&pid=5920172260528120562&oid=106947570136338985096)
 
 ## No Test No Ruby by 福井　修さん( [@iR3](https://twitter.com/iR3))
-: ![fukui.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/fukui.jpg)
+![fukui.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/fukui.jpg)
 
 [Ruby 関西](http://rubykansai.doorkeeper.jp/)の co-founder である福井さん。発表は、Ruby と Ruby で使えるテストツールを使って「検証」をしよう、更にはその「検証」を自動化しようというお話でした。
 
@@ -156,11 +141,10 @@ photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums
 
 私は [turnip](https://github.com/jnicklas/turnip) をまだちゃんと触ったことないんですが良さそうですね。まだちゃんと触ってない方は、福井さんの書かれた [『エンドツーエンドテストの自動化は Cucumber から Turnip へ』](http://magazine.rubyist.net/?0042-FromCucumberToTurnip) を見に行きましょう。
 
-<br />
 photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918238179145421954?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918238179145421954&oid=106027193808506964705)
 
 ## @jugyo さんを支える技術 by jugyo さん( [@jugyo](https://twitter.com/jugyo) )
-: ![jugyo.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/jugyo.jpg)
+![jugyo.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/jugyo.jpg)
 
 [Twitter](https://twitter.com/) 社の jugyo さん。今の働いている環境や、過去の失敗や経験を交えてjugyo さんを支えているものについてお話いただきました。
 
@@ -172,11 +156,10 @@ jugyo さんを支えているのは主に、OSS、Ruby、[github](https://githu
 
 ただ、仕事をするうえではいわゆる「技術」だけでなく、人と人との関係や目的を見失わずになるべく自分にとってよいボジションに身を置けるように意識されているとのことで、開発力だけでなくそういう行動が jugyo さんを支えているんだな、とわかる発表でした。また、jugyo さんのキャラからあふれる面白さの中に、環境を自分で選ぶ強さみたいなものを感じました。
 
-<br />
 photo by [Nobihiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918238403561133922?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918238403561133922&oid=106027193808506964705)
 
 ## No Sugar 〜私はどのようにして Rails 開発に貢献したか〜 by 梶原　寿宣さん( [@kennyj_jp](https://twitter.com/kennyj_jp) )
-: ![kajihara.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/kajihara.jpg)
+![kajihara.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/kajihara.jpg)
 
 今会議の開催に伴い、選考委員の中で最も「聴きたい！」という人が多かった梶原さんの発表です。
 
@@ -194,11 +177,10 @@ photo by [Nobihiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 
 印象に残ったのは、何かを「選ぶこと」「捨てること」は為すべきことへの集中につながる、ということ。やはり断捨離って大事なんですね。でも、梶原さん、睡眠は十分にとってくださいね。睡眠大事よ！
 
-<br />
 photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918239391218834962?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918239391218834962&oid=106027193808506964705)
 
 ## 平凡なエンジニアと Rails by Jun Fukaya さん( [@fukajun](https://twitter.com/fukajun) )
-: ![fukaya.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/fukaya.jpg)
+![fukaya.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/fukaya.jpg)
 
 [sendagaya.rb](http://www.circleaf.com/groups/1) の founder である fukajun さんには、[Rails](http://rubyonrails.org/) を使って仕事をするまでどのようなことをしてきたか、仕事で使い始めてからどんなことをしてきたかを発表いただきました。
 
@@ -210,11 +192,10 @@ photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 
 一人で何もかもやってみるというのは悩みも多くなりますが、発見が非常に多いので怖れずにやってみるのがいいと思います(私は業務でしかできていませんが)。コミュニティをうまく活用し、なければ作ってしまえばいいじゃないというのが fukajun さんらしい感じですね。人は世間の荒波にもまれ、いじられて成長するってことですね。
 
-<br />
 photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918247794493886226?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918247794493886226&oid=106027193808506964705)
 
 ## 京都の大学生が Rubyist として生活費を稼ぎながら生きていくためにしたこと by 足立　壮大さん( [@takehiro0740](https://twitter.com/takehiro0740) )
-: ![adachi.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/adachi.jpg)
+![adachi.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/adachi.jpg)
 
 この日が発表デビュー(すばらしい！)という足立さんは、学生さんながらフリーランスとして働いているそうで、その仕事のやり方の紹介と仕事欲しい！という熱意が伝わる発表でした。
 
@@ -228,7 +209,6 @@ photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 
 学生さんや、リモートで働いてみたいと考えている方には非常に参考になる話だったのではないでしょうか。ひとつの仕事のかたちとして、「リモートで働く」というのがもっと一般化されるといいですね。また、コミュニケーションツールや利用しているツールが一箇所にまとまっているっていうのは本当に助かります。環境を作る際には是非参考にしたいですね。
 
-<br />
 photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918248192021514866?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918248192021514866&oid=106027193808506964705)
 
 ## スイーツタイム presented by ひがきさん( [@higaki](https://twitter.com/higaki) )
@@ -236,16 +216,12 @@ photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 最近、ひがきさんがエバンジェリストとして活躍している[カヌレ堂](http://www.canele.jp/)のカヌレが参加者に配られました。3個入り。
 
 参加者からはかなり評判がよく、各所で「おいしい」との声が聞こえました。大阪に立ち寄った際は、[カヌレ堂](http://www.canele.jp/)のカヌレを食べてみてはいかがでしょうか？
-<br />
 
 ![kanele_setontable.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/kanele_setontable.jpg)
-: 
 
 ![kanele_ontable.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/kanele_ontable.jpg)
-: 
 
 ![kanele.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/kanele.jpg)
-: 
 
 左から photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums/5920171787238053505/5920172610466814626?authkey=CPKEwsbvycXi_gE&pid=5920172610466814626&oid=106947570136338985096)
 
@@ -256,7 +232,6 @@ photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 ## Lightning Talk
 
 今回のLTは割と掲載して大丈夫か？というキワドい内容が多かったので簡単にw
-<br />
 
 1. .Netで仕事するプログラマがスクリプト言語として使うRuby by [shin_asou](https://twitter.com/shin_asou) さん
   * パッケージ開発で Ruby 使ってくれない……じゃ、コードのジェネレータとして使う！
@@ -277,16 +252,12 @@ photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 (写真は発表順)
 
 ![asou.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/asou.jpg)
-: 
 
 ![mollifier.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/mollifier.jpg)
-: 
 
 ![kyara.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/kyara.jpg)
-: 
 
 ![kitazume.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/kitazume.jpg)
-: 
 
 左から photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918248910550357586?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918248910550357586&oid=106027193808506964705)
 
@@ -296,16 +267,11 @@ photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 
 photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918250711566024178?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918250711566024178&oid=106027193808506964705)
 
-<br /><br /><br /><br /><br /><br /><br /><br />
-
 ![yalab.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/yalab.jpg)
-: 
 
 ![suzuki.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/suzuki.jpg)
-: 
 
 ![cyross.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/cyross.jpg)
-: 
 
 左から photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918250845198498434?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918250845198498434&oid=106027193808506964705)
 
@@ -314,7 +280,7 @@ photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918251605529233570?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918251605529233570&oid=106027193808506964705)
 
 ## 5 年前に関西を飛び出したRuby初級者が自分なりに重ねてきたコードと行動 by Toshiaki Koshiba さん( [@bash0C7](https://twitter.com/bash0C7) )
-: ![koshiba.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/koshiba.jpg)
+![koshiba.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/koshiba.jpg)
 
 こしばさんは、「後追いする」、「次本気だす」という一見ネガティブに見えるこれらの言葉を、非常にポジティブに捉えて実践されています。これまでに作ったコードと行動を挙げて、こしばさんの生き様をご紹介いただきました。
 
@@ -326,11 +292,10 @@ photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 
 私もこしばさんの姿勢を見習って次に本気を出す機会を作らないと……
 
-<br />
 photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918252481329456722?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918252481329456722&oid=106027193808506964705)
 
 ## Hobby.new("Ruby").to_work by Tomohiro Hashidate さん( [@joker1007](https://twitter.com/joker1007) )
-: ![hashidate.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/hashidate.jpg)
+![hashidate.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/hashidate.jpg)
 
 当日あまり寝てねーわーという橋立さんでしたが、力強く発表をしていただきました。
 
@@ -344,11 +309,10 @@ photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/al
 
 最も大事なことは「自分を売り込むことだ」ということで発表を締めくくった橋立さん。自分を売り込む、最初の一歩ってちょっと難しいですよね。でも大丈夫。そんなあなたのために [Ruby 関西](http://rubykansai.doorkeeper.jp/)ってコミュニティが(ry
 
-<br />
 photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums/5920171787238053505/5920172968758501810?authkey=CPKEwsbvycXi_gE&pid=5920172968758501810&oid=106947570136338985096)
 
 ## RubyKaigi.rebuild(as: intl_conf) by Shintaro Kakutani さん( [@kakutani](https://twitter.com/kakutani) )
-: ![kakutani.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/kakutani.jpg)
+![kakutani.jpg]({{base}}{{site.baseurl}}/images/0045-KansaiRubyKaigi05Report/kakutani.jpg)
 
 関西 Ruby 会議が開催されるときには毎回ご参加いただいている角谷さんには、今年見事に復活した [RubyKaigi 2013](http://rubykaigi.org/2013) を再構築したお話をしていただきました。途中から参加者との突然の質問タイムが始まって参加者を巻き込んだ、とてもよい時間になりました。
 
@@ -391,7 +355,6 @@ photo by [Ryo Nagai](https://plus.google.com/photos/106947570136338985096/albums
 
 過去に開催したものとは違うよ、と言っても再構築って過去の実績があればあるほど難しいと思うんです。それをかなりの変化を取り込んだうえで開催した角谷さんはじめ日本 Ruby の会、RubyKaigi を運営していたスタッフの方々には頭が下がります。ありがとうございます。
 
-<br />
 photo by [Nobuhiro IMAI](https://plus.google.com/photos/106027193808506964705/albums/5918507063285425665/5918431713149084098?banner=pwa&authkey=COSLyt-Btdvm0QE&pid=5918431713149084098&oid=106027193808506964705)
 
 ## 開催してみて

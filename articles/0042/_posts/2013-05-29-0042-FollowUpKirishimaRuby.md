@@ -4,6 +4,15 @@ title: 桐島、Rubyやめるってよ
 short_title: 桐島、Rubyやめるってよ
 created_on: 2013-05-29
 tags: 0042 FollowUpKirishimaRuby
+authors:
+  - name: nari
+    github: authorNari
+    profile: |
+      nari。
+      ただの GC 好き。
+      最近、CopyGC（引越し）により部屋のルンバリティが向上し、念願のルンバを手に入れた。
+
+      URL: [http://www.narihiro.info/](http://www.narihiro.info/), Twitter: [@nari3](https://twitter.com/nari3)
 ---
 {% include base.html %}
 
@@ -595,15 +604,6 @@ NaCl では、有志が集まって隔週間隔で過去問を解いています
 * [http://jibun.atmarkit.co.jp/ljibun01/rensai/genius/01/01.html](http://jibun.atmarkit.co.jp/ljibun01/rensai/genius/01/01.html)
 * [http://www.flickr.com/photos/pragdave/542376644/](http://www.flickr.com/photos/pragdave/542376644/)
 * [http://www.flickr.com/photos/recompile_net/6445473013/](http://www.flickr.com/photos/recompile_net/6445473013/)
-
-
-## 著者について
-
-nari。
-ただの GC 好き。
-最近、CopyGC（引越し）により部屋のルンバリティが向上し、念願のルンバを手に入れた。
-
-URL: [http://www.narihiro.info/](http://www.narihiro.info/), Twitter: [@nari3](https://twitter.com/nari3)
 
 ----
 

@@ -4,6 +4,8 @@ title: Ruby ビギナーのための CGI 入門 【第 5 回】 文字コード�
 short_title: Ruby ビギナーのための CGI 入門 【第 5 回】 文字コードと排他処理 1 ページ
 created_on: 2006-11-26
 tags: 0017 CGIProgrammingForRubyBeginners
+authors:
+  - name: speakillof
 ---
 {% include base.html %}
 

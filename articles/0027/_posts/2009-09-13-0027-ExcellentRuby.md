@@ -4,6 +4,21 @@ title: VBA より便利で手軽 Excel 操作スクリプト言語「Ruby」へ�
 short_title: VBA より便利で手軽 Excel 操作スクリプト言語「Ruby」へのお誘い (前編)
 created_on: 2009-09-13
 tags: 0027 ExcellentRuby
+authors:
+  - name: こしばとしあき
+    github: bash0C7
+    profile: |
+      * 仕事の企画・設計や工程管理が好物なソフトウェア技術者。
+
+
+      * 個人的に、ユースケース図と DFD のブームが到来中。
+
+
+      * [株式会社アイ・プライド](http://www.ipride.co.jp/) チーフシステムエンジニア
+
+
+      * ブログ：[http://d.hatena.ne.jp/bash0C7/](http://d.hatena.ne.jp/bash0C7/)
+      * twitter：[http://twitter.com/bash0C7](http://twitter.com/bash0C7)
 ---
 {% include base.html %}
 
@@ -312,23 +327,6 @@ ERB のような機能をテンプレートエンジンといいます。他言�
 
 まずは実際に使ってみて、楽しい Ruby を使ったオフィスライフをスタートして下さい。
 Enjoy Your Excel'ent Ruby Life!
-
-## 著者について
-
-### こしば としあき
-
-* 仕事の企画・設計や工程管理が好物なソフトウェア技術者。
-
-
-* 個人的に、ユースケース図と DFD のブームが到来中。
-
-
-* [株式会社アイ・プライド](http://www.ipride.co.jp/) チーフシステムエンジニア
-
-
-* ブログ：[http://d.hatena.ne.jp/bash0C7/](http://d.hatena.ne.jp/bash0C7/)
-* twitter：[http://twitter.com/bash0C7](http://twitter.com/bash0C7)
-
 
 ## 参考
 

@@ -4,6 +4,9 @@ title: 0050 号 アクセスランキング
 short_title: 0050 号 アクセスランキング
 created_on: 2015-05-10
 tags: 0050 RubyistMagazineRanking
+authors:
+  - name: 郡司
+    github: gunjisatoshi
 ---
 {% include base.html %}
 

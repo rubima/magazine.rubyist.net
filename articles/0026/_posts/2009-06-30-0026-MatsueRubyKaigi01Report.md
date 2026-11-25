@@ -4,11 +4,13 @@ title: RegionalRubyKaigi レポート (06) 松江 Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (06) 松江 Ruby 会議 01
 created_on: 2009-06-30
 tags: 0026 MatsueRubyKaigi01Report regionalRubyKaigi
+authors:
+  - name: 野田哲夫
+    profile: |
+      島根大学法文学部
 ---
 {% include base.html %}
 
-
-## {% post_title articles/0026/2009-06-30-0026-MatsueRubyKaigi01Report %}
 
 書いた人: 野田哲夫
 
@@ -178,11 +180,6 @@ __園田さん__　「1.9.2 が出るまでは 1.9.1 を確実にメンテナン
 
 また次回、Ruby1.9.2 リリースの前後あたりに開催したいと思っています。
 
-## 著者について
-
-### 野田哲夫
-
-島根大学法文学部
 ----
 
 

@@ -3,8 +3,14 @@ layout: post
 title: Rails Girls Tokyo 14th 開催レポート
 short_title: Rails Girls Tokyo 14th 開催レポート
 tags: 0062 RailsGirlsReport
-post_author: emorima
 created_on: 2023-04-30
+authors:
+  - name: emorima
+    github: emorima
+    profile: |
+      [@emorima](https://twitter.com/emorima) Rails Girls Japan メンバー、Asakusa.rb メンバー、酒と Ruby を時々 (福山) 雅治。
+
+      『[はじめてつくる Web アプリケーション 〜Ruby on Rails でプログラミングへの第一歩を踏み出そう](https://gihyo.jp/book/2023/978-4-297-13468-6)』(技術評論社、2023 年 5 月 3 日発行) 著者。次号にて紹介記事を掲載予定!!!
 ---
 {% include base.html %}
 
@@ -112,8 +118,3 @@ Rails Girls Tokyo 14th 開催後、体調を崩れた方の報告もなく、無
 
 マスクを外して、アフターパーティーも楽しめる Rails Girls ワークショップが 1 日でも早く戻ってきますように!
 
-## 書いた人
-
-[@emorima](https://twitter.com/emorima) Rails Girls Japan メンバー、Asakusa.rb メンバー、酒と Ruby を時々 (福山) 雅治。
-
-『[はじめてつくる Web アプリケーション 〜Ruby on Rails でプログラミングへの第一歩を踏み出そう](https://gihyo.jp/book/2023/978-4-297-13468-6)』(技術評論社、2023 年 5 月 3 日発行) 著者。次号にて紹介記事を掲載予定!!!

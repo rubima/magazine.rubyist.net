@@ -4,6 +4,10 @@ title: 0022-RubyEventCheck
 short_title: 0022-RubyEventCheck
 created_on: 2007-12-17
 tags: 0022 RubyEventCheck
+authors:
+  - name: しまだ
+    github: snoozer05
+    role: 編集
 ---
 {% include base.html %}
 

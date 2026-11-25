@@ -4,14 +4,36 @@ title: RegionalRubyKaigi レポート (35) 東京 Ruby 会議 10 中断後の 3 
 short_title: RegionalRubyKaigi レポート (35) 東京 Ruby 会議 10 中断後の 3 日目
 created_on: 2013-05-29
 tags: 0042 TokyoRubyKaigi10Report_2nd regionalRubyKaigi
+authors:
+  - name: 菅井祐太朗
+    github: hokkai7go
+    profile: |
+      @hokkai7go
+
+      <span id="菅井祐太朗-hokkai7go"></span>
+
+      株式会社万葉所属。今回を持って二回に分けてお送りした東京 Ruby 会議 10 のレポートも終わりです。気がつけばもう RubyKaigi の季節ですね。今回もガッツリ楽しみます。
+  - name: 津田均
+    profile: |
+      @tendon0
+
+      <span id="津田均-tendon0"></span>
+
+      株式会社ブレインパッド所属。レポート班はもとより、Ruby コミュニティへの参加も初めてで緊張しましたが、メンバーのお陰で楽しく取り組めました！
+  - name: 小芝美由紀
+    github: ksbmyk
+    profile: |
+      @chobishiba
+
+      <span id="小芝美由紀-chobishiba"></span>
+
+      株式会社万葉所属。初レポート業楽しかったです。素敵な機会ありがとうございました。
 ---
 {% include base.html %}
 
 
-## {% post_title articles/0042/2013-05-29-0042-TokyoRubyKaigi10Report_2nd %}
-
-### 開催概要
-: ![centre_ohwada.png]({{base}}{{site.baseurl}}/images/0042-TokyoRubyKaigi10Report_2nd/centre_ohwada.png)
+## 開催概要
+![centre_ohwada.png]({{base}}{{site.baseurl}}/images/0042-TokyoRubyKaigi10Report_2nd/centre_ohwada.png)
 
 開催日
 :  2013/2/10(日)
@@ -28,7 +50,7 @@ tags: 0042 TokyoRubyKaigi10Report_2nd regionalRubyKaigi
 公式ハッシュタグ
 : #tkrk10
 
-### はじめに
+## はじめに
 
 1 月に「[東京 Ruby 会議 10](http://tokyo10.rubykaigi.info/)」 が開催されましたが、
 1 日目は無事開催されたものの、2 日目には東京地方の降雪により交通機関の乱れがあり、
@@ -40,7 +62,7 @@ tags: 0042 TokyoRubyKaigi10Report_2nd regionalRubyKaigi
 ### Ruby cruising Love
 
 #### 大和田純(@june29)
-: ![june29.jpg]({{base}}{{site.baseurl}}/images/0042-TokyoRubyKaigi10Report_2nd/june29.jpg)
+![june29.jpg]({{base}}{{site.baseurl}}/images/0042-TokyoRubyKaigi10Report_2nd/june29.jpg)
 
 東京 Ruby 会議 10 の 3日目最初のセッションは会場の渋谷区文化総合センター大和田にちなんで、大和田純さんによる大和田 Ruby 会議からスタートしました！
 大和田純さんが、Ruby を通して学んだこと、Rubyist やエンジニアとしてどう生きているかについて発表しました。
@@ -64,7 +86,7 @@ Web アプリケーションの開発では、Ruby 以外にも CSS や JavaScri
 ### Rails プログラマーの日常
 
 #### joker1007 (@joker1007)
-: ![joker1007.jpg]({{base}}{{site.baseurl}}/images/0042-TokyoRubyKaigi10Report_2nd/joker1007.jpg)
+![joker1007.jpg]({{base}}{{site.baseurl}}/images/0042-TokyoRubyKaigi10Report_2nd/joker1007.jpg)
 
 株式会社ウサギィの joker1007 さんが、プログラマになり Rails で受託開発を行ってきた一年間の中で考えてきたこと、学んできたことを発表しました。
 
@@ -89,7 +111,7 @@ Web アプリケーションの開発では、Ruby 以外にも CSS や JavaScri
 ### 沖縄に集まって Rails Hackathon をやってみた。
 
 #### 安川要平 (@yasulab)
-: ![yasulab.jpg]({{base}}{{site.baseurl}}/images/0042-TokyoRubyKaigi10Report_2nd/yasulab.jpg)
+![yasulab.jpg]({{base}}{{site.baseurl}}/images/0042-TokyoRubyKaigi10Report_2nd/yasulab.jpg)
 
 okinawa.rb から来た安川さんは、沖縄で行っているハッカソンを紹介しました。
 
@@ -108,7 +130,7 @@ okinawa.rb では、2012 年 11 月 24 日に shibuya.rb、minami.rb と合同�
 ### Introduction to Ember.js
 
 #### ursm(@ursm)
-: ![ursm.jpg]({{base}}{{site.baseurl}}/images/0042-TokyoRubyKaigi10Report_2nd/ursm.jpg)
+![ursm.jpg]({{base}}{{site.baseurl}}/images/0042-TokyoRubyKaigi10Report_2nd/ursm.jpg)
 
 株式会社永和システムマネジメントで普段は Ruby を書いていらっしゃる ursm さんはクライアント MVC フレームワークの一つである Ember.js に関する発表をされました。
 
@@ -140,7 +162,7 @@ MVC に基づくデータと表現の分離を主な目的とする、クライ�
 ### RubyMotion ではじめる！楽しい iOS アプリ開発
 
 #### 海老沢聡（@satococoa）
-: ![satococoa.jpg]({{base}}{{site.baseurl}}/images/0042-TokyoRubyKaigi10Report_2nd/satococoa.jpg)
+![satococoa.jpg]({{base}}{{site.baseurl}}/images/0042-TokyoRubyKaigi10Report_2nd/satococoa.jpg)
 
 Yokohama.rb の海老沢さんは P4D や RubyMotion JP の二つの勉強会も主催されています。
 
@@ -156,7 +178,7 @@ Ruby らしくかけるような wrapper もリリースされだしたので、
 ### 巻き込まれ型人間のボッチ脱出計画
 
 #### すがまさお (@sugamasao)
-: ![sugamasao.jpg]({{base}}{{site.baseurl}}/images/0042-TokyoRubyKaigi10Report_2nd/sugamasao.jpg)
+![sugamasao.jpg]({{base}}{{site.baseurl}}/images/0042-TokyoRubyKaigi10Report_2nd/sugamasao.jpg)
 
 すがまさおさんは、Ruby で自社サービスの開発を一人で行っています。そんなすがまさおさんが、どのように「ぼっち」の状態を解決してきたかを話しました。
 
@@ -171,7 +193,7 @@ Ruby らしくかけるような wrapper もリリースされだしたので、
 ### 自分の道具を知る
 
 #### @ryopeko (@ryopeko)
-: ![ryopeko.jpg]({{base}}{{site.baseurl}}/images/0042-TokyoRubyKaigi10Report_2nd/ryopeko.jpg)
+![ryopeko.jpg]({{base}}{{site.baseurl}}/images/0042-TokyoRubyKaigi10Report_2nd/ryopeko.jpg)
 
 株式会社ディー・エヌ・エーの ryopeko さんが、「自分の道具を知る」と題してソースコードを読むことの大事さについて話しました。
 
@@ -200,19 +222,4 @@ social coding って、ソースを読まないとできないよ
 ### 写真の提供
 
 @igaiga555 さん撮影 [http://www.flickr.com/photos/igaiga/sets/72157632741076174/](http://www.flickr.com/photos/igaiga/sets/72157632741076174/) [http://www.flickr.com/photos/igaiga/sets/72157632731638559/](http://www.flickr.com/photos/igaiga/sets/72157632731638559/)
-
-### 書いた人たち
-
-#### 津田均 (@tendon0)
-
-株式会社ブレインパッド所属。レポート班はもとより、Ruby コミュニティへの参加も初めてで緊張しましたが、メンバーのお陰で楽しく取り組めました！
-
-#### 小芝美由紀 (@chobishiba)
-
-株式会社万葉所属。初レポート業楽しかったです。素敵な機会ありがとうございました。
-
-#### 菅井祐太朗 (@hokkai7go)
-
-株式会社万葉所属。今回を持って二回に分けてお送りした東京 Ruby 会議 10 のレポートも終わりです。気がつけばもう RubyKaigi の季節ですね。今回もガッツリ楽しみます。
-
 

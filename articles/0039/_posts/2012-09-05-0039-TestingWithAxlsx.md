@@ -4,6 +4,17 @@ title: Axlsx でテスト支援
 short_title: Axlsx でテスト支援
 created_on: 2012-09-05
 tags: 0039 TestingWithAxlsx
+authors:
+  - name: 佐藤竜之介
+    github: tricknotes
+    profile: |
+      [@tricknotes](https://github.com/tricknotes)
+
+      <span id="佐藤竜之介tricknotes"></span>
+
+      [Ruby札幌](http://ruby-sapporo.org/)所属、[Sapporo.js](http://sapporojs.org/)主催。
+      札幌在住の Ruby と JavaScript が好きなプログラマ。
+      [GitHub](https://github.com/) をもっと楽しくつかうためのアプリケーションである [NotHub](http://nothub.org) を運営している。
 ---
 {% include base.html %}
 
@@ -592,13 +603,4 @@ end
 まずは、みなさまのテスト支援の参考としていただければ幸いです。
 
 それでは良いテスト生活を！
-
-## 著者について
-
-### 佐藤竜之介([@tricknotes](https://github.com/tricknotes))
-
-[Ruby札幌](http://ruby-sapporo.org/)所属、[Sapporo.js](http://sapporojs.org/)主催。
-札幌在住の Ruby と JavaScript が好きなプログラマ。
-[GitHub](https://github.com/) をもっと楽しくつかうためのアプリケーションである [NotHub](http://nothub.org) を運営している。
-
 

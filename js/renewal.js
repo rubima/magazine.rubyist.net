@@ -2,13 +2,15 @@
 // 1) 記事の最初の画像をヘッダ画像に昇格（本文冒頭付近にある場合のみ）
 // 2) 見出しが3つ以上ある記事に目次を生成（kramdown の自動 id を利用）
 //    サイドバー（#side-toc）と狭幅の畳み枠（#toc → 包む #toc-box）の両方へ
-//    + 本文の後始末: 効いていない md 自前目次を外す / コードの頭と尻の空行を削る / インタビューの収録メモに .rec-note
+//    + 本文の後始末: md 自前目次を外す（効いている目次は外して柱の目次を深くする）/ コードの頭と尻の空行を削る / インタビューの収録メモに .rec-note / コメント集を dl に
 // 3) 狭幅の SHARE バー: 下へ読み進めている間は沈めて隠し、上へ戻ると浮かべる
 // 4) 配色スイッチ（ヘッダ右端・Issue #7）: ライト / 自動 / ダーク を <html data-theme> と localStorage へ
 // 5) ヘッダのドロップダウン（Issue #3）: 狭幅だけタップで開閉（広い画面は CSS の hover / focus-within）
 //    + 狭幅のメニュー（Issue #20）: ボタンでナビのパネルを開閉
 // 6) トップのヒーローのスライドショー（Issue #29-1）: 冒頭写真を 6 秒ごとに入れ替え。一時停止・ドット付き
 // 7) バックナンバー一覧の年の目次（Issue #37）: 読んでいる年を灯す
+// 8) 号の写真帯（Issue #4）: 一時停止・途中から再生。動きを減らす設定では静止から始める
+// 9) 本文の外部リンクを新しいタブで開く（Issue #133）
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.getElementById('post-body');
   var hero = document.getElementById('post-hero');
@@ -22,30 +24,115 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   if (body && hero) {
-    var blocks = Array.prototype.slice.call(body.children, 0, 8);
+    // 上げるのは本文の頭の写真だけ: 地の文を読む前（見出し・「書いた人：」の行・収録メモの dl・md の目次・罫線の間）にある写真。
+    // 文の後ろの写真は文脈の中の一枚なので動かさない（2026-11-23 taea 判。それまでは全記事で頭から 8 塊の中の最初の写真を上げていた）。
+    // Hotlinks（data-hotlinks）だけは今まで通り: 「はじめに」の文の後ろの顔写真を頭に上げる
+    var anyLead = body.hasAttribute('data-hotlinks');
+    var lead = /^(書いた人|著者|筆者|文|写真|編集|聞き手|written by)\s*[：:]/i;
+    var blocks = Array.prototype.slice.call(body.children, 0, anyLead ? 8 : 12);
     for (var i = 0; i < blocks.length; i++) {
       var b = blocks[i];
       var img = b.querySelector && b.querySelector('img');
+      if (!img) {
+        if (anyLead) continue;
+        var text = b.textContent.trim();
+        var skip = /^(H[1-6]|HR|DL|SPAN|SCRIPT)$/.test(b.tagName) || b.id === 'markdown-toc' || !text ||
+          (b.tagName === 'P' && lead.test(text)) ||
+          (b.tagName === 'UL' && /^table of contents?$/i.test(text));
+        if (skip) continue;
+        break; // 地の文に当たった。これより後ろの写真は上げない
+      }
       // 見出しの中のアイコンや、width 指定の小さい画像（アバター等）は冒頭写真にしない
       var small = img && parseInt(img.getAttribute('width'), 10) < 320;
-      if (img && (/^H[1-6]$/.test(b.tagName) || small)) continue;
+      // isbn_image の書影（class right / left。元は本文の脇に回り込ませた小さな絵）も上げない（2026-11-23 taea 判）
+      var aside = img && (img.classList.contains('right') || img.classList.contains('left'));
+      if (img && (/^H[1-6]$/.test(b.tagName) || small || aside)) continue;
+      if (!anyLead && b.textContent.trim()) break; // 写真が文と同じ段落にある＝地の文の中の写真
+      if (!anyLead && b.querySelectorAll('img').length > 1) break; // 写真が並ぶ段落（組み写真）は一枚だけ抜くと崩れる
       if (img && img.src.indexOf('title_mark') === -1) {
         // 書影などのリンクを保つ。画像以外の内容を含むリンクは本文に残す
         var link = img.closest('a');
         if (link && (link.textContent.trim() || link.querySelectorAll('img').length !== 1)) continue;
-        hero.appendChild(link || img);
+        var moved = link || img;
+        var home = { parent: moved.parentNode, next: moved.nextSibling, block: b, blockParent: b.parentNode, blockNext: b.nextSibling };
+        hero.appendChild(moved);
         hero.classList.add('has-img');
         // alt を添え書きに（ファイル名めいた alt は出さない）
         var alt = (img.getAttribute('alt') || '').trim();
+        var cap = null;
         if (alt && !/\.(jpe?g|png|gif|webp)$/i.test(alt)) {
-          var cap = document.createElement('figcaption');
+          cap = document.createElement('figcaption');
           cap.textContent = alt;
           hero.appendChild(cap);
         }
         if (!b.textContent.trim() && b.children.length === 0) b.remove();
+        // 元の幅が冒頭写真の枠の 8 割に満たない写真は引き伸ばされて粗く見えるので、本文の元の位置へ戻す。
+        // Hotlinks だけは頭に残し、引き伸ばさず元の大きさで置く（.is-natural）。読めない絵はどの記事でも本文へ戻す
+        // （2026-11-23 taea 判。寸法は読み込むまで分からないので、上げてから測る）
+        var sendBack = function () {
+          if (!home.block.parentNode) home.blockParent.insertBefore(home.block, home.blockNext);
+          home.parent.insertBefore(moved, home.next && home.next.parentNode === home.parent ? home.next : null);
+          if (cap) cap.remove();
+          hero.classList.remove('has-img', 'is-natural');
+        };
+        var measure = function () {
+          if (!img.naturalWidth) return sendBack();
+          if (img.naturalWidth >= hero.clientWidth * 0.8) return;
+          if (anyLead) hero.classList.add('is-natural'); else sendBack();
+        };
+        if (img.complete) measure();
+        else {
+          img.addEventListener('load', measure, { once: true });
+          img.addEventListener('error', sendBack, { once: true });
+        }
         break;
       }
     }
+  }
+
+  // 写真だけの段落（書影を二つ三つ続けた {% isbn_image_right %} 等。昔は右に回り込んで横に並んでいた）は横に並べる（.img-row）。
+  // 文の混じる段落は触らない。CSS の :has() では地の文の有無を見分けられないので JS で印を付ける（2026-11-23 taea 判）
+  if (body) {
+    Array.prototype.forEach.call(body.querySelectorAll('p'), function (p) {
+      var kids = Array.prototype.slice.call(p.children);
+      if (kids.length < 2 || p.textContent.trim()) return;
+      var only = kids.every(function (k) { return k.tagName === 'IMG' || (k.tagName === 'A' && k.children.length === 1 && k.firstElementChild.tagName === 'IMG'); });
+      if (only && p.querySelector('img.right, img.left')) p.classList.add('img-row');
+    });
+    // 文の混じる段落でも、書影（img.right / img.left）が二つ以上続く所は、その塊だけを span.img-row にくるんで横に並べる。
+    // 文はそのまま段落に残る（0018 Legwork の「…以下のものを紹介します。」に続く二冊等・2026-11-24 taea 判）
+    var floated = function (n) {
+      var img = n.nodeType === 1 && n.tagName === 'A' && n.children.length === 1 ? n.firstElementChild : n;
+      return img && img.nodeType === 1 && img.tagName === 'IMG' && /\b(right|left)\b/.test(img.className);
+    };
+    Array.prototype.forEach.call(body.querySelectorAll('p:not(.img-row)'), function (p) {
+      var run = [];
+      var flush = function () {
+        if (run.length >= 2) {
+          var row = document.createElement('span');
+          row.className = 'img-row';
+          p.insertBefore(row, run[0]);
+          run.forEach(function (n) { row.appendChild(n); });
+        }
+        run = [];
+      };
+      Array.prototype.slice.call(p.childNodes).forEach(function (n) {
+        if (floated(n)) run.push(n);
+        else if (!(n.nodeType === 3 && !n.textContent.trim())) flush();
+      });
+      flush();
+    });
+  }
+
+  function removeTocElement(el) {
+    if (!el.id) {
+      el.remove();
+      return;
+    }
+    var anchor = document.createElement('span');
+    anchor.id = el.id;
+    anchor.className = 'toc-anchor';
+    el.replaceWith(anchor);
   }
 
   // md 自前の目次の残骸を片付ける: 「- Table of content\n  {:toc}」は {:toc} が字下げされていて
@@ -55,8 +142,50 @@ document.addEventListener('DOMContentLoaded', function () {
     Array.prototype.forEach.call(body.querySelectorAll('ul'), function (ul) {
       if (ul.children.length !== 1 || !/^table of contents?$/i.test(ul.textContent.trim())) return;
       var prev = ul.previousElementSibling;
-      if (prev && /^H[2-4]$/.test(prev.tagName) && prev.textContent.trim() === '目次') prev.remove();
-      ul.remove();
+      if (prev && /^H[2-4]$/.test(prev.tagName) && prev.textContent.trim() === '目次') removeTocElement(prev);
+      removeTocElement(ul);
+    });
+  }
+
+  // md 自前の目次が効いている記事（{:toc} を kramdown が組んだ #markdown-toc。約 200 記事）: 柱の目次と二度出しで、
+  // 本文の書き出しを押し下げるので本文から外す。そのぶん柱の目次を md の目次と同じ深さ（h4 以下も）まで拾う——
+  // 細かい目次を付けたいという著者の意思は柱で生かす（2026-11-20 taea 判）。直前の「目次」見出しも外す（md は無改造のまま）
+  var deepToc = false;
+  if (body) {
+    var mdToc = body.querySelector('#markdown-toc');
+    if (mdToc) {
+      deepToc = true;
+      var mdTocHead = mdToc.previousElementSibling;
+      if (mdTocHead && /^H[1-6]$/.test(mdTocHead.tagName) && /^(この(ページ|記事)の)?目次$/.test(mdTocHead.textContent.trim())) removeTocElement(mdTocHead);
+      removeTocElement(mdToc);
+    }
+  }
+
+  // 寄せられたコメント集（frontmatter に message_list: true の記事。0048 10 周年のたより・0064 20 周年のたより・0065 Ruby 30 周年 等）:
+  // 「コメント」「メッセージ」「〜より」（たより・応募より・編集者より）の見出し（h2）の下の「### 名前」＋本文を、Hotlinks の対話と同じ dl（名前＝dt・本文＝dd）に組み替える。
+  // 名前は見出しでなくなるので柱の目次にも並ばない。md は無改造のまま（2026-11-21 taea 案）
+  if (body && body.hasAttribute('data-message-list')) {
+    var inMessages = false, msgList = null;
+    Array.prototype.slice.call(body.children).forEach(function (el) {
+      if (el.tagName === 'H2') { inMessages = /コメント|メッセージ|より/.test(el.textContent); msgList = null; return; }
+      if (!inMessages || el.tagName !== 'H3' || !el.parentNode) return;
+      var dt = document.createElement('dt');
+      dt.innerHTML = el.innerHTML;
+      if (el.id) dt.id = el.id;
+      var dd = document.createElement('dd');
+      var n = el.nextElementSibling;
+      while (n && !/^(H2|H3|HR)$/.test(n.tagName) && !n.classList.contains('footnotes')) {
+        var next = n.nextElementSibling;
+        dd.appendChild(n);
+        n = next;
+      }
+      if (!msgList || msgList.nextElementSibling !== el) {
+        msgList = document.createElement('dl');
+        msgList.className = 'message-list';
+        el.before(msgList);
+      }
+      msgList.append(dt, dd);
+      el.remove();
     });
   }
 
@@ -81,7 +210,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var tocs = [document.getElementById('toc'), document.getElementById('side-toc')].filter(Boolean);
   if (body && tocs.length) {
-    var hs = body.querySelectorAll('h2, h3');
+    var hs = body.querySelectorAll(deepToc ? 'h2, h3, h4, h5, h6' : 'h2, h3');
     if (hs.length >= 3) {
       hs.forEach(function (h, i) { if (!h.id) h.id = 'sec-' + i; });
       tocs.forEach(function (toc) {
@@ -503,4 +632,78 @@ document.addEventListener('DOMContentLoaded', function () {
   }, { passive: true });
   window.addEventListener('resize', update);
   update();
+})();
+
+// 8) 号の写真帯の一時停止・再生。動くのは JS が操作を有効にした後から
+(function () {
+  var reel = document.querySelector('.vol-reel:not(.vol-reel-still)');
+  var toggle = reel && reel.querySelector('.vol-reel-toggle');
+  if (!toggle) return;
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function setPlaying(playing) {
+    reel.classList.toggle('is-playing', playing);
+    var label = playing ? '写真の動きを一時停止' : '写真の動きを再生';
+    toggle.setAttribute('aria-label', label);
+    toggle.setAttribute('title', label);
+  }
+
+  toggle.addEventListener('click', function () {
+    setPlaying(!reel.classList.contains('is-playing'));
+  });
+  function stopOnReduce(e) {
+    if (e.matches) setPlaying(false);
+  }
+  if (motion.addEventListener) motion.addEventListener('change', stopOnReduce);
+  else if (motion.addListener) motion.addListener(stopOnReduce);
+
+  // 写真の列は「半分」を二つ並べて半分ずつ送るので、半分が窓より狭いとループの終わりに右端が空く
+  // （縦長の写真の号・広い画面。0048 号・1920px で最大 約 214px。PR #111 のレビュー 4 件目）。
+  // 写真が読めてから半分の幅を測り、窓に届くまで半分の中身を繰り返して足す。速さは写真一枚あたりで据え置く
+  var track = reel.querySelector('.vol-reel-track');
+  var unitN = parseInt(getComputedStyle(reel).getPropertyValue('--reel-n'), 10) || 0;
+  var unit = Array.prototype.slice.call(track.children, 0, unitN);
+  var reps = 1;
+  function fill() {
+    var half = 0;   // 写真が全部読めてから測る（読めていない写真は幅 0 で、足しすぎる）
+    for (var i = 0; i < unitN * reps; i++) {
+      var im = track.children[i];
+      half += im.getBoundingClientRect().width + (parseFloat(getComputedStyle(im).marginRight) || 0);
+    }
+    if (!half || half >= reel.clientWidth) return;
+    var need = Math.ceil(reel.clientWidth / (half / reps));
+    var frag = document.createDocumentFragment();
+    for (var k = 0; k < need * 2; k++) unit.forEach(function (im) { frag.appendChild(im.cloneNode(false)); });
+    track.replaceChildren(frag);
+    reps = need;
+    reel.style.setProperty('--reel-n', unitN * reps);
+  }
+  function whenLoaded() {
+    if (unit.every(function (im) { return im.complete; })) fill();
+  }
+  if (unitN) {
+    unit.forEach(function (im) { if (!im.complete) { im.addEventListener('load', whenLoaded); im.addEventListener('error', whenLoaded); } });
+    window.addEventListener('resize', whenLoaded);
+    whenLoaded();
+  }
+
+  setPlaying(!motion.matches);
+  toggle.hidden = false;
+})();
+
+// ---------- 本文の外部リンクを新しいタブで（Issue #133） ----------
+// 本文（.post-body。記事・号の目次原稿・FAQ 等。記事の著者枠の紹介文 .article-body も）の中で、るびまの外へ出るリンクだけに
+// target="_blank" rel="noopener noreferrer" を付ける。サイト内（相対パス・同じホスト・本家の magazine.rubyist.net の絶対 URL）と
+// mailto: 等は従来どおり。md は無改造のまま。原稿に target が書いてあればそれを尊重する
+(function () {
+  var home = ['magazine.rubyist.net', location.host];
+  document.querySelectorAll('.post-body a[href], .article-body a[href]').forEach(function (a) {
+    if (a.hasAttribute('target')) return;
+    if (!/^https?:$/.test(a.protocol)) return;
+    if (home.indexOf(a.host) !== -1) return;
+    a.target = '_blank';
+    var rel = (a.getAttribute('rel') || '').split(/\s+/).filter(Boolean);
+    ['noopener', 'noreferrer'].forEach(function (r) { if (rel.indexOf(r) === -1) rel.push(r); });
+    a.setAttribute('rel', rel.join(' '));
+  });
 })();

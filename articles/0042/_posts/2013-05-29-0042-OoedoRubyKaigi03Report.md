@@ -4,14 +4,37 @@ title: RegionalRubyKaigi レポート (37) 大江戸 Ruby 会議 03
 short_title: RegionalRubyKaigi レポート (37) 大江戸 Ruby 会議 03
 created_on: 2013-05-29
 tags: 0042 OoedoRubyKaigi03Report regionalRubyKaigi
+authors:
+  - name: 郡司啓
+    github: gunjisatoshi
+    profile: |
+      [@gunjisatoshi](https://twitter.com/gunjisatoshi) (Asakusa.rb)
+
+      <span id="gunjisatoshi-asakusarb"></span>
+
+      前回の大江戸 Ruby 会議 01 に引き続き、レポート班として参加しました。Asakusa.rb は怖くないので、大江戸 Ruby 会議 03 に参加して興味を持たれた方は、普段の meetup にも是非顔を出してみてください。
+  - name: 菅井祐太朗
+    github: hokkai7go
+    profile: |
+      [@hokkai7go](https://twitter.com/hokkai7go) (Asakusa.rb)
+
+      <span id="hokkai7go-asakusarb"></span>
+
+      おうちからは会場まで徒歩 5 分で付きました。というのも前回の大江戸 Ruby 会議で清澄白河・門前仲町あたりの魅力について教えてもらったからなのでした。
+  - name: joker1007
+    github: joker1007
+    profile: |
+      [@joker1007](https://twitter.com/joker1007) (Asakusa.rb)
+
+      <span id="joker1007-asakusarb"></span>
+
+      昨年末に引っ越して浅草在住になり、Asakusa.rb に参加するようになりました。浅草は食事処が沢山あって気に入ってます。今回、大江戸 Ruby 会議にスタッフとして参加できた事を嬉しく思っています。
 ---
 {% include base.html %}
 
 
-## {% post_title articles/0042/2013-05-29-0042-OoedoRubyKaigi03Report %}
-
-### 開催概要
-: ![8564408660_9452806671.jpg](http://farm9.staticflickr.com/8531/8564408660_9452806671.jpg)
+## 開催概要
+![8564408660_9452806671.jpg](http://farm9.staticflickr.com/8531/8564408660_9452806671.jpg)
 
 開催日
 : 2013-03-16(土) 10:00 - 17:50
@@ -37,7 +60,7 @@ tags: 0042 OoedoRubyKaigi03Report regionalRubyKaigi
 大江戸 Ruby 会議 03 ツイートまとめ
 : [http://togetter.com/li/472551](http://togetter.com/li/472551)
 
-### はじめに
+## はじめに
 
 ![8563625056_86fa940c36.jpg](http://farm9.staticflickr.com/8530/8563625056_86fa940c36.jpg)
 
@@ -50,7 +73,7 @@ tags: 0042 OoedoRubyKaigi03Report regionalRubyKaigi
 ### 『A Rubyist life in London』 ([発表資料](https://speakerdeck.com/makoto_inoue/a-rubyist-life-in-london))
 
 #### [@makoto_inoue](https://twitter.com/makoto_inoue)
-: ![8564713948_1709b09293.jpg](http://farm9.staticflickr.com/8250/8564713948_1709b09293.jpg)
+![8564713948_1709b09293.jpg](http://farm9.staticflickr.com/8250/8564713948_1709b09293.jpg)
 
 今はロンドンに住んでいる [@makoto_inoue](https://twitter.com/makoto_inoue) さんのお話は、ロンドンでの暮らしと NewBamboo での働き方、海外から見た Rubyist の姿についてでした。Rubyist が他とは違うのは日本語リソースが多いことで、海外に向けて翻訳するチャンスがあり、しかも Rubyist はとても英語ができるのに長文を書くスタミナがなくてもったいないと海外から日本の Rubyist について思うところをおっしゃっていました。
 
@@ -67,7 +90,7 @@ tags: 0042 OoedoRubyKaigi03Report regionalRubyKaigi
 ### 『asakusa.rbに一年間通ったらこうなった』 ([発表資料](https://speakerdeck.com/katsyoshi/asakusa-dot-rbni-nian-jian-tong-tutarakounatuta))
 
 #### [@katsyoshi](https://twitter.com/katsyoshi)
-: ![8563612835_9d8c7dde4c.jpg](http://farm9.staticflickr.com/8090/8563612835_9d8c7dde4c.jpg)
+![8563612835_9d8c7dde4c.jpg](http://farm9.staticflickr.com/8090/8563612835_9d8c7dde4c.jpg)
 
 [@katsyoshi](https://twitter.com/katsyoshi) さんによる [mikutter](http://mikutter.hachune.net/) という Ruby で書かれた Twitter クライアントに関するお話でした。mikutter の動かし方から mikutter のプラグインの説明、mikutter で利用しているログ収集ツール [fluentd](http://fluentd.org/) の説明、また fluentd の安定版である [td-agent](https://github.com/treasure-data/td-agent) を ARM アーキテクチャで動作させた話など、「普段の Asakusa.rb で [@katsyoshi](https://twitter.com/katsyoshi) さんが黙々とやっていること」を存分に公開していただきました。
 
@@ -84,7 +107,7 @@ tags: 0042 OoedoRubyKaigi03Report regionalRubyKaigi
 ### 『Ruby の GC の問題点と改善手法についての一考察』 ([発表資料](http://www.atdot.net/~ko1/activities/oedorubykaigi03_ko1_pub.pdf))
 
 #### [@koichisasada](https://twitter.com/koichisasada)
-: ![8563616489_f081a72670.jpg](http://farm9.staticflickr.com/8368/8563616489_f081a72670.jpg)
+![8563616489_f081a72670.jpg](http://farm9.staticflickr.com/8368/8563616489_f081a72670.jpg)
 
 設立初期からの Asakusa.rb メンバーで、Ruby コミッタの ささだこういち ([@koichisasada](https://twitter.com/koichisasada)) さんによる基調講演があり、Ruby のGCについて、これまで改善してきた事とこれからの展望について、分かりやすく発表してくれました。ささださんは、現在 Heroku でフルタイムコミッタとして活躍しており、最近は  ~~ワンダと巨像~~  GC の改善に注力しているとのことです。
 
@@ -113,7 +136,7 @@ Ruby の GC は基本的には Mark&amp;Sweep 方式で実装されており、�
 ### 『Travis-ciでのemberjsのi18n』 ([発表資料](https://speakerdeck.com/randym/duo-yan-yu-emberjs-i18n))
 
 #### [@morgan_randy](https://twitter.com/morgan_randy)
-: ![8564721626_a727434028.jpg](http://farm9.staticflickr.com/8386/8564721626_a727434028.jpg)
+![8564721626_a727434028.jpg](http://farm9.staticflickr.com/8386/8564721626_a727434028.jpg)
 
 [@morgan_randy](https://twitter.com/morgan_randy) さんによる、JavaScript の MVC フレームワークである [Ember.js](http://emberjs.com/) を多言語に対応させるお話でした。Ember.js は JavaScript を利用した静的なサイトを作成するのに利用され、[Travis CI](https://travis-ci.org/) の Web クライアントとしても利用されています。[@morgan_randy](https://twitter.com/morgan_randy) さんは rake-pipeline-i18n-filter と localeapp-handlebars_i18n を利用して多言語用 YAML を JSON に変換して Ember.js による多言語対応の静的なサイトを構築するデモを実施されていました。
 
@@ -130,7 +153,7 @@ Ruby の GC は基本的には Mark&amp;Sweep 方式で実装されており、�
 ### 『Asakusa.rb vs. the World』 ([発表資料](https://speakerdeck.com/a_matsuda/asakusa-dot-rb-vs-the-world))
 
 #### [@a_matsuda](https://twitter.com/a_matsuda)
-: ![8564724310_fa86fbd143.jpg](http://farm9.staticflickr.com/8107/8564724310_fa86fbd143.jpg)
+![8564724310_fa86fbd143.jpg](http://farm9.staticflickr.com/8107/8564724310_fa86fbd143.jpg)
 
 [@a_matsuda](https://twitter.com/a_matsuda) さんによる、Asakusa.rb という「地の利」を生かして世界に打って出よう、というお話でした。Asakusa.rb には Ruby コミッターが参加することも多く、ここでしか聞くことのできない情報もあります。これは世界でも特異な環境であるから、この「位置エネルギー」を利用しようとのことでした。また「日本人である」ということはコミュニティに対して多様性を提供することができる、というメリットもあるそうです。
 
@@ -149,7 +172,7 @@ Ruby の GC は基本的には Mark&amp;Sweep 方式で実装されており、�
 ### 『From 0 to 1: How to Get Involved in "Open Source"』 ([発表資料](https://speakerdeck.com/yuki24/from-0-to-1-how-to-get-involved-in-open-source))
 
 #### [@yuki24](https://twitter.com/yuki24)
-: ![8564725856_e996d4a059.jpg](http://farm9.staticflickr.com/8516/8564725856_e996d4a059.jpg)
+![8564725856_e996d4a059.jpg](http://farm9.staticflickr.com/8516/8564725856_e996d4a059.jpg)
 
 [@yuki24](https://twitter.com/yuki24) さんによる、今までオープンソースに貢献したことのない人を対象とした「貢献のしかた」についてのお話でした。オープンソースへの貢献のしかた自体がひとつのスキルのようなものとのことで、良いバグレポートの書き方、良いバグ修正パッチの書き方を解説されていました。また心構えとしては、コードリーディングのスキルを高める、英語を学ぶなども必要とのことです。オープンソースのソフトウェアを利用していて不具合に遭遇したら、そのソフトウェアに何らかの貢献をすることで、そのソフトウェアを利用している他の人の問題解決にもつながるので、ぜひ「貢献する人」になってみてはいかがでしょうか。
 
@@ -166,7 +189,7 @@ Ruby の GC は基本的には Mark&amp;Sweep 方式で実装されており、�
 ### 『桐島、Rubyやめるってよ』 ([発表資料](http://www.slideshare.net/authorNari/ruby-17269278))
 
 #### [@nari3](https://twitter.com/nari3)
-: ![8564726104_00031778bb.jpg](http://farm9.staticflickr.com/8231/8564726104_00031778bb.jpg)
+![8564726104_00031778bb.jpg](http://farm9.staticflickr.com/8231/8564726104_00031778bb.jpg)
 
 [@nari3](https://twitter.com/nari3) さんによる、プログラミングへの向きあい方についてのお話でした。プログラミングは楽しいけれど、すごいプロダクトは誰もが作れるわけでもなく、またスター級のプログラマと比較してしまうと、どうしても見劣りしてしまいます。そんな劣等感に苛まれないようにするためには、すごいプロダクトを作ろうと意気込むのではなく、プログラミング自体を楽しむようにすると良いとのことでした。またプログラミング自体を楽しむものとして「プログラミングコンテスト」の紹介をされていましたので、興味のある方はチャレンジしてみてはいかがでしょうか。
 
@@ -182,20 +205,6 @@ Ruby の GC は基本的には Mark&amp;Sweep 方式で実装されており、�
 [@kakutani](https://twitter.com/kakutani) さん 撮影 [http://www.flickr.com/photos/kakutani/sets/72157633016122230/](http://www.flickr.com/photos/kakutani/sets/72157633016122230/)
 
 [@hsbt](https://twitter.com/hsbt) さん 撮影 [http://www.flickr.com/photos/hsbt/sets/72157633013243016/](http://www.flickr.com/photos/hsbt/sets/72157633013243016/)
-
-## 書いた人たち
-
-### [@gunjisatoshi](https://twitter.com/gunjisatoshi) (Asakusa.rb)
-
-前回の大江戸 Ruby 会議 01 に引き続き、レポート班として参加しました。Asakusa.rb は怖くないので、大江戸 Ruby 会議 03 に参加して興味を持たれた方は、普段の meetup にも是非顔を出してみてください。
-
-### [@joker1007](https://twitter.com/joker1007) (Asakusa.rb)
-
-昨年末に引っ越して浅草在住になり、Asakusa.rb に参加するようになりました。浅草は食事処が沢山あって気に入ってます。今回、大江戸 Ruby 会議にスタッフとして参加できた事を嬉しく思っています。
-
-### [@hokkai7go](https://twitter.com/hokkai7go) (Asakusa.rb)
-
-おうちからは会場まで徒歩 5 分で付きました。というのも前回の大江戸 Ruby 会議で清澄白河・門前仲町あたりの魅力について教えてもらったからなのでした。
 
 ----
 

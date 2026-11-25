@@ -52,15 +52,25 @@ _layouts/
   home.html      … トップページ（案A）。_includes/home/ の5節を並べるだけ。帯を紙面いっぱいに敷くので幅の檻なし
   default.html   … 汎用ページ（FAQ・バックナンバー等。page.wide で広幅 1080px。
                    page.listing で一覧モード: .post-body の組版を着せず、案A の面として素に戻す）
-  post.html      … 記事 + 号 index の二役（tags に 'index' を含むと号モード）。記事モードは proto/a/article.html の翻訳:
+  post.html      … 記事 + 号 index の二役（tags に 'index' を含むと号モード）。
+                   号モード（号のページ・Issue #4）: 窓幅いっぱいの頭（volume/hero.html）の下に、目次原稿の本文を 1080px で流す。
+                   目次は本文の中の index_toc.md が組む。本文に目次を書いている号（0064 号まで）は CSS で罫線の目次の行に整えるだけ。
+                   記事モードは proto/a/article.html の翻訳:
                    記事の頭の下の本文の列（.article-main）の右に柱を立て、サイドバー（著者・目次・共有）はその中で sticky。
                    本文と柱は一組で画面の中央、記事の頭はその上に窓幅いっぱいの帯（Issue #90）。1120px 以下は本文の上の三枠に畳み、SHARE は画面下に浮かぶ
   series.html    … シリーズページ（プラグインが自動生成）
 _includes/
   base.html      … 相対パス計算（下記「罠」参照）
   renewal_head.html / renewal_header.html / renewal_footer.html
-  index_toc.md   … 号の目次タイル。articles_in_volume があれば編集部キュレーション版、
-                   無ければ同号ディレクトリの記事を自動収集（WIP号用）
+  index_toc.md   … 号の目次（Issue #4）。振り分けは home_data.rb が済ませて page.volume_toc に配る（目次原稿の順は変えない）:
+                   巻頭言（一行）→ 記事のカード（上ほど大きく: 大 2 列 / 中 3 列 / 小 4 列）→ 常設記事・外部リンク（一行ずつ）
+                   → 編集後記（常設記事と同じ一行・書いた人つき。本文は載せない）。articles_in_volume が無い WIP 号は同号ディレクトリの記事を新しい順に自動収集し、
+                   「この号はただいま編集中です」のお知らせは、題字の段の紹介文の下（volume/hero.html）と本文の最後（post.html）に置く
+  volume/        … 号のページの部品: hero（頭。ヘッダ直下に号の写真 最大 5 枚を一列で右から左へ流す飾りの帯 → 題字の段
+                   〔誌名・発行年月・号数 | 縦罫 | 誌の紹介〕。本文の誌の紹介の一文は post.html が外す）/ toc_card（目次の記事一枚。
+                   トップと同じ .card。写真の無い記事はどの段でも色面を置かず題と説明文だけ（.vol-card-text）。題と説明文の字は写真の有る無しで変えず段ごとに一つ。難易度は日付の隣に小さな字）
+  icon_wip.html  … 「編集中」の印（Material Icons の construction＝工事の道具をインライン SVG・単色。鉛筆は Edit ボタンに見えるのでやめた）。編集中のお知らせ（volume/wip_note.html。題字の段の紹介文の下と本文の最後の二か所・赤枠赤字）で使う
+  tile_authors.html … 号の目次のカードの著者欄（author_chip.html の wide を着る。トップのカードと同じ: 1 名 A / 2 名 A・B / 3 名以上は顔 2 つ重ね「A ほか」）
   series_row.html … シリーズ一覧の一枚（地色の板。名前 → 紹介 → 最新 4 本のタイル → 本数とすべて読む。写真の無い記事は題と説明文だけ）
   listing_head.html … 一覧ページの頭（バックナンバー・シリーズ一覧・シリーズページ。Issue #37）
   volume_spread.html … バックナンバー一覧の号の見開き（一号一行。左に号の写真 3 枚、右に号数と目次の抜粋 6 本）
@@ -73,6 +83,7 @@ _includes/
   icon_chevron.html … 矢印はこれ一本（Material Icons の chevron をインライン SVG）
   share_links.html … 共有ボタン3つ（X / Facebook / はてブ）。フッタと記事サイドバーで共用
   article/       … 記事ページの部品: rail_author（書いた人）/ recommend（最新号・同じシリーズ・最新記事）
+                   / backnumber（連載一覧。書いた人の枠の後ろ・Issue #137）
 _data/
   series.yml     … シリーズ台帳（26本）。1件足すと /series/<tag>/ ページ・一覧・ナビに自動反映
   authors.yml    … 著者台帳。キーは記事 frontmatter の post_author と完全一致。
@@ -80,13 +91,20 @@ _data/
 _plugins/
   series_pages.rb    … series.yml から /series/<tag>/ を生成
   home_data.rb       … トップのデータ供給（site.data.home）。記事に first_image / published_on /
-                       author_list / volume_num を足す。任意 frontmatter: 号 index の hero_image /
-                       hero_caption / special_title、記事の thumbnail_text・afterword（文末の「編集後記」。post.html が読む）
+                       author_list / volume_num を足す。号 index には volume（号の概要）と volume_toc（役どころで分けた目次。
+                       編集後記の本文の HTML つき）を配る（Issue #4）。任意 frontmatter: 号 index の hero_image /
+                       hero_caption / special_title、記事の thumbnail_text・thumbnail_image（本文の一枚目がカードに向かない時にタイル・号の写真に使う一枚）・message_list（寄せられたコメント集。「コメント」「メッセージ」の節の「### 名前」＋本文を js/renewal.js が Hotlinks と同じ dl に組み替える）・afterword（文末の「編集後記」。post.html が読む）
                        （全部無くても動く）
   author_note.rb     … 本文の「著者について」節をビルド時に切り出し、文末の著者枠へ移す（Issue #44）。md は無改造。
                        連名は人名見出しを台帳と照合して著者ごとに割り振る（a.note）。一人でも照合できなければ塊のまま。
                        台帳の bio より優先。長い節と Hotlinks（ゲスト紹介）は本文に残す。
                        article_content だけを加工し、post.content は RSS 用に全文を保持。元の見出し id は移設先に引き継ぐ
+  backnumber.rb      … 本文の末尾の「… 連載一覧」「バックナンバー」節（箇条書き一つ）をビルド時に切り出し、文末の書いた人の後ろへ移す（Issue #137）。
+                       md は無改造・post.content は RSS 用に全文のまま。連載名の繰り返しを畳み「【第 N 回】」を回の数字に分け、今の回を灯す。
+                       元の見出し id は移設先に引き継ぐ。形の違う節は本文に残す
+  foreword_title.rb  … 巻頭言の記事ページで、本文の頭の見出し（題）を外す（記事の頭の題に出すので二度出さない）。md は無改造。
+                       題（headline）は home_data.rb が md の頭の見出し（# / ## / ###）から拾う。記事の頭の題は headline だけ、
+                       <title>・og:title・RSS は「NNNN 号 巻頭言：題」。題の無い 0026・0044・0056 号は「NNNN 号 巻頭言」のまま
   volume_index.rb    … 号の目次（本文の節 / articles_in_volume）から「この号の記事と目次の紹介」を引く部品。difficulty / summary が使う
   summary.rb         … 記事の説明文 summary を決める（Issue #47-3）。目次の一言紹介 → 本文の冒頭の地の文 → 無し（head がサイトの説明に倒す）。
                        新しく文は作らない・frontmatter の欄も足さない。meta description / og:description と WIP 号の目次タイルが使う
@@ -99,7 +117,7 @@ _plugins/
   staging_noindex.rb … CF のビルド（環境変数 WORKERS_CI）の時だけ全ページ noindex + _headers の X-Robots-Tag +
                        robots.txt を出す。本家・ローカルでは何もしない（手元で試すなら RUBIMA_STAGING=1）
 css/renewal.css  … リニューアルの全スタイル。素の CSS 一本・ビルド無し（旧 theme.css 等は未使用のまま残置）
-js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格 + md 自前目次の残骸掃除 + 狭幅 SHARE の出し入れ
+js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇格 + md 自前目次の掃除（効いている目次は外して柱を深く） + 狭幅 SHARE の出し入れ
                    + トップの本棚（スクロール・ポップ）+ ヘッダ右端の配色スイッチ（Issue #7）
                    + トップのヒーローのスライドショー（Issue #29-1。最大 5 枚・hero_image は 1 枚目に固定）
                    + バックナンバー一覧の年の目次で、読んでいる年を灯す（Issue #37）
@@ -111,6 +129,13 @@ tools/
   rubimakun/       … るびまくんの下書きを組む台本（Issue #27）。形の正本は poses.js（ES3 で書く。Illustrator と node が同じものを読む）。
                      preview.js で SVG の下見、build.sh で Illustrator に組んで .ai に保存（macOS + Illustrator。組む時に Illustrator が前に出る）。
                      出力は proto/rubimakun/。taea が .ai を手で仕上げ始めたら台本は用済み（流し直すと上書きする）
+  people_flow.rb   … 号の流し込み（Issue #114）: 記事の authors: / guests: と号の articles_in_volume を一度に書く。
+                     先に people_census.rb → people_ids.rb（名寄せ。判定の正本は people_merges.yml）。全号が済んだら撤去（#101）
+  audit_nagashikomi.rb … 流し込み後の品質監査（Issue #114）: origin/master の元著者節から URL / @handle / 画像 / 見出し括弧書きが
+                     落ちていないか、people_merges.yml の確定 github: が漏れていないかを検査（bundle exec ruby tools/audit_nagashikomi.rb [号範囲]）
+  review/          … 検分帳（Issue #114）: pages.rb（ページの一覧とデータの警告）→ shoot.mjs（Playwright で撮って画面を測る。
+                     横はみ出し・読めない画像・書いた人の枠の欠け。--check-only で測るだけ）→ sheet.html（Artifact の本体。判定は db の verdicts）。
+                     開発用の Node（cd tools/review && npm install）。サイトのビルドには使わない。出力は tmp/review/（git に入らない）
 .github/workflows/
   kaikan.yml       … 開巻の自動 PR（新しい号の最初の記事 push で発火）
 articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（*-index.md）
@@ -129,6 +154,48 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
    選んだ値は `localStorage` の `rubima-theme`、描画前に `renewal_head.html` のインラインスクリプトが当てる
 5. **WIP号方式**: 号 index の frontmatter `wip: true` で「🚧 編集中」表示 + noindex + 目次自動収集。
    Ship = 巻頭言 + `articles_in_volume` を書いて `wip` を外す（詳細: taea.esa.io posts/1027）
+
+## 書いた人（authors:）の決め方（号の流し込み・検分の物差し。Issue #114・2026-11-23 taea 判）
+
+書いた人の欄は「**記事の文を書いた人**」の欄。顔・GitHub・紹介文・著者ごとの一覧（#101）は一人を指す前提で作ってある。
+クレジットを漏れなく拾う場ではない。流し込みも検分（敵対的レビュー含む）もこの物差しで測ること。
+
+**入れる**
+- 本文の「書いた人：」の行、節ごとの「書いた人」の欄、本文末の署名（例: 0042 福岡 Ruby 会議 01 の「@morygonzalez ＆ @Spring_MT」。
+  署名に並ぶ人は、一部の節しか書いていなくても全員入れる）
+- 役つきで本文に名がある人: 訳（`role: 訳`）・注釈（`role: 注釈`。例: 0037 の「書いた人：yhara (注釈：nari3)」）・編集・まとめ
+- 対談・インタビュー: 聞き手は `authors:` に `role: 聞き手`、語り手は `guests:`
+- 本文に個人の書き手があれば**個人だけ**。元の目次の名乗りが「〇〇 Ruby 会議 NN 実行委員会」でも団体は並べない
+
+**入れない**
+- **撮影・写真提供の人**（名前は本文の「写真の提供」の節に残る。入れると収拾がつかない）
+- **寄せ書き**: 編集後記（EditorsNote）・周年のたより（NNNN-Comments）・特集の入口の「識者からのメッセージ」など。
+  一人ずつ署名があっても `るびま編集部`（github: rubima）か、元の目次の署名（例: 0041 200Special の「編集：ささだ」）で畳む
+- **文末のあいさつだけに名がある人**（例: 0040 岡山 Ruby 会議 01 の「最後に　実行委員長　山口真央」）。レポートの書き手とは言えない
+- 敬称（「高井さん」）や、サービス上の別名（Flickr の「recompile_net」）のままの名前。台帳（`tools/people_merges.yml`）の本名に寄せる
+
+**人数は 6 人くらいが目安**（`authors:` の数。語り手の `guests:` は別に数える・2026-11-23 taea 判）。決まりではなく目安。
+新しく個人に開く時、7 人以上になりそうなら団体名（元の目次の署名）で畳むか taea に相談する。
+例: 0035 rk10interview は聞き手 6 人で個人のまま。前から 7 人の 0043 RubyKaigi2013・0050 松江 Ruby 会議 05 もそのまま（畳まない）。
+人数に関わらず、**呼び名（「みうら」「中村」）だけで誰か分からない人が多い**なら団体名のまま（例: 0036 RubyConf2011 は「RubyConf 参加者一同」）。
+
+**書く欄は `name` / `github` / `role`（と `profile`）だけ。`x:` は書かない**（2026-11-23 廃止）。X のハンドルは表示に使わない
+（署名に出すのは GitHub だけ・顔も GitHub だけ）ので、本文に「@handle」があっても frontmatter には持ち込まず、
+名寄せ帳（`tools/people_merges.yml` の `x:`）に置く。`tools/check_renewal.rb` が frontmatter の `x:` を見つけると落ちる。
+理由: X のアカウントは人の紐づけに使えず、みんなが書いているものでもないのでリニューアルの必須要件ではない。欄を設けると書き手・編集の手間も増える。
+ただし**紹介文の原文に筆者の意思で書かれていたアカウント**（「著者について」の人名見出しの「郡司啓(@gunjisatoshi)」等）は落とさない。
+流し込みで見出しが名前だけになった時は、原文の書き方のまま（リンク付きならリンク付き）`profile:` の頭に一行で戻す。所属・本名の書き添えも同じ（2026-11-24 taea 判）
+
+**個人が分からない時だけ**団体名（「〇〇 Ruby 会議 NN 実行委員会」）のまま。迷ったら本家の号の目次の「書いた人 :」を基準にする。
+
+**検分・レビューで直す時の作法**
+1. 直すのは**誤り**だけ（違う人に付いている・名前の誤記・切れたリンク・本文に無い人）。**足せる情報**（クレジットの補い・ID の追加）は PR に入れず、一覧で提案する
+2. マージ済みの号と**書き方が変わる直し**（例: 編集後記を個人に開く）は入れずに「要相談」として出す。揃いが網羅より先
+3. 書いた人を変える時は、**本文の根拠の行**（ファイルと行番号・引用）を PR に添える
+4. 触るのは frontmatter だけ。本文・plugin・CSS には触らない（仕組みの直しが要るなら別に相談）
+5. 名前を替えたら `tools/people_merges.yml` にも足す
+6. **紹介文（`profile:`）の切れたリンクは張り替えない**。紹介文は本文の「著者について」から移した本人の文なので、当時のまま残す
+   （web.archive.org の保存版や今のサイトへの張り替えはしない・2026-11-23 taea 判）。本家が揃えた張り替え（RubyEventCheck の cosen.se 等）の漏れを合わせるのは可
 
 ## スタイリングの掟（2026-11-14 改定・素の CSS に戻した。Issue #66）
 
@@ -179,10 +246,16 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
   `bundle lock --add-platform` は既存プラットフォームを落とすことがあるので、実行後に3つ揃っているか確認
 - **同じブランチを複数 worktree で checkout できない**（git の掟）
 - 号レイアウトの判定は `page.tags contains 'index'`。`articles_in_volume` の有無で判定してはいけない（WIP号に無いため)
+- **号の目次（.vol-toc）は目次原稿の本文（.post-body）の中に置かれる**。本文の組版（段落の空き・リンクの下線・画像の余白と角丸）を
+  かぶるので、templates 層の `:where(.vol-toc) :where(…)` で素に戻している（詳細度ゼロ。部品の指定は全部これに勝つ）。
+  目次に部品を足す時、components 層に書くと `.post-body p` 等に負ける——templates 層の index_toc.md の節に書くこと
+- **index_toc.md の出力の根は block 要素（div）にする**。`<a>` 等のインライン要素で始めると kramdown が段落として読み、空行で割れる
 - **記事本文（.article-body）は reset の外**。20 年分の md が UA 既定の余白（ul の字下げ等）に頼っているので、
   記事の飾り（見出し・サイドバー・文末・レコメンド）だけに `.article-chrome` を貼って素に戻している
 - **md 自前の目次 `- Table of content` + `{:toc}` は約 200 記事で効いていない**（`{:toc}` が字下げされていて kramdown が拾わない）。
-  サイドに目次を作るので、js/renewal.js がその一行と直前の「目次」見出しを本文から外している
+  サイドに目次を作るので、js/renewal.js がその一行と直前の「目次」見出しを本文から外している。
+  **効いている約 200 記事（`#markdown-toc`）も本文から外し、その記事だけ柱の目次を h4 以下まで深くする**
+  （柱は普段 h2・h3 だけ。md の目次は h4 以下も拾うので、ただ外すと 151 本で道案内が欠ける。2026-11-20 taea 判）
 - 「描画据え置き」工事（HTML の class や CSS の書き方が変わるリファクタ）の検収は `tools/shot-compare.sh`
   （Chrome headless 決定論スクショ + ImageMagick 画素比較。使い方はスクリプト冒頭）。
   既定でライト / ダーク両方撮る。`PAGES` / `RESP_PAGES` で撮るページを差し替えられる。
@@ -213,6 +286,9 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
   （ヒーローのスライド操作が JS 無しでも見えていた。Tailwind 時代からの見落とし・2026-11-15 に直した）
 - **案A の面（.site-header / .home / .site-footer / 記事の飾り .article-chrome）の中だけ余白とリンクを素に戻している**（preflight を
   入れていないため。renewal.css の components 層の `:where(...)` リセット）。この外に案A の部品を持ち出す時は余白に注意
+- **横のはみ出しの犯人は要素とは限らない**。本文に生で書いた長い URL や長い文中の code は、折れない文字として箱を突き破る
+  （要素の幅を測っても見つからない）。`.article-body` の `overflow-wrap: break-word` で折っている（2026-11-19。それまでスマホで 5 本はみ出していた）。
+  `tools/review/shoot.mjs` は子を一つずつ隠してはみ出しが消える枝を辿るので、文字が犯人でも名指しできる
 
 ## 関連ドキュメント（taea.esa.io）
 

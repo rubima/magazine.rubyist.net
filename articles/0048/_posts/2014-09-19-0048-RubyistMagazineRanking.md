@@ -4,6 +4,9 @@ title: 0048 号 アクセスランキング
 short_title: 0048 号 アクセスランキング
 created_on: 2014-09-19
 tags: 0048 RubyistMagazineRanking
+authors:
+  - name: hsbt
+    github: hsbt
 ---
 {% include base.html %}
 

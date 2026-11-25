@@ -4,6 +4,12 @@ title: 権限管理のgem、Punditの紹介
 short_title: 権限管理のgem、Punditの紹介
 created_on: 2014-06-30
 tags: 0047 IntroductionToPundit
+authors:
+  - name: 鈴木雄大
+    profile: |
+      [@nekogeruge_987](https://twitter.com/nekogeruge_987)
+
+      (有) エクスヴィジョンズ所属。最近Webサービス企業から小規模SIerに転職し、Ruby、Railsの受託開発の仕事をしています。Hubotに会社の雑務を行わせるのがマイブーム。
 ---
 {% include base.html %}
 
@@ -768,10 +774,4 @@ Rails以外でも使えなくも無いですが、基本的にRailsで使われ�
 ### どこまでテストを行うか
 
 これは個人的な悩みなのですが、サンプルアプリケーションではshared_exampleとshared_contextを利用してユーザーのコンテキストごとに全てテストを実行するようにしています。書いた時はこれで良いと思っていたのですが、リソースが増えてくるにつれてテストの量がふくれ上がってきます。権限のカバーができているかはpoliciesに任せてしまい、controllerやrequestのテストにおいては全てのユーザーコンテキストをカバーするのではなく、権限管理の異常系はクリティカルな部分のみに絞ったり、特定のリソースの全ケースをカバーするのみにとどめても良いのかもしれません。このあたりのご意見をプルリクエストや[twitter](https://twitter.com/nekogeruge_987)でいただけるととても嬉しいです。
-
-## 著者について
-
-鈴木雄大 ([@nekogeruge_987](https://twitter.com/nekogeruge_987))
-(有) エクスヴィジョンズ所属。最近Webサービス企業から小規模SIerに転職し、Ruby、Railsの受託開発の仕事をしています。Hubotに会社の雑務を行わせるのがマイブーム。
-
 

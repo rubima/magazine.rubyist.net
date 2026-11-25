@@ -3,8 +3,14 @@ layout: post
 title: RegionalRubyKaigi レポート (91) TokyuRuby 会議 16 レポート
 short_title: RegionalRubyKaigi レポート (91) TokyuRuby 会議 16 レポート
 tags: 0066 tqrk regionalRubyKaigi
-post_author: motohiromm
 created_on: 2026-01-20
+authors:
+  - name: もとひろ みきこ
+    github: motohiro-mm
+    profile: |
+      [@motohiromm](https://x.com/motohiromm)
+
+      TokyuRuby 会議 16 るびま担当。Rails エンジニア。FjordBootCamp 卒業生。
 ---
 {% include base.html %}
 
@@ -226,7 +232,3 @@ Tokyu 沿線を軸に (沿線外の参加も大歓迎)、Rubyist を中心とし
 食事やお酒を楽しみつつ、Ruby の話題で盛り上がったり、新しい仲間との出会いを楽しんだりしています。
 まずは [Facebook](https://www.facebook.com/groups/928069233888488/) グループからお気軽にご参加ください。
 
-## 著者について
-
-もとひろ みきこ ([@motohiromm](https://x.com/motohiromm))
-TokyuRuby 会議 16 るびま担当。Rails エンジニア。FjordBootCamp 卒業生。

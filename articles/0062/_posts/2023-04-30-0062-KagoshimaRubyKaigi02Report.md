@@ -3,10 +3,11 @@ layout: post
 title: RegionalRubyKaigi レポート (83) 鹿児島 Ruby 会議 02
 short_title: RegionalRubyKaigi レポート (83) 鹿児島 Ruby 会議 02
 tags: 0062 regionalRubyKaigi
-post_author: okuramasafumi
 created_on: 2023-04-30
+authors:
+  - name: okuramasafumi
+    github: okuramasafumi
 ---
-
 {% include base.html %}
 
 ## はじめに

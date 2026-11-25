@@ -4,6 +4,15 @@ title: map と collect、reduce と inject ―― 名前の違いに見る発想
 short_title: map と collect、reduce と inject ―― 名前の違いに見る発想の違い
 created_on: 2012-05-22
 tags: 0038 MapAndCollect
+authors:
+  - name: 郡司啓
+    github: gunjisatoshi
+    profile: |
+      [@gunjisatoshi](http://twitter.com/gunjisatoshi/)
+
+      <span id="郡司啓-gunjisatoshi"></span>
+
+      [Asakusa.rb](http://asakusa.rubyist.net/) の黒こしょうせんべい担当。Asakusa.rb は毎週火曜日 19:30 頃から東京下町のどこかで開催されていますので、お近くをお通りの方は是非お立ち寄りを。
 ---
 {% include base.html %}
 
@@ -410,12 +419,6 @@ inject は「値をプールしておくバケツを用意しておき、デー�
 このフレームワークの名前が「MapReduce」なのも興味深いですね。なぜ「CollectInject」ではなかったのでしょうか。おそらくこれは「並列処理」のためだと思われます。map も reduce も「やりたいことを宣言的に書いておけば、あとはコンピューターが頑張ってくれる」という発想のため、ユーザーはフレームワークの裏側の並列処理を意識することなく巨大なデータを扱えそうなイメージですよね。対する collect や inject は、コンピューターがどんな処理をしているかが分かりやすい半面、並列処理をするには色々と工夫が必要そうな印象を受けます。
 
 こんな感じで名前の由来を紐解いていくと、色々と想像できて楽しいですね。「この処理には、なぜこのような名前が付いているのだろう？」と疑問を持ったら、是非その由来を調べて見てください。きっと新しい発見がありますよ。
-
-## 著者について
-
-### 郡司啓 ([@gunjisatoshi](http://twitter.com/gunjisatoshi/))
-
-[Asakusa.rb](http://asakusa.rubyist.net/) の黒こしょうせんべい担当。Asakusa.rb は毎週火曜日 19:30 頃から東京下町のどこかで開催されていますので、お近くをお通りの方は是非お立ち寄りを。
 
 ----
 

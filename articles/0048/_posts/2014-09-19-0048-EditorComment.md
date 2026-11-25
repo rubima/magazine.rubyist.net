@@ -4,6 +4,13 @@ title: Rubyist Magazine 十周年
 short_title: Rubyist Magazine 十周年
 created_on: 2014-09-19
 tags: 0048 EditorComment
+authors:
+  - name: 郡司啓
+    github: gunjisatoshi
+    profile: |
+      [@gunjisatoshi](https://twitter.com/gunjisatoshi)
+
+      Rubyist Magazine 編集者のひとり。最近は本業のほうが若干忙しく、実は今年はあんまり編集にも関われていなかったりします (すいません)。
 ---
 {% include base.html %}
 
@@ -126,11 +133,4 @@ Vagrant や Puppet といった DevOps の記事、Backbone.js と Rails の組�
 るびまは 10 周年を迎えました。ありがたいことです。10 年継続する、というのはすごいことですね。今後どこまで続けられるのかは分かりませんが、続けていけるといいですね。
 
 というわけで、こんなるびまに、記事書いてみませんか？　もしくは、編集者になって、記事を編集してみませんか？
-
-## 著者について
-
-### 郡司啓 ([@gunjisatoshi](https://twitter.com/gunjisatoshi))
-
-Rubyist Magazine 編集者のひとり。最近は本業のほうが若干忙しく、実は今年はあんまり編集にも関われていなかったりします (すいません)。
-
 

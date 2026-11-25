@@ -4,13 +4,21 @@ title: RegionalRubyKaigi レポート (53) とちぎ Ruby 会議 06
 short_title: RegionalRubyKaigi レポート (53) とちぎ Ruby 会議 06
 created_on: 2015-09-06
 tags: 0051 TochigiRubyKaigi06Report regionalRubyKaigi
+authors:
+  - name: 大垣 昌紀
+    profile: |
+      東京在住。でも心はtoRuby。
+  - name: 稲見 宏之
+    profile: |
+      栃木を愛するWEB系エンジニア
+  - name: 角田 祥太
+    profile: |
+      Rubyの勉強と子育てに奮闘中
 ---
 {% include base.html %}
 
 
-## とちぎ Ruby 会議 06
-
-### はじめに
+## はじめに
 
 2015 年 6 月 20 日、とちぎ Ruby 会議 06 が開催されました。
 今回のテーマは「大切にしていること」です。とちぎ Ruby の会(toRuby)が 100 回を越えた節目の年ということで、Ruby の父まつもとゆきひろさんを迎え、「大切にしていること」をテーマに様々な発表が行われました。
@@ -122,17 +130,6 @@ toRuby の勉強会の詳細です。
 * 月例勉強会 : 毎月第一水曜日 18:30 ～ 西那須野公民館
 * 分科会 : 毎月一回 流動的ながら主に土曜日 今泉地域コミュニティセンター
 
-
-## 書いた人
-
-大垣 昌紀
-: 東京在住。でも心はtoRuby。
-
-稲見 宏之
-: 栃木を愛するWEB系エンジニア
-
-角田 祥太
-: Rubyの勉強と子育てに奮闘中
 
 ## 謝辞
 

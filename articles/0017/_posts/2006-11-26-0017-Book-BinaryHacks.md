@@ -4,13 +4,15 @@ title: 書籍紹介『Binary Hacks』
 short_title: 書籍紹介『Binary Hacks』
 created_on: 2006-11-26
 tags: 0017 Book
+authors:
+  - name: ささだ
+    github: ko1
 ---
 {% include base.html %}
 
 
 編集：ささだ
 
-## 書籍紹介『Binary Hacks』
 {% isbn_image('4873112885', '') %}
 
 書名

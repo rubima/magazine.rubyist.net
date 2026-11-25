@@ -4,13 +4,19 @@ title: RegionalRubyKaigi レポート (34) 福岡 Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (34) 福岡 Ruby 会議 01
 created_on: 2013-05-29
 tags: 0042 FukuokaRubyKaigi01Report regionalRubyKaigi
+authors:
+  - name: morygonzalez
+    github: morygonzalez
+    profile: |
+      [@morygonzalez](https://twitter.com/morygonzalez)
+  - name: Spring_MT
+    profile: |
+      [@Spring_MT](https://twitter.com/Spring_MT)
 ---
 {% include base.html %}
 
 
-## {% post_title articles/0042/2013-05-29-0042-FukuokaRubyKaigi01Report %}
-
-### はじめに
+## はじめに
 
 福岡でほぼ隔週で開催されている [Fukuoka.rb](http://www.facebook.com/groups/fukuokarb/) のメンバーの [@Spring_MT](https://twitter.com/Spring_MT) が中心となって、福岡での Ruby 会議が開催されました。
 福岡では 2008 年に「九州 Ruby 会議 01」が開催されていますが、それ以来 4 年ぶりの開催となりました。
@@ -26,8 +32,7 @@ tags: 0042 FukuokaRubyKaigi01Report regionalRubyKaigi
 :   [@Spring_MT](https://twitter.com/Spring_MT)
 
 ![logo-300.jpg]({{base}}{{site.baseurl}}/images/0042-FukuokaRubyKaigi01Report/logo-300.jpg)
-:  
-<br />
+
 : <br />
 
 後援
@@ -39,7 +44,7 @@ tags: 0042 FukuokaRubyKaigi01Report regionalRubyKaigi
 [福岡Ruby会議のtweetまとめ](http://togetter.com/li/416276)
 : 
 
-### DCI: Let the code do the talking (招待講演)
+## DCI: Let the code do the talking (招待講演)
 ![002s.jpg]({{base}}{{site.baseurl}}/images/0042-FukuokaRubyKaigi01Report/002s.jpg)
 
 * 発表者
@@ -54,8 +59,8 @@ tags: 0042 FukuokaRubyKaigi01Report regionalRubyKaigi
 
 「Rails のほう向いて仕事しちゃいけせんよ、ユーザのほう向いてください」という言葉はとても心に響きました。
 
-### Enumerator::Lazy の使いかた
-: ![003](http://f367.oreoka.com/photos/269/medium.jpg)
+## Enumerator::Lazy の使いかた
+![003](http://f367.oreoka.com/photos/269/medium.jpg)
 
 * 発表者
   * [@nagachika](https://twitter.com/nagachika)
@@ -68,8 +73,8 @@ Yokohama.rb で一度発表された内容に一部追加した内容の発表�
 会議当日はまだ Ruby 2.0 はリリース前で、Module#prepend や消えるかもしれなかった Refinements についても説明していただきました。
 メインの Enumerator::Lazy に関してはライブコーディング形式で解説していただきました。
 
-### 初心者エンジニアのシステム構築失敗談
-: ![004](http://f367.oreoka.com/photos/275/medium.jpg)
+## 初心者エンジニアのシステム構築失敗談
+![004](http://f367.oreoka.com/photos/275/medium.jpg)
 
 * 発表者
   * [@Spring_MT](https://twitter.com/Spring_MT)
@@ -85,8 +90,8 @@ __この部分は [@Spring_MT](https://twitter.com/Spring_MT) が書いていま
 じゃあどこがベストなのと突っ込まれると答えられないですが。。。。
 懇親会で、controller で validation するというよりは、ユーザーの入力値の validation を ActiveRecord とは別に行い、validation を行う場所として controller を選んだというほうが良さそうとインプット頂き、確かにそうだなあと思いました。
 
-### Sencha Touch の本を書いたよ
-: ![005](http://f367.oreoka.com/photos/278/medium.jpg)
+## Sencha Touch の本を書いたよ
+![005](http://f367.oreoka.com/photos/278/medium.jpg)
 
 * 発表者
   * [@kis](https://twitter.com/kis)
@@ -98,8 +103,8 @@ __この部分は [@Spring_MT](https://twitter.com/Spring_MT) が書いていま
 スライドは事前に用意せず、その場でスライドを作っていく斬新なスタイルでした！
 [Sencha Touch](http://www.sencha.com/products/touch) でクロスドメイン通信をする話をしていただきました。
 
-### Ruby 2.0 の Bitmap Marking GC って美味しいの？
-: ![006](http://f367.oreoka.com/photos/281/medium.jpg)
+## Ruby 2.0 の Bitmap Marking GC って美味しいの？
+![006](http://f367.oreoka.com/photos/281/medium.jpg)
 
 * 発表者
   * [@wats](https://twitter.com/wats)
@@ -110,7 +115,7 @@ __この部分は [@Spring_MT](https://twitter.com/Spring_MT) が書いていま
 [@wats](https://twitter.com/wats) さんも [@nagachika](https://twitter.com/nagachika) さん同様に、Ruby 2.0 で導入された Bitmap Marking GC についてお話いただきました。
 シンプルな Mark &amp; Sweep 方式から Bitmap Marking GC へと変更されることで [Unicorn](http://unicorn.bogomips.org/) のメモリ消費量減少が見込まれることなどをお話しいただきました。
 
-### LT
+## LT
 
 その後以下の 8 名の方にライトニングトークをしていただきました。
 
@@ -136,7 +141,7 @@ __この部分は [@Spring_MT](https://twitter.com/Spring_MT) が書いていま
 普段 Web 系の人から Rails の話を聞くことが多かったので、フィジカル コンピューティングや JRuby の話は新鮮に感じられました。<br />
 特に山崎先生 (Shigeichiro Yamasaki) が発表された Ruby を使ったフィジカル コンピューティングの事例はエキサイティングな内容でした。mruby ではなく、MRI を使っているのは驚きでした。GC のタイミングをずらすなど、かなりパフォーマンスチューニングもされており、Ruby の違った側面が見られてとても参考になりました。
 
-### さいごに
+## さいごに
 
 福岡の人の発表が多く、また様々な分野の方に発表して頂けたこともあり、色々な Ruby の使い方が紹介されました。[Fukuoka.rb](http://www.facebook.com/groups/fukuokarb/) では Rails の話題が多く出ていたこともあり、Rails の発表がかなり多くなるのではと思っていたのですが、いい意味で予想が裏切られた形になり、福岡ならではの RegionalRubyKaigi になったのではないかと思います。
 
@@ -147,9 +152,4 @@ Thanks a million for all Fukuoka Regional RubyKaigi participants !
 
 修羅の国でだいたい毎週木曜日に Ruby を触ってるのんべえの集まり。どんな言語をやっていても歓迎です！
 [https://www.facebook.com/groups/fukuokarb/](https://www.facebook.com/groups/fukuokarb/)
-
-### 書いた人たち
-
-__[@morygonzalez](https://twitter.com/morygonzalez) ＆ [@Spring_MT](https://twitter.com/Spring_MT)__
-
 
