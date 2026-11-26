@@ -1904,6 +1904,56 @@
     .backnumber-list.is-long { column-count: 1; }
   }
 
+  /* ---------- _plugins/page_nav.rb（ページ送り。何ページかに割った記事の頭と尻・Issue #164） ---------- */
+  /* 細い罫で上下を挟んだ一行: 左に「前のページ」、真ん中にページの番号（または「目次」）、右に「次のページ」。
+     連載一覧（.backnumber）と同じく板は敷かず罫だけ。今のページは赤い丸に白抜きの番号で灯してリンクを外す。
+     本文（.article-body）の中に置かれるので、段落・リスト・リンクの組版はここで素に戻す */
+  .page-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 30px;
+    padding: 10px 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-sans);
+    line-height: 1;
+  }
+  .page-nav a { border-bottom: 0; text-decoration: none; }
+  .page-nav-prev, .page-nav-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--color-text-sub);
+    transition: color 0.2s ease;
+  }
+  .page-nav-prev { justify-self: start; }
+  .page-nav-next { justify-self: end; }
+  .page-nav-prev svg, .page-nav-next svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+  .page-nav-nums { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .page-nav-nums li { margin: 0; padding: 0; }
+  .page-nav-nums a, .page-nav-nums .is-current {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .page-nav-nums a { color: var(--color-text); transition: background-color 0.2s ease, color 0.2s ease; }
+  .page-nav-nums .is-current { font-weight: 700; background: var(--color-ruby); color: var(--color-on-ruby); }
+  .page-nav-toc { font-size: 13px; letter-spacing: 0.1em; color: var(--color-text); transition: color 0.2s ease; }
+  .page-nav-prev:hover, .page-nav-next:hover, a.page-nav-toc:hover { color: var(--color-accent); }
+  .page-nav-nums a:hover { background: var(--color-accent-soft); color: var(--color-accent); }
+  @media (max-width: 480px) {
+    .page-nav { gap: 8px; }
+    .page-nav-nums { gap: 2px; }
+  }
+
   /* ---------- _includes/article/rail_author.html ---------- */
   .rail-author-label { margin-bottom: 8px; font-size: 10.5px; letter-spacing: 0.1em; color: var(--color-text-sub); }
   .who + .rail-author-label, .who-bio + .rail-author-label, .rail-more + .rail-author-label { margin-top: 18px; }   /* 書いた人の後の「登場する人」 */
