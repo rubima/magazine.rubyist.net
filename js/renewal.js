@@ -118,8 +118,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (only && p.querySelector('img.right, img.left, img[class=""]')) p.classList.add('img-row');
     });
     // 文の混じる段落でも、書影（img.right / img.left）が二つ以上続く所は、その塊だけを span.img-row にくるんで横に並べる。
-    // 文はそのまま段落に残る（0018 Legwork の「…以下のものを紹介します。」に続く二冊等・2026-11-24 taea 判）
-    Array.prototype.forEach.call(body.querySelectorAll('p:not(.img-row)'), function (p) {
+    // 文はそのまま段落に残る（0018 Legwork の「…以下のものを紹介します。」に続く二冊等・2026-11-24 taea 判）。
+    // 対談の発言（dd）の中に直に書影が続く所も同じ（0013 Hotlinks の dRuby の二冊・0029 Hotlinks の四冊。2026-11-27 taea 判）
+    Array.prototype.forEach.call(body.querySelectorAll('p:not(.img-row), dd'), function (p) {
       var run = [];
       var flush = function () {
         if (run.length >= 2) {
