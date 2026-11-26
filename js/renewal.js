@@ -93,6 +93,22 @@ document.addEventListener('DOMContentLoaded', function () {
   // 写真だけの段落（書影を二つ三つ続けた {% isbn_image_right %} 等。昔は右に回り込んで横に並んでいた）は横に並べる（.img-row）。
   // 文の混じる段落は触らない。CSS の :has() では地の文の有無を見分けられないので JS で印を付ける（2026-11-23 taea 判）
   if (body) {
+    var floated = function (n) {
+      var img = n.nodeType === 1 && n.tagName === 'A' && n.children.length === 1 ? n.firstElementChild : n;
+      return img && img.nodeType === 1 && img.tagName === 'IMG' && /\b(right|left)\b/.test(img.className);
+    };
+    // 空行で別々の段落に分かれた書影（<p><img class="left"></p> が続く。0053 Hotlinks の dRuby の二冊等・2026-11-26 taea 判）は
+    // 前の書影だけの段落へ寄せて一つの段落にする。そのあと下の判定が .img-row を付ける
+    var bare = function (p) {
+      return p && p.tagName === 'P' && !p.textContent.trim() && p.children.length > 0 &&
+        Array.prototype.every.call(p.children, floated);
+    };
+    Array.prototype.slice.call(body.querySelectorAll('p')).forEach(function (p) {
+      var prev = p.previousElementSibling;
+      if (!bare(p) || !bare(prev)) return;
+      while (p.firstChild) prev.appendChild(p.firstChild);
+      p.parentNode.removeChild(p);
+    });
     Array.prototype.forEach.call(body.querySelectorAll('p'), function (p) {
       var kids = Array.prototype.slice.call(p.children);
       if (kids.length < 2 || p.textContent.trim()) return;
@@ -101,10 +117,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     // 文の混じる段落でも、書影（img.right / img.left）が二つ以上続く所は、その塊だけを span.img-row にくるんで横に並べる。
     // 文はそのまま段落に残る（0018 Legwork の「…以下のものを紹介します。」に続く二冊等・2026-11-24 taea 判）
-    var floated = function (n) {
-      var img = n.nodeType === 1 && n.tagName === 'A' && n.children.length === 1 ? n.firstElementChild : n;
-      return img && img.nodeType === 1 && img.tagName === 'IMG' && /\b(right|left)\b/.test(img.className);
-    };
     Array.prototype.forEach.call(body.querySelectorAll('p:not(.img-row)'), function (p) {
       var run = [];
       var flush = function () {
