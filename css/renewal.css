@@ -1731,6 +1731,31 @@
     font-feature-settings: var(--feature-serif);
     color: var(--color-text);   /* 薄墨でなく墨（2026-11-18 taea 判） */
   }
+  /* 巻頭言: 誌の紹介の下に、小さな「巻頭言」→ 明朝の題 → 書いた人を縦に積む（Issue #155。目次の一行から移した）。
+     触れた時は題を朱に、書いた人は墨に・顔を少し大きく（号の目次のカードと同じ振る舞い） */
+  .vol-foreword {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .vol-foreword-label { font-size: 14px; font-weight: 700; line-height: 1.6; }
+  .vol-foreword-title {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    line-height: 1.5;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+    word-break: auto-phrase;
+    transition: color 0.2s ease;
+  }
+  .vol-foreword > .tile-authors { margin-top: 4px; transition: color 0.2s ease; }
+  .vol-foreword > .tile-authors :is(img, .noface) { transition: scale 0.25s ease; }
+  .vol-foreword:is(:hover, :focus-visible) .vol-foreword-title { color: var(--color-accent); }
+  .vol-foreword:is(:hover, :focus-visible) > .tile-authors { color: var(--color-text); }
+  .vol-foreword:is(:hover, :focus-visible) > .tile-authors :is(img, .noface) { scale: 1.12; }
   .vol-title {
     margin-top: -10px;   /* 大きな数字は行の上に空きを抱えているので、負の余白で誌名に寄せる */
     font-family: var(--font-display);
@@ -1752,6 +1777,7 @@
     .vol-hero-id { padding-right: 0; }
     .vol-hero-side { max-width: none; margin-top: 20px; padding: 0; border-left: 0; }
     .vol-hero-copy { font-size: 15px; }
+    .vol-foreword-title { font-size: 21px; }
     .vol-mast-name { font-size: 17px; }
     .vol-title { margin-top: 2px; font-size: 34px; }   /* 狭い画面は発行年月と号数の間を少し空ける（広い画面は -10px で寄せている） */
     .vol-title .vol-num-digits { font-size: 104px; }
@@ -2232,31 +2258,6 @@
   .vol-toc .tile-authors .noface { width: 22px; height: 22px; border-radius: 50%; }
   .vol-toc-missing { padding: 14px 4px; font-size: 14px; color: var(--color-accent); }
 
-  /* 巻頭言: 目次の一番上に一行で。
-     見出しは「巻頭言」に続けて巻頭言の題（本文の頭の見出し・home_data.rb の headline）を並べ、右端に書いた人。
-     紹介文と「読む」は出さない（2026-11-18 taea 判） */
-  .vol-lead {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 4px 32px;
-    padding: 18px 4px;
-    border-bottom: 1px solid var(--color-border);
-  }
-  .vol-lead-label { font-size: 16px; font-weight: 700; line-height: 1.6; transition: color 0.2s ease; }
-  .vol-lead:hover .vol-lead-label { color: var(--color-accent); }
-  /* 巻頭言の題だけは明朝で大きく見せる（号の顔。2 列のカードの題と同じ字の組み） */
-  .vol-lead-title {
-    margin-left: 20px;
-    font-family: var(--font-serif);
-    font-size: 26px;
-    line-height: 1.5;
-    letter-spacing: var(--tracking-serif);
-    font-feature-settings: var(--feature-serif);
-    word-break: auto-phrase;
-  }
-  .vol-lead > .tile-authors { justify-self: end; font-size: 12.5px; }
-
   /* 記事: トップの最新記事と同じカードと罫線グリッド（.card / .cards）を、段ごとに列の数を変えて着る。
      上の段ほど大きく（大 2 列 → 中 3 列 → 小 4 列）。縦罫は列の間だけ、段の折り返しに横罫——列の数ごとに引き直す */
   /* 行の間（88px）は段の組の上下の余白（44px ×2）と同じ広さに。横罫はその真ん中（-44px） */
@@ -2264,6 +2265,8 @@
   .vol-cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vol-cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .vol-cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* 目次の一番上の段は上の余白を持たない（巻頭言を題字の段へ移したので、本文の上の空き 64px だけで頭と離す・Issue #155） */
+  .vol-toc > .vol-cards:first-child { padding-top: 0; }
   .vol-cards .card::before { content: ""; left: -24px; }
   .vol-cards-2 .card:nth-child(2n+1)::before,
   .vol-cards-3 .card:nth-child(3n+1)::before,
@@ -2292,12 +2295,12 @@
   .vol-card .card-summary { transition: color 0.2s ease; }
   .vol-card:hover .card-summary,
   .vol-card:focus-within .card-summary { color: var(--color-text); }
-  /* 著者欄も同じく: 名前は墨に、顔は少し大きく（2026-11-20 taea 案）。巻頭言の行・常設記事のカードも。
+  /* 著者欄も同じく: 名前は墨に、顔は少し大きく（2026-11-20 taea 案）。常設記事のカードも（巻頭言は題字の段の .vol-foreword）。
      重なりをほどくと名前の字が横にずれて揺れるので、場所を取らない scale だけにする */
   .vol-toc .tile-authors { transition: color 0.2s ease; }
   .vol-toc .tile-authors :is(img, .noface) { transition: scale 0.25s ease; }
-  .vol-toc :is(.vol-lead:hover, .vol-lead:focus-visible, .vol-card:hover, .vol-card:focus-within) .tile-authors { color: var(--color-text); }
-  .vol-toc :is(.vol-lead:hover, .vol-lead:focus-visible, .vol-card:hover, .vol-card:focus-within) .tile-authors :is(img, .noface) { scale: 1.12; }
+  .vol-toc :is(.vol-card:hover, .vol-card:focus-within) .tile-authors { color: var(--color-text); }
+  .vol-toc :is(.vol-card:hover, .vol-card:focus-within) .tile-authors :is(img, .noface) { scale: 1.12; }
   /* 大きい段: 写真は横長に、題は記事ページの題と同じ明朝で */
   /* 大きい段は列の間を広く（48 → 80px）。縦罫は列の間の真ん中、二段目の横罫は列の間ぶん左へ */
   .vol-cards-feature { column-gap: 80px; }
@@ -2366,10 +2369,6 @@
   .vol-wip-note-top strong { display: block; }   /* 「この号はただいま編集中です。」で行を改める（上の一枚だけ） */
 
   @media (max-width: 900px) {
-    /* 巻頭言は縦に積む（書いた人も左へ） */
-    .vol-lead { grid-template-columns: minmax(0, 1fr); row-gap: 10px; padding: 16px 2px; }
-    .vol-lead > .tile-authors { justify-self: start; }
-    .vol-lead-title { display: block; margin: 4px 0 0; font-size: 21px; }   /* 「巻頭言」の下の行に */
     /* 2 列: 列の数ごとの罫を打ち消してから、2 列用に引き直す（トップの .cards の 2 列と同じ） */
     .vol-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px 36px; padding: 36px 0; }
     .vol-cards .card:nth-child(n)::before { content: ""; left: -18px; }
