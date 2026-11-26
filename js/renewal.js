@@ -113,7 +113,9 @@ document.addEventListener('DOMContentLoaded', function () {
       var kids = Array.prototype.slice.call(p.children);
       if (kids.length < 2 || p.textContent.trim()) return;
       var only = kids.every(function (k) { return k.tagName === 'IMG' || (k.tagName === 'A' && k.children.length === 1 && k.firstElementChild.tagName === 'IMG'); });
-      if (only && p.querySelector('img.right, img.left')) p.classList.add('img-row');
+      // 書影は回り込みの印（img.right / img.left）か、{% isbn_image %} の印の無い書影（class 属性が空の img。md の写真には class 属性が付かない）。
+      // 0009 Enquete の「256 本」九冊・0016 Book-Pickaxe2 の二冊（2026-11-26 taea 判）
+      if (only && p.querySelector('img.right, img.left, img[class=""]')) p.classList.add('img-row');
     });
     // 文の混じる段落でも、書影（img.right / img.left）が二つ以上続く所は、その塊だけを span.img-row にくるんで横に並べる。
     // 文はそのまま段落に残る（0018 Legwork の「…以下のものを紹介します。」に続く二冊等・2026-11-24 taea 判）

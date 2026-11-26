@@ -654,6 +654,11 @@
 
   /* 脚注の前に md の「----」を置いた記事（約 155 本）は、脚注の上の罫線と二重になるので md の方を消す（2026-11-21） */
   .article-body hr:has(+ .footnotes) { display: none; }
+  /* 「----」のすぐ後ろが h2 の所（10 本。0009 Comments 等）も、h2 の上の罫と二重になるので md の方を消す。
+     間に md 自前の目次があった所は、js/renewal.js が目次（と「目次」の見出し）を外して残す空の印 .toc-anchor を飛ばして見る（2026-11-26 taea 判） */
+  .article-body hr:has(+ h2),
+  .article-body hr:has(+ .toc-anchor + h2),
+  .article-body hr:has(+ .toc-anchor + .toc-anchor + h2) { display: none; }
   .article-body .footnotes {
     margin: 72px 0 0;
     padding-top: 28px;
