@@ -8,6 +8,7 @@ authors:
   - name: ふしはらかん
     profile: |
       ![food.jpg]({{base}}{{site.baseurl}}/images/0005-LilyCustomizeHack/food.jpg)
+
       なまえ：ふしはらかん。
       [http://www.mikihoshi.com/d/](http://www.mikihoshi.com/d/) にて日記を書いてます。
 
