@@ -442,17 +442,17 @@ Ruby Refactoring Browser の配布物のなかには、rrb コマンドの他に
 rrb_marshal, rrb_compinfo, rrb_default_value というコマンドがあります。
 それぞれ引数無しで呼べば引数の種類等がわかります。
 
- rrb_compinfo INFOTYPE IOTYPE 
-: 
-:  Ruby スクリプトをパースし、含まれる識別子のリストを得るコマンドです。クラス名のリスト、ローカル変数名のリストなどが得られます。この情報を補完をするためなどに利用します。
+#### rrb_compinfo INFOTYPE IOTYPE
 
- rrb_default_value PATH LINENO INFOTYPE IOTYPE 
-: 
-:  Ruby スクリプトをパースし、指定したファイルの指定した行のところのメソッド名/クラス名は何か、を得るためのコマンドです。得た文字列をユーザに入力させる値のデフォルト値として利用します。
+Ruby スクリプトをパースし、含まれる識別子のリストを得るコマンドです。クラス名のリスト、ローカル変数名のリストなどが得られます。この情報を補完をするためなどに利用します。
 
- rrb_marshal 
-: 
-:  上で挙げたコマンドを利用すると、スクリプトのパースと構文木の構築を何度も実行することになります。これは実行コストが高いので、あらかじめスクリプトをパースし、生成した構文木を Marshal を利用してファイルに出力することで高速化できる場合があります。rrb_marshal はそのためのコマンドです。rrb コマンドの --marshalin-stdout などはこれを利用するためにあります。
+#### rrb_default_value PATH LINENO INFOTYPE IOTYPE
+
+Ruby スクリプトをパースし、指定したファイルの指定した行のところのメソッド名/クラス名は何か、を得るためのコマンドです。得た文字列をユーザに入力させる値のデフォルト値として利用します。
+
+#### rrb_marshal
+
+上で挙げたコマンドを利用すると、スクリプトのパースと構文木の構築を何度も実行することになります。これは実行コストが高いので、あらかじめスクリプトをパースし、生成した構文木を Marshal を利用してファイルに出力することで高速化できる場合があります。rrb_marshal はそのためのコマンドです。rrb コマンドの --marshalin-stdout などはこれを利用するためにあります。
 
 以上のコマンドで、出力される内容やその形式など詳しいことは
 それぞれのソースを読んでください。
@@ -495,37 +495,37 @@ Vim スクリプトや Ruby インターフェースについては詳しく解�
 コアライブラリの中で中心的なクラスは RRB::Script と RRB::ScriptFile です。
 RRB::ScriptFile が個々のファイルで、それを集約したものが RRB::Script です。
 
- RRB&#58;&#58;ScriptFile.new(str, path) 
-: 
-:  新しい ScriptFile のインスンタンスを生成し返す。str はそのファイルの中身の文字列、path はファイルパス文字列。
+#### RRB&#58;&#58;ScriptFile.new(str, path)
 
- RRB&#58;&#58;Script.new(files) 
-: 
-:  新しい Script のインスンタンスを生成し返す。files は ScriptFile のインスタンスの配列。
+新しい ScriptFile のインスンタンスを生成し返す。str はそのファイルの中身の文字列、path はファイルパス文字列。
 
- RRB&#58;&#58;Script#files 
-: 
-:  含まれる RRB::ScriptFile のインスタンス全ての配列。
+#### RRB&#58;&#58;Script.new(files)
 
- RRB&#58;&#58;Script#rename_local_var?(method, old_var, new_var) 
-: 
-:  そのファイル群が Rename Local variable 可能かどうか判定する。method は RRB::Method のインスタンスでどのメソッドのローカル変数を変更するかを指定する。old_var は古い変数名、new_var は新しい変数名。
+新しい Script のインスンタンスを生成し返す。files は ScriptFile のインスタンスの配列。
 
- RRB&#58;&#58;Script#rename_local_var(method, old_var, new_var) 
-: 
-:  実際に変換する。引数の意味は RRB::Script#rename_local_var? と同じ。
+#### RRB&#58;&#58;Script#files
 
- RRB&#58;&#58;ScriptFile#new_script 
-: 
-:  変換した結果の文字列。nil ならば変更点がないことを示している。
+含まれる RRB::ScriptFile のインスタンス全ての配列。
 
- class RRB&#58;&#58;Method 
-: 
-:  クラス名とメソッド名の組を表すクラス。
+#### RRB&#58;&#58;Script#rename_local_var?(method, old_var, new_var)
 
- RRB&#58;&#58;Method[str] 
-: 
-:  新しいインスタンスを作成する。str は "Foo::Bar#baz" という形式の文字列で与える。
+そのファイル群が Rename Local variable 可能かどうか判定する。method は RRB::Method のインスタンスでどのメソッドのローカル変数を変更するかを指定する。old_var は古い変数名、new_var は新しい変数名。
+
+#### RRB&#58;&#58;Script#rename_local_var(method, old_var, new_var)
+
+実際に変換する。引数の意味は RRB::Script#rename_local_var? と同じ。
+
+#### RRB&#58;&#58;ScriptFile#new_script
+
+変換した結果の文字列。nil ならば変更点がないことを示している。
+
+#### class RRB&#58;&#58;Method
+
+クラス名とメソッド名の組を表すクラス。
+
+#### RRB&#58;&#58;Method[str]
+
+新しいインスタンスを作成する。str は "Foo::Bar#baz" という形式の文字列で与える。
 
 この他にも様々なクラス、メソッドがあります。
 
