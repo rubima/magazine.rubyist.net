@@ -1708,7 +1708,7 @@
     padding: 52px 24px 56px;
   }
   .vol-hero-nophoto .vol-hero-head { padding-top: 60px; padding-bottom: 60px; }
-  .vol-hero-id { padding-right: 56px; }
+  .vol-hero-id { align-self: center; padding-right: 56px; }   /* 右の段（紹介と巻頭言）が高くなっても、題字は段の上下の真ん中に（Issue #155 の赤字） */
   /* 題字はバックナンバー一覧の見開き（.bn-mast）・トップの最新号（.hero-eyebrow）と同じ字の組み: 誌名 → 発行年月 → 大きな号数 */
   .vol-mast { display: flex; flex-direction: column; gap: 6px; }
   .vol-mast-name { font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: 0.38em; text-transform: uppercase; }
@@ -1741,10 +1741,18 @@
     color: inherit;
     text-decoration: none;
   }
+  /* 紹介文との間に短い罫を一本（Issue #155 の赤字） */
+  .vol-foreword::before {
+    content: "";
+    width: 32px;
+    margin-bottom: 18px;
+    border-top: 2px solid var(--color-text);
+  }
   .vol-foreword-label { font-size: 14px; font-weight: 700; line-height: 1.6; }
   .vol-foreword-title {
     font-family: var(--font-serif);
     font-size: 26px;
+    font-weight: 700;   /* 目次の大きいカードの題と同じ太さ（Issue #155 の赤字） */
     line-height: 1.5;
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
