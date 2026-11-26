@@ -29,7 +29,7 @@ articles_in_volume:
 
 【リニューアル】出力をリストから「雑誌の目次」の組みに変更（Issue #4）。
 振り分けは _plugins/home_data.rb が済ませて page.volume_toc に配る（目次原稿の順は変えない）:
-- 巻頭言 … 一番上に一行で。題は巻頭言の本文の頭の見出しから引く。目次原稿の紹介文（comment）は出さない
+- 巻頭言 … 目次には出さない。号のページの頭（volume/hero.html）の題字の段、誌の紹介の下に置く（Issue #155）
 - 記事 … トップの最新記事と同じカード。上の記事ほど大きく（大 2 列 → 中 3 列 → 小 4 列）。
   中・小の段の写真の無い記事は色面を置かず、題と説明文で立つ（説明文は写真の有る無しにかかわらず出す）
 - 常設記事・外部リンク（First Step Ruby・RubyEventCheck）… 下の 4 列のカードに
@@ -48,13 +48,6 @@ articles_in_volume:
 <div class="vol-toc">
 {%- for e in toc.missing -%}
 <p class="vol-toc-missing">⚠️ 目次原稿の articles_in_volume で id が {{ e.id }} の記事がありません…</p>
-{%- endfor -%}
-{%- for e in toc.forewords -%}
-<a class="vol-lead" href="{{ base }}{{ e.post.url }}">
-<h2 class="vol-lead-label">巻頭言{%- if e.headline -%}<span class="vol-lead-title">{{ e.headline }}</span>{%- endif -%}</h2>
-{%- if e.post.author_list.size > 0 -%}{%- include tile_authors.html authors=e.post.author_list -%}
-{%- elsif e.authors_text -%}<p class="tile-authors"><span class="chip-name">{{ e.authors_text }}</span></p>{%- endif -%}
-</a>
 {%- endfor -%}
 {%- if toc.features.size > 0 -%}
 <div class="vol-cards vol-cards-2 vol-cards-feature">
