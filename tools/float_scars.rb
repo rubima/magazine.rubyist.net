@@ -217,12 +217,18 @@ def fix(src, title_keys)
   end
 
   if ONLY.include?("fn")
+    fn_def = /\A\n?\[\^[^\]]+\]:/ # 前の定義の直しで頭に空行を足された定義も拾う
     lines.each_with_index do |l, i|
-      next if mask[i] || !l.match?(/\A\[\^[^\]]+\]:/)
+      next if mask[i] || !l.match?(fn_def)
       j = i + 1
-      j += 1 while j < lines.size && !mask[j] && !blank?(lines[j]) && !lines[j].match?(/\A\[\^[^\]]+\]:/) && !lines[j].match?(/\A\s/)
+      # 続きの行: 字下げ無し・字下げ 1〜3（署名や AA。0009 Hotlinks）・字下げ 4 以上（kramdown はもう続きと読む）
+      j += 1 while j < lines.size && !blank?(lines[j]) && !lines[j].match?(fn_def) &&
+                   (!mask[j] || lines[j].match?(/\A(?: {4}|\t)/))
       # 崩れるのは続きの行の直後に次の定義が来る時だけ（最後の定義・空行で終わる定義は kramdown が正しく読む）
-      next unless j > i + 1 && j < lines.size && lines[j].match?(/\A\[\^[^\]]+\]:/)
+      next unless j > i + 1 && j < lines.size && lines[j].match?(fn_def)
+      shallow = (i + 1...j).reject { |k| lines[k].match?(/\A(?: {4}|\t)/) }
+      next if shallow.empty?
+      # 続きの行に全部 4 字足す（字下げの差はコードや AA の形なので、深い行も一緒に下げて崩さない）
       (i + 1...j).each do |k|
         lines[k] = "    " + lines[k]
         hits["fn"] << k
