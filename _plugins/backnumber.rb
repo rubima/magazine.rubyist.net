@@ -48,8 +48,6 @@ module Rubima
       head.strip
     end
 
-    # 一回分の題から連載名の繰り返しを畳み、「【第 N 回】」を num に分ける。
-    # 連載名の直後が語の続きなら畳まない
     # 題の頭の連載名を畳めるか。直後が語の続きなら畳まない。
     # 「ActiveLdap を使ってみよう」のように連載名が文の頭（直後がかな）なら、畳むと文が欠けるので畳まない
     def trimmable?(text, trim)
@@ -57,26 +55,31 @@ module Rubima
         !text[trim.size..].lstrip.match?(/\A\p{Hiragana}/)
     end
 
-    def label_of(text, trim)
+    # 題の尻の「前編」「後編」（「【後編】」「（前編）」「(前編)」も）
+    HALF_RE = /\A(.*?)[\s　]*[【\[（(]?[\s　]*([前中後]編)[\s　]*[】\]）)]?\z/
+
+    # 一回分の題を { num, ord, label } に。連載名の繰り返しを畳み、回の印（「第 N 回」「最終回」「前編」「後編」）を ord に分けて
+    # 題の頭に薄く添える（Issue #156）。印を外して題が残らなければ、題には連載名（name）を出す（「第 2 回　build Ruby on Windows」）。
+    # 「第 N 回」があれば前編・後編は題に残す（「第 33 回　大場さん夫妻 前編」）
+    def label_of(text, trim, name)
       rest = text
       rest = rest[trim.size..] if trimmable?(text, trim)
       rest = rest.sub(/\A[\s　\-―:：]+/, "").strip
       num = rest[NUM_RE, 1]
       label = num ? rest.sub(NUM_RE, "").sub(/\A[\s　]+/, "").strip : rest
-      label = label.sub(/\A[【\[]([^】\]]*)[】\]]\z/, '\1')   # 「【最終回】」「【前編】」だけの題は括弧を外す
-      # 「プログラマーのための YAML 入門 (初級編)」の「(初級編)」だけでは題にならないので、連載名を戻す（Issue #156）
-      paren = label.match?(/\A[(（][^)）]*[)）]\z/)
-      return { "num" => num, "label" => text } if paren && !trimmable?(text, trim)
-      label = "#{trim} #{label}" if paren
-      # 題の頭に薄く添える「第 N 回」。畳んだら「第 N 回」「最終回」しか残らない題は、題に連載名を出す
-      # （「第 2 回　build Ruby on Windows」・Issue #156）
+      label = label.sub(/\A[【\[]([^】\]]*)[】\]]\z/, '\1')   # 「【最終回】」だけの題は括弧を外す
       ord = num ? "第 #{num} 回" : nil
-      if (label.empty? || label == "最終回") && trimmable?(text, trim)
-        ord ||= label
-        label = trim
+      if !num && (m = label.match(HALF_RE))
+        ord = m[2]
+        label = m[1].strip
+      elsif label == "最終回"
+        ord = label
+        label = ""
       end
-      label = "第 #{num} 回" if label.empty? && num
-      { "num" => num, "ord" => label == ord ? nil : ord, "label" => label.empty? ? text : label }
+      # 「プログラマーのための YAML 入門 (初級編)」の「(初級編)」だけでは題にならないので、連載名を戻す
+      label = "#{name} #{label}" if label.match?(/\A[(（][^)）]*[)）]\z/)
+      label = name if label.empty? && ord
+      { "num" => num, "ord" => ord, "label" => label.empty? ? text : label }
     end
 
     def current?(href, post)
@@ -130,7 +133,7 @@ module Rubima
         name = head if name.empty?
         # 連載名で畳めない回が一つでもあれば、どの回も畳まず元の題のまま出す（前編だけ「前編」になるのを避ける・Issue #156）
         trim = "" unless items.all? { |i| trimmable?(i["text"], trim) }
-        items.each { |i| i.merge!(label_of(i["text"], trim)) }
+        items.each { |i| i.merge!(label_of(i["text"], trim, name)) }
 
         id = h[2][/\bid\s*=\s*(["'])(.*?)\1/m, 2]
         post.data["backnumber"] = {
