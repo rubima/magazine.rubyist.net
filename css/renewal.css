@@ -1913,7 +1913,7 @@
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
     gap: 16px;
-    margin: 0 0 30px;
+    margin-bottom: 30px;   /* 上は本文の頭の空き（components 層の「本文の最初の子」の margin-top）に任せる。shorthand で 0 にすると記事の頭の帯に貼り付く */
     padding: 10px 0;
     border-top: 1px solid var(--color-border);
     border-bottom: 1px solid var(--color-border);
@@ -1949,6 +1949,8 @@
   .page-nav-toc { font-size: 13px; letter-spacing: 0.1em; color: var(--color-text); transition: color 0.2s ease; }
   .page-nav-prev:hover, .page-nav-next:hover, a.page-nav-toc:hover { color: var(--color-accent); }
   .page-nav-nums a:hover { background: var(--color-accent-soft); color: var(--color-accent); }
+  /* ページ送りの直後の見出し（CGI 入門は間の「目次」の見出しと md の目次を JS が外して、印の span を二つ残す）は、罫が二本続かないよう見出しの罫を外す */
+  .page-nav + h2, .page-nav + .toc-anchor + h2, .page-nav + .toc-anchor + .toc-anchor + h2 { margin-top: 48px; padding-top: 0; border-top: 0; }
   @media (max-width: 480px) {
     .page-nav { gap: 8px; }
     .page-nav-nums { gap: 2px; }
