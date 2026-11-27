@@ -706,6 +706,58 @@ document.addEventListener('DOMContentLoaded', function () {
   toggle.hidden = false;
 })();
 
+// ---------- るびまガチャ（Issue #141） ----------
+// 記事末尾のおすすめ欄で、最新号の代わりにランダムな号を見せる。
+// Jekyll がビルド時に焼いた JSON（#gacha-data）から1本引いて差し替える。JS 無しでは最新号のまま
+(function () {
+  var el = document.getElementById('rubima-gacha');
+  var src = document.getElementById('gacha-data');
+  if (!el || !src) return;
+  var volumes;
+  try { volumes = JSON.parse(src.textContent); } catch (e) { return; }
+  var current = el.getAttribute('data-current') || '';
+  var base = el.getAttribute('data-base') || '';
+  var pool = volumes.filter(function (v) { return v.n !== current; });
+  if (!pool.length) return;
+  var v = pool[Math.floor(Math.random() * pool.length)];
+
+  var a = document.createElement('a');
+  a.className = 'reco-gacha';
+  a.href = base + v.u;
+
+  var hd = document.createElement('p');
+  hd.className = 'reco-gacha-header';
+  var lb = document.createElement('span');
+  lb.className = 'reco-gacha-label';
+  lb.textContent = 'Rubima Recommend';
+  var nm = document.createElement('span');
+  nm.className = 'reco-gacha-num';
+  nm.textContent = v.n + '号';
+  hd.appendChild(lb);
+  hd.appendChild(nm);
+  a.appendChild(hd);
+
+  if (v.p) {
+    var wrap = document.createElement('div');
+    wrap.className = 'reco-gacha-img';
+    var img = document.createElement('img');
+    img.src = base + '/images/' + v.p;
+    if (v.s) img.style.objectPosition = v.s;
+    img.alt = '';
+    img.loading = 'lazy';
+    wrap.appendChild(img);
+    a.appendChild(wrap);
+  }
+
+  var desc = document.createElement('p');
+  desc.className = 'reco-gacha-desc';
+  desc.textContent = v.d + (v.t ? ' — ' + v.t : '');
+  a.appendChild(desc);
+
+  el.textContent = '';
+  el.appendChild(a);
+})();
+
 // ---------- 本文の外部リンクを新しいタブで（Issue #133） ----------
 // 本文（.post-body。記事・号の目次原稿・FAQ 等。記事の著者枠の紹介文 .article-body も）の中で、るびまの外へ出るリンクだけに
 // target="_blank" rel="noopener noreferrer" を付ける。サイト内（相対パス・同じホスト・本家の magazine.rubyist.net の絶対 URL）と
