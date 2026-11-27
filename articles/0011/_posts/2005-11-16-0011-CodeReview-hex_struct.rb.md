@@ -4,6 +4,12 @@ title: 0011-CodeReview-hex_struct.rb
 short_title: 0011-CodeReview-hex_struct.rb
 created_on: 2005-11-16
 tags: 0011 CodeReview
+authors:
+  - name: 青木峰郎
+    github: aamine
+  - name: ささだ
+    github: ko1
+    role: 編集
 ---
 {% include base.html %}
 

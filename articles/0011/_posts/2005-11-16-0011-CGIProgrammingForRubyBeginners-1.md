@@ -4,6 +4,8 @@ title: Ruby ビギナーのための CGI 入門 【第 1 回】 1 ページ
 short_title: Ruby ビギナーのための CGI 入門 【第 1 回】 1 ページ
 created_on: 2005-11-16
 tags: 0011 CGIProgrammingForRubyBeginners
+authors:
+  - name: speakillof
 ---
 {% include base.html %}
 
