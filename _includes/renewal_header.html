@@ -12,10 +12,21 @@
     <svg class="nav-toggle-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
   </button>
   <nav class="site-nav" id="site-nav" aria-label="サイト">
-    <a href="{{base}}{{ site.baseurl }}/#latest">最新号</a>
-    {%- comment -%} シリーズ / バックナンバーはドロップダウン（Issue #3）。親リンクは今まで通り一覧ページへ。
+    {%- comment -%} バックナンバー / シリーズはドロップダウン（Issue #3）。親リンクは今まで通り一覧ページへ。最新号の項目は外した（Issue #162）。
         開くのは hover と focus-within（Tab で親に来たら開き、そのまま中へ進める）。CSS だけで動く。
         狭幅（narrow）はメニューの中で畳み物（アコーディオン）になり、親リンクのタップで開閉する（js/renewal.js） {%- endcomment %}
+    <div class="nav-drop">
+      <a href="{{base}}{{ site.baseurl }}/backnumbers.html" aria-haspopup="true">バックナンバー{% include icon_chevron.html dir="down" %}</a>
+      <div class="nav-panel nav-panel-years">
+        {%- comment -%} 年は _plugins/home_data.rb の volume_years（backnumbers.md の年見出しと同じ数え方。アンカーは向こうで打つ） {%- endcomment %}
+        <ul>
+          {%- for y in site.data.home.volume_years %}
+          <li><a href="{{base}}{{ site.baseurl }}/backnumbers.html#{{ y }}">{{ y }}年</a></li>
+          {%- endfor %}
+        </ul>
+        <a class="nav-panel-all" href="{{base}}{{ site.baseurl }}/backnumbers.html">バックナンバー一覧へ{% include icon_chevron.html %}</a>
+      </div>
+    </div>
     <div class="nav-drop">
       <a href="{{base}}{{ site.baseurl }}/series/" aria-haspopup="true">シリーズ{% include icon_chevron.html dir="down" %}</a>
       <div class="nav-panel nav-panel-series">
@@ -38,18 +49,6 @@
         </div>
         {%- endfor %}
         <a class="nav-panel-all" href="{{base}}{{ site.baseurl }}/series/">シリーズ一覧へ{% include icon_chevron.html %}</a>
-      </div>
-    </div>
-    <div class="nav-drop">
-      <a href="{{base}}{{ site.baseurl }}/backnumbers.html" aria-haspopup="true">バックナンバー{% include icon_chevron.html dir="down" %}</a>
-      <div class="nav-panel nav-panel-years">
-        {%- comment -%} 年は _plugins/home_data.rb の volume_years（backnumbers.md の年見出しと同じ数え方。アンカーは向こうで打つ） {%- endcomment %}
-        <ul>
-          {%- for y in site.data.home.volume_years %}
-          <li><a href="{{base}}{{ site.baseurl }}/backnumbers.html#{{ y }}">{{ y }}年</a></li>
-          {%- endfor %}
-        </ul>
-        <a class="nav-panel-all" href="{{base}}{{ site.baseurl }}/backnumbers.html">バックナンバー一覧へ{% include icon_chevron.html %}</a>
       </div>
     </div>
     <a href="{{base}}{{ site.baseurl }}/#about">るびまとは</a>
