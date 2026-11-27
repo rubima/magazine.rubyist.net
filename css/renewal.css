@@ -1873,7 +1873,7 @@
   .source-link svg { width: 16px; height: 16px; flex-shrink: 0; fill: currentColor; }
 
   /* ---------- _includes/article/backnumber.html（連載一覧。書いた人の後ろ・Issue #137） ---------- */
-  /* 札「連載一覧 全 N 回」→ 明朝の連載名 → 「回の数字 | 題」の行を細い罫で積む。今の回は赤い点と「この記事」で灯す。
+  /* 札「連載一覧 全 N 回」→ 明朝の連載名 → 題の行を細い罫で積む（回の数字の列は立てず、「第 N 回」は題の頭に薄く添える・Issue #156）。今の回は太字と左端の赤い点で灯す。
      書いた人の箱（地色の板）と並ぶので、こちらは板を敷かず罫だけ（箱が二つ続くと重い） */
   .backnumber { margin-top: 56px; }
   .backnumber-kicker { display: flex; align-items: baseline; gap: 12px; font-size: 11px; letter-spacing: 0.2em; color: var(--color-accent); }
@@ -1894,20 +1894,23 @@
   .backnumber-list li { break-inside: avoid; border-bottom: 1px solid var(--color-border); }
   .backnumber-list a, .backnumber-list .is-current {
     display: grid;
-    grid-template-columns: 2.2em minmax(0, 1fr) auto;
+    grid-template-columns: 6px minmax(0, 1fr);
     align-items: baseline;
     gap: 10px;
-    padding: 9px 2px;
+    padding: 9px 2px 9px 4px;
     font-size: 14.5px;
     line-height: 1.55;
   }
   .backnumber-list a { color: var(--color-text); transition: color 0.2s ease; }
   .backnumber-list a:hover { color: var(--color-accent); }
-  .backnumber-num { font-size: 12.5px; font-variant-numeric: tabular-nums; text-align: right; color: var(--color-text-sub); }
   .backnumber-list .is-current { font-weight: 700; }
-  .backnumber-list .is-current .backnumber-num { color: var(--color-accent); }
-  .backnumber-here { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; color: var(--color-accent); white-space: nowrap; }
-  .backnumber-here::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  /* 今の回の印は左端の赤い点だけ。点の列（6px）はどの行にも空けて題の頭を揃える。行は baseline 揃えなので、点だけ行の高さの中央に上げる */
+  .backnumber-list .backnumber-label { grid-column: 2; }
+  /* 元の題の回の印（「第 N 回」「最終回」「前編」「後編」）は列にせず、題の頭に薄く小さく添える（Issue #156） */
+  /* 番号の桁が変わっても題の頭が揃うよう幅を決め、題が折り返しても番号の下へ回り込まないよう横に並べる */
+  .backnumber-label:has(.backnumber-ord) { display: flex; align-items: baseline; }
+  .backnumber-ord { flex: 0 0 4.6em; font-size: 12.5px; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--color-text-sub); white-space: nowrap; }
+  .backnumber-here { grid-column: 1; grid-row: 1; align-self: center; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); }
   .backnumber-more { margin-top: 18px; text-align: right; }
   @media (max-width: 900px) {
     .backnumber-list.is-long { column-count: 1; }
