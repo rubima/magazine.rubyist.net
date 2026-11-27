@@ -55,10 +55,10 @@ module Rubima
         !text[trim.size..].lstrip.match?(/\A\p{Hiragana}/)
     end
 
-    # 題の尻の「前編」「後編」（「【後編】」「（前編）」「(前編)」も）
-    HALF_RE = /\A(.*?)[\s　]*[【\[（(]?[\s　]*([前中後]編)[\s　]*[】\]）)]?\z/
+    # 題の尻の「前編」「後編」（「【後編】」「（前編）」も）と、括弧に入った「(初級編)」「【検証編】」の類
+    HALF_RE = /\A(.*?)[\s　]*(?:[【\[（(][\s　]*([^】\]）)\s　]{1,6}編)[\s　]*[】\]）)]|([前中後]編))\z/
 
-    # 一回分の題を { num, ord, label } に。連載名の繰り返しを畳み、回の印（「第 N 回」「最終回」「前編」「後編」）を ord に分けて
+    # 一回分の題を { num, ord, label } に。連載名の繰り返しを畳み、回の印（「第 N 回」「最終回」「前編」「後編」「(初級編)」の類）を ord に分けて
     # 題の頭に薄く添える（Issue #156）。印を外して題が残らなければ、題には連載名（name）を出す（「第 2 回　build Ruby on Windows」）。
     # 「第 N 回」があれば前編・後編は題に残す（「第 33 回　大場さん夫妻 前編」）
     def label_of(text, trim, name)
@@ -70,7 +70,7 @@ module Rubima
       label = label.sub(/\A[【\[]([^】\]]*)[】\]]\z/, '\1')   # 「【最終回】」だけの題は括弧を外す
       ord = num ? "第 #{num} 回" : nil
       if !num && (m = label.match(HALF_RE))
-        ord = m[2]
+        ord = m[2] || m[3]
         label = m[1].strip
       elsif label == "最終回"
         ord = label
