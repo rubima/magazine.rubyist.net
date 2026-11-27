@@ -6,7 +6,7 @@
 #
 # 記事（post.data）に足すもの:
 #   article_content … 記事レイアウト用の本文（節を除いた HTML）。post.content は RSS 用に全文のまま残す
-#   backnumber      … { "id" => 元の見出しの id, "title" => 連載名, "items" => [{ "href", "num", "label", "current", "parent_of_here" }] }
+#   backnumber      … { "id" => 元の見出しの id, "title" => 連載名, "items" => [{ "href", "num", "ord", "label", "current", "parent_of_here" }] }
 #                     連載名は見出しから「連載一覧」等を外したもの（「バックナンバー」だけの見出しは題に共通する頭）。
 #                     各回の題は、連載名の繰り返しを畳み「【第 N 回】」を num に分ける。今読んでいる回は current
 #                     子ページ（親の回の URL に「-…」を足したもの。添削のソースコード・CGI 入門の 2 ページ目等）は一覧に載せない。
@@ -63,8 +63,10 @@ module Rubima
       label = label.sub(/\A[【\[]([^】\]]*)[】\]]\z/, '\1')   # 「【最終回】」「【前編】」だけの題は括弧を外す
       # 「プログラマーのための YAML 入門 (初級編)」の「(初級編)」だけでは題にならないので畳まない（Issue #156）
       return { "num" => num, "label" => text } if label.match?(/\A[(（][^)）]*[)）]\z/)
+      # 題の頭に薄く添える「第 N 回」（題が「第 N 回」だけなら添えない・Issue #156）
+      ord = num && !label.empty? ? "第 #{num} 回" : nil
       label = "第 #{num} 回" if label.empty? && num
-      { "num" => num, "label" => label.empty? ? text : label }
+      { "num" => num, "ord" => ord, "label" => label.empty? ? text : label }
     end
 
     def current?(href, post)
