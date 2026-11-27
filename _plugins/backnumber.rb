@@ -6,9 +6,11 @@
 #
 # 記事（post.data）に足すもの:
 #   article_content … 記事レイアウト用の本文（節を除いた HTML）。post.content は RSS 用に全文のまま残す
-#   backnumber      … { "id" => 元の見出しの id, "title" => 連載名, "items" => [{ "href", "num", "label", "current" }] }
+#   backnumber      … { "id" => 元の見出しの id, "title" => 連載名, "items" => [{ "href", "num", "label", "current", "parent_of_here" }] }
 #                     連載名は見出しから「連載一覧」等を外したもの（「バックナンバー」だけの見出しは題に共通する頭）。
 #                     各回の題は、連載名の繰り返しを畳み「【第 N 回】」を num に分ける。今読んでいる回は current
+#                     子ページ（親の回の URL に「-…」を足したもの。添削のソースコード・CGI 入門の 2 ページ目等）は一覧に載せない。
+#                     子ページを読んでいる時は親の回を current に灯す（Issue #156）
 
 require 'cgi'
 
@@ -59,6 +61,8 @@ module Rubima
       num = rest[NUM_RE, 1]
       label = num ? rest.sub(NUM_RE, "").sub(/\A[\s　]+/, "").strip : rest
       label = label.sub(/\A[【\[]([^】\]]*)[】\]]\z/, '\1')   # 「【最終回】」「【前編】」だけの題は括弧を外す
+      # 「プログラマーのための YAML 入門 (初級編)」の「(初級編)」だけでは題にならないので畳まない（Issue #156）
+      return { "num" => num, "label" => text } if label.match?(/\A[(（][^)）]*[)）]\z/)
       label = "第 #{num} 回" if label.empty? && num
       { "num" => num, "label" => label.empty? ? text : label }
     end
@@ -68,6 +72,22 @@ module Rubima
 
       path = href.sub(%r{\A(?:\.\.?/)+}, "/").sub(/\.html\z/, "").sub(/[?#].*\z/, "")
       path == post.url.sub(/\.html\z/, "")
+    end
+
+    # 回の URL の名前（今の回は href が無いので記事の URL から）
+    def slug_of(item, post)
+      (item["href"] || post.url).sub(/[?#].*\z/, "").split("/").last.to_s.sub(/\.html\z/, "")
+    end
+
+    # 子ページを外す。子ページを読んでいる時は親の回を灯す
+    def drop_children(items, post)
+      slugs = items.map { |i| slug_of(i, post) }
+      parent = ->(s) { slugs.find { |o| o != s && s.start_with?("#{o}-") } }
+      here = items.find { |i| i["current"] }
+      if here && (ps = parent[slug_of(here, post)])
+        items.each { |i| i["current"] = i["parent_of_here"] = slug_of(i, post) == ps }
+      end
+      items.reject { |i| parent[slug_of(i, post)] }
     end
 
     def extract(post)
@@ -91,6 +111,7 @@ module Rubima
           i.merge!(label_of(i["text"], trim))
           i["current"] = current?(i["href"], post)
         end
+        items = drop_children(items, post)
 
         id = h[2][/\bid\s*=\s*(["'])(.*?)\1/m, 2]
         post.data["backnumber"] = {
