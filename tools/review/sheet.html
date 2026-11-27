@@ -160,6 +160,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
     return el;
   };
+  const volLabel = (v) => (/^\d+$/.test(v) ? `${v} 号` : v);   // 特集号（RubyKaigi2006 等）は「号」を付けない
 
   let pages = [];
   let verdicts = {};      // id -> {verdict, memo, shotAt}
@@ -192,7 +193,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     $("#index").replaceChildren(...vols.map((v) => {
       const ps = pages.filter((p) => p.vol === v);
       const done = ps.filter((p) => ["ok", "fix"].includes(stateOf(p))).length;
-      return h("a", { href: `#v${v}`, class: done === ps.length ? "done" : null }, `${v} 号`, h("span", {}, `${done}/${ps.length}`));
+      return h("a", { href: `#v${v}`, class: done === ps.length ? "done" : null }, volLabel(v), h("span", {}, `${done}/${ps.length}`));
     }));
   }
 
@@ -343,7 +344,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     const y = window.scrollY;
     $("#list").replaceChildren(...vols.map((v) => {
       const ps = shown.filter((p) => p.vol === v);
-      return h("section", { class: "vol", id: `v${v}` }, h("h2", {}, `${v} 号`, h("small", {}, `${ps.length} ページ`)), ...ps.map(card));
+      return h("section", { class: "vol", id: `v${v}` }, h("h2", {}, volLabel(v), h("small", {}, `${ps.length} ページ`)), ...ps.map(card));
     }));
     window.scrollTo(0, y);
   }
@@ -376,7 +377,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   fetch("data.json").then((r) => r.json()).then((data) => {
     pages = data.pages || [];
     const vols = [...new Set(pages.map((p) => p.vol))];
-    $("#batch").textContent = `${vols[0]}〜${vols[vols.length - 1]} 号 ・ ${pages.length} ページ ・ 撮影 ${new Date(data.generatedAt).toLocaleString("ja-JP")}`;
+    $("#batch").textContent = `${volLabel(vols[0])}〜${volLabel(vols[vols.length - 1])} ・ ${pages.length} ページ ・ 撮影 ${new Date(data.generatedAt).toLocaleString("ja-JP")}`;
     render();
   }).catch(() => { $("#list").replaceChildren(h("p", { class: "empty" }, "data.json を読めませんでした。Claude に撮り直しを頼んでください")); });
 
