@@ -64,12 +64,19 @@ module Rubima
       num = rest[NUM_RE, 1]
       label = num ? rest.sub(NUM_RE, "").sub(/\A[\s　]+/, "").strip : rest
       label = label.sub(/\A[【\[]([^】\]]*)[】\]]\z/, '\1')   # 「【最終回】」「【前編】」だけの題は括弧を外す
-      # 「プログラマーのための YAML 入門 (初級編)」の「(初級編)」だけでは題にならないので畳まない（Issue #156）
-      return { "num" => num, "label" => text } if label.match?(/\A[(（][^)）]*[)）]\z/)
-      # 題の頭に薄く添える「第 N 回」（題が「第 N 回」だけなら添えない・Issue #156）
-      ord = num && !label.empty? ? "第 #{num} 回" : nil
+      # 「プログラマーのための YAML 入門 (初級編)」の「(初級編)」だけでは題にならないので、連載名を戻す（Issue #156）
+      paren = label.match?(/\A[(（][^)）]*[)）]\z/)
+      return { "num" => num, "label" => text } if paren && !trimmable?(text, trim)
+      label = "#{trim} #{label}" if paren
+      # 題の頭に薄く添える「第 N 回」。畳んだら「第 N 回」「最終回」しか残らない題は、題に連載名を出す
+      # （「第 2 回　build Ruby on Windows」・Issue #156）
+      ord = num ? "第 #{num} 回" : nil
+      if (label.empty? || label == "最終回") && trimmable?(text, trim)
+        ord ||= label
+        label = trim
+      end
       label = "第 #{num} 回" if label.empty? && num
-      { "num" => num, "ord" => ord, "label" => label.empty? ? text : label }
+      { "num" => num, "ord" => label == ord ? nil : ord, "label" => label.empty? ? text : label }
     end
 
     def current?(href, post)
