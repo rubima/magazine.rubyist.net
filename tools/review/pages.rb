@@ -46,6 +46,7 @@ end
 pages = []
 vols.each do |vol|
   posts = Dir[File.join(ROOT, "articles", vol, "_posts", "*.md")].sort
+  dir = vol.downcase   # URL と post id は dir が小文字になる（特集号 RubyKaigi2006 → /articles/rubykaigi2006/）
   index = posts.find { |p| front(p)[0]["tags"].to_s.split.include?("index") }
   toc = {}
   wip = false
@@ -62,7 +63,7 @@ vols.each do |vol|
 
       warns << { "from" => "データ", "level" => "warn", "msg" => "目次の紹介文が空: #{e['title'] || e['id'] || e['url']}" }
     end
-    pages << { "id" => "#{vol}-index", "kind" => "volume", "vol" => vol, "url" => "/articles/#{vol}/#{slug}.html",
+    pages << { "id" => "#{vol}-index", "kind" => "volume", "vol" => vol, "url" => "/articles/#{dir}/#{slug}.html",
                "title" => fm["title"], "count" => entries.size, "warnings" => warns }
   end
 
@@ -71,10 +72,10 @@ vols.each do |vol|
 
     fm, = front(path)
     slug = File.basename(path, ".md").sub(/\A\d{4}-\d{2}-\d{2}-/, "")
-    url = "/articles/#{vol}/#{slug}.html"
+    url = "/articles/#{dir}/#{slug}.html"
     authors = Array(fm["authors"]).map { |e| person(e) }
     guests = Array(fm["guests"]).map { |e| person(e) }
-    entry = toc["/articles/#{vol}/#{slug}"]
+    entry = toc["/articles/#{dir}/#{slug}"]
     warns = []
     warns << { "from" => "データ", "level" => "error", "msg" => "authors: が無い" } if authors.empty?
     warns << { "from" => "データ", "level" => "error", "msg" => "post_author が残っている" } if fm["post_author"]
