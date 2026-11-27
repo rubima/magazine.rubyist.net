@@ -4,6 +4,17 @@ title: lily でブログカスタマイズ 【第 1 回】
 short_title: lily でブログカスタマイズ 【第 1 回】
 created_on: 2004-11-15
 tags: 0003 LilyCustomizeHack
+authors:
+  - name: ふしはらかん
+    profile: |
+      ![deka.jpg]({{base}}{{site.baseurl}}/images/0003-LilyCustomizeHack/deka.jpg)
+      なまえ：ふしはらかん。kanとかfushihara kanとか伏原幹とかaliasは色々。[mikihoshiというサブクラス](http://d.hatena.ne.jp/mikihoshi/)があります。
+
+      構想1ヶ月のlilyをリリースしてruby界(?)に殴り込みをかけたものの、直後に構想10分で作った[wema(変なもの)](http://www.mikihoshi.com/wiki)のほうが反響が大きく、密かに落ち込む。
+
+      最近は変なもの2の作成に勤しみつつ、この号が発行される頃には発売されているSHARPの4GBHDD内蔵ザウルス、SL-C3000を借金覚悟で購入して弄り倒そうと目論んでいます。
+
+      その他は[http://www.mikihoshi.com](http://www.mikihoshi.com)を見て頂ければ、と。
 ---
 {% include base.html %}
 
@@ -330,16 +341,4 @@ end
 今回はlilyの導入と記事の書き方についてでしたが、いかがでしたでしょうか。
 
 次回はlilyのデザインを行う上で重要な「フレーバー」について書いていきたいと思います。本家であるblosxomのフレーバーを使う方法や、tDiaryのテーマ、Movable TypeのCSSを流用する方法などをまとめていく予定です。お楽しみに。
-
-## 著者について
-
-![deka.jpg]({{base}}{{site.baseurl}}/images/0003-LilyCustomizeHack/deka.jpg)
-なまえ：ふしはらかん。kanとかfushihara kanとか伏原幹とかaliasは色々。[mikihoshiというサブクラス](http://d.hatena.ne.jp/mikihoshi/)があります。
-
-構想1ヶ月のlilyをリリースしてruby界(?)に殴り込みをかけたものの、直後に構想10分で作った[wema(変なもの)](http://www.mikihoshi.com/wiki)のほうが反響が大きく、密かに落ち込む。
-
-最近は変なもの2の作成に勤しみつつ、この号が発行される頃には発売されているSHARPの4GBHDD内蔵ザウルス、SL-C3000を借金覚悟で購入して弄り倒そうと目論んでいます。
-
-その他は[http://www.mikihoshi.com](http://www.mikihoshi.com)を見て頂ければ、と。
-
 

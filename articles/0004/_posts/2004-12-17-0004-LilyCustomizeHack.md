@@ -4,6 +4,18 @@ title: lily でブログカスタマイズ 【第 2 回】
 short_title: lily でブログカスタマイズ 【第 2 回】
 created_on: 2004-12-17
 tags: 0004 LilyCustomizeHack
+authors:
+  - name: ふしはらかん
+    profile: |
+      ![deka.jpg]({{base}}{{site.baseurl}}/images/0004-LilyCustomizeHack/deka.jpg)
+      なまえ：ふしはらかん。
+      [http://www.mikihoshi.com/d/](http://www.mikihoshi.com/d/)にて日記を書いてます。
+
+      最近はlilyよりもwema2の開発に忙しかったり…。
+
+      [http://www.mikihoshi.com/wema2/test/](http://www.mikihoshi.com/wema2/test/)
+
+      もちろん、大幅に機能強化したlily2も構想中なので、期待せずお待ち下さい。
 ---
 {% include base.html %}
 
@@ -295,18 +307,6 @@ footは記事の表示が終わったあと、最後に出力されます。
 今回はflavourについて説明しましたが、いかがでしたでしょうか。書き終えてから「今回はほとんどRubyと関係ない」というるびまの連載として致命的な欠陥に気が付いたのですが、本連載の肝と言っても良い次回の「プラグイン解説」のためには不可欠な箇所ですので、ご容赦いただければと思います。
 
 また、今回説明したflavourの仕組みを、lilyでどのように実現しているか興味のある方は是非lily.cgiのソースをご覧下さい。難しいことはやっていませんし、分量も少ないのでソース読みの練習材料として適材ではないかと思います。もしも分かり辛い箇所があれば、著者までフィードバックしていただけば是非次回の内容に活かしたいと思います。
-
-## 著者について
-
-![deka.jpg]({{base}}{{site.baseurl}}/images/0004-LilyCustomizeHack/deka.jpg)
-なまえ：ふしはらかん。
-[http://www.mikihoshi.com/d/](http://www.mikihoshi.com/d/)にて日記を書いてます。
-
-最近はlilyよりもwema2の開発に忙しかったり…。
-
-[http://www.mikihoshi.com/wema2/test/](http://www.mikihoshi.com/wema2/test/)
-
-もちろん、大幅に機能強化したlily2も構想中なので、期待せずお待ち下さい。
 
 ----
 
