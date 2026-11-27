@@ -50,13 +50,16 @@ module Rubima
 
     # 一回分の題から連載名の繰り返しを畳み、「【第 N 回】」を num に分ける。
     # 連載名の直後が語の続きなら畳まない
+    # 題の頭の連載名を畳めるか。直後が語の続きなら畳まない。
+    # 「ActiveLdap を使ってみよう」のように連載名が文の頭（直後がかな）なら、畳むと文が欠けるので畳まない
+    def trimmable?(text, trim)
+      !trim.empty? && text.start_with?(trim) && text[trim.size].to_s.match?(/[\s　【\[（(第\-―:：]/) &&
+        !text[trim.size..].lstrip.match?(/\A\p{Hiragana}/)
+    end
+
     def label_of(text, trim)
       rest = text
-      if !trim.empty? && rest.start_with?(trim) && rest[trim.size].to_s.match?(/[\s　【\[（(第\-―:：]/)
-        cut = rest[trim.size..]
-        # 「ActiveLdap を使ってみよう」のように連載名が文の頭（直後がかな）なら、畳むと文が欠けるので残す
-        rest = cut unless cut.lstrip.match?(/\A\p{Hiragana}/)
-      end
+      rest = rest[trim.size..] if trimmable?(text, trim)
       rest = rest.sub(/\A[\s　\-―:：]+/, "").strip
       num = rest[NUM_RE, 1]
       label = num ? rest.sub(NUM_RE, "").sub(/\A[\s　]+/, "").strip : rest
@@ -96,24 +99,31 @@ module Rubima
       return if Array(post.data["tags"]).include?("index")
 
       html = (post.data["article_content"] || post.content).to_s
-      html.to_enum(:scan, HEADING_RE).map { Regexp.last_match }.reverse_each do |h|
+      html.to_enum(:scan, HEADING_RE).map { Regexp.last_match }.reverse_each.with_index do |h, nth|
         title = text_of(h[3])
-        next unless (t = title.match(TITLE_RE))
         next unless (list = html[h.end(0)..].match(LIST_RE))
         next if list[1].include?("<ul") || list[1].include?("<ol")
 
         items = list[1].scan(LI_RE).map { |(li)| item(li) }
         next if items.empty? || items.any?(&:nil?)
 
-        name = t[1].strip
-        head = common_head(items.map { |i| i["text"] })
-        name = head if name.empty?
-        trim = t[1].strip.empty? ? head : name
-        items.each do |i|
-          i.merge!(label_of(i["text"], trim))
-          i["current"] = current?(i["href"], post)
+        items.each { |i| i["current"] = current?(i["href"], post) }
+        if (t = title.match(TITLE_RE))
+          name = t[1].strip
+        else
+          # 見出しが「連載一覧」で終わらなくても、本文の最後の節が今の回を含む箇条書き一つだけなら連載の一覧
+          # （0029 jpmobile の「jpmobile + Rails 2.3.x で作る携帯サイト入門」・Issue #156）
+          next unless nth.zero? && html[(h.end(0) + list.end(0))..].strip.empty? && items.any? { |i| i["current"] }
+          name = title
         end
         items = drop_children(items, post)
+
+        head = common_head(items.map { |i| i["text"] })
+        trim = name.empty? ? head : name
+        name = head if name.empty?
+        # 連載名で畳めない回が一つでもあれば、どの回も畳まず元の題のまま出す（前編だけ「前編」になるのを避ける・Issue #156）
+        trim = "" unless items.all? { |i| trimmable?(i["text"], trim) }
+        items.each { |i| i.merge!(label_of(i["text"], trim)) }
 
         id = h[2][/\bid\s*=\s*(["'])(.*?)\1/m, 2]
         post.data["backnumber"] = {
