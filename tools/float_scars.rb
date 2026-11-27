@@ -161,7 +161,7 @@ def fix(src, title_keys)
       prev = lines[i - 1]
       unless prev.match?(NO_DT)
         next unless body.match?(/\A\[?!\[/)
-        if blank?(prev) || (prev =~ /\A:[ \t]+(\S.*)/ && !$1.match?(/\A\[?!\[/))
+        if blank?(prev) || prev.match?(EMPTY_DD) || (prev =~ /\A:[ \t]+(\S.*)/ && !$1.match?(/\A\[?!\[/))
           eyes << "colon #{head.lines.size + i + 1}行目 「: 写真」の前が #{prev.strip[0, 30].inspect}（本物の dl の続きかもしれないので触らない）"
           next
         end
