@@ -3,6 +3,14 @@ layout: post
 title: Ruby 2.0.0： Note
 short_title: Ruby 2.0.0： Note
 tags: Ruby200SpecialEn note
+authors:
+  - name: naruse
+  - name: Yutaka Hara
+    github: yhara
+  - name: Koichi Sasada
+    github: ko1
+  - name: nari
+    github: authorNari
 ---
 {% include base.html %}
 

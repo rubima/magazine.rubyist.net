@@ -3,6 +3,30 @@ layout: post
 title: 日本 Ruby カンファレンス 2006 特別号
 short_title: 日本 Ruby カンファレンス 2006 特別号
 tags: rubykaigi2006 index
+articles_in_volume:
+- id: /articles/rubykaigi2006/RubyKaigi2006-0610-1
+  comment: 初日 ([プログラム](http://jp.rubyist.net/RubyKaigi2006/program0610.html)) のレポートです。
+- id: /articles/rubykaigi2006/RubyKaigi2006-0610-2
+  comment: 初日 ([プログラム](http://jp.rubyist.net/RubyKaigi2006/program0610.html)) のレポートです。
+- id: /articles/rubykaigi2006/RubyKaigi2006-0610-3
+  comment: 初日 ([プログラム](http://jp.rubyist.net/RubyKaigi2006/program0610.html)) のレポートです。
+- id: /articles/rubykaigi2006/RubyKaigi2006-0610-4
+  comment: 初日 ([プログラム](http://jp.rubyist.net/RubyKaigi2006/program0610.html)) のレポートです。
+- id: /articles/rubykaigi2006/RubyKaigi2006-0611-1
+  comment: 二日目 ([プログラム](http://jp.rubyist.net/RubyKaigi2006/program0611.html)) のレポートです。
+- id: /articles/rubykaigi2006/RubyKaigi2006-0611-2
+  comment: 二日目 ([プログラム](http://jp.rubyist.net/RubyKaigi2006/program0611.html)) のレポートです。
+- id: /articles/rubykaigi2006/RubyKaigi2006-0611-3
+  comment: 二日目 ([プログラム](http://jp.rubyist.net/RubyKaigi2006/program0611.html)) のレポートです。
+- id: /articles/rubykaigi2006/RubyKaigi2006-0611-4
+  comment: 二日目 ([プログラム](http://jp.rubyist.net/RubyKaigi2006/program0611.html)) のレポートです。
+- id: /articles/rubykaigi2006/RubyKaigi2006-DHH
+  comment: カンファレンスの基調講演のために来日した、Ruby on Rails の作者こと、David Heinemeier Hansson 氏を追いました。
+- id: /articles/rubykaigi2006/RubyKaigi2006-RealBB
+  comment: カンファレンス期間、ロビーに設置された掲示板の様子を紹介します。
+- id: /articles/rubykaigi2006/RubyKaigi2006-Present
+  comment: カンファレンス関連書籍と、カンファレンス特製 T シャツのプレゼントがあります。
+- id: /articles/rubykaigi2006/RubyKaigi2006-EditorsNote
 ---
 {% include base.html %}
 
@@ -36,50 +60,12 @@ tags: rubykaigi2006 index
 参考 (2)
 :  トラックバック [一日目](http://jp.rubyist.net/RubyKaigi2006/tb20060610.html)、[二日目](http://jp.rubyist.net/RubyKaigi2006/tb20060611.html)
 
-## カンファレンスレポート：2006 年 6 月 10 日 (土)
+{% include index_toc.md %}
 
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [RubyKaigi2006-0610-1]({{base}}{% post_url articles/RubyKaigi2006/2006-06-28-RubyKaigi2006-0610-1 %})
-
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [RubyKaigi2006-0610-2]({{base}}{% post_url articles/RubyKaigi2006/2006-06-28-RubyKaigi2006-0610-2 %})
-
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [RubyKaigi2006-0610-3]({{base}}{% post_url articles/RubyKaigi2006/2006-06-28-RubyKaigi2006-0610-3 %})
-
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [RubyKaigi2006-0610-4]({{base}}{% post_url articles/RubyKaigi2006/2006-06-28-RubyKaigi2006-0610-4 %})
-
-初日 ([プログラム](http://jp.rubyist.net/RubyKaigi2006/program0610.html)) のレポートです。
-
-### 懇親会
+## 懇親会
 ![s06100088.jpg]({{base}}{{site.baseurl}}/images/RubyKaigi2006/s06100088.jpg)
 
 日本科学未来館にて懇親会を行いました。
-
-## カンファレンスレポート：2006 年 6 月 11 日 (日)
-
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [RubyKaigi2006-0611-1]({{base}}{% post_url articles/RubyKaigi2006/2006-06-28-RubyKaigi2006-0611-1 %})
-
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [RubyKaigi2006-0611-2]({{base}}{% post_url articles/RubyKaigi2006/2006-06-28-RubyKaigi2006-0611-2 %})
-
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [RubyKaigi2006-0611-3]({{base}}{% post_url articles/RubyKaigi2006/2006-06-28-RubyKaigi2006-0611-3 %})
-
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [RubyKaigi2006-0611-4]({{base}}{% post_url articles/RubyKaigi2006/2006-06-28-RubyKaigi2006-0611-4 %})
-
-二日目 ([プログラム](http://jp.rubyist.net/RubyKaigi2006/program0611.html)) のレポートです。
-
-## 特設
-
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [RubyKaigi2006-DHH]({{base}}{% post_url articles/RubyKaigi2006/2006-06-28-RubyKaigi2006-DHH %})
-
-カンファレンスの基調講演のために来日した、Ruby on Rails の作者こと、David Heinemeier Hansson 氏を追いました。
-
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [RubyKaigi2006-RealBB]({{base}}{% post_url articles/RubyKaigi2006/2006-06-28-RubyKaigi2006-RealBB %})
-
-カンファレンス期間、ロビーに設置された掲示板の様子を紹介します。
-
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [RubyKaigi2006-Present]({{base}}{% post_url articles/RubyKaigi2006/2006-06-28-RubyKaigi2006-Present %})
-
-カンファレンス関連書籍と、カンファレンス特製 T シャツのプレゼントがあります。
-
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [RubyKaigi2006-EditorsNote]({{base}}{% post_url articles/RubyKaigi2006/2006-06-28-RubyKaigi2006-EditorsNote %})
 
 ## 特別号に関しての FAQ
 

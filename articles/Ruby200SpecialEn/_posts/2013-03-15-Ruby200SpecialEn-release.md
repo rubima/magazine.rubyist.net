@@ -3,6 +3,12 @@ layout: post
 title: Ruby 2.0.0： Release Progress
 short_title: Ruby 2.0.0： Release Progress
 tags: Ruby200SpecialEn release
+authors:
+  - name: Yusuke Endoh
+    github: mame
+  - name: Shota Fukumori
+    github: sorah
+    role: 訳
 ---
 {% include base.html %}
 

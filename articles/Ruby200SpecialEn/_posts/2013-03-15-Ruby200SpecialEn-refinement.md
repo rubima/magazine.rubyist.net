@@ -3,6 +3,11 @@ layout: post
 title: Ruby 2.0.0： refinement
 short_title: Ruby 2.0.0： refinement
 tags: Ruby200SpecialEn refinement
+authors:
+  - name: Shugo Maeda
+    github: shugo
+  - name: Makoto Inoue
+    role: 訳
 ---
 {% include base.html %}
 

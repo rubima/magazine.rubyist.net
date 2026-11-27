@@ -3,6 +3,26 @@ layout: post
 title: RubyKaigi2010直前特集号
 short_title: RubyKaigi2010直前特集号
 tags: preRubyKaigi2010 index
+articles_in_volume:
+- id: /articles/prerubykaigi2010/preRubyKaigi2010-00
+  title: 開催概要、基調講演スピーカー紹介
+  comment: RubyKaigi2010 の開催概要と、基調講演スピーカーのご紹介
+- id: /articles/prerubykaigi2010/preRubyKaigi2010-01
+  title: 第 1 日目の発表紹介
+  comment: 1 日目 ( 8/27 ) に行なわれる発表のご紹介
+- id: /articles/prerubykaigi2010/preRubyKaigi2010-02
+  title: 第 2 日目の発表紹介
+  comment: 2 日目 ( 8/28 ) に行なわれる発表のご紹介
+- id: /articles/prerubykaigi2010/preRubyKaigi2010-03
+  title: 第 3 日目の発表紹介
+  comment: 3 日目 ( 8/29 ) に行なわれる発表のご紹介
+- id: /articles/prerubykaigi2010/preRubyKaigi2010-04
+  title: 企画紹介
+  comment: 開催期間中、発表と並行して行なわれる企画セッションについてのご紹介
+- id: /articles/prerubykaigi2010/preRubyKaigi2010-05
+  title: RubyKaigi2010 参加者のしおり
+  comment: RubyKaigi における諸注意等です。
+- id: /articles/prerubykaigi2010/preRubyKaigi2010-EditorsNote
 ---
 {% include base.html %}
 
@@ -13,31 +33,7 @@ tags: preRubyKaigi2010 index
 
 レポートは、開催までの間に随時更新します。更新予定は以下のとおりです。
 
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [開催概要、基調講演スピーカー紹介](preRubyKaigi2010-00) (公開中！)
-
-RubyKaigi2010 の開催概要と、基調講演スピーカーのご紹介
-
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [第 1 日目の発表紹介](preRubyKaigi2010-01) (公開中！)
-
-1 日目 ( 8/27 ) に行なわれる発表のご紹介
-
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [第 2 日目の発表紹介](preRubyKaigi2010-02) (公開中！)
-
-2 日目 ( 8/28 ) に行なわれる発表のご紹介
-
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [第 3 日目の発表紹介](preRubyKaigi2010-03) (公開中！)
-
-3 日目 ( 8/29 ) に行なわれる発表のご紹介
-
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [企画紹介](preRubyKaigi2010-04) (公開中！)
-
-開催期間中、発表と並行して行なわれる企画セッションについてのご紹介
-
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [RubyKaigi2010 参加者のしおり](preRubyKaigi2010-05) (公開中！)
-
-RubyKaigi における諸注意等です。
-
-### ![title_mark.gif]({{base}}{{site.baseurl}}/images/title_mark.gif) [preRubyKaigi2010-EditorsNote](preRubyKaigi2010-EditorsNote)
+{% include index_toc.md %}
 
 また、RubyKaigi2010 開催中 ( 8/27、8/28、8/29 ) は、gihyo.jp にてリアルタイムレポートを行ないます！
 

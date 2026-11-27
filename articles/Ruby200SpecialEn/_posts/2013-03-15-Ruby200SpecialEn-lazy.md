@@ -3,6 +3,11 @@ layout: post
 title: Ruby 2.0.0： Enumerable#lazy
 short_title: Ruby 2.0.0： Enumerable#lazy
 tags: Ruby200SpecialEn lazy
+authors:
+  - name: Yutaka Hara
+    github: yhara
+  - name: makoto
+    role: 訳
 ---
 {% include base.html %}
 
