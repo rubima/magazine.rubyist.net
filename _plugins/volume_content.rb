@@ -33,6 +33,31 @@ module Rubima
           heading.remove
         end
       end
+      # 0001〜0004 号の目次原稿の頭の「## Rubyist Magazine 0002号」: 号数は頭の題字の段が言うので外す。
+      # 創刊号（0001 号）の「Rubyist Magazine 創刊号」は創刊のあいさつの節なので、目次の前まで（あいさつの文）を
+      # section.vol-greeting にくるんで紙面いっぱいに置く（2026-11-28 taea 判）
+      body.children.to_a.each do |heading|
+        next unless heading.name == "h2" && heading.text.strip.match?(/\ARubyist Magazine\s*(?:\d+\s*号|創刊号)\z/)
+
+        if heading.text.include?("創刊号")
+          section = Nokogiri::XML::Node.new("section", body.document)
+          section["class"] = "vol-greeting"
+          following = heading.next_sibling
+          heading.add_previous_sibling(section)
+          section.add_child(heading)
+          while following
+            break if following.element? && (following.name.match?(/\Ah[1-6]\z/) || following.matches?(".vol-toc"))
+
+            node = following
+            following = node.next_sibling
+            section.add_child(node)
+          end
+        else
+          # 見出しの id（#rubyist-magazine-0002号 へのリンク）は空の span に残す
+          heading.name = "span"
+          heading.content = ""
+        end
+      end
       # 直書きの案内を「見出し | 本文」に。原稿と既存の見出し id、本文の順序はそのまま引き継ぐ。
       body.children.to_a.each do |heading|
         next unless heading.name.match?(/\Ah[2-3]\z/) && %w[次号予告 おねがい].include?(heading.text.strip)

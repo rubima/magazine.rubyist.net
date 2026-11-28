@@ -115,7 +115,11 @@ document.addEventListener('DOMContentLoaded', function () {
       var only = kids.every(function (k) { return k.tagName === 'IMG' || (k.tagName === 'A' && k.children.length === 1 && k.firstElementChild.tagName === 'IMG'); });
       // 書影は回り込みの印（img.right / img.left）か、{% isbn_image %} の印の無い書影（class 属性が空の img。md の写真には class 属性が付かない）。
       // 0009 Enquete の「256 本」九冊・0016 Book-Pickaxe2 の二冊（2026-11-26 taea 判）
-      if (only && p.querySelector('img.right, img.left, img[class=""]')) p.classList.add('img-row');
+      // md の写真（class 属性の無い img）だけの段落も横に並べる（.photo-row）。大きな写真は折り返して縦に積まれる
+      // （0001 NaClReport の机とサーバ室・2026-11-28 taea 判）
+      if (!only) return;
+      p.classList.add('img-row');
+      if (!p.querySelector('img.right, img.left, img[class=""]')) p.classList.add('photo-row');
     });
     // 文の混じる段落でも、書影（img.right / img.left）が二つ以上続く所は、その塊だけを span.img-row にくるんで横に並べる。
     // 文はそのまま段落に残る（0018 Legwork の「…以下のものを紹介します。」に続く二冊等・2026-11-24 taea 判）。
@@ -226,7 +230,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var tocs = [document.getElementById('toc'), document.getElementById('side-toc')].filter(Boolean);
   if (body && tocs.length) {
     var hs = body.querySelectorAll(deepToc ? 'h2, h3, h4, h5, h6' : 'h2, h3');
-    if (hs.length >= 3) {
+    // 見出しが二つあれば柱に目次を出す（0001 bbs の二つのスレッド・2026-11-28 taea 判。それまでは三つから）
+    if (hs.length >= 2) {
       hs.forEach(function (h, i) { if (!h.id) h.id = 'sec-' + i; });
       tocs.forEach(function (toc) {
         var ul = document.createElement('ul');
