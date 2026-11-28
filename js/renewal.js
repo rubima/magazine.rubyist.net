@@ -711,6 +711,81 @@ document.addEventListener('DOMContentLoaded', function () {
   toggle.hidden = false;
 })();
 
+// ---------- るびまガチャ（Issue #141） ----------
+// 記事末尾のおすすめ欄で、最新号の代わりにランダムな号を見せる。
+// Jekyll がビルド時に焼いた JSON（#gacha-data）から1本引いて差し替える。JS 無しでは最新号のまま
+(function () {
+  var el = document.getElementById('rubima-gacha');
+  var src = document.getElementById('gacha-data');
+  if (!el || !src) return;
+  var volumes;
+  try { volumes = JSON.parse(src.textContent); } catch (e) { return; }
+  var current = el.getAttribute('data-current') || '';
+  var base = el.getAttribute('data-base') || '';
+  var pool = volumes.filter(function (v) { return v.n !== current; });
+  if (!pool.length) return;
+  var v = pool[Math.floor(Math.random() * pool.length)];
+
+  var a = document.createElement('a');
+  a.className = 'reco-gacha';
+  a.href = base + v.u;
+
+  if (v.p) {
+    var wrap = document.createElement('div');
+    wrap.className = 'reco-gacha-img';
+    var img = document.createElement('img');
+    img.src = base + '/images/' + v.p;
+    if (v.s) img.style.objectPosition = v.s;
+    img.alt = '';
+    img.loading = 'lazy';
+    wrap.appendChild(img);
+    a.appendChild(wrap);
+  }
+
+  // 号数は _includes/volume_num.html と同じ組み（頭の 0 は薄墨・数字大・号小）
+  var hd = document.createElement('p');
+  hd.className = 'reco-gacha-header';
+  var vn = document.createElement('span');
+  vn.className = 'vol-num';
+  var digits = document.createElement('span');
+  digits.className = 'vol-num-digits';
+  var lead = v.n.match(/^0*/)[0];
+  if (lead.length === v.n.length) lead = lead.slice(1);
+  if (lead) {
+    var zero = document.createElement('span');
+    zero.className = 'vol-num-zero';
+    zero.textContent = lead;
+    digits.appendChild(zero);
+  }
+  digits.appendChild(document.createTextNode(v.n.slice(lead.length)));
+  var go = document.createElement('span');
+  go.className = 'vol-num-go';
+  go.textContent = '号';
+  vn.appendChild(digits);
+  vn.appendChild(go);
+  var lb = document.createElement('span');
+  lb.className = 'reco-gacha-label';
+  lb.textContent = 'Rubima Random Pick';
+  hd.appendChild(vn);
+  hd.appendChild(lb);
+  a.appendChild(hd);
+
+  var date = document.createElement('p');
+  date.className = 'reco-gacha-date';
+  date.textContent = v.d;
+  a.appendChild(date);
+
+  if (v.t) {
+    var desc = document.createElement('p');
+    desc.className = 'reco-gacha-desc';
+    desc.textContent = v.t;
+    a.appendChild(desc);
+  }
+
+  el.textContent = '';
+  el.appendChild(a);
+})();
+
 // ---------- 本文の外部リンクを新しいタブで（Issue #133） ----------
 // 本文（.post-body。記事・号の目次原稿・FAQ 等。記事の著者枠の紹介文 .article-body も）の中で、るびまの外へ出るリンクだけに
 // target="_blank" rel="noopener noreferrer" を付ける。サイト内（相対パス・同じホスト・本家の magazine.rubyist.net の絶対 URL）と

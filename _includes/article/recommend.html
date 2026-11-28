@@ -24,7 +24,7 @@
   {%- assign col_src = site.data.home.series_posts[include.series.tag] -%}
 {%- endif -%}
 {%- for p in col_src -%}
-  {%- if col_posts.size >= 3 -%}{%- break -%}{%- endif -%}
+  {%- if col_posts.size >= 4 -%}{%- break -%}{%- endif -%}
   {%- if p.id == page.id or p.tags contains 'index' or p.toc_child -%}{%- continue -%}{%- endif -%}
   {%- if col_url -%}{%- comment -%} 同じ号の列は毎号入る定型枠（巻頭言・編集後記）を外す（トップの一覧と同じ） {%- endcomment -%}
     {%- if p.tags contains 'ForeWord' or p.tags contains 'EditorsNote' -%}{%- continue -%}{%- endif -%}
@@ -34,11 +34,28 @@
 <section class="article-chrome recommend">
   <div class="recommend-grid">
     {%- if latest %}
+    <div id="rubima-gacha" data-current="{{ page.volume_num }}" data-base="{{ base }}{{ site.baseurl }}">
     <a class="reco-latest" href="{{ base }}{{ latest.url }}">
       {%- if latest.photo %}<div class="reco-latest-img"><img src="{{ base }}{{ site.baseurl }}/images/{{ latest.photo }}"{% include img_pos.html image=latest.photo %} alt="" loading="lazy"></div>{% endif %}
       <p class="reco-latest-title">最新号{% if latest.num %} {{ latest.num }}{% endif %} を読む</p>
       <p class="reco-latest-desc">{% for p in latest.posts limit: 2 %}{{ p.title }}{% unless forloop.last %}、{% endunless %}{% endfor %}{% if latest.posts.size > 2 %}、ほか全 {{ latest.posts.size }} 篇{% endif %}</p>
     </a>
+    {%- comment -%} るびまガチャ（Issue #141）: JS がランダムな号に差し替える {%- endcomment -%}
+    <script type="application/json" id="gacha-data">
+    [{%- assign gacha_first = true -%}
+     {%- for v in site.data.home.volumes -%}
+       {%- if v.num -%}
+         {%- unless gacha_first -%},{%- endunless -%}{%- assign gacha_first = false -%}
+         {%- capture gacha_t -%}
+           {%- for p in v.posts limit:3 -%}{{ p.title }}{%- unless forloop.last -%}、{%- endunless -%}{%- endfor -%}
+           {%- if v.posts.size > 3 -%}、ほか全 {{ v.posts.size }} 篇{%- endif -%}
+         {%- endcapture -%}
+         {%- assign gacha_ip = site.data.home.image_positions[v.photo] -%}
+{"n":{{ v.num | jsonify }},"u":{{ v.url | jsonify }},"p":{{ v.photo | jsonify }},"s":{{ gacha_ip | jsonify }},"d":{{ v.date_label | jsonify }},"t":{{ gacha_t | strip | jsonify }}}
+       {%- endif -%}
+     {%- endfor -%}]
+    </script>
+    </div>
     {%- endif %}
     {%- if col_posts.size > 0 %}
     <div class="reco-col">
@@ -58,7 +75,7 @@
       <ul>
         {%- assign shown = 0 -%}
         {%- for p in site.data.home.recent -%}
-          {%- if shown >= 3 -%}{%- break -%}{%- endif -%}
+          {%- if shown >= 4 -%}{%- break -%}{%- endif -%}
           {%- if p.id == page.id -%}{%- continue -%}{%- endif -%}
           {%- assign first = p.author_list | first %}
         <li><a href="{{ base }}{{ p.url }}">{{ p.title }}<span class="m">{% if first %}{{ first.name }}{% if p.author_list.size > 1 %} ほか{% endif %} ·{% endif %}{{ p.published_on | slice: 0, 7 }}</span></a></li>
