@@ -82,7 +82,8 @@ _includes/
   author_byline.html … 著者枠の署名「本名 @ID」。ID がプロフィールへのリンク。本名の無い人は ID だけ
   icon_chevron.html … 矢印はこれ一本（Material Icons の chevron をインライン SVG）
   share_links.html … 共有ボタン3つ（X / Facebook / はてブ）。フッタと記事サイドバーで共用
-  article/       … 記事ページの部品: rail_author（書いた人）/ recommend（最新号・同じシリーズ・最新記事）
+  article/       … 記事ページの部品: rail_author（書いた人）/ recommend（るびまガチャ＝ランダムな号・同じ号の記事・最新記事。
+                   JS がビルド時に焼いた号データ JSON からランダムに1本引く。JS 無しでは最新号のまま・Issue #141）
                    / backnumber（連載一覧。書いた人の枠の後ろ・Issue #137）
 _data/
   series.yml     … シリーズ台帳（26本）。1件足すと /series/<tag>/ ページ・一覧・ナビに自動反映
@@ -124,6 +125,7 @@ js/renewal.js    … 記事の目次自動生成 + 冒頭画像のヘッダ昇�
                    + トップの本棚（スクロール・ポップ）+ ヘッダ右端の配色スイッチ（Issue #7）
                    + トップのヒーローのスライドショー（Issue #29-1。最大 5 枚・hero_image は 1 枚目に固定）
                    + バックナンバー一覧の年の目次で、読んでいる年を灯す（Issue #37）
+                   + るびまガチャ（Issue #141。記事末尾のおすすめ欄で最新号の代わりにランダムな号を表示）
 tools/
   generate_ogp.rb  … 仮 OGP 画像生成（ImageMagick + ヒラギノ。macOS ローカルで実行し、
                      images/ogp/ をコミットする運用。--force で全焼き直し）
