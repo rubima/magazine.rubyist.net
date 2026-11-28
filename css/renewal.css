@@ -2005,8 +2005,66 @@
   .reco-latest-desc { font-size: 13px; line-height: 1.9; color: var(--color-text-sub); }
   /* 号の記事の列の末尾「全ての記事」→ その号の表紙（Issue #121） */
   .reco-more { margin-top: 16px; text-align: right; }
+  /* るびまガチャ（Issue #141）: JS がランダムな号に差し替える。フォールバック（最新号）と同じ枠に収まる */
+  .reco-gacha { display: block; }
+  /* 写真を枠の頭に置いて隣の列の頭と揃え、その下に号数（.vol-num。数字大・号小）と札 */
+  .reco-gacha-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    margin-bottom: 10px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+    font-variant-numeric: tabular-nums;
+  }
+  .reco-gacha-header .vol-num { gap: 4px; }
+  .reco-gacha-header .vol-num-digits { font-size: 48px; }
+  .reco-gacha-header .vol-num-go { font-size: 16px; }
+  /* 札は号数の右の残りの幅に、両脇の罫で挟んで号数の高さの真ん中に置く */
+  .reco-gacha-label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    white-space: nowrap;
+    color: var(--color-text-sub);
+    transition: color 0.2s ease;
+  }
+  .reco-gacha-label::before,
+  .reco-gacha-label::after { content: ""; flex: 1; min-width: 16px; border-top: 1px solid var(--color-border); }
+  /* 字間は最後の字の後ろにも付くので、左の罫を同じだけ詰めて札を真ん中に */
+  .reco-gacha-label::before { margin-right: 0.2em; }
+  .reco-gacha-header .vol-num { transition: color 0.2s ease; }
+  .reco-gacha:hover .vol-num,
+  .reco-gacha:focus-visible .vol-num,
+  .reco-gacha:hover .reco-gacha-label,
+  .reco-gacha:focus-visible .reco-gacha-label { color: var(--color-accent); }
+  .reco-gacha:hover .reco-gacha-date,
+  .reco-gacha:focus-visible .reco-gacha-date,
+  .reco-gacha:hover .reco-gacha-desc,
+  .reco-gacha:focus-visible .reco-gacha-desc { color: var(--color-text); }
+  .reco-gacha-img { margin-bottom: 18px; aspect-ratio: 2 / 1; overflow: hidden; border-radius: var(--radius-card); }
+  .reco-gacha-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s ease; }
+  .reco-gacha:hover .reco-gacha-img img { scale: 1.03; }
+  .reco-gacha-date,
+  .reco-gacha-desc { font-size: 13px; line-height: 1.9; color: var(--color-text-sub); transition: color 0.2s ease; }
+  .reco-gacha-date { margin-bottom: 6px; }
   @media (max-width: 900px) {
     .recommend-grid { grid-template-columns: 1fr; gap: 44px; }
+  }
+  @media (max-width: 480px) {
+    .reco-gacha-header { gap: 4px 10px; }
+    .reco-gacha-header .vol-num-digits { font-size: 40px; }
+    .reco-gacha-label { gap: 8px; }
+    .reco-gacha-label::before,
+    .reco-gacha-label::after { min-width: 8px; }
   }
 
   /* ---------- _includes/listing_head.html（一覧ページの頭: バックナンバー・シリーズ一覧・シリーズページ。Issue #37） ---------- */
