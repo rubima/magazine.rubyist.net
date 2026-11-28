@@ -1644,7 +1644,10 @@
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
   }
+  .vol-greeting > :first-child { margin-top: 0; }
   .vol-greeting > :last-child { margin-bottom: 0; }
+  /* 特集号の目次のすぐ後ろの地の文（gihyo.jp の告知等）も同じ組みで、目次から空けて置く */
+  .vol-greeting-after { margin-top: 56px; }
   /* 次号予告・おねがい: 左の見出し列は小さく、右は残り。本文の高さだけ縦罫を引く */
   .vol-notice {
     display: grid;
@@ -1656,8 +1659,11 @@
   .vol-notice-body { min-width: 0; padding-left: 24px; border-left: 1px solid var(--color-border); font-size: 14px; line-height: 1.9; }
   .vol-notice-body > :first-child { margin-top: 0; }
   .vol-notice-body > :last-child { margin-bottom: 0; }
+  /* 見出しの長い案内（「レポーター紹介」・volume_content が .is-wide を付ける）がある号は、その号の案内の左の列を全部広げて揃える */
+  .volume .post-body:has(> .vol-notice.is-wide) > .vol-notice { grid-template-columns: 148px minmax(0, 1fr); }
   @media (max-width: 480px) {
     .vol-notice { grid-template-columns: minmax(0, 88px) minmax(0, 1fr); margin: 30px 0; }
+    .volume .post-body:has(> .vol-notice.is-wide) > .vol-notice { grid-template-columns: minmax(0, 104px) minmax(0, 1fr); }
     .vol-notice .vol-notice-title { padding-right: 14px; }
     .vol-notice-body { padding-left: 14px; }
   }
@@ -1851,6 +1857,8 @@
     font-feature-settings: var(--feature-serif);
   }
   .kicker-num { font-size: 1.5em; font-variant-numeric: tabular-nums; }
+  /* 特集号の記事は号数の代わりに号の題（「RubyKaigi2010直前特集号」）。字間は詰めて号数と同じ明朝で */
+  .kicker-special { font-size: 1.15em; letter-spacing: 0.04em; }
   /* 号数とシリーズ名の間の縦罫は、大きな号数の高さに合わせて伸ばす（.meta-row の 0.9em では号数の横で短く見える） */
   .article-kicker > * + *::before { height: 1.3em; vertical-align: -0.28em; }
   /* シリーズ名は大きな号数の横で浮いて見えるので 1px 沈める。罫はシリーズ名の中（::before）にあるので、逆に 1px 持ち上げて据え置く */

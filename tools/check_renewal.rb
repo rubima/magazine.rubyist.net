@@ -181,7 +181,8 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     # 目次見出しの削除・記事名の繰り上げで、既存の記事リンク先や節の id を失わない
     original = Nokogiri::HTML.fragment(originals.fetch(index.url))
     notice_headings = original.element_children.select { |node| %w[h2 h3].include?(node.name) && %w[次号予告 おねがい].include?(node.text.strip) }
-    notices = body.css('.vol-notice')
+    # 「レポーター紹介」（特集号・元は目次の下の h4）も案内の組みにするが、ここで数えるのは原稿の h2/h3 の次号予告・おねがいだけ
+    notices = body.css('.vol-notice').select { |n| %w[次号予告 おねがい].include?(n.at_css('.vol-notice-title')&.text.to_s.strip) }
     check.call(notices.size == notice_headings.size, "#{index.url}: 直書きの案内の数が変わっている")
     notices.zip(notice_headings).each do |notice, heading|
       next unless heading

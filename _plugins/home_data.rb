@@ -85,6 +85,15 @@ module Rubima
       # 記事の頭の「NNNN 号」が指す号の目次。URL は号で違う（0063 号までは NNNN-index.html、0064 号からは index.html）ので決め打ちしない
       index_url = indexes.to_h { |idx| [idx.relative_path[VOLUME_DIR_RE, 1], idx.url] }
       site.posts.docs.each { |p| p.data["volume_url"] = index_url[p.relative_path[VOLUME_DIR_RE, 1]] }
+      # 特集号（articles/preRubyKaigi2010/ 等・号数の無い号）の記事は、記事の頭に号の題（「RubyKaigi2010直前特集号」）を出して目次へ結ぶ
+      # （2026-11-29 taea 判）。号数のある号は volume_num が言う
+      index_label = indexes.to_h { |idx| [idx.relative_path[VOLUME_DIR_RE, 1], idx.data["special_title"] || idx.data["title"]] }
+      site.posts.docs.each do |p|
+        dir = p.relative_path[VOLUME_DIR_RE, 1]
+        next if dir.nil? || dir.match?(/\A\d{4}\z/) || tags_of(p).include?("index")
+
+        p.data["volume_label"] = index_label[dir]
+      end
       mark_toc_children(indexes, by_dir)
       # 号のページ（Issue #4）: 頭に出す概要と、役どころで分けた目次を号 index に配る
       @by_id = posts.to_h { |p| [p.id, p] }

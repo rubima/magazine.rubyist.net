@@ -7,7 +7,8 @@ require "uri"
 # 原稿の「## 目次」は tools/people_flow.rb が移行の目印に使うため、表示時に加工する。
 module Rubima
   module VolumeContent
-    def volume_content(html)
+    # special: 号数の無い特集号（preRubyKaigi2010 等）。目次の前後の地の文を創刊号のあいさつと同じ組みにする
+    def volume_content(html, special = false)
       body = Nokogiri::HTML.fragment(html)
       body.children.to_a.each do |heading|
         next unless heading.name.match?(/\Ah[2-3]\z/)
@@ -58,13 +59,29 @@ module Rubima
           heading.content = ""
         end
       end
+# 特集号: 目次の前の地の文（見出しの無い前書き）と、目次のすぐ後ろの地の文（次の見出しまで）を、
+# 創刊号のあいさつと同じ section.vol-greeting にくるむ（紙面いっぱい・下に罫線。2026-11-29 taea 判）
+if special && (toc = body.children.find { |n| n.element? && n.matches?(".vol-toc") })
+  before = toc.xpath("preceding-sibling::node()").to_a
+  if before.none? { |n| n.element? && n.name.match?(/\Ah[1-6]\z/) } && before.any? { |n| n.element? && n.name == "p" }
+    wrap_greeting(body, before, "vol-greeting")
+  end
+  after = []
+  node = toc.next_sibling
+  while node && !(node.element? && (node.name.match?(/\Ah[1-6]\z/) || node.name == "section" || node.matches?(".vol-toc")))
+    after << node
+    node = node.next_sibling
+  end
+  wrap_greeting(body, after, "vol-greeting vol-greeting-after") if after.any? { |n| n.element? && n.name == "p" }
+end
       # 直書きの案内を「見出し | 本文」に。原稿と既存の見出し id、本文の順序はそのまま引き継ぐ。
       body.children.to_a.each do |heading|
-        next unless heading.name.match?(/\Ah[2-3]\z/) && %w[次号予告 おねがい].include?(heading.text.strip)
+        next unless heading.name.match?(/\Ah[2-3]\z/) && %w[次号予告 おねがい レポーター紹介].include?(heading.text.strip)
 
         level = heading.name.delete_prefix("h").to_i
         section = Nokogiri::XML::Node.new("section", body.document)
-        section["class"] = "vol-notice"
+        # 見出しが 6 字以上（「レポーター紹介」）の号は、左の列を広げる印。同じ号の案内は全部その幅に揃える（CSS の :has）
+        section["class"] = heading.text.strip.size > 5 ? "vol-notice is-wide" : "vol-notice"
         content = Nokogiri::XML::Node.new("div", body.document)
         content["class"] = "vol-notice-body"
         following = heading.next_sibling
@@ -82,6 +99,15 @@ module Rubima
         end
       end
       body.to_html
+    end
+
+    private
+
+    def wrap_greeting(body, nodes, klass)
+      section = Nokogiri::XML::Node.new("section", body.document)
+      section["class"] = klass
+      nodes.first.add_previous_sibling(section)
+      nodes.each { |n| section.add_child(n) }
     end
   end
 end
