@@ -765,10 +765,17 @@ document.addEventListener('DOMContentLoaded', function () {
   hd.appendChild(lb);
   a.appendChild(hd);
 
-  var desc = document.createElement('p');
-  desc.className = 'reco-gacha-desc';
-  desc.textContent = v.d + (v.t ? ' — ' + v.t : '');
-  a.appendChild(desc);
+  var date = document.createElement('p');
+  date.className = 'reco-gacha-date';
+  date.textContent = v.d;
+  a.appendChild(date);
+
+  if (v.t) {
+    var desc = document.createElement('p');
+    desc.className = 'reco-gacha-desc';
+    desc.textContent = v.t;
+    a.appendChild(desc);
+  }
 
   el.textContent = '';
   el.appendChild(a);
