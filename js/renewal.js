@@ -725,18 +725,6 @@ document.addEventListener('DOMContentLoaded', function () {
   a.className = 'reco-gacha';
   a.href = base + v.u;
 
-  var hd = document.createElement('p');
-  hd.className = 'reco-gacha-header';
-  var lb = document.createElement('span');
-  lb.className = 'reco-gacha-label';
-  lb.textContent = 'Rubima Recommend';
-  var nm = document.createElement('span');
-  nm.className = 'reco-gacha-num';
-  nm.textContent = v.n + '号';
-  hd.appendChild(lb);
-  hd.appendChild(nm);
-  a.appendChild(hd);
-
   if (v.p) {
     var wrap = document.createElement('div');
     wrap.className = 'reco-gacha-img';
@@ -748,6 +736,34 @@ document.addEventListener('DOMContentLoaded', function () {
     wrap.appendChild(img);
     a.appendChild(wrap);
   }
+
+  // 号数は _includes/volume_num.html と同じ組み（頭の 0 は薄墨・数字大・号小）
+  var hd = document.createElement('p');
+  hd.className = 'reco-gacha-header';
+  var vn = document.createElement('span');
+  vn.className = 'vol-num';
+  var digits = document.createElement('span');
+  digits.className = 'vol-num-digits';
+  var lead = v.n.match(/^0*/)[0];
+  if (lead.length === v.n.length) lead = lead.slice(1);
+  if (lead) {
+    var zero = document.createElement('span');
+    zero.className = 'vol-num-zero';
+    zero.textContent = lead;
+    digits.appendChild(zero);
+  }
+  digits.appendChild(document.createTextNode(v.n.slice(lead.length)));
+  var go = document.createElement('span');
+  go.className = 'vol-num-go';
+  go.textContent = '号';
+  vn.appendChild(digits);
+  vn.appendChild(go);
+  var lb = document.createElement('span');
+  lb.className = 'reco-gacha-label';
+  lb.textContent = 'Rubima Random';
+  hd.appendChild(vn);
+  hd.appendChild(lb);
+  a.appendChild(hd);
 
   var desc = document.createElement('p');
   desc.className = 'reco-gacha-desc';
