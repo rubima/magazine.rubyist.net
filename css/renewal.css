@@ -585,6 +585,8 @@
   /* 書影を続けた段落（JS が .img-row を付ける）は横に並べ、底を揃える。狭い画面では折り返す */
   .article-body p.img-row { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: flex-end; gap: 16px 24px; margin: 44px 0; }
   .article-body p.img-row img { margin: 0; }
+  /* md の写真だけの段落（JS の .photo-row）: 写真は底でなく頭で揃え、折り返して縦に積まれた時も詰まりすぎないよう縦横同じ空き */
+  .article-body p.photo-row { align-items: flex-start; gap: 24px; }
   /* 文の混じる段落の中で書影だけをくるんだ帯（JS の span.img-row）。段落の下の空き 30px と合わせて上下 44px */
   .article-body span.img-row { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: flex-end; gap: 16px 24px; margin: 44px 0 14px; }
   .article-body span.img-row img { margin: 0; }
@@ -1611,7 +1613,7 @@
   .volume-main { max-width: calc(var(--container-wide) + 48px); margin: 0 auto; padding: 64px 24px 110px; }
   .volume .post-body > :first-child { margin-top: 0; }
   /* 目次と直書きの案内は紙面いっぱい。それ以外の本文は紙面の 2/3 の幅に留めて中央に置く */
-  .volume .post-body > :not(.vol-toc, .vol-notice) {
+  .volume .post-body > :not(.vol-toc, .vol-notice, .vol-greeting) {
     max-width: calc(var(--container-wide) * 2 / 3);
     margin-left: auto;
     margin-right: auto;
@@ -1629,6 +1631,20 @@
     font-feature-settings: var(--feature-serif);
   }
   .volume .post-body > h2:first-child { margin-top: 0; }
+  /* 創刊号（0001 号）のあいさつ（volume_content フィルタが section.vol-greeting にくるむ）: 紙面いっぱいに広げ、下に罫線を一本引いて目次と分ける */
+  .vol-greeting { margin: 0 0 56px; padding-bottom: 48px; border-bottom: 1px solid var(--color-border); }
+  .vol-greeting > h2 {
+    margin: 0 0 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-display);
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+  }
+  .vol-greeting > :last-child { margin-bottom: 0; }
   /* 次号予告・おねがい: 左の見出し列は小さく、右は残り。本文の高さだけ縦罫を引く */
   .vol-notice {
     display: grid;
@@ -1671,6 +1687,8 @@
   @media (max-width: 900px) {
     .volume-main { padding-top: 44px; padding-bottom: 80px; }
     .volume .post-body > h2 { margin-top: 72px; font-size: 24px; }
+    .vol-greeting { margin-bottom: 44px; padding-bottom: 36px; }
+    .vol-greeting > h2 { font-size: 24px; }
   }
 
   /* ---------- _includes/volume/hero.html（号のページの頭: 流れる写真の帯 → 題字の段） ---------- */
