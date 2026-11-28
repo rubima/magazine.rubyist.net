@@ -12,9 +12,10 @@
     {%- capture vol_copy %}<p>『るびま』は、Ruby に関する技術記事はもちろんのこと、Rubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。</p>{% endcapture %}
     <main class="volume">
       {% include volume/hero.html v=page.volume %}
-      <div class="volume-main">
+      {%- assign vol_special = false %}{% unless page.volume.num %}{% assign vol_special = true %}{% endunless %}
+      {%- comment -%} 目次の無い特集号（kaigi_on_rails・preRubyKaigi2017 等。本文が一枚の記事になっている号）は .is-single（頭の空きと、本文と案内の間の罫線） {%- endcomment %}
+      <div class="volume-main{% if vol_special and page.articles_in_volume == nil %} is-single{% endif %}">
         <div class="post-body">
-          {%- assign vol_special = false %}{% unless page.volume.num %}{% assign vol_special = true %}{% endunless %}
           {{ content | volume_content: vol_special | remove: vol_copy | remove: page.volume.lead }}
         </div>
         {%- if page.wip %}{% include volume/wip_note.html at="bottom" %}{% endif %}
