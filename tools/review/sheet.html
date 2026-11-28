@@ -41,7 +41,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 .layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; max-width: 1400px; margin: 0 auto;
   padding-block: 20px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.index { position: sticky; top: 150px; align-self: start; display: grid; gap: 2px; }
+.index { position: sticky; top: 150px; align-self: start; display: grid; gap: 2px; max-height: calc(100vh - 166px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }   /* 号が増えて画面に収まらないので、索引だけ縦にスクロールする */
 .index a { display: flex; justify-content: space-between; gap: 8px; padding: 5px 10px; border-radius: 6px; text-decoration: none; color: var(--ink); font-variant-numeric: tabular-nums; }
 .index a:hover { background: var(--soft); }
 .index a span { color: var(--sub); font-size: 12px; }
@@ -109,7 +109,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 @media (max-width: 900px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
-  .index { position: static; display: flex; flex-wrap: wrap; }
+  .index { position: static; display: flex; flex-wrap: wrap; max-height: none; overflow: visible; }
   .card { grid-template-columns: minmax(0, 1fr); }
   .side { border-left: 0; border-top: 1px solid var(--line); }
   .shots { grid-template-columns: 1fr 1fr; }
