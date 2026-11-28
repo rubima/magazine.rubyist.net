@@ -4,6 +4,9 @@ title: 0002-RubyEventCheck
 short_title: 0002-RubyEventCheck
 created_on: 2004-10-16
 tags: 0002 RubyEventCheck
+authors:
+  - name: まつの とくひろ
+  - name: 早川
 ---
 {% include base.html %}
 

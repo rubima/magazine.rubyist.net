@@ -4,6 +4,17 @@ title: Ruby/Tk の動向
 short_title: Ruby/Tk の動向
 created_on: 2004-11-15
 tags: 0003 RubyTkMovement
+authors:
+  - name: 永井秀利
+    github: h-nagai
+    profile: |
+      九州工業大学 知能情報工学科
+
+      根っからの面倒くさがり屋で、エンジンのかかりが非常に悪い。
+      いったんエンジンがかかれば短期集中で作業するが、燃料切れも早い。
+      著書に「[Ruby を 256 倍使うための本 界道編](http://www.ascii.co.jp/books/detail/4-7561/4-7561-3993-0.html)」(単著)、
+      「[Ruby アプリケーションプログラミング](http://ssl.ohmsha.co.jp/cgi-bin/menu.cgi?ISBN=4-274-06461-1)
+      」(共著) がある。
 ---
 {% include base.html %}
 
@@ -1232,16 +1243,6 @@ ActiveTcl + 最新の 1.8.2 (正式リリースはまだですから、preview3 
 
 興味を持たれた方はぜひご参加下さい (11/13 07:00 現在で
 定員の残りは 6 席ほどです)[^19]。
-
-## 著者について
-
-永井秀利 (九州工業大学 知能情報工学科)
-
-根っからの面倒くさがり屋で、エンジンのかかりが非常に悪い。
-いったんエンジンがかかれば短期集中で作業するが、燃料切れも早い。
-著書に「[Ruby を 256 倍使うための本 界道編](http://www.ascii.co.jp/books/detail/4-7561/4-7561-3993-0.html)」(単著)、
-「[Ruby アプリケーションプログラミング](http://ssl.ohmsha.co.jp/cgi-bin/menu.cgi?ISBN=4-274-06461-1)
-」(共著) がある。
 
 ----
 

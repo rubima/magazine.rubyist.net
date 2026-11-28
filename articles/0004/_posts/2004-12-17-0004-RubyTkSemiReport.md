@@ -4,6 +4,8 @@ title: Ruby/Tk 講習会レポート
 short_title: Ruby/Tk 講習会レポート
 created_on: 2004-12-17
 tags: 0004 RubyTkSemiReport
+authors:
+  - name: 講習会参加者
 ---
 {% include base.html %}
 
