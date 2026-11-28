@@ -8,6 +8,7 @@ authors:
   - name: ふしはらかん
     profile: |
       ![deka.jpg]({{base}}{{site.baseurl}}/images/0004-LilyCustomizeHack/deka.jpg)
+
       なまえ：ふしはらかん。
       [http://www.mikihoshi.com/d/](http://www.mikihoshi.com/d/)にて日記を書いてます。
 

@@ -8,6 +8,7 @@ authors:
   - name: ふしはらかん
     profile: |
       ![deka.jpg]({{base}}{{site.baseurl}}/images/0003-LilyCustomizeHack/deka.jpg)
+
       なまえ：ふしはらかん。kanとかfushihara kanとか伏原幹とかaliasは色々。[mikihoshiというサブクラス](http://d.hatena.ne.jp/mikihoshi/)があります。
 
       構想1ヶ月のlilyをリリースしてruby界(?)に殴り込みをかけたものの、直後に構想10分で作った[wema(変なもの)](http://www.mikihoshi.com/wiki)のほうが反響が大きく、密かに落ち込む。
