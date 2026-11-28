@@ -13,6 +13,12 @@
   {%- comment -%} where は plugin が後付けした volume_num を拾えない（0 件になる）ので where_exp で {%- endcomment -%}
   {%- assign vnum = page.volume_num -%}
   {%- assign col_src = site.data.home.posts | where_exp: "p", "p.volume_num == vnum" -%}
+{%- elsif page.volume_label and page.volume_url -%}
+  {%- comment -%} 特集号（号数の無い号。preRubyKaigi2010 等）の記事は、号の題で同じ列を出す（2026-11-29 taea 判） {%- endcomment -%}
+  {%- assign col_title = page.volume_label | append: 'の記事' -%}
+  {%- assign col_url = page.volume_url -%}
+  {%- assign vurl = page.volume_url -%}
+  {%- assign col_src = site.data.home.posts | where_exp: "p", "p.volume_url == vurl" -%}
 {%- elsif include.series -%}
   {%- assign col_title = include.series.title -%}
   {%- assign col_src = site.data.home.series_posts[include.series.tag] -%}
