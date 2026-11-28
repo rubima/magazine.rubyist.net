@@ -760,7 +760,7 @@ document.addEventListener('DOMContentLoaded', function () {
   vn.appendChild(go);
   var lb = document.createElement('span');
   lb.className = 'reco-gacha-label';
-  lb.textContent = 'Rubima Random';
+  lb.textContent = 'Rubima Random Pick';
   hd.appendChild(vn);
   hd.appendChild(lb);
   a.appendChild(hd);
