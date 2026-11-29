@@ -540,6 +540,17 @@
     line-height: 1.95;
     overflow-wrap: break-word;   /* 生の URL や長い文中の code が、狭い画面で箱を突き破らないように（はみ出す語だけ折る。表の列の幅は変えない） */
   }
+  .article-body h1 {
+    margin: 60px 0 30px;
+    padding-top: 40px;
+    border-top: 1px solid var(--color-border);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 1.4;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+  }
   .article-body h2 {
     margin: 60px 0 30px;   /* PC 幅。罫線の上を詰め、罫線の下（見出しの懐）を広く。スマホは下の 480px 以下で 80 / 36 のまま */
     padding-top: 40px;
@@ -551,12 +562,12 @@
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
   }
-  /* 記事の頭の h2 は冒頭写真（無ければメタ下の罫線）の直後なので、区切りの罫線と上 padding は要らない */
-  .article-body > h2:nth-child(1 of :where(:not(.toc-anchor))) { border-top: none; padding-top: 0; }
+  /* 記事の頭の h1/h2 は冒頭写真（無ければメタ下の罫線）の直後なので、区切りの罫線と上 padding は要らない */
+  .article-body > :is(h1, h2):nth-child(1 of :where(:not(.toc-anchor))) { border-top: none; padding-top: 0; }
   /* 冒頭写真が無い記事は、メタ下の罫線から本文の頭までを詰める（写真がある時は h2 の上マージンのまま） */
   .article-shell:not(:has(.article-hero-img.has-img)) .article-body:not(.author-note, .author-note-shared) > :nth-child(1 of :where(:not(.toc-anchor))) { margin-top: 64px; }   /* 文末の著者紹介（同じ .article-body）には効かせない */
   /* 頭の写真の下で本文が段落から始まると、写真（と添え書き）に貼り付く（見出しなら自分の上の空きで離れる）。0063 RubyKaigi 2023 Recap 等・2026-11-21 */
-  .article-shell:has(.article-hero-img.has-img) .article-body:not(.author-note, .author-note-shared) > :nth-child(1 of :where(:not(.toc-anchor))):not(h2, h3, h4) { margin-top: 40px; }
+  .article-shell:has(.article-hero-img.has-img) .article-body:not(.author-note, .author-note-shared) > :nth-child(1 of :where(:not(.toc-anchor))):not(h1, h2, h3, h4) { margin-top: 40px; }
   .article-body h3 {
     margin: 62px 0 22px;   /* 行間 1.6 → 1.4 で削れたハーフレディング（約 2px）を足し戻し */
     font-family: var(--font-sans);
@@ -565,7 +576,7 @@
     line-height: 1.4;
   }
   /* 目次から飛んだ見出しを画面の天井に貼り付かせない（柱の sticky の位置 40px と揃える） */
-  .article-body :is(h2, h3) { scroll-margin-top: 40px; }
+  .article-body :is(h1, h2, h3) { scroll-margin-top: 40px; }
   .toc-anchor { position: absolute; scroll-margin-top: 40px; }
   .article-body h4 { margin: 47px 0 17px; font-size: 18px; line-height: 1.4; }   /* 1.7 → 1.4 の削れ（約 3px）を足し戻し */
   /* 文字を伴う見出しの話者アイコン（JS が判定）だけを一行に並べる。画像だけの見出しは図版のまま */
@@ -941,6 +952,7 @@
   /* スマホ幅では 18px だと一行 20 字を切るので 16px に落とす */
   @media (max-width: 480px) {
     .article-body { font-size: 16px; }
+    .article-body h1 { margin-top: 80px; padding-top: 36px; font-size: 28px; }
     .article-body h2 { margin-top: 80px; padding-top: 36px; font-size: 25px; }
     .article-body h3 { font-size: 19px; }
     .article-body .footnotes { margin-top: 56px; font-size: 13.5px; }
