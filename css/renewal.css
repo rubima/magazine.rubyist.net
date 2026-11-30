@@ -521,16 +521,6 @@
     .article-shell { max-width: 1068px; margin: 0 auto; padding-right: 328px; }
   }
 
-  /* 冒頭写真（JS が本文の最初の画像を昇格させる）。角丸は写真そのものに——
-     figure に掛けるとキャプションぶん枠が縦に伸び、写真の下だけ角が立って切れて見える */
-  .article-hero-img { margin: 64px 0 0; }
-  .article-hero-img:not(.has-img) { display: none; }
-  .article-hero-img img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
-  .article-hero-img figcaption { padding-top: 10px; font-size: 13.5px; color: var(--color-text-sub); }
-  /* 小さい写真（Hotlinks の昔の顔写真 320〜400px 等）は引き伸ばさず元の大きさで左寄せに（Issue #126）。添え書きも写真の幅に揃える（JS が付ける） */
-  .article-hero-img.is-natural { width: fit-content; max-width: 100%; margin-inline: 0; }
-  .article-hero-img.is-natural img { width: auto; max-width: 100%; }
-
   /* 本文: 画面の中央、一段組。2026-10-08 に 16px → 18px、行間は字が大きいぶん締めた（2.1 → 1.95） */
   .article-body {
     max-width: var(--container-article);
@@ -551,12 +541,10 @@
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
   }
-  /* 記事の頭の h2 は冒頭写真（無ければメタ下の罫線）の直後なので、区切りの罫線と上 padding は要らない */
+  /* 記事の頭の h2 はメタ下の罫線の直後なので、区切りの罫線と上 padding は要らない */
   .article-body > h2:nth-child(1 of :where(:not(.toc-anchor))) { border-top: none; padding-top: 0; }
-  /* 冒頭写真が無い記事は、メタ下の罫線から本文の頭までを詰める（写真がある時は h2 の上マージンのまま） */
-  .article-shell:not(:has(.article-hero-img.has-img)) .article-body:not(.author-note, .author-note-shared) > :nth-child(1 of :where(:not(.toc-anchor))) { margin-top: 64px; }   /* 文末の著者紹介（同じ .article-body）には効かせない */
-  /* 頭の写真の下で本文が段落から始まると、写真（と添え書き）に貼り付く（見出しなら自分の上の空きで離れる）。0063 RubyKaigi 2023 Recap 等・2026-11-21 */
-  .article-shell:has(.article-hero-img.has-img) .article-body:not(.author-note, .author-note-shared) > :nth-child(1 of :where(:not(.toc-anchor))):not(h2, h3, h4) { margin-top: 40px; }
+  /* メタ下の罫線から本文の頭までの空き */
+  .article-shell .article-body:not(.author-note, .author-note-shared) > :nth-child(1 of :where(:not(.toc-anchor))) { margin-top: 64px; }   /* 文末の著者紹介（同じ .article-body）には効かせない */
   .article-body h3 {
     margin: 62px 0 22px;   /* 行間 1.6 → 1.4 で削れたハーフレディング（約 2px）を足し戻し */
     font-family: var(--font-sans);
