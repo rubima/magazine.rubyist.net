@@ -42,7 +42,7 @@
   --radius-card: 14px;
   --container-narrow: 640px;
   --container-wide: 1080px;
-  --container-article: 740px;   /* 記事本文の幅（padding 込み。本文 18px で一行約 38 字・issue #23 で 640 → 740） */
+  --container-article: 740px;   /* 記事本文の幅（padding 込み。本文 17px で一行約 40 字・issue #23 で 640 → 740・#187 で 18 → 17px） */
   /* フォント設計（Issue #6）: 英数優先 → 日本語 webfont → 各デバイスの日本語フォント
      - 英数は ruby-lang.org に合わせて Plus Jakarta Sans（ゴシック）
      - 日本語ゴシックは Noto Sans JP（Zen Kaku Gothic New を試着→ヒラギノ比で読み味が
@@ -521,12 +521,13 @@
     .article-shell { max-width: 1068px; margin: 0 auto; padding-right: 328px; }
   }
 
-  /* 本文: 画面の中央、一段組。2026-10-08 に 16px → 18px、行間は字が大きいぶん締めた（2.1 → 1.95） */
+  /* 本文: 画面の中央、一段組。2026-10-08 に 16px → 18px、行間は字が大きいぶん締めた（2.1 → 1.95）。
+     2026-12-01 に 18px → 17px（Issue #187。少し大きく感じたので一段落とす。行間はそのまま） */
   .article-body {
     max-width: var(--container-article);
     margin: 0 auto;
     padding: 0 24px;
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1.95;
     overflow-wrap: break-word;   /* 生の URL や長い文中の code が、狭い画面で箱を突き破らないように（はみ出す語だけ折る。表の列の幅は変えない） */
   }
@@ -926,7 +927,7 @@
       transform: translate(-50%, calc(100% + 24px));
     }
   }
-  /* スマホ幅では 18px だと一行 20 字を切るので 16px に落とす */
+  /* スマホ幅は 16px に落とす（PC の 17px のままだと一行の字数が足りない） */
   @media (max-width: 480px) {
     .article-body { font-size: 16px; }
     .article-body h2 { margin-top: 80px; padding-top: 36px; font-size: 25px; }

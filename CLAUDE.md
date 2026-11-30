@@ -151,8 +151,8 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 1. **既存記事の本文は無改造**。20年分の資産にレイアウトの服だけ着せ替える。
    ただし **frontmatter のメタデータ（`post_author` 等）は機械で足してよい**（Issue #51 で B 案を採択・2026-10-09）。
    号ごとの PR に割って編集部がレビューできる形にすること。本文（`---` より下）には触らない
-2. **記事本文は 740px（本文 18px・スマホ 16px）、タイル面は 1080px** の二段構え（hibi = taea.kani.show 譲りの骨格。
-   記事本文は issue #23 で 640 → 740px / 16 → 18px に。トークンは `--container-article`）
+2. **記事本文は 740px（本文 17px・スマホ 16px）、タイル面は 1080px** の二段構え（hibi = taea.kani.show 譲りの骨格。
+   記事本文は issue #23 で 640 → 740px / 16 → 18px、Issue #187 で 17px に。トークンは `--container-article`）
 3. **編集部の運用を重くしない**。新機能は「yml に足すだけ」「マージするだけ」に寄せる
 4. デザイントークンは `css/renewal.css` の `:root` 変数。ダークは **OS 追従 + 配色スイッチで上書き**（Issue #7）:
    `<html data-theme="light|dark">` があればそれ、無ければ `prefers-color-scheme`（= 自動）。
