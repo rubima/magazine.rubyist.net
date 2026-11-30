@@ -8,6 +8,7 @@
 その下に題字の段: 左に誌名・発行年月・大きな号数、縦の罫を挟んで右に誌の紹介（全号共通の一文）。
 紹介の下に、目次原稿にあるその号だけの添え書き（v.lead。0016 号の「いつの間にか二周年。」）があれば同じ字で続ける。
 その下に巻頭言（題と書いた人。Issue #155 で目次の一行からここへ移した）。
+題字の段の左右の端には前の号・次の号への矢印（Issue #181）。
 写真の無い号（特集号・古い号に多い）は題字の段だけ。編集中の号（wip）は発行年月の場所に同じ字の組みで「編集中」（編集中のお知らせは紹介の下と本文の最後に。volume/wip_note.html）
 {%- endcomment -%}
 {%- assign v = include.v -%}
@@ -60,5 +61,20 @@
       {%- endfor %}
       {%- if v.wip %}{% include volume/wip_note.html at="top" %}{% endif %}
     </div>
+    {%- comment -%} 号の横移動（Issue #181）。題字の段の左右の端に、前の号・次の号への丸い矢印と号数。
+        行き先の無い側（創刊号の前・最新号の次）は出さない。特集号には v.prev / v.next が無いので出ない（home_data.rb の link_neighbors）。
+        900px 以下は題字の上に一行で左右に分ける {%- endcomment -%}
+    {%- if v.prev %}
+    <a class="vol-pager vol-pager-prev" href="{{ base }}{{ v.prev.url }}" rel="prev" aria-label="前の号（{{ v.prev.num }} 号）">
+      <span class="vol-pager-arrow">{% include icon_chevron.html dir="left" %}</span>
+      <span class="vol-pager-text"><span class="vol-pager-label">前の号</span><span class="vol-pager-num">{{ v.prev.num }}</span></span>
+    </a>
+    {%- endif %}
+    {%- if v.next %}
+    <a class="vol-pager vol-pager-next" href="{{ base }}{{ v.next.url }}" rel="next" aria-label="次の号（{{ v.next.num }} 号）">
+      <span class="vol-pager-arrow">{% include icon_chevron.html %}</span>
+      <span class="vol-pager-text"><span class="vol-pager-label">次の号</span><span class="vol-pager-num">{{ v.next.num }}</span></span>
+    </a>
+    {%- endif %}
   </div>
 </header>
