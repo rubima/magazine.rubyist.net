@@ -61,13 +61,8 @@
     </header>
       <div class="article-shell">
 
-        {%- comment -%} 記事の頭から下: 本文の列。右の柱はこの箱の高さに立つので、柱の頭は冒頭写真（無ければ本文）の頭と揃う {%- endcomment %}
+        {%- comment -%} 記事の頭から下: 本文の列。右の柱はこの箱の高さに立つので、柱の頭は本文の頭と揃う {%- endcomment %}
         <div class="article-main" id="article-main">
-        {%- comment -%} 本文冒頭の画像を JS が昇格させる受け皿（js/renewal.js） {%- endcomment %}
-        <div class="article-chrome article-col">
-          <figure class="post-hero article-hero-img" id="post-hero"></figure>
-        </div>
-
         {%- comment -%} 狭い画面だけ: 著者（開いたまま）・目次（畳む）・共有（画面下に浮かぶ） {%- endcomment %}
         <div class="mobile-rail article-chrome">
           {%- if page.author_list.size > 0 or page.credit_list.size > 0 %}
@@ -93,7 +88,7 @@
           </aside>
         </div>
 
-        <article class="article-body post-body" id="post-body"{% if page.message_list %} data-message-list{% endif %}{% if page.tags contains 'Hotlinks' %} data-hotlinks{% endif %}>
+        <article class="article-body post-body" id="post-body"{% if page.message_list %} data-message-list{% endif %}>
           {% if page.article_content != nil %}{{ page.article_content }}{% else %}{{ content }}{% endif %}
         </article>
 
