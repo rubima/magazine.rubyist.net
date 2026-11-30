@@ -98,10 +98,32 @@ end
           content.add_child(node)
         end
       end
+      # 特集号の地の文（目次・案内・前書きの間に続く本文。Ruby200SpecialEn のメッセージ集、kaigi_on_rails 等の目次の無い号の本文）を
+      # section.vol-prose にくるむ。広い画面では紙面いっぱいに左右二段で組み、目次との間に罫を引く（Issue #186・2026-11-30 taea 判）。
+      # 本文に目次を書いている号（title_mark.gif の行。preRubyKaigi2017〜2019）は目次の行の組みのまま、くるまない
+      wrap_prose(body) if special && !body.at_css('img[src$="title_mark.gif"]')
       body.to_html
     end
 
     private
+
+    def wrap_prose(body)
+      runs = [[]]
+      body.children.to_a.each do |node|
+        if node.element? && (node.name == "section" || node.matches?(".vol-toc"))
+          runs << []
+        else
+          runs.last << node
+        end
+      end
+      runs.each do |nodes|
+        next unless nodes.any?(&:element?)
+
+        # 長い地の文（字数で 3000 を超える。RubyKaja・Ruby200SpecialEn のメッセージ集）は、CSS が節の見出しで段を切る
+        long = nodes.sum { |n| n.text.gsub(/\s+/, " ").size } > 3000
+        wrap_greeting(body, nodes, long ? "vol-prose is-long" : "vol-prose")
+      end
+    end
 
     def wrap_greeting(body, nodes, klass)
       section = Nokogiri::XML::Node.new("section", body.document)
