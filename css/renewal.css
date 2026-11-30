@@ -1634,15 +1634,15 @@
   }
   .volume .post-body > h2:first-child { margin-top: 0; }
   /* 特集号の地の文（volume_content フィルタが section.vol-prose にくるむ）: 紙面いっぱいに左右二段で組み、段の間に縦罫を一本。
-     目次との間には紙面いっぱいの罫を一本（Ruby200SpecialEn・kaigi_on_rails 等。Issue #186・2026-11-30 taea 判）。
-     見出しは段の終わりに取り残さず、一行の項目・コードの塊は段をまたがせない。
+     目次との間には紙面いっぱいの罫を一本（Ruby200SpecialEn・kaigi_on_rails・本文に目次を書いた preRubyKaigi2017〜2019 等。Issue #186・2026-11-30 taea 判）。
+     見出しは段の終わりに取り残さず、段落・一行の項目・コードの塊は段をまたがせない（文の途中で右の段へ飛ばない）。
      長い地の文（.is-long。Ruby200SpecialEn のメッセージ集・RubyKaja）は節の見出しで段を切り、節ごとに左右へ振り分ける
      （一続きの二段だと、左の段を読み終えてから遠く上まで戻ることになるので）。目次の後ろの地の文は目次の下罫から空けるだけ */
   .volume .post-body > .vol-prose { max-width: none; columns: 2; column-gap: 64px; column-rule: 1px solid var(--color-border); }
   .vol-prose > :is(h2, h3, h4) { break-after: avoid; }
   .vol-prose.is-long > :is(h2, h3),
   .vol-prose > hr { column-span: all; }
-  .vol-prose li:not(:has(li)), .vol-prose figure, .vol-prose pre { break-inside: avoid; }
+  .vol-prose > p, .vol-prose li:not(:has(li)), .vol-prose figure, .vol-prose pre { break-inside: avoid; }
   .vol-prose + .vol-toc { margin-top: 72px; padding-top: 72px; border-top: 1px solid var(--color-border); }
   .vol-toc + .vol-prose { margin-top: 88px; }
   /* 創刊号（0001 号）のあいさつ（volume_content フィルタが section.vol-greeting にくるむ）: 紙面いっぱいに広げ、下に罫線を一本引いて目次と分ける */
@@ -1689,8 +1689,8 @@
      古い号の記事名は h2 になっても、目次の行の字の組みで見せる */
   /* 本文に目次を書いている号（0064 号まで。articles_in_volume に移すまでの姿）: 見出しの頭の title_mark.gif を外して、
      罫線で区切った目次の行に（題 → 書いた人 → 紹介）。md は無改造 */
-  .volume .post-body > :is(h2, h3, h4) > img[src$="title_mark.gif"] { display: none; }
-  .volume .post-body > :is(h2, h3):has(> img[src$="title_mark.gif"]) {
+  .volume :is(.post-body, .vol-prose) > :is(h2, h3, h4) > img[src$="title_mark.gif"] { display: none; }
+  .volume :is(.post-body, .vol-prose) > :is(h2, h3):has(> img[src$="title_mark.gif"]) {
     margin: 20px auto 0;
     padding-top: 20px;
     border-top: 1px solid var(--color-border);
@@ -1703,15 +1703,15 @@
     letter-spacing: normal;
     font-feature-settings: normal;
   }
-  .volume .post-body > :is(h2, h3):has(> img[src$="title_mark.gif"]) a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
-  .volume .post-body > :is(h2, h3):has(> img[src$="title_mark.gif"]) a:hover { color: var(--color-accent); }
-  .volume .post-body > :is(h2, h3):has(> img[src$="title_mark.gif"]) + p,
-  .volume .post-body > :is(h2, h3):has(> img[src$="title_mark.gif"]) + p + p { margin: 6px auto 0; font-size: 13.5px; line-height: 1.8; color: var(--color-text-sub); }
-  .volume .post-body > :is(h2, h3):has(> img[src$="title_mark.gif"]):first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .volume :is(.post-body, .vol-prose) > :is(h2, h3):has(> img[src$="title_mark.gif"]) a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+  .volume :is(.post-body, .vol-prose) > :is(h2, h3):has(> img[src$="title_mark.gif"]) a:hover { color: var(--color-accent); }
+  .volume :is(.post-body, .vol-prose) > :is(h2, h3):has(> img[src$="title_mark.gif"]) + p,
+  .volume :is(.post-body, .vol-prose) > :is(h2, h3):has(> img[src$="title_mark.gif"]) + p + p { margin: 6px auto 0; font-size: 13.5px; line-height: 1.8; color: var(--color-text-sub); }
+  .volume :is(.post-body, .vol-prose) > :is(h2, h3):has(> img[src$="title_mark.gif"]):first-child { margin-top: 0; padding-top: 0; border-top: 0; }
   /* 節見出し（下罫つき）のすぐ後ろの行（間に前書きの段落が一つあっても）は上罫を引かない。罫が二重になる
      （preRubyKaigi2017〜2019 の目次・2026-11-30 taea 判） */
-  .volume .post-body > h2:not(:has(> img[src$="title_mark.gif"])) + :is(h2, h3):has(> img[src$="title_mark.gif"]),
-  .volume .post-body > h2:not(:has(> img[src$="title_mark.gif"])) + p + :is(h2, h3):has(> img[src$="title_mark.gif"]) { padding-top: 0; border-top: 0; }
+  .volume :is(.post-body, .vol-prose) > h2:not(:has(> img[src$="title_mark.gif"])) + :is(h2, h3):has(> img[src$="title_mark.gif"]),
+  .volume :is(.post-body, .vol-prose) > h2:not(:has(> img[src$="title_mark.gif"])) + p + :is(h2, h3):has(> img[src$="title_mark.gif"]) { padding-top: 0; border-top: 0; }
   @media (max-width: 900px) {
     .volume-main { padding-top: 44px; padding-bottom: 80px; }
     .volume .post-body > h2,
