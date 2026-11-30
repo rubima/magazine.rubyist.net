@@ -3,6 +3,16 @@ layout: post
 title: ! Lightning Talks の紹介
 short_title: ! Lightning Talks の紹介
 tags: preRubyKaigi2011 LT
+authors:
+  - name: 三村益隆
+    github: takkanm
+  - name: すがわらまさのり
+    github: sugamasao
+  - name: 赤松祐希
+    github: ukstudio
+  - name: 小松崎典之
+  - name: 菅井祐太朗
+    github: hokkai7go
 ---
 {% include base.html %}
 
