@@ -1675,7 +1675,7 @@
      古い号の記事名は h2 になっても、目次の行の字の組みで見せる */
   /* 本文に目次を書いている号（0064 号まで。articles_in_volume に移すまでの姿）: 見出しの頭の title_mark.gif を外して、
      罫線で区切った目次の行に（題 → 書いた人 → 紹介）。md は無改造 */
-  .volume .post-body > :is(h2, h3) > img[src$="title_mark.gif"] { display: none; }
+  .volume .post-body > :is(h2, h3, h4) > img[src$="title_mark.gif"] { display: none; }
   .volume .post-body > :is(h2, h3):has(> img[src$="title_mark.gif"]) {
     margin: 20px auto 0;
     padding-top: 20px;
@@ -1694,6 +1694,10 @@
   .volume .post-body > :is(h2, h3):has(> img[src$="title_mark.gif"]) + p,
   .volume .post-body > :is(h2, h3):has(> img[src$="title_mark.gif"]) + p + p { margin: 6px auto 0; font-size: 13.5px; line-height: 1.8; color: var(--color-text-sub); }
   .volume .post-body > :is(h2, h3):has(> img[src$="title_mark.gif"]):first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  /* 節見出し（下罫つき）のすぐ後ろの行（間に前書きの段落が一つあっても）は上罫を引かない。罫が二重になる
+     （preRubyKaigi2017〜2019 の目次・2026-11-30 taea 判） */
+  .volume .post-body > h2:not(:has(> img[src$="title_mark.gif"])) + :is(h2, h3):has(> img[src$="title_mark.gif"]),
+  .volume .post-body > h2:not(:has(> img[src$="title_mark.gif"])) + p + :is(h2, h3):has(> img[src$="title_mark.gif"]) { padding-top: 0; border-top: 0; }
   @media (max-width: 900px) {
     .volume-main { padding-top: 44px; padding-bottom: 80px; }
     .volume .post-body > h2 { margin-top: 72px; font-size: 24px; }
