@@ -3,6 +3,11 @@ layout: post
 title: Ruby 2.0.0： require improvements
 short_title: Ruby 2.0.0： require improvements
 tags: Ruby200SpecialEn require
+authors:
+  - name: Masaya TARUI
+    github: tarui
+  - name: Tatsuya Ono
+    role: 訳
 ---
 {% include base.html %}
 

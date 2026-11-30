@@ -12,9 +12,11 @@
     {%- capture vol_copy %}<p>『るびま』は、Ruby に関する技術記事はもちろんのこと、Rubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。</p>{% endcapture %}
     <main class="volume">
       {% include volume/hero.html v=page.volume %}
-      <div class="volume-main">
+      {%- assign vol_special = false %}{% unless page.volume.num %}{% assign vol_special = true %}{% endunless %}
+      {%- comment -%} 目次の無い特集号（kaigi_on_rails・preRubyKaigi2017 等。本文が一枚の記事になっている号）は .is-single（頭の空きと、本文と案内の間の罫線） {%- endcomment %}
+      <div class="volume-main{% if vol_special and page.articles_in_volume == nil %} is-single{% endif %}">
         <div class="post-body">
-          {{ content | volume_content | remove: vol_copy | remove: page.volume.lead }}
+          {{ content | volume_content: vol_special | remove: vol_copy | remove: page.volume.lead }}
         </div>
         {%- if page.wip %}{% include volume/wip_note.html at="bottom" %}{% endif %}
       </div>
@@ -36,10 +38,11 @@
       <div>
         {%- comment -%} 肩書き「号 | シリーズ」（Issue #93）。号はその号の目次（page.volume_url。号で URL が違う）へ、シリーズはシリーズページへ。
             号の数字だけ太字にして差し色の中のアクセントに。区切りの縦罫は下のメタと同じ .meta-row {%- endcomment %}
-        {%- if my_series or page.volume_num %}
+        {%- if my_series or page.volume_num or page.volume_label %}
         <p class="meta-row article-kicker">
           {%- if page.volume_num and page.volume_url %}<a class="kicker-vol" href="{{ base }}{{ site.baseurl }}{{ page.volume_url }}"><span class="kicker-num">{{ page.volume_num }}</span><span class="kicker-go">号</span></a>
-          {%- elsif page.volume_num %}<span class="kicker-vol"><span class="kicker-num">{{ page.volume_num }}</span><span class="kicker-go">号</span></span>{% endif -%}
+          {%- elsif page.volume_num %}<span class="kicker-vol"><span class="kicker-num">{{ page.volume_num }}</span><span class="kicker-go">号</span></span>
+          {%- elsif page.volume_label and page.volume_url %}<a class="kicker-vol kicker-special" href="{{ base }}{{ site.baseurl }}{{ page.volume_url }}">{{ page.volume_label | escape }}</a>{% endif -%}
           {%- if my_series %}<a class="kicker-series" href="{{ base }}{{ site.baseurl }}/series/{{ my_series.tag }}/">{{ my_series.title }}</a>{% endif -%}
         </p>
         {%- endif %}

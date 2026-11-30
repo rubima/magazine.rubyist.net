@@ -3,6 +3,26 @@ layout: post
 title: Ruby 2.0.0 Release special articles
 short_title: 2.0.0 Special (EN)
 tags: Ruby200SpecialEn index
+articles_in_volume:
+- id: /articles/ruby200specialen/Ruby200SpecialEn-release
+  comment: Summarises a development progress of Ruby 2.0.0. Written by Yusuke Endo, the release manager of Ruby 2.0.0.
+- id: /articles/ruby200specialen/Ruby200SpecialEn-kwarg
+  comment: Introduces the new keyword arguments syntax for methods. Written by Yusuke Endo.
+- id: /articles/ruby200specialen/Ruby200SpecialEn-lazy
+  comment: Introduces lazy enumerators and enumerables. Written by Yu Hara.
+- id: /articles/ruby200specialen/Ruby200SpecialEn-refinement
+  comment: Discusses  the new ‘refinements’ and the controversy surrounding them, written by Shugo Maeda.
+- id: /articles/ruby200specialen/Ruby200SpecialEn-dtrace
+  comment: Introduces Ruby's DTrace support. Written by Aaron Patterson.
+- id: /articles/ruby200specialen/Ruby200SpecialEn-gc
+  comment: Summarises GC performance improvements on Ruby 2.0.0. Written by nari.
+- id: /articles/ruby200specialen/Ruby200SpecialEn-require
+  comment: Summarises the performance improvements for ‘require’. Written by Masaya TARUI.
+- id: /articles/ruby200specialen/Ruby200SpecialEn-note
+  comment: Goes into detail about compatibility issues as well as other features.
+- id: /articles/ruby200specialen/Ruby200SpecialEn-193
+  title: Stable release and maintenance policies for Ruby 2.0.0 and 1.9.3
+  comment: Explains the stable release and maintenance policies for Ruby 2.0.0 and 1.9.3 by usa, the release manager for Ruby 1.9.3.
 ---
 {% include base.html %}
 
@@ -43,17 +63,7 @@ Here's a highlight of the new features quoted from the news:
 
 Because there isn’t a lot of information about these new features and performance improvements, we’ve asked the Ruby core developers to write introductory articles for each one.
 
-* [Ruby200SpecialEn-release](Ruby200SpecialEn-release) summarises a development progress of Ruby 2.0.0. Written by Yusuke Endo, the release manager of Ruby 2.0.0.
-* [Ruby200SpecialEn-kwarg](Ruby200SpecialEn-kwarg) introduces the new keyword arguments syntax for methods. Written by Yusuke Endo.
-* [Ruby200SpecialEn-lazy](Ruby200SpecialEn-lazy) introduces lazy enumerators and enumerables. Written by Yu Hara.
-* [Ruby200SpecialEn-refinement](Ruby200SpecialEn-refinement) discusses  the new ‘refinements’ and the controversy surrounding them, written by Shugo Maeda.
-* [Ruby200SpecialEn-dtrace](Ruby200SpecialEn-dtrace) introduces Ruby's DTrace support. Written by Aaron Patterson.
-* [Ruby200SpecialEn-gc](Ruby200SpecialEn-gc) summarises GC performance improvements on Ruby 2.0.0. Written by nari.
-* [Ruby200SpecialEn-require](Ruby200SpecialEn-require) summarises the performance improvements for ‘require’. Written by Masaya TARUI.
-* [Ruby200SpecialEn-note](Ruby200SpecialEn-note) goes into detail about compatibility issues as well as other features.
-
-
-Moreover, [Ruby200SpecialEn-193](Ruby200SpecialEn-193) explains the stable release and maintenance policies for Ruby 2.0.0 and 1.9.3 by usa, the release manager for Ruby 1.9.3.
+{% include index_toc.md %}
 
 ## Messages from Rubyists
 
