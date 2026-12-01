@@ -16,7 +16,7 @@
       {%- comment -%} 目次の無い特集号（kaigi_on_rails・preRubyKaigi2017 等。本文が一枚の記事になっている号）は .is-single（頭の空きと、本文と案内の間の罫線） {%- endcomment %}
       <div class="volume-main{% if vol_special and page.articles_in_volume == nil %} is-single{% endif %}">
         <div class="post-body">
-          {{ content | volume_content: vol_special | remove: vol_copy | remove: page.volume.lead }}
+          {{ content | remove: vol_copy | remove: page.volume.lead | volume_content: vol_special }}
         </div>
         {%- if page.wip %}{% include volume/wip_note.html at="bottom" %}{% endif %}
       </div>
