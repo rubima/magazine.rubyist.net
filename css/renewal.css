@@ -1560,12 +1560,22 @@
   }
   .nav-rss { display: inline-flex; align-items: center; gap: 4px; }
   .nav-rss svg { width: 15px; height: 15px; fill: currentColor; }
+  /* ヘッダの副題は号のページの誌名（.vol-mast-name）と同じ太さ・墨にして、ロゴと上下の真ん中で揃える（taea 赤字 PR #184） */
+  .site-header .brand { align-items: center; }
+  .site-header .brand-sub { font-weight: 700; color: var(--color-text); }
+  /* 配色スイッチは枠の高さ（32px）で行に乗るので、ナビの字の芯より 3px 下がって見える。字の芯に合わせて持ち上げる（taea 赤字 PR #184） */
+  @media (min-width: 901px) {
+    .theme-switch { position: relative; top: -3px; }
+  }
   @media (max-width: 900px) {
     .site-header { align-items: center; padding: 16px 24px; }
   }
-  /* 検索の口（Issue #129 / #163）: 罫線一本の小さな枠に虫眼鏡。広い画面はナビの字と同じ高さの一列に、
-     狭幅はメニューのパネルの一番上に指で押せる幅いっぱいの枠で置く */
+  /* 検索の口（_includes/site_search.html・Issue #129 / #163）: 罫線一本の小さな枠に虫眼鏡。
+     広い画面はロゴの右（.site-search-bar。右の余白を auto にしてナビを右端へ押す・taea 赤字 PR #184）、
+     狭幅はメニューのパネルの一番上（.site-search-panel）に指で押せる幅いっぱいの枠で置く。二つは画面の幅で出し分ける */
   .site-search { position: relative; display: inline-flex; align-items: center; align-self: center; }
+  .site-search-bar { margin-right: auto; }
+  .site-search-panel { display: none; }
   .site-search-icon {
     position: absolute;
     left: 10px;
@@ -1596,7 +1606,8 @@
     .site-search input:focus::placeholder { color: var(--color-text-sub); }
   }
   @media (max-width: 900px) {
-    .site-search { order: -1; display: flex; align-self: stretch; margin: 14px 0 6px; }
+    .site-search-bar { display: none; }
+    .site-search-panel { order: -1; display: flex; align-self: stretch; margin: 14px 0 6px; }
     .site-search input, .site-search input:focus { width: 100%; padding-top: 10px; padding-bottom: 10px; font-size: 15px; }
   }
 
@@ -1634,14 +1645,16 @@
   .search-hit:last-child { border-bottom: 1px solid var(--color-border); }
   .search-hit a { display: block; padding: 18px 0; }
   .search-hit a:hover .search-hit-title { color: var(--color-accent); }
-  .search-hit-title { display: block; font-family: var(--font-display); font-weight: 700; font-size: 17px; line-height: 1.6; }
-  .search-hit-meta { display: block; margin-top: 4px; font-size: 12.5px; letter-spacing: 0.04em; color: var(--color-text-sub); }
-  .search-hit-snippet { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.85; color: var(--color-text-quote); overflow-wrap: anywhere; }
+  /* 題はゴシック（taea 赤字 PR #184）。触れた時は題が赤に、号数の行と抜き書きは墨に起きる */
+  .search-hit-title { display: block; font-family: var(--font-sans); font-weight: 700; font-size: 16.5px; line-height: 1.6; }
+  .search-hit-meta { display: block; margin-top: 4px; font-size: 12.5px; letter-spacing: 0.04em; color: var(--color-text-sub); transition: color 0.2s ease; }
+  .search-hit-snippet { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.85; color: var(--color-text-sub); overflow-wrap: anywhere; transition: color 0.2s ease; }
+  .search-hit a:hover .search-hit-meta, .search-hit a:hover .search-hit-snippet { color: var(--color-text); }
   .search-hit mark { background: var(--color-accent-soft); color: inherit; padding: 0 1px; border-radius: 2px; }
   .search-more-wrap { margin-top: 24px; }
   .search-volumes { margin-top: 56px; }
   .search-volumes[hidden] { display: none; }
-  .search-volumes-title { font-family: var(--font-display); font-size: 20px; margin-bottom: 20px; }
+  .search-volumes-title { font-family: var(--font-sans); font-weight: 700; font-size: 18px; margin-bottom: 20px; }
   .search-volume-list {
     list-style: none;
     margin: 0;
@@ -1659,7 +1672,14 @@
     line-height: 1.2;
     text-align: center;
   }
-  .search-volume-list .vol-num { gap: 3px; }
+  /* 号数の字は号のページの頭（.vol-title）と同じ明朝（taea 赤字 PR #184） */
+  .search-volume-list .vol-num {
+    gap: 3px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+  }
   .search-volume-list .vol-num-go { font-size: 12px; }
   .search-volume-list a:hover { border-color: var(--color-accent); color: var(--color-accent); }
   .search-volumes-more { margin-top: 24px; }
