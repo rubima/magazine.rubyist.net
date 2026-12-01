@@ -643,6 +643,31 @@ document.addEventListener('DOMContentLoaded', function () {
   toggle.hidden = false;
 })();
 
+// ---------- 号の横移動（Issue #181） ----------
+// 号のページの題字の段（.vol-hero-band）の窓の端の前の号・次の号は、マウスの時は普段は隠し、
+// 段の左半分に載ると前の号・右半分で次の号を出す（CSS が data-pager を見る）。
+// タッチ・狭い画面（900px 以下は段の一番下に一行でいつも出す）・JS 無しでは data-pager を付けないので出したまま
+(function () {
+  var band = document.querySelector('.vol-hero-band.is-paged');
+  if (!band || !window.matchMedia) return;
+  var mq = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px)');
+  function arm() {
+    if (mq.matches) band.setAttribute('data-pager', '');
+    else band.removeAttribute('data-pager');
+  }
+  arm();
+  if (mq.addEventListener) mq.addEventListener('change', arm);
+  band.addEventListener('mousemove', function (e) {
+    if (!band.hasAttribute('data-pager')) return;
+    var r = band.getBoundingClientRect();
+    var side = e.clientX < r.left + r.width / 2 ? 'prev' : 'next';
+    if (band.getAttribute('data-pager') !== side) band.setAttribute('data-pager', side);
+  });
+  band.addEventListener('mouseleave', function () {
+    if (band.hasAttribute('data-pager')) band.setAttribute('data-pager', '');
+  });
+})();
+
 // ---------- るびまガチャ（Issue #141） ----------
 // 記事末尾のおすすめ欄で、最新号の代わりにランダムな号を見せる。
 // Jekyll がビルド時に焼いた JSON（#gacha-data）から1本引いて差し替える。JS 無しでは最新号のまま

@@ -1749,19 +1749,16 @@
   /* 1 枚の号: 流さずに横いっぱい */
   .vol-reel-still img { display: block; width: 100%; height: var(--reel-h); object-fit: cover; }
   /* 題字の段: 左に誌名・発行年月・号数、縦の罫を挟んで右に誌の紹介 */
-  /* 左右の端に前の号・次の号の柱（Issue #181）。柱のぶん段を広げて、題字と紹介の位置は柱の無い頃のまま（1080px の列）に保つ。
-     行き先の無い側（創刊号の前・最新号の次・特集号）は柱が空のまま幅だけ残し、題字が横にずれないようにする */
+  /* 題字の段の左右には前の号・次の号の矢印を窓の端に置く（Issue #181）。矢印の幅（--pager-w）ぶん段の左右を空けて、
+     広い画面では題字と紹介の位置は 1080px の列のまま。矢印は .vol-hero-band（窓幅いっぱい）の端に浮かべる */
+  .vol-hero-band { --pager-w: 96px; position: relative; }
   .vol-hero-head {
-    --pager-w: 96px;
     display: grid;
-    grid-template-columns: var(--pager-w) auto minmax(0, 1fr) var(--pager-w);
-    grid-template-areas: "prev id side next";
-    max-width: calc(var(--container-wide) + 48px + var(--pager-w) * 2);
+    grid-template-columns: auto minmax(0, 1fr);
+    max-width: calc(var(--container-wide) + var(--pager-w) * 2);
     margin: 0 auto;
-    padding: 52px 24px 56px;
+    padding: 52px var(--pager-w) 56px;
   }
-  .vol-hero-id { grid-area: id; }
-  .vol-hero-side { grid-area: side; }
   .vol-hero-nophoto .vol-hero-head { padding-top: 60px; padding-bottom: 60px; }
   /* 特集号（号数の無い号。写真の帯の有る無しに関わらず）: 題字の下に誌の紹介を同じ列で流す。縦の罫は立てない（2026-11-30 taea 判） */
   .vol-hero-stack .vol-hero-head { grid-template-columns: minmax(0, 1fr); }
@@ -1835,18 +1832,26 @@
      発行年月の上下を空ける（Issue #189。.vol-title の狭い画面の margin-top より強く、どの幅でもこの値） */
   .vol-hero-stack .vol-mast { gap: 12px; }
   .vol-title.vol-title-special { margin-top: 0; }
-  /* 号の横移動（Issue #181）: 丸い矢印（写真の帯の再生ボタンと同じ丸）の下に「前の号」と号数。触れると丸と号数を朱に */
+  /* 号の横移動（Issue #181）: 窓の左右の端、題字の段の上下の真ん中に、丸い矢印（写真の帯の再生ボタンと同じ丸）と号数（頭の 0 は薄墨・小さな「号」）。
+     触れると丸と号数を朱に。マウスの時は段の左半分・右半分に載るまで隠す（js/renewal.js が段に data-pager を付ける。付いていなければ出したまま） */
   .vol-pager {
+    position: absolute;
+    top: 50%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    align-self: center;
     gap: 10px;
-    color: var(--color-text-sub);
+    color: var(--color-text);
     text-decoration: none;
+    translate: 0 -50%;
+    transition: opacity 0.25s ease;
   }
-  .vol-pager-prev { grid-area: prev; justify-self: start; }
-  .vol-pager-next { grid-area: next; justify-self: end; }
+  .vol-pager-prev { left: 24px; }
+  .vol-pager-next { right: 24px; }
+  .vol-hero-band[data-pager] .vol-pager { opacity: 0; pointer-events: none; }
+  .vol-hero-band[data-pager="prev"] .vol-pager-prev,
+  .vol-hero-band[data-pager="next"] .vol-pager-next,
+  .vol-hero-band[data-pager] .vol-pager:focus-visible { opacity: 1; pointer-events: auto; }
   .vol-pager-arrow {
     display: grid;
     place-items: center;
@@ -1855,36 +1860,35 @@
     border: 1px solid var(--color-border);
     border-radius: 50%;
     background: var(--color-bg);
-    color: var(--color-text);
     transition: color 0.2s ease, border-color 0.2s ease;
   }
   .vol-pager-arrow svg { display: block; width: 24px; height: 24px; fill: currentColor; }
-  .vol-pager-text { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .vol-pager-label { font-size: 11.5px; letter-spacing: 0.08em; line-height: 1.4; }
   .vol-pager-num {
     font-family: var(--font-display);
-    font-size: 17px;
     font-weight: 600;
-    line-height: 1.3;
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
-    font-variant-numeric: tabular-nums;
-    color: var(--color-text);
     transition: color 0.2s ease;
   }
-  .vol-pager:is(:hover, :focus-visible) .vol-pager-arrow { border-color: var(--color-accent); color: var(--color-accent); }
-  .vol-pager:is(:hover, :focus-visible) .vol-pager-num { color: var(--color-accent); }
+  .vol-pager-num .vol-num { gap: 3px; }
+  .vol-pager-num .vol-num-digits { font-size: 24px; }
+  .vol-pager-num .vol-num-go { font-size: 12px; }
+  .vol-pager:is(:hover, :focus-visible) :is(.vol-pager-arrow, .vol-pager-num) { border-color: var(--color-accent); color: var(--color-accent); }
   .vol-pager:focus-visible { outline: none; }
   .vol-pager:focus-visible .vol-pager-arrow { outline: 2px solid var(--color-text); outline-offset: 3px; }
   @media (max-width: 900px) {
     .vol-reel { --reel-h: clamp(180px, 36vw, 300px); }
-    /* 題字と紹介を縦に積む: 縦の罫は外す（横の罫も引かない）。前の号・次の号は題字の上に一行で左右に分ける */
-    .vol-hero-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "prev next" "id id" "side side"; padding-top: 36px; padding-bottom: 40px; }
-    .vol-pager { flex-direction: row; align-self: start; gap: 10px; margin-bottom: 28px; }
-    .vol-pager-next { flex-direction: row-reverse; }
+    /* 題字と紹介を縦に積む: 縦の罫は外す（横の罫も引かない） */
+    .vol-hero-head { grid-template-columns: minmax(0, 1fr); padding: 36px 24px 40px; }
+    /* 前の号・次の号は題字の段の一番下に一行で左右に分ける。触れて出す仕掛けは無し（いつも出す） */
+    .vol-hero-band.is-paged { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 0 24px 36px; }
+    .vol-hero-band.is-paged .vol-hero-head { grid-column: 1 / -1; padding: 36px 0 32px; }
+    .vol-pager { position: static; flex-direction: row; gap: 10px; translate: none; }
+    .vol-pager-prev { grid-column: 1; justify-self: start; }
+    .vol-pager-next { grid-column: 2; justify-self: end; flex-direction: row-reverse; }
+    .vol-hero-band[data-pager] .vol-pager { opacity: 1; pointer-events: auto; }
     .vol-pager-arrow { width: 40px; height: 40px; }
     .vol-pager-arrow svg { width: 22px; height: 22px; }
-    .vol-pager-text { flex-direction: row; align-items: baseline; gap: 8px; }
     .vol-hero-id { padding-right: 0; }
     .vol-hero-side { max-width: none; margin-top: 20px; padding: 0; border-left: 0; }
     .vol-hero-copy { font-size: 15px; }
@@ -1897,6 +1901,8 @@
   @media (max-width: 480px) {
     .vol-reel { --reel-h: 170px; }
     .vol-hero-head { padding-top: 28px; padding-bottom: 32px; }
+    .vol-hero-band.is-paged .vol-hero-head { padding-top: 28px; padding-bottom: 28px; }
+    .vol-hero-band.is-paged { padding-bottom: 28px; }
     .vol-mast-name { font-size: 14px; }
     .vol-title { font-size: 29px; }
     .vol-title .vol-num-digits { font-size: 84px; }
