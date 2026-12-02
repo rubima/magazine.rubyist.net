@@ -38,6 +38,7 @@
   --color-link: #ae1a2f;
   --color-border: #e4e1d6;        /* 罫線 */
   --color-field: #efede6;         /* ヘッダの検索の口の地: 紙より一段うすいグレー */
+  --color-pager-band: #e9e6dc;    /* 号の頭の段の下に敷く号の横移動の帯: 頭の地（--color-bg-soft）より一段濃いベージュ（Issue #194） */
   --color-field-focus: #ffffff;   /* 打っている間の地: 白く起こす */
   --color-tint: #eadad1;          /* 桜鼠: 画像なしタイル・頭文字アイコンの地 */
   --color-footer: #ae1a2f;        /* フッタの赤い面（ダークでも赤のまま一段沈める） */
@@ -115,6 +116,7 @@
   --color-link: #ef8396;
   --color-border: #35322b;
   --color-field: #26241f;
+  --color-pager-band: #2c2a25;
   --color-field-focus: #2f2d27;
   --color-tint: #4a3b37;
   --color-footer: #7c1424;
@@ -155,6 +157,7 @@
     --color-link: #ef8396;
     --color-border: #35322b;
     --color-field: #26241f;
+    --color-pager-band: #2c2a25;
     --color-field-focus: #2f2d27;
     --color-tint: #4a3b37;
     --color-footer: #7c1424;
@@ -2105,14 +2108,29 @@
     .vol-hero-band.is-paged {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      padding: 0 16px 8px;
+      padding: 0 16px;
     }
-    .vol-hero-band.is-paged .vol-hero-head { grid-column: 1 / -1; width: 100%; max-width: calc(var(--container-wide) + 16px); padding-right: 8px; padding-bottom: 16px; padding-left: 8px; }
-    /* 段の下では丸い矢印だけ（号数は読み上げの aria-label にある）。一回り小さく */
-    .vol-pager { position: static; translate: none; }
-    .vol-pager-num { display: none; }
-    .vol-pager-prev { grid-column: 1; justify-self: start; }
-    .vol-pager-next { grid-column: 2; justify-self: end; }
+    /* 矢印の並ぶ行の下に、頭の地より一段濃いベージュの帯を窓幅いっぱいに敷く（Issue #194）。
+       段の左右の 16px の空きも打ち消して端から端まで。矢印は同じ行に重ねて上に描く */
+    .vol-hero-band.is-paged::before {
+      content: "";
+      grid-row: 2;
+      grid-column: 1 / -1;
+      margin: 0 -16px;
+      background: var(--color-pager-band);
+    }
+    .vol-hero-band.is-paged .vol-hero-head { grid-column: 1 / -1; width: 100%; max-width: calc(var(--container-wide) + 16px); padding-right: 8px; padding-bottom: 32px; padding-left: 8px; }
+    /* 段の下では丸い矢印の外側の横に号数を小さく添える（行き先が分かるように・Issue #194）。矢印は一回り小さく。
+       前の号は「〈 0059号」、次の号は「0061号 〉」（次は並びを裏返して号数を内側に） */
+    .vol-pager { position: static; flex-direction: row; gap: 6px; translate: none; }
+    .vol-pager-next { flex-direction: row-reverse; }
+    /* 矢印の丸の真ん中に揃えると数字が下がって見えるので、少しだけ持ち上げる */
+    .vol-pager-num { position: relative; top: -1px; }
+    .vol-pager-num .vol-num { gap: 2px; padding-left: 0; }
+    .vol-pager-num .vol-num-digits { font-size: 15px; }
+    .vol-pager-num .vol-num-go { font-size: 10px; }
+    .vol-pager-prev { grid-row: 2; grid-column: 1; justify-self: start; margin: 8px 0; }
+    .vol-pager-next { grid-row: 2; grid-column: 2; justify-self: end; margin: 8px 0; }
     .vol-pager-arrow { width: 36px; height: 36px; }
     .vol-pager-arrow svg { width: 20px; height: 20px; }
   }
@@ -2132,8 +2150,7 @@
   @media (max-width: 480px) {
     .vol-reel { --reel-h: 170px; }
     .vol-hero-head { padding-top: 28px; padding-bottom: 32px; }
-    .vol-hero-band.is-paged .vol-hero-head { padding-top: 28px; padding-bottom: 14px; }
-    .vol-hero-band.is-paged { padding-bottom: 8px; }
+    .vol-hero-band.is-paged .vol-hero-head { padding-top: 28px; padding-bottom: 28px; }
     .vol-mast-name { font-size: 14px; }
     .vol-title { font-size: 29px; }
     .vol-title .vol-num-digits { font-size: 84px; }
