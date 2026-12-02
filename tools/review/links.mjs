@@ -11,7 +11,7 @@
 // - サイト内のリンク（相対・/ 始まり・magazine.rubyist.net）: _site にファイルがあるか、# の先の id があるかを見る。確実
 // - 外部のリンク: 実際に取りに行く。同じ URL は一度だけ。結果は tmp/review/linkcache.json に覚え、やり直しは続きから
 //     dead   … 404 / 410、サーバーの名前が引けない、つながらない
-//     unsure … 時間切れ・403・429・5xx・証明書の不具合・よそのサイトへ転送（ドメインが売られた等）。人が見て決める
+//     unsure … 時間切れ・403・429・5xx・証明書の不具合・トップページへの転送（ページが消えた・ドメインが売られた等）。人が見て決める
 //
 // 出力: { generatedAt, pages: { <ページの id>: [{ kind: "link" | "img", url, text, state, note }] }, stats }
 
@@ -121,7 +121,6 @@ console.log(`${pages.length} ページ・本文のリンクと画像 ${total} �
 const cache = fs.existsSync(cachePath) ? JSON.parse(fs.readFileSync(cachePath, "utf8")) : {};
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 linkcheck";
 const DEAD_CODES = new Set(["ENOTFOUND", "ECONNREFUSED", "EAI_NONAME", "ENODATA"]);
-const baseDomain = (h) => h.split(".").slice(-2).join(".");
 
 async function probe(url) {
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -135,8 +134,11 @@ async function probe(url) {
       }
       const from = new URL(url);
       const to = new URL(res.url);
-      if (baseDomain(from.hostname) !== baseDomain(to.hostname)) return { state: "unsure", note: `よそへ転送: ${to.hostname}` };
-      if (from.pathname.length > 1 && to.pathname === "/" && !to.search) return { state: "unsure", note: "トップページへ転送（元のページは無いかも）" };
+      // 転送の先でページが出ていれば生きている（youtu.be → youtube.com、はてなダイアリー → はてなブログ 等の引っ越し）。
+      // 怪しいのは、下の階のページがトップページへ飛ばされる時だけ（ページが消えた・ドメインが売られた）
+      if (from.pathname.length > 1 && to.pathname === "/" && !to.search) {
+        return { state: "unsure", note: from.hostname === to.hostname ? "トップページへ転送（元のページは無いかも）" : `よそのトップページへ転送: ${to.hostname}（元のページは無いかも）` };
+      }
       return { state: "ok" };
     } catch (e) {
       const code = e.cause?.code || e.cause?.cause?.code || e.name;
