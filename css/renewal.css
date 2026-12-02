@@ -37,6 +37,8 @@
   --color-accent-soft: #f8e9ec;
   --color-link: #ae1a2f;
   --color-border: #e4e1d6;        /* 罫線 */
+  --color-field: #efede6;         /* ヘッダの検索の口の地: 紙より一段うすいグレー */
+  --color-field-focus: #ffffff;   /* 打っている間の地: 白く起こす */
   --color-tint: #eadad1;          /* 桜鼠: 画像なしタイル・頭文字アイコンの地 */
   --color-footer: #ae1a2f;        /* フッタの赤い面（ダークでも赤のまま一段沈める） */
   --radius-card: 14px;
@@ -112,6 +114,8 @@
   --color-accent-soft: #3a2429;
   --color-link: #ef8396;
   --color-border: #35322b;
+  --color-field: #26241f;
+  --color-field-focus: #2f2d27;
   --color-tint: #4a3b37;
   --color-footer: #7c1424;
   --spine-a: #3a372f;
@@ -150,6 +154,8 @@
     --color-accent-soft: #3a2429;
     --color-link: #ef8396;
     --color-border: #35322b;
+  --color-field: #26241f;
+  --color-field-focus: #2f2d27;
     --color-tint: #4a3b37;
     --color-footer: #7c1424;
     --spine-a: #3a372f;
@@ -1562,7 +1568,8 @@
   .nav-rss svg { width: 15px; height: 15px; fill: currentColor; }
   /* ヘッダの副題は号のページの誌名（.vol-mast-name）と同じ太さ・墨にして、ロゴと上下の真ん中で揃える（taea 赤字 PR #184） */
   .site-header .brand { align-items: center; }
-  .site-header .brand-sub { font-weight: 700; color: var(--color-text); }
+  .site-header .brand-logo { font-size: 34px; line-height: 1.2; }
+  .site-header .brand-sub { position: relative; top: 1px; font-weight: 700; color: var(--color-text); line-height: 1; }   /* 欧文の字面は上に寄るので 1px 下げてロゴの字面の芯に合わせる */
   /* 配色スイッチは枠の高さ（32px）で行に乗るので、ナビの字の芯より 3px 下がって見える。字の芯に合わせて持ち上げる（taea 赤字 PR #184） */
   @media (min-width: 901px) {
     .theme-switch { position: relative; top: -3px; }
@@ -1578,37 +1585,42 @@
   .site-search-panel { display: none; }
   .site-search-icon {
     position: absolute;
-    left: 10px;
-    width: 16px;
-    height: 16px;
+    left: 14px;
+    width: 18px;
+    height: 18px;
     fill: var(--color-text-sub);
     pointer-events: none;
   }
   .site-search input {
-    width: 164px;
-    padding: 5px 12px 5px 32px;
+    width: 320px;
+    padding: 9px 16px 9px 38px;
     border: 1px solid var(--color-border);
     border-radius: 999px;
-    background: transparent;
+    background: var(--color-field);
     color: var(--color-text);
     font: inherit;
-    font-size: 13px;
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
     line-height: 1.4;
-    transition: border-color 0.2s ease, width 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, width 0.2s ease;
   }
   .site-search input::placeholder { color: var(--color-text-sub); }
-  .site-search input:focus { outline: none; border-color: var(--color-accent); width: 190px; }
-  @media (min-width: 901px) and (max-width: 1180px) {
-    /* ナビの一列を保つため、ここでは虫眼鏡ぶんまで細くして、押したら開く */
-    .site-search input { width: 34px; padding-right: 0; cursor: pointer; }
+  .site-search input:focus { outline: none; border-color: var(--color-accent); background: var(--color-field-focus); }
+  @media (min-width: 901px) and (max-width: 1279px) {
+    /* ナビの一列を保つため、ここでは虫眼鏡ぶんまで細くして、押したら開く。
+       開いた枠は行の流れから浮かせてナビの上に重ねる（白い地で覆う。押し出すとヘッダが二段に折れる） */
+    .site-search-bar { width: 40px; height: 39px; }
+    .site-search-bar .site-search-icon { z-index: 2; }
+    .site-search input { width: 40px; padding-right: 0; cursor: pointer; }
     .site-search input::placeholder { color: transparent; }
-    .site-search input:focus { width: 170px; padding-right: 12px; cursor: text; }
+    .site-search-bar input:focus { position: absolute; top: 0; left: 0; z-index: 1; width: 320px; padding-right: 16px; cursor: text; }
     .site-search input:focus::placeholder { color: var(--color-text-sub); }
   }
   @media (max-width: 900px) {
     .site-search-bar { display: none; }
     .site-search-panel { order: -1; display: flex; align-self: stretch; margin: 14px 0 6px; }
     .site-search input, .site-search input:focus { width: 100%; padding-top: 10px; padding-bottom: 10px; font-size: 15px; }
+    .site-search input::placeholder { font-size: 13.5px; }   /* 案内文はスマホの幅に収める（打つ字は 15px のまま） */
   }
 
   /* ---------- search.html（サイト内検索・Issue #129 / #163） ---------- */
@@ -1646,7 +1658,7 @@
   .search-hit a { display: block; padding: 18px 0; }
   .search-hit a:hover .search-hit-title { color: var(--color-accent); }
   /* 題はゴシック（taea 赤字 PR #184）。触れた時は題が赤に、号数の行と抜き書きは墨に起きる */
-  .search-hit-title { display: block; font-family: var(--font-sans); font-weight: 700; font-size: 16.5px; line-height: 1.6; }
+  .search-hit-title { display: block; font-family: var(--font-sans); font-weight: 700; font-size: 18px; line-height: 1.6; }
   .search-hit-meta { display: block; margin-top: 4px; font-size: 12.5px; letter-spacing: 0.04em; color: var(--color-text-sub); transition: color 0.2s ease; }
   .search-hit-snippet { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.85; color: var(--color-text-sub); overflow-wrap: anywhere; transition: color 0.2s ease; }
   .search-hit a:hover .search-hit-meta, .search-hit a:hover .search-hit-snippet { color: var(--color-text); }
