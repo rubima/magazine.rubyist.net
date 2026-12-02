@@ -886,9 +886,19 @@
   .reco-col li { border-bottom: 1px solid var(--color-border); }
   .reco-col li > a { display: block; padding: 13px 2px; font-size: 13.5px; line-height: 1.7; }
   .reco-col li > a:hover { color: var(--color-accent); }
-  /* 見出しの「NNNN 号の記事」は号の表紙へのリンク（Issue #121） */
+  /* 見出しの「NNNN 号 ›」等は号の表紙へのリンク（Issue #121・2026-12-02 taea 判）。矢印は .section-more と同じ文法 */
   .reco-col h4 a { transition: color 0.2s ease; }
   .reco-col h4 a:hover { color: var(--color-accent); }
+  .reco-col h4 a svg {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-left: 2px;
+    vertical-align: -2.5px;
+    fill: currentColor;
+    transition: transform 0.2s ease;
+  }
+  .reco-col h4 a:hover svg { transform: translateX(3px); }
   .reco-col .m { display: block; margin-top: 2px; font-size: 11.5px; color: var(--color-text-sub); }
 
   /* 畳む境目: 本文と柱の一組（1068px）の外に、ヘッダと同じくらいの余白（左右 24px 以上）が取れなくなる幅から下 */
@@ -1755,7 +1765,8 @@
   .volume { padding: 0; }   /* base の main { padding: 0 20px } を外す（頭の帯と写真を紙面いっぱいに敷くため） */
   .volume-main { max-width: calc(var(--container-wide) + 48px); margin: 0 auto; padding: 64px 24px 110px; }
   .volume .post-body > :first-child,
-  .volume .vol-prose > :first-child { margin-top: 0; }
+  .volume .vol-prose > :first-child,
+  .volume .vol-prose > .toc-anchor:first-child + * { margin-top: 0; }
   /* 目次と直書きの案内は紙面いっぱい。それ以外の本文は紙面の 2/3 の幅に留めて中央に置く */
   .volume .post-body > :not(.vol-toc, .vol-notice, .vol-greeting) {
     max-width: calc(var(--container-wide) * 2 / 3);

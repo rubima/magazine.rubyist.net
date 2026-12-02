@@ -8,14 +8,14 @@
 {%- assign col_url = nil -%}
 {%- assign col_posts = '' | split: '' -%}
 {%- if page.volume_num -%}
-  {%- assign col_title = page.volume_num | append: ' 号の記事' -%}
+  {%- assign col_title = page.volume_num | append: ' 号' -%}
   {%- assign col_url = page.volume_url -%}
   {%- comment -%} where は plugin が後付けした volume_num を拾えない（0 件になる）ので where_exp で {%- endcomment -%}
   {%- assign vnum = page.volume_num -%}
   {%- assign col_src = site.data.home.posts | where_exp: "p", "p.volume_num == vnum" -%}
 {%- elsif page.volume_label and page.volume_url -%}
   {%- comment -%} 特集号（号数の無い号。preRubyKaigi2010 等）の記事は、号の題で同じ列を出す（2026-11-29 taea 判） {%- endcomment -%}
-  {%- assign col_title = page.volume_label | append: 'の記事' -%}
+  {%- assign col_title = page.volume_label -%}
   {%- assign col_url = page.volume_url -%}
   {%- assign vurl = page.volume_url -%}
   {%- assign col_src = site.data.home.posts | where_exp: "p", "p.volume_url == vurl" -%}
@@ -59,7 +59,7 @@
     {%- endif %}
     {%- if col_posts.size > 0 %}
     <div class="reco-col">
-      <h4>{% if col_url %}<a href="{{ base }}{{ col_url }}">{{ col_title }}</a>{% else %}{{ col_title }}{% endif %}</h4>
+      <h4>{% if col_url %}<a href="{{ base }}{{ col_url }}">{{ col_title }}{% include icon_chevron.html %}</a>{% else %}{{ col_title }}{% endif %}</h4>
       <ul>
         {%- for p in col_posts %}
         <li><a href="{{ base }}{{ p.url }}">{{ p.title }}<span class="m">{% if p.volume_num %}{{ p.volume_num }} 号 · {% endif %}{{ p.published_on | slice: 0, 7 }}</span></a></li>

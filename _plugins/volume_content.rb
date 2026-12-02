@@ -10,6 +10,15 @@ module Rubima
     # special: 号数の無い特集号（preRubyKaigi2010 等）。目次の前後の地の文を創刊号のあいさつと同じ組みにする
     def volume_content(html, special = false)
       body = Nokogiri::HTML.fragment(html)
+      # 号ページに残った kramdown 自動目次（#markdown-toc。Ruby200SpecialEn・RubyKaja）を外す。
+      # 号ページはカード目次や見出し構成が主役なので、冒頭の素の箇条書きは出さない（2026-12-02 taea 判）。
+      # #markdown-toc 自体へのアンカーは空の span に残す
+      body.css("#markdown-toc").each do |toc|
+        anchor = Nokogiri::XML::Node.new("span", body.document)
+        anchor["id"] = toc["id"]
+        anchor["class"] = "toc-anchor"
+        toc.replace(anchor)
+      end
       body.children.to_a.each do |heading|
         next unless heading.name.match?(/\Ah[2-3]\z/)
         next unless heading.text.strip == "目次" ||
@@ -59,21 +68,21 @@ module Rubima
           heading.content = ""
         end
       end
-# 特集号: 目次の前の地の文（見出しの無い前書き）と、目次のすぐ後ろの地の文（次の見出しまで）を、
-# 創刊号のあいさつと同じ section.vol-greeting にくるむ（紙面いっぱい・下に罫線。2026-11-29 taea 判）
-if special && (toc = body.children.find { |n| n.element? && n.matches?(".vol-toc") })
-  before = toc.xpath("preceding-sibling::node()").to_a
-  if before.none? { |n| n.element? && n.name.match?(/\Ah[1-6]\z/) } && before.any? { |n| n.element? && n.name == "p" }
-    wrap_greeting(body, before, "vol-greeting")
-  end
-  after = []
-  node = toc.next_sibling
-  while node && !(node.element? && (node.name.match?(/\Ah[1-6]\z/) || node.name == "section" || node.matches?(".vol-toc")))
-    after << node
-    node = node.next_sibling
-  end
-  wrap_greeting(body, after, "vol-greeting vol-greeting-after") if after.any? { |n| n.element? && n.name == "p" }
-end
+      # 特集号: 目次の前の地の文（見出しの無い前書き）と、目次のすぐ後ろの地の文（次の見出しまで）を、
+      # 創刊号のあいさつと同じ section.vol-greeting にくるむ（紙面いっぱい・下に罫線。2026-11-29 taea 判）
+      if special && (toc = body.children.find { |n| n.element? && n.matches?(".vol-toc") })
+        before = toc.xpath("preceding-sibling::node()").to_a
+        if before.none? { |n| n.element? && n.name.match?(/\Ah[1-6]\z/) } && before.any? { |n| n.element? && n.name == "p" }
+          wrap_greeting(body, before, "vol-greeting")
+        end
+        after = []
+        node = toc.next_sibling
+        while node && !(node.element? && (node.name.match?(/\Ah[1-6]\z/) || node.name == "section" || node.matches?(".vol-toc")))
+          after << node
+          node = node.next_sibling
+        end
+        wrap_greeting(body, after, "vol-greeting vol-greeting-after") if after.any? { |n| n.element? && n.name == "p" }
+      end
       # 直書きの案内を「見出し | 本文」に。原稿と既存の見出し id、本文の順序はそのまま引き継ぐ。
       body.children.to_a.each do |heading|
         next unless heading.name.match?(/\Ah[2-3]\z/) && %w[次号予告 おねがい レポーター紹介].include?(heading.text.strip)

@@ -3,6 +3,10 @@ layout: post
 title: プレゼント
 short_title: プレゼント
 tags: RubyKaigi2006 Present
+authors:
+  - name: すぎむし
+    github: SugHimsi
+    role: 編集
 ---
 {% include base.html %}
 

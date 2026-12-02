@@ -198,14 +198,21 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
       end
       check.call(notice.at_css('.vol-notice-body').text.strip == expected.strip, "#{index.url}: #{heading.text.strip}の本文が欠落または別の節を含んでいる")
     end
-    removed_ids = original.css('h2, h3').select { |h| ['目次', '公開済みの記事'].include?(h.text.strip) }.map { |h| h['id'] }
-    original_anchors = original.css('[id]').map { |node| node['id'] }.uniq
+    # 号ページでは kramdown 自動目次（#markdown-toc）を volume_content が空 span に置き換えて外すため、比較元からも揃えて除く
+    original_for_compare = Nokogiri::HTML.fragment(originals.fetch(index.url))
+    original_for_compare.css('#markdown-toc').each do |toc|
+      anchor = Nokogiri::XML::Node.new('span', original_for_compare.document)
+      anchor['id'] = toc['id']
+      toc.replace(anchor)
+    end
+    removed_ids = original_for_compare.css('h2, h3').select { |h| ['目次', '公開済みの記事'].include?(h.text.strip) }.map { |h| h['id'] }
+    original_anchors = original_for_compare.css('[id]').map { |node| node['id'] }.uniq
     original_ids = original_anchors - removed_ids
     ids = body.css('[id]').map { |node| node['id'] }
     check.call((original_ids - ids).empty?, "#{index.url}: 目次以外の id が欠落")
     links = ->(node) { node.css('a[href]').map { |a| URI::DEFAULT_PARSER.unescape(a['href']) } }
-    check.call(links.call(body) == links.call(original), "#{index.url}: 号の本文のリンクが変わっている")
-    links.call(original).select { |href| href.start_with?('#') && original_anchors.include?(href.delete_prefix('#')) }.each do |href|
+    check.call(links.call(body) == links.call(original_for_compare), "#{index.url}: 号の本文のリンクが変わっている")
+    links.call(original_for_compare).select { |href| href.start_with?('#') && original_anchors.include?(href.delete_prefix('#')) }.each do |href|
       check.call(ids.include?(href.delete_prefix('#')), "#{index.url}: 号の本文のリンク先が欠落（#{href}）")
     end
   end
