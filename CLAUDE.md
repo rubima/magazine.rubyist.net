@@ -119,8 +119,8 @@ _plugins/
                        （HEAD の first-parent でファイルが足された日）、0066 号までは created_on、取れなければファイル名の日付。
                        トップの並び・記事の「掲載」・地域 Ruby 会議の採番が全部これを見る。staging では _site/build-info.txt に出所を書く
   encoding_utf8.rb   … CI（LANG=C）対策。消すと CF ビルドが落ちる
-  search_index.rb    … サイト内検索の索引（Issue #129 / #163）。目録 search.json（Liquid）と本文の束 search/body-N.json（70 本ずつ）。
-                       検索ページは search.html + js/search.js。号数（42・0042）はその号へ移り、それ以外は題・書いた人・本文の AND 検索。
+  search_index.rb    … サイト内検索の索引（Issue #129 / #163）。目録 search.json（Liquid）と本文の束 search/body-N.json（70 本ずつ・ビルド時 NFKC 済み）。
+                       検索ページは search.html + js/search.js。明示的な号数（0042・42号・第42号）はその号へ移り、素の数字（42 等）は該当号への案内とキーワード検索を並べて出す。
                        ヘッダの検索の口（_includes/site_search.html）は search.html?q= へ GET で送るだけ（JS 無しでも号数の一覧が残る）。
                        口は二つ置いて幅で出し分ける: 広い画面はロゴの右、狭幅はメニューのパネルの一番上
   staging_noindex.rb … CF のビルド（環境変数 WORKERS_CI）の時だけ全ページ noindex + _headers の X-Robots-Tag +

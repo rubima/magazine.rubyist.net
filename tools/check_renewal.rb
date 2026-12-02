@@ -4,6 +4,7 @@
 # 図版とアイコンの寸法・画像リンクの移動はブラウザでも確認すること
 
 require 'jekyll'
+require 'json'
 require 'nokogiri'
 require 'tmpdir'
 require 'fileutils'
@@ -198,14 +199,21 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
       end
       check.call(notice.at_css('.vol-notice-body').text.strip == expected.strip, "#{index.url}: #{heading.text.strip}の本文が欠落または別の節を含んでいる")
     end
-    removed_ids = original.css('h2, h3').select { |h| ['目次', '公開済みの記事'].include?(h.text.strip) }.map { |h| h['id'] }
-    original_anchors = original.css('[id]').map { |node| node['id'] }.uniq
+    # 号ページでは kramdown 自動目次（#markdown-toc）を volume_content が空 span に置き換えて外すため、比較元からも揃えて除く
+    original_for_compare = Nokogiri::HTML.fragment(originals.fetch(index.url))
+    original_for_compare.css('#markdown-toc').each do |toc|
+      anchor = Nokogiri::XML::Node.new('span', original_for_compare.document)
+      anchor['id'] = toc['id']
+      toc.replace(anchor)
+    end
+    removed_ids = original_for_compare.css('h2, h3').select { |h| ['目次', '公開済みの記事'].include?(h.text.strip) }.map { |h| h['id'] }
+    original_anchors = original_for_compare.css('[id]').map { |node| node['id'] }.uniq
     original_ids = original_anchors - removed_ids
     ids = body.css('[id]').map { |node| node['id'] }
     check.call((original_ids - ids).empty?, "#{index.url}: 目次以外の id が欠落")
     links = ->(node) { node.css('a[href]').map { |a| URI::DEFAULT_PARSER.unescape(a['href']) } }
-    check.call(links.call(body) == links.call(original), "#{index.url}: 号の本文のリンクが変わっている")
-    links.call(original).select { |href| href.start_with?('#') && original_anchors.include?(href.delete_prefix('#')) }.each do |href|
+    check.call(links.call(body) == links.call(original_for_compare), "#{index.url}: 号の本文のリンクが変わっている")
+    links.call(original_for_compare).select { |href| href.start_with?('#') && original_anchors.include?(href.delete_prefix('#')) }.each do |href|
       check.call(ids.include?(href.delete_prefix('#')), "#{index.url}: 号の本文のリンク先が欠落（#{href}）")
     end
   end
@@ -225,6 +233,31 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
       target = File.join(target, 'index.html') if a['href'].end_with?('/')
       check.call(File.file?(target), "#{path.delete_prefix(dest)}: 肩書きのリンク先が無い #{a['href']}")
     end
+  end
+
+  # サイト内検索の索引（search.json と search/body-N.json）の妥当性（Issue #129 / #163）
+  search_index = JSON.parse(File.read(File.join(dest, 'search.json')))
+  check.call(search_index['v'].is_a?(Array) && !search_index['v'].empty?, 'search.json: 号の一覧 v が空')
+  check.call(search_index['p'].is_a?(Array) && !search_index['p'].empty?, 'search.json: 記事一覧 p が空')
+  chunk_total = 0
+  search_index['c'].each do |chunk_url|
+    chunk_path = File.join(dest, chunk_url.delete_prefix('/'))
+    check.call(File.file?(chunk_path), "search.json: 本文チャンク #{chunk_url} が無い")
+    next unless File.file?(chunk_path)
+
+    arr = JSON.parse(File.read(chunk_path))
+    check.call(arr.is_a?(Array) && arr.all? { |s| s.is_a?(String) }, "#{chunk_url}: 文字列配列ではない")
+    chunk_total += arr.size
+  end
+  check.call(chunk_total == search_index['p'].size, "search.json: 記事数（#{search_index['p'].size}）と本文チャンク総数（#{chunk_total}）が不一致")
+  by_url = search_index['p'].to_h { |e| [e['u'], e] }
+  site.posts.docs.select { |post| post.data['headline'] && !post.data['tags'].include?('index') }.each do |post|
+    entry = by_url[post.url]
+    check.call(entry && entry['t'].include?(post.data['headline']), "search.json: 巻頭言 #{post.url} の headline が題に入っていない")
+  end
+  site.posts.docs.select { |post| !post.data['tags'].include?('index') && Array(post.data['author_list']).empty? && Array(post.data['credit_list']).any? }.each do |post|
+    entry = by_url[post.url]
+    check.call(entry && !entry['a'].to_s.empty?, "search.json: credit_list のみの記事 #{post.url} の著者欄が空")
   end
 end
 
