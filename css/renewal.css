@@ -1833,7 +1833,8 @@
   .vol-hero-stack .vol-mast { gap: 12px; }
   .vol-title.vol-title-special { margin-top: 0; }
   /* 号の横移動（Issue #181）: 窓の左右の端、題字の段の上下の真ん中に、丸い矢印（写真の帯の再生ボタンと同じ丸）と号数（頭の 0 は薄墨・小さな「号」）。
-     触れると丸と号数を朱に。マウスの時は段の左半分・右半分に載るまで隠す（js/renewal.js が段に data-pager を付ける。付いていなければ出したまま） */
+     触れると丸と号数を朱に。マウスの広い画面では段の左半分・右半分に載るまで隠す（js/renewal.js が載った側を段の data-pager に書く）。
+     隠すのは <html class="js"> の時だけ（renewal_head.html が描画前に付ける）。JS 無し・タッチでは出したまま */
   .vol-pager {
     position: absolute;
     top: 50%;
@@ -1849,10 +1850,15 @@
   .vol-pager-prev { left: 24px; }
   .vol-pager-next { right: 24px; }
   /* 隠れている時は少し下に置き、出る時に下からふわっと上がる */
-  .vol-hero-band[data-pager] .vol-pager { opacity: 0; pointer-events: none; translate: 0 calc(-50% + 10px); }
-  .vol-hero-band[data-pager="prev"] .vol-pager-prev,
-  .vol-hero-band[data-pager="next"] .vol-pager-next,
-  .vol-hero-band[data-pager] .vol-pager:focus-visible { opacity: 1; pointer-events: auto; translate: 0 -50%; }
+  /* 900px 以下（max-width: 900px の折り目）の反対側だけで効かせる。狭い画面は矢印をいつも出す */
+  @media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+    .js .vol-pager { opacity: 0; pointer-events: none; translate: 0 calc(-50% + 10px); }
+    .js .vol-hero-band[data-pager="prev"] .vol-pager-prev,
+    .js .vol-hero-band[data-pager="next"] .vol-pager-next,
+    .js .vol-pager:focus-visible { opacity: 1; pointer-events: auto; translate: 0 -50%; }
+  }
+  /* 矢印を押して移ってきた直後（js/renewal.js が一瞬だけ付ける）は、動かさずに最初から出す */
+  .vol-hero-band.is-instant .vol-pager { transition: none; }
   .vol-pager-arrow {
     display: grid;
     place-items: center;
@@ -1891,7 +1897,6 @@
     .vol-pager-num { display: none; }
     .vol-pager-prev { grid-column: 1; justify-self: start; }
     .vol-pager-next { grid-column: 2; justify-self: end; }
-    .vol-hero-band[data-pager] .vol-pager { opacity: 1; pointer-events: auto; translate: none; }
     .vol-pager-arrow { width: 36px; height: 36px; }
     .vol-pager-arrow svg { width: 20px; height: 20px; }
     .vol-hero-id { padding-right: 0; }
