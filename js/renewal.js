@@ -651,7 +651,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var band = document.querySelector('.vol-hero-band.is-paged');
   if (!band) return;
   // 矢印をマウスで押して移ってきた直後は、マウスはまだ同じ側にある。その側の矢印を最初から出しておき、
-  // 下からふわっと出る動きは付けない（ページを開くたびに矢印が動いてちらついて見えるので・2026-12-02 taea）
+  // フェードインもさせない（ページを開くたびに矢印が出てきてちらついて見えるので・2026-12-02 taea）
   var KEY = 'rubima-vol-pager';
   var from = null;
   try { from = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {}

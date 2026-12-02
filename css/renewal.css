@@ -1845,17 +1845,17 @@
     color: var(--color-text);
     text-decoration: none;
     translate: 0 -50%;
-    transition: opacity 0.3s ease, translate 0.3s ease;
+    transition: opacity 0.3s ease;
   }
   .vol-pager-prev { left: 24px; }
   .vol-pager-next { right: 24px; }
-  /* 隠れている時は少し下に置き、出る時に下からふわっと上がる */
+  /* 出し入れは透明度だけ。位置は動かさない（動くと押そうとした矢印が逃げて押しづらい・2026-12-02 taea） */
   /* 900px 以下（max-width: 900px の折り目）の反対側だけで効かせる。狭い画面は矢印をいつも出す */
   @media (hover: hover) and (pointer: fine) and (min-width: 901px) {
-    .js .vol-pager { opacity: 0; pointer-events: none; translate: 0 calc(-50% + 10px); }
+    .js .vol-pager { opacity: 0; pointer-events: none; }
     .js .vol-hero-band[data-pager="prev"] .vol-pager-prev,
     .js .vol-hero-band[data-pager="next"] .vol-pager-next,
-    .js .vol-pager:focus-visible { opacity: 1; pointer-events: auto; translate: 0 -50%; }
+    .js .vol-pager:focus-visible { opacity: 1; pointer-events: auto; }
   }
   /* 矢印を押して移ってきた直後（js/renewal.js が一瞬だけ付ける）は、動かさずに最初から出す */
   .vol-hero-band.is-instant .vol-pager { transition: none; }
