@@ -1901,6 +1901,9 @@
   /* 1 枚の号: 流さずに横いっぱい */
   .vol-reel-still img { display: block; width: 100%; height: var(--reel-h); object-fit: cover; }
   /* 題字の段: 左に誌名・発行年月・号数、縦の罫を挟んで右に誌の紹介 */
+  /* 前の号・次の号の矢印（Issue #181）は .vol-hero-band（窓幅いっぱい）の左右の端に浮かべる。題字と紹介は 1080px の列のまま動かさない。
+     列の外に矢印の置き場が無い幅（1320px 以下）は、段の一番下の左右に置く（下の @media (max-width: 1320px)） */
+  .vol-hero-band { position: relative; }
   .vol-hero-head {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -1981,10 +1984,82 @@
      発行年月の上下を空ける（Issue #189。.vol-title の狭い画面の margin-top より強く、どの幅でもこの値） */
   .vol-hero-stack .vol-mast { gap: 12px; }
   .vol-title.vol-title-special { margin-top: 0; }
+  /* 号の横移動（Issue #181）: 窓の左右の端、題字の段の上下の真ん中に、丸い矢印（写真の帯の再生ボタンと同じ丸）と号数（頭の 0 は薄墨・小さな「号」）。
+     触れると丸と号数を朱に。マウスの広い画面では段の左半分・右半分に載るまで隠す（js/renewal.js が載った側を段の data-pager に書く）。
+     隠すのは <html class="js"> の時だけ（renewal_head.html が描画前に付ける）。JS 無し・タッチでは出したまま */
+  .vol-pager {
+    position: absolute;
+    top: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text);
+    text-decoration: none;
+    translate: 0 -50%;
+    transition: opacity 0.3s ease;
+  }
+  .vol-pager-prev { left: 16px; }
+  .vol-pager-next { right: 16px; }
+  /* 出し入れは透明度だけ。位置は動かさない（動くと押そうとした矢印が逃げて押しづらい・2026-12-02 taea） */
+  /* 矢印を段の左右に浮かべる幅（1321px 以上）だけで効かせる。段の下に置く幅は矢印をいつも出す */
+  @media (hover: hover) and (pointer: fine) and (min-width: 1321px) {
+    .js .vol-pager { opacity: 0; pointer-events: none; }
+    .js .vol-hero-band[data-pager="prev"] .vol-pager-prev,
+    .js .vol-hero-band[data-pager="next"] .vol-pager-next,
+    .js .vol-pager:focus-visible { opacity: 1; pointer-events: auto; }
+  }
+  /* 矢印を押して移ってきた直後（js/renewal.js が一瞬だけ付ける）は、動かさずに最初から出す */
+  .vol-hero-band.is-instant .vol-pager { transition: none; }
+  .vol-pager-arrow {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-bg);
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .vol-pager-arrow svg { display: block; width: 24px; height: 24px; fill: currentColor; }
+  .vol-pager-num {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+    transition: color 0.2s ease;
+  }
+  /* 数字（0062）を矢印の真下に置く。右に「号」がぶら下がるぶん、左にも同じ幅（号 12px + 間 3px）を空けて釣り合わせる */
+  .vol-pager-num .vol-num { gap: 3px; padding-left: 14px; }
+  .vol-pager-num .vol-num-digits { font-size: 20px; }
+  .vol-pager-num .vol-num-go { font-size: 11px; }
+  .vol-pager:is(:hover, :focus-visible) :is(.vol-pager-arrow, .vol-pager-num) { border-color: var(--color-accent); color: var(--color-accent); }
+  .vol-pager:focus-visible { outline: none; }
+  .vol-pager:focus-visible .vol-pager-arrow { outline: 2px solid var(--color-text); outline-offset: 3px; }
+  /* 1320px 以下: 題字の列（1080px）の外に矢印と号数の置き場が無く、左右に浮かべると題字や紹介に重なる。
+     この専用の折り目は号の横移動だけのもの（列の外の空きが矢印の幅に足りるかで決まる。2026-12-02 taea 判）。
+     前の号・次の号は題字の段の一番下に一行で左右に分ける。触れて出す仕掛けは無し（いつも出す） */
+  @media (max-width: 1320px) {
+    /* 矢印はどの幅でも窓の端から 16px（窓の幅に付いていく）。
+       頭は題字の列の幅で真ん中に敷き、狭い画面の題字は左右 8px 足して今まで通り 24px に */
+    .vol-hero-band.is-paged {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      padding: 0 16px 8px;
+    }
+    .vol-hero-band.is-paged .vol-hero-head { grid-column: 1 / -1; width: 100%; max-width: calc(var(--container-wide) + 16px); padding-right: 8px; padding-bottom: 16px; padding-left: 8px; }
+    /* 段の下では丸い矢印だけ（号数は読み上げの aria-label にある）。一回り小さく */
+    .vol-pager { position: static; translate: none; }
+    .vol-pager-num { display: none; }
+    .vol-pager-prev { grid-column: 1; justify-self: start; }
+    .vol-pager-next { grid-column: 2; justify-self: end; }
+    .vol-pager-arrow { width: 36px; height: 36px; }
+    .vol-pager-arrow svg { width: 20px; height: 20px; }
+  }
   @media (max-width: 900px) {
     .vol-reel { --reel-h: clamp(180px, 36vw, 300px); }
     /* 題字と紹介を縦に積む: 縦の罫は外す（横の罫も引かない） */
-    .vol-hero-head { grid-template-columns: minmax(0, 1fr); padding-top: 36px; padding-bottom: 40px; }
+    .vol-hero-head { grid-template-columns: minmax(0, 1fr); padding: 36px 24px 40px; }
     .vol-hero-id { padding-right: 0; }
     .vol-hero-side { max-width: none; margin-top: 20px; padding: 0; border-left: 0; }
     .vol-hero-copy { font-size: 15px; }
@@ -1997,6 +2072,8 @@
   @media (max-width: 480px) {
     .vol-reel { --reel-h: 170px; }
     .vol-hero-head { padding-top: 28px; padding-bottom: 32px; }
+    .vol-hero-band.is-paged .vol-hero-head { padding-top: 28px; padding-bottom: 14px; }
+    .vol-hero-band.is-paged { padding-bottom: 8px; }
     .vol-mast-name { font-size: 14px; }
     .vol-title { font-size: 29px; }
     .vol-title .vol-num-digits { font-size: 84px; }
