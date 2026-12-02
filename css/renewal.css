@@ -1592,7 +1592,7 @@
     pointer-events: none;
   }
   .site-search input {
-    width: 320px;
+    width: 220px;
     padding: 9px 16px 9px 38px;
     border: 1px solid var(--color-border);
     border-radius: 999px;
@@ -1605,22 +1605,21 @@
     transition: border-color 0.2s ease, background-color 0.2s ease, width 0.2s ease;
   }
   .site-search input::placeholder { color: var(--color-text-sub); }
-  .site-search input:focus { outline: none; border-color: var(--color-accent); background: var(--color-field-focus); }
-  @media (min-width: 901px) and (max-width: 1279px) {
+  .site-search input:focus { outline: none; border-color: var(--color-accent); background: var(--color-field-focus); width: 280px; }
+  @media (min-width: 901px) and (max-width: 1229px) {
     /* ナビの一列を保つため、ここでは虫眼鏡ぶんまで細くして、押したら開く。
        開いた枠は行の流れから浮かせてナビの上に重ねる（白い地で覆う。押し出すとヘッダが二段に折れる） */
     .site-search-bar { width: 40px; height: 39px; }
     .site-search-bar .site-search-icon { z-index: 2; }
     .site-search input { width: 40px; padding-right: 0; cursor: pointer; }
     .site-search input::placeholder { color: transparent; }
-    .site-search-bar input:focus { position: absolute; top: 0; left: 0; z-index: 1; width: 320px; padding-right: 16px; cursor: text; }
+    .site-search-bar input:focus { position: absolute; top: 0; left: 0; z-index: 1; width: 280px; padding-right: 16px; cursor: text; }
     .site-search input:focus::placeholder { color: var(--color-text-sub); }
   }
   @media (max-width: 900px) {
     .site-search-bar { display: none; }
     .site-search-panel { order: -1; display: flex; align-self: stretch; margin: 14px 0 6px; }
     .site-search input, .site-search input:focus { width: 100%; padding-top: 10px; padding-bottom: 10px; font-size: 15px; }
-    .site-search input::placeholder { font-size: 13.5px; }   /* 案内文はスマホの幅に収める（打つ字は 15px のまま） */
   }
 
   /* 打った字を消す「×」（type="search" に Chrome / Safari が出す）: ブラウザ既定の青い × を Material Symbols Outlined の close に替え、
@@ -1631,7 +1630,7 @@
     appearance: none;
     width: 18px;
     height: 18px;
-    margin-left: 6px;
+    margin: 0 -6px 0 6px;   /* 枠の丸みの内側まで右へ寄せる（taea 判） */
     background-color: var(--color-text-sub);
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z'/%3E%3C/svg%3E") center / contain no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z'/%3E%3C/svg%3E") center / contain no-repeat;
