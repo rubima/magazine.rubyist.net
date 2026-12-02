@@ -4,6 +4,8 @@
 //   bundle exec jekyll serve --port 4001                    # 別の窓で
 //   bundle exec ruby tools/review/pages.rb 0055 … > tmp/review/pages.json
 //   node tools/review/shoot.mjs tmp/review/pages.json tmp/review/out [--base http://localhost:4001] [--only id,id] [--check-only]
+//   --thumb: 編集部と共有する検分帳（Issue #128・tools/kenbuncho）用。画面の検査は同じだけやり、絵は一ページ一枚だけ
+//            （1440px の頭を幅 720px で。記事も号も同じ。見分けが付けば足りる）。絵の名前は thumbs/<id>.jpg、data.json の shots.thumb
 //   --check-only: 撮らずに画面の検査だけ（崩れの検査として回す時。error があれば終了コード 1。外部の写真を待つので 98 ページで 10 分ほど）
 //
 // 出力: <out>/data.json（一覧 + 撮った絵の名前 + 画面の警告）と <out>/shots/*.jpg
@@ -35,8 +37,9 @@ if (!manifestPath || !outDir) {
 const base = opt("--base", "http://localhost:4001");
 const only = opt("--only", "")?.split(",").filter(Boolean);
 const checkOnly = args.includes("--check-only");
+const thumb = args.includes("--thumb");
 const pages = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-const shotDir = path.join(outDir, "shots");
+const shotDir = path.join(outDir, thumb ? "thumbs" : "shots");
 fs.mkdirSync(shotDir, { recursive: true });
 
 // 前回の data.json があれば、--only の時はそれを土台に差し替える
@@ -52,7 +55,7 @@ const launch = async () => {
   }
 };
 const browser = await launch();
-const ctxDesk = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: "light", deviceScaleFactor: 1 });
+const ctxDesk = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: "light", deviceScaleFactor: thumb ? 0.5 : 1 });   // --thumb は半分の画素で撮る（1440px の組みのまま幅 720px の絵）
 const ctxPhone = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: "light", deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 
 // 動くもの（号の写真の帯）を止め、遅延読み込みの画像を全部読ませる
@@ -165,6 +168,14 @@ for (const p of pages) {
     const sourceHtml = p.kind === "article" ? await res.text() : "";
     for (const w of await inspect(page, p.kind, mode === "desk" ? "1440px" : "390px", sourceHtml)) warnings.push({ from: "画面", ...w });
     if (checkOnly) { await page.close(); continue; }
+    if (thumb) {
+      if (mode === "desk") {
+        await page.screenshot({ path: path.join(shotDir, `${id}.jpg`), type: "jpeg", quality: 70 });
+        shots.thumb = `thumbs/${id}.jpg`;
+      }
+      await page.close();
+      continue;
+    }
     const file = `${id}-${mode}.jpg`;
     if (p.kind === "volume") {
       await page.screenshot({ path: path.join(shotDir, file), fullPage: true, type: "jpeg", quality: 62 });

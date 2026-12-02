@@ -1,6 +1,11 @@
 # 検分帳（Issue #114）に載せるページの一覧を作る。号のページと、その号の記事ぜんぶ。
 #
 #   bundle exec ruby tools/review/pages.rb 0055 0056 … > tmp/review/pages.json
+#   bundle exec ruby tools/review/pages.rb --all > tmp/review/pages.json   # 全号（編集部と共有する検分帳・Issue #128）
+#
+# --all は articles/ の下で記事を持つディレクトリを全部拾う。号かどうかはファイル名（*-index.md）ではなく
+# tags に index を含む記事があるかで見るので、RubyKaja（2012-06-16-kaja.md）も一号として並ぶ。
+# index の無いディレクトリ（backnumber・first_step_ruby）は号のページ無しで記事だけ載る。
 #
 # 一ページぶん: id・種類（volume / article）・号・URL・題・記事の frontmatter の著者（authors: / guests:）・
 # 号の目次の紹介文・データの警告（GitHub が無い・紹介文が無い 等）。
@@ -13,7 +18,13 @@ require "open3"
 
 ROOT = File.expand_path("../..", __dir__)
 vols = ARGV.reject { |a| a.start_with?("-") }
-abort "使い方: bundle exec ruby tools/review/pages.rb <号> …" if vols.empty?
+if ARGV.include?("--all")
+  # 数字の号を先に号数の順、特集号はその後ろに名前の順
+  vols = Dir[File.join(ROOT, "articles", "*", "_posts")].map { |d| File.basename(File.dirname(d)) }
+                                                         .reject { |v| Dir[File.join(ROOT, "articles", v, "_posts", "*.md")].empty? }
+                                                         .sort_by { |v| [v.match?(/\A\d+\z/) ? 0 : 1, v.downcase] }
+end
+abort "使い方: bundle exec ruby tools/review/pages.rb <号> … | --all" if vols.empty?
 
 def front(path)
   text = File.read(path)
