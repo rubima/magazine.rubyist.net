@@ -11,23 +11,26 @@ listing: true
 
 {%- comment -%}
 サイト内検索（Issue #129 / #163）。ヘッダの検索の口（renewal_header.html）は ?q= を付けてここへ送るだけ。
-  - 号数（42・0042・42号）→ その号の目次へ移る（js/search.js が location.replace）
+  - 明示的な号数（0042・42号・第42号）→ その号の目次へ移る（js/search.js が location.replace）
+  - 素の数字（42・3 等）→ 該当号があれば最上部に案内を出しつつ、記事のキーワード検索も行う
   - それ以外 → 記事の題・書いた人・本文から探す（索引は search.json と search/body-N.json・_plugins/search_index.rb）
 JS が無い時: 検索はできないので、そのお断りと、下の号数の一覧（静的。号数から引く口・#129）だけが残る
 {%- endcomment -%}
 
 {%- capture search_lead -%}
-号数（例: <kbd>0042</kbd>, <kbd>42</kbd>, <kbd>0042号</kbd>）を入力するとその号の目次へ移動します。<br>キーワードを入力すると、記事の題・書いた人・本文から探します。
+号数（例: <kbd>0042</kbd>, <kbd>42号</kbd>）を入力するとその号の目次へ移動します。<kbd>42</kbd> のような数字は該当号への案内とキーワード検索の両方を出します。<br>キーワードを入力すると、記事の題・書いた人・本文から探します。
 {%- endcapture -%}
 {% include listing_head.html title="号数・キーワード検索" lead=search_lead %}
 
 <div class="search-page" id="search-page" data-base="{{ base }}{{ site.baseurl }}">
-  <form class="search-form" action="{{ base }}{{ site.baseurl }}/search.html" method="get" role="search">
-    <input type="search" name="q" id="search-q" placeholder="号数（例: 0042, 42） または キーワード" aria-label="号数またはキーワード" autocomplete="off" enterkeyhint="search">
+  <form class="search-form" action="{{ base }}{{ site.baseurl }}/search.html" method="get" role="search" aria-label="号数・キーワード検索">
+    <input type="search" name="q" id="search-q" placeholder="号数（例: 0042, 42号） または キーワード" aria-label="号数またはキーワード" autocomplete="off" enterkeyhint="search">
     <button type="submit">検索</button>
   </form>
   <noscript><p class="search-status">キーワード検索には JavaScript が必要です。号数からは下の一覧で引けます。</p></noscript>
-  <p class="search-status" id="search-status" aria-live="polite"></p>
+  <p class="search-status" id="search-status"></p>
+  <p class="sr-only" id="search-announce" aria-live="polite" aria-atomic="true"></p>
+  <div class="search-vol-banner" id="search-vol-banner" hidden></div>
   <ol class="search-results" id="search-results"></ol>
   <p class="search-more-wrap"><button type="button" class="search-more" id="search-more" hidden>さらに表示</button></p>
 
@@ -35,7 +38,7 @@ JS が無い時: 検索はできないので、そのお断りと、下の号数
     <h2 class="search-volumes-title" id="search-volumes-title">号数から探す</h2>
     <ul class="search-volume-list">
       {%- for v in site.data.home.volumes -%}{%- if v.num %}
-      <li><a href="{{ base }}{{ v.url }}" title="{{ v.date_label }}">{% include volume_num.html num=v.num %}</a></li>
+      <li><a href="{{ base }}{{ site.baseurl }}{{ v.url }}" title="{{ v.date_label }}">{% include volume_num.html num=v.num %}</a></li>
       {%- endif -%}{%- endfor %}
     </ul>
     <p class="search-volumes-more"><a class="section-more" href="{{ base }}{{ site.baseurl }}/backnumbers.html">バックナンバー一覧へ{% include icon_chevron.html %}</a></p>
