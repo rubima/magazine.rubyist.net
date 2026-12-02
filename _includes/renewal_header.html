@@ -6,6 +6,8 @@
     <span class="brand-logo">るびま</span>
     <span class="brand-sub">Rubyist Magazine</span>
   </a>
+  {%- comment -%} サイト内検索の口（Issue #129 / #163）。広い画面はロゴの右に置く（taea 赤字 PR #184）。狭幅はメニューのパネルの中の口を使う {%- endcomment %}
+  {% include site_search.html place="bar" %}
   {%- comment -%} Material Symbols Outlined: menu / close（公式 SVG をインライン） {%- endcomment %}
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
     <svg class="nav-toggle-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg>
@@ -51,10 +53,8 @@
         <a class="nav-panel-all" href="{{base}}{{ site.baseurl }}/series/">シリーズ一覧へ{% include icon_chevron.html %}</a>
       </div>
     </div>
-    <a href="{{base}}{{ site.baseurl }}/#about">るびまとは</a>
-    <a class="nav-rss" href="{{base}}{{ site.baseurl }}/feed.xml" title="RSS">
-      {%- comment -%} Material Symbols Outlined: rss_feed（公式 SVG をインライン・Issue #8） {%- endcomment -%}
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M143.5-143.5Q120-167 120-200t23.5-56.5Q167-280 200-280t56.5 23.5Q280-233 280-200t-23.5 56.5Q233-120 200-120t-56.5-23.5ZM680-120q0-117-44-218.5T516-516q-76-76-177.5-120T120-680v-120q142 0 265 53t216 146q93 93 146 216t53 265H680Zm-240 0q0-67-25-124.5T346-346q-44-44-101.5-69T120-440v-120q92 0 171.5 34.5T431-431q60 60 94.5 139.5T560-120H440Z"/></svg>RSS</a>
+    {%- comment -%} 狭幅: メニューのパネルの一番上（CSS の order）。広い画面ではロゴの右の口を使い、こちらは隠す {%- endcomment %}
+    {% include site_search.html place="panel" %}
     {%- comment -%} 配色スイッチ（Issue #7・案ハ）: ☀ ライト / ◐ 自動（OS に合わせる）/ ☾ ダーク。
         アイコンは Material Symbols Outlined の light_mode / contrast / dark_mode（公式 SVG をインライン）。
         状態の正は <html data-theme>（renewal_head.html が描画前に当てる）、操作は js/renewal.js {%- endcomment -%}

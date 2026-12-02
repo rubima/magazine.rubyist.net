@@ -67,7 +67,8 @@ _includes/
                    → 編集後記（常設記事と同じ一行・書いた人つき。本文は載せない）。articles_in_volume が無い WIP 号は同号ディレクトリの記事を新しい順に自動収集し、
                    「この号はただいま編集中です」のお知らせは、題字の段の紹介文の下（volume/hero.html）と本文の最後（post.html）に置く
   volume/        … 号のページの部品: hero（頭。ヘッダ直下に号の写真 最大 5 枚を一列で右から左へ流す飾りの帯 → 題字の段
-                   〔誌名・発行年月・号数 | 縦罫 | 誌の紹介〕。本文の誌の紹介の一文は post.html が外す）/ toc_card（目次の記事一枚。
+                   〔誌名・発行年月・号数 | 縦罫 | 誌の紹介〕。題字の段の窓の左右の端に前の号・次の号の矢印と号数〔Issue #181。行き先は home_data.rb の link_neighbors が号数の順で配る。
+                   Ship 済みの号だけ・特集号には出ない。マウスの時は段の左半分・右半分に載るまで隠す（js/renewal.js。隠すのは renewal_head.html が描画前に付ける <html class="js"> の時だけ。矢印を押して移った直後はその側を動かさずに出しておく）。1320px 以下（題字の 1080px の列の外に置き場が無い幅。号の横移動だけの折り目）は段の一番下の左右の端に丸い矢印だけをいつも出す〕。本文の誌の紹介の一文は post.html が外す）/ toc_card（目次の記事一枚。
                    トップと同じ .card。写真の無い記事はどの段でも色面を置かず題と説明文だけ（.vol-card-text）。題と説明文の字は写真の有る無しで変えず段ごとに一つ。難易度は日付の隣に小さな字）
   icon_wip.html  … 「編集中」の印（Material Icons の construction＝工事の道具をインライン SVG・単色。鉛筆は Edit ボタンに見えるのでやめた）。編集中のお知らせ（volume/wip_note.html。題字の段の紹介文の下と本文の最後の二か所・赤枠赤字）で使う
   tile_authors.html … 号の目次のカードの著者欄（author_chip.html の wide を着る。トップのカードと同じ: 1 名 A / 2 名 A・B / 3 名以上は顔 2 つ重ね「A ほか」）
@@ -118,6 +119,10 @@ _plugins/
                        （HEAD の first-parent でファイルが足された日）、0066 号までは created_on、取れなければファイル名の日付。
                        トップの並び・記事の「掲載」・地域 Ruby 会議の採番が全部これを見る。staging では _site/build-info.txt に出所を書く
   encoding_utf8.rb   … CI（LANG=C）対策。消すと CF ビルドが落ちる
+  search_index.rb    … サイト内検索の索引（Issue #129 / #163）。目録 search.json（Liquid）と本文の束 search/body-N.json（70 本ずつ）。
+                       検索ページは search.html + js/search.js。号数（42・0042）はその号へ移り、それ以外は題・書いた人・本文の AND 検索。
+                       ヘッダの検索の口（_includes/site_search.html）は search.html?q= へ GET で送るだけ（JS 無しでも号数の一覧が残る）。
+                       口は二つ置いて幅で出し分ける: 広い画面はロゴの右、狭幅はメニューのパネルの一番上
   staging_noindex.rb … CF のビルド（環境変数 WORKERS_CI）の時だけ全ページ noindex + _headers の X-Robots-Tag +
                        robots.txt を出す。本家・ローカルでは何もしない（手元で試すなら RUBIMA_STAGING=1）
 css/renewal.css  … リニューアルの全スタイル。素の CSS 一本・ビルド無し（旧 theme.css 等は未使用のまま残置）
@@ -151,8 +156,8 @@ articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（
 1. **既存記事の本文は無改造**。20年分の資産にレイアウトの服だけ着せ替える。
    ただし **frontmatter のメタデータ（`post_author` 等）は機械で足してよい**（Issue #51 で B 案を採択・2026-10-09）。
    号ごとの PR に割って編集部がレビューできる形にすること。本文（`---` より下）には触らない
-2. **記事本文は 740px（本文 18px・スマホ 16px）、タイル面は 1080px** の二段構え（hibi = taea.kani.show 譲りの骨格。
-   記事本文は issue #23 で 640 → 740px / 16 → 18px に。トークンは `--container-article`）
+2. **記事本文は 740px（本文 17px・スマホ 16px）、タイル面は 1080px** の二段構え（hibi = taea.kani.show 譲りの骨格。
+   記事本文は issue #23 で 640 → 740px / 16 → 18px、Issue #187 で 17px に。トークンは `--container-article`）
 3. **編集部の運用を重くしない**。新機能は「yml に足すだけ」「マージするだけ」に寄せる
 4. デザイントークンは `css/renewal.css` の `:root` 変数。ダークは **OS 追従 + 配色スイッチで上書き**（Issue #7）:
    `<html data-theme="light|dark">` があればそれ、無ければ `prefers-color-scheme`（= 自動）。

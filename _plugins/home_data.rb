@@ -40,6 +40,7 @@
 #
 # 号 index（post.data）に足すもの（号のページ・Issue #4）:
 #   volume     … その号の概要（下の volumes の 1 件と同じ形。WIP 号にも配る）。号のページの頭（_includes/volume/hero.html）が使う
+#                prev / next … 前の号・次の号（{ "num", "url" }。号の横移動・Issue #181）。番号の付いた号だけ。端の号・行き先の無い側は nil
 #                lead … 目次原稿の誌の紹介の一文と最初の見出しの間にある、その号だけの添え書き（HTML。0016 号の「いつの間にか二周年。」等）。
 #                       題字の段の紹介の下に出し、本文からは外す（post.html）。番号の付いた号だけ
 #   volume_toc … 号のページの目次（_includes/index_toc.md が使う）。目次原稿の順のまま、役どころで分けたもの:
@@ -101,6 +102,7 @@ module Rubima
         idx.data["volume"] = vol
         idx.data["volume_toc"] = toc_of(idx, by_dir)
       end
+      link_neighbors(volumes)
 
       published = volumes.reject { |v| v["wip"] }
       articles = posts.reject { |p| (tags_of(p) & BOILERPLATE_TAGS).any? }
@@ -289,6 +291,22 @@ module Rubima
         return rel if File.exist?(File.join(@site.source, rel))
       end
       nil
+    end
+
+    # 号の横移動（Issue #181）: 番号の付いた号に前の号・次の号（{ "num", "url" }）を配る。号のページの頭（volume/hero.html）が使う。
+    # 並びは号数の順（号 index の日付ではない）。行き先は Ship 済みの号だけ——最新号から編集中の号へは飛ばさない
+    # （WIP 号は Ship されてから出す・taea 判）。編集中の号のページからは一つ前の号へ戻れる。
+    # 特集号（番号の無い号）は号数の並びの外なので配らない
+    def link_neighbors(volumes)
+      numbered = volumes.select { |v| v["num"] }.sort_by { |v| v["num"].to_i }
+      shipped = numbered.reject { |v| v["wip"] }
+      numbered.each do |v|
+        n = v["num"].to_i
+        prev = shipped.reverse.find { |o| o["num"].to_i < n }
+        nxt = shipped.find { |o| o["num"].to_i > n }
+        v["prev"] = prev && { "num" => prev["num"], "url" => prev["url"] }
+        v["next"] = nxt && { "num" => nxt["num"], "url" => nxt["url"] }
+      end
     end
 
     def build_volume(idx, by_dir)

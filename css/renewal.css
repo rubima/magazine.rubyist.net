@@ -37,12 +37,14 @@
   --color-accent-soft: #f8e9ec;
   --color-link: #ae1a2f;
   --color-border: #e4e1d6;        /* 罫線 */
+  --color-field: #efede6;         /* ヘッダの検索の口の地: 紙より一段うすいグレー */
+  --color-field-focus: #ffffff;   /* 打っている間の地: 白く起こす */
   --color-tint: #eadad1;          /* 桜鼠: 画像なしタイル・頭文字アイコンの地 */
   --color-footer: #ae1a2f;        /* フッタの赤い面（ダークでも赤のまま一段沈める） */
   --radius-card: 14px;
   --container-narrow: 640px;
   --container-wide: 1080px;
-  --container-article: 740px;   /* 記事本文の幅（padding 込み。本文 18px で一行約 38 字・issue #23 で 640 → 740） */
+  --container-article: 740px;   /* 記事本文の幅（padding 込み。本文 17px で一行約 40 字・issue #23 で 640 → 740・#187 で 18 → 17px） */
   /* フォント設計（Issue #6）: 英数優先 → 日本語 webfont → 各デバイスの日本語フォント
      - 英数は ruby-lang.org に合わせて Plus Jakarta Sans（ゴシック）
      - 日本語ゴシックは Noto Sans JP（Zen Kaku Gothic New を試着→ヒラギノ比で読み味が
@@ -112,6 +114,8 @@
   --color-accent-soft: #3a2429;
   --color-link: #ef8396;
   --color-border: #35322b;
+  --color-field: #26241f;
+  --color-field-focus: #2f2d27;
   --color-tint: #4a3b37;
   --color-footer: #7c1424;
   --spine-a: #3a372f;
@@ -150,6 +154,8 @@
     --color-accent-soft: #3a2429;
     --color-link: #ef8396;
     --color-border: #35322b;
+  --color-field: #26241f;
+  --color-field-focus: #2f2d27;
     --color-tint: #4a3b37;
     --color-footer: #7c1424;
     --spine-a: #3a372f;
@@ -226,11 +232,9 @@
     color: var(--color-text-sub);
     text-transform: uppercase;
   }
-  /* ヘッダを一列に組むには約 952px 要る（ロゴ 238 + ナビ 594 + 余白 120）。メニューボタンに畳む 900px までの間は
-     飾りの英字（副題）を先に引っ込めて一列を保つ（Issue #20）。フッタのロゴは別なので .site-header に限る */
-  @media (min-width: 901px) and (max-width: 1000px) {
-    .site-header .brand-sub { display: none; }
-  }
+  /* ヘッダの一列の幅（2026-12 「るびまとは」をフッタへ移した後）: ロゴと副題 267 + ナビ 342 + 隙間 48。
+     RSS もフッタへ寄せた。検索の口を開いたままなら + 口 280（打っている間）+ 左右の余白 96 で約 1035px。それより狭い間は口を虫眼鏡に畳み、
+     余白を 20px に詰める（約 740px）ので、メニューボタンに畳む 900px まで副題も出したまま一列に収まる（PR #184） */
   .site-nav { display: flex; flex-wrap: wrap; gap: 6px 30px; font-size: 13.5px; }
   .site-nav a {
     padding-bottom: 3px;
@@ -521,12 +525,13 @@
     .article-shell { max-width: 1068px; margin: 0 auto; padding-right: 328px; }
   }
 
-  /* 本文: 画面の中央、一段組。2026-10-08 に 16px → 18px、行間は字が大きいぶん締めた（2.1 → 1.95） */
+  /* 本文: 画面の中央、一段組。2026-10-08 に 16px → 18px、行間は字が大きいぶん締めた（2.1 → 1.95）。
+     2026-12-01 に 18px → 17px（Issue #187。少し大きく感じたので一段落とす。行間はそのまま） */
   .article-body {
     max-width: var(--container-article);
     margin: 0 auto;
     padding: 0 24px;
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1.95;
     overflow-wrap: break-word;   /* 生の URL や長い文中の code が、狭い画面で箱を突き破らないように（はみ出す語だけ折る。表の列の幅は変えない） */
   }
@@ -566,6 +571,8 @@
     border-radius: 8px;
   }
   .article-body p { margin: 0 0 30px; }
+  .article-body :is(p, li, dd) { letter-spacing: 0.02em; }   /* 地の文・箇条書き・定義の字間をさり気なく開ける（Issue #187・2026-12-01） */
+  .article-body :is(p, li, dd) code { letter-spacing: normal; }   /* 文中のコードは等幅のまま。字間を継がせない */
   .article-body table { margin-bottom: 30px; }   /* 段落と同じ空き */
   /* 本文の画像は左寄せ（Issue #126）。画像は拡大しないので、列より狭い小さな画像だけが左に寄り、列いっぱいの画像は変わらない */
   .article-body img { margin: 44px 0; border-radius: var(--radius-card); }
@@ -936,7 +943,7 @@
       transform: translate(-50%, calc(100% + 24px));
     }
   }
-  /* スマホ幅では 18px だと一行 20 字を切るので 16px に落とす */
+  /* スマホ幅は 16px に落とす（PC の 17px のままだと一行の字数が足りない） */
   @media (max-width: 480px) {
     .article-body { font-size: 16px; }
     .article-body h2 { margin-top: 80px; padding-top: 36px; font-size: 25px; }
@@ -1439,7 +1446,7 @@
       max-height: calc(100dvh - 84px);   /* ヘッダの高さぶん引いて、長くなったらパネルの中だけ転がす */
       overflow-y: auto;
       overscroll-behavior: contain;
-      padding: 4px 24px 28px;
+      padding: 4px 20px 28px;
       background: var(--color-bg);
       border-bottom: 1px solid var(--color-border);
       box-shadow: 0 18px 32px -18px rgba(31, 30, 27, 0.22);
@@ -1551,16 +1558,164 @@
   .site-header {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;   /* ロゴ・検索の口・ナビを全部ヘッダの縦の真ん中へ（taea 赤字 PR #184。前は字の並び線で揃えていた） */
     justify-content: space-between;
     gap: 10px 24px;
-    padding: 28px 48px;
+    padding: 32px 48px;   /* 真ん中揃えにして詰まった分を足し、高さは前と同じ約 106px に保つ */
   }
-  .nav-rss { display: inline-flex; align-items: center; gap: 4px; }
-  .nav-rss svg { width: 15px; height: 15px; fill: currentColor; }
+  /* ヘッダの副題は号のページの誌名（.vol-mast-name）と同じ太さ・墨にして、ロゴと上下の真ん中で揃える（taea 赤字 PR #184） */
+  .site-header .brand { align-items: center; }
+  .site-header .brand-logo { font-size: 34px; line-height: 1.2; }
+  .site-header .brand-sub { position: relative; top: 1px; font-weight: 700; color: var(--color-text); line-height: 1; }   /* 欧文の字面は上に寄るので 1px 下げてロゴの字面の芯に合わせる */
+  @media (min-width: 901px) {
+    .site-nav { align-items: center; }
+    /* ナビの字は下線ぶんの余白（padding-bottom 3px）で箱の上に寄る。上にも同じだけ足して字の芯を箱の真ん中へ */
+    .site-nav > a, .nav-drop > a { padding-top: 3px; }
+    /* ロゴは明朝の字面が箱の下寄り。1.5px 持ち上げて字の芯をヘッダの真ん中へ（検索の口・ナビと揃う） */
+    .site-header .brand { position: relative; top: -1.5px; }
+    .site-header .brand-logo { position: relative; top: -1px; }   /* ひらがなの字面だけさらに 1px 上げる（taea 判。副題はそのまま） */
+  }
   @media (max-width: 900px) {
-    .site-header { align-items: center; padding: 16px 24px; }
+    .site-header { align-items: center; padding: 16px 20px; }
   }
+  /* 検索の口（_includes/site_search.html・Issue #129 / #163）: 罫線一本の小さな枠に虫眼鏡。
+     広い画面はロゴの右（.site-search-bar。右の余白を auto にしてナビを右端へ押す・taea 赤字 PR #184）、
+     狭幅はメニューのパネルの一番上（.site-search-panel）に指で押せる幅いっぱいの枠で置く。二つは画面の幅で出し分ける */
+  .site-search { position: relative; display: inline-flex; align-items: center; align-self: center; }
+  .site-search-bar { margin-right: auto; }
+  .site-search-panel { display: none; }
+  .site-search-icon {
+    position: absolute;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+    fill: var(--color-text-sub);
+    pointer-events: none;
+  }
+  .site-search input {
+    width: 220px;
+    padding: 9px 16px 9px 38px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-field);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    transition: border-color 0.2s ease, background-color 0.2s ease, width 0.2s ease;
+  }
+  .site-search input::placeholder { color: var(--color-text-sub); }
+  .site-search input:focus { outline: none; border-color: var(--color-accent); background: var(--color-field-focus); width: 280px; }
+  @media (min-width: 901px) and (max-width: 1039px) {
+    /* ナビの一列を保つため、ここでは虫眼鏡ぶんまで細くして、押したら開く。
+       開いた枠は行の流れから浮かせてナビの上に重ねる（白い地で覆う。押し出すとヘッダが二段に折れる） */
+    .site-search-bar { width: 40px; height: 39px; }
+    .site-header { padding-left: 20px; padding-right: 20px; }   /* 畳む幅では左右の余白も詰める（taea 判） */
+    .site-search-bar .site-search-icon { z-index: 2; left: 12px; transition: left 0.2s ease; }   /* 畳んだ丸（40px）の真ん中に。字面の重心で 1px 右（taea 判） */
+    .site-search-bar:focus-within .site-search-icon { left: 14px; }
+    .site-search input { width: 40px; padding-right: 0; cursor: pointer; }
+    .site-search input::placeholder { color: transparent; }
+    .site-search-bar input:focus { position: absolute; top: 0; left: 0; z-index: 1; width: 280px; padding-right: 16px; cursor: text; }
+    .site-search input:focus::placeholder { color: var(--color-text-sub); }
+  }
+  @media (max-width: 900px) {
+    .site-search-bar { display: none; }
+    .site-search-panel { order: -1; display: flex; align-self: stretch; margin: 14px 0 6px; }
+    .site-search input, .site-search input:focus { width: 100%; padding-top: 10px; padding-bottom: 10px; font-size: 15px; }
+  }
+
+  /* 打った字を消す「×」（type="search" に Chrome / Safari が出す）: ブラウザ既定の青い × を Material Symbols Outlined の close に替え、
+     灰色で置いて触れたら赤（taea 判 PR #184）。ヘッダの口と検索ページの枠で共用。Firefox は × を出さない */
+  .site-search input::-webkit-search-cancel-button,
+  .search-form input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin: 0 -6px 0 6px;   /* 枠の丸みの内側まで右へ寄せる（taea 判） */
+    background-color: var(--color-text-sub);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  .search-form input::-webkit-search-cancel-button { margin-right: 0; }   /* 検索ページの枠は字の余白が大きいので寄せない（ヘッダの口だけ右へ） */
+  .site-search input::-webkit-search-cancel-button:hover,
+  .search-form input::-webkit-search-cancel-button:hover { background-color: var(--color-accent); }
+
+  /* ---------- search.html（サイト内検索・Issue #129 / #163） ---------- */
+  .search-form { display: flex; gap: 10px; max-width: 640px; }
+  .search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 16px;
+  }
+  .search-form input:focus { outline: none; border-color: var(--color-accent); }
+  .search-form button, .search-more {
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-ruby);
+    color: var(--color-on-ruby);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .search-form button:hover, .search-more:hover { background: var(--color-ruby-deep); }
+  .search-page kbd { font-family: var(--font-mono, monospace); font-size: 0.92em; padding: 0 4px; border: 1px solid var(--color-border); border-radius: 4px; }
+  .search-status { margin-top: 20px; font-size: 13.5px; color: var(--color-text-sub); }
+  .search-status:empty { display: none; }
+  .search-status a { color: var(--color-accent); text-decoration: underline; }
+  .search-results { list-style: none; margin: 24px 0 0; padding: 0; max-width: 820px; }
+  .search-hit { border-top: 1px solid var(--color-border); }
+  .search-hit:last-child { border-bottom: 1px solid var(--color-border); }
+  .search-hit a { display: block; padding: 18px 0; }
+  .search-hit a:hover .search-hit-title { color: var(--color-accent); }
+  /* 題はゴシック（taea 赤字 PR #184）。触れた時は題が赤に、号数の行と抜き書きは墨に起きる */
+  .search-hit-title { display: block; font-family: var(--font-sans); font-weight: 700; font-size: 18px; line-height: 1.6; }
+  .search-hit-meta { display: block; margin-top: 4px; font-size: 12.5px; letter-spacing: 0.04em; color: var(--color-text-sub); transition: color 0.2s ease; }
+  .search-hit-snippet { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.85; color: var(--color-text-sub); overflow-wrap: anywhere; transition: color 0.2s ease; }
+  .search-hit a:hover .search-hit-meta, .search-hit a:hover .search-hit-snippet { color: var(--color-text); }
+  .search-hit mark { background: var(--color-accent-soft); color: inherit; padding: 0 1px; border-radius: 2px; }
+  .search-more-wrap { margin-top: 24px; }
+  .search-volumes { margin-top: 56px; }
+  .search-volumes[hidden] { display: none; }
+  .search-volumes-title { font-family: var(--font-sans); font-weight: 700; font-size: 18px; margin-bottom: 20px; }
+  .search-volume-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 8px;
+  }
+  .search-volume-list a {
+    display: block;
+    padding: 8px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-size: 22px;
+    line-height: 1.2;
+    text-align: center;
+  }
+  /* 号数の字は号のページの頭（.vol-title）と同じ明朝（taea 赤字 PR #184） */
+  .search-volume-list .vol-num {
+    gap: 3px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+  }
+  .search-volume-list .vol-num-go { font-size: 12px; }
+  .search-volume-list a:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .search-volumes-more { margin-top: 24px; }
 
   /* ---------- _includes/renewal_footer.html ---------- */
   .footer-main {
@@ -1757,6 +1912,9 @@
   /* 1 枚の号: 流さずに横いっぱい */
   .vol-reel-still img { display: block; width: 100%; height: var(--reel-h); object-fit: cover; }
   /* 題字の段: 左に誌名・発行年月・号数、縦の罫を挟んで右に誌の紹介 */
+  /* 前の号・次の号の矢印（Issue #181）は .vol-hero-band（窓幅いっぱい）の左右の端に浮かべる。題字と紹介は 1080px の列のまま動かさない。
+     列の外に矢印の置き場が無い幅（1320px 以下）は、段の一番下の左右に置く（下の @media (max-width: 1320px)） */
+  .vol-hero-band { position: relative; }
   .vol-hero-head {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -1833,10 +1991,86 @@
   /* 「0」の字は左に余白を抱えていて、誌名・発行年月より 7px（136px の約 5%）右に見える。字の大きさに比例して寄せる（狭い画面の 104・84px にも効く） */
   .vol-title .vol-num-digits { margin-left: -0.052em; }
   .vol-title .vol-num-go { font-size: 28px; }
+  /* 特集号（号数の無い号）の題は大きな数字のような上の空きを抱えていないので、負の余白で寄せると発行年月が窮屈に見える。
+     発行年月の上下を空ける（Issue #189。.vol-title の狭い画面の margin-top より強く、どの幅でもこの値） */
+  .vol-hero-stack .vol-mast { gap: 12px; }
+  .vol-title.vol-title-special { margin-top: 0; }
+  /* 号の横移動（Issue #181）: 窓の左右の端、題字の段の上下の真ん中に、丸い矢印（写真の帯の再生ボタンと同じ丸）と号数（頭の 0 は薄墨・小さな「号」）。
+     触れると丸と号数を朱に。マウスの広い画面では段の左半分・右半分に載るまで隠す（js/renewal.js が載った側を段の data-pager に書く）。
+     隠すのは <html class="js"> の時だけ（renewal_head.html が描画前に付ける）。JS 無し・タッチでは出したまま */
+  .vol-pager {
+    position: absolute;
+    top: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text);
+    text-decoration: none;
+    translate: 0 -50%;
+    transition: opacity 0.3s ease;
+  }
+  .vol-pager-prev { left: 16px; }
+  .vol-pager-next { right: 16px; }
+  /* 出し入れは透明度だけ。位置は動かさない（動くと押そうとした矢印が逃げて押しづらい・2026-12-02 taea） */
+  /* 矢印を段の左右に浮かべる幅（1321px 以上）だけで効かせる。段の下に置く幅は矢印をいつも出す */
+  @media (hover: hover) and (pointer: fine) and (min-width: 1321px) {
+    .js .vol-pager { opacity: 0; pointer-events: none; }
+    .js .vol-hero-band[data-pager="prev"] .vol-pager-prev,
+    .js .vol-hero-band[data-pager="next"] .vol-pager-next,
+    .js .vol-pager:focus-visible { opacity: 1; pointer-events: auto; }
+  }
+  /* 矢印を押して移ってきた直後（js/renewal.js が一瞬だけ付ける）は、動かさずに最初から出す */
+  .vol-hero-band.is-instant .vol-pager { transition: none; }
+  .vol-pager-arrow {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-bg);
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .vol-pager-arrow svg { display: block; width: 24px; height: 24px; fill: currentColor; }
+  .vol-pager-num {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+    transition: color 0.2s ease;
+  }
+  /* 数字（0062）を矢印の真下に置く。右に「号」がぶら下がるぶん、左にも同じ幅（号 12px + 間 3px）を空けて釣り合わせる */
+  .vol-pager-num .vol-num { gap: 3px; padding-left: 14px; }
+  .vol-pager-num .vol-num-digits { font-size: 20px; }
+  .vol-pager-num .vol-num-go { font-size: 11px; }
+  .vol-pager:is(:hover, :focus-visible) :is(.vol-pager-arrow, .vol-pager-num) { border-color: var(--color-accent); color: var(--color-accent); }
+  .vol-pager:focus-visible { outline: none; }
+  .vol-pager:focus-visible .vol-pager-arrow { outline: 2px solid var(--color-text); outline-offset: 3px; }
+  /* 1320px 以下: 題字の列（1080px）の外に矢印と号数の置き場が無く、左右に浮かべると題字や紹介に重なる。
+     この専用の折り目は号の横移動だけのもの（列の外の空きが矢印の幅に足りるかで決まる。2026-12-02 taea 判）。
+     前の号・次の号は題字の段の一番下に一行で左右に分ける。触れて出す仕掛けは無し（いつも出す） */
+  @media (max-width: 1320px) {
+    /* 矢印はどの幅でも窓の端から 16px（窓の幅に付いていく）。
+       頭は題字の列の幅で真ん中に敷き、狭い画面の題字は左右 8px 足して今まで通り 24px に */
+    .vol-hero-band.is-paged {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      padding: 0 16px 8px;
+    }
+    .vol-hero-band.is-paged .vol-hero-head { grid-column: 1 / -1; width: 100%; max-width: calc(var(--container-wide) + 16px); padding-right: 8px; padding-bottom: 16px; padding-left: 8px; }
+    /* 段の下では丸い矢印だけ（号数は読み上げの aria-label にある）。一回り小さく */
+    .vol-pager { position: static; translate: none; }
+    .vol-pager-num { display: none; }
+    .vol-pager-prev { grid-column: 1; justify-self: start; }
+    .vol-pager-next { grid-column: 2; justify-self: end; }
+    .vol-pager-arrow { width: 36px; height: 36px; }
+    .vol-pager-arrow svg { width: 20px; height: 20px; }
+  }
   @media (max-width: 900px) {
     .vol-reel { --reel-h: clamp(180px, 36vw, 300px); }
     /* 題字と紹介を縦に積む: 縦の罫は外す（横の罫も引かない） */
-    .vol-hero-head { grid-template-columns: minmax(0, 1fr); padding-top: 36px; padding-bottom: 40px; }
+    .vol-hero-head { grid-template-columns: minmax(0, 1fr); padding: 36px 24px 40px; }
     .vol-hero-id { padding-right: 0; }
     .vol-hero-side { max-width: none; margin-top: 20px; padding: 0; border-left: 0; }
     .vol-hero-copy { font-size: 15px; }
@@ -1849,6 +2083,8 @@
   @media (max-width: 480px) {
     .vol-reel { --reel-h: 170px; }
     .vol-hero-head { padding-top: 28px; padding-bottom: 32px; }
+    .vol-hero-band.is-paged .vol-hero-head { padding-top: 28px; padding-bottom: 14px; }
+    .vol-hero-band.is-paged { padding-bottom: 8px; }
     .vol-mast-name { font-size: 14px; }
     .vol-title { font-size: 29px; }
     .vol-title .vol-num-digits { font-size: 84px; }

@@ -1,0 +1,23 @@
+---
+layout: null
+permalink: /search.json
+---
+{%- comment -%}
+サイト内検索の目録（Issue #129 / #163）。search.html の JS が検索する時にだけ取りに来る（ほかのページは読まない）。
+  v … 号（Ship 済みの番号つきの号）: n = 号数 "0042" / u = 号の目次の URL / d = 発行年月
+  p … 記事（_plugins/search_index.rb が並べた site.data.search.posts）: t = 題 / u = URL / v = 号数 / d = 公開日 / a = 書いた人
+  c … 本文の束（search/body-N.json）の URL。束 k の i 番目 = p の k × k_size + i 番目の記事の本文
+URL は先頭の / 付き。search.html はサイトの根にあるので「.」を前に足して相対にする（base.html と同じ流儀）
+{%- endcomment -%}
+{"v":[
+{%- assign first = true -%}
+{%- for v in site.data.home.volumes -%}{%- if v.num -%}
+{%- unless first -%},{%- endunless -%}{%- assign first = false %}
+{"n":{{ v.num | jsonify }},"u":{{ v.url | jsonify }},"d":{{ v.date_label | jsonify }}}
+{%- endif -%}{%- endfor %}
+],"c":{{ site.data.search.chunks | jsonify }},"k":{{ site.data.search.chunk | jsonify }},"p":[
+{%- for p in site.data.search.posts -%}
+{%- assign names = p.author_list | map: "name" | join: "・" %}
+{"t":{{ p.title | jsonify }},"u":{{ p.url | jsonify }},"v":{{ p.volume_num | jsonify }},"d":{{ p.published_on | jsonify }},"a":{{ names | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]}
