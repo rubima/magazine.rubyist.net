@@ -464,6 +464,15 @@ document.addEventListener('DOMContentLoaded', function () {
   else if (mq.addListener) mq.addListener(onChange);   // Safari 13 以前
 })();
 
+// ---------- ヘッダの検索窓: 空欄で Esc を押したらフォーカスを外して畳む（901〜1039px の畳み欄対応） ----------
+(function () {
+  document.querySelectorAll('.site-search input[name="q"]').forEach(function (inp) {
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !inp.value) inp.blur();
+    });
+  });
+})();
+
 // ---------- 柱の一番上の題（Issue #93） ----------
 // 柱（.article-rail）は top: 40px で sticky。本文の列（#article-main）の頭が 40px の線より上へ去ったら
 // 「貼り付いた」とみなして .is-stuck を付け、題を出す。題を押すとページの先頭へ（動きを減らす設定なら一瞬で）

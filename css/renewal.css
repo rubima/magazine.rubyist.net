@@ -154,8 +154,8 @@
     --color-accent-soft: #3a2429;
     --color-link: #ef8396;
     --color-border: #35322b;
-  --color-field: #26241f;
-  --color-field-focus: #2f2d27;
+    --color-field: #26241f;
+    --color-field-focus: #2f2d27;
     --color-tint: #4a3b37;
     --color-footer: #7c1424;
     --spine-a: #3a372f;
@@ -212,6 +212,18 @@
   :where(.site-header, .home, .listing, .site-footer, .article-chrome, .vol-hero) :where(a) { color: inherit; text-decoration: none; }
   :where(.home, .listing, .site-footer) :where(img) { max-width: 100%; display: block; }
   .site-header, .home, .site-footer { letter-spacing: 0.02em; line-height: 1.95; }
+  /* スクリーンリーダー専用テキスト（視覚的には隠しつつ読み上げ対象に残す） */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 
   /* --- ヘッダ（全ページ共通）: 紙面いっぱい、下に罫線を一本（Issue #20 で足した。見出しまわりが締まる）。
      枠と RSS は templates 層（renewal_header.html の節）。ロゴ（.brand）はフッタと共用 --- */
@@ -1611,10 +1623,13 @@
     /* ナビの一列を保つため、ここでは虫眼鏡ぶんまで細くして、押したら開く。
        開いた枠は行の流れから浮かせてナビの上に重ねる（白い地で覆う。押し出すとヘッダが二段に折れる） */
     .site-search-bar { width: 40px; height: 39px; }
+    .site-search-bar:focus-within { z-index: 10; }
     .site-header { padding-left: 20px; padding-right: 20px; }   /* 畳む幅では左右の余白も詰める（taea 判） */
     .site-search-bar .site-search-icon { z-index: 2; left: 12px; transition: left 0.2s ease; }   /* 畳んだ丸（40px）の真ん中に。字面の重心で 1px 右（taea 判） */
     .site-search-bar:focus-within .site-search-icon { left: 14px; }
     .site-search input { width: 40px; padding-right: 0; cursor: pointer; }
+    .site-search-bar input:not(:focus) { color: transparent; caret-color: transparent; }
+    .site-search-bar input:not(:focus)::-webkit-search-cancel-button { display: none; }
     .site-search input::placeholder { color: transparent; }
     .site-search-bar input:focus { position: absolute; top: 0; left: 0; z-index: 1; width: 280px; padding-right: 16px; cursor: text; }
     .site-search input:focus::placeholder { color: var(--color-text-sub); }
@@ -1622,7 +1637,11 @@
   @media (max-width: 900px) {
     .site-search-bar { display: none; }
     .site-search-panel { order: -1; display: flex; align-self: stretch; margin: 14px 0 6px; }
-    .site-search input, .site-search input:focus { width: 100%; padding-top: 10px; padding-bottom: 10px; font-size: 15px; }
+    /* iOS Safari の自動ズームを防ぐため 16px を維持する */
+    .site-search input, .site-search input:focus { width: 100%; padding-top: 10px; padding-bottom: 10px; font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-search input, .site-search-bar .site-search-icon { transition: none; }
   }
 
   /* 打った字を消す「×」（type="search" に Chrome / Safari が出す）: ブラウザ既定の青い × を Material Symbols Outlined の close に替え、
@@ -1649,7 +1668,7 @@
   .search-form input {
     flex: 1;
     min-width: 0;
-    padding: 10px 16px;
+    padding: 10px 22px;
     border: 1px solid var(--color-border);
     border-radius: 999px;
     background: var(--color-bg);
@@ -1658,6 +1677,11 @@
     font-size: 16px;
   }
   .search-form input:focus { outline: none; border-color: var(--color-accent); }
+  .search-form button:focus-visible,
+  .search-more:focus-visible,
+  .search-vol-banner-link:focus-visible,
+  .search-volume-list a:focus-visible,
+  .search-hit a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
   .search-form button, .search-more {
     padding: 10px 22px;
     border: 0;
@@ -1668,11 +1692,36 @@
     font-size: 14px;
     cursor: pointer;
   }
+  .search-more[hidden] { display: none; }
   .search-form button:hover, .search-more:hover { background: var(--color-ruby-deep); }
-  .search-page kbd { font-family: var(--font-mono, monospace); font-size: 0.92em; padding: 0 4px; border: 1px solid var(--color-border); border-radius: 4px; }
   .search-status { margin-top: 20px; font-size: 13.5px; color: var(--color-text-sub); }
   .search-status:empty { display: none; }
   .search-status a { color: var(--color-accent); text-decoration: underline; }
+  .search-vol-banner { margin-top: 20px; max-width: 820px; }
+  .search-vol-banner[hidden] { display: none; }
+  .search-vol-banner-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    padding: 14px 18px;
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: 8px;
+    background: var(--color-bg-soft);
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .search-vol-banner-link:hover { border-color: var(--color-accent); }
+  .search-vol-banner-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+    color: var(--color-accent);
+  }
+  .search-vol-banner-date { font-size: 12.5px; color: var(--color-text-sub); }
   .search-results { list-style: none; margin: 24px 0 0; padding: 0; max-width: 820px; }
   .search-hit { border-top: 1px solid var(--color-border); }
   .search-hit:last-child { border-bottom: 1px solid var(--color-border); }
@@ -1683,7 +1732,7 @@
   .search-hit-meta { display: block; margin-top: 4px; font-size: 12.5px; letter-spacing: 0.04em; color: var(--color-text-sub); transition: color 0.2s ease; }
   .search-hit-snippet { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.85; color: var(--color-text-sub); overflow-wrap: anywhere; transition: color 0.2s ease; }
   .search-hit a:hover .search-hit-meta, .search-hit a:hover .search-hit-snippet { color: var(--color-text); }
-  .search-hit mark { background: var(--color-accent-soft); color: inherit; padding: 0 1px; border-radius: 2px; }
+  .search-hit mark { background: var(--color-accent-soft); color: var(--color-text); padding: 0 1px; border-radius: 2px; }
   .search-more-wrap { margin-top: 24px; }
   .search-volumes { margin-top: 56px; }
   .search-volumes[hidden] { display: none; }
