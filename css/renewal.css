@@ -1559,10 +1559,10 @@
   .site-header {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;   /* ロゴ・検索の口・ナビを全部ヘッダの縦の真ん中へ（taea 赤字 PR #184。前は字の並び線で揃えていた） */
     justify-content: space-between;
     gap: 10px 24px;
-    padding: 28px 48px;
+    padding: 32px 48px;   /* 真ん中揃えにして詰まった分を足し、高さは前と同じ約 106px に保つ */
   }
   .nav-rss { display: inline-flex; align-items: center; gap: 4px; }
   .nav-rss svg { width: 15px; height: 15px; fill: currentColor; }
@@ -1570,9 +1570,12 @@
   .site-header .brand { align-items: center; }
   .site-header .brand-logo { font-size: 34px; line-height: 1.2; }
   .site-header .brand-sub { position: relative; top: 1px; font-weight: 700; color: var(--color-text); line-height: 1; }   /* 欧文の字面は上に寄るので 1px 下げてロゴの字面の芯に合わせる */
-  /* 配色スイッチは枠の高さ（32px）で行に乗るので、ナビの字の芯より 3px 下がって見える。字の芯に合わせて持ち上げる（taea 赤字 PR #184） */
   @media (min-width: 901px) {
-    .theme-switch { position: relative; top: -3px; }
+    .site-nav { align-items: center; }
+    /* ナビの字は下線ぶんの余白（padding-bottom 3px）で箱の上に寄る。上にも同じだけ足して字の芯を箱の真ん中へ */
+    .site-nav > a, .nav-drop > a { padding-top: 3px; }
+    /* ロゴは明朝の字面が箱の下寄り。1.5px 持ち上げて字の芯をヘッダの真ん中へ（検索の口・ナビと揃う） */
+    .site-header .brand { position: relative; top: -1.5px; }
   }
   @media (max-width: 900px) {
     .site-header { align-items: center; padding: 16px 24px; }
@@ -1610,7 +1613,8 @@
     /* ナビの一列を保つため、ここでは虫眼鏡ぶんまで細くして、押したら開く。
        開いた枠は行の流れから浮かせてナビの上に重ねる（白い地で覆う。押し出すとヘッダが二段に折れる） */
     .site-search-bar { width: 40px; height: 39px; }
-    .site-search-bar .site-search-icon { z-index: 2; }
+    .site-search-bar .site-search-icon { z-index: 2; left: 11px; transition: left 0.2s ease; }   /* 畳んだ丸（40px）の真ん中に */
+    .site-search-bar:focus-within .site-search-icon { left: 14px; }
     .site-search input { width: 40px; padding-right: 0; cursor: pointer; }
     .site-search input::placeholder { color: transparent; }
     .site-search-bar input:focus { position: absolute; top: 0; left: 0; z-index: 1; width: 280px; padding-right: 16px; cursor: text; }
