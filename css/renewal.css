@@ -1844,14 +1844,15 @@
     color: var(--color-text);
     text-decoration: none;
     translate: 0 -50%;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.3s ease, translate 0.3s ease;
   }
   .vol-pager-prev { left: 24px; }
   .vol-pager-next { right: 24px; }
-  .vol-hero-band[data-pager] .vol-pager { opacity: 0; pointer-events: none; }
+  /* 隠れている時は少し下に置き、出る時に下からふわっと上がる */
+  .vol-hero-band[data-pager] .vol-pager { opacity: 0; pointer-events: none; translate: 0 calc(-50% + 10px); }
   .vol-hero-band[data-pager="prev"] .vol-pager-prev,
   .vol-hero-band[data-pager="next"] .vol-pager-next,
-  .vol-hero-band[data-pager] .vol-pager:focus-visible { opacity: 1; pointer-events: auto; }
+  .vol-hero-band[data-pager] .vol-pager:focus-visible { opacity: 1; pointer-events: auto; translate: 0 -50%; }
   .vol-pager-arrow {
     display: grid;
     place-items: center;
@@ -1870,7 +1871,8 @@
     font-feature-settings: var(--feature-serif);
     transition: color 0.2s ease;
   }
-  .vol-pager-num .vol-num { gap: 3px; }
+  /* 数字（0062）を矢印の真下に置く。右に「号」がぶら下がるぶん、左にも同じ幅（号 12px + 間 3px）を空けて釣り合わせる */
+  .vol-pager-num .vol-num { gap: 3px; padding-left: 15px; }
   .vol-pager-num .vol-num-digits { font-size: 24px; }
   .vol-pager-num .vol-num-go { font-size: 12px; }
   .vol-pager:is(:hover, :focus-visible) :is(.vol-pager-arrow, .vol-pager-num) { border-color: var(--color-accent); color: var(--color-accent); }
@@ -1881,14 +1883,17 @@
     /* 題字と紹介を縦に積む: 縦の罫は外す（横の罫も引かない） */
     .vol-hero-head { grid-template-columns: minmax(0, 1fr); padding: 36px 24px 40px; }
     /* 前の号・次の号は題字の段の一番下に一行で左右に分ける。触れて出す仕掛けは無し（いつも出す） */
-    .vol-hero-band.is-paged { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 0 24px 36px; }
-    .vol-hero-band.is-paged .vol-hero-head { grid-column: 1 / -1; padding: 36px 0 32px; }
-    .vol-pager { position: static; flex-direction: row; gap: 10px; translate: none; }
+    /* 矢印は端に寄せて段の左右 12px、題字は今まで通り 24px（段 12px + 頭 12px） */
+    .vol-hero-band.is-paged { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 0 12px 36px; }
+    .vol-hero-band.is-paged .vol-hero-head { grid-column: 1 / -1; padding: 36px 12px 32px; }
+    /* 狭い画面は丸い矢印だけ（号数は読み上げの aria-label にある）。一回り小さく */
+    .vol-pager { position: static; translate: none; }
+    .vol-pager-num { display: none; }
     .vol-pager-prev { grid-column: 1; justify-self: start; }
-    .vol-pager-next { grid-column: 2; justify-self: end; flex-direction: row-reverse; }
-    .vol-hero-band[data-pager] .vol-pager { opacity: 1; pointer-events: auto; }
-    .vol-pager-arrow { width: 40px; height: 40px; }
-    .vol-pager-arrow svg { width: 22px; height: 22px; }
+    .vol-pager-next { grid-column: 2; justify-self: end; }
+    .vol-hero-band[data-pager] .vol-pager { opacity: 1; pointer-events: auto; translate: none; }
+    .vol-pager-arrow { width: 36px; height: 36px; }
+    .vol-pager-arrow svg { width: 20px; height: 20px; }
     .vol-hero-id { padding-right: 0; }
     .vol-hero-side { max-width: none; margin-top: 20px; padding: 0; border-left: 0; }
     .vol-hero-copy { font-size: 15px; }
