@@ -1888,9 +1888,13 @@
      この専用の折り目は号の横移動だけのもの（列の外の空きが矢印の幅に足りるかで決まる。2026-12-02 taea 判）。
      前の号・次の号は題字の段の一番下に一行で左右に分ける。触れて出す仕掛けは無し（いつも出す） */
   @media (max-width: 1320px) {
-    /* 矢印は端に寄せて段の左右 12px、題字は今まで通り 24px（段 12px + 頭 12px） */
-    .vol-hero-band.is-paged { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 0 12px 18px; }
-    .vol-hero-band.is-paged .vol-hero-head { grid-column: 1 / -1; width: 100%; max-width: calc(var(--container-wide) + 24px); padding-right: 12px; padding-bottom: 16px; padding-left: 12px; }
+    /* 矢印の左右は題字・紹介の端に揃える: 段の左右に、題字の列（1080px）の外の空き（狭い画面は 24px）を取り、頭は左右の空き無しで敷く */
+    .vol-hero-band.is-paged {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      padding: 0 max(24px, calc((100% - var(--container-wide)) / 2)) 8px;
+    }
+    .vol-hero-band.is-paged .vol-hero-head { grid-column: 1 / -1; width: 100%; max-width: none; padding-right: 0; padding-bottom: 16px; padding-left: 0; }
     /* 段の下では丸い矢印だけ（号数は読み上げの aria-label にある）。一回り小さく */
     .vol-pager { position: static; translate: none; }
     .vol-pager-num { display: none; }
@@ -1916,7 +1920,7 @@
     .vol-reel { --reel-h: 170px; }
     .vol-hero-head { padding-top: 28px; padding-bottom: 32px; }
     .vol-hero-band.is-paged .vol-hero-head { padding-top: 28px; padding-bottom: 14px; }
-    .vol-hero-band.is-paged { padding-bottom: 14px; }
+    .vol-hero-band.is-paged { padding-bottom: 8px; }
     .vol-mast-name { font-size: 14px; }
     .vol-title { font-size: 29px; }
     .vol-title .vol-num-digits { font-size: 84px; }
