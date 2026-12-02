@@ -1623,6 +1623,24 @@
     .site-search input::placeholder { font-size: 13.5px; }   /* 案内文はスマホの幅に収める（打つ字は 15px のまま） */
   }
 
+  /* 打った字を消す「×」（type="search" に Chrome / Safari が出す）: ブラウザ既定の青い × を Material Symbols Outlined の close に替え、
+     灰色で置いて触れたら赤（taea 判 PR #184）。ヘッダの口と検索ページの枠で共用。Firefox は × を出さない */
+  .site-search input::-webkit-search-cancel-button,
+  .search-form input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-left: 6px;
+    background-color: var(--color-text-sub);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  .site-search input::-webkit-search-cancel-button:hover,
+  .search-form input::-webkit-search-cancel-button:hover { background-color: var(--color-accent); }
+
   /* ---------- search.html（サイト内検索・Issue #129 / #163） ---------- */
   .search-form { display: flex; gap: 10px; max-width: 640px; }
   .search-form input {
