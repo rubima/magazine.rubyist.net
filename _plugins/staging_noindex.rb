@@ -1,18 +1,12 @@
 # frozen_string_literal: true
 
-# 試作サイト（Cloudflare Workers の *.workers.dev）を検索エンジンに拾わせない（2026-11-03）。
+# 試作サイト（Cloudflare Workers）を検索エンジンに拾わせない。CF のビルド（環境変数 WORKERS_CI）の時だけ:
+#   - 全ページに <meta name="robots" content="noindex">（renewal_head.html が site.staging を見る）
+#   - _site/_headers で全レスポンスに X-Robots-Tag: noindex
+#   - _site/robots.txt で検索エンジン以外のクローラを締め出す
 #
-# レビュー依頼で staging の URL を Discord / ruby-jp に流すと、本家 magazine.rubyist.net の
-# 写しとして索引に載りかねない。そこで CF のビルドの時だけ:
-#   - 全ページの <head> に <meta name="robots" content="noindex">（renewal_head.html が site.staging を見る）
-#   - _site/_headers で全レスポンスに X-Robots-Tag: noindex（画像・RSS も含む。CF が読み、配信はしない）
-#   - _site/robots.txt で検索エンジン以外のクローラ（AI の学習用など）を締め出す
-#
-# 検索エンジン（Google / Bing）だけは robots.txt で締め出さない。締め出すと noindex を読みに来られず、
-# 外からリンクされた URL だけが「説明なし」で索引に残ることがあるため（Google の公式な注意書き）。
-#
-# 判定は Workers Builds が必ず入れる環境変数 WORKERS_CI。本家（GitHub Pages）やローカルのビルドでは
-# 何も起きないので、本家へ提案する差分に混ざっても無害。手元で試すときは RUBIMA_STAGING=1。
+# 検索エンジンは robots.txt で締め出さない（締め出すと noindex を読みに来られず、URL だけが索引に残ることがある）。
+# 手元で試すときは RUBIMA_STAGING=1。
 module RubimaStaging
   def self.enabled?
     !ENV["WORKERS_CI"].to_s.empty? || !ENV["RUBIMA_STAGING"].to_s.empty?

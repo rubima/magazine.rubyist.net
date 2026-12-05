@@ -1,8 +1,5 @@
-{%- comment -%} 記事の後ろのレコメンド（一呼吸空けて）: 最新号 / 同じ号（号の無い記事は同じシリーズ）/ るびまの最新記事。
-    真ん中の列は、号に属する記事ならどれも（Hotlinks・アクセスランキング等の連載も）その号の記事を出す。
-    当時のほかの記事へ回遊してもらうため（Issue #121）。見出しと末尾の「全ての記事」はその号の表紙へ。
-    号の目次に載っていない子ページ（toc_child。連載の 2 ページ目・添削のソース等）は出さない。
-    include.series = 記事の属するシリーズ（_data/series.yml の1件。無ければ nil） {%- endcomment -%}
+{%- comment -%} 記事の後ろのレコメンド: 最新号 / 同じ号（号の無い記事は同じシリーズ）/ 最新記事。
+    子ページ（toc_child）は出さない。include.series = 記事の属するシリーズ（任意） {%- endcomment -%}
 {%- assign latest = site.data.home.latest -%}
 {%- assign col_title = nil -%}
 {%- assign col_url = nil -%}
@@ -14,7 +11,7 @@
   {%- assign vnum = page.volume_num -%}
   {%- assign col_src = site.data.home.posts | where_exp: "p", "p.volume_num == vnum" -%}
 {%- elsif page.volume_label and page.volume_url -%}
-  {%- comment -%} 特集号（号数の無い号。preRubyKaigi2010 等）の記事は、号の題で同じ列を出す（2026-11-29 taea 判） {%- endcomment -%}
+  {%- comment -%} 特集号（号数の無い号。preRubyKaigi2010 等）の記事は、号の題で同じ列を出す {%- endcomment -%}
   {%- assign col_title = page.volume_label -%}
   {%- assign col_url = page.volume_url -%}
   {%- assign vurl = page.volume_url -%}
@@ -40,7 +37,7 @@
       <p class="reco-latest-title">最新号{% if latest.num %} {{ latest.num }}{% endif %} を読む</p>
       <p class="reco-latest-desc">{% for p in latest.posts limit: 2 %}{{ p.title }}{% unless forloop.last %}、{% endunless %}{% endfor %}{% if latest.posts.size > 2 %}、ほか全 {{ latest.posts.size }} 篇{% endif %}</p>
     </a>
-    {%- comment -%} るびまガチャ（Issue #141）: JS がランダムな号に差し替える {%- endcomment -%}
+    {%- comment -%} るびまガチャ: JS がランダムな号に差し替える {%- endcomment -%}
     <script type="application/json" id="gacha-data">
     [{%- assign gacha_first = true -%}
      {%- for v in site.data.home.volumes -%}

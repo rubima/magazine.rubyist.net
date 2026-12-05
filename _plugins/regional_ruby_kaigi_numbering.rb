@@ -23,7 +23,6 @@ module Jekyll
         # 既存番号がある場合は created_on 内での順序保存に使う。
         # プレースホルダ (NUM) は無限大扱いで末尾へ。
         num_key = current =~ DIGIT_PATTERN ? current.to_i : Float::INFINITY
-        # 公開日（_plugins/published_on.rb）。0067 号からは git のマージ日、それより前は created_on
         date_key = (post.data["published_on"] || post.data["created_on"]).to_s
         [date_key, num_key, post.path]
       end

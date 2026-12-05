@@ -1,5 +1,5 @@
 #!/bin/bash
-# るびまくんを Illustrator に組んで .ai に保存する（Issue #27）。macOS + Adobe Illustrator が要る。
+# るびまくんを Illustrator に組んで .ai に保存する。macOS + Adobe Illustrator が要る。
 #   tools/rubimakun/build.sh <保存する .ai> [検分用 PNG の出力先ディレクトリ] [形の台本。tools/rubimakun の中の名前（既定 poses.js）]
 # 形を直す時は poses.js を直して、これを流し直す（新しい書類として開き、同じ .ai へ上書き保存する）。
 # 手で仕上げた .ai を上書きしないよう、保存先は毎回よく見ること。

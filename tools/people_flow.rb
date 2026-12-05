@@ -1,4 +1,4 @@
-# 名寄せの結果を一号ぶん md に流し込む（Issue #101 の段取り 4）。
+# 名寄せの結果を一号ぶん md に流し込む。
 #
 #   bundle exec ruby tools/people_census.rb && bundle exec ruby tools/people_ids.rb   # 先に名寄せの結果を作る
 #   bundle exec ruby tools/people_flow.rb 0044            # 号を指定して流し込む（md と _data/authors.yml を書き換える）
@@ -6,7 +6,7 @@
 #
 # やること（本文の中身は変えない。frontmatter に足すのと、著者節を frontmatter へ移すだけ）:
 #   - 記事の frontmatter に authors:（書いた人。聞き手・訳・編集は role: 付き）と guests:（登場する人）を書き、post_author を外す。
-#     一人ぶんは name（その記事での名乗り）・github・profile。X は名前の突き合わせにだけ使い、書き出さない（確かめていない ID を残さない・2026-11-20 taea 判）。顔は GitHub だけ（Issue #101 で台帳と X の顔をやめた）。
+#     一人ぶんは name（その記事での名乗り）・github・profile。X は名前の突き合わせにだけ使い、書き出さない（確かめていない ID を残さない）。顔は GitHub だけ。
 #     HP・ブログの url は持たない（リンク切れ・誤りが多く、書き手が何を書くか迷う。2026-11-17 taea 判。紹介文の中のリンクはそのまま）
 #     団体名義（〇〇実行委員会 等）は name だけで authors に入れる（バックナンバー一覧などは記事から著者を引くため）
 #     すでに post_author がある記事（巻頭言・編集後記・Hotlinks の編集部名義など）は、その人を _data/authors.yml から写す
@@ -14,7 +14,7 @@
 #     画像・Liquid・HTML もそのまま移す。誰の紹介か割り振れない節だけ本文に残す（_plugins/author_note.rb が今までどおり切り出す）
 #   - 号の目次（本文の ### 見出しの並び）を frontmatter の articles_in_volume に移し、本文には {% include index_toc.md %} を置く。
 #     authors は持たない（記事の authors: から引く）
-# 野次馬・編集後記の一言・架空の人・RBC の書き手は流し込まない（Issue #101 の決め）。
+# 野次馬・編集後記の一言・架空の人・RBC の書き手は流し込まない。
 
 require "json"
 require "yaml"
@@ -201,7 +201,7 @@ abort "articles/#{VOL}/_posts が無い" if posts.empty?
 report = []
 new_people = {}
 
-# この記事での名乗り: 記事本文（署名・著者節）の呼び名を優先し、本文に無い時だけ号の目次（index_body）を使う（2026-11-24 taea 判）。
+# この記事での名乗り: 記事本文（署名・著者節）の呼び名を優先し、本文に無い時だけ号の目次（index_body）を使う。
 # 同じ階層に複数ある場合は日本語の名前を先に最長を選ぶ。
 def pick_byline_from(raws, p)
   names = raws.map { |r| clean(r) }.reject(&:empty?)
@@ -218,7 +218,7 @@ def byline_in(p, url)
 end
 
 # 著者節の見出し・先頭行にあった「名前以外の書き添え」（X アカウント・リンク・所属・別名）を抽出して返す。
-# 単純な名前だけ（frontmatter の name: と一致）や役割だけの括弧（(訳) 等）なら nil を返す（2026-11-24 taea 判）。
+# 単純な名前だけ（frontmatter の name: と一致）や役割だけの括弧（(訳) 等）なら nil を返す。
 def head_annotation(head, author_name)
   return nil if head.nil?
 
@@ -300,7 +300,7 @@ def emit_people(field, list)
   end.join
 end
 
-# 目次の名乗り（Issue #114・2026-11-19 taea 判: 目次は「この号ではこう名乗る」と決めて書いた字なので、名乗りは目次を優先する）。
+# 目次の名乗り（目次は「この号ではこう名乗る」と決めて書いた字なので、名乗りは目次を優先する）。
 # 記事の slug → 目次に書かれた名前の並び。敬称（さん・氏）・リンク・ID の添え書きは外す。リンクと顔は名寄せから足す。
 #   0065 号〜: articles_in_volume の authors（「nagachika さん, …」）
 #   0002〜0064 号: 本文の目次の見出しの下の「書いた人：〜」の行 / 0001 号: 見出しの題の後ろに並べた名前
@@ -421,7 +421,7 @@ posts.each do |path|
     end
   end
 
-  # 本文に名乗りが無い記事だけ目次の名乗りで補う（本文の署名・著者節がある記事は目次の略称で上書きしない・2026-11-24 taea 判）
+  # 本文に名乗りが無い記事だけ目次の名乗りで補う（本文の署名・著者節がある記事は目次の略称で上書きしない）
   has_body_byline = rs.any? { |r, _, src| r == "author" && src != "index_body" } || (moved && moved[2].any?)
   if !has_body_byline && (tn = toc_names[slug]) && tn.any? && !existing.include?("rubima")
     squash = ->(t) { t.to_s.gsub(/[\s　]/, "").downcase }
@@ -442,7 +442,7 @@ posts.each do |path|
     report << "  #{rel}: 目次の名乗りに揃えた → #{changed.join(', ')}" if changed.any?
   end
 
-  # post_author は authors: に置き換える（Issue #101: 台帳をやめ、記事に全部持つ）
+  # post_author は authors: に置き換える（台帳をやめ、記事に全部持つ）
   fm = fm.lines.reject { |l| l.start_with?("post_author:") }.join
   extra = emit_people("authors", authors + credits) + emit_people("guests", guests)
   report << "#{rel}: authors=#{(authors + credits).map { |e| e['name'] + (e['role'] ? "(#{e['role']})" : '') }.join(',')}" +

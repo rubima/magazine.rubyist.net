@@ -1,4 +1,4 @@
-# 人の X / GitHub / HP の候補を、本文のリンクと GitHub の登録から集めて裏を取る（Issue #101）。
+# 人の X / GitHub / HP の候補を、本文のリンクと GitHub の登録から集めて裏を取る。
 #
 #   bundle exec ruby tools/people_census.rb   # 先に tmp/people/people.json
 #   bundle exec ruby tools/people_ids.rb      # → tmp/people/ids.json（gh api の結果は tmp/people/github_cache.json に貯める）
@@ -7,7 +7,7 @@
 #   - その人の著者節・プロフィール節・名前の横に書かれたリンクとハンドル（本人が書いたもの）
 #   - taea の判定（tools/people_merges.yml の x / github）
 #   - GitHub のプロフィールに登録された X（twitter_username）
-# HP（url）は個人のサイト・ブログだけに絞る（2026-11-16 taea 判: 勤務先・団体・SNS は載せない）:
+# HP（url）は個人のサイト・ブログだけに絞る（勤務先・団体・SNS は載せない）:
 #   - X / GitHub の URL は HP から外して、それぞれの欄へ回す
 #   - 生きていない URL（404・410・名前が引けない）は落とす（結果は tmp/people/url_cache.json）
 #   - 残すのは GitHub のプロフィールの blog 欄（本人の申告）か、ブログの場所（はてな・tDiary 等）か、
@@ -71,7 +71,7 @@ plans = targets.map do |p|
     [u[%r{d\.hatena\.ne\.jp/([A-Za-z0-9_-]{3,})}i, 1], u[%r{//([A-Za-z0-9-]{3,})\.(?:hatenablog|hateblo|hatenadiary|tdiary)\.}i, 1],
      u[%r{coderwall\.com/([A-Za-z0-9_-]{3,})}i, 1]]
   }.compact.map { |i| norm(i).tr("_", "-") }
-  # 名前の揺れの中の英数の表記（ko1・sughimsi・takkanm）と台帳キーも ID の候補にする（2026-11-16 漏れていた）
+  # 名前の揺れの中の英数の表記（ko1・sughimsi・takkanm）と台帳キーも ID の候補にする（漏れていた）
   handles |= (names + [m["key"]] + p["ledger"]).compact.map(&:to_s).select { |n| n.match?(/\A@?[A-Za-z0-9][A-Za-z0-9_-]{1,38}\z/) }.map { |n| norm(n) }
   urls = links.reject { |u| u.match?(%r{(?:twitter|x|github)\.com|wikipedia|google\.|youtube|slideshare|speakerdeck|connpass|doorkeeper|atnd|rubykaigi|ruby-lang|rubyist|amazon}i) }
   # 判定の上書き（"-" は無し）

@@ -1,4 +1,4 @@
-# 名寄せ帳（Artifact）で付けた判定を tools/people_merges.yml に書き戻す（Issue #101）。
+# 名寄せ帳（Artifact）で付けた判定を tools/people_merges.yml に書き戻す。
 #
 #   1. Artifact の db（collection: verdicts）を JSON に落とす（Claude が ArtifactData の list + out_dir で落とす）
 #   2. bundle exec ruby tools/people_apply_verdicts.rb tmp/people/verdicts/verdicts
@@ -55,7 +55,7 @@ verdicts.each do |v|
   row["url"] = other.first if other.any?
   row["github"] = v["github"] unless v["github"].to_s.empty?   # 三回目: taea が知っている人の GitHub ID
   (row["id_ok"] = true; row["sure"] = "ok") unless v["github"].to_s.empty?   # taea が GitHub を書いた = 束も ID も確かめた
-  # メモそのものは書き戻さない（ID を拾うだけ。作業中の覚え書きは名寄せ帳の db に残る。2026-11-17 taea 判）
+  # メモそのものは書き戻さない（ID を拾うだけ。作業中の覚え書きは名寄せ帳の db に残る）
 end
 
 # 名前の無い同じキーの行が重なっていたら一つにまとめる

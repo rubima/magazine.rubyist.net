@@ -1,13 +1,9 @@
-# 一つの記事を何ページかに割った記事の「ページ送り」を、ビルド時に部品（nav.page-nav）に組み替える（Issue #164）。
-# md は無改造のまま。post.content は RSS 用に元のまま残し、記事レイアウト用の article_content だけを加工する。
+# 何ページかに割った記事の「ページ送り」を部品（nav.page-nav）に組み替える。
+# article_content だけを加工し、post.content は RSS 用に元のまま残す。
 #
-# 対象は二つの書き方（形が違えば何もしない・本文に残す）:
-#   番号: 「[ [1](…) | 2 | [3](…) ]」の一行（0008 号の Rubyist Hotlinks 田中哲さん 1〜3）。
-#         「|」を kramdown が表の区切りと読み、一行の表になっていた（罫の直後の尻の一行は段落のまま）。リンクの無い番号が今のページ。
-#         番号の並びから前後のページを引いて、両脇に「前のページ」「次のページ」を添える
-#   送り: 「[前のページへ](…)」「[目次へ](…)」「[次のページへ](…)」だけの段落（Ruby ビギナーのための CGI 入門）
-#
-# 頭と尻の二か所にある記事は、両方とも組み替える。
+# 対象は二つの書き方（形が違えば何もしない）:
+#   番号: 「[ [1](…) | 2 | [3](…) ]」の一行。「|」を kramdown が表の区切りと読み、一行の表になる。リンクの無い番号が今のページ
+#   送り: 「[前のページへ](…)」「[目次へ](…)」「[次のページへ](…)」だけの段落
 
 require 'cgi'
 
@@ -27,7 +23,7 @@ module Rubima
 
     module_function
 
-    # 一行の表の各升を { num, href } に。番号の並びでなければ nil
+    # 番号の並びでなければ nil
     def numbered(cells)
       return nil if cells.size < 2
       return nil unless cells.first.lstrip.start_with?("[") && cells.last.rstrip.end_with?("]")
@@ -114,7 +110,7 @@ module Rubima
   end
 end
 
-# 書いた人の節（author_note.rb）・連載一覧（backnumber.rb）と同じく、変換の後の article_content に掛ける
+# author_note.rb・backnumber.rb と同じく、変換の後の article_content に掛ける
 Jekyll::Hooks.register :posts, :post_convert, priority: :low do |post|
   Rubima::PageNav.apply(post)
 end

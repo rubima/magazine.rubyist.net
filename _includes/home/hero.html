@@ -1,12 +1,9 @@
-{%- comment -%} 1. 最新号。号内記事は巻頭言・First Step Ruby・編集後記を抜いた新しい順 6 件（RULES 2）。
-    写真は号内記事の冒頭画像を最大 5 枚のスライドショー。号 index の hero_image:（＝号の表紙）があれば 1 枚目に固定（RULES 1）。
-    JS が無い・1 枚だけ・「視差効果を減らす」の人には 1 枚目だけが静かに出る。動きは js/renewal.js の 6) {%- endcomment -%}
+{%- comment -%} 1. 最新号。写真は JS が無い・1 枚だけ・「視差効果を減らす」の時は 1 枚目だけ出る（js/renewal.js） {%- endcomment -%}
 {%- assign latest = site.data.home.latest -%}
 <div class="hero-band" id="latest">
   <section class="home-wrap">
     <div class="hero-grid">
       <div>
-        {%- comment -%} 題字は号のページの題字の段（.vol-mast）と同じ組み: 誌名 → 発行年月 → 大きな号数（Issue #115） {%- endcomment %}
         <p class="hero-eyebrow"><span class="hero-mast">Rubyist Magazine</span><span class="hero-date">{{ latest.date_label }}</span></p>
         <h1 class="hero-title"><a href="{{ base }}{{ latest.url }}"{% if latest.num %} aria-label="Rubyist Magazine {{ latest.num }} 号"{% endif %}>{% if latest.num %}{% include volume_num.html num=latest.num %}{% else %}{{ latest.title }}{% endif %}</a></h1>
         <ul class="hero-list">

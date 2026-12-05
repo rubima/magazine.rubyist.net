@@ -1,4 +1,4 @@
-# 名寄せ帳の判定（全回）と、最終の結果（tmp/people/ids.json）を突き合わせる（Issue #101）。
+# 名寄せ帳の判定（全回）と、最終の結果（tmp/people/ids.json）を突き合わせる。
 #
 #   Artifact の db の verdicts / round2 / round3 を tmp/people/audit/<collection>/ に落としてから
 #   bundle exec ruby tools/people_audit.rb

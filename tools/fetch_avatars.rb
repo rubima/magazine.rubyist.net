@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# 著者アバターのスナップショット（Issue #30）
+# 著者アバターのスナップショット
 #
 # _data/authors.yml を舐めて、著者の顔を images/authors/ に 160px 角の webp で焼く。
 #   github: がある人 … https://github.com/<login>.png を取る → images/authors/<login>.webp

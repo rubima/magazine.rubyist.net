@@ -1,4 +1,4 @@
-# 人の名寄せ帳（確認シート）を焼く（Issue #101 の段取り 3）。
+# 人の名寄せ帳（確認シート）を焼く。
 #
 #   bundle exec ruby tools/people_census.rb    # 先に tmp/people/people.json を作る
 #   bundle exec ruby tools/people_review.rb    # → tmp/people/review.html（Artifact として公開して taea が判定を付ける）

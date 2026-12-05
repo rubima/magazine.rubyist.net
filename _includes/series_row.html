@@ -1,8 +1,4 @@
-{%- comment -%}
-シリーズ一覧の一枚（Issue #37・PR #98）。include.s に _data/series.yml の1エントリ。
-板の中を上から一行ずつ: シリーズ名 → 紹介 → 最新 4 本のタイル（著者欄は省く）→ 本数・最新（左）とすべて読む（右）。
-タイルはトップの最新記事カード（home/card.html）。題の頭のシリーズ名は畳む
-{%- endcomment -%}
+{%- comment -%} シリーズ一覧の一枚。include.s に _data/series.yml の 1 エントリ {%- endcomment -%}
 {%- assign sr_posts = site.data.home.series_posts[include.s.tag] -%}
 {%- assign sr_new = sr_posts | first -%}
 {%- assign sr_shown = sr_posts | slice: 0, 4 -%}
@@ -15,7 +11,6 @@
   <h3 class="series-row-title"><a class="title-link" href="{{ sr_href }}">{{ sr_head }}<span class="nobr">{{ sr_tail }}{% include icon_chevron.html %}</span></a></h3>
   <p class="series-row-desc">{{ include.s.description }}</p>
   <div class="series-row-posts">
-  {%- comment -%} 写真の無い記事は空の色面を出さず、題と説明文だけのテキストに（記事ごとに決める・taea 判） {%- endcomment %}
   {%- for p in sr_shown %}
     {%- if p.first_image %}{% assign sr_text = false %}{% else %}{% assign sr_text = true %}{% endif %}
     {% include home/card.html post=p trim=include.s.title nothumb=sr_text summary=sr_text noauthor=true %}

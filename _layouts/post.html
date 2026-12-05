@@ -5,15 +5,13 @@
   <body>
     {% include renewal_header.html %}
     {% if page.tags contains 'index' %}
-    {%- comment -%} 号のページ（Issue #4）: 窓幅いっぱいの頭（題字と号の写真）の下に、目次原稿の本文を 1080px の紙面で流す。
-        目次そのものは本文の中の {% raw %}{% include index_toc.md %}{% endraw %} が組む（本文に目次を書いている古い号はそのまま出る）。
-        目次原稿の頭の誌の紹介（「『るびま』は、…ウェブ雑誌です。」・70 号が同じ一文）は頭の題字の段に移したので、本文からは外す（md は無改造）。
-        その後ろの号だけの添え書き（page.volume.lead。0016 号の「いつの間にか二周年。」）も題字の段の紹介の下へ移して外す {%- endcomment %}
+    {%- comment -%} 号のページ。目次は本文の中で include される index_toc.md が組む。
+        誌の紹介と号の添え書き（page.volume.lead）は頭の題字の段に出すので、本文からは外す {%- endcomment %}
     {%- capture vol_copy %}<p>『るびま』は、Ruby に関する技術記事はもちろんのこと、Rubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。</p>{% endcapture %}
     <main class="volume">
       {% include volume/hero.html v=page.volume %}
       {%- assign vol_special = false %}{% unless page.volume.num %}{% assign vol_special = true %}{% endunless %}
-      {%- comment -%} 目次の無い特集号（kaigi_on_rails・preRubyKaigi2017 等。本文が一枚の記事になっている号）は .is-single（頭の空きと、本文と案内の間の罫線） {%- endcomment %}
+      {%- comment -%} 目次の無い特集号（本文が一枚の記事になっている号）は .is-single {%- endcomment %}
       <div class="volume-main{% if vol_special and page.articles_in_volume == nil %} is-single{% endif %}">
         <div class="post-body">
           {{ content | remove: vol_copy | remove: page.volume.lead | volume_content: vol_special }}
@@ -22,22 +20,14 @@
       </div>
     </main>
     {% else %}
-    {%- comment -%} 記事ページ（proto/a/article.html の翻訳・issue #23）。
-        記事の頭の下の本文の列（.article-main）の右に柱を立て、サイドバーはその中で sticky。
-        本文と柱は一組で画面の中央、記事の頭はその上に窓幅いっぱいの帯（Issue #90）。
-        1120px 以下ではサイドバーを本文の上の三枠（著者・目次・共有）に畳む {%- endcomment -%}
+    {%- comment -%} 記事ページ {%- endcomment -%}
     {%- assign my_series = nil -%}
     {%- for s in site.data.series -%}
       {%- if page.tags contains s.tag -%}{%- assign my_series = s -%}{%- break -%}{%- endif -%}
     {%- endfor -%}
     <main class="article-page">
-    {%- comment -%} 記事の頭（シリーズ・題・メタ）: 窓幅いっぱいの帯に、トップの最新号の帯と同じ地色を敷き、中身は中央揃え（Issue #90）。
-        本文と柱の一組（.article-shell）の外に出して、帯だけ紙面の端まで届かせる。中身の幅も絞らず、長い題は窓の幅いっぱいまで使う
-        （左右の余白はサイトヘッダと同じ 48px / 狭幅 24px）。折り返す時は text-wrap: balance で行の長さを揃える {%- endcomment %}
     <header class="article-chrome article-head">
       <div>
-        {%- comment -%} 肩書き「号 | シリーズ」（Issue #93）。号はその号の目次（page.volume_url。号で URL が違う）へ、シリーズはシリーズページへ。
-            号の数字だけ太字にして差し色の中のアクセントに。区切りの縦罫は下のメタと同じ .meta-row {%- endcomment %}
         {%- if my_series or page.volume_num or page.volume_label %}
         <p class="meta-row article-kicker">
           {%- if page.volume_num and page.volume_url %}<a class="kicker-vol" href="{{ base }}{{ site.baseurl }}{{ page.volume_url }}"><span class="kicker-num">{{ page.volume_num }}</span><span class="kicker-go">号</span></a>
@@ -46,27 +36,22 @@
           {%- if my_series %}<a class="kicker-series" href="{{ base }}{{ site.baseurl }}/series/{{ my_series.tag }}/">{{ my_series.title }}</a>{% endif -%}
         </p>
         {%- endif %}
-        {%- comment -%} 巻頭言は本文の頭の見出し（題）だけを出す。「0065 号 | 巻頭言」は上の肩書きが言う（本文からは _plugins/foreword_title.rb が外してある） {%- endcomment %}
+        {%- comment -%} 巻頭言は題（headline）だけを出す。本文の頭の見出しは _plugins/foreword_title.rb が外してある {%- endcomment %}
         <h1 class="article-title"{% if page.headline_id %} id="{{ page.headline_id | escape }}"{% endif %}>{% if page.headline %}{{ page.headline | escape }}{% else %}{{ page.title }}{% endif %}</h1>
-        {%- comment -%} メタ: 著者（小さな顔つき）| 掲載日 | 難易度。顔は最大 3 人まで重ねる（Issue #93）。
-            縦罫は見た目だけの飾りなので、読み上げでも項目の切れ目が伝わるよう ul / li で組む
-            （list-style: none の ul は Safari が一覧扱いをやめるので role="list" を明示）。日付は <time> {%- endcomment %}
+        {%- comment -%} 縦罫は飾りなので、読み上げでも項目の切れ目が伝わるよう ul / li で組む
+            （list-style: none の ul は Safari が一覧扱いをやめるので role="list" を明示） {%- endcomment %}
         <ul class="meta-row article-meta" role="list">
           {%- if page.author_list.size > 0 %}<li class="meta-author"><span class="meta-faces">{% for a in page.author_list limit:3 %}{% include author_face.html a=a %}{% endfor %}</span>{% include author_names.html authors=page.author_list %}</li>{% endif %}
           <li><time datetime="{{ page.published_on }}">{{ page.published_on }}</time> 掲載</li>
           {%- if page.updated_on %}<li>{{ page.updated_on }} 更新</li>{% endif %}
-          {%- comment -%} 訳の記事（frontmatter の translation: { id, label }。0049 Bangalore と英語版を結ぶ・2026-11-23 taea 判） {%- endcomment %}
+          {%- comment -%} 訳の記事（frontmatter の translation: { id, label }） {%- endcomment %}
           {%- if page.translation.id %}{% assign tr = site.posts | where_exp: "p", "p.id == page.translation.id" | first %}{% if tr %}<li><a class="meta-translation" href="{{ base }}{{ site.baseurl }}{{ tr.url }}" hreflang="{% if page.translation.label == 'English' %}en{% else %}ja{% endif %}">{{ page.translation.label | escape }}</a></li>{% endif %}{% endif %}
-          {%- comment -%} 過去の号の目次から引いた難易度（_plugins/difficulty.rb・Issue #36）。0066 号から廃止 {%- endcomment %}
           {%- if page.difficulty %}<li>難易度：{{ page.difficulty | escape }}</li>{% endif %}
         </ul>
       </div>
     </header>
       <div class="article-shell">
-
-        {%- comment -%} 記事の頭から下: 本文の列。右の柱はこの箱の高さに立つので、柱の頭は本文の頭と揃う {%- endcomment %}
         <div class="article-main" id="article-main">
-        {%- comment -%} 狭い画面だけ: 著者（開いたまま）・目次（畳む）・共有（画面下に浮かぶ） {%- endcomment %}
         <div class="mobile-rail article-chrome">
           {%- if page.author_list.size > 0 or page.credit_list.size > 0 %}
           <div class="mr-box">{% include article/rail_author.html %}</div>
@@ -80,8 +65,7 @@
 
         <div class="article-rail-col article-chrome">
           <aside class="article-rail">
-            {%- comment -%} 柱が貼り付いたら（＝記事の頭が画面から去ったら）一番上に題を出す。押すとページの先頭へ（Issue #93・js/renewal.js） {%- endcomment %}
-            {%- comment -%} 巻頭言は <title> と同じ「0055 号 巻頭言：題」（題は _plugins/home_data.rb の headline。無い号は「NNNN 号 巻頭言」のまま。2026-11-20 taea 判） {%- endcomment %}
+            {%- comment -%} 柱が貼り付いたら一番上に題を出す（js/renewal.js） {%- endcomment %}
             <div class="rail-title"><a href="#" tabindex="-1">{{ page.title }}{% if page.headline %}：{{ page.headline | escape }}{% endif %}{% include icon_chevron.html dir="up" %}</a></div>
             {%- if page.author_list.size > 0 or page.credit_list.size > 0 %}
             {% include article/rail_author.html %}
@@ -96,7 +80,6 @@
         </article>
 
         <div class="article-chrome article-col article-end">
-          {%- comment -%} 書いた人の並びに、聞き手・訳・編集（authors: の role 付き）を札を付けて続ける。見出しは柱と揃えて「書いた人」（記事の元の「筆者紹介」等は継がない。2026-11-17 taea 判） {%- endcomment %}
           {%- assign byline = page.author_list | concat: page.credit_list -%}
           {%- if byline.size > 0 or page.guest_list.size > 0 or page.afterword or page.author_note %}
           <div class="end-box">
@@ -104,7 +87,6 @@
             {%- if byline.size > 0 or page.author_note %}
             <p class="author-note-title" id="written-by">書いた人</p>
             {%- endif %}
-            {%- comment -%} 二人からは横に二枚ずつ並べて縦罫で分ける。一人なら横いっぱい。紹介文は顔の下に、顔の左端に揃えて置く（2026-11-20 taea 判） {%- endcomment %}
             {%- if byline.size > 0 %}
             <div class="author-grid">
             {%- for a in byline %}
@@ -115,13 +97,12 @@
                 <p class="sign-name"><span>{{ a.display }}{% if a.role %}<span class="sign-role">{{ a.role }}</span>{% endif %}</span>{% include author_links.html a=a %}</p>
               </div>
               {%- if a.bio and a.note == nil and page.author_note == nil %}<p class="sign-bio">{{ a.bio }}</p>{% endif %}
-              {%- comment -%} 本文から切り出した著者紹介（_plugins/author_note.rb）。あれば台帳の bio より優先 {%- endcomment %}
+              {%- comment -%} 本文から切り出した著者紹介（_plugins/author_note.rb）。台帳の bio より優先 {%- endcomment %}
               {%- if a.note %}<div class="article-body author-note">{{ a.note }}</div>{% endif %}
             </div>
             {%- endfor %}
             </div>
             {%- endif %}
-            {%- comment -%} 登場する人（Hotlinks のインタビューの相手など。Issue #80 / #101）。紹介文は frontmatter の profiles か台帳の bio {%- endcomment %}
             {%- if page.guest_list.size > 0 %}
             <p class="author-note-title" id="guests">登場する人</p>
             <div class="author-grid">
@@ -137,15 +118,13 @@
             {%- endfor %}
             </div>
             {%- endif %}
-            {%- comment -%} 人に割り振れなかった残り（Special Thanx 等。照合できない節は丸ごと） {%- endcomment %}
+            {%- comment -%} 人に割り振れなかった残り {%- endcomment %}
             {%- if page.author_note %}
             <div class="article-body author-note-shared">{{ page.author_note }}</div>
             {%- endif %}
-            {%- comment -%} 任意の frontmatter afterword:（編集部のひとこと）。無ければ出さない {%- endcomment %}
             {%- if page.afterword %}<p class="afterword">{{ page.afterword }}</p>{% endif %}
           </div>
           {%- endif %}
-          {%- comment -%} 連載一覧（本文の末尾の節を _plugins/backnumber.rb が運んでくる・Issue #137）。記事を読み終えて、書いた人の後ろに {%- endcomment %}
           {%- if page.backnumber %}{% include article/backnumber.html series=my_series %}{% endif %}
           <p class="source-link"><a href="https://github.com/rubima/magazine.rubyist.net/blob/master/{{ page.path }}" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub でこの記事のソースを見る / 修正を提案する</a></p>
         </div>

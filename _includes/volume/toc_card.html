@@ -1,11 +1,5 @@
 {%- comment -%}
-号の目次の記事一枚（Issue #4）。トップの最新記事と同じカード（.card）を、段ごとの大きさで着る。
-include.e に page.volume_toc の一件（post / title / summary_html / authors_text / no_authors）。
-include.summary: 説明文を出す（大きい段・2 列）。
-写真の無い記事は、どの段でも色面を置かず、題と説明文で立たせる（.vol-card-text。中・小の段は 2026-11-18、大きい段も 2026-11-20 taea 判）。
-include.mix（中・小の段＝3 列・4 列）: 説明文を出す。
-説明文は写真の有る無しにかかわらず出す（写真のある記事は 3 行まで、無い記事は 8 行まで）。
-難易度は日付の隣に小さな字で（0066 号から廃止なので目立たせない・Issue #36 / #82）。
+号の目次の記事一枚。include.e に page.volume_toc の一件。include.summary / include.mix: 説明文を出す。
 改行を出さない（index_toc.md は Markdown の中に置かれる）
 {%- endcomment -%}
 {%- assign e = include.e -%}
@@ -20,7 +14,7 @@ include.mix（中・小の段＝3 列・4 列）: 説明文を出す。
 <p class="card-date"><time datetime="{{ p.published_on }}">{{ p.published_on }}</time>{%- if p.difficulty %} · 難易度：{{ p.difficulty | escape }}{% endif -%}</p>
 <h2 class="card-heading"><a class="vol-card-link" href="{{ base }}{{ p.url }}">{{ e.title }}</a></h2>
 {%- if show_summary and e_summary -%}<p class="card-summary">{{ e_summary }}</p>{%- endif -%}
-{%- comment -%} 著者: 目次原稿に authors が書いてあればその字のまま（顔は記事の著者から添える）、"" なら出さない、無ければ記事の著者（Issue #101） {%- endcomment -%}
+{%- comment -%} 著者: 目次原稿に authors が書いてあればその字のまま（顔は記事の著者から添える）、"" なら出さない、無ければ記事の著者 {%- endcomment -%}
 {%- if e.authors_text -%}
 <p class="tile-authors">{%- if p.author_list.size > 0 -%}<span class="chip-stack">{%- for a in p.author_list limit:2 -%}{% include author_face.html a=a %}{%- endfor -%}</span>{%- endif -%}<span class="chip-name">{{ e.authors_text }}</span></p>
 {%- elsif e.no_authors -%}

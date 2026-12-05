@@ -1,4 +1,4 @@
-# 流し込み後の品質監査（Issue #114）。
+# 流し込み後の品質監査。
 #
 #   bundle exec ruby tools/audit_nagashikomi.rb                 # authors: を持つ全記事を検査
 #   bundle exec ruby tools/audit_nagashikomi.rb 0025-0034       # 号の範囲を指定して検査
@@ -167,7 +167,7 @@ md_files.each do |path|
       unesc = tok.gsub("\\_", "_")
       next if present_text.include?(tok) || present_text.include?(unesc)
 
-      # GitHub プロフィール URL が github: 欄にそのまま入っている場合も原文リンク落ちとして報告（CLAUDE.md 2026-11-24 判）
+      # GitHub プロフィール URL が github: 欄にそのまま入っている場合も原文リンク落ちとして報告
       errors << "[DROPPED_TOKEN] #{rel}: #{tok}  (原文: #{c[0, 100]})"
     end
 

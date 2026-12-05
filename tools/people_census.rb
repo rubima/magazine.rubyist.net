@@ -1,9 +1,9 @@
-# 人の名寄せ（Issue #101 の段取り 1〜2）: 記事・号の目次・台帳に散らばった「人の名前」を全部拾い、
+# 人の名寄せ: 記事・号の目次・台帳に散らばった「人の名前」を全部拾い、
 # 同じ人を機械で束ねられるところまで束ねる。md は読むだけで書き換えない。
 #
 #   bundle exec ruby tools/people_census.rb [出力先ディレクトリ]   # 既定は tmp/people/（git にも Jekyll にも入らない）
 #
-# 拾う場所（Issue #101 の ①〜⑥）:
+# 拾う場所:
 #   ① 記事 frontmatter の post_author          role=author
 #   ⓪ 流し込み済みの記事の authors: / guests:    role=author / interviewer / editor / guest（people_flow.rb が書いたもの）
 #   ② _data/authors.yml の台帳                  （束ねる時の錨）
@@ -454,8 +454,8 @@ module PeopleCensus
       top = variants.first&.first.to_s
       roles = ms.map(&:role).uniq
       confidence =
-        if keys.empty? && @skip_of_root[root] then "skipped"   # 架空の人・RBC の書き手など、名寄せしないと決めた人（taea 判）
-        elsif keys.empty? && (roles - %w[onlooker editor_note]).empty? then "out_of_scope"   # 野次馬・編集後記だけの人は名寄せしない（2026-11-16 taea 判）
+        if keys.empty? && @skip_of_root[root] then "skipped"   # 架空の人・RBC の書き手など、名寄せしないと決めた人
+        elsif keys.empty? && (roles - %w[onlooker editor_note]).empty? then "out_of_scope"   # 野次馬・編集後記だけの人は名寄せしない
         elsif keys.size > 1 then "conflict"       # 台帳の二人が一つに束なった。人の目で割る
         elsif keys.empty? && top.match?(COLLECTIVE_RE) then "collective"
         elsif sures.include?("ok") && !sures.include?("mid") || sures.include?("ok") && sures.count("ok") >= sures.count("mid") then "confirmed"

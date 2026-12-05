@@ -1,5 +1,4 @@
-# _data/series.yml の各エントリから /series/<tag>/ のページを自動生成する
-# レイアウトは _layouts/series.html
+# _data/series.yml の各エントリから /series/<tag>/ のページを生成する
 module Rubima
   class SeriesPage < Jekyll::Page
     def initialize(site, base, series)

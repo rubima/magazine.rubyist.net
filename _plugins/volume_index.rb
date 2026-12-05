@@ -1,10 +1,9 @@
-# 号の目次（*-index.md）から「この号の記事と、目次に書かれたその記事の紹介」を引く部品。
-# 難易度（difficulty.rb）と説明文（summary.rb）が使う。md は読むだけで書き換えない。
+# 号の目次（*-index.md）から「この号の記事と、目次に書かれたその記事の紹介」を引く。difficulty.rb と summary.rb が使う。
 #
 # 目次の書き方は 2 通り:
-#   - 本文: 「### …[題]({% post_url articles/NNNN/記事 %})」の見出しから次の見出しまで（0001〜0064 号）
-#   - frontmatter: articles_in_volume の id と comment（0065 号）
-# その号の記事にだけ配る。FirstStepRuby のような常設記事は毎号違う紹介が付くので配らない。
+#   - 本文: 「### …[題]({% post_url articles/NNNN/記事 %})」の見出しから次の見出しまで（0064 号まで）
+#   - frontmatter: articles_in_volume の id と comment
+# その号の記事にだけ配る。常設記事（FirstStepRuby 等）は毎号違う紹介が付くので配らない。
 
 module Rubima
   module VolumeIndex
@@ -12,7 +11,6 @@ module Rubima
     SECTION_RE = /^(?=\#{2,4}\s)/
     POST_URL_RE = %r{post_url\s+articles/([^/\s]+)/(\S+)\s*%\}}
 
-    # 号の目次に載っている記事ごとに [記事, 目次の紹介の生テキスト] を渡す
     def self.each_entry(site)
       by_path = {}
       by_id = {}

@@ -1,4 +1,4 @@
-// るびまくんの形・三筆目（洗練版。Issue #27）。
+// るびまくんの形・三筆目（洗練版）。
 // 二筆目（poses.js = ゆるい版）を下敷きに、線と形を整えた別の正本。
 // Illustrator（build.jsx）と node（preview.js）が同じものを読む。
 // ExtendScript は ES3 相当なので、let / const / アロー関数 / map / forEach は使わない。
