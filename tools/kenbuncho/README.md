@@ -121,4 +121,9 @@ Cloudflare の画面はよく作り替わる。下は 2026-12 に実際に通し
 - **無料枠は一回の起動で外への要求が 50 回まで**。cron の突き合わせは一回 12 件 + 最近動いた Issue 100 件に抑えてある。貯まったぶんは次の回に回る
 - **コメントの状態の正本は Issue**。検分帳で切り替えると Issue も閉じる / 開く。GitHub に届かなかった変更は `issue_dirty` を立てて cron がやり直す
 - **GitHub の .pem は PKCS#1**（`BEGIN RSA PRIVATE KEY`）。WebCrypto は PKCS#8 しか読まないので `src/github.js` が包んでいる。変換は要らない
+- **GitHub でログインしたのに「That account does not have access.」と出る時**は、まず Access のポリシーの保存漏れを疑う。
+  Zero Trust → Access controls → Applications → `rubima-kenbuncho - Cloudflare Workers` を開き、ポリシーに `rubima org` が付いていること・
+  Login methods が GitHub になっていることを見て、**保存し直す**（初回の設定の時、保存し直したら通った。設定を変えた後の保存が抜けていたらしい）。
+  それでも弾かれるなら Zero Trust の Access のログ（Logs の中の Access authentication logs）で、弾かれた人の記録（どのポリシーに落ちたか）を見る。
+  本人が rubima org のメンバーでない・別の GitHub アカウントで入っている、もここで分かる
 - **Access の JWT にあるのはメールだけ**。表示名と GitHub の ID は、画面右上の名前のボタンから本人が直す
