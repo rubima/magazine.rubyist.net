@@ -5,10 +5,10 @@ https://rubima-kenbuncho.igiari.workers.dev/ （GitHub でログイン。rubima 
 
 - 左に号の一覧、右に一ページ一枚の札（画面写真・staging と本家へのリンク・リンク切れ・コメント欄）
 - **コメント一件 = Issue 一件**。コメントを書くと rubima-renewal に `検分帳` ラベルの Issue が立つ
-- Issue が閉じるとコメントが「対応済み」になる。PR に `closes #N` を書いて `renewal` にマージすれば勝手に切り替わる
+- **Issue が閉じるとコメントが「対応済み」になる**（閉じ方は問わない。手で閉じても、PR の `closes #N` で閉じてもよい。開き直すと「未対応」に戻る）
 - コメントには画面写真を貼れる（貼り付けかドロップ）。本人は編集・削除ができる（削除すると Issue は not planned で閉じる）
 - 絞り込み: 未対応あり / 自分のコメント / リンク切れあり / まだ見ていない
-- 「見た」の印（編集者ごと）で、どこまで見たかが号の一覧に出る
+- 「見た」の印は**編集者ごと**（自分がどこまで見たかが号の一覧に出る。ほかの人の印は札に名前が並ぶだけ）
 
 リニューアルが済んだら、このディレクトリごと撤去する（サイトのビルドには関わらない。`tools` は Jekyll の exclude）。
 
@@ -63,26 +63,37 @@ npx wrangler dev --port 8799     # http://localhost:8799/
 
 ### 1. Cloudflare Access（ログイン）
 
-1. Cloudflare のダッシュボード → **Zero Trust** を開く。初めてならチーム名を決めて Free プランを選ぶ（チーム名は `<チーム名>.cloudflareaccess.com` になる）
-2. GitHub に OAuth App を作る: rubima org の Settings → Developer settings → OAuth Apps → New OAuth App
+Cloudflare の画面はよく作り替わる。下は 2026-12 に実際に通した道（文言が違っていたら、近い名前を探す）。
+
+1. Cloudflare のダッシュボード → **Zero Trust** を開く。初めてならチーム名を決めて Free プランを選ぶ（チーム名は `<チーム名>.cloudflareaccess.com` になる。
+   確かめる場所は Zero Trust → Settings → Team domain。いまは `igiari`）
+2. GitHub に OAuth App を作る（ログインのボタン用。Issue を立てる GitHub App とは別物）: rubima org の Settings → Developer settings → OAuth Apps → New OAuth App
    - Homepage URL: `https://<チーム名>.cloudflareaccess.com`
    - Authorization callback URL: `https://<チーム名>.cloudflareaccess.com/cdn-cgi/access/callback`
    - 作ったら Client ID を控え、Client secret を生成する
-3. Zero Trust → Settings → Authentication → Login methods → Add new → **GitHub** に、Client ID と Client secret を入れる
-4. Workers & Pages → `rubima-kenbuncho` → Settings → Domains & Routes → `workers.dev` の行 → **Enable Cloudflare Access**。
-   出てくる **Audience (AUD) Tag** を控える
-5. Zero Trust → Access → Applications に `rubima-kenbuncho` ができているので、ポリシーを直す:
-   Action **Allow**、Include は **GitHub organization = `rubima`**。ログイン方法は GitHub だけにする（One-time PIN は外す）
-6. 同じ Applications で、もう一つ Self-hosted のアプリを足す（Access の外に出す口）:
-   - ドメイン `rubima-kenbuncho.igiari.workers.dev`、パスは `img/*` と `webhook/github` の二つ
-   - ポリシーは Action **Bypass**、Include **Everyone**
+3. Zero Trust → **Integrations → Identity providers** → Add → **GitHub** に、Client ID（欄の名前は App ID）と Client secret を入れる。
+   Finish の前に **finish setup** のリンクを押して GitHub の認可を済ませる（Organization access の `rubima` にチェックが付いていること）。保存したら Test で確かめる
+4. Workers & Pages → `rubima-kenbuncho` → **Access** のタブ → **Protect this Worker behind Access**。
+   Scope は **All traffic**（Previews only だと本番が素通しになる）。ポリシーはいったん出来合いの **Cloudflare account** を選ぶ（Email domain は選ばない）
+5. Zero Trust → Access controls → **Applications** → `rubima-kenbuncho - Cloudflare Workers` を開く:
+   - **Create new policy**: 名前 `rubima org`、Action **Allow**、Include **GitHub Organization** = `rubima`（Team は空）。出来たら `Cloudflare account members` は外す
+   - **Login methods** のタブ: **GitHub だけ**にする（4 の出来合いを選ぶと Cloudflare のアカウントでのログインに固定されている）
+   - 保存する
+6. 同じ Applications で、もう一つアプリを足す（Access の外に出す口）: Create new application → Self-hosted and private → **Public DNS**
+   - 的は `rubima-kenbuncho.igiari.workers.dev` のパス `img/*` と `webhook/github` の二つ
+   - ポリシーは Action **Bypass**、Include **Everyone**（Allow にするとログインを求められて届かない）。
+     **この Bypass を 5 のアプリ（Worker まるごと）に付けない**。付けると検分帳がログイン無しで開く
 7. Worker に教える:
    ```bash
    cd tools/kenbuncho
    npx wrangler secret put ACCESS_TEAM_DOMAIN     # <チーム名>
-   npx wrangler secret put ACCESS_AUD             # 4 で控えた AUD
+   npx wrangler secret put ACCESS_AUD             # アプリの Audience (AUD) Tag。5 のアプリの Details にある。
+                                                  # ログイン画面へ飛ばされる URL の kid= の値も同じもの
    npx wrangler secret put ADMIN_EMAILS           # 管理する人のメール（カンマ区切り）
    ```
+8. 外から確かめる（ログイン無しで）: `/` と `/api/bootstrap` と `/shots/…` は 302（ログイン画面へ）、`/img/zzz.png` は 404、`POST /webhook/github` は 401 なら狙いどおり
+
+編集者に案内する時: 初めて開くと GitHub の認可画面が出る。**Authorize** を押す（org の一覧の Request / Grant は押さなくてよい）。
 
 ### 2. GitHub App（Issue とのつなぎ）
 
