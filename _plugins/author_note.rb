@@ -114,19 +114,21 @@ module Rubima
     end
 
     # 「### 書いた人」の下が書き手の名前だけの節は、紹介文ではなく本文の頭の署名（0057 とちぎ 07 等）。
-    # 文末へ運ぶと紹介文の欄に名前だけが出るので、本文に残す（2026-11-20）
+    # 文末へ運ぶと紹介文の欄に名前だけが出るので、本文に残す（2026-11-20）。
+    # 名前の後ろに「#### 写真提供」等の小見出しが続いても、頭が名前だけなら署名（0056 関西 2017。消去法で写真提供が紹介文にされていた）
     def byline?(inner, post)
       people = Array(post.data["author_list"]) + Array(post.data["credit_list"])
       names = people.flat_map { |a| [a["display"], a["name"], a["github"], a["x"]] }.compact.map { |n| n.to_s.downcase.gsub(/\s+/, "") }
       return false if names.empty?
 
-      tokens = CGI.unescapeHTML(text_of(inner)).downcase.split(/[、,，・\/／&＆\s]+|と(?=\S)/).map { |t| t.sub(/(?:さん|氏)\z/, "") }.reject(&:empty?)
+      lead = inner.split(/(?=<h[2-6]\b)/).first.to_s
+      tokens = CGI.unescapeHTML(text_of(lead)).downcase.split(/[、,，・\/／&＆\s]+|と(?=\S)/).map { |t| t.sub(/(?:さん|氏)\z/, "").delete_prefix("@") }.reject(&:empty?)
       tokens.any? && tokens.all? { |t| names.include?(t) }
     end
 
     def extract(post)
       from_profiles(post)
-      cut_sections(post) unless (Array(post.data["tags"]) & SKIP_TAGS).any?
+      cut_sections(post) unless (Array(post.data["tags"]) & SKIP_TAGS).any? || all_profiled?(post)
       keep_plain_anchors(post)
     end
 
@@ -141,6 +143,12 @@ module Rubima
       present = html.scan(/\bid\s*=\s*["']([^"']+)["']/).flatten.map { |id| CGI.unescapeHTML(id) }
       anchors = Array(post.data["author_note_anchors"])
       post.data["author_note_anchors"] = anchors + (PLAIN_TITLES - present - anchors)
+    end
+
+    # 書いた人の全員に profile があれば、本文に残した「筆者について」等は流し込みが選んで残した本文（0059 学習ガイド）。切り出さない
+    def all_profiled?(post)
+      authors = Array(post.data["author_list"])
+      authors.any? && authors.all? { |a| a["note"] }
     end
 
     def cut_sections(post)
