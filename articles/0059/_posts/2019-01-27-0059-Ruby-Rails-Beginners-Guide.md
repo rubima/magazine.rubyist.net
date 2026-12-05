@@ -9,7 +9,10 @@ authors:
   - name: igaiga
     github: igaiga
     profile: |
-      この記事は「Ruby超入門」と「Railsの教科書」の著者である五十嵐が書いています。（なので、その2つについての記述が厚くなっていると思います。）RubyはtDiaryという日記システムで使い始めて約15年、自分でプログラムを書くようになって約12年、Railsを書き始めて約9年になります。大学の非常勤講師、企業の新人研修、また島根県Ruby合宿、Rails寺子屋、RailsGirlsといった場所で講師を約7年やっています。現在はフリーランスでRailsアプリ開発の仕事をしています。
+      - 五十嵐邦明
+      - twitter: [@igaiga555](https://twitter.com/igaiga555)
+
+      フリーランスでRailsアプリ開発を行っている。大学の非常勤講師、企業の新人研修、また島根県Ruby合宿、Rails寺子屋、RailsGirlsなどで講師を務める。著書に [ゼロからわかるRuby超入門](https://gihyo.jp/book/2018/978-4-297-10123-7) 、 [Railsの教科書](https://tatsu-zine.com/books/rails-textbook)。
 ---
 {% include base.html %}
 
@@ -29,6 +32,9 @@ Railsアプリで使う知識を図示すると次のようになります。
 ![ruby_rails_guide_map.png]({{base}}{{site.baseurl}}/images/0059-Ruby-Rails-Beginners-Guide/ruby_rails_guide_map.png)
 
 こうして見ると、Railsアプリ（Webアプリ）というものはたくさんの技術を積み重ねてできていることが分かります。それぞれについて順に見ていきましょう。
+
+## 筆者について
+この記事は「Ruby超入門」と「Railsの教科書」の著者である五十嵐が書いています。（なので、その2つについての記述が厚くなっていると思います。）RubyはtDiaryという日記システムで使い始めて約15年、自分でプログラムを書くようになって約12年、Railsを書き始めて約9年になります。大学の非常勤講師、企業の新人研修、また島根県Ruby合宿、Rails寺子屋、RailsGirlsといった場所で講師を約7年やっています。現在はフリーランスでRailsアプリ開発の仕事をしています。
 
 ## Ruby
 Rubyはプログラミング言語です。Railsから始めた人は意外に思うかもしれませんが、Rubyだけでもプログラムを書くことができます。執筆時2019年1月10日現在のRuby最新バージョンはRuby2.6.0です。
@@ -200,10 +206,3 @@ binding.irb
 - [未経験からRuby on Railsを学んで仕事につなげるまでの1000時間メニュー](https://qiita.com/saboyutaka/items/1a8c40e105e93ac6856a)
 
 また、上記の記事を書いている、「ゼロからわかるRuby超入門」共著者の松岡さん、プログラマー学習・就職支援  [フィヨルドブートキャンプ](https://bootcamp.fjord.jp/) を運営している駒形さんそして町田さん、沖縄でプログラミング教室 [CODE BASE](https://www.protosolution.co.jp/codebase/program-school/index.html) の講師をされているsaboyutakaさんには本記事のレビューもしていただきました。ありがとうございました。
-
-## 筆者紹介
-
-- 五十嵐邦明
-- twitter: [@igaiga555](https://twitter.com/igaiga555)
-
-フリーランスでRailsアプリ開発を行っている。大学の非常勤講師、企業の新人研修、また島根県Ruby合宿、Rails寺子屋、RailsGirlsなどで講師を務める。著書に [ゼロからわかるRuby超入門](https://gihyo.jp/book/2018/978-4-297-10123-7) 、 [Railsの教科書](https://tatsu-zine.com/books/rails-textbook)。
