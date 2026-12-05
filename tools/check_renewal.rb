@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# リニューアルの退行検査。実記事を一時ビルドして、アンカー・目次のリンク・RSS・日付・サムネイル・複数号の開巻を確かめる
+# リニューアルの退行検査。実記事を一時ビルドして、アンカー・目次のリンク・RSS・日付・サムネイル・著者枠の紹介文・複数号の開巻を確かめる
 #   bundle exec ruby tools/check_renewal.rb
 # 図版とアイコンの寸法・画像リンクの移動はブラウザでも確認すること
 
@@ -12,6 +12,7 @@ require 'open3'
 require 'time'
 require 'uri'
 require 'yaml'
+require_relative 'profile_lint'
 
 ROOT = File.expand_path('..', __dir__)
 Dir.chdir(ROOT)
@@ -259,6 +260,13 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     entry = by_url[post.url]
     check.call(entry && !entry['a'].to_s.empty?, "search.json: credit_list のみの記事 #{post.url} の著者欄が空")
   end
+
+  # 著者枠の紹介文の崩れ（Issue #110）。規則は tools/profile_lint.rb と同じで、落とすのは「崩れ」だけ（「見ておく」は profile_lint.rb で見る）
+  profile_rows, profile_notes = ProfileLint.scan(dest)
+  check.call(profile_notes >= 400, "著者枠: 紹介文が #{profile_notes} 件しか見つからない（class が変わって空振りしていないか）")
+  profile_rows.select { |row| ProfileLint.broken?(row) }.each do |rule, url, _title, name, snip|
+    check.call(false, "#{url}: 著者枠（#{name}）の紹介文が崩れている — #{ProfileLint::RULES[rule][1]}「#{snip}」")
+  end
 end
 
 # 実リポジトリには原稿を追加せず、複数号の検出・生成・再実行と PR の枝名を検証する
@@ -295,4 +303,4 @@ end
 check.call(x_in_frontmatter.empty?, "書いた人: frontmatter に x: がある（people_merges.yml へ）: #{x_in_frontmatter.map { |p| p.delete_prefix("#{ROOT}/") }.join(', ')}")
 
 abort failures.join("\n") unless failures.empty?
-puts "OK: #{checks} checks（アンカー・目次のリンク・RSS・公開日・サムネイル・複数号の開巻）"
+puts "OK: #{checks} checks（アンカー・目次のリンク・RSS・公開日・サムネイル・著者枠の紹介文・複数号の開巻）"
