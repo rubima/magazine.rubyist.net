@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>るびま検分帳</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Old+Mincho:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <h1>るびま検分帳<small id="batch">読み込み中…</small></h1>
+    <div class="tally" id="tally"></div>
+    <button class="me" id="me" type="button" hidden></button>
+    <div class="filters" role="group" aria-label="絞り込み">
+      <button class="chip" data-filter="all" aria-pressed="true">すべて</button>
+      <button class="chip" data-filter="open" aria-pressed="false">未対応あり</button>
+      <button class="chip" data-filter="mine" aria-pressed="false">自分のコメント</button>
+      <button class="chip" data-filter="rot" aria-pressed="false">リンク切れあり</button>
+      <button class="chip" data-filter="unseen" aria-pressed="false">まだ見ていない</button>
+    </div>
+    <p class="note" id="note">気づいたことを各ページのコメント欄に書いてください。コメント一件ごとに GitHub の Issue が立ち、その Issue が閉じると「対応済み」に変わります。「見た」の印はあなただけのものです。</p>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="index" id="index" aria-label="号の一覧"></nav>
+  <main id="list"><p class="empty">読み込んでいます…</p></main>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="close" id="lb-close" type="button">閉じる（Esc）</button>
+  <img id="lb-img" alt="">
+</div>
+
+<dialog class="profile" id="profile">
+  <form method="dialog" id="profile-form">
+    <h2>あなたの名前</h2>
+    <p>コメントと Issue に出る名前です。</p>
+    <label>表示名<input name="name" required maxlength="60"></label>
+    <label>GitHub の ID（任意）<input name="github" maxlength="39" placeholder="例: taea" pattern="[A-Za-z0-9\-]*"></label>
+    <p class="state" id="profile-state" aria-live="polite"></p>
+    <div class="row"><button type="button" id="profile-cancel">やめる</button><button type="submit" class="primary">保存</button></div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

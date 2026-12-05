@@ -146,6 +146,13 @@ tools/
   review/          … 検分帳（Issue #114）: pages.rb（ページの一覧とデータの警告）→ shoot.mjs（Playwright で撮って画面を測る。
                      横はみ出し・読めない画像・書いた人の枠の欠け。--check-only で測るだけ）→ sheet.html（Artifact の本体。判定は db の verdicts）。
                      開発用の Node（cd tools/review && npm install）。サイトのビルドには使わない。出力は tmp/review/（git に入らない）
+                     pages.rb --all で全号（号かどうかは tags に index を含むかで見る。RubyKaja も一号）、shoot.mjs --thumb で一ページ一枚、
+                     links.mjs で本文のリンク切れと読めない画像（サイト内は _site の実物、外部は実際に取りに行く。Issue #128）
+  kenbuncho/       … 編集部と共有する検分帳（Issue #128）。https://rubima-kenbuncho.igiari.workers.dev/ （GitHub ログイン・rubima org）。
+                     Cloudflare の Worker 一つ（画面 public/ と API src/）＋ D1 ＋ R2 ＋ Access ＋ GitHub App。サイト本体とは別の Worker で、
+                     出すのは手元から（ruby tools/kenbuncho/publish.rb。Git 連携のビルドは無い）。
+                     コメント一件 = Issue 一件（ラベル「検分帳」）。Issue が閉じるとコメントが「対応済み」になるので、
+                     直しの PR には closes #N を書く。撮り直し・初回の設定・罠は tools/kenbuncho/README.md。リニューアルが済んだら撤去
 .github/workflows/
   kaikan.yml       … 開巻の自動 PR（新しい号の最初の記事 push で発火）
 articles/NNNN/_posts/  … 記事本体（YYYY-MM-DD-名前.md）と号 index（*-index.md）
