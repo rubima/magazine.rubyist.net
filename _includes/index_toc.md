@@ -6,22 +6,20 @@
 articles_in_volume:
 - id: /articles/9999/9999-Liquid-on-Jekyll
   title: Liquid タグを使ってみた
-  authors: liquid さん
   comment: るびまで Jekyll の Liquid タグを勉強する記事です。
 - url: https://www.example.com
   title: 例示用のサイト
   comment: 目次に例示用のサイトを含める例です。
 
-対象の記事がこのレポトリにある場合、
+対象の記事がこのリポジトリにある場合、
 - id キーで記事の ID (原稿のファイルのパスから日付部分を除いたもの) を指定します (必須)
 - title キーで目次に使用するタイトルを指定します。指定されていない場合は対象の原稿のフロントマターの title キーを利用します
-- authors キーで目次に表示する著者リストを指定します (必須)。目次に著者を表示しない場合には `""` を指定します
-- comment キーがある場合は目次に表示します
+- comment キーがある場合は目次に表示します (紹介文のルールは doc/article_summaries.md を参照)
+- 著者は各記事のフロントマターの authors: から自動取得するため、目次に authors は記載しません
 
 対象の記事が外部のサイトの場合、
 - url キーでURLを指定します (必須)
 - title キーで目次に使用するタイトルを指定します (必須)
-- authors キーがある場合は目次に表示します
 - comment キーがある場合は目次に表示します
 
 行き先の無いお知らせ（連載の休載など）の場合、
