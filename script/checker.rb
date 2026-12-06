@@ -2,7 +2,7 @@ require 'yaml'
 require 'date'
 
 class Checker
-  # 著者（authors: / 移行中は post_author）や created_on を求め始めた号
+  # 著者（authors:）や created_on を求め始めた号
   NEW_HEADER_SINCE = 59
   # この号からは公開日を git のマージ日から引くので created_on を求めない（_plugins/published_on.rb）
   GIT_PUBLISHED_SINCE = 67
@@ -13,12 +13,6 @@ class Checker
     articles/0064/_posts/2024-05-28-RubyKaigi2024Report.md
     articles/0066/_posts/2025-11-08-mrubyGirlsMatsue1stReport.md
   ].freeze
-
-  AUTHORS_PATH = File.expand_path('../_data/authors.yml', __dir__)
-
-  def self.authors
-    @authors ||= YAML.safe_load(File.read(AUTHORS_PATH)) || {}
-  end
 
   attr_reader :fname, :errors
 
@@ -34,6 +28,7 @@ class Checker
 
     check_tags
     check_new_header
+    check_guests
   end
 
   private
@@ -88,7 +83,7 @@ class Checker
     end
   end
 
-  # 59 号以降の記事に著者（authors: / post_author）と created_on があるかを見る（目次と編集後記は除く。created_on は 0066 号まで）
+  # 59 号以降の記事に著者（authors:）と created_on があるかを見る（目次と編集後記は除く。created_on は 0066 号まで）
   def check_new_header
     return unless volume && volume.to_i >= NEW_HEADER_SINCE
     return if index_or_editors_note?
@@ -97,30 +92,37 @@ class Checker
       @errors << "#{fname}のファイル名に号数がありません。「YYYY-mm-dd-#{volume}-記事名.md」の名前にしてください。"
     end
 
-    check_post_author
+    check_authors
     check_created_on
   end
 
-  # 著者は記事の「authors:」に書く（Issue #101）。post_author + 台帳は全号の流し込み（Issue #114）が済むまでの移行中の形
-  def check_post_author
+  def check_authors
     authors = @header['authors']
-    unless authors.nil?
-      ok = authors.is_a?(Array) && !authors.empty? &&
-           authors.all? { |a| a.is_a?(Hash) && !a['name'].to_s.strip.empty? }
-      @errors << "#{fname}の「authors:」は「- name: 名前」の並びで書いてください（一人以上）。" unless ok
-      return
-    end
-
-    raw = @header['post_author']
-    if raw.nil? || raw.to_s.strip.empty?
+    if authors.nil?
       @errors << "#{fname}のヘッダに「authors:」が存在しません。「authors:\n  - name: 名前」の形で追加してください。"
       return
     end
 
-    raw.to_s.split(/\s*[,、]\s*/).reject(&:empty?).each do |key|
-      next if self.class.authors.key?(key)
+    check_people_list('authors', authors, allow_empty: false)
+  end
 
-      @errors << "#{fname}の「post_author:」の「#{key}」が _data/authors.yml にありません。台帳に行を足すか、台帳のキーに揃えてください。"
+  def check_guests
+    guests = @header['guests']
+    return if guests.nil?
+
+    check_people_list('guests', guests, allow_empty: true)
+  end
+
+  def check_people_list(key, list, allow_empty:)
+    ok = list.is_a?(Array) && (allow_empty || !list.empty?) &&
+         list.all? { |a| a.is_a?(Hash) && !a['name'].to_s.strip.empty? }
+    unless ok
+      @errors << "#{fname}の「#{key}:」は「- name: 名前」の並びで書いてください#{allow_empty ? '' : '（一人以上）'}。"
+      return
+    end
+
+    if list.any? { |a| a.key?('x') }
+      @errors << "#{fname}の「#{key}:」に「x:」は書けません（載せたいアカウントは profile: に書いてください）。"
     end
   end
 
