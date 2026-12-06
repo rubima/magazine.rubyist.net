@@ -285,12 +285,12 @@ document.addEventListener('DOMContentLoaded', function () {
       img.src = imagesBase + d.photo;
       photo.appendChild(img);
     }
-    var body = el('span', 'pop-body');
-    var mast = el('span', 'pop-mast');
-    mast.appendChild(el('span', 'pop-mast-name', 'Rubyist Magazine'));
-    mast.appendChild(el('span', 'pop-date', d.date));
-    body.appendChild(mast);
-    body.appendChild(d.num ? volNum(d.num) : el('span', 'pop-name pop-name-special', d.name));
+    var head = el('span', 'pop-head');
+    head.appendChild(el('span', 'pop-mast-name', 'Rubyist Magazine'));
+    head.appendChild(d.num ? volNum(d.num) : el('span', 'pop-name pop-name-special', d.name));
+    pop.appendChild(photo);
+    pop.appendChild(head);
+    pop.appendChild(el('span', 'pop-date', d.date));
     if (d.items && d.items.length) {
       var list = el('span', 'pop-list');
       d.items.forEach(function (t) {
@@ -298,11 +298,9 @@ document.addEventListener('DOMContentLoaded', function () {
         item.appendChild(el('span', 'pop-item-title', t));
         list.appendChild(item);
       });
-      body.appendChild(list);
+      pop.appendChild(list);
     }
-    if (d.rest) body.appendChild(el('span', 'pop-rest', 'ほか ' + d.rest + ' 本'));
-    pop.appendChild(photo);
-    pop.appendChild(body);
+    if (d.rest) pop.appendChild(el('span', 'pop-rest', 'ほか ' + d.rest + ' 本'));
     pop.classList.add('show');
     var r = spine.getBoundingClientRect();
     var w = pop.offsetWidth;
