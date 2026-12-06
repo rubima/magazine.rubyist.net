@@ -286,9 +286,9 @@ document.addEventListener('DOMContentLoaded', function () {
       photo.appendChild(img);
     }
     var body = el('span', 'pop-body');
-    body.appendChild(el('span', 'pop-date', d.date));
     body.appendChild(el('span', 'pop-mast-name', 'Rubyist Magazine'));
     body.appendChild(d.num ? volNum(d.num) : el('span', 'pop-name pop-name-special', d.name));
+    body.appendChild(el('span', 'pop-date', d.date));
     if (d.items && d.items.length) {
       body.appendChild(el('span', 'pop-articles', d.items.concat(d.rest ? ['ほか…'] : []).join(' / ')));
     }
