@@ -68,9 +68,15 @@ http://localhost:4000/articles/1234/1234-NewArticle.html
 
 公開日は記事ページの「掲載」の日付、トップの新しい順、地域Ruby会議レポートの番号 (公開日順の自動採番) に使われます。0066号までの記事の公開日は`created_on`です。
 
-## `post_author`と著者台帳を確認する
+## `authors:`と`guests:`を確認する
 
-フロントマターの`post_author`に書かれた名前 (連名なら一人ずつ) が`_data/authors.yml`にあることを確認します。無ければ著者に追記を依頼します (はじめて書く方は必ずここで引っかかります。[doc/writing_process.md](./writing_process.md)の「著者台帳に自分を登録する」を案内してください)。手元でビルドして記事ページの「書いた人」欄に名前と顔が出ていれば OK です。台帳に無い名前は`bundle exec jekyll build`が警告を出します。
+フロントマターの`authors:` (対談・インタビュー記事の語り手がいれば`guests:`も) が正しく書かれていることを確認します。記載が不足していれば著者に追記を依頼してください ([doc/writing_process.md](./writing_process.md)の「著者・登場する人を書く」を案内してください)。
+
+- 記載できる項目は `name`・`github`・`role`・`profile` の 4 つです (`x:` は書かないでください)。
+- `authors:` は「記事の文を書いた人」を載せる欄です。撮影・写真提供の人や、文末のあいさつだけに名がある人は含めません。
+- 編集後記や寄せ書きなど多数がひとことずつ書く記事は、`るびま編集部` (`github: rubima`) などの団体名義でまとめます。
+- `profile:` の中に脚注の参照 (`[^1]` 等) が含まれていないこと、手元でビルドして記事ページの「書いた人」欄に名前・顔・紹介文が意図どおり表示されることを確認します。
+- ヘッダの形式はプルリクエストの CI (`script/checker.rb`) でも検査されます。
 
 ## トップで推したい記事を選ぶ (任意)
 
@@ -103,16 +109,21 @@ $ bundle exec jekyll serve -I --future
 
 個別の記事や新しい号数で公開する記事が公開可能になったらリリースします。下記の手順で `master` ブランチに merge/push された記事は、GitHub Actions が[ワークフロー](/.github/workflows/jekyll.yml)を実行することでビルド・デプロイされ、GitHub Pages として https://magazine.rubyist.net/ 以下に公開されます。
 
-## 個別の記事としてリリースする場合
+## 個別の記事としてリリースする場合 (開巻と WIP 号)
 
 1. 受け付けたリリース対象の記事の Pull Request を merge します
-1. 新しい著者がいれば `ruby tools/fetch_avatars.rb` で顔の画像を `images/authors/` に焼いてコミットします (焼く前でも GitHub のアバターは直リンクで表示されます)
+1. 新しい号の最初の記事を merge すると、GitHub Actions ([`.github/workflows/kaikan.yml`](/.github/workflows/kaikan.yml)) がその号の編集中の表紙 (`wip: true` の `*-index.md`) を追加する Pull Request を自動で作成します (**開巻**)
+   - この Pull Request を merge すると、対象号のページが「編集中」として公開され、以降その号のディレクトリに追加された記事は新しい順に自動で目次に並びます (号の表紙を手動で更新する必要はありません)
+   - WIP 号の目次カードの紹介文は、各記事の本文冒頭から自動で抜粋されます ([紹介文のルール](./article_summaries.md))
+   - 著者の顔アイコンは `authors:` の `github:` から自動で表示されるため、画像の事前取得は不要です
 1. 下記の「リリース時に新しい記事のURLを確認する」手順で対象の記事の URL を取得して表示内容を確認します
 
-## 新しい号数としてリリースする場合
+## 新しい号数としてリリースする場合 (刊行)
+
 ### 表紙と編集後記の準備
 
 1. 編集に参加した人から編集後記を集めておきます
+1. 巻頭言を準備します
 
 TODO: 編集後記を集める方法を考える。Git に慣れている人が多ければ早めに新規号数用のブランチと Pull Request を作っておいて、記事の公開後に `master` ブランチから merge しなおすのが良いかもしれない。
 
@@ -124,15 +135,17 @@ TODO: 編集後記を集める方法を考える。Git に慣れている人が�
 ### 表紙と編集後記のリリース
 
 1. 上記の記事の公開作業を反映した最新の `master` ブランチから号数に対応したブランチ (0066 号なら `0066`) を作成します。ブランチ内で:
-1. 表紙の原稿を作成します
-   1. `articles/<号数>/_posts/<発行日のyyyy>-<mm>-<dd>-index.md` というファイル名のファイルを作ります。前の号からコピーしてもよいでしょう
-   1. フロントマターの `tags` キーを `<号数> index` とします。`index` タグはサイドバーの各号目次の表示を抑制します
-   1. フロントマターの `articles_in_volume` キー内に今号に含める記事を列挙します
-      - `id` として、上記の手順で推定した記事のパス (`/articles/…`) を記入します
-      - それぞれの記事に必要な情報については、[`_includes/index_toc.md` ファイル](../_includes/index_toc.md?plain=1)の冒頭を参照してください
-   1. 目次を表示したい場所に、`{% include index_toc.md %}` という行を挿入します
-   1. 目次以外の内容を記入します
-1. 編集後記を作成します
+1. 表紙の原稿を更新・作成します
+   1. 開巻済みの `articles/<号数>/_posts/<日付>-index.md` を編集します (ファイル名の日付を発行日に揃えます)。まだ表紙が無い場合は新規作成するか、`ruby editing_tools/generate_index_and_editors_note.rb <号数> <発行日>` で表紙と編集後記の雛形を生成できます
+   1. フロントマターの `wip: true` を削除し、`short_title` を `<号数>号(<yyyy>-<mm>)` に更新します
+   1. フロントマターの `tags` キーを `"<号数> index"` とします。`index` タグは号のページ用レイアウトの判定に使います
+   1. フロントマターの `articles_in_volume` キー内に今号に含める記事を並べる順 (上にある記事ほど大きいカードで表示されます) で列挙します
+      - `id` として、記事のパス (`/articles/…`) を記入します
+      - 著者は各記事の `authors:` から自動取得されるため、`articles_in_volume` には `authors` を書きません
+      - 各記事・編集後記の `comment` (紹介文) を記入します。書き方・文字数・編集後記や常設記事の扱いについては [doc/article_summaries.md](./article_summaries.md) を、各キーの仕様は [`_includes/index_toc.md` ファイル](../_includes/index_toc.md?plain=1)の冒頭を参照してください (難易度の記載は 0066 号から廃止しました)
+      - 号の表紙写真を明示したい場合は、任意で `hero_image` (`/images/` からの相対パス) と `hero_caption` を指定できます
+   1. 本文に、誌の紹介・目次 (`{% include index_toc.md %}`)・次号予告・おねがいを記入します
+1. 編集後記 (`articles/<号数>/_posts/<発行日>-<号数>-EditorsNote.md`) を作成します (`authors:` は `るびま編集部` / `github: rubima` とします)
 1. 「0066号の表紙・編集後記」として Pull Request を作成します
 1. Pull Request を merge します
 1. 下記の「リリース時に新しい記事のURLを確認する」手順で表紙と編集後記の URL を取得して表示内容を確認します
