@@ -1,5 +1,6 @@
 #!/usr/bin/env ruby
-# リニューアルの退行検査。実記事を一時ビルドして、アンカー・目次のリンク・RSS・日付・サムネイル・著者枠の紹介文・複数号の開巻を確かめる
+# リニューアルの退行検査。実記事を一時ビルドして、アンカー・目次のリンク・RSS・日付・サムネイル・著者枠の紹介文・複数号の開巻を確かめる。
+# 書き方の掟（convention_lint.rb）も一緒に見る
 #   bundle exec ruby tools/check_renewal.rb
 # 図版とアイコンの寸法・画像リンクの移動はブラウザでも確認すること
 
@@ -13,6 +14,7 @@ require 'time'
 require 'uri'
 require 'yaml'
 require_relative 'profile_lint'
+require_relative 'convention_lint'
 
 ROOT = File.expand_path('..', __dir__)
 Dir.chdir(ROOT)
@@ -34,6 +36,10 @@ end
 Dir.mktmpdir('rubima-renewal-check-') do |dest|
   site = Jekyll::Site.new(Jekyll.configuration('source' => ROOT, 'destination' => dest, 'quiet' => true))
   site.process
+
+  %w[AGENTS.md CLAUDE.md DESIGN.md proto tools].each do |name|
+    check.call(!File.exist?(File.join(dest, name)), "サイトに #{name} が出ている（_config.yml の exclude に足す）")
+  end
 
   document = lambda do |url|
     path = File.join(dest, URI::DEFAULT_PARSER.unescape(url))
@@ -302,5 +308,8 @@ x_in_frontmatter = Dir.glob(File.join(ROOT, 'articles', '**', '*.md')).select do
 end
 check.call(x_in_frontmatter.empty?, "書いた人: frontmatter に x: がある（people_merges.yml へ）: #{x_in_frontmatter.map { |p| p.delete_prefix("#{ROOT}/") }.join(', ')}")
 
+conventions = ConventionLint.scan(ROOT)
+check.call(conventions.empty?, conventions.join("\n"))
+
 abort failures.join("\n") unless failures.empty?
-puts "OK: #{checks} checks（アンカー・目次のリンク・RSS・公開日・サムネイル・著者枠の紹介文・複数号の開巻）"
+puts "OK: #{checks} checks（アンカー・目次のリンク・RSS・公開日・サムネイル・著者枠の紹介文・複数号の開巻・書き方の掟）"

@@ -28,6 +28,7 @@ bundle install
 bundle exec jekyll build                  # _site/ に生成
 bundle exec jekyll serve --port 4001      # ローカル確認
 bundle exec ruby tools/check_renewal.rb   # 退行検査（PR の前に手で回す。CI では走らない）
+ruby tools/convention_lint.rb             # 書き方の掟だけを一瞬で見る（check_renewal にも入っている）
 ```
 
 - デプロイ: Cloudflare Workers Builds（push で自動）。`bundle exec jekyll build` → `npx wrangler deploy`（`wrangler.jsonc` が `_site` を静的配信）
@@ -47,8 +48,9 @@ bundle exec ruby tools/check_renewal.rb   # 退行検査（PR の前に手で回
 | `_data/` | `series.yml`（シリーズ台帳。足すと `/series/<tag>/` ができる）・`authors.yml`（`authors:` の無い記事の著者台帳） |
 | `css/renewal.css` | 全スタイル。素の CSS 一本・ビルド無し（旧 `theme.css` 等は未使用） |
 | `js/renewal.js` / `js/search.js` | 本文の DOM の後始末・ヘッダ・スライドショー等 / サイト内検索 |
-| `tools/` | `check_renewal.rb`（退行検査）・`profile_lint.rb`（著者枠の崩れ）・`kaikan.rb`（WIP 号の index 生成）・`generate_ogp.rb`・`review/` と `kenbuncho/`（検分帳。`tools/kenbuncho/README.md`）・`people_merges.yml`（人の名寄せの正本） |
-| `proto/` | デザインの試作と、運用の決め事（`RULES.md`） |
+| `tools/` | `check_renewal.rb`（退行検査）・`convention_lint.rb`（書き方の掟）・`profile_lint.rb`（著者枠の崩れ）・`kaikan.rb`（WIP 号の index 生成）・`generate_ogp.rb`・`review/` と `kenbuncho/`（検分帳。`tools/kenbuncho/README.md`）・`people_merges.yml`（人の名寄せの正本） |
+| `proto/` | デザインの試作と、運用の決め事（`proto/RULES.md`）。サイトには出さない |
+| `DESIGN.md` | デザイン憲法（コンセプト・五箇条・トンマナ・禁じ手） |
 | `articles/NNNN/_posts/` | 記事（`YYYY-MM-DD-名前.md`）と号 index（`*-index.md`） |
 
 ## 設計方針
@@ -61,6 +63,33 @@ bundle exec ruby tools/check_renewal.rb   # 退行検査（PR の前に手で回
 4. **幅は二段構え**: 記事本文 740px（`--container-article`）、タイル面 1080px
 5. **WIP 号**: 号 index の frontmatter `wip: true` で「編集中」表示 + noindex + 目次の自動収集。
    Ship = 巻頭言と `articles_in_volume` を書いて `wip` を外す
+
+## デザインの判断
+
+**見た目に関わる変更（CSS・テンプレート・画像・アイコン・動き・画面に出る文言の調子）の前に `DESIGN.md` を読む**。
+頼まれていなくても読む。判断に迷ったら五箇条に照らし、PR にはどの条に拠ったかを一言書く。
+
+1. 本文が主賓（主役を食う装飾は削る）
+2. 迷ったら、あわいに立つ（日記⇄雑誌、私⇄公、懐かしさ⇄先進性の、両方を感じられる方）
+3. 温もりは細部に、静けさは全体に
+4. 二十年は倉庫でなく本棚
+5. 書き手の顔が見える
+
+禁じ手: トリッキーなナビゲーション / 主張しすぎるアニメーション / 時代遅れに見える懐古 / 本文より目立つ装飾。
+具体の決め事（ヒーロー写真・本棚の装丁など）は `proto/RULES.md` にある。新しく決めたらそこへ足す。
+
+## コメントと文書の掟
+
+1. **コメントは WHY だけ**: 理由・罠・受け渡しの約束（include の引数、plugin が配る値）・テストの意図。
+   コードを読めば分かる説明は書かない
+2. **コメントに経緯を書かない**: Issue / PR の番号、日付、誰の判断か、試してやめた案。それはコミットと PR に書く
+   （`tools/convention_lint.rb` が落とす）
+3. **ファイルの役目は、そのファイルの頭のコメントに短く書く**。この手引きには場所の地図だけを置く
+4. **手引きは今の決め事だけ**。済んだ話・残課題・進捗は Issue と PR へ。決め事が変わったら古い記述を書き換える（追記で積まない）
+5. **手引きの本体は `AGENTS.md`**。`CLAUDE.md` は読み込み（`@` の行）だけにする
+6. **手引きで指すパスは実在させる**。ファイルを消す・動かす時は、指している記述も同じ PR で直す
+7. **一度きりの道具は、役目が済んだら消す**（git の履歴から戻せる）。残す道具は「構成」の表に載せる
+8. **サイトに出さないファイルを足したら `_config.yml` の `exclude` に足す**（Jekyll は知らないファイルをそのまま `_site` に写す）
 
 ## 書いた人（authors:）の決め方
 
