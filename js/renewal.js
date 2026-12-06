@@ -285,15 +285,15 @@ document.addEventListener('DOMContentLoaded', function () {
       img.src = imagesBase + d.photo;
       photo.appendChild(img);
     }
-    var head = el('span', 'pop-head');
-    head.appendChild(el('span', 'pop-mast-name', 'Rubyist Magazine'));
-    head.appendChild(d.num ? volNum(d.num) : el('span', 'pop-name pop-name-special', d.name));
-    pop.appendChild(photo);
-    pop.appendChild(head);
-    pop.appendChild(el('span', 'pop-date', d.date));
+    var body = el('span', 'pop-body');
+    body.appendChild(el('span', 'pop-date', d.date));
+    body.appendChild(el('span', 'pop-mast-name', 'Rubyist Magazine'));
+    body.appendChild(d.num ? volNum(d.num) : el('span', 'pop-name pop-name-special', d.name));
     if (d.items && d.items.length) {
-      pop.appendChild(el('span', 'pop-articles', d.items.concat(d.rest ? ['ほか…'] : []).join(' / ')));
+      body.appendChild(el('span', 'pop-articles', d.items.concat(d.rest ? ['ほか…'] : []).join(' / ')));
     }
+    pop.appendChild(photo);
+    pop.appendChild(body);
     pop.classList.add('show');
     var r = spine.getBoundingClientRect();
     var w = pop.offsetWidth;
