@@ -257,6 +257,21 @@ document.addEventListener('DOMContentLoaded', function () {
     return n;
   }
 
+  // _includes/volume_num.html と同じ組み（頭の 0 を薄く）
+  function volNum(num) {
+    var n = String(parseInt(num, 10));
+    var digits = el('span', 'vol-num-digits');
+    var zero = num.slice(0, num.length - n.length);
+    if (zero) digits.appendChild(el('span', 'vol-num-zero', zero));
+    digits.appendChild(document.createTextNode(n));
+    var v = el('span', 'vol-num');
+    v.appendChild(digits);
+    v.appendChild(el('span', 'vol-num-go', '号'));
+    var name = el('span', 'pop-name');
+    name.appendChild(v);
+    return name;
+  }
+
   function show(spine) {
     var d = issues[spine.getAttribute('data-key')];
     if (!d) return;
@@ -271,9 +286,21 @@ document.addEventListener('DOMContentLoaded', function () {
       photo.appendChild(img);
     }
     var body = el('span', 'pop-body');
-    body.appendChild(el('span', 'pop-date', d.date));
-    body.appendChild(el('span', 'pop-title', d.title));
-    if (d.articles) body.appendChild(el('span', 'pop-articles', d.articles));
+    var mast = el('span', 'pop-mast');
+    mast.appendChild(el('span', 'pop-mast-name', 'Rubyist Magazine'));
+    mast.appendChild(el('span', 'pop-date', d.date));
+    body.appendChild(mast);
+    body.appendChild(d.num ? volNum(d.num) : el('span', 'pop-name pop-name-special', d.name));
+    if (d.items && d.items.length) {
+      var list = el('span', 'pop-list');
+      d.items.forEach(function (t) {
+        var item = el('span', 'pop-item');
+        item.appendChild(el('span', 'pop-item-title', t));
+        list.appendChild(item);
+      });
+      body.appendChild(list);
+    }
+    if (d.rest) body.appendChild(el('span', 'pop-rest', 'ほか ' + d.rest + ' 本'));
     pop.appendChild(photo);
     pop.appendChild(body);
     pop.classList.add('show');
