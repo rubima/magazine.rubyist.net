@@ -301,6 +301,131 @@ Dir.mktmpdir('rubima-kaikan-check-') do |root|
   check.call(status.success? && missing.strip.empty?, '開巻: 生成済みの号を再検出している')
 end
 
+# 実リポジトリには原稿を追加せず、刊行（ship.rb）の初回生成・並び順・冪等性と ship.yml の設定を検証する
+Dir.mktmpdir('rubima-ship-check-') do |root|
+  posts = File.join(root, 'articles', '0067', '_posts')
+  FileUtils.mkdir_p(posts)
+  File.write(File.join(posts, '2026-07-01-index.md'), <<~MD)
+    ---
+    layout: post
+    title: Rubyist Magazine 0067 号
+    short_title: 0067号（編集中）
+    tags: 0067 index
+    wip: true
+    ---
+    {% include base.html %}
+
+    ## 公開済みの記事
+
+    {% include index_toc.md %}
+  MD
+  File.write(File.join(posts, '2026-07-02-0067-OldArticle.md'), <<~MD)
+    ---
+    layout: post
+    title: 古い記事
+    tags: "0067"
+    pickup: true
+    authors:
+      - name: 執筆者 A
+    ---
+    {% include base.html %}
+
+    この記事は pickup 指定があるため、公開日が古くても通常記事の先頭に並ぶはずです。
+  MD
+  File.write(File.join(posts, '2026-07-10-0067-NewArticle.md'), <<~MD)
+    ---
+    layout: post
+    title: 新しい記事
+    tags: "0067"
+    summary: 明示された紹介文です。
+    authors:
+      - name: 執筆者 B
+    ---
+    {% include base.html %}
+
+    本文の冒頭テキストですが、summary が明示されているのでそちらが優先されます。
+  MD
+
+  ship_script = File.join(ROOT, 'tools', 'ship.rb')
+  _, status = Open3.capture2e('ruby', ship_script, '--root', root, '0067', '2026-08-01')
+  check.call(status.success?, '刊行: 初回実行が失敗した')
+  check.call(!File.exist?(File.join(posts, '2026-07-01-index.md')), '刊行: 開巻時の WIP index が削除されていない')
+  index_path = File.join(posts, '2026-08-01-index.md')
+  foreword_path = File.join(posts, '2026-08-01-0067-ForeWord.md')
+  editors_note_path = File.join(posts, '2026-08-01-0067-EditorsNote.md')
+  check.call(File.exist?(index_path) && File.exist?(foreword_path) && File.exist?(editors_note_path), '刊行: 表紙・巻頭言・編集後記が生成されていない')
+
+  raw_index = File.read(index_path)
+  meta = YAML.safe_load(raw_index[/\A---\s*\n(.*?)\n---/m, 1], permitted_classes: [Date])
+  check.call(!meta.key?('wip') && meta['short_title'] == '0067号(2026-08)', '刊行: wip の解除または short_title の更新に失敗')
+  entries = meta['articles_in_volume']
+  expected_order = [
+    '/articles/0067/0067-ForeWord',
+    '/articles/first_step_ruby/FirstStepRuby',
+    '/articles/0067/0067-OldArticle',
+    '/articles/0067/0067-NewArticle',
+    'https://cosen.se/ruby-no-kai/RubyEventCheck',
+    '/articles/0067/0067-EditorsNote',
+  ]
+  check.call(entries.map { |e| e['id'] || e['url'] } == expected_order, '刊行: articles_in_volume の初期順が仕様と一致しない')
+  check.call(entries[2]['comment'].include?('pickup 指定があるため'), '刊行: 本文冒頭からの comment 抜粋が入っていない')
+  check.call(entries[3]['comment'] == '明示された紹介文です。', '刊行: summary からの comment 引き継ぎができていない')
+  check.call(raw_index.include?('# 古い記事') && raw_index.include?('# 新しい記事'), '刊行: 記事タイトルの YAML コメントが無い')
+
+  # 編集部が手書きした内容を保ったまま新記事追記・日付更新できるか（冪等性）
+  File.write(foreword_path, File.read(foreword_path).sub('TODO: 巻頭言の本文を書く', '手書きの巻頭言'))
+  File.write(editors_note_path, File.read(editors_note_path).sub(': Content', ': 手書きの編集後記'))
+  edited = raw_index.sub("tags: \"0067 index\"\n", "tags: \"0067 index\"\nhero_image: sample.jpg\n")
+                    .sub('明示された紹介文です。', '手書きの紹介文です。')
+                    .sub('TODO: ここは書く', '次号もお楽しみに。')
+  File.write(index_path, edited)
+  File.write(File.join(posts, '2026-08-05-0067-AddedLater.md'), <<~MD)
+    ---
+    layout: post
+    title: あとから追加された記事
+    tags: "0067"
+    authors:
+      - name: 執筆者 C
+    ---
+    {% include base.html %}
+
+    Draft PR 作成のあとに新しくマージされた記事の本文抜粋が自動で入ることを確認します。
+  MD
+
+  _, status = Open3.capture2e('ruby', ship_script, '--root', root, '0067', '2026-09-02')
+  check.call(status.success?, '刊行: 再実行が失敗した')
+  check.call(!File.exist?(index_path), '刊行: 日付変更時に古い index が残っている')
+  renamed_index = File.join(posts, '2026-09-02-index.md')
+  check.call(File.exist?(renamed_index), '刊行: 新しい日付の index が生成されていない')
+  check.call(File.read(foreword_path).include?('手書きの巻頭言'), '刊行: 既存の巻頭言が上書きされた')
+  check.call(File.read(editors_note_path).include?('手書きの編集後記'), '刊行: 既存の編集後記が上書きされた')
+
+  raw_after = File.read(renamed_index)
+  meta_after = YAML.safe_load(raw_after[/\A---\s*\n(.*?)\n---/m, 1], permitted_classes: [Date])
+  check.call(meta_after['short_title'] == '0067号(2026-09)', '刊行: 再実行で short_title の月が更新されていない')
+  check.call(meta_after['hero_image'] == 'sample.jpg', '刊行: 既存の hero_image が失われた')
+  check.call(raw_after.include?('次号もお楽しみに。'), '刊行: 既存の次号予告が上書きされた')
+  after_order = meta_after['articles_in_volume'].map { |e| e['id'] || e['url'] }
+  expected_after = [
+    '/articles/0067/0067-ForeWord',
+    '/articles/first_step_ruby/FirstStepRuby',
+    '/articles/0067/0067-OldArticle',
+    '/articles/0067/0067-NewArticle',
+    '/articles/0067/0067-AddedLater',
+    'https://cosen.se/ruby-no-kai/RubyEventCheck',
+    '/articles/0067/0067-EditorsNote',
+  ]
+  check.call(after_order == expected_after, '刊行: 再実行時の新記事挿入位置が仕様と一致しない')
+  check.call(meta_after['articles_in_volume'][3]['comment'] == '手書きの紹介文です。', '刊行: 手書きの comment が上書きされた')
+
+  ship_wf = YAML.load_file(File.join(ROOT, '.github', 'workflows', 'ship.yml'))
+  ship_pr = ship_wf.fetch('jobs').fetch('ship').fetch('steps').find { |step| step['uses'].to_s.start_with?('peter-evans/create-pull-request@') }
+  check.call(ship_pr && ship_pr.fetch('with')['draft'] == true, '刊行: ship.yml が Draft PR を作る設定になっていない')
+  ship_branch = ship_pr.fetch('with').fetch('branch').gsub('${{ steps.ship.outputs.volume }}', '0067')
+  _, status = Open3.capture2e('git', 'check-ref-format', '--branch', ship_branch)
+  check.call(status.success?, "刊行: 無効な PR ブランチ #{ship_branch}")
+end
+
 # 書いた人（authors: / guests:）に x: を書かない（表示に使わない。X のハンドルは tools/people_merges.yml に置く）
 x_in_frontmatter = Dir.glob(File.join(ROOT, 'articles', '**', '*.md')).select do |path|
   text = File.read(path)
@@ -312,4 +437,4 @@ conventions = ConventionLint.scan(ROOT)
 check.call(conventions.empty?, conventions.join("\n"))
 
 abort failures.join("\n") unless failures.empty?
-puts "OK: #{checks} checks（アンカー・目次のリンク・RSS・公開日・サムネイル・著者枠の紹介文・複数号の開巻・書き方の掟）"
+puts "OK: #{checks} checks（アンカー・目次のリンク・RSS・公開日・サムネイル・著者枠の紹介文・複数号の開巻・刊行・書き方の掟）"
