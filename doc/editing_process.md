@@ -109,16 +109,16 @@ $ bundle exec jekyll serve -I --future
 
 個別の記事や新しい号数で公開する記事が公開可能になったらリリースします。下記の手順で `master` ブランチに merge/push された記事は、GitHub Actions が[ワークフロー](/.github/workflows/jekyll.yml)を実行することでビルド・デプロイされ、GitHub Pages として https://magazine.rubyist.net/ 以下に公開されます。
 
-## 個別の記事としてリリースする場合 (開巻と編集中の号)
+## 個別の記事としてリリースする場合 — 開巻と編集中（WIP）
 
 1. 受け付けたリリース対象の記事の Pull Request を merge します
-1. 新しい号の最初の記事を merge すると、GitHub Actions ([`.github/workflows/kaikan.yml`](/.github/workflows/kaikan.yml)) がその号の編集中の表紙 (`wip: true` の `*-index.md`) を追加する Pull Request を自動で作成します (**開巻**)
+1. 新しい号の最初の記事を merge すると、GitHub Actions ([`.github/workflows/kaikan.yml`](/.github/workflows/kaikan.yml)) がその号の編集中（WIP）の表紙 (`wip: true` の `*-index.md`) を追加する Pull Request を自動で作成します (**開巻**)
    - この Pull Request を merge すると、対象号のページが「編集中」として公開され、以降その号のディレクトリに追加された記事は新しい順に自動で目次に並びます (号の表紙を手動で更新する必要はありません)
-   - 編集中の号の目次カードの紹介文は、各記事の `summary:` または本文冒頭から自動で表示されます ([紹介文のルール](./article_summaries.md))
+   - 編集中（WIP）の号の目次カードの紹介文は、各記事の `summary:` または本文冒頭から自動で表示されます ([紹介文のルール](./article_summaries.md))
    - 著者の顔アイコンは `authors:` の `github:` から自動で表示されるため、画像の事前取得は不要です
 1. 下記の「リリース時に新しい記事のURLを確認する」手順で対象の記事の URL を取得して表示内容を確認します
 
-## 新しい号数としてリリースする場合 (刊行)
+## 新しい号数としてリリースする場合 — 刊行（Ship）
 
 ### 表紙と編集後記の準備
 

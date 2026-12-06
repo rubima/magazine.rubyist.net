@@ -26,8 +26,8 @@
 
 次の手順で行います。
 
-1. 受け付けたリリース対象の記事の Pull Request を merge します（新しい号の最初の記事を merge すると、編集中の号ページの Pull Request が自動で作成されます）。
-2. 号の記事が揃ったら、表紙と編集後記を整えて Pull Request を master 向けに作成したのち merge します。
+1. 受け付けたリリース対象の記事の Pull Request を merge します（新しい号の最初の記事を merge すると、編集中（WIP）の号ページの Pull Request が自動で作成されます）。
+2. 号の記事が揃ったら、表紙と編集後記を整えて刊行（Ship）の Pull Request を master 向けに作成したのち merge します。
 
 GitHub Actions を利用して master にマージされたものから github pages にて公開されます。
 
