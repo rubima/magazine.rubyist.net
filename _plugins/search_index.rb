@@ -1,17 +1,10 @@
-# サイト内検索の索引（Issue #129 / #163）。外の検索サービスは使わず、ビルド時に JSON を焼いて search.html の JS が引く。
+# サイト内検索の索引。ビルド時に JSON を焼いて search.html の JS が引く。
 #
-# 二段に分ける（全記事の本文は文字だけで約 15MB あり、一枚にすると題で引くだけでも待たされるため）:
-#   search.json          … 目録。号（号数 → 号の目次の URL）と記事（題・URL・号・公開日・書いた人・検索用人物キー）。Liquid のページ（/search.json）
-#   search/body-N.json   … 本文の文字（NFKC 正規化済み）。記事 CHUNK 本ずつ、目録の記事と同じ順の配列。このプラグインが焼く
-# JS は目録で号数と題・書いた人を先に引いて出し、本文の束は並列数を抑えて取りに行き、届いた順に当たりを足す。
+# 全記事の本文は文字だけで約 15MB あるので二段に分ける:
+#   search.json        … 目録（号と記事の題・URL・書いた人）。Liquid のページ
+#   search/body-N.json … 本文の文字（NFKC 正規化済み）。記事 CHUNK 本ずつ、目録と同じ順の配列
 #
-# 記事の並びは site.data.home.posts（新しい順・_plugins/home_data.rb）から号の目次（tags に index）を除いたもの。
-# site.data.search に配る:
-#   posts  … 目録に載せる記事（search.json が回す。各要素は整形済み Hash）
-#   chunks … 本文の束の URL（"/search/body-0.json" …）。search.json が JS に渡す
-#   chunk  … 一束の記事数
-# 本文は記事の本文の HTML（レイアウト前の post.content）から Nokogiri で script/style・コメントを除いてテキスト化し、
-# ブロック要素の境目に空白を補って NFKC 正規化したもの。md は読むだけで書き換えない
+# site.data.search に配る: posts（目録に載せる記事）/ chunks（本文の束の URL）/ chunk（一束の記事数）
 
 require "json"
 require "nokogiri"
@@ -41,13 +34,13 @@ module Rubima
       credits = Array(post.data["credit_list"])
       guests = Array(post.data["guest_list"])
 
-      # 表示用の著者名: author_list が主。聞き手・訳・編集のみの記事（author_list が空）は credit_list にフォールバック
+      # 聞き手・訳・編集だけの記事（author_list が空）は credit_list を出す
       shown_people = authors.empty? ? credits : authors
       shown = shown_people.map { |x| x["name"].to_s.strip }.reject(&:empty?).uniq
       shown_str = shown.join("・")
       shown_low = shown_str.unicode_normalize(:nfkc).downcase
 
-      # 検索用の追加キー: 全関係者（author/credit/guest）の name / fullname / github のうち表示名に含まれない語
+      # 表示名に含まれない名前・ID も検索で当たるようにする
       extras = (authors + credits + guests).flat_map { |x| [x["name"], x["fullname"], x["github"]] }
         .map { |s| s.to_s.strip }
         .reject(&:empty?)
@@ -73,7 +66,7 @@ module Rubima
 
     class Generator < Jekyll::Generator
       safe true
-      priority :lowest   # home_data.rb（:low）が site.data.home.posts を並べた後
+      priority :lowest   # home_data.rb が site.data.home.posts を並べた後
 
       def generate(site)
         home = site.data["home"] or return

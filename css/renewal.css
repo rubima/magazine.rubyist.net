@@ -1,19 +1,13 @@
-/* るびま リニューアル CSS — 素の CSS 一本（ビルド無し。このファイルを直せばそのまま配信される）
-   —— 骨格は hibi（640px・CSS変数・ダークモード）から移植。
-   本文は静かな 740px、タイル面だけ広幅（1080px）の二段構え。
-   細かい意匠（ロゴ作字・配色詰め）は後で漆を塗る。
-   2026-07 〜 11 は Tailwind v4 で書いていた（PR #1）。Issue #66 で素の CSS に戻した（見た目据え置き）。
+/* るびま リニューアル CSS — 素の CSS 一本（ビルド無し）
 
    層は三つ。後の層ほど強い（詳細度より層の順が先に効く）:
    - base       … 要素の素地（body / a / main）
-   - components … 部品・md 語彙・JS が付け外しする状態・細工。記事 md から使う class もここ
-   - templates  … テンプレ（_layouts / _includes）の一点物。ファイルごとの節に分けてある。
-                  一点物は components の部品より常に勝つ（部品の上に一か所だけの寸法を載せる用）
+   - components … 部品・md 語彙・JS が付け外しする状態。記事 md から使う class もここ
+   - templates  … テンプレ（_layouts / _includes）の一点物。ファイルごとの節に分けてある
 
    書き方の掟:
-   - 色・幅・書体は :root のトークン（var(--color-*) 等）から引く。ダークは :root のトークンを差し替えるだけ
-   - 狭幅の折り目は 900px（narrow）と 480px（phone）の二つ。@media (max-width: 900px) / (max-width: 480px) で書く
-     （「以下」で書く。phone は narrow より後に置く）
+   - 色・幅・書体は :root のトークンから引く。ダークは :root のトークンを差し替えるだけ
+   - 狭幅の折り目は 900px（narrow）と 480px（phone）の二つ。「以下」で書き、phone は narrow より後に置く
    - CSS の入れ子（&）は使わない。Safari 17.2 未満が丸ごと読み飛ばす
    - preflight（全要素リセット）は無い。UA 既定の余白に 20 年分の記事が乗っている */
 
@@ -22,67 +16,54 @@
 /* --- デザイントークン --- */
 :root {
   color-scheme: light;
-  /* 案A「静けさ」の紙色（proto/a/style.css の --paper / --ink / --ruby / --line を移植 2026-09-19）。
-     トークン名は温存したので、記事・号・シリーズの各ページも同じ紙の上に乗る */
   --color-text: #1f1e1b;          /* 墨 */
   --color-text-sub: #726e64;      /* 墨のうすいの: 日付・補足 */
-  --color-text-quote: #4d4a43;    /* 引用の字: 墨と薄墨の間（2026-11-23 taea 判） */
+  --color-text-quote: #4d4a43;    /* 引用の字: 墨と薄墨の間 */
   --color-bg: #faf9f5;            /* 生成り: 明るい紙の地色 */
   --color-bg-soft: #f1efe7;       /* 一段深い紙: 帯・カード地 */
-  --color-accent: #ae1a2f;        /* Ruby 赤: 差し色（文字・線。ダークでは読みやすさのためピンクへ振れる） */
-  /* 面で塗る赤。差し色と違ってダークでも赤のまま（ボタン。ピンクの面は別物に見える・taea 判 2026-09-19） */
+  --color-accent: #ae1a2f;        /* Ruby 赤: 差し色（文字・線。ダークではピンクへ振れる） */
+  /* 面で塗る赤。差し色と違ってダークでも赤のまま */
   --color-ruby: #ae1a2f;
   --color-ruby-deep: #8e1526;     /* 赤ボタンの hover */
   --color-on-ruby: #faf9f5;       /* 赤い面の上の文字（反転させない） */
   --color-accent-soft: #f8e9ec;
   --color-link: #ae1a2f;
   --color-border: #e4e1d6;        /* 罫線 */
-  --color-field: #efede6;         /* ヘッダの検索の口の地: 紙より一段うすいグレー */
-  --color-pager-band: #e9e6dc;    /* 号の頭の段の下に敷く号の横移動の帯: 頭の地（--color-bg-soft）より一段濃いベージュ（Issue #194） */
-  --color-field-focus: #ffffff;   /* 打っている間の地: 白く起こす */
+  --color-field: #efede6;         /* ヘッダの検索の口の地 */
+  --color-pager-band: #e9e6dc;    /* 号の横移動の帯 */
+  --color-field-focus: #ffffff;   /* 検索の口: 打っている間の地 */
   --color-tint: #eadad1;          /* 桜鼠: 画像なしタイル・頭文字アイコンの地 */
-  --color-footer: #ae1a2f;        /* フッタの赤い面（ダークでも赤のまま一段沈める） */
+  --color-footer: #ae1a2f;        /* フッタの赤い面 */
   --radius-card: 14px;
   --container-narrow: 640px;
   --container-wide: 1080px;
-  --container-article: 740px;   /* 記事本文の幅（padding 込み。本文 17px で一行約 40 字・issue #23 で 640 → 740・#187 で 18 → 17px） */
-  /* フォント設計（Issue #6）: 英数優先 → 日本語 webfont → 各デバイスの日本語フォント
-     - 英数は ruby-lang.org に合わせて Plus Jakarta Sans（ゴシック）
-     - 日本語ゴシックは Noto Sans JP（Zen Kaku Gothic New を試着→ヒラギノ比で読み味が
-       もたつく判で乗り換え 2026-07-08。Noto は palt 持ちなので字詰めの道も開けた）
-     - serif は Noto Serif（欧文）+ Noto Serif JP（記事 h1 で使用）。
-       遍歴: Zen Old Mincho + EB Garamond（重たい判）→ Cormorant Garamond（装飾的すぎ判・
-       オールドスタイル数字も難）→ Noto 姉妹で統一 2026-07-08。設計から血縁なので調和は保証付き */
+  --container-article: 740px;   /* 記事本文の幅（padding 込み） */
+  /* 英数優先 → 日本語 webfont → 各デバイスの日本語フォント */
   --font-sans: "Plus Jakarta Sans", "Noto Sans JP", -apple-system, BlinkMacSystemFont,
                "Hiragino Sans", "Yu Gothic", sans-serif;
   --font-serif: "Noto Serif", "Noto Serif JP", "Hiragino Mincho ProN",
                 "Yu Mincho", serif;
-  /* 見出し・ロゴ用の明朝（案A は Zen Old Mincho で検分済み）。記事 h1 の --font-serif とは別系統にして、
-     Issue #6 の判（記事 h1 = Noto 姉妹）には触らない。揃えたくなったらこの1行を差し替える */
+  /* 見出し・ロゴ用の明朝。記事 h1 の --font-serif とは別系統 */
   --font-display: "Zen Old Mincho", "Noto Serif JP", "Hiragino Mincho ProN", serif;
-  /* 明朝（--font-serif / --font-display）の字間は全部これ（記事タイトルの字間 0 に揃える・2026-11-15 taea 判）。
-     明朝は字面が詰まって見えないので、ゴシックの見出しのように開けない。仮ロゴ（.brand-logo）だけは字組みの別物として除く */
+  /* 明朝（--font-serif / --font-display）の字間は全部これ。仮ロゴ（.brand-logo）だけ除く */
   --tracking-serif: 0;
-  /* 明朝は全部プロポーショナル詰め（palt）で組む（2026-11-16 taea 判）。--tracking-serif の隣に必ず添える。
-     仮ロゴ（.brand-logo）も明朝なのでこれを当てる（字間は別物のまま） */
+  /* 明朝は全部プロポーショナル詰め。--tracking-serif の隣に必ず添える（仮ロゴにも当てる） */
   --feature-serif: "palt";
 
-  /* 本棚の背表紙（装丁の地色 a / b / c と、判型の大きい号） */
+  /* 本棚の背表紙 */
   --spine-a: #f8f6ed;
   --spine-b: #efe8d8;
   --spine-c: #fcfbf7;
   --spine-wide: #e3d7be;
   --spine-wide-ink: #5d5748;
 
-  /* 脚注の番号を灯す色（触れた時・戻ってきた時・飛んだ先）。ライトは Ruby 赤の地に紙色、ダークは差し色の地に暗い字 */
+  /* 脚注の番号を灯す色（触れた時・戻ってきた時・飛んだ先） */
   --fn-lit-bg: var(--color-ruby);
   --fn-lit-fg: var(--color-on-ruby);
-  /* コードの色（Issue #93 の続き）: 本家の css/syntax.css（colorful・白地固定）の代わりに、紙と墨に合わせて仕立てる。
-     ハイライトの色は語の種類ごとに一つずつ。ライトは白っぽい紙の上で 4.5:1 以上、ダーク「夜の書斎」は地より一段明るい
-     墨色の板に、彩度を落とした色で。Ruby の予約語は Ruby 赤（ダークはピンク）で、るびまらしさをここにも */
-  --code-bg: #fffefb;           /* コードの板: 地（生成り）より一段白い紙 */
+  /* コードの色。本家の css/syntax.css（白地固定）の代わり */
+  --code-bg: #fffefb;           /* コードの板 */
   --code-border: #e4e1d6;
-  --code-inline-bg: #ece8dc;    /* 文中の code: 地より二段深い紙。地との差で拾えるように */
+  --code-inline-bg: #ece8dc;    /* 文中の code */
   --code-inline-border: #ddd8ca;
   --code-text: #2b2a26;
   --code-comment: #736e62;
@@ -97,21 +78,18 @@
   --code-line-hl: #fbf3d9;
 }
 
-/* ダーク（Issue #7 の配色スイッチ）: <html data-theme> が付いていればそれに従い、無ければ OS の
-   prefers-color-scheme に従う（= 「自動」）。data-theme は head のインラインスクリプトが localStorage から描画前に当てる。
-   同じ中身を二か所に書いている——片方だけ直すと「自動」と「ダーク固定」で色が割れるので、必ず両方直すこと。
-   ダークの差し替えは全部ここ（:root のトークン）でやる。部品の側に素の @media (prefers-color-scheme: dark) を書くと、
-   OS がダークでスイッチを「ライト」にした人にだけ効いて配色が混ざる */
+/* ダーク: <html data-theme> が付いていればそれに従い、無ければ OS の prefers-color-scheme に従う。
+   同じ中身を二か所に書いている——必ず両方直すこと（片方だけだと「自動」と「ダーク固定」で色が割れる）。
+   部品の側に素の @media (prefers-color-scheme: dark) を書かない（OS がダークでスイッチを「ライト」にした人にだけ効く） */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  /* 夜の書斎（仮仕立て 2026-09-19）: 生成りの紙をそのまま暗がりへ。無彩色の黒でなく、わずかに茶へ寄せる */
   --color-text: #e8e5dc;
   --color-text-sub: #a29d90;
   --color-text-quote: #c6c2b6;
   --color-bg: #1b1a17;
   --color-bg-soft: #24221e;
   --color-accent: #ef8396;
-  --color-ruby-deep: #c22a41;     /* 暗がりでは hover を沈めず、一段明るく起こす */
+  --color-ruby-deep: #c22a41;
   --color-accent-soft: #3a2429;
   --color-link: #ef8396;
   --color-border: #35322b;
@@ -206,16 +184,12 @@
 }
 
 @layer components {
-  /* ============================================================
-     案A「静けさ」の移植（proto/a/style.css → 本実装 2026-09-19）
-     見た目の正は proto。class は proto の名前を温存して components 層に刻んだ。
-     preflight を入れていないので、案A の面の中だけ余白とリンクを素に戻す
-     ============================================================ */
+  /* preflight を入れていないので、案A の面の中だけ余白とリンクを素に戻す */
   :where(.site-header, .home, .listing, .site-footer, .article-chrome, .vol-hero) :where(h1, h2, h3, h4, p, ul, ol, li, figure, blockquote, details, summary) { margin: 0; padding: 0; }
   :where(.site-header, .home, .listing, .site-footer, .article-chrome, .vol-hero) :where(a) { color: inherit; text-decoration: none; }
   :where(.home, .listing, .site-footer) :where(img) { max-width: 100%; display: block; }
   .site-header, .home, .site-footer { letter-spacing: 0.02em; line-height: 1.95; }
-  /* スクリーンリーダー専用テキスト（視覚的には隠しつつ読み上げ対象に残す） */
+  /* スクリーンリーダー専用テキスト */
   .sr-only {
     position: absolute;
     width: 1px;
@@ -228,11 +202,10 @@
     border: 0;
   }
 
-  /* --- ヘッダ（全ページ共通）: 紙面いっぱい、下に罫線を一本（Issue #20 で足した。見出しまわりが締まる）。
-     枠と RSS は templates 層（renewal_header.html の節）。ロゴ（.brand）はフッタと共用 --- */
+  /* --- ヘッダ（全ページ共通）。枠は templates 層（renewal_header.html の節）。ロゴ（.brand）はフッタと共用 --- */
   .site-header { border-bottom: 1px solid var(--color-border); }
   .brand { display: flex; align-items: baseline; gap: 14px; }
-  /* 仮ロゴ。作字（Issue #22）が入ったらこの節ごと差し替える */
+  /* 仮ロゴ。作字が入ったらこの節ごと差し替える */
   .brand-logo {
     font-family: var(--font-display);
     font-weight: 700;
@@ -247,9 +220,7 @@
     color: var(--color-text-sub);
     text-transform: uppercase;
   }
-  /* ヘッダの一列の幅（2026-12 「るびまとは」をフッタへ移した後）: ロゴと副題 267 + ナビ 342 + 隙間 48。
-     RSS もフッタへ寄せた。検索の口を開いたままなら + 口 280（打っている間）+ 左右の余白 96 で約 1035px。それより狭い間は口を虫眼鏡に畳み、
-     余白を 20px に詰める（約 740px）ので、メニューボタンに畳む 900px まで副題も出したまま一列に収まる（PR #184） */
+  /* 検索の口を開いたまま一列に収まるのは約 1035px から。それより狭い間は口を虫眼鏡に畳む */
   .site-nav { display: flex; flex-wrap: wrap; gap: 6px 30px; font-size: 13.5px; }
   .site-nav a {
     padding-bottom: 3px;
@@ -258,11 +229,9 @@
   }
   .site-nav a:hover { border-color: var(--color-accent); }
 
-  /* --- ナビのドロップダウン（Issue #3）: シリーズ / バックナンバー ---
-     親リンクは一覧ページへ飛ぶまま。:hover と :focus-within で開く（CSS だけ）。
-     閉じる時は visibility を 0.15s 遅らせて、親からパネルへ斜めに降りる間に消えないようにする。
-     狭幅はメニュー（Issue #20）の中の畳み物になる（下のレスポンシブ節） */
-  .site-header { position: relative; z-index: 40; }   /* パネルを本文（トップの帯・記事の箱）より上に */
+  /* --- ナビのドロップダウン: :hover と :focus-within で開く（CSS だけ）。
+     閉じる時は visibility を遅らせて、親からパネルへ斜めに降りる間に消えないようにする --- */
+  .site-header { position: relative; z-index: 40; }
   .nav-drop { position: relative; }
   .nav-drop > a { display: inline-flex; align-items: center; gap: 2px; }
   .nav-drop > a svg {
@@ -275,7 +244,7 @@
   .nav-panel {
     position: absolute;
     top: 100%;
-    left: -22px;   /* パネルの文字頭（padding 22px）を親の文字頭に揃える。中央寄せだとヘッダが二段に折れた時に左へはみ出す */
+    left: -22px;   /* パネルの文字頭を親の文字頭に揃える */
     min-width: 200px;
     padding: 18px 22px 14px;
     margin-top: 10px;
@@ -291,8 +260,8 @@
   }
   /* 親とパネルの隙間（margin-top）を見えない橋で渡す */
   .nav-panel::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px; }
-  /* 広い画面は hover / focus-within で開く。狭幅は指で触る端末なので、タップで .is-open を付け外す（js/renewal.js）。
-     狭幅で :hover を効かせると iOS の「貼り付く hover」で閉じなくなるので、広い画面に限る */
+  /* 狭幅で :hover を効かせると iOS の「貼り付く hover」で閉じなくなるので、広い画面に限る。
+     狭幅はタップで .is-open を付け外す（js/renewal.js） */
   @media (min-width: 901px) {
     .nav-drop:hover .nav-panel,
     .nav-drop:focus-within .nav-panel {
@@ -312,7 +281,6 @@
   }
   .nav-drop.is-open > a svg { transform: rotate(180deg); }
   .nav-panel ul { list-style: none; margin: 0; padding: 0; }
-  /* .site-nav a の下線（親リンク用）をパネルの中では外す */
   .site-nav .nav-panel a {
     display: block;
     padding: 4px 0;
@@ -327,17 +295,13 @@
     letter-spacing: 0.14em;
     color: var(--color-text-sub);
   }
-  /* シリーズ: 二段組（左 = インタビュー・レポート・コーナー / 右 = 連載。段の割り振りは renewal_header.html） */
+  /* シリーズ: 二段組 */
   .nav-panel-series { display: grid; grid-template-columns: auto auto; gap: 0 40px; padding-top: 24px; }
-  /* シリーズはナビの右寄り（バックナンバーの後ろ・Issue #162）で、二段組のパネルは幅がある。左揃えだと窓の右端を突き破り、
-     閉じていても（visibility: hidden でも幅は数える）横スクロールが出るので、こちらだけ親の右端に揃える */
+  /* 二段組のパネルは幅がある。左揃えだと窓の右端を突き破り、閉じていても横スクロールが出るので、親の右端に揃える */
   .nav-panel-series { left: auto; right: -22px; }
-  /* 同じ段で続くセクションの境目に罫線（インタビュー｜レポート｜コーナー） */
   .nav-group + .nav-group { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-border); }
-  /* バックナンバー: 年の碁盤 */
   .nav-panel-years ul { display: grid; grid-template-columns: repeat(4, auto); gap: 0 22px; }
   .site-nav .nav-panel-years a { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
-  /* 一覧への出口: パネルの底に罫線で区切って */
   .site-nav .nav-panel a.nav-panel-all {
     display: flex;
     align-items: center;
@@ -355,13 +319,13 @@
     .nav-panel, .nav-drop > a svg { transition: none; }
   }
 
-  /* --- 狭幅のメニューボタン（Issue #20）: 広い画面では出さない。開くと ≡ が × に替わる --- */
+  /* --- 狭幅のメニューボタン --- */
   .nav-toggle {
     display: none;
     place-items: center;
     width: 40px;
     height: 40px;
-    margin: 0 -8px 0 0;   /* 押せる面は広く、見た目の右端はロゴの左端と同じ 24px に揃える */
+    margin: 0 -8px 0 0;   /* 押せる面は広く、見た目の右端は 24px に揃える */
     padding: 0;
     border: 0;
     border-radius: 999px;
@@ -374,14 +338,12 @@
   .site-header.is-menu-open .nav-toggle-close { display: block; }
   .nav-toggle:hover { background: var(--color-bg-soft); }
 
-  /* --- 配色スイッチ（Issue #7・案ハ「三連ボタン」 見本帳 proto/a/theme-switch.html）---
-     ☀ ◐ ☾ = ライト / 自動（OS に合わせる）/ ダーク。選んでいる一つに紙色の座布団を敷く。
-     状態の正は <html data-theme>（無し = 自動）。座布団も CSS だけで決まるので、JS より先に描画されてもずれない。
-     JS は aria-checked と押した時の付け替えだけ（js/renewal.js） */
+  /* --- 配色スイッチ: ライト / 自動 / ダーク。
+     状態の正は <html data-theme>（無し = 自動）。座布団も CSS だけで決まるので、JS より先に描画されてもずれない --- */
   .theme-switch {
     display: inline-flex;
     align-items: center;
-    margin-left: 6px;   /* 区切りの縦罫は Issue #20 で外した。ナビの字面から少しだけ離す */
+    margin-left: 6px;
     line-height: 1;
   }
   .theme-seg {
@@ -392,8 +354,7 @@
     border-radius: 999px;
     border: 1px solid var(--color-border);
   }
-  /* 座布団は一枚だけ。ボタンの下を滑って、選んだものの下に止まる（案ロのスイッチの「パチッ」を移植）。
-     位置は <html data-theme> の有無と値から CSS だけで決める。一歩 = ボタン幅 28px + gap 2px */
+  /* 座布団の位置は <html data-theme> の有無と値から決める。一歩 = ボタン幅 28px + gap 2px */
   .theme-seg::before {
     content: "";
     position: absolute;
@@ -402,15 +363,15 @@
     width: 28px;
     height: 24px;
     border-radius: 999px;
-    background: var(--color-text-sub);   /* アイコンと同じ色の座布団（上に乗ったアイコンは地の色で抜く＝反転） */
+    background: var(--color-text-sub);
     transform: translateX(30px);   /* 既定 = 自動（真ん中） */
-    transition: transform 0.28s cubic-bezier(0.34, 1.32, 0.64, 1);   /* ほんの少し行き過ぎて戻る */
+    transition: transform 0.28s cubic-bezier(0.34, 1.32, 0.64, 1);
   }
   :root[data-theme="light"] .theme-seg::before { transform: translateX(0); }
   :root[data-theme="dark"] .theme-seg::before { transform: translateX(60px); }
   .theme-seg button {
     position: relative;
-    z-index: 1;   /* 座布団の上に乗る */
+    z-index: 1;
     display: grid;
     place-items: center;
     width: 28px;
@@ -425,13 +386,12 @@
     cursor: pointer;
     transition: color 0.2s ease;
   }
-  /* 押せる高さは見た目より広く取る（指で押しやすく） */
+  /* 押せる高さは見た目より広く取る */
   .theme-seg button::after { content: ""; position: absolute; inset: -10px 0; }
   .theme-seg svg { width: 16px; height: 16px; fill: currentColor; }
   .theme-seg button:hover { color: var(--color-accent); }
   .theme-seg button:focus { outline: none; }
   .theme-seg button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
-  /* 選んでいるボタンは座布団の上で地の色に抜く（hover でも赤くしない） */
   :root:not([data-theme]) .theme-seg [data-theme-set="system"],
   :root[data-theme="light"] .theme-seg [data-theme-set="light"],
   :root[data-theme="dark"] .theme-seg [data-theme-set="dark"] {
@@ -443,8 +403,7 @@
 
   .page-title { font-size: 28px; line-height: 1.5; }
 
-  /* --- 号の目次のカードの著者欄（_includes/tile_authors.html・Issue #4 / #101）: 顔を重ねて（3 人まで）名前は全員 ---
-     号のページの頭と目次の組みは templates 層（_layouts/post.html の号モード / _includes/index_toc.md の節） */
+  /* --- 号の目次のカードの著者欄（_includes/tile_authors.html） --- */
   .tile-authors { color: var(--color-text-sub); font-size: 12.5px; margin: 0; display: flex; align-items: center; gap: 8px; min-width: 0; }
   .tile-authors img,
   .tile-authors .noface { width: 22px; height: 22px; border-radius: 50%; }
@@ -452,7 +411,7 @@
   .tile-authors .noface { font-size: 10.5px; }
   .tile-authors .chip-name { white-space: normal; }
 
-  /* 本文（hibi 移植） */
+  /* 本文 */
   .post-body h1, .post-body h2 { font-size: 22px; margin: 2.2em 0 0.6em; line-height: 1.5; }
   .post-body h3 { font-size: 18px; margin: 2em 0 0.5em; }
   .post-body h4 { font-size: 16px; margin: 1.8em 0 0.4em; }
@@ -469,11 +428,10 @@
   .post-body blockquote {
     margin: 1.2em 0;
     padding: 0 1.2em;
-    border-left: 4px solid var(--color-border);   /* 罫線と同じ灰（赤から改める・2026-11-23 taea 判） */
+    border-left: 4px solid var(--color-border);
     color: var(--color-text-quote);
   }
-  /* コード（Issue #93 の続き）: 本家の syntax.css は読まず（renewal_head.html）、色はすべて上の --code-* から。
-     板は地より一段白い紙に細い罫。ハイライトの有無（pre.highlight / 素の pre）で見た目を変えない */
+  /* コード: ハイライトの有無（pre.highlight / 素の pre）で見た目を変えない */
   .post-body pre {
     background: var(--code-bg);
     border: 1px solid var(--code-border);
@@ -485,7 +443,7 @@
     line-height: 1.6;
   }
   .post-body code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; }
-  /* 文中の code: 地より二段深い紙に細い罫で、地から浮かせる。p / li だけでなく対談の dd や表の中も */
+  /* 文中の code */
   .post-body :not(pre) > code {
     padding: 1px 5px;
     border: 1px solid var(--code-inline-border);
@@ -493,7 +451,7 @@
     background: var(--code-inline-bg);
     color: var(--code-text);
   }
-  /* ハイライトの色分け（rouge のクラス）。語の種類ごとにまとめる。.err は rouge が読めない字に付けるだけなので色を付けない */
+  /* ハイライトの色分け（rouge のクラス）。.err は rouge が読めない字に付けるだけなので色を付けない */
   .highlight .hll { display: block; background: var(--code-line-hl); }
   .highlight :is(.c, .c1, .cm, .cd, .ch, .cpf, .cs) { color: var(--code-comment); font-style: italic; }
   .highlight .cp { color: var(--code-comment); }
@@ -516,42 +474,34 @@
   .highlight :is(.gp, .go) { color: var(--code-comment); }
   .highlight .gp { font-weight: 700; }
   .post-body iframe { max-width: 100%; }
-  .post-body table { border-collapse: collapse; display: block; overflow-x: auto; margin: 0 0 1.1em; }   /* 表の下も段落と同じだけ空ける（後ろの文が貼り付いていた・2026-11-21） */
+  .post-body table { border-collapse: collapse; display: block; overflow-x: auto; margin: 0 0 1.1em; }
   .post-body th, .post-body td { border: 1px solid var(--color-border); padding: 6px 12px; font-size: 14.5px; }
 
   /* ============================================================
-     記事ページ（proto/a/article.html の翻訳・issue #23 / #9）
-     見た目の正は proto。本文は .post-body（号 index と共用の素地）の上に .article-body で記事だけ上書きする。
+     記事ページ
+     本文は .post-body（号 index と共用の素地）の上に .article-body で記事だけ上書きする。
      飾り部分（見出し・サイドバー・文末・レコメンド）は .article-chrome で余白とリンクを素に戻す。
-
-     一度きりの見た目（見出し・メタ・文末の箱・ソースリンク・レコメンドの枠と最新号）は templates 層の post.html / article/*.html の節。
-     メモ: 記事タイトルは行間 1.3（1.5 から削れたハーフレディング 4px を margin-bottom: 30px で足し戻し）、
-     serif（Noto Serif）の見出しは字間 0。メタ下の罫線は見出しまわりと本文の区切りで、上下ともガッツリ空ける
+     一度きりの見た目は templates 層の post.html / article/*.html の節
      ============================================================ */
 
-  /* 記事の箱: 見出し〜文末。:has() で冒頭写真の有無も見る。
-     広い画面では「本文 740 + 間 40 + 柱 264 + 右の余白 24」= 1068px を一組にして画面の真ん中へ（Issue #90）。
-     本文は 740px の中で左右 24px 引いて組むので、右にも 24px 空けて字面の左右を揃える。
-     中の見出し・本文・文末は mx-auto のまま、右の padding で 740px の幅に押し込める */
+  /* 広い画面では「本文 740 + 間 40 + 柱 264 + 右の余白 24」= 1068px を一組にして画面の真ん中へ */
   .article-shell { position: relative; }
-  /* 本文の列: 柱の基準。柱の頭は冒頭写真 / 本文の頭（の上マージンが外へ抜けた位置）に揃う */
+  /* 本文の列: 柱の基準 */
   .article-main { position: relative; }
   @media (min-width: 1121px) {
     .article-shell { max-width: 1068px; margin: 0 auto; padding-right: 328px; }
   }
 
-  /* 本文: 画面の中央、一段組。2026-10-08 に 16px → 18px、行間は字が大きいぶん締めた（2.1 → 1.95）。
-     2026-12-01 に 18px → 17px（Issue #187。少し大きく感じたので一段落とす。行間はそのまま） */
   .article-body {
     max-width: var(--container-article);
     margin: 0 auto;
     padding: 0 24px;
     font-size: 17px;
     line-height: 1.95;
-    overflow-wrap: break-word;   /* 生の URL や長い文中の code が、狭い画面で箱を突き破らないように（はみ出す語だけ折る。表の列の幅は変えない） */
+    overflow-wrap: break-word;   /* 生の URL や長い文中の code が箱を突き破らないように */
   }
   .article-body h2 {
-    margin: 60px 0 30px;   /* PC 幅。罫線の上を詰め、罫線の下（見出しの懐）を広く。スマホは下の 480px 以下で 80 / 36 のまま */
+    margin: 60px 0 30px;
     padding-top: 40px;
     border-top: 1px solid var(--color-border);
     font-family: var(--font-serif);
@@ -561,22 +511,22 @@
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
   }
-  /* 記事の頭の h2 はメタ下の罫線の直後なので、区切りの罫線と上 padding は要らない */
+  /* 記事の頭の h2 はメタ下の罫線の直後なので、区切りの罫線は要らない */
   .article-body > h2:nth-child(1 of :where(:not(.toc-anchor))) { border-top: none; padding-top: 0; }
   /* メタ下の罫線から本文の頭までの空き */
-  .article-shell .article-body:not(.author-note, .author-note-shared) > :nth-child(1 of :where(:not(.toc-anchor))) { margin-top: 64px; }   /* 文末の著者紹介（同じ .article-body）には効かせない */
+  .article-shell .article-body:not(.author-note, .author-note-shared) > :nth-child(1 of :where(:not(.toc-anchor))) { margin-top: 64px; }   /* 文末の著者紹介には効かせない */
   .article-body h3 {
-    margin: 62px 0 22px;   /* 行間 1.6 → 1.4 で削れたハーフレディング（約 2px）を足し戻し */
+    margin: 62px 0 22px;
     font-family: var(--font-sans);
     font-weight: 700;
     font-size: 22px;
     line-height: 1.4;
   }
-  /* 目次から飛んだ見出しを画面の天井に貼り付かせない（柱の sticky の位置 40px と揃える） */
+  /* 目次から飛んだ見出しを柱の sticky の位置（40px）に揃える */
   .article-body :is(h2, h3) { scroll-margin-top: 40px; }
   .toc-anchor { position: absolute; scroll-margin-top: 40px; }
-  .article-body h4 { margin: 47px 0 17px; font-size: 18px; line-height: 1.4; }   /* 1.7 → 1.4 の削れ（約 3px）を足し戻し */
-  /* 文字を伴う見出しの話者アイコン（JS が判定）だけを一行に並べる。画像だけの見出しは図版のまま */
+  .article-body h4 { margin: 47px 0 17px; font-size: 18px; line-height: 1.4; }
+  /* 文字を伴う見出しの話者アイコン（JS が判定） */
   .article-body img.heading-icon {
     display: inline-block;
     max-height: 1.8em;
@@ -586,32 +536,29 @@
     border-radius: 8px;
   }
   .article-body p { margin: 0 0 30px; }
-  .article-body :is(p, li, dd) { letter-spacing: 0.02em; }   /* 地の文・箇条書き・定義の字間をさり気なく開ける（Issue #187・2026-12-01） */
-  .article-body :is(p, li, dd) code { letter-spacing: normal; }   /* 文中のコードは等幅のまま。字間を継がせない */
-  .article-body table { margin-bottom: 30px; }   /* 段落と同じ空き */
-  /* 本文の画像は左寄せ（Issue #126）。画像は拡大しないので、列より狭い小さな画像だけが左に寄り、列いっぱいの画像は変わらない */
+  .article-body :is(p, li, dd) { letter-spacing: 0.02em; }
+  .article-body :is(p, li, dd) code { letter-spacing: normal; }   /* 字間を継がせない */
+  .article-body table { margin-bottom: 30px; }
   .article-body img { margin: 44px 0; border-radius: var(--radius-card); }
   .article-body td img { margin: 0; }
-  /* 書影を続けた段落（JS が .img-row を付ける）は横に並べ、底を揃える。狭い画面では折り返す */
+  /* 書影を続けた段落（JS の .img-row）は横に並べ、底を揃える */
   .article-body p.img-row { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: flex-end; gap: 16px 24px; margin: 44px 0; }
   .article-body p.img-row img { margin: 0; }
-  /* md の写真だけの段落（JS の .photo-row）: 写真は底でなく頭で揃え、折り返して縦に積まれた時も詰まりすぎないよう縦横同じ空き */
+  /* md の写真だけの段落（JS の .photo-row） */
   .article-body p.photo-row { align-items: flex-start; gap: 24px; }
-  /* 文の混じる段落の中で書影だけをくるんだ帯（JS の span.img-row）。段落の下の空き 30px と合わせて上下 44px */
+  /* 文の混じる段落の中で書影だけをくるんだ帯（JS の span.img-row） */
   .article-body span.img-row { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: flex-end; gap: 16px 24px; margin: 44px 0 14px; }
   .article-body span.img-row img { margin: 0; }
-  /* ツイートの埋め込みの下の空き。X の部品が style 属性で上下 10px を書き込むので !important でしか効かない（2026-11-21 taea 判: 下を倍に） */
-  /* YouTube の埋め込み（md に生の iframe。全部段落の外に一つで置かれている）。行内のままだと下が 10px しか空かないので、写真と同じ 44px に（2026-11-23 taea 判） */
+  /* YouTube の埋め込み（md に生の iframe） */
   .article-body iframe { display: block; margin-bottom: 44px; }
-  .article-body .twitter-tweet-rendered { margin-bottom: 20px !important; }   /* 表で写真を並べた記事（0060 長野 等）。一枚ずつの上下の空きを枡の中では外す（2026-11-21） */
-  /* 本文のリンクは下線でリンクと分かるように（Issue #170。それまでは触れた時だけ下罫が出て、地の文と見分けにくかった） */
+  .article-body .twitter-tweet-rendered { margin-bottom: 20px !important; }   /* X の部品が style 属性で余白を書き込むので !important でしか効かない */
   .article-body a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .article-body a:hover { text-decoration-thickness: 2px; }
-  .article-body pre { margin: 0 0 30px; font-size: 14.5px; }   /* 下の空きを段落と同じ 30px に（UA 既定の 1em だと次の段落に詰まる） */
-  /* Liquid の highlight タグで書いたコードは figure.highlight に包まれて出る（281 本）。UA 既定の figure の左右 40px でコードの板が本文幅より凹むので外し、空きは中の pre に任せる（Issue #157） */
+  .article-body pre { margin: 0 0 30px; font-size: 14.5px; }
+  /* Liquid の highlight タグで書いたコードは figure.highlight に包まれる。UA 既定の figure の左右 40px を外す */
   .article-body figure.highlight { margin: 0; }
   .article-body th, .article-body td { font-size: 15.5px; }
-  /* インタビューの対話: md の定義リスト（話者\n: 発言）をそのまま受ける。md 無改造の掟 */
+  /* インタビューの対話: md の定義リストをそのまま受ける */
   .article-body dl { margin: 0 0 30px; }
   .article-body dt {
     margin-bottom: 4px;
@@ -622,8 +569,7 @@
   }
   .article-body dd { margin: 0 0 30px; }
   .article-body dd > p:last-child { margin-bottom: 0; }
-  /* インタビューの収録メモ（聞き手・語り手・日にち）: 対話と区別して色面の箱に。
-     md では素の定義リストなので、JS が「最初の dt が『聞き手』」の dl に .rec-note を付ける */
+  /* インタビューの収録メモ（JS が .rec-note を付ける） */
   .article-body dl.rec-note {
     margin: 40px 0;
     padding: 28px 32px;
@@ -636,23 +582,20 @@
   .article-body .rec-note dt:first-child { margin-top: 0; }
   .article-body .rec-note dd { margin: 0; }
 
-  /* 注（Issue #41）: md の脚注 [^1] を kramdown が sup.a.footnote / div.footnotes に焼いたものをそのまま受ける。
-     本文が主賓なので、本文中の番号は小さな「題箋」にして声を落とし、文末の注は一段小さい字で罫の下にまとめる。
-     番号の札は本文側と注側で同じ形にして「この 2 と、あの 2」が目で結べるようにする。
-     飛んだ先（:target）はうすく色を敷いて、どこへ来たか分かるように（動きは色が引くだけ） */
+  /* 注: kramdown が焼いた sup.a.footnote / div.footnotes をそのまま受ける。番号の札は本文側と注側で同じ形 */
   .article-body sup[role="doc-noteref"] {
-    vertical-align: 0.4em;   /* super だと行が押し広がるので、ずらすだけにする */
+    vertical-align: 0.4em;   /* super だと行が押し広がる */
     line-height: 0;
-    margin: 0 0.35em;   /* 前後の字との間合い（左右とも約 5px）。札が字に貼り付いて見えないように */
+    margin: 0 0.35em;
     scroll-margin-top: 30vh;
   }
   .article-body a.footnote,
   .article-body .footnotes li::before {
     display: inline-block;
     min-width: 1.6em;
-    padding: 2.5px 4px 3.5px;   /* 数字は字面が下に寄って見えるので、上下の余白を 0.5px ずつ振って目の中央へ（1px だと上へ行き過ぎた） */
+    padding: 2.5px 4px 3.5px;   /* 数字は字面が下に寄って見えるので上下を振る */
     border-radius: 4px;
-    background: var(--color-text-sub);  /* 題箋: 墨のうすいの地に紙色で抜く（ダークでは反転して明るい地に暗い字）。赤は触れた時と飛んだ先だけ */
+    background: var(--color-text-sub);
     color: var(--color-bg);
     font-family: var(--font-sans);
     font-size: 11px;
@@ -662,16 +605,14 @@
     text-align: center;
   }
   .article-body a.footnote { text-decoration: none; transition: background-color .15s, color .15s; }
-  /* 触れた時・注から ↩ で戻ってきた番号・飛んだ先の注の番号は Ruby 赤に灯す。
-     ダークは差し色（ピンク）の地に暗い字で抜き、リンクや目次のいまの節と同じトーンに揃える（色は :root の --fn-lit-*） */
+  /* 触れた時・注から戻ってきた番号・飛んだ先の注の番号を灯す */
   .article-body a.footnote:hover,
   .article-body sup[role="doc-noteref"]:target a.footnote,
   .article-body .footnotes li:target::before { background: var(--fn-lit-bg); color: var(--fn-lit-fg); }
 
-  /* 脚注の前に md の「----」を置いた記事（約 155 本）は、脚注の上の罫線と二重になるので md の方を消す（2026-11-21） */
+  /* 脚注の前に md の「----」を置いた記事は、脚注の上の罫線と二重になるので md の方を消す */
   .article-body hr:has(+ .footnotes) { display: none; }
-  /* 「----」のすぐ後ろが h2 の所（10 本。0009 Comments 等）も、h2 の上の罫と二重になるので md の方を消す。
-     間に md 自前の目次があった所は、js/renewal.js が目次（と「目次」の見出し）を外して残す空の印 .toc-anchor を飛ばして見る（2026-11-26 taea 判） */
+  /* 「----」のすぐ後ろが h2 の所も同じ。間に js/renewal.js が残す空の印 .toc-anchor があれば飛ばして見る */
   .article-body hr:has(+ h2),
   .article-body hr:has(+ .toc-anchor + h2),
   .article-body hr:has(+ .toc-anchor + .toc-anchor + h2) { display: none; }
@@ -686,21 +627,21 @@
     content: "脚注";
     display: block;
     margin-bottom: 16px;
-    font-family: var(--font-sans);   /* 明朝より、文末の「著者について」と同じゴシックの札書きに揃える */
+    font-family: var(--font-sans);
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.2em;
-    color: var(--color-text-sub);   /* 注は本文の従者なので差し色を使わず墨のうすいので */
+    color: var(--color-text-sub);
   }
-  .article-body .footnotes ol { margin: 0; padding: 0; list-style: none; counter-reset: fn; }   /* li を grid にすると list-item の連番が消えるので自前で数える */
+  .article-body .footnotes ol { margin: 0; padding: 0; list-style: none; counter-reset: fn; }   /* li を grid にすると連番が消えるので自前で数える */
   .article-body .footnotes li {
     display: grid;
-    grid-template-columns: 2.8em 1fr;   /* 番号の札と注の本文の間合い（札の右に約 23px。2.4em の約 17px から一呼吸ぶん広げた） */
+    grid-template-columns: 2.8em 1fr;
     align-items: baseline;
     margin: 0 -10px 6px;
     padding: 4px 10px;
     border-radius: 8px;
-    overflow-wrap: anywhere;   /* 生の URL をそのまま書いた注が箱を突き破らないように */
+    overflow-wrap: anywhere;
     counter-increment: fn;
     scroll-margin-top: 30vh;
     transition: background-color .6s;
@@ -708,23 +649,21 @@
   .article-body .footnotes li::before { content: counter(fn); justify-self: start; }
   .article-body .footnotes li:target { background: var(--color-bg-soft); }
   .article-body .footnotes li::before { transition: background-color .15s, color .15s; }
-  .article-body .footnotes li > * { grid-column: 2; }   /* 段落が二つ以上ある注も右の列に積む */
+  .article-body .footnotes li > * { grid-column: 2; }
   .article-body .footnotes li > p { margin: 0; }
   .article-body .footnotes li > p + p { margin-top: 8px; }
   .article-body a.reversefootnote { margin-left: 0.2em; text-decoration: none; color: var(--color-text-sub); font-size: 0.9em; }
   .article-body a.reversefootnote:hover { color: var(--color-accent); }
 
-  /* 文末の署名: 箱と文字は templates 層（post.html の節）。顔の寸法だけはここ——
-     author_face.html の img は読めないと onerror で span.noface に化けて class が飛ぶので、親から当てる */
+  /* 顔の寸法は親から当てる（author_face.html の img は読めないと span.noface に化けて class が飛ぶ） */
   .article-sign > img, .article-sign > .noface { width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; background: var(--color-bg); }
   .article-sign > .noface { font-size: 20px; background: var(--color-tint); }
 
-  /* 本文から切り出した著者紹介（_plugins/author_note.rb）。中身は md 由来なので .article-body の組版に乗せて小さくする */
-  .author-note-title { margin: 0 0 18px; font-size: 11px; letter-spacing: 0.2em; color: var(--color-accent); scroll-margin-top: 40px; }   /* 柱の「ほか N 人」「登場する人」から飛んでくる */
-  /* 著者ごとの塊。二人からは横に二枚ずつ並べ、間に縦罫。三人目からは段を変えて横罫を引く。一人なら横いっぱい（2026-11-20） */
+  /* 本文から切り出した著者紹介（_plugins/author_note.rb）。中身は md 由来なので .article-body の組版に乗せる */
+  .author-note-title { margin: 0 0 18px; font-size: 11px; letter-spacing: 0.2em; color: var(--color-accent); scroll-margin-top: 40px; }
+  /* 著者ごとの塊。二人からは横に二枚ずつ並べる */
   .author-grid { display: grid; grid-template-columns: 1fr 1fr; }
-  /* 罫は疑似要素で引く（2026-11-23 taea 判）: 縦罫は段の中身の高さだけ（横罫と交わらず上下に空きを残す）、
-     横罫は段の頭の枚（奇数番目）から二枚ぶん横いっぱい（奇数人の最後の段でも右端まで伸びる） */
+  /* 罫は疑似要素で引く（縦罫は横罫と交わらせない。横罫は奇数人の最後の段でも右端まで伸ばす） */
   .author-entry { position: relative; min-width: 0; }
   .author-entry:only-child { grid-column: 1 / -1; }
   .author-entry:nth-child(odd):not(:only-child) { padding-right: 28px; }
@@ -733,36 +672,31 @@
   .author-entry:nth-child(n+3) { margin-top: 24px; padding-top: 24px; }
   .author-entry:nth-child(even):nth-child(n+3)::before { top: 24px; }
   .author-entry:nth-child(odd):nth-child(n+3)::after { content: ""; position: absolute; top: 0; left: 0; width: 200%; border-top: 1px solid var(--color-border); }
-  /* 最後の段が一人だけの時も、空き枠との境に縦罫（上の段の縦罫の続き） */
+  /* 最後の段が一人だけの時も、空き枠との境に縦罫 */
   .author-entry:nth-child(odd):nth-child(n+3):last-child::before { content: ""; position: absolute; top: 24px; bottom: 0; right: 0; border-right: 1px solid var(--color-border); }
   .author-note-shared { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border); }
-  /* 書いた人の後に続く「登場する人」の見出し（Issue #80 / #101）。書いた人の塊と罫線で分ける */
   .author-grid + .author-note-title { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); }
-  /* 聞き手・訳・編集は名前の札だけ */
-  /* 聞き手・訳・編集の札（著者枠と柱の「書いた人」の名前の後ろ。名前の頭を揃える） */
+  /* 聞き手・訳・編集の札 */
   .sign-role { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--color-border); border-radius: 4px;
     font-size: 11px; font-weight: 400; line-height: 1.6; color: var(--color-text-sub); vertical-align: 0.15em; white-space: nowrap; }
-  /* 著者枠の名前の下の GitHub（Issue #78 / #101）。名前と ID は別の行。X は出さない（2026-11-20 taea 判） */
   .sign-name { display: flex; flex-direction: column; align-items: flex-start; row-gap: 2px; }
   .sign-links { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; font-weight: 400; }
   .sign-links a { display: inline-flex; align-items: center; gap: 5px; color: var(--color-text-sub); }
   .sign-links a:hover { color: var(--color-accent); }
   .sign-links svg { width: 13px; height: 13px; flex-shrink: 0; fill: currentColor; }
-  /* 紹介文は顔の下に、顔の左端に揃えて置く */
   .article-sign + :is(.author-note, .sign-bio) { margin-top: 16px; }
-  .article-body:is(.author-note, .author-note-shared) { max-width: none; padding-right: 0; padding-left: 0; font-size: 15px; line-height: 1.75;   /* 紹介文は本文より少し詰める（2026-11-20） */ }
+  .article-body:is(.author-note, .author-note-shared) { max-width: none; padding-right: 0; padding-left: 0; font-size: 15px; line-height: 1.75; }
   .article-body:is(.author-note, .author-note-shared) ul { padding-left: 1.4em; }
   :is(.author-note, .author-note-shared) > :last-child, :is(.author-note, .author-note-shared) dd:last-child { margin-bottom: 0; }
   .article-body:is(.author-note, .author-note-shared) :is(p, ul, dl, dd) { margin-bottom: 12px; }
   .article-body:is(.author-note, .author-note-shared) > :last-child { margin-bottom: 0; }
   .article-body:is(.author-note, .author-note-shared) dt { margin: 0; font-size: inherit; }
   .article-body:is(.author-note, .author-note-shared) img { max-width: 160px; margin: 8px 0; }
-  /* 紹介文のリンクは本文と同じ差し色（著者枠は .article-chrome のリセットの内側で、リンクの色が地の文に戻っていた） */
+  /* 著者枠は .article-chrome のリセットの内側なので、リンクの色を差し色に戻す */
   .article-body:is(.author-note, .author-note-shared) a:not(.footnote) { color: var(--color-accent); }
   /* 照合できなかった節は人名が h3 / h4 のまま並ぶ */
   .article-body:is(.author-note, .author-note-shared) :is(h2, h3, h4) { margin: 18px 0 4px; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.6; }
   .article-body:is(.author-note, .author-note-shared) :is(h2, h3, h4):first-child { margin-top: 0; }
-  /* スマホは一枚ずつ縦に積み、横罫で分ける */
   @media (max-width: 480px) {
     .author-grid { grid-template-columns: 1fr; }
     .author-grid > .author-entry:nth-child(n) { padding-right: 0; padding-left: 0; }
@@ -771,12 +705,10 @@
     .author-entry + .author-entry { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-border); }
   }
 
-  /* ---------- 記事の頭の肩書きとメタ（Issue #93）: 項目の間に短い縦罫。肩書き（号 | シリーズ）とメタで共用 ---------- */
-  /* 罫は項目の枠線でなく、項目の前に置く 1px の棒（::before）。枠線だと罫の長さが行の高さ（line-height）に
-     縛られるが、棒なら行の高さ＝題との間合いはそのままに、罫だけ字の高さほど（0.9em）に詰められる。左右の間合いは 16px ずつ */
+  /* ---------- 記事の頭の肩書きとメタ: 項目の間に短い縦罫 ----------
+     罫は項目の枠線でなく、項目の前に置く 1px の棒（::before）。枠線だと罫の長さが行の高さに縛られる */
   .meta-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 6px; list-style: none; }
-  /* 項目そのものは flex にしない（flex の中では「0064 号」「日付 掲載」の空白が詰まる）。棒は行の中の inline-block で、
-     字面の真ん中に来るよう少し沈める */
+  /* 項目そのものは flex にしない（flex の中では「0064 号」「日付 掲載」の空白が詰まる） */
   .meta-row > * + *::before {
     content: "";
     display: inline-block;
@@ -786,41 +718,38 @@
     vertical-align: -0.1em;
     background: var(--color-border);
   }
-  /* 著者の小さな顔。共著は少し重ねる。縁取りは帯の地色で抜く。寸法は親から（onerror で img が span.noface に化けるため） */
+  /* 著者の小さな顔。寸法は親から（onerror で img が span.noface に化けるため） */
   .meta-author { display: inline-flex; align-items: center; gap: 8px; }
-  .meta-translation { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }   /* 訳の記事へ（日本語 ⇄ English） */
+  .meta-translation { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
   .meta-faces { display: inline-flex; }
   .meta-faces > img, .meta-faces > .noface { width: 22px; height: 22px; border-radius: 50%; background: var(--color-bg); box-shadow: 0 0 0 2px var(--color-bg-soft); }
   .meta-faces > .noface { font-size: 10px; background: var(--color-tint); }
   .meta-faces > * + * { margin-left: -6px; }
-  /* スマホ幅は著者名で行が折れやすい。折れた行の頭に罫が残らないよう、著者は一行に独り立ちさせて次の罫を外す */
+  /* 折れた行の頭に罫が残らないよう、著者は一行に独り立ちさせて次の罫を外す */
   @media (max-width: 480px) {
     .meta-row > .meta-author { flex-basis: 100%; justify-content: center; }
     .meta-row > .meta-author + *::before { content: none; }
   }
 
-  /* ---------- 右サイドバー: 本文の列（.article-main）の右に列と同じ高さの柱を立て、その中で sticky。
-     箱が尽きる（＝レコメンドに入る）とサイドバーも一緒に流れて重ならない。
-     本文との仕切りは余白だけ（Issue #90 で罫線を試したが、無い方が静かで良い判） ---------- */
+  /* ---------- 右サイドバー: 本文の列（.article-main）の右に列と同じ高さの柱を立て、その中で sticky ---------- */
   .article-rail-col {
     position: absolute;
-    top: 0;             /* 本文の列（.article-main）の頭 = 冒頭写真 / 本文の頭 */
+    top: 0;
     bottom: 0;
-    right: -304px;      /* 列（740）の右へ 304 はみ出す ＝ 柱の右端が一組（1068）の右端から 24px 内側（本文の字の左と対称） */
+    right: -304px;      /* 列（740）の右へはみ出す。柱の右端は一組（1068）の右端から 24px 内側 */
     width: 264px;       /* 本文との間の余白 32px + 中身 232px */
     padding-left: 32px;
   }
   .article-rail {
     position: sticky;
-    top: 40px;          /* スクロール中は画面上端から 40px で止まる */
+    top: 40px;
     display: flex;
     flex-direction: column;
     max-height: calc(100vh - 80px);
     font-size: 12.5px;
     line-height: 1.8;
   }
-  /* 書いた人（柱と狭幅の枠で共用）。文字は templates 層（article/rail_author.html の節）。
-     枠と .who の余白は狭幅で組み替わり、顔は .article-sign と同じ事情で親から寸法を当てる */
+  /* 書いた人（柱と狭幅の枠で共用）。顔は .article-sign と同じ事情で親から寸法を当てる */
   .rail-author { padding-bottom: 20px; border-bottom: 1px solid var(--color-border); }
   .rail-author .who { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
   .rail-author .who > img, .rail-author .who > .noface { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: var(--color-bg-soft); }
@@ -829,7 +758,7 @@
   .rail-toc { min-height: 0; padding: 20px 0; overflow-y: auto; border-bottom: 1px solid var(--color-border); }
   .rail-toc h4 { margin-bottom: 12px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.22em; color: var(--color-text-sub); }
   .rail-toc ul { list-style: none; }
-  /* 項目の頭にグレーの点（Issue #93）。点は一行目の字の真ん中（行の高さ 1.6em の半分）に置く。h3 は一段下げて点も小さく */
+  /* 項目の頭にグレーの点 */
   .rail-toc li { position: relative; margin-bottom: 8px; padding-left: 13px; line-height: 1.6; }
   .rail-toc li::before {
     content: "";
@@ -845,35 +774,33 @@
   }
   .rail-toc li.h3 { margin-left: 14px; }
   .rail-toc li.h3::before { top: calc(0.8em - 1.5px); width: 3px; height: 3px; }
-  /* md に目次を書いた記事だけ h4 以下も拾う（js/renewal.js の deepToc）。一段ずつ下げ、字も一回り小さく */
+  /* md に目次を書いた記事だけ h4 以下も拾う（js/renewal.js の deepToc） */
   .rail-toc li:is(.h4, .h5, .h6) { margin-left: 28px; font-size: 0.92em; }
   .rail-toc li:is(.h5, .h6) { margin-left: 42px; }
   .rail-toc li:is(.h4, .h5, .h6)::before { top: calc(0.8em - 1.5px); width: 3px; height: 3px; }
   .rail-toc a { color: var(--color-text); transition: color 0.15s ease; }
   .rail-toc a:hover { color: var(--color-accent); }
-  /* いま読んでいる節（JS が li に .is-current。押した時もスクロールで読み進めた時も付け替わる） */
+  /* いま読んでいる節（JS が li に .is-current） */
   .rail-toc li.is-current::before { background: var(--color-accent); opacity: 1; }
   .rail-toc li.is-current > a { color: var(--color-accent); }
 
   .rail-share { display: flex; gap: 10px; align-items: center; padding-top: 18px; }
 
-  /* 柱の一番上の題（Issue #93）: 柱が貼り付いた時（JS が .article-rail に .is-stuck）だけ、上からすっと開く。
-     grid の 0fr → 1fr で高さを畳んだまま持たせ、開く時に下の著者たちが滑らかに押し下がるようにする */
+  /* 柱の一番上の題: 柱が貼り付いた時（.is-stuck）だけ開く。grid の 0fr → 1fr で高さを滑らかに開く */
   .rail-title {
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
     transition: grid-template-rows 0.3s ease, opacity 0.3s ease;
   }
-  /* 上向きの矢印を題の上の真ん中に乗せ、題は柱の幅いっぱいに使う（矢印は HTML では題の後ろ。order で上へ）。
-     矢印は普段は隠し、触れた時（キーボードで焦点が来た時も）だけ浮かべる。場所は取ったままなので題は動かない */
+  /* 矢印は HTML では題の後ろ。order で上へ */
   .rail-title > a {
     display: flex;
     flex-direction: column;
     gap: 2px;
     min-height: 0;
     overflow: hidden;
-    font-family: var(--font-sans);   /* 柱の他の字（著者・目次）と同じゴシックで、柱の中で浮かせない */
+    font-family: var(--font-sans);
     font-size: 14px;
     font-weight: 700;
     line-height: 1.55;
@@ -884,24 +811,20 @@
   .rail-title svg { order: -1; flex-shrink: 0; align-self: center; width: 20px; height: 20px; fill: currentColor; opacity: 0; transform: translateY(3px); transition: opacity 0.2s ease, transform 0.2s ease; }
   .rail-title > a:is(:hover, :focus-visible) svg { opacity: 0.8; transform: none; }
   .article-rail.is-stuck .rail-title { grid-template-rows: 1fr; opacity: 1; }
-  /* 開いた時だけ、題の下に罫線と余白（畳んでいる間は高さ 0 なので付けない） */
   .article-rail.is-stuck .rail-title > a { padding-bottom: 18px; border-bottom: 1px solid var(--color-border); }
-  /* 題の下の空きは次の枠の上に持たせる: 書いた人の枠は貼り付いた時だけ上に 20px、目次はもともと上に 20px（padding）。
-     題の側に margin を持たせると、書いた人の無い記事（0049 RubyKaigi2014 等）で目次の上が二重に空いていた（2026-11-23 taea 判） */
+  /* 題の下の空きは次の枠の上に持たせる（題の側に margin を持たせると、書いた人の無い記事で目次の上が二重に空く） */
   .article-rail.is-stuck .rail-author { padding-top: 20px; }
   @media (prefers-reduced-motion: reduce) { .rail-title, .rail-title svg { transition: none; } }
 
   /* 狭い画面だけ現れる三枠（著者・目次・共有） */
   .mobile-rail { display: none; }
 
-  /* ---------- レコメンド（一呼吸空けて）: 枠・三段組・最新号は templates 層（article/recommend.html の節）。
-     列（.reco-col）は同じ行がループで並ぶ部品なので class ---------- */
+  /* ---------- レコメンド: 枠・三段組・最新号は templates 層（article/recommend.html の節） ---------- */
   .reco-col h4 { margin-bottom: 18px; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; color: var(--color-text-sub); }
   .reco-col ul { list-style: none; border-top: 1px solid var(--color-border); }
   .reco-col li { border-bottom: 1px solid var(--color-border); }
   .reco-col li > a { display: block; padding: 13px 2px; font-size: 13.5px; line-height: 1.7; }
   .reco-col li > a:hover { color: var(--color-accent); }
-  /* 見出しの「NNNN 号 ›」等は号の表紙へのリンク（Issue #121・2026-12-02 taea 判）。矢印は .section-more と同じ文法 */
   .reco-col h4 a { transition: color 0.2s ease; }
   .reco-col h4 a:hover { color: var(--color-accent); }
   .reco-col h4 a svg {
@@ -916,7 +839,7 @@
   .reco-col h4 a:hover svg { transform: translateX(3px); }
   .reco-col .m { display: block; margin-top: 2px; font-size: 11.5px; color: var(--color-text-sub); }
 
-  /* 畳む境目: 本文と柱の一組（1068px）の外に、ヘッダと同じくらいの余白（左右 24px 以上）が取れなくなる幅から下 */
+  /* 畳む境目: 本文と柱の一組（1068px）の外に左右 24px 以上の余白が取れなくなる幅 */
   @media (max-width: 1120px) {
     .article-rail-col { display: none; }
     .mobile-rail {
@@ -939,7 +862,7 @@
     .mobile-rail .mr-toc summary { cursor: pointer; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; }
     .mobile-rail .mr-toc .rail-toc { padding: 12px 0 0; border: none; }
     .mobile-rail .mr-toc li:last-child { margin-bottom: 0; }
-    /* SHARE: 画面下に浮かせる。下へ読み進めている間は沈んで隠れ、上へ戻ると浮かぶ（js: .is-hidden） */
+    /* SHARE: 画面下に浮かせる（js: .is-hidden） */
     .mobile-rail .rail-share {
       position: fixed;
       left: 50%;
@@ -958,7 +881,7 @@
       transform: translate(-50%, calc(100% + 24px));
     }
   }
-  /* スマホ幅は 16px に落とす（PC の 17px のままだと一行の字数が足りない） */
+  /* PC の 17px のままだと一行の字数が足りない */
   @media (max-width: 480px) {
     .article-body { font-size: 16px; }
     .article-body h2 { margin-top: 80px; padding-top: 36px; font-size: 25px; }
@@ -970,8 +893,7 @@
     .article-body :is(a.footnote, .footnotes li) { transition: none; }
   }
 
-
-  /* 記事リスト（hibi 移植） */
+  /* 記事リスト */
   .post-list { list-style: none; margin: 12px 0 0; padding: 0; }
   .post-list li {
     display: flex;
@@ -985,9 +907,7 @@
   .post-list a:hover { color: var(--color-accent); }
 
   /* ---------- トップページの枠 ---------- */
-  .home { padding: 0; }   /* base の main { padding: 0 20px } を外す（帯を紙面いっぱいに敷くため） */
-  /* 紙面は 1080px いっぱい + 左右ガター 24px（proto は .section が .wrap の padding を上書きしていて
-     デスクトップで実質 1080px。狭い画面でガターが消える proto 側の綻びはここで繕った） */
+  .home { padding: 0; }   /* 帯を紙面いっぱいに敷くため、base の main の padding を外す */
   .home-wrap { max-width: calc(var(--container-wide) + 48px); margin: 0 auto; padding-left: 24px; padding-right: 24px; }
   .home-section { padding-top: 110px; }
 
@@ -1005,7 +925,7 @@
     font-feature-settings: var(--feature-serif);
   }
 
-  /* リンクの作法（全サイト共通の文法）: 既定グレー → hover で Ruby 赤 + chevron が 3px 右へ */
+  /* リンクの作法（全サイト共通）: 既定グレー → hover で Ruby 赤 + chevron が 3px 右へ */
   .section-more {
     display: inline-flex;
     align-items: center;
@@ -1037,9 +957,8 @@
   }
   .title-link:hover svg { fill: var(--color-accent); transform: translateX(3px); }
 
-  /* ---------- ヒーロー: 最新号 ----------
-     帯・二段組・肩書き・号の題・目次・写真は templates 層（home/hero.html の節）。本棚と同じ地色の帯（純白は試して不採用。経緯は proto/a/style.css）。
-     目次の著者欄（.hc-author）は顔の寸法を親から当てる都合で class（onerror で img が span.noface に化けるため） */
+  /* ---------- ヒーロー: 最新号（一点物は templates 層の home/hero.html の節） ----------
+     目次の著者欄（.hc-author）は顔の寸法を親から当てる */
   .hc-author {
     flex-shrink: 0;
     display: flex;
@@ -1056,8 +975,7 @@
   .hc-author img { background: var(--color-bg); }
   .hc-author .noface { font-size: 9.5px; }
 
-  /* ヒーローのスライドショー（Issue #29-1）。どの 1 枚が出ているかは JS が is-active を付け替えるので class。
-     重ねた写真をふわっと入れ替えるだけで、横へは流さない。「視差効果を減らす」の人は切り替えも一瞬に */
+  /* ヒーローのスライドショー（JS が is-active を付け替える） */
   .hero-slide {
     position: absolute;
     inset: 0;
@@ -1122,18 +1040,16 @@
   .btn:hover { background: var(--color-ruby-deep); transform: translateY(-1px); }
   .btn:hover svg { transform: translateX(3px); }
 
-  /* ---------- 号数の組み（_includes/volume_num.html。ヒーローとバックナンバー一覧の見開きで共用） ----------
-     数字と「号」の大きさは置き場所が決める。頭の 0 は薄墨（墨のうすいのを半分に。ダークでも地に沈む） */
+  /* ---------- 号数の組み（_includes/volume_num.html） ----------
+     数字と「号」の大きさは置き場所が決める */
   .vol-num { display: inline-flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
   .vol-num-digits { line-height: 1; }
   .vol-num-zero { color: var(--color-text-sub); opacity: 0.45; transition: color 0.2s ease, opacity 0.2s ease; }
-  /* リンクに触れた時は、頭の 0 も薄墨をやめて号数ぜんぶ（0065）がリンクの赤に染まる */
   a:hover .vol-num-zero,
   a:focus-visible .vol-num-zero { color: inherit; opacity: 1; }
 
   /* ---------- 最新記事カード ---------- */
-  /* 罫線グリッド: カードは gap で等幅を保ち、罫線は擬似要素でガター中央に引く。
-     縦罫線は記事間のみ（左右端には引かない）、段の折り返しには全幅の横罫線 */
+  /* 罫線グリッド: カードは gap で等幅を保ち、罫線は擬似要素でガター中央に引く */
   .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 60px 48px; }
   .card { display: block; position: relative; min-width: 0; }
   .card::before {
@@ -1143,8 +1059,7 @@
     border-left: 1px solid var(--color-border);
   }
   .card:nth-child(4n+1)::before { content: none; }
-  /* 横罫の位置取りは全カードに配っておく。狭幅で 2〜4 枚目にも罫を引き直す時、ここが n+5 の中にしか無いと
-     その 3 枚だけ static のまま潰れて罫が消える（シリーズ詳細のスマホで上の数枚に罫が無かった・PR #98） */
+  /* 横罫の位置取りは全カードに配っておく（n+5 の中にしか無いと、狭幅で 2〜4 枚目の罫が消える） */
   .card::after { position: absolute; }
   .card:nth-child(n+5)::after {
     content: "";
@@ -1153,8 +1068,7 @@
   }
   .card:nth-child(4n+1)::after { left: 0; }
 
-  /* カードの中身（写真・色面タイル・日付・題）は templates 層（home/card.html の節）。写真の無い記事は桜鼠の色面 + 大きな明朝
-     （3色ローテは 2026-08-08 に引き算して一色に）。proto の .tile / .card-tile は号 index の記事タイルと紛れるので名前ごと消えた */
+  /* カードの中身は templates 層（home/card.html の節） */
 
   .author-chip {
     display: flex;
@@ -1164,7 +1078,7 @@
     color: var(--color-text-sub);
   }
   .author-chip img { width: 24px; height: 24px; border-radius: 50%; background: var(--color-bg-soft); }
-  /* GitHub アバターが無い著者の頭文字（地色はタイルと同じ桜鼠） */
+  /* 顔の無い著者の頭文字 */
   .noface {
     width: 24px; height: 24px;
     border-radius: 50%;
@@ -1178,7 +1092,6 @@
     line-height: 1;
     flex-shrink: 0;
   }
-  /* 共著（2名）: 顔を少し重ねて両方出す（RULES 3） */
   .chip-stack { display: inline-flex; flex-shrink: 0; }
   .chip-stack .noface,
   .chip-stack img { box-shadow: 0 0 0 2px var(--color-bg); }
@@ -1193,7 +1106,6 @@
     left: -100px; top: 0; bottom: 0;
     border-left: 1px solid var(--color-border);
   }
-  /* 行（一覧・サムネ・題・号）は templates 層（home/index_list.html の節） */
 
   /* ---------- 本棚（全バックナンバー） ---------- */
   .shelf-band {
@@ -1203,7 +1115,7 @@
   }
   .shelf-scroller {
     overflow-x: auto;
-    scrollbar-width: none;   /* スクロールバーは隠す（ボタン + 端フェードが合図） */
+    scrollbar-width: none;
     padding: 0 48px;
     -webkit-mask-image: linear-gradient(to right, #000 90%, transparent);
             mask-image: linear-gradient(to right, #000 90%, transparent);
@@ -1248,12 +1160,12 @@
     display: flex;
     align-items: flex-end;
     gap: 5px;
-    height: 174px;        /* 年ラベルの頭上ぶんを含む */
+    height: 174px;
     width: max-content;
-    padding-top: 12px;    /* hover の浮き（-8px）が scroller に切られないように */
+    padding-top: 12px;    /* hover の浮きが scroller に切られないように */
     box-sizing: content-box;
   }
-  /* 棚板: 着地中の本の下辺線とちょうど重なって一本に同化する */
+  /* 棚板 */
   .shelf::after {
     content: "";
     position: absolute;
@@ -1261,18 +1173,18 @@
     border-top: 1px solid var(--color-border);
   }
 
-  /* 背表紙: 天地の箔押し線 + 丸背の陰。陰は前の半分の濃さ（Issue #25。ベタはさびしいので薄く残す）。号数は縦書き・上寄り */
+  /* 背表紙 */
   .spine {
     position: relative;
     flex: 0 0 27px;
     box-sizing: border-box;
     height: 128px;
     border-radius: 3px 3px 0 0;
-    border: 1px solid var(--color-border);   /* 下辺も引く: 浮いた時に本の裾が抜けないように */
+    border: 1px solid var(--color-border);   /* 浮いた時に本の裾が抜けないよう下辺も引く */
     writing-mode: vertical-rl;
     font-size: 10px;
     letter-spacing: 0.12em;
-    line-height: 25px;   /* 背の内幅(27 - 枠2)と同値 = 行箱が背幅いっぱい = 号数が X センターに */
+    line-height: 25px;   /* 背の内幅（27 - 枠 2）と同値にして号数を中央に */
     color: var(--color-text-sub);
     padding-top: 10px;
     transition: transform 0.2s ease;
@@ -1290,8 +1202,7 @@
   .spine:focus-visible { outline: 1.5px solid var(--color-accent); outline-offset: 1.5px; }
   .spine b { font-weight: 700; }
 
-  /* 装丁（RULES 7）: 地色 = 号数 % 3、判型 = 号数 % 4、節目の号は Ruby 赤。
-     proto の .h1〜.h4 は目次の li.h3 と衝突するので spine-h* に改名 */
+  /* 装丁: 地色 = 号数 % 3、判型 = 号数 % 4、節目の号は Ruby 赤 */
   .spine-a { background-color: var(--spine-a); }
   .spine-b { background-color: var(--spine-b); }
   .spine-c { background-color: var(--spine-c); }
@@ -1305,7 +1216,7 @@
     color: #f3e3dc;
     --foil: rgba(243, 227, 220, 0.55);
   }
-  /* 数字じゃない号（特集号）: 厚さは同じ・別装丁。号名は1行に収め「…」で字切り */
+  /* 特集号（号数の無い号） */
   .spine-wide {
     font-size: 9px;
     letter-spacing: 0.06em;
@@ -1317,7 +1228,7 @@
     text-overflow: ellipsis;
   }
 
-  /* 刊行年ゲージ（5年毎）: 刊行ペースの疎密がそのまま歴史になる */
+  /* 刊行年ゲージ */
   .year-mark {
     position: relative;
     flex: 0 0 1px;
@@ -1375,14 +1286,14 @@
   .shelf-pop .pop-title { display: block; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
   .shelf-pop .pop-articles { display: block; font-size: 11.5px; color: var(--color-text-sub); line-height: 1.75; }
 
-  /* ---------- 共通フッタ: Ruby 赤の面（RULES 10） ---------- */
+  /* ---------- 共通フッタ: Ruby 赤の面 ---------- */
   .site-footer {
     background: var(--color-footer);
     color: var(--fpaper);
     padding: 76px 48px 0;
-    --fpaper: #faf9f5;                    /* 赤地の上の紙色（ダークでも反転させない） */
-    --fline: rgba(250, 249, 245, 0.3);    /* 赤地の上の罫線 */
-    --fsub:  rgba(250, 249, 245, 0.72);   /* 赤地の上のうすい文字 */
+    --fpaper: #faf9f5;
+    --fline: rgba(250, 249, 245, 0.3);
+    --fsub:  rgba(250, 249, 245, 0.72);
   }
   .btn-ghost {
     display: inline-block;
@@ -1429,7 +1340,6 @@
 
   .site-footer .brand-sub { color: var(--fsub); }
 
-  /* 遊びの紅玉: 赤地の上では白玉になって呼吸を続ける */
   .ruby-dot {
     display: inline-block;
     align-self: center;
@@ -1445,9 +1355,7 @@
 
   /* ---------- レスポンシブ ---------- */
   @media (max-width: 900px) {
-    /* --- 狭幅のメニュー（Issue #20）: ヘッダはロゴとボタンの一列。ナビはヘッダの真下に敷くパネルに畳み、
-       ボタン（.nav-toggle）で .site-header に .is-menu-open を付け外す（js/renewal.js）。
-       行は指で押せる高さ（約 50px）に、罫線で区切る。シリーズ / バックナンバーはパネルの中の畳み物 */
+    /* --- 狭幅のメニュー: ナビはヘッダの真下のパネルに畳み、.is-menu-open で開く（js/renewal.js） --- */
     .nav-toggle { display: grid; }
     .site-nav {
       position: absolute;
@@ -1458,7 +1366,7 @@
       flex-direction: column;
       flex-wrap: nowrap;
       gap: 0;
-      max-height: calc(100dvh - 84px);   /* ヘッダの高さぶん引いて、長くなったらパネルの中だけ転がす */
+      max-height: calc(100dvh - 84px);   /* 長くなったらパネルの中だけ転がす */
       overflow-y: auto;
       overscroll-behavior: contain;
       padding: 4px 20px 28px;
@@ -1479,7 +1387,7 @@
     .site-nav > a:hover, .nav-drop > a:hover { border-color: var(--color-border); color: var(--color-accent); }
     .nav-drop > a { justify-content: space-between; }
     .nav-drop > a svg { width: 20px; height: 20px; }
-    /* 畳み物: 浮かせず流れの中に開く。枠も影も外して、字下げだけで親との親子を見せる */
+    /* 畳み物: 浮かせず流れの中に開く */
     .nav-drop { position: static; }
     .nav-panel {
       position: static;
@@ -1503,11 +1411,9 @@
     .nav-panel::before { content: none; }
     .nav-panel-series { grid-template-columns: 1fr 1fr; gap: 0 24px; padding-top: 12px; }
     .site-nav .nav-panel a { white-space: normal; }
-    .nav-panel-years ul { grid-template-columns: repeat(4, max-content); gap: 0 32px; }   /* タブレット幅で年が間延びしないよう、字の幅で詰める */
+    .nav-panel-years ul { grid-template-columns: repeat(4, max-content); gap: 0 32px; }
     .site-nav .nav-panel a.nav-panel-all { margin-top: 12px; }
-    /* 配色スイッチはパネルの底、行の頭（左端）に揃えて置く。指で押すので一回り大きく:
-       ボタン 28×24 → 36×30、アイコン 16 → 18（押せる高さは広い画面と同じく ::after で上下に水増し）。
-       座布団の一歩も ボタン幅 36 + gap 3 = 39px に掛け直す */
+    /* 配色スイッチ: 指で押すので一回り大きく。座布団の一歩も ボタン幅 36 + gap 3 = 39px に掛け直す */
     .theme-switch { margin: 22px 0 0; }
     .theme-seg { gap: 3px; }
     .theme-seg button { width: 36px; height: 30px; }
@@ -1533,10 +1439,9 @@
     .site-footer { padding: 56px 24px 0; }
   }
   @media (max-width: 480px) {
-    /* ヘッダのシリーズ・ドロップダウンは一段に。左段（インタビュー〜コーナー）と連載の境目にも罫線 */
+    /* ヘッダのシリーズ・ドロップダウンは一段に */
     .nav-panel-series { grid-template-columns: minmax(0, 1fr); }
     .nav-col + .nav-col { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-border); }
-    /* 1列: 縦罫線は無し、記事間は横罫線のみ */
     .cards { grid-template-columns: minmax(0, 1fr); gap: 36px; }
     .card:nth-child(n)::before { content: none; }
     .card:nth-child(n)::after { content: none; }
@@ -1547,15 +1452,13 @@
     }
     .shelf-scroller { padding: 0 24px; }
     .footer-links { gap: 32px; }
-    .footer-brand .brand-sub { display: none; }   /* 最下段はロゴ二つで手一杯 */
+    .footer-brand .brand-sub { display: none; }
     .footer-links > div + div { padding-left: 32px; }
   }
 }
 
 /* ============================================================
-   templates 層: テンプレ（_layouts / _includes）の一点物
-   components 層より常に強い。部品の class に一か所だけの寸法を載せる時もここ。
-   節はファイルごと。テンプレを開いて出てきた class は、そのファイル名の節を引けば見つかる
+   templates 層: テンプレ（_layouts / _includes）の一点物。節はファイルごと
    ============================================================ */
 @layer templates {
 
@@ -1563,7 +1466,7 @@
   .wrap-narrow, .wrap-wide { margin-inline: auto; padding-top: 32px; padding-bottom: 64px; }
   .wrap-narrow { max-width: var(--container-narrow); }
   .wrap-wide { max-width: var(--container-wide); }
-  /* シリーズ詳細（series.html）のスマホ: 説明文つきのカードは一枚が長いので、罫の上下をトップより広く取る（taea 判 PR #98） */
+  /* シリーズ詳細のスマホ: 説明文つきのカードは一枚が長いので、罫の上下を広く取る */
   @media (max-width: 480px) {
     .series .cards { gap: 56px; }
     .series .card:nth-child(n+2)::after { top: -28px; }
@@ -1573,29 +1476,26 @@
   .site-header {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;   /* ロゴ・検索の口・ナビを全部ヘッダの縦の真ん中へ（taea 赤字 PR #184。前は字の並び線で揃えていた） */
+    align-items: center;
     justify-content: space-between;
     gap: 10px 24px;
-    padding: 32px 48px;   /* 真ん中揃えにして詰まった分を足し、高さは前と同じ約 106px に保つ */
+    padding: 32px 48px;
   }
-  /* ヘッダの副題は号のページの誌名（.vol-mast-name）と同じ太さ・墨にして、ロゴと上下の真ん中で揃える（taea 赤字 PR #184） */
   .site-header .brand { align-items: center; }
   .site-header .brand-logo { font-size: 34px; line-height: 1.2; }
-  .site-header .brand-sub { position: relative; top: 1px; font-weight: 700; color: var(--color-text); line-height: 1; }   /* 欧文の字面は上に寄るので 1px 下げてロゴの字面の芯に合わせる */
+  .site-header .brand-sub { position: relative; top: 1px; font-weight: 700; color: var(--color-text); line-height: 1; }   /* 欧文の字面は上に寄る */
   @media (min-width: 901px) {
     .site-nav { align-items: center; }
-    /* ナビの字は下線ぶんの余白（padding-bottom 3px）で箱の上に寄る。上にも同じだけ足して字の芯を箱の真ん中へ */
+    /* ナビの字は下線ぶんの余白（padding-bottom 3px）で箱の上に寄るので、上にも同じだけ足す */
     .site-nav > a, .nav-drop > a { padding-top: 3px; }
-    /* ロゴは明朝の字面が箱の下寄り。1.5px 持ち上げて字の芯をヘッダの真ん中へ（検索の口・ナビと揃う） */
+    /* 明朝の字面は箱の下寄り */
     .site-header .brand { position: relative; top: -1.5px; }
-    .site-header .brand-logo { position: relative; top: -1px; }   /* ひらがなの字面だけさらに 1px 上げる（taea 判。副題はそのまま） */
+    .site-header .brand-logo { position: relative; top: -1px; }
   }
   @media (max-width: 900px) {
     .site-header { align-items: center; padding: 16px 20px; }
   }
-  /* 検索の口（_includes/site_search.html・Issue #129 / #163）: 罫線一本の小さな枠に虫眼鏡。
-     広い画面はロゴの右（.site-search-bar。右の余白を auto にしてナビを右端へ押す・taea 赤字 PR #184）、
-     狭幅はメニューのパネルの一番上（.site-search-panel）に指で押せる幅いっぱいの枠で置く。二つは画面の幅で出し分ける */
+  /* 検索の口（_includes/site_search.html）。広い画面はロゴの右（.site-search-bar）、狭幅はメニューのパネルの一番上（.site-search-panel） */
   .site-search { position: relative; display: inline-flex; align-items: center; align-self: center; }
   .site-search-bar { margin-right: auto; }
   .site-search-panel { display: none; }
@@ -1623,12 +1523,12 @@
   .site-search input::placeholder { color: var(--color-text-sub); }
   .site-search input:focus { outline: none; border-color: var(--color-accent); background: var(--color-field-focus); width: 280px; }
   @media (min-width: 901px) and (max-width: 1039px) {
-    /* ナビの一列を保つため、ここでは虫眼鏡ぶんまで細くして、押したら開く。
-       開いた枠は行の流れから浮かせてナビの上に重ねる（白い地で覆う。押し出すとヘッダが二段に折れる） */
+    /* ナビの一列を保つため虫眼鏡ぶんまで細くして、押したら開く。
+       開いた枠は行の流れから浮かせる（押し出すとヘッダが二段に折れる） */
     .site-search-bar { width: 40px; height: 39px; }
     .site-search-bar:focus-within { z-index: 10; }
-    .site-header { padding-left: 20px; padding-right: 20px; }   /* 畳む幅では左右の余白も詰める（taea 判） */
-    .site-search-bar .site-search-icon { z-index: 2; left: 12px; transition: left 0.2s ease; }   /* 畳んだ丸（40px）の真ん中に。字面の重心で 1px 右（taea 判） */
+    .site-header { padding-left: 20px; padding-right: 20px; }
+    .site-search-bar .site-search-icon { z-index: 2; left: 12px; transition: left 0.2s ease; }
     .site-search-bar:focus-within .site-search-icon { left: 14px; }
     .site-search input { width: 40px; padding-right: 0; cursor: pointer; }
     .site-search-bar input:not(:focus) { color: transparent; caret-color: transparent; }
@@ -1647,26 +1547,25 @@
     .site-search input, .site-search-bar .site-search-icon { transition: none; }
   }
 
-  /* 打った字を消す「×」（type="search" に Chrome / Safari が出す）: ブラウザ既定の青い × を Material Symbols Outlined の close に替え、
-     灰色で置いて触れたら赤（taea 判 PR #184）。ヘッダの口と検索ページの枠で共用。Firefox は × を出さない */
+  /* type="search" の「×」（Chrome / Safari）を Material Symbols の close に替える */
   .site-search input::-webkit-search-cancel-button,
   .search-form input::-webkit-search-cancel-button {
     -webkit-appearance: none;
     appearance: none;
     width: 18px;
     height: 18px;
-    margin: 0 -6px 0 6px;   /* 枠の丸みの内側まで右へ寄せる（taea 判） */
+    margin: 0 -6px 0 6px;
     background-color: var(--color-text-sub);
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z'/%3E%3C/svg%3E") center / contain no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z'/%3E%3C/svg%3E") center / contain no-repeat;
     cursor: pointer;
     transition: background-color 0.2s ease;
   }
-  .search-form input::-webkit-search-cancel-button { margin-right: 0; }   /* 検索ページの枠は字の余白が大きいので寄せない（ヘッダの口だけ右へ） */
+  .search-form input::-webkit-search-cancel-button { margin-right: 0; }
   .site-search input::-webkit-search-cancel-button:hover,
   .search-form input::-webkit-search-cancel-button:hover { background-color: var(--color-accent); }
 
-  /* ---------- search.html（サイト内検索・Issue #129 / #163） ---------- */
+  /* ---------- search.html（サイト内検索） ---------- */
   .search-form { display: flex; gap: 10px; max-width: 640px; }
   .search-form input {
     flex: 1;
@@ -1730,7 +1629,6 @@
   .search-hit:last-child { border-bottom: 1px solid var(--color-border); }
   .search-hit a { display: block; padding: 18px 0; }
   .search-hit a:hover .search-hit-title { color: var(--color-accent); }
-  /* 題はゴシック（taea 赤字 PR #184）。触れた時は題が赤に、号数の行と抜き書きは墨に起きる */
   .search-hit-title { display: block; font-family: var(--font-sans); font-weight: 700; font-size: 18px; line-height: 1.6; }
   .search-hit-meta { display: block; margin-top: 4px; font-size: 12.5px; letter-spacing: 0.04em; color: var(--color-text-sub); transition: color 0.2s ease; }
   .search-hit-snippet { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.85; color: var(--color-text-sub); overflow-wrap: anywhere; transition: color 0.2s ease; }
@@ -1757,7 +1655,6 @@
     line-height: 1.2;
     text-align: center;
   }
-  /* 号数の字は号のページの頭（.vol-title）と同じ明朝（taea 赤字 PR #184） */
   .search-volume-list .vol-num {
     gap: 3px;
     font-family: var(--font-display);
@@ -1808,13 +1705,13 @@
     .footer-org img { height: 28px; }
   }
 
-  /* ---------- _includes/author_byline.html（柱の「書いた人」。名前の下に GitHub のマークと ID） ---------- */
+  /* ---------- _includes/author_byline.html ---------- */
   .byline-link:hover { color: var(--color-accent); }
   .byline-handle { display: flex; align-items: center; gap: 5px; width: fit-content; font-size: 13px; font-weight: 400; color: var(--color-text-sub); }
   .byline-handle svg { width: 13px; height: 13px; flex-shrink: 0; fill: currentColor; }
 
-  /* ---------- _layouts/post.html: 号モード（号のページ。Issue #4） ---------- */
-  .volume { padding: 0; }   /* base の main { padding: 0 20px } を外す（頭の帯と写真を紙面いっぱいに敷くため） */
+  /* ---------- _layouts/post.html: 号モード（号のページ） ---------- */
+  .volume { padding: 0; }   /* 帯を紙面いっぱいに敷くため、base の main の padding を外す */
   .volume-main { max-width: calc(var(--container-wide) + 48px); margin: 0 auto; padding: 64px 24px 110px; }
   .volume .post-body > :first-child,
   .volume .vol-prose > :first-child,
@@ -1825,7 +1722,7 @@
     margin-left: auto;
     margin-right: auto;
   }
-  /* 案内以外の目次原稿（md）の節見出しは明朝に、下罫を一本 */
+  /* 目次原稿（md）の節見出し */
   .volume .post-body > h2,
   .volume .vol-prose > h2 {
     margin: 88px auto 28px;
@@ -1839,15 +1736,13 @@
     font-feature-settings: var(--feature-serif);
   }
   .volume .post-body > h2:first-child { margin-top: 0; }
-  /* 特集号の地の文（volume_content フィルタが section.vol-prose にくるむ）: 紙面いっぱいの幅で一段に流す。
-     目次との間には紙面いっぱいの罫を一本（Ruby200SpecialEn・kaigi_on_rails・本文に目次を書いた preRubyKaigi2017〜2019 等。
-     Issue #186。左右二段も試したが読みにくかったので一段に・2026-12-01 taea 判）。目次の後ろの地の文は目次の下罫から空けるだけ */
+  /* 特集号の地の文（volume_content フィルタの section.vol-prose）: 紙面いっぱいの幅で一段に流す */
   .volume .post-body > .vol-prose { max-width: none; }
   .vol-prose + .vol-toc { margin-top: 72px; padding-top: 72px; border-top: 1px solid var(--color-border); }
   .vol-toc + .vol-prose { margin-top: 88px; }
-  /* 地の文の写真は、紙面いっぱいの一段の左端に揃える（真ん中に寄せると幅の広い紙面で浮く。RubyKaigi2006・2026-12-01 taea 判） */
+  /* 真ん中に寄せると幅の広い紙面で浮くので、写真は左端に揃える */
   .vol-prose img { margin-left: 0; margin-right: 0; }
-  /* 創刊号（0001 号）のあいさつ（volume_content フィルタが section.vol-greeting にくるむ）: 紙面いっぱいに広げ、下に罫線を一本引いて目次と分ける */
+  /* 創刊号のあいさつ（volume_content フィルタの section.vol-greeting） */
   .vol-greeting { margin: 0 0 56px; padding-bottom: 48px; border-bottom: 1px solid var(--color-border); }
   .vol-greeting > h2 {
     margin: 0 0 28px;
@@ -1862,13 +1757,12 @@
   }
   .vol-greeting > :first-child { margin-top: 0; }
   .vol-greeting > :last-child { margin-bottom: 0; }
-  /* 特集号の目次のすぐ後ろの地の文（gihyo.jp の告知等）も同じ組みで、目次から空けて置く */
+  /* 特集号の目次のすぐ後ろの地の文 */
   .vol-greeting-after { margin-top: 56px; }
-  /* 目次の無い特集号（post.html の .is-single。本文が一枚の記事になっている号）: 頭を広く空け、
-     本文と後ろの案内（おねがい）の間に紙面いっぱいの罫線を一本。罫の上下の空きは揃える（2026-11-29 taea 判） */
+  /* 目次の無い特集号（.is-single） */
   .volume-main.is-single { padding-top: 96px; }
   .volume-main.is-single .post-body > :not(.vol-notice) + .vol-notice { margin-top: 72px; padding-top: 72px; border-top: 1px solid var(--color-border); }
-  /* 次号予告・おねがい: 左の見出し列は小さく、右は残り。本文の高さだけ縦罫を引く */
+  /* 次号予告・おねがい: 左に見出し、右に本文 */
   .vol-notice {
     display: grid;
     grid-template-columns: minmax(100px, calc((100% - 48px) / 8)) minmax(0, 1fr);
@@ -1879,7 +1773,7 @@
   .vol-notice-body { min-width: 0; padding-left: 24px; border-left: 1px solid var(--color-border); font-size: 14px; line-height: 1.9; }
   .vol-notice-body > :first-child { margin-top: 0; }
   .vol-notice-body > :last-child { margin-bottom: 0; }
-  /* 見出しの長い案内（「レポーター紹介」・volume_content が .is-wide を付ける）がある号は、その号の案内の左の列を全部広げて揃える */
+  /* 見出しの長い案内（.is-wide）がある号は、その号の案内の左の列を全部広げて揃える */
   .volume .post-body:has(> .vol-notice.is-wide) > .vol-notice { grid-template-columns: 148px minmax(0, 1fr); }
   @media (max-width: 480px) {
     .vol-notice { grid-template-columns: minmax(0, 88px) minmax(0, 1fr); margin: 30px 0; }
@@ -1887,10 +1781,7 @@
     .vol-notice .vol-notice-title { padding-right: 14px; }
     .vol-notice-body { padding-left: 14px; }
   }
-  /* 「目次」の見出しは volume_content フィルタが外し、その下の記事名を一段上げる。
-     古い号の記事名は h2 になっても、目次の行の字の組みで見せる */
-  /* 本文に目次を書いている号（0064 号まで。articles_in_volume に移すまでの姿）: 見出しの頭の title_mark.gif を外して、
-     罫線で区切った目次の行に（題 → 書いた人 → 紹介）。md は無改造 */
+  /* 本文に目次を書いている号（0064 号まで）: 見出しの頭の title_mark.gif を外して、罫線で区切った目次の行に */
   .volume :is(.post-body, .vol-prose) > :is(h2, h3, h4) > img[src$="title_mark.gif"] { display: none; }
   .volume :is(.post-body, .vol-prose) > :is(h2, h3):has(> img[src$="title_mark.gif"]) {
     margin: 20px auto 0;
@@ -1910,8 +1801,7 @@
   .volume :is(.post-body, .vol-prose) > :is(h2, h3):has(> img[src$="title_mark.gif"]) + p,
   .volume :is(.post-body, .vol-prose) > :is(h2, h3):has(> img[src$="title_mark.gif"]) + p + p { margin: 6px auto 0; font-size: 13.5px; line-height: 1.8; color: var(--color-text-sub); }
   .volume :is(.post-body, .vol-prose) > :is(h2, h3):has(> img[src$="title_mark.gif"]):first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-  /* 節見出し（下罫つき）のすぐ後ろの行（間に前書きの段落が一つあっても）は上罫を引かない。罫が二重になる
-     （preRubyKaigi2017〜2019 の目次・2026-11-30 taea 判） */
+  /* 節見出し（下罫つき）のすぐ後ろの行は上罫を引かない（罫が二重になる） */
   .volume :is(.post-body, .vol-prose) > h2:not(:has(> img[src$="title_mark.gif"])) + :is(h2, h3):has(> img[src$="title_mark.gif"]),
   .volume :is(.post-body, .vol-prose) > h2:not(:has(> img[src$="title_mark.gif"])) + p + :is(h2, h3):has(> img[src$="title_mark.gif"]) { padding-top: 0; border-top: 0; }
   @media (max-width: 900px) {
@@ -1926,11 +1816,11 @@
     .volume-main.is-single .post-body > :not(.vol-notice) + .vol-notice { margin-top: 52px; padding-top: 52px; }
   }
 
-  /* ---------- _includes/volume/hero.html（号のページの頭: 流れる写真の帯 → 題字の段） ---------- */
+  /* ---------- _includes/volume/hero.html ---------- */
   .vol-hero { background: var(--color-bg-soft); }
-  /* 写真の帯: サイトヘッダの直下に隙間なく、窓の端から端まで。写真は高さを揃えて元の縦横比のまま並べ、右から左へ流す。
-     列は二回並べてあるので、半分（-50%）送ったところで頭に戻すと継ぎ目が出ない。隙間は gap でなく写真の右の余白で取る
-     （gap だと半分の境目に一つ足りず、戻る時に 3px 跳ねる）。速さは写真の数に比例させて、何枚の号でも同じ速さに見せる */
+  /* 写真の帯: 列は二回並べてあるので、半分（-50%）送ったところで頭に戻すと継ぎ目が出ない。
+     隙間は gap でなく写真の右の余白で取る（gap だと半分の境目に一つ足りず、戻る時に 3px 跳ねる）。
+     速さは写真の数に比例させて、何枚の号でも同じ速さに見せる */
   .vol-reel { --reel-h: clamp(220px, 22vw, 360px); position: relative; overflow: hidden; background: var(--color-tint); }
   /* JS が操作を有効にしてから動かす。再生位置は animation-play-state で保つ */
   .vol-reel-track { display: flex; width: max-content; animation: vol-reel calc(var(--reel-n) * 9s) linear infinite paused; }
@@ -1963,9 +1853,8 @@
   .vol-reel.is-playing .vol-reel-toggle .i-pause { display: block; }
   /* 1 枚の号: 流さずに横いっぱい */
   .vol-reel-still img { display: block; width: 100%; height: var(--reel-h); object-fit: cover; }
-  /* 題字の段: 左に誌名・発行年月・号数、縦の罫を挟んで右に誌の紹介 */
-  /* 前の号・次の号の矢印（Issue #181）は .vol-hero-band（窓幅いっぱい）の左右の端に浮かべる。題字と紹介は 1080px の列のまま動かさない。
-     列の外に矢印の置き場が無い幅（1320px 以下）は、段の一番下の左右に置く（下の @media (max-width: 1320px)） */
+  /* 題字の段。前の号・次の号の矢印は .vol-hero-band（窓幅いっぱい）の左右の端に浮かべる。
+     列の外に置き場が無い幅（1320px 以下）は段の一番下に置く */
   .vol-hero-band { position: relative; }
   .vol-hero-head {
     display: grid;
@@ -1975,16 +1864,14 @@
     padding: 52px 24px 56px;
   }
   .vol-hero-nophoto .vol-hero-head { padding-top: 60px; padding-bottom: 60px; }
-  /* 特集号（号数の無い号。写真の帯の有る無しに関わらず）: 題字の下に誌の紹介を同じ列で流す。縦の罫は立てない（2026-11-30 taea 判） */
+  /* 特集号: 題字の下に誌の紹介を同じ列で流す */
   .vol-hero-stack .vol-hero-head { grid-template-columns: minmax(0, 1fr); }
   .vol-hero-stack .vol-hero-id { padding-right: 0; }
   .vol-hero-stack .vol-hero-side { max-width: none; margin-top: 20px; padding: 0; border-left: 0; }
-  .vol-hero-id { align-self: center; padding-right: 56px; }   /* 右の段（紹介と巻頭言）が高くなっても、題字は段の上下の真ん中に（Issue #155 の赤字） */
-  /* 題字はバックナンバー一覧の見開き（.bn-mast）・トップの最新号（.hero-eyebrow）と同じ字の組み: 誌名 → 発行年月 → 大きな号数 */
+  .vol-hero-id { align-self: center; padding-right: 56px; }
   .vol-mast { display: flex; flex-direction: column; gap: 6px; }
   .vol-mast-name { font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: 0.38em; text-transform: uppercase; }
   .vol-mast-date { font-size: 12.5px; letter-spacing: 0.08em; color: var(--color-text-sub); }
-  /* 罫は題字の段の高さいっぱいに引き、紹介（と編集中の号のお知らせ）は罫の右で上下の真ん中に */
   .vol-hero-side {
     display: flex;
     flex-direction: column;
@@ -2000,10 +1887,9 @@
     line-height: 2.05;
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
-    color: var(--color-text);   /* 薄墨でなく墨（2026-11-18 taea 判） */
+    color: var(--color-text);
   }
-  /* 巻頭言: 誌の紹介の下に、小さな「巻頭言」→ 明朝の題 → 書いた人を縦に積む（Issue #155。目次の一行から移した）。
-     触れた時は「巻頭言」の字と題を朱に（字は Issue #193）、書いた人は墨に・顔を少し大きく（号の目次のカードと同じ振る舞い） */
+  /* 巻頭言 */
   .vol-foreword {
     display: flex;
     flex-direction: column;
@@ -2012,12 +1898,12 @@
     color: inherit;
     text-decoration: none;
   }
-  /* 紹介文との間に短い罫を一本。縦の罫と同じ色の 1px で、「巻頭言」の字の幅に揃える（字の上の罫。align-items: flex-start で幅が字に縮む・Issue #155 の赤字） */
+  /* 紹介文との間の短い罫は「巻頭言」の字の幅に揃える（align-items: flex-start で幅が字に縮む） */
   .vol-foreword-label { padding-top: 24px; border-top: 1px solid var(--color-border); font-size: 14px; font-weight: 700; line-height: 1.6; transition: color 0.2s ease; }
   .vol-foreword-title {
     font-family: var(--font-serif);
     font-size: 26px;
-    font-weight: 700;   /* 目次の大きいカードの題と同じ太さ（Issue #155 の赤字） */
+    font-weight: 700;
     line-height: 1.5;
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
@@ -2030,7 +1916,7 @@
   .vol-foreword:is(:hover, :focus-visible) > .tile-authors { color: var(--color-text); }
   .vol-foreword:is(:hover, :focus-visible) > .tile-authors :is(img, .noface) { scale: 1.12; }
   .vol-title {
-    margin-top: -10px;   /* 大きな数字は行の上に空きを抱えているので、負の余白で誌名に寄せる */
+    margin-top: -10px;   /* 大きな数字は行の上に空きを抱えている */
     font-family: var(--font-display);
     font-size: 46px;
     font-weight: 600;
@@ -2040,16 +1926,14 @@
     font-variant-numeric: tabular-nums;
   }
   .vol-title .vol-num-digits { font-size: 136px; }
-  /* 「0」の字は左に余白を抱えていて、誌名・発行年月より 7px（136px の約 5%）右に見える。字の大きさに比例して寄せる（狭い画面の 104・84px にも効く） */
+  /* 「0」の字は左に余白を抱えていて、誌名より右に見えるので、字の大きさに比例して寄せる */
   .vol-title .vol-num-digits { margin-left: -0.052em; }
   .vol-title .vol-num-go { font-size: 28px; }
-  /* 特集号（号数の無い号）の題は大きな数字のような上の空きを抱えていないので、負の余白で寄せると発行年月が窮屈に見える。
-     発行年月の上下を空ける（Issue #189。.vol-title の狭い画面の margin-top より強く、どの幅でもこの値） */
+  /* 特集号の題は大きな数字のような上の空きを抱えていないので、発行年月の上下を空ける */
   .vol-hero-stack .vol-mast { gap: 12px; }
   .vol-title.vol-title-special { margin-top: 0; }
-  /* 号の横移動（Issue #181）: 窓の左右の端、題字の段の上下の真ん中に、丸い矢印（写真の帯の再生ボタンと同じ丸）と号数（頭の 0 は薄墨・小さな「号」）。
-     触れると丸と号数を朱に。マウスの広い画面では段の左半分・右半分に載るまで隠す（js/renewal.js が載った側を段の data-pager に書く）。
-     隠すのは <html class="js"> の時だけ（renewal_head.html が描画前に付ける）。JS 無し・タッチでは出したまま */
+  /* 号の横移動。マウスの広い画面では段の左半分・右半分に載るまで隠す（js/renewal.js が data-pager に書く）。
+     隠すのは <html class="js"> の時だけ。JS 無し・タッチでは出したまま */
   .vol-pager {
     position: absolute;
     top: 50%;
@@ -2064,15 +1948,14 @@
   }
   .vol-pager-prev { left: 16px; }
   .vol-pager-next { right: 16px; }
-  /* 出し入れは透明度だけ。位置は動かさない（動くと押そうとした矢印が逃げて押しづらい・2026-12-02 taea） */
-  /* 矢印を段の左右に浮かべる幅（1321px 以上）だけで効かせる。段の下に置く幅は矢印をいつも出す */
+  /* 出し入れは透明度だけ（位置が動くと押そうとした矢印が逃げる） */
   @media (hover: hover) and (pointer: fine) and (min-width: 1321px) {
     .js .vol-pager { opacity: 0; pointer-events: none; }
     .js .vol-hero-band[data-pager="prev"] .vol-pager-prev,
     .js .vol-hero-band[data-pager="next"] .vol-pager-next,
     .js .vol-pager:focus-visible { opacity: 1; pointer-events: auto; }
   }
-  /* 矢印を押して移ってきた直後（js/renewal.js が一瞬だけ付ける）は、動かさずに最初から出す */
+  /* 矢印を押して移ってきた直後（js/renewal.js が付ける）は、最初から出す */
   .vol-hero-band.is-instant .vol-pager { transition: none; }
   .vol-pager-arrow {
     display: grid;
@@ -2092,26 +1975,22 @@
     font-feature-settings: var(--feature-serif);
     transition: color 0.2s ease;
   }
-  /* 数字（0062）を矢印の真下に置く。右に「号」がぶら下がるぶん、左にも同じ幅（号 12px + 間 3px）を空けて釣り合わせる */
+  /* 右に「号」がぶら下がるぶん、左にも同じ幅を空けて数字を矢印の真下に置く */
   .vol-pager-num .vol-num { gap: 3px; padding-left: 14px; }
   .vol-pager-num .vol-num-digits { font-size: 20px; }
   .vol-pager-num .vol-num-go { font-size: 11px; }
   .vol-pager:is(:hover, :focus-visible) :is(.vol-pager-arrow, .vol-pager-num) { border-color: var(--color-accent); color: var(--color-accent); }
   .vol-pager:focus-visible { outline: none; }
   .vol-pager:focus-visible .vol-pager-arrow { outline: 2px solid var(--color-text); outline-offset: 3px; }
-  /* 1320px 以下: 題字の列（1080px）の外に矢印と号数の置き場が無く、左右に浮かべると題字や紹介に重なる。
-     この専用の折り目は号の横移動だけのもの（列の外の空きが矢印の幅に足りるかで決まる。2026-12-02 taea 判）。
-     前の号・次の号は題字の段の一番下に一行で左右に分ける。触れて出す仕掛けは無し（いつも出す） */
+  /* 1320px 以下: 題字の列（1080px）の外に矢印の置き場が無いので、題字の段の一番下に置く。
+     この折り目は号の横移動だけのもの */
   @media (max-width: 1320px) {
-    /* 矢印はどの幅でも窓の端から 16px（窓の幅に付いていく）。
-       頭は題字の列の幅で真ん中に敷き、狭い画面の題字は左右 8px 足して今まで通り 24px に */
     .vol-hero-band.is-paged {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       padding: 0 16px;
     }
-    /* 矢印の並ぶ行の下に、頭の地より一段濃いベージュの帯を窓幅いっぱいに敷く（Issue #194）。
-       段の左右の 16px の空きも打ち消して端から端まで。矢印は同じ行に重ねて上に描く */
+    /* 矢印の並ぶ行の下に帯を窓幅いっぱいに敷く */
     .vol-hero-band.is-paged::before {
       content: "";
       grid-row: 2;
@@ -2120,11 +1999,9 @@
       background: var(--color-pager-band);
     }
     .vol-hero-band.is-paged .vol-hero-head { grid-column: 1 / -1; width: 100%; max-width: calc(var(--container-wide) + 16px); padding-right: 8px; padding-bottom: 32px; padding-left: 8px; }
-    /* 段の下では丸い矢印の外側の横に号数を小さく添える（行き先が分かるように・Issue #194）。矢印は一回り小さく。
-       前の号は「〈 0059号」、次の号は「0061号 〉」（次は並びを裏返して号数を内側に） */
+    /* 段の下では矢印の外側の横に号数を添える */
     .vol-pager { position: static; flex-direction: row; gap: 6px; translate: none; }
     .vol-pager-next { flex-direction: row-reverse; }
-    /* 矢印の丸の真ん中に揃えると数字が下がって見えるので、少しだけ持ち上げる */
     .vol-pager-num { position: relative; top: -1px; }
     .vol-pager-num .vol-num { gap: 2px; padding-left: 0; }
     .vol-pager-num .vol-num-digits { font-size: 15px; }
@@ -2136,14 +2013,13 @@
   }
   @media (max-width: 900px) {
     .vol-reel { --reel-h: clamp(180px, 36vw, 300px); }
-    /* 題字と紹介を縦に積む: 縦の罫は外す（横の罫も引かない） */
     .vol-hero-head { grid-template-columns: minmax(0, 1fr); padding: 36px 24px 40px; }
     .vol-hero-id { padding-right: 0; }
     .vol-hero-side { max-width: none; margin-top: 20px; padding: 0; border-left: 0; }
     .vol-hero-copy { font-size: 15px; }
     .vol-foreword-title { font-size: 21px; }
     .vol-mast-name { font-size: 17px; }
-    .vol-title { margin-top: 2px; font-size: 34px; }   /* 狭い画面は発行年月と号数の間を少し空ける（広い画面は -10px で寄せている） */
+    .vol-title { margin-top: 2px; font-size: 34px; }
     .vol-title .vol-num-digits { font-size: 104px; }
     .vol-title .vol-num-go { font-size: 24px; }
   }
@@ -2159,7 +2035,6 @@
 
   /* ---------- _layouts/post.html: 記事モード ---------- */
   .article-page { padding: 0; }
-  /* 記事の頭: 窓幅いっぱいの帯（Issue #90） */
   .article-head { padding: 72px 48px 64px; background: var(--color-bg-soft); text-align: center; }
   .article-kicker { margin-bottom: 24px; font-size: 16px; letter-spacing: 0.18em; color: var(--color-accent); }
   .article-kicker a { text-underline-offset: 3px; }
@@ -2174,7 +2049,6 @@
     font-feature-settings: var(--feature-serif);
     text-wrap: balance;
   }
-  /* 号数「0065 号」は号のページの号数と同じ明朝（Zen Old Mincho）で一塊に。数字を大きく、「号」は小さく */
   .kicker-vol {
     display: inline-flex;
     align-items: baseline;
@@ -2185,16 +2059,14 @@
     font-feature-settings: var(--feature-serif);
   }
   .kicker-num { font-size: 1.5em; font-variant-numeric: tabular-nums; }
-  /* 特集号の記事は号数の代わりに号の題（「RubyKaigi2010直前特集号」）。字間は詰めて号数と同じ明朝で */
+  /* 特集号の記事は号数の代わりに号の題 */
   .kicker-special { font-size: 1.15em; letter-spacing: 0.04em; }
-  /* 号数とシリーズ名の間の縦罫は、大きな号数の高さに合わせて伸ばす（.meta-row の 0.9em では号数の横で短く見える） */
+  /* 号数とシリーズ名の間の縦罫は、大きな号数の高さに合わせて伸ばす */
   .article-kicker > * + *::before { height: 1.3em; vertical-align: -0.28em; }
-  /* シリーズ名は大きな号数の横で浮いて見えるので 1px 沈める。罫はシリーズ名の中（::before）にあるので、逆に 1px 持ち上げて据え置く */
+  /* シリーズ名は大きな号数の横で浮いて見えるので 1px 沈める。罫（::before）は逆に持ち上げて据え置く */
   .article-kicker > .kicker-series { position: relative; top: 1px; }
   .article-kicker > .kicker-series::before { vertical-align: calc(-0.28em + 1px); }
-  /* シリーズ名は字間を詰める（長い名前が多いので） */
   .kicker-series { letter-spacing: 0.06em; }
-  /* 肩書きとメタの並び（縦罫で区切る）は components 層の .meta-row。ここは字の大きさと色だけ */
   .article-meta { font-size: 14px; color: var(--color-text-sub); }
   @media (max-width: 900px) {
     .article-head { padding: 56px 24px 48px; }
@@ -2203,11 +2075,9 @@
   @media (max-width: 480px) {
     .article-meta { font-size: 12.5px; }
   }
-  /* 本文の幅の列（冒頭写真の受け皿・文末） */
   .article-col { max-width: var(--container-article); margin-inline: auto; padding-inline: 24px; }
   .article-end { margin-top: 72px; }
   .rail-share-label { margin-right: 2px; font-size: 10.5px; letter-spacing: 0.18em; color: var(--color-text-sub); }
-  /* 文末の箱: 著者・編集後記 */
   .end-box { padding: 30px 32px; border-radius: var(--radius-card); background: var(--color-bg-soft); }
   .article-sign { display: flex; align-items: center; gap: 18px; }
   .sign-name { font-size: 15.5px; font-weight: 700; line-height: 1.45; }
@@ -2226,9 +2096,7 @@
   .source-link a:hover { color: var(--color-accent); }
   .source-link svg { width: 16px; height: 16px; flex-shrink: 0; fill: currentColor; }
 
-  /* ---------- _includes/article/backnumber.html（連載一覧。書いた人の後ろ・Issue #137） ---------- */
-  /* 札「連載一覧 全 N 回」→ 明朝の連載名 → 題の行を細い罫で積む（回の数字の列は立てず、「第 N 回」は題の頭に薄く添える・Issue #156）。今の回は太字と左端の赤い点で灯す。
-     書いた人の箱（地色の板）と並ぶので、こちらは板を敷かず罫だけ（箱が二つ続くと重い） */
+  /* ---------- _includes/article/backnumber.html（連載一覧） ---------- */
   .backnumber { margin-top: 56px; }
   .backnumber-kicker { display: flex; align-items: baseline; gap: 12px; font-size: 11px; letter-spacing: 0.2em; color: var(--color-accent); }
   .backnumber-count { letter-spacing: 0.08em; color: var(--color-text-sub); }
@@ -2243,7 +2111,7 @@
     scroll-margin-top: 40px;
   }
   .backnumber-list { margin-top: 18px; border-top: 1px solid var(--color-border); list-style: none; }
-  /* 回が多い連載は広い画面で二段に流す（上から下へ読んで、右の段へ） */
+  /* 回が多い連載は広い画面で二段に流す */
   .backnumber-list.is-long { column-count: 2; column-gap: 40px; }
   .backnumber-list li { break-inside: avoid; border-bottom: 1px solid var(--color-border); }
   .backnumber-list a, .backnumber-list .is-current {
@@ -2258,10 +2126,9 @@
   .backnumber-list a { color: var(--color-text); transition: color 0.2s ease; }
   .backnumber-list a:hover { color: var(--color-accent); }
   .backnumber-list .is-current { font-weight: 700; }
-  /* 今の回の印は左端の赤い点だけ。点の列（6px）はどの行にも空けて題の頭を揃える。行は baseline 揃えなので、点だけ行の高さの中央に上げる */
+  /* 今の回の印は左端の赤い点。点の列はどの行にも空けて題の頭を揃える */
   .backnumber-list .backnumber-label { grid-column: 2; }
-  /* 元の題の回の印（「第 N 回」「最終回」「前編」「後編」）は列にせず、題の頭に薄く小さく添える（Issue #156） */
-  /* 番号の桁が変わっても題の頭が揃うよう幅を決め、題が折り返しても番号の下へ回り込まないよう横に並べる */
+  /* 回の印（「第 N 回」等）は幅を決めて題の頭を揃え、題が折り返しても番号の下へ回り込まないようにする */
   .backnumber-label:has(.backnumber-ord) { display: flex; align-items: baseline; }
   .backnumber-ord { flex: 0 0 4.6em; font-size: 12.5px; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--color-text-sub); white-space: nowrap; }
   .backnumber-here { grid-column: 1; grid-row: 1; align-self: center; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); }
@@ -2270,16 +2137,14 @@
     .backnumber-list.is-long { column-count: 1; }
   }
 
-  /* ---------- _plugins/page_nav.rb（ページ送り。何ページかに割った記事の頭と尻・Issue #164） ---------- */
-  /* 細い罫で上下を挟んだ一行: 左に「前のページ」、真ん中にページの番号（または「目次」）、右に「次のページ」。
-     連載一覧（.backnumber）と同じく板は敷かず罫だけ。今のページは赤い丸に白抜きの番号で灯してリンクを外す。
+  /* ---------- _plugins/page_nav.rb（ページ送り） ----------
      本文（.article-body）の中に置かれるので、段落・リスト・リンクの組版はここで素に戻す */
   .page-nav {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
     gap: 16px;
-    margin-bottom: 30px;   /* 上は本文の頭の空き（components 層の「本文の最初の子」の margin-top）に任せる。shorthand で 0 にすると記事の頭の帯に貼り付く */
+    margin-bottom: 30px;   /* shorthand で上を 0 にすると記事の頭の帯に貼り付く */
     padding: 10px 0;
     border-top: 1px solid var(--color-border);
     border-bottom: 1px solid var(--color-border);
@@ -2315,7 +2180,7 @@
   .page-nav-toc { font-size: 13px; letter-spacing: 0.1em; color: var(--color-text); transition: color 0.2s ease; }
   .page-nav-prev:hover, .page-nav-next:hover, a.page-nav-toc:hover { color: var(--color-accent); }
   .page-nav-nums a:hover { background: var(--color-accent-soft); color: var(--color-accent); }
-  /* ページ送りの直後の見出し（CGI 入門は間の「目次」の見出しと md の目次を JS が外して、印の span を二つ残す）は、罫が二本続かないよう見出しの罫を外す */
+  /* ページ送りの直後の見出しは、罫が二本続かないよう見出しの罫を外す（間に JS の残す .toc-anchor があってもよい） */
   .page-nav + h2, .page-nav + .toc-anchor + h2, .page-nav + .toc-anchor + .toc-anchor + h2 { margin-top: 48px; padding-top: 0; border-top: 0; }
   @media (max-width: 480px) {
     .page-nav { gap: 8px; }
@@ -2324,15 +2189,14 @@
 
   /* ---------- _includes/article/rail_author.html ---------- */
   .rail-author-label { margin-bottom: 8px; font-size: 10.5px; letter-spacing: 0.1em; color: var(--color-text-sub); }
-  .who + .rail-author-label, .who-bio + .rail-author-label, .rail-more + .rail-author-label { margin-top: 18px; }   /* 書いた人の後の「登場する人」 */
-  /* 三人目からの書き手は顔を重ねた一行に（rail_author.html）。押すと文末の書いた人の枠へ */
+  .who + .rail-author-label, .who-bio + .rail-author-label, .rail-more + .rail-author-label { margin-top: 18px; }
   .rail-more { display: flex; align-items: center; gap: 8px; color: var(--color-text-sub); }
   .rail-more img, .rail-more .noface { width: 28px; height: 28px; border-radius: 50%; background: var(--color-bg-soft); }
   .rail-more .noface { font-size: 12px; background: var(--color-tint); }
   .rail-more-label { font-size: 13px; font-weight: 700; transition: color 0.15s ease; }
   .rail-more:hover .rail-more-label { color: var(--color-accent); }
-  /* 登場する人（顔を重ねて一列 + 名前一行。文末の枠へ飛ぶ） */
-  .rail-guests { display: flex; align-items: center; gap: 8px; color: var(--color-text); }   /* 顔の右に名前（「ほか N 人」と同じ並び・2026-11-21 taea 判）。人が多ければ名前は右の幅で折れる */
+  /* 登場する人 */
+  .rail-guests { display: flex; align-items: center; gap: 8px; color: var(--color-text); }
   .rail-guests .chip-stack { flex-shrink: 0; }
   .rail-guests:hover .rail-guests-names { color: var(--color-accent); }
   .rail-guests img, .rail-guests .noface { width: 28px; height: 28px; border-radius: 50%; background: var(--color-bg-soft); }
@@ -2357,11 +2221,9 @@
   .reco-latest:hover .reco-latest-img img { scale: 1.03; }
   .reco-latest-title { margin-bottom: 8px; font-family: var(--font-serif); font-size: 21px; font-weight: 600; letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
   .reco-latest-desc { font-size: 13px; line-height: 1.9; color: var(--color-text-sub); }
-  /* 号の記事の列の末尾「全ての記事」→ その号の表紙（Issue #121） */
   .reco-more { margin-top: 16px; text-align: right; }
-  /* るびまガチャ（Issue #141）: JS がランダムな号に差し替える。フォールバック（最新号）と同じ枠に収まる */
+  /* るびまガチャ */
   .reco-gacha { display: block; }
-  /* 写真を枠の頭に置いて隣の列の頭と揃え、その下に号数（.vol-num。数字大・号小）と札 */
   .reco-gacha-header {
     display: flex;
     flex-wrap: wrap;
@@ -2377,7 +2239,6 @@
   .reco-gacha-header .vol-num { gap: 4px; }
   .reco-gacha-header .vol-num-digits { font-size: 48px; }
   .reco-gacha-header .vol-num-go { font-size: 16px; }
-  /* 札は号数の右の残りの幅に、両脇の罫で挟んで号数の高さの真ん中に置く */
   .reco-gacha-label {
     display: flex;
     flex: 1;
@@ -2421,7 +2282,7 @@
     .reco-gacha-label::after { min-width: 8px; }
   }
 
-  /* ---------- _includes/listing_head.html（一覧ページの頭: バックナンバー・シリーズ一覧・シリーズページ。Issue #37） ---------- */
+  /* ---------- _includes/listing_head.html ---------- */
   .listing-head { padding: 32px 0 0; margin-bottom: 72px; }
   .listing-eyebrow { margin-bottom: 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: var(--color-accent); }
   .listing-title {
@@ -2433,10 +2294,8 @@
     font-feature-settings: var(--feature-serif);
   }
   .listing-lead { max-width: 820px; margin-top: 16px; font-size: 14.5px; line-height: 1.9; color: var(--color-text-sub); }
-  /* リンクの語（「シリーズ一覧」等）は途中で折らない */
   .listing-lead a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   .listing-meta { margin-top: 10px; font-size: 13px; letter-spacing: 0.06em; color: var(--color-text-sub); }
-  /* 一覧の底の出口（右寄せの「すべての〜 ›」。トップの .recent-more と同じ罫線の上に） */
   .listing-more { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--color-border); text-align: right; }
   @media (max-width: 900px) {
     .listing-head { padding-top: 16px; margin-bottom: 48px; }
@@ -2447,13 +2306,12 @@
     .listing-lead { font-size: 14px; }
   }
 
-  /* ---------- backnumbers.md（右の柱に年の目次、左に年ごとの段。Issue #37 / #112） ---------- */
-  /* 年の目次は HTML では先（狭幅では頭に一列で出す）、広い画面では右の柱へ回す（Issue #112: 号の見開きを読む目が先に左から入る） */
+  /* ---------- backnumbers.md ----------
+     年の目次は HTML では先、広い画面では右の柱へ回す */
   .bn-layout { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 48px; }
   .bn-layout > .bn-years { grid-column: 2; grid-row: 1; }
   .bn-layout > .backnumbers { grid-column: 1; grid-row: 1; }
-  /* 年の目次 = 年表: 縦の一本線に年ごとの点（───●───●───）。画面の脇に貼り付き、
-     読んでいる年（JS が li に .is-current）は点が Ruby 赤で塗られて一回り大きくなり、字が墨になる */
+  /* 年の目次 = 年表（JS が読んでいる年の li に .is-current） */
   .bn-years {
     position: sticky;
     top: 32px;
@@ -2461,12 +2319,11 @@
     max-height: calc(100vh - 64px);
     overflow-y: auto;
     scrollbar-width: none;
-    --tl-dot: 7px;    /* 点の直径 */
-    --tl-x: 5px;      /* 線の中心の位置（点の中心と同じ） */
+    --tl-dot: 7px;
+    --tl-x: 5px;
   }
   .bn-years::-webkit-scrollbar { display: none; }
   .bn-years ol { position: relative; list-style: none; padding: 4px 0; }
-  /* 線: 最初の点から最後の点まで（上下の端は点の中心で止める） */
   .bn-years ol::before {
     content: "";
     position: absolute;
@@ -2512,7 +2369,7 @@
     background: var(--color-accent);
     transform: translateY(-50%) scale(1.3);
   }
-  /* 灯った年だけ、赤い点から年の字へ短い線が伸びる（年表の縦線と同じ色。点の右の縁 → 字の手前 4px） */
+  /* 灯った年だけ、点から年の字へ短い線が伸びる */
   .bn-years a::after {
     content: "";
     position: absolute;
@@ -2528,13 +2385,11 @@
   @media (prefers-reduced-motion: reduce) {
     .bn-years a, .bn-years a::before, .bn-years a::after { transition: none; }
   }
-  /* 年表の点を押した時は、なめらかに流れて年を遡る（灯りが年ごとに順に下っていく）。
-     効かせるのはこのページだけ（記事の柱の目次は即座に飛ぶまま）。動きを減らす設定の人には流さない */
+  /* 年表の点を押した時だけなめらかに流す（記事の柱の目次は即座に飛ぶまま） */
   @media (prefers-reduced-motion: no-preference) {
     html:has(.bn-years) { scroll-behavior: smooth; }
   }
 
-  /* 年の段: 頭に年の札（明朝の年 + 右へ伸びる細い罫） */
   .bn-year + .bn-year { margin-top: 72px; }
   .bn-year-label {
     display: flex;
@@ -2548,17 +2403,15 @@
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
     font-variant-numeric: tabular-nums;
-    scroll-margin-top: 32px;   /* ヘッダのドロップダウン・年の目次から #2008 等で飛んだ時、天井に貼り付かせない（Issue #3） */
+    scroll-margin-top: 32px;
   }
   .bn-year-label::after { content: ""; flex: 1; border-top: 1px solid var(--color-border); }
-  /* 同じ年の号は板を積むだけ（罫は引かず、板の間の余白で分ける。シリーズ一覧の板と同じ） */
   .bn-spreads { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  /* 狭幅: 柱を立てる幅が無いので、年の目次は頭に一列（折り返す）で畳む。灯しはしない */
+  /* 狭幅: 年の目次は頭に一列で畳む。灯しはしない */
   @media (max-width: 900px) {
     .bn-layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
     .bn-layout > .bn-years, .bn-layout > .backnumbers { grid-column: auto; grid-row: auto; }
     .bn-years { position: static; max-height: none; overflow: visible; }
-    /* 狭幅の年表は横に寝かせて折り返す。線は引かず、点と年の組を並べる */
     .bn-years ol { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; }
     .bn-years ol::before { content: none; }
     .bn-years li.bn-gap { margin-top: 0; }
@@ -2570,9 +2423,7 @@
     .bn-year + .bn-year { margin-top: 56px; }
   }
 
-  /* ---------- _includes/volume_spread.html（号の見開き: 左に写真、右に目次の抜粋） ---------- */
-  /* トップの本棚のポップ（shelf-pop）を大きくした体裁。写真と目次の間は余白だけで分ける（縦罫は引かない・taea 判）。
-     一号を一枚の板に: シリーズ一覧の板（series_row.html）と同じく一段深い紙を敷いて角を丸める（taea 案） */
+  /* ---------- _includes/volume_spread.html（号の見開き） ---------- */
   .bn-spread {
     display: grid;
     grid-template-columns: 40% minmax(0, 1fr);
@@ -2583,19 +2434,16 @@
     border-radius: var(--radius-card);
     background: var(--color-bg-soft);
   }
-  /* 写真: 1 枚なら全面、2〜3 枚なら大きい 1 枚の下に小さいのを並べる */
-  /* 写真のセットは一枚の角丸の窓: 外側の四隅だけカードと同じ角丸（--radius-card）、写真どうしが接する内側の角は直角（taea 判） */
+  /* 写真のセットは一枚の角丸の窓（外側の四隅だけ角丸） */
   .bn-photos { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; align-self: start; overflow: hidden; border-radius: var(--radius-card); }
   .bn-photo { display: block; overflow: hidden; aspect-ratio: 4 / 3; background: var(--color-bg-soft); }
   .bn-photos .bn-photo:first-child { grid-column: 1 / -1; }
   .bn-photos-2 .bn-photo:nth-child(2) { grid-column: 1 / -1; aspect-ratio: 8 / 3; }
   .bn-photo img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s ease; }
   .bn-spread:hover .bn-photo img { scale: 1.03; }
-  /* 写真の無い号: 写真の列ごと外して、目次を行の頭（写真の列の左端）から組む */
+  /* 写真の無い号 */
   .bn-spread-nophoto { grid-template-columns: minmax(0, 1fr); }
-  /* 目次の抜粋 */
   .bn-toc { display: flex; flex-direction: column; min-width: 0; }
-  /* 題字: 小さな誌名と発行年月を一列 → 大きな号数（案A。PR #98） */
   .bn-mast { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12px; color: var(--color-text-sub); }
   .bn-mast-name { font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-text); }
   .bn-date { letter-spacing: 0.08em; }
@@ -2628,14 +2476,12 @@
     transition: color 0.2s ease;
   }
   .bn-list a:hover .bn-item-title { color: var(--color-accent); }
-  /* 著者の顔と名前（.hc-author の部品）を右寄せ。名前が長い時は … で切る */
   .bn-item-author { max-width: 40%; font-size: 11.5px; }
   .bn-more { align-self: flex-end; margin-top: 12px; }
   @media (prefers-reduced-motion: reduce) {
     .bn-photo img { transition: none; }
   }
-  /* 狭幅（900px 以下）で写真の上・目次の下の一列に畳む。二列のままだと目次の列が細り、題も著者も … で切れる（taea 判 PR #98）。
-     一列だと写真の窓が横に広すぎるので、3 枚は大きい 1 枚の右に小さい 2 枚を縦に、2 枚は横に並べ、1 枚は横長に切る */
+  /* 狭幅は写真の上・目次の下の一列に畳む。写真の窓が横に広すぎるので組みを変える */
   @media (max-width: 900px) {
     .bn-spread { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 30px 28px; }
     .bn-photos { grid-template-columns: 2fr 1fr; }
@@ -2646,7 +2492,7 @@
     .bn-photos-2 .bn-photo:first-child { grid-row: auto; aspect-ratio: 4 / 3; }
     .bn-photos-2 .bn-photo:nth-child(2) { grid-column: auto; aspect-ratio: 4 / 3; }
   }
-  /* スマホは写真の組みを広い画面の形（大きい 1 枚の下に小さいのを並べる）に戻す */
+  /* スマホは写真の組みを広い画面の形に戻す */
   @media (max-width: 480px) {
     .bn-spread { gap: 32px; padding: 24px 20px; }
     .bn-photos { grid-template-columns: 1fr 1fr; }
@@ -2658,46 +2504,37 @@
     .bn-item-author { max-width: 100%; }
   }
 
-  /* ---------- series/index.md（シリーズ一覧: 分類ごとの段に、一シリーズ一行を積む） ---------- */
+  /* ---------- series/index.md（シリーズ一覧） ---------- */
   .series-group + .series-group { margin-top: 110px; }
-  /* 分類の見出し: 下に罫を一本（taea 判）。その下にシリーズの行が続く */
   .series-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; padding-bottom: 18px; border-bottom: 1px solid var(--color-border); }
   .series-group-desc { font-size: 13px; color: var(--color-text-sub); }
   @media (max-width: 900px) {
     .series-group + .series-group { margin-top: 80px; }
   }
 
-  /* ---------- _includes/series_row.html（左にシリーズの名乗り、右に最新 3 本のカード） ---------- */
-  /* 一シリーズを一枚の板に: 一段深い紙を敷いて角を丸め、名乗りとタイルを一つの塊に見せる（区切りの罫は引かない・taea 案）。
-     板の中は上から一行ずつ: シリーズ名 → 紹介と本数 → タイル 4 本 → すべて読む */
+  /* ---------- _includes/series_row.html ---------- */
   .series-row { padding: 36px 44px 28px; border-radius: var(--radius-card); background: var(--color-bg-soft); }
   .series-row + .series-row { margin-top: 20px; }
   .series-group-head + .series-row { margin-top: 32px; }
-  /* シリーズ名がこのページの看板（一番押してほしい所）: 明朝を大きく。hover で赤くなり矢印が右へ */
   .series-row-title { font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1.35; letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
   .series-row-title .title-link { display: inline; }
   .series-row-title .nobr { white-space: nowrap; }
-  /* 矢印は明朝の字面の真ん中に（字の下端に揃えると下がって見える） */
+  /* 矢印は字の下端に揃えると下がって見える */
   .series-row-title .title-link svg { display: inline-block; width: 28px; height: 28px; margin: 0 0 0 2px; vertical-align: -2px; }
-  /* 名乗り（シリーズ名と紹介）の下に罫を一本引いて、タイルと切り分ける（taea 判 PR #98） */
   .series-row-desc { margin-top: 10px; padding-bottom: 24px; border-bottom: 1px solid var(--color-border); font-size: 14px; line-height: 1.85; color: var(--color-text-sub); }
-  /* タイル 4 本: トップの最新記事（.cards の罫線グリッド）と同じあしらいで、記事の間は広めに取り、真ん中に縦の罫。
-     左右の端には引かない。一段だけなので横の罫も引かない */
+  /* タイルはトップの最新記事（.cards の罫線グリッド）と同じあしらい */
   .series-row-posts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 48px; margin-top: 28px; }
   .series-row-posts .card::after { content: none; }
   .series-row-posts .card::before { content: ""; left: -24px; }
   .series-row-posts .card:first-child::before { content: none; }
   .series-row-posts .card-thumb { margin-bottom: 12px; }
   .series-row-posts .card-heading { margin-bottom: 0; font-size: 14px; }
-  /* 写真の無い記事（題と説明文だけ）は、題の下に説明文との間を少し空ける */
   .series-row-posts .card-summary { margin-top: 10px; }
-  /* 板の底: 本数と最新（左）・すべて読む（右）を一行に */
   .series-row-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; }
   .series-row-meta { font-size: 12px; letter-spacing: 0.04em; color: var(--color-text-sub); }
   @media (max-width: 900px) {
     .series-row { padding: 30px 28px 22px; }
     .series-row-title { font-size: 30px; }
-    /* 2 列: 縦の罫は列の間だけ、段の間は横の罫（トップの .cards の 2 列と同じ） */
     .series-row-posts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px 36px; }
     .series-row-posts .card::before { left: -18px; }
     .series-row-posts .card:nth-child(2n+1)::before { content: none; }
@@ -2708,7 +2545,7 @@
     .series-row { padding: 26px 20px 18px; }
     .series-row-title { font-size: 26px; }
     .series-row-title .title-link svg { width: 24px; height: 24px; vertical-align: -2px; }
-    /* スマホは横に流して覗かせる（板の右の縁まで食い込み、次のタイルが少し見切れて指で送れると分かる） */
+    /* スマホは横に流す（次のタイルが少し見切れて、指で送れると分かる） */
     .series-row-posts { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; }
     .series-row-posts::-webkit-scrollbar { display: none; }
     .series-row-posts .card { flex: 0 0 64%; }
@@ -2728,9 +2565,9 @@
     color: var(--color-text-sub);
   }
 
-  /* ---------- _includes/index_toc.md + volume/toc_card.html（号の目次。Issue #4） ---------- */
-  /* 目次は目次原稿の本文（.post-body）の中に置かれるので、本文の組版（段落の空き・リンクの下線・画像の余白）をここで素に戻す。
-     詳細度ゼロ（:where）で書いてあるので、下の部品の指定は全部これに勝つ。層が上なので components 層の .post-body の指定には勝つ */
+  /* ---------- _includes/index_toc.md + volume/toc_card.html（号の目次） ----------
+     目次は目次原稿の本文（.post-body）の中に置かれるので、本文の組版をここで素に戻す。
+     詳細度ゼロ（:where）なので、下の部品の指定は全部これに勝つ */
   :where(.vol-toc) :where(h2, h3, p, ul, ol, li, dl, dt, dd) { margin: 0; padding: 0; }
   :where(.vol-toc) :where(a) { color: inherit; text-decoration: none; word-break: normal; }
   :where(.vol-toc) :where(img) { margin: 0; border-radius: 0; }
@@ -2738,14 +2575,12 @@
   .vol-toc .tile-authors .noface { width: 22px; height: 22px; border-radius: 50%; }
   .vol-toc-missing { padding: 14px 4px; font-size: 14px; color: var(--color-accent); }
 
-  /* 記事: トップの最新記事と同じカードと罫線グリッド（.card / .cards）を、段ごとに列の数を変えて着る。
-     上の段ほど大きく（大 2 列 → 中 3 列 → 小 4 列）。縦罫は列の間だけ、段の折り返しに横罫——列の数ごとに引き直す */
-  /* 行の間（88px）は段の組の上下の余白（44px ×2）と同じ広さに。横罫はその真ん中（-44px） */
+  /* トップと同じカードと罫線グリッド（.card / .cards）を、段ごとに列の数を変えて着る（大 2 列 → 中 3 列 → 小 4 列）。
+     行の間（88px）は段の組の上下の余白（44px ×2）と同じ。横罫はその真ん中 */
   .vol-cards { display: grid; gap: 88px 48px; padding: 44px 0; border-bottom: 1px solid var(--color-border); }
   .vol-cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vol-cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .vol-cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  /* 目次の一番上の段は上の余白を持たない（巻頭言を題字の段へ移したので、本文の上の空き 64px だけで頭と離す・Issue #155） */
   .vol-toc > .vol-cards:first-child { padding-top: 0; }
   .vol-cards .card::before { content: ""; left: -24px; }
   .vol-cards-2 .card:nth-child(2n+1)::before,
@@ -2762,7 +2597,7 @@
   .vol-cards-2 .card:nth-child(2n+1)::after,
   .vol-cards-3 .card:nth-child(3n+1)::after,
   .vol-cards-4 .card:nth-child(4n+1)::after { left: 0; }
-  /* 横に並んだカードは段の高さに揃って伸びる（grid の stretch）。中身を縦に積み、著者の欄だけ底へ寄せて、隣どうしの著者の高さを揃える */
+  /* 著者の欄だけ底へ寄せて、隣どうしの著者の高さを揃える */
   .vol-card { display: flex; flex-direction: column; }
   /* 題のリンクでカード全体を押せるようにし、紹介文のリンクはその手前に置く */
   .vol-card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
@@ -2771,65 +2606,58 @@
   .vol-card .card-summary:has(a) { -webkit-line-clamp: unset; }
   .vol-card > .tile-authors { margin-top: auto; }
   .vol-card .card-date { font-variant-numeric: tabular-nums; }
-  /* 説明文はふだんは灰、カードに触れた時（キーボードで止まった時も）だけ墨に */
   .vol-card .card-summary { transition: color 0.2s ease; }
   .vol-card:hover .card-summary,
   .vol-card:focus-within .card-summary { color: var(--color-text); }
-  /* 著者欄も同じく: 名前は墨に、顔は少し大きく（2026-11-20 taea 案）。常設記事のカードも（巻頭言は題字の段の .vol-foreword）。
-     重なりをほどくと名前の字が横にずれて揺れるので、場所を取らない scale だけにする */
+  /* 重なりをほどくと名前の字が横にずれて揺れるので、顔は場所を取らない scale だけで大きくする */
   .vol-toc .tile-authors { transition: color 0.2s ease; }
   .vol-toc .tile-authors :is(img, .noface) { transition: scale 0.25s ease; }
   .vol-toc :is(.vol-card:hover, .vol-card:focus-within) .tile-authors { color: var(--color-text); }
   .vol-toc :is(.vol-card:hover, .vol-card:focus-within) .tile-authors :is(img, .noface) { scale: 1.12; }
-  /* 大きい段: 写真は横長に、題は記事ページの題と同じ明朝で */
-  /* 大きい段は列の間を広く（48 → 80px）。縦罫は列の間の真ん中、二段目の横罫は列の間ぶん左へ */
+  /* 大きい段 */
   .vol-cards-feature { column-gap: 80px; }
   .vol-cards-feature .card::before { left: -40px; }
   .vol-cards-feature .card:nth-child(n+3)::after { left: -80px; }
   .vol-cards-feature .card:nth-child(2n+1)::after { left: 0; }
-  .vol-cards-feature .card-thumb { aspect-ratio: 2 / 1; margin-bottom: 20px; }   /* 写真の無い札との丈の差を詰めるため横長に（3:2 → 2:1・2026-11-20 taea 案） */
+  .vol-cards-feature .card-thumb { aspect-ratio: 2 / 1; margin-bottom: 20px; }
   .vol-cards-feature .card-heading {
     margin-bottom: 12px;
     font-family: var(--font-serif);
     font-size: 28px;
     line-height: 1.5;
-    word-break: auto-phrase;   /* 字が大きく折れ目が言葉の途中に来やすいので、文節で折る（Chrome 119+。効かないブラウザは今まで通り） */
+    word-break: auto-phrase;   /* 文節で折る（Chrome 119+） */
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
   }
   .vol-cards-feature .card-summary { margin-bottom: 14px; font-size: 14px; }
-  /* 写真の無い記事（.vol-card-text）は、どの段でも色面を置かず、題と説明文で読ませる（中・小の段 2026-11-18、大きい段も 2026-11-20 taea 判）。
-     題と説明文の字は写真の有る無しで変えず、段ごとに一つ。説明文は写真のある記事は 3 行まで、無い記事は 8 行まで */
-  /* 中・小の段の写真は 3:2 に浅く切る（トップのカードの 4:3 より低く。説明文を出すぶんカードの丈を抑える。大きい段は 2:1） */
+  /* 写真の無い記事（.vol-card-text）は色面を置かず、題と説明文で読ませる */
   .vol-cards-3 .card-thumb,
   .vol-cards-4 .card-thumb { aspect-ratio: 3 / 2; }
   .vol-cards-3 .card-heading { margin-bottom: 12px; font-size: 20px; line-height: 1.55; }
   .vol-cards-3 .card-summary { margin-bottom: 14px; font-size: 13.5px; line-height: 1.9; }
   .vol-card-text .card-summary { -webkit-line-clamp: 8; }
-  /* 写真の無い記事は、著者を底へ寄せずに説明文のすぐ下に置く（Issue #142）。
-     写真のある隣に揃えて底へ寄せると、説明文と著者の間に写真の丈ぶんの空きが挟まり、札が間延びして見える。
-     空きを札の下にまとめれば「文が終わったあとの余白」として読める。
-     写真の無い札だけの段（常設記事の段など）は丈の差が小さいので、今まで通り底で揃える */
+  /* 写真の無い記事は、著者を底へ寄せずに説明文のすぐ下に置く（底へ寄せると写真の丈ぶんの空きが挟まる）。
+     写真の無い札だけの段は底で揃える */
   .vol-cards:has(.card-thumb) .vol-card-text > .tile-authors { margin-top: 0; }
-  /* 小さい段: 列が細いので、題と説明文は中の段より一回り小さく */
+  /* 小さい段 */
   .vol-cards-4 .card-thumb { margin-bottom: 14px; }
   .vol-cards-4 .card-heading { margin-bottom: 12px; font-size: 17px; line-height: 1.55; }
   .vol-cards-4 .card-summary { margin-bottom: 14px; font-size: 12.5px; line-height: 1.85; }
   .vol-cards-4 .tile-authors { font-size: 12px; }
 
-  /* 常設記事・外部リンク・編集後記も上の小さい記事と同じ 4 列に。外部リンクだけ印を添える */
+  /* 常設記事・外部リンク・編集後記 */
   .vol-extra-out { margin-left: 6px; font-weight: 400; color: var(--color-text-sub); transition: color 0.2s ease; }
   .vol-extras .card:hover .vol-extra-out,
   .vol-extras .card:focus-within .card-heading,
   .vol-extras .card:focus-within .vol-extra-out { color: var(--color-accent); }
-  /* 行き先の無いお知らせ（RubyNews の休載など）は押せないので、ホバーで題も説明文も色を変えない */
+  /* 行き先の無いお知らせは押せないので、ホバーで色を変えない */
   .vol-card.vol-card-nolink:hover .card-heading { color: inherit; }
   .vol-card.vol-card-nolink:hover .card-summary { color: var(--color-text-sub); }
-  /* 最後のカードの右が空き枠なら、その間にも縦罫を引く。折り返しの横罫とは別に置く */
+  /* 最後のカードの右が空き枠なら、その間にも縦罫を引く */
   .vol-extra-end-rule { position: absolute; top: 0; bottom: 0; right: -24px; border-right: 1px solid var(--color-border); pointer-events: none; }
   .vol-extras .card:nth-child(4n) .vol-extra-end-rule { display: none; }
 
-  /* 編集中の号のお知らせ（volume/wip_note.html）: 題字の段の紹介文の下と本文の一番最後の二か所。赤枠・赤字・地は透かしで適度に目立たせる */
+  /* 編集中の号のお知らせ（volume/wip_note.html） */
   .vol-wip-note {
     display: flex;
     align-items: flex-start;
@@ -2840,21 +2668,20 @@
     font-size: 14.5px;
     line-height: 1.9;
     color: var(--color-accent);
-    word-break: auto-phrase;   /* 折れ目を文節に（Chrome 119+） */
+    word-break: auto-phrase;
   }
-  .vol-wip-note p { margin: 0; }   /* 本文の最後の一枚は .vol-toc の外なので、段落の余白を自分で外す */
+  .vol-wip-note p { margin: 0; }   /* 本文の最後の一枚は .vol-toc の外 */
   .vol-wip-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .vol-wip-note a:hover { text-decoration-thickness: 2px; }
-  .vol-wip-out { display: inline-block; margin-left: 3px; text-decoration: none; }   /* 外部サイトの印（常設記事の行の ↗ と同じ）。inline-block で下線をかぶらない */
+  .vol-wip-out { display: inline-block; margin-left: 3px; text-decoration: none; }   /* inline-block で下線をかぶらない */
   .vol-wip-note-bottom { margin-top: 64px; }
   .vol-wip-note .icon-wip { flex-shrink: 0; width: 20px; height: 20px; margin-top: 4px; fill: currentColor; }
-  /* 題字の段の中の一枚は少し小ぶりに */
   .vol-wip-note-top { gap: 9px; padding: 14px 20px; font-size: 13.5px; line-height: 1.85; }
   .vol-wip-note-top .icon-wip { width: 18px; height: 18px; margin-top: 3px; }
-  .vol-wip-note-top strong { display: block; }   /* 「この号はただいま編集中です。」で行を改める（上の一枚だけ） */
+  .vol-wip-note-top strong { display: block; }
 
   @media (max-width: 900px) {
-    /* 2 列: 列の数ごとの罫を打ち消してから、2 列用に引き直す（トップの .cards の 2 列と同じ） */
+    /* 2 列: 列の数ごとの罫を打ち消してから引き直す */
     .vol-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px 36px; padding: 36px 0; }
     .vol-cards .card:nth-child(n)::before { content: ""; left: -18px; }
     .vol-cards .card:nth-child(2n+1)::before { content: none; }
@@ -2865,7 +2692,7 @@
       border-top: 1px solid var(--color-border);
     }
     .vol-cards .card:nth-child(2n+1)::after { left: 0; }
-    /* 狭い画面ではどの段も 2 列に揃うので、大きい段の題も中の段（3 列）と同じゴシックの組みに揃える */
+    /* 狭い画面ではどの段も 2 列に揃うので、大きい段の題も中の段と同じ組みに揃える */
     .vol-cards-feature .card-heading {
       font-family: inherit;
       font-size: 20px;
@@ -2877,7 +2704,7 @@
     .vol-extra-end-rule { right: -18px; }
     .vol-extras .card:nth-child(2n) .vol-extra-end-rule { display: none; }
   }
-  /* 広い画面: 最後の段が半端でも、上の横罫は空き枠を含めた紙面の右端まで（空き枠の数 × (枠の幅 + 列の間)・2026-11-23 taea 判） */
+  /* 最後の段が半端でも、上の横罫は空き枠を含めた紙面の右端まで */
   @media (min-width: 901px) {
     .vol-cards-4 .card:last-child:nth-child(4n+3)::after { right: calc(-1 * (100% + 48px)); }
     .vol-cards-4 .card:last-child:nth-child(4n+2)::after { right: calc(-2 * (100% + 48px)); }
@@ -2886,13 +2713,11 @@
     .vol-cards-3 .card:last-child:nth-child(3n+1)::after { right: calc(-2 * (100% + 48px)); }
     .vol-cards-feature .card:last-child:nth-child(2n+1)::after { right: calc(-1 * (100% + 80px)); }
   }
-  /* 2 列の最終行が一枚だけでも、上の横罫は空き枠を含めた紙面の右端まで */
   @media (min-width: 481px) and (max-width: 900px) {
     .vol-cards .card:last-child:nth-child(2n+3)::after { right: calc(-100% - 36px); }
   }
   @media (max-width: 480px) {
     .vol-extra-end-rule { display: none; }
-    /* 1 列: 縦罫は無し、記事の間は横罫だけ */
     .vol-cards { grid-template-columns: minmax(0, 1fr); gap: 60px; padding: 30px 0; }
     .vol-cards .card:nth-child(n)::before { content: none; }
     .vol-cards .card:nth-child(n)::after { content: none; }
@@ -2904,19 +2729,15 @@
     .vol-wip-note { padding: 16px 18px; }
   }
 
-  /* ---------- _includes/home/hero.html（トップ 1. 最新号） ---------- */
+  /* ---------- _includes/home/hero.html ---------- */
   .hero-band { padding-top: 64px; padding-bottom: 78px; background: var(--color-bg-soft); }
   .hero-grid { display: grid; grid-template-columns: 5fr 6fr; align-items: center; gap: 64px; }
-  /* 題字は号のページの題字の段（.vol-mast）と同じ字の組み: 誌名を字間を開けて → 発行年月 → 大きな号数（Issue #115）。
-     誌名は号のページより一回り小さく（号数も 136 → 104px と小さいので釣り合わせる）。
-     誌名と発行年月は一行に並べ、発行年月は右端（記事の一覧の右端）に揃え、間を細い罫でつなぐ。スマホは入りきらないので縦に積む */
   .hero-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
   .hero-mast { font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: 0.38em; text-transform: uppercase; }
-  /* 罫と発行年月は真ん中揃えから 1px 下げると誌名と釣り合う（目で見て決めた・2026-11-24 taea 判） */
   .hero-date { position: relative; top: 1px; display: flex; flex: 1; align-items: center; gap: 14px; font-size: 12.5px; letter-spacing: 0.08em; color: var(--color-text-sub); }
   .hero-date::before { content: ""; flex: 1; border-top: 1px solid var(--color-border); }
   .hero-title {
-    margin-top: -6px;   /* 大きな数字は行の上に空きを抱えているので、負の余白で発行年月に寄せる（.vol-title と同じ考え） */
+    margin-top: -6px;   /* 大きな数字は行の上に空きを抱えている */
     margin-bottom: 12px;
     font-family: var(--font-display);
     font-size: 46px;
@@ -2945,8 +2766,8 @@
   .hero-slide img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s ease; }
   .hero-slide:hover img { scale: 1.02; }
   .hero-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 10px; }
-  /* 操作部（一時停止・ドット）は hidden 属性付きで出て、JS が動ける時だけ外す（js/renewal.js の 6）。
-     display: flex は UA の [hidden] に勝ってしまうので、[hidden] の時は隠すと明示する（JS が無いと押しても何も起きないため） */
+  /* 操作部は hidden 属性付きで出て、JS が動ける時だけ外す。
+     display: flex は UA の [hidden] に勝ってしまうので、[hidden] の時は隠すと明示する */
   .hero-controls { display: flex; flex-shrink: 0; align-items: center; gap: 8px; }
   .hero-controls[hidden] { display: none; }
   .hero-cap { min-width: 0; margin-left: auto; font-size: 11px; text-align: right; color: var(--color-text-sub); }
@@ -2968,11 +2789,11 @@
     .hero-list > li > a { flex-direction: column; align-items: flex-start; gap: 4px; }
   }
 
-  /* ---------- _includes/home/recent.html + card.html（トップ 2. 最新記事） ---------- */
+  /* ---------- _includes/home/recent.html + card.html ---------- */
   .card-thumb { margin-bottom: 16px; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-card); }
   .card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s ease; }
   .card:hover .card-thumb img { scale: 1.03; }
-  /* 写真の無い記事: 桜鼠の色面 + 短語（thumbnail_text） */
+  /* 写真の無い記事: 色面 + 短語（thumbnail_text） */
   .card-word {
     display: flex;
     align-items: center;
@@ -2992,7 +2813,7 @@
   .card:hover .card-heading { color: var(--color-accent); }
   .recent-more { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--color-border); text-align: right; }
 
-  /* ---------- _includes/home/index_list.html（トップ 3. 連載の一覧。include で二度使う） ---------- */
+  /* ---------- _includes/home/index_list.html ---------- */
   .index-list { list-style: none; border-top: 1px solid var(--color-border); }
   .index-list > li { border-bottom: 1px solid var(--color-border); }
   .index-list > li > a { display: flex; align-items: center; gap: 18px; padding: 16px 2px; }
@@ -3005,7 +2826,7 @@
   .index-meta { font-size: 12px; color: var(--color-text-sub); }
   .index-more { margin-top: 22px; text-align: right; }
 
-  /* ---------- _includes/home/shelf.html（トップ 4. 本棚） ---------- */
+  /* ---------- _includes/home/shelf.html ---------- */
   .shelf-head { margin-bottom: 44px; text-align: center; }
   .shelf-head .title-link { justify-content: center; }
   .shelf-lead { margin-top: 10px; font-size: 13px; color: var(--color-text-sub); }
@@ -3015,7 +2836,7 @@
     .shelf-more { padding-inline: 24px; }
   }
 
-  /* ---------- _includes/home/about.html（トップ 5. るびまとは） ---------- */
+  /* ---------- _includes/home/about.html ---------- */
   .home-about { padding-top: 130px; padding-bottom: 130px; text-align: center; }
   .home-about h2 { margin-bottom: 30px; font-family: var(--font-display); font-size: 30px; font-weight: 600; letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
   .about-lead { max-width: 560px; margin-inline: auto; margin-bottom: 34px; font-size: 15px; line-height: 2.2; text-align: left; }

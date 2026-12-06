@@ -232,7 +232,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         status.textContent = e?.code === "not_granted" ? "この表示では保存できません（閲覧のみ）" : `保存できませんでした（${e?.code || "error"}）。もう一度押してください`;
       }
     };
-    // メモに貼った画面写真（2026-11-20 taea 案）。assets に上げて id を verdicts の images に持つ。
+    // メモに貼った画面写真。assets に上げて id を verdicts の images に持つ。
     // 判定が付いていればすぐ書き、まだなら判定を押した時に一緒に保存する
     const pics = h("div", { class: "pics" });
     function imagesOf() { return [...(verdicts[k]?.images || []), ...(pendingImages[k] || [])]; }
@@ -277,7 +277,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       if (files && [...files].some((f) => /^image\//.test(f.type))) { e.preventDefault(); addFiles(files); }
     });
 
-    // 判定を押した後でメモを書いた時も保存する（押した瞬間のメモしか届かず、後から書いた字が消えていた・2026-11-20）。
+    // 判定を押した後でメモを書いた時も保存する（押した瞬間のメモしか届かず、後から書いた字が消えていた）。
     // 打っている最中に保存すると、db の更新で札が描き直されて手元の字が飛ぶので、枠から出た時に保存する
     memo.addEventListener("input", () => { if (verdicts[k]?.verdict) status.textContent = "メモは枠から出ると保存します"; });
     memo.addEventListener("blur", () => {

@@ -1,4 +1,4 @@
-// るびまくんを SVG に書き出す（Issue #27）。Illustrator を開かずに形を確かめるための下見。
+// るびまくんを SVG に書き出す。Illustrator を開かずに形を確かめるための下見。
 //   node tools/rubimakun/preview.js <出力先ディレクトリ> [形の台本。tools/rubimakun の中の名前（既定 poses.js）]
 // 出るもの: sheet.svg（全部の姿を並べた一枚）と、姿ごとの <id>.svg（地なし）
 const fs = require('fs');

@@ -1,22 +1,14 @@
 {%- comment -%}
-号のページの頭（Issue #4）。include.v に page.volume（_plugins/home_data.rb が号 index に配る概要）。
-サイトヘッダの直下に号の写真（最大 5 枚: hero_image → 号内記事の冒頭写真。トップのスライドショーと同じ顔ぶれ）を
-窓の端から端まで一列に敷き、右から左へゆっくり流す。写真は飾りに徹する（リンクも添え書きも付けない・読み上げない）。
-流れを途切れさせないため、写真の列を二回並べて半分ずつ送る（2 枚以上の時。少ない号は 6 枚に届くまで繰り返す）。
-1 枚の号は流さずに一枚を横いっぱいに。2 枚以上は右下のボタンで一時停止・再生できる。
-動きを減らす設定の人には止めて見せる（再生ボタンで動かせる）。JS が動くまでは静止・ボタンは隠す。
-その下に題字の段: 左に誌名・発行年月・大きな号数、縦の罫を挟んで右に誌の紹介（全号共通の一文）。
-紹介の下に、目次原稿にあるその号だけの添え書き（v.lead。0016 号の「いつの間にか二周年。」）があれば同じ字で続ける。
-その下に巻頭言（題と書いた人。Issue #155 で目次の一行からここへ移した）。
-題字の段の窓の左右の端には前の号・次の号への矢印（Issue #181）。
-写真の無い号（特集号・古い号に多い）は題字の段だけ。編集中の号（wip）は発行年月の場所に同じ字の組みで「編集中」（編集中のお知らせは紹介の下と本文の最後に。volume/wip_note.html）
+号のページの頭。include.v に page.volume（_plugins/home_data.rb）。
+写真の帯は飾り（リンクも添え書きも付けず、読み上げない）。流れを途切れさせないよう写真の列を二回並べる。
+JS が動くまでは静止・ボタンは隠す。
 {%- endcomment -%}
 {%- assign v = include.v -%}
 {%- assign shots = v.slides -%}
 {%- assign n = shots.size -%}
-{%- comment -%} 写真が 3 枚に満たない号は帯を出さず、題字の段だけにする（同じ写真が繰り返し流れるだけになるので・2026-11-23 taea 判） {%- endcomment -%}
+{%- comment -%} 写真が 3 枚に満たない号は帯を出さず、題字の段だけにする（同じ写真が繰り返し流れるだけになるので） {%- endcomment -%}
 {%- if n < 3 -%}{%- assign n = 0 -%}{%- endif -%}
-{%- comment -%} 特集号（号数の無い号）は、写真の帯の有る無しに関わらず、題字の下に誌の紹介を同じ列で流す（縦の罫を立てない・2026-11-30 taea 判） {%- endcomment -%}
+{%- comment -%} 特集号（号数の無い号）は、写真の帯の有る無しに関わらず、題字の下に誌の紹介を同じ列で流す（縦の罫を立てない） {%- endcomment -%}
 <header class="vol-hero{% if n == 0 %} vol-hero-nophoto{% endif %}{% unless v.num %} vol-hero-stack{% endunless %}">
   {%- if n == 1 %}
   {% assign still = shots[0].image %}<div class="vol-reel vol-reel-still" aria-hidden="true"><img src="{{ base }}{{ site.baseurl }}/images/{{ still }}"{% include img_pos.html image=still %} alt="" decoding="async"></div>
@@ -50,8 +42,7 @@
     <div class="vol-hero-side">
       <p class="vol-hero-copy">『るびま』は、Ruby に関する技術記事はもちろんのこと、Rubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。</p>
       {%- if v.lead %}<div class="vol-hero-copy vol-hero-lead">{{ v.lead }}</div>{% endif %}
-      {%- comment -%} 巻頭言は目次の一行から、誌の紹介の下へ（Issue #155）。小さな「巻頭言」→ 明朝の題 → 書いた人。
-          題は巻頭言の本文の頭の見出し（home_data.rb の headline）。題の無い号は「巻頭言」だけ。目次原稿の紹介文（comment）は出さない {%- endcomment -%}
+      {%- comment -%} 巻頭言。題の無い号は「巻頭言」だけ {%- endcomment -%}
       {%- for e in page.volume_toc.forewords %}
       <a class="vol-foreword" href="{{ base }}{{ e.post.url }}">
         <span class="vol-foreword-label">巻頭言</span>
@@ -63,11 +54,8 @@
       {%- if v.wip %}{% include volume/wip_note.html at="top" %}{% endif %}
     </div>
   </div>
-  {%- comment -%} 号の横移動（Issue #181）。題字の段（.vol-hero-band）の窓の左右の端に、前の号・次の号への丸い矢印と号数。
-      広い画面でマウスの時は普段は隠し、段の左半分に載ると前の号・右半分で次の号を出す（js/renewal.js が段に data-pager を付ける。
-      JS が無い時・タッチの時・キーボードで辿った時は出したまま）。1320px 以下は題字の段の一番下の左右の端に丸い矢印と、その横に小さな号数（Issue #194）。
-      行き先の無い側（創刊号の前・最新号の次）は出さない。特集号には v.prev / v.next が無いので出ない（home_data.rb の link_neighbors）。
-      「前の号」「次の号」の字は見せずに読み上げにだけ渡す（2026-12-01 taea 判） {%- endcomment -%}
+  {%- comment -%} 号の横移動。マウスの時は普段隠し、段の左右に載ると出す（js/renewal.js が data-pager を付ける。JS 無し・タッチ・キーボードでは出したまま）。
+      特集号には v.prev / v.next が無いので出ない {%- endcomment -%}
   {%- if v.prev %}
   <a class="vol-pager vol-pager-prev" href="{{ base }}{{ v.prev.url }}" rel="prev" aria-label="前の号（{{ v.prev.num }} 号）">
     <span class="vol-pager-arrow">{% include icon_chevron.html dir="left" %}</span>

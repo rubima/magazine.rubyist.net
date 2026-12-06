@@ -1,4 +1,4 @@
-# 著者・登場する人の紹介文（文末の著者枠）の崩れを洗い出す（PR #109 のコメント 2026-11-17 / Issue #101・#110）。
+# 著者・登場する人の紹介文（文末の著者枠）の崩れを洗い出す。
 # 焼いた _site を読む。md は読まない（frontmatter の profile も、本文から切り出した著者節も、表示された形で見る）。
 #
 #   bundle exec jekyll build && bundle exec ruby tools/profile_lint.rb            # _site を見る

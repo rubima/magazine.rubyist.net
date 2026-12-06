@@ -1,16 +1,12 @@
-# 本文の末尾の「連載一覧」「バックナンバー」節をビルド時に切り出し、記事の文末（書いた人の枠の後ろ）へ移す（Issue #137）。
-# md は無改造のまま、記事を読み終えるまで連載の一覧が割り込まないようにする。
+# 本文の末尾の「連載一覧」「バックナンバー」節を切り出し、記事の文末（書いた人の枠の後ろ）へ移す。
 #
 # 対象: 見出しが「… 連載一覧」「… バックナンバー」で、直後が一つの箇条書き（各行がリンク一つか、太字の今の回一つ）の節。
-#       約 170 本の連載記事が {% for post in site.tags.X %} でこの形を組んでいる。形が違えば何もしない（本文に残す）
+#       形が違えば何もしない（本文に残す）
 #
 # 記事（post.data）に足すもの:
-#   article_content … 記事レイアウト用の本文（節を除いた HTML）。post.content は RSS 用に全文のまま残す
-#   backnumber      … { "id" => 元の見出しの id, "title" => 連載名, "items" => [{ "href", "num", "ord", "label", "current", "parent_of_here" }] }
-#                     連載名は見出しから「連載一覧」等を外したもの（「バックナンバー」だけの見出しは題に共通する頭）。
-#                     各回の題は、連載名の繰り返しを畳み「【第 N 回】」を num に分ける。今読んでいる回は current
-#                     子ページ（親の回の URL に「-…」を足したもの。添削のソースコード・CGI 入門の 2 ページ目等）は一覧に載せない。
-#                     子ページを読んでいる時は親の回を current に灯す（Issue #156）
+#   article_content … 記事ページ用の本文（節を除いた HTML）。post.content は RSS 用に全文のまま残す
+#   backnumber      … { "id", "title" => 連載名, "items" => [{ "href", "num", "ord", "label", "current", "parent_of_here" }] }
+#                     子ページ（親の回の URL に「-…」を足したもの）は載せず、子ページを読んでいる時は親の回を current にする
 
 require 'cgi'
 
@@ -28,7 +24,7 @@ module Rubima
       CGI.unescapeHTML(html.gsub(/<[^>]+>/, "")).gsub(/\s+/, " ").strip
     end
 
-    # 箇条書きの一行を { href, text } に。リンク一つ（今の回は太字）だけの行でなければ nil
+    # リンク一つ（今の回は太字）だけの行でなければ nil
     def item(li)
       inner = li.strip.sub(%r{\A<p>(.*)</p>\z}m, '\1').strip
       if (m = inner.match(%r{\A<a\b[^>]*\bhref="([^"]*)"[^>]*>(.*?)</a>\z}m))
@@ -38,7 +34,7 @@ module Rubima
       end
     end
 
-    # 題に共通する頭（連載名）。閉じていない「【第 1」や「第 」の尻尾を落とし、語の途中なら空白まで戻す
+    # 連載名。閉じていない「【第 1」や「第 」の尻尾を落とし、語の途中なら空白まで戻す
     def common_head(texts)
       return "" if texts.size < 2
 
@@ -48,26 +44,24 @@ module Rubima
       head.strip
     end
 
-    # 題の頭の連載名を畳めるか。直後が語の続きなら畳まない。
-    # 「ActiveLdap を使ってみよう」のように連載名が文の頭（直後がかな）なら、畳むと文が欠けるので畳まない
+    # 連載名が文の頭（「ActiveLdap を使ってみよう」。直後がかな）なら、畳むと文が欠けるので畳まない
     def trimmable?(text, trim)
       !trim.empty? && text.start_with?(trim) && text[trim.size].to_s.match?(/[\s　【\[（(第\-―:：]/) &&
         !text[trim.size..].lstrip.match?(/\A\p{Hiragana}/)
     end
 
-    # 題の尻の「前編」「後編」（「【後編】」「（前編）」も）と、括弧に入った「(初級編)」「【検証編】」の類
+    # 「前編」「【後編】」「(初級編)」の類
     HALF_RE = /\A(.*?)[\s　]*(?:[【\[（(][\s　]*([^】\]）)\s　]{1,6}編)[\s　]*[】\]）)]|([前中後]編))\z/
 
-    # 一回分の題を { num, ord, label } に。連載名の繰り返しを畳み、回の印（「第 N 回」「最終回」「前編」「後編」「(初級編)」の類）を ord に分けて
-    # 題の頭に薄く添える（Issue #156）。印を外して題が残らなければ、題には連載名（name）を出す（「第 2 回　build Ruby on Windows」）。
-    # 「第 N 回」があれば前編・後編は題に残す（「第 33 回　大場さん夫妻 前編」）
+    # 連載名の繰り返しを畳み、回の印（「第 N 回」「最終回」「前編」等）を ord に分ける。
+    # 印を外して題が残らなければ連載名を出す。「第 N 回」があれば前編・後編は題に残す
     def label_of(text, trim, name)
       rest = text
       rest = rest[trim.size..] if trimmable?(text, trim)
       rest = rest.sub(/\A[\s　\-―:：]+/, "").strip
       num = rest[NUM_RE, 1]
       label = num ? rest.sub(NUM_RE, "").sub(/\A[\s　]+/, "").strip : rest
-      label = label.sub(/\A[【\[]([^】\]]*)[】\]]\z/, '\1')   # 「【最終回】」だけの題は括弧を外す
+      label = label.sub(/\A[【\[]([^】\]]*)[】\]]\z/, '\1')
       ord = num ? "第 #{num} 回" : nil
       if !num && (m = label.match(HALF_RE))
         ord = m[2] || m[3]
@@ -76,7 +70,7 @@ module Rubima
         ord = label
         label = ""
       end
-      # 「プログラマーのための YAML 入門 (初級編)」の「(初級編)」だけでは題にならないので、連載名を戻す
+      # 「(初級編)」だけでは題にならないので、連載名を戻す
       label = "#{name} #{label}" if label.match?(/\A[(（][^)）]*[)）]\z/)
       label = name if label.empty? && ord
       { "num" => num, "ord" => ord, "label" => label.empty? ? text : label }
@@ -89,12 +83,11 @@ module Rubima
       path == post.url.sub(/\.html\z/, "")
     end
 
-    # 回の URL の名前（今の回は href が無いので記事の URL から）
+    # 今の回は href が無いので記事の URL から
     def slug_of(item, post)
       (item["href"] || post.url).sub(/[?#].*\z/, "").split("/").last.to_s.sub(/\.html\z/, "")
     end
 
-    # 子ページを外す。子ページを読んでいる時は親の回を灯す
     def drop_children(items, post)
       slugs = items.map { |i| slug_of(i, post) }
       parent = ->(s) { slugs.find { |o| o != s && s.start_with?("#{o}-") } }
@@ -122,7 +115,6 @@ module Rubima
           name = t[1].strip
         else
           # 見出しが「連載一覧」で終わらなくても、本文の最後の節が今の回を含む箇条書き一つだけなら連載の一覧
-          # （0029 jpmobile の「jpmobile + Rails 2.3.x で作る携帯サイト入門」・Issue #156）
           next unless nth.zero? && html[(h.end(0) + list.end(0))..].strip.empty? && items.any? { |i| i["current"] }
           name = title
         end
@@ -131,7 +123,7 @@ module Rubima
         head = common_head(items.map { |i| i["text"] })
         trim = name.empty? ? head : name
         name = head if name.empty?
-        # 連載名で畳めない回が一つでもあれば、どの回も畳まず元の題のまま出す（前編だけ「前編」になるのを避ける・Issue #156）
+        # 畳めない回が一つでもあれば、どの回も畳まない（前編だけ「前編」になるのを避ける）
         trim = "" unless items.all? { |i| trimmable?(i["text"], trim) }
         items.each { |i| i.merge!(label_of(i["text"], trim, name)) }
 
@@ -148,7 +140,7 @@ module Rubima
   end
 end
 
-# 書いた人の節の切り出し（author_note.rb）の後に走らせる
+# author_note.rb の後に走らせる
 Jekyll::Hooks.register :posts, :post_convert, priority: :low do |post|
   Rubima::Backnumber.extract(post)
 end

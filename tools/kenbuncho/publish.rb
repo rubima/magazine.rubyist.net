@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# 検分帳にページの一覧と画面写真を送って、Worker を出す（Issue #128）。
+# 検分帳にページの一覧と画面写真を送って、Worker を出す。
 #
 #   ruby tools/kenbuncho/publish.rb                 # 本番へ: 表を整える → 一覧を D1 に → 画面写真を R2 に → wrangler deploy
 #   ruby tools/kenbuncho/publish.rb --local         # 手元（wrangler dev）の D1 / R2 へ。deploy はしない

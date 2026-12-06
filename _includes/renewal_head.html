@@ -1,11 +1,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- comment -%} 巻頭言は題（本文の頭の見出し）を続ける: 「0065 号 巻頭言：地域 Ruby 会議の変遷」（_plugins/home_data.rb の headline） {%- endcomment %}
   {%- capture page_full_title %}{{ page.title }}{% if page.headline %}：{{ page.headline }}{% endif %}{% endcapture %}
   <title>{% if page.title %}{{ page_full_title | escape }} - {{ site.title }}{% else %}{{ site.title | escape }}{% endif %}</title>
-  {%- comment -%} 説明文: 記事は _plugins/summary.rb が決めた summary（目次の一言紹介 → 本文の冒頭の地の文）、
-      無ければサイトの説明。本文の抜粋（excerpt）は 1 行目の {% include base.html %} だけで空になるので使わない（Issue #47-3） {%- endcomment -%}
+  {%- comment -%} 本文の抜粋（excerpt）は 1 行目の base.html の include だけで空になるので使わない {%- endcomment -%}
   {%- assign meta_desc = page.summary | default: site.description | strip_newlines | strip %}
   <meta name="description" content="{{ meta_desc | escape }}">
   <meta property="og:description" content="{{ meta_desc | escape }}">
@@ -18,15 +16,14 @@
   {% else %}<meta property="og:image" content="{{ '/images/rubima_logo_l.png' | prepend: site.baseurl | prepend: site.url }}">
   <meta name="twitter:card" content="summary">
   {% endif %}<meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url }}">
-  {%- comment -%} 配色スイッチ（Issue #7）: 選んだ配色を CSS より先に当てる（後からだと一瞬 OS の色で光る）。
-      キーと値は js/renewal.js と揃えること。無い = 自動（OS に合わせる） {%- endcomment %}
-  {%- comment %} 描画前に <html> へ js の印も付ける（JS が動く時だけ隠しておく飾りを、最初の描画から隠すため。号の横移動・Issue #181） {%- endcomment %}
+  {%- comment -%} 選んだ配色を CSS より先に当てる（後からだと一瞬 OS の色で光る）。キーと値は js/renewal.js と揃える {%- endcomment %}
+  {%- comment %} JS が動く時だけ隠す飾りを最初の描画から隠すため、描画前に <html> へ js の印を付ける {%- endcomment %}
   <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('rubima-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&family=Zen+Old+Mincho:wght@600;700&family=Noto+Serif:ital,wght@0,400..700;1,400..700&family=Noto+Serif+JP:wght@400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
   <link href="{{base}}{{ site.baseurl }}/css/renewal.css" rel="stylesheet" type="text/css">
-  {%- comment -%} 本家の css/syntax.css（colorful・白地固定でダークを知らない）は読まない。コードの色は renewal.css の --code-*（Issue #93） {%- endcomment %}
+  {%- comment -%} 本家の css/syntax.css（白地固定）は読まない。コードの色は renewal.css の --code-* {%- endcomment %}
   <link rel="canonical" href="{{ page.url | prepend: site.baseurl | prepend: site.url }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | prepend: site.baseurl | prepend: site.url }}">
   <link rel="shortcut icon" href="{{base}}{{ site.baseurl }}/images/favicon.ico">

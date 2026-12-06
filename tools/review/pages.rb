@@ -1,7 +1,7 @@
-# 検分帳（Issue #114）に載せるページの一覧を作る。号のページと、その号の記事ぜんぶ。
+# 検分帳に載せるページの一覧を作る。号のページと、その号の記事ぜんぶ。
 #
 #   bundle exec ruby tools/review/pages.rb 0055 0056 … > tmp/review/pages.json
-#   bundle exec ruby tools/review/pages.rb --all > tmp/review/pages.json   # 全号（編集部と共有する検分帳・Issue #128）
+#   bundle exec ruby tools/review/pages.rb --all > tmp/review/pages.json   # 全号（編集部と共有する検分帳）
 #
 # --all は articles/ の下で記事を持つディレクトリを全部拾う。号かどうかはファイル名（*-index.md）ではなく
 # tags に index を含む記事があるかで見るので、RubyKaja（2012-06-16-kaja.md）も一号として並ぶ。

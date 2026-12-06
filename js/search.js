@@ -1,13 +1,7 @@
-// サイト内検索（Issue #129 / #163）。search.html だけが読む。
-// 1) 明示的な号数（0042・42号・第42号・全角も可）でその号があれば号の目次へ移る（location.replace。戻るで元のページへ帰れる）
-//    素の数字（42・3 等）や「号」無しの「第42」は、該当号があれば最上部に案内を出しつつキーワード検索も行う
-// 2) それ以外はキーワード検索。空白区切りはすべて含む（AND）。大文字小文字と全角半角は区別しない（NFKC + 小文字）
-//    目録（search.json）で題・書いた人（関係者・GitHub ID 含む）を先に引いて出し、
-//    本文の束（search/body-N.json・ビルド時に NFKC 済み）は並列数を抑えて取り、届くたびに当たりを足す
-//    並びは 題に当たり > 書いた人に当たり > 本文の当たりの数、同点は新しい順（目録の順）
-// 3) 索引（目録と本文の束）は一度だけ取り、ページにいる間は使い回す（失敗した束は次回リトライ可）。
-//    すでに届いている束は再評価・再描画しない。結果は 50 件ずつ DOM API（createElement / textContent）で組む
-// 4) ページ内およびヘッダからの再検索は history に積み、メモリキャッシュを保ったまま切り替える
+// サイト内検索。search.html だけが読む。
+// 明示的な号数（0042・42号・第42号）はその号の目次へ移り、素の数字は号への案内とキーワード検索を並べて出す。
+// キーワードは空白区切りの AND。大文字小文字と全角半角は区別しない（NFKC + 小文字）。
+// 並びは 題に当たり > 書いた人に当たり > 本文の当たりの数、同点は新しい順
 (function () {
   var page = document.getElementById('search-page');
   if (!page) return;
@@ -71,7 +65,7 @@
     var stripped = digits.replace(/^0+/, '');
     if (!stripped || stripped.length > 4) return null;
     var n = parseInt(stripped, 10);
-    // 明示的な号数表記: 「号」付き、または 0 始まりの 4 桁（0042 等）
+    // 「号」付き、または 0 始まりの 4 桁は明示的な号数
     var explicit = Boolean(m[3]) || /^0\d{3}$/.test(digits);
     return { n: n, explicit: explicit };
   }
@@ -98,7 +92,7 @@
     return indexPromise;
   }
 
-  // 束 i を取る（失敗時はキャッシュを消して次回リトライ可能にする）
+    // 失敗時はキャッシュを消して次回リトライできるようにする
   function loadChunk(i) {
     if (chunkState[i] === 2) return Promise.resolve();
     if (!chunkPromises[i]) {
@@ -128,7 +122,7 @@
     return n;
   }
 
-  // 記事一本の点。どれか一語でも題・書いた人（関係者・GitHub ID）・本文（届いていれば）のどこにも無ければ -1
+  // どれか一語でもどこにも無ければ -1
   function score(i, terms) {
     var p = index.p[i];
     var body = bodies[i];
@@ -144,7 +138,6 @@
     return s;
   }
 
-  // from 番から to 番の手前までの記事に点を付け直し、当たりの並びを作り直す
   function rescore(state, from, to) {
     for (var i = from; i < to; i++) state.scores[i] = score(i, state.terms);
     var hits = [];
@@ -155,7 +148,7 @@
     state.hits = hits;
   }
 
-  // テキスト中のヒット語を <mark> で包んで parent に直接追加する（重複・包含スパンはマージ）
+  // 重複・包含するスパンはマージする
   function appendMarked(parent, text, terms) {
     if (!text) return;
     var lowText = text.toLowerCase();
@@ -195,7 +188,7 @@
     if (pos < text.length) parent.appendChild(document.createTextNode(text.slice(pos)));
   }
 
-  // 本文の抜き書き: 最初に当たった語の前後。UTF-16 サロゲートペアを途中で切らないよう境界を補正する
+  // 最初に当たった語の前後。UTF-16 サロゲートペアを途中で切らないよう境界を補正する
   function snippetParts(i, terms) {
     var body = bodies[i];
     if (!body) return null;
@@ -350,7 +343,6 @@
     }
   }
 
-  // 「さらに表示」: 手元の当たりの続きを後ろに足すだけ
   moreBtn.addEventListener('click', function () {
     if (!cur) return;
     var from = cur.shown;
@@ -477,7 +469,7 @@
     submitQuery(input.value);
   });
 
-  // search.html にいる間はヘッダの検索窓からもリロードせずに引き直す（インメモリキャッシュを保つ）
+  // search.html にいる間はヘッダの検索窓からもリロードせずに引き直す（メモリの索引を保つ）
   Array.prototype.forEach.call(headerForms, function (hf) {
     hf.addEventListener('submit', function (e) {
       e.preventDefault();

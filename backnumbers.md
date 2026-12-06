@@ -16,9 +16,7 @@ listing: true
 {%- endcapture -%}
 {% include listing_head.html eyebrow="Back Numbers" title="バックナンバー" lead=bn_lead meta=bn_meta %}
 
-{%- comment -%} 右の柱 = 年の目次（Issue #112。HTML では先に置き、広い画面では CSS で右へ回す。画面の脇に貼り付き、読んでいる年が灯る。js/renewal.js の 7）。
-    左 = 年ごとの段に、号の見開き（volume_spread.html）を一号一行で積む。号と年は site.data.home.volumes / volume_years
-    （Ship 済みの号だけ）。年の id はヘッダのドロップダウン（#2008 等）と柱の目次の飛び先 {%- endcomment %}
+{%- comment -%} 右の柱 = 年の目次（HTML では先に置き、広い画面では CSS で右へ回す）。年の id はヘッダのドロップダウンと柱の目次の飛び先 {%- endcomment %}
 <div class="bn-layout">
   <nav class="bn-years" aria-label="年で探す">
     <ol>

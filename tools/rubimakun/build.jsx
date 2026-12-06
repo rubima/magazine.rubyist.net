@@ -1,4 +1,4 @@
-// るびまくんを Illustrator に組む（Issue #27）。build.sh から呼ぶ（単体では動かさない）。
+// るびまくんを Illustrator に組む。build.sh から呼ぶ（単体では動かさない）。
 // 先に build.sh が RUBIMAKUN_CFG = { dir, ai, png, poses } を置いてくれる。
 // 形の正本は poses.js。ここは「path にして台紙に置く」だけ。
 // 一つの姿 = 一枚のアートボード = 一枚のレイヤー。path には部品の名前が付く。
@@ -88,7 +88,7 @@
   }
 
   // 保存や書き出しの途中で Illustrator が何か聞こうとすると、裏にいる間は「前に出してくれ」と
-  // 待ちぼうけになって台本ごと固まる（2026-11-18 に踏んだ）。その間だけ問いかけを止める
+  // 待ちぼうけになって台本ごと固まる。その間だけ問いかけを止める
   var asked = app.userInteractionLevel;
   app.userInteractionLevel = UserInteractionLevel.DONTDISPLAYALERTS;
   try {

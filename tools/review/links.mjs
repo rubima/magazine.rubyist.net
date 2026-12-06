@@ -1,4 +1,4 @@
-// 記事本文のリンク切れを調べる（Issue #128。編集部と共有する検分帳に載せる検分資料）。
+// 記事本文のリンク切れを調べる（編集部と共有する検分帳に載せる検分資料）。
 //
 //   bundle exec jekyll build
 //   bundle exec ruby tools/review/pages.rb --all > tmp/review/pages.json

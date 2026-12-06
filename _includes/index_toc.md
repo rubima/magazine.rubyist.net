@@ -27,20 +27,8 @@ articles_in_volume:
 行き先の無いお知らせ（連載の休載など）の場合、
 - id も url も書かず、title キーだけ指定します (必須)。目次にはリンク無しで題と comment だけ出ます
 
-【リニューアル】出力をリストから「雑誌の目次」の組みに変更（Issue #4）。
-振り分けは _plugins/home_data.rb が済ませて page.volume_toc に配る（目次原稿の順は変えない）:
-- 巻頭言 … 目次には出さない。号のページの頭（volume/hero.html）の題字の段、誌の紹介の下に置く（Issue #155）
-- 記事 … トップの最新記事と同じカード。上の記事ほど大きく（大 2 列 → 中 3 列 → 小 4 列）。
-  中・小の段の写真の無い記事は色面を置かず、題と説明文で立つ（説明文は写真の有る無しにかかわらず出す）
-- 常設記事・外部リンク（First Step Ruby・RubyEventCheck）… 下の 4 列のカードに
-- 編集後記 … 常設記事と同じ 4 列のカードの最後に（目次の紹介文を優先し、無ければ本文の冒頭を抜粋。書いた人は記事の著者から）
-- comment 中の「(難易度：低)」等は外して、日付の隣に小さな字で出す（難易度は 0065 号まで。0066 号から廃止・Issue #36）
-
-【WIP 号の自動収集】articles_in_volume が無い（= wip の）号では、
-同じ号ディレクトリ配下の公開済み記事を新しい順に自動で並べる。
-著者は記事を push するだけでよく、目次のキュレーションは Ship 時に編集部が行う。
-紹介文は _plugins/summary.rb が本文の冒頭から切り出したもの（Issue #47-3）。
-「この号は現在編集中です」のお知らせは volume/hero.html（題字の段の紹介文の下）と _layouts/post.html（本文の最後）が置く（volume/wip_note.html）。
+【リニューアル】振り分けは _plugins/home_data.rb が済ませて page.volume_toc に配る（目次原稿の順は変えない）。
+articles_in_volume が無い（= wip の）号では、同じ号ディレクトリの記事を新しい順に自動で並べる。
 
 このファイルは Markdown の中に置かれるので、空行を出さない（kramdown が HTML の塊を途中で切る）。
 {% endcomment %}
@@ -59,7 +47,7 @@ articles_in_volume:
 {%- for e in toc.middle -%}{%- include volume/toc_card.html e=e summary=true mix=true -%}{%- endfor -%}
 </div>
 {%- endif -%}
-{%- comment -%} 常設記事・外部リンク・編集後記は、小さいカードの段があればその格子の続きに詰める（段の空き枠を埋める・2026-11-23 taea 判）。
+{%- comment -%} 常設記事・外部リンク・編集後記は、小さいカードの段があればその格子の続きに詰める（段の空き枠を埋める）。
 無ければ自前の 4 列の格子で組む {%- endcomment -%}
 {%- assign toc_rows = toc.extras | concat: toc.afterwords -%}
 {%- capture extra_cards -%}

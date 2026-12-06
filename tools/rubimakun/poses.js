@@ -1,4 +1,4 @@
-// るびまくんの形（Issue #27）。
+// るびまくんの形。
 // 形の正本はこの一枚。Illustrator（build.jsx）と node（preview.js）が同じものを読む。
 // ExtendScript は ES3 相当なので、let / const / アロー関数 / map / forEach は使わない。
 //

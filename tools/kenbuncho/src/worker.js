@@ -1,4 +1,4 @@
-// るびま検分帳（編集部と共有する版・Issue #128）の Worker。画面（public/）と API を一つで出す。
+// るびま検分帳（編集部と共有する版）の Worker。画面（public/）と API を一つで出す。
 //
 //   GET    /api/bootstrap          … 自分・ページの一覧・コメント・「見た」の印をまとめて
 //   POST   /api/comments           … コメントを書く（Issue が一件立つ）

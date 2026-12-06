@@ -3,16 +3,13 @@
 require "nokogiri"
 require "uri"
 
-# 号のページでは「目次」の見出しを外し、その下の記事名を一段上げる。
-# 原稿の「## 目次」は tools/people_flow.rb が移行の目印に使うため、表示時に加工する。
+# 号のページ用に目次原稿の HTML を組み替える。
 module Rubima
   module VolumeContent
-    # special: 号数の無い特集号（preRubyKaigi2010 等）。目次の前後の地の文を創刊号のあいさつと同じ組みにする
+    # special: 号数の無い特集号
     def volume_content(html, special = false)
       body = Nokogiri::HTML.fragment(html)
-      # 号ページに残った kramdown 自動目次（#markdown-toc。Ruby200SpecialEn・RubyKaja）を外す。
-      # 号ページはカード目次や見出し構成が主役なので、冒頭の素の箇条書きは出さない（2026-12-02 taea 判）。
-      # #markdown-toc 自体へのアンカーは空の span に残す
+      # kramdown の自動目次（#markdown-toc）を外す。#markdown-toc へのアンカーは空の span に残す
       body.css("#markdown-toc").each do |toc|
         anchor = Nokogiri::XML::Node.new("span", body.document)
         anchor["id"] = toc["id"]
@@ -43,9 +40,8 @@ module Rubima
           heading.remove
         end
       end
-      # 0001〜0004 号の目次原稿の頭の「## Rubyist Magazine 0002号」: 号数は頭の題字の段が言うので外す。
-      # 創刊号（0001 号）の「Rubyist Magazine 創刊号」は創刊のあいさつの節なので、目次の前まで（あいさつの文）を
-      # section.vol-greeting にくるんで紙面いっぱいに置く（2026-11-28 taea 判）
+      # 0001〜0004 号の頭の「## Rubyist Magazine 0002号」は題字の段と重なるので外す。
+      # 創刊号は創刊のあいさつの節なので、目次の前までを section.vol-greeting にくるむ
       body.children.to_a.each do |heading|
         next unless heading.name == "h2" && heading.text.strip.match?(/\ARubyist Magazine\s*(?:\d+\s*号|創刊号)\z/)
 
@@ -63,13 +59,12 @@ module Rubima
             section.add_child(node)
           end
         else
-          # 見出しの id（#rubyist-magazine-0002号 へのリンク）は空の span に残す
+          # 見出しの id は空の span に残す
           heading.name = "span"
           heading.content = ""
         end
       end
-      # 特集号: 目次の前の地の文（見出しの無い前書き）と、目次のすぐ後ろの地の文（次の見出しまで）を、
-      # 創刊号のあいさつと同じ section.vol-greeting にくるむ（紙面いっぱい・下に罫線。2026-11-29 taea 判）
+      # 特集号: 目次の前の地の文と、目次のすぐ後ろの地の文（次の見出しまで）も section.vol-greeting にくるむ
       if special && (toc = body.children.find { |n| n.element? && n.matches?(".vol-toc") })
         before = toc.xpath("preceding-sibling::node()").to_a
         if before.none? { |n| n.element? && n.name.match?(/\Ah[1-6]\z/) } && before.any? { |n| n.element? && n.name == "p" }
@@ -83,13 +78,13 @@ module Rubima
         end
         wrap_greeting(body, after, "vol-greeting vol-greeting-after") if after.any? { |n| n.element? && n.name == "p" }
       end
-      # 直書きの案内を「見出し | 本文」に。原稿と既存の見出し id、本文の順序はそのまま引き継ぐ。
+      # 直書きの案内を「見出し | 本文」に
       body.children.to_a.each do |heading|
         next unless heading.name.match?(/\Ah[2-3]\z/) && %w[次号予告 おねがい レポーター紹介].include?(heading.text.strip)
 
         level = heading.name.delete_prefix("h").to_i
         section = Nokogiri::XML::Node.new("section", body.document)
-        # 見出しが 6 字以上（「レポーター紹介」）の号は、左の列を広げる印。同じ号の案内は全部その幅に揃える（CSS の :has）
+        # 見出しが 6 字以上の号は左の列を広げる
         section["class"] = heading.text.strip.size > 5 ? "vol-notice is-wide" : "vol-notice"
         content = Nokogiri::XML::Node.new("div", body.document)
         content["class"] = "vol-notice-body"
@@ -107,9 +102,7 @@ module Rubima
           content.add_child(node)
         end
       end
-      # 特集号の地の文（目次・案内・前書きの間に続く本文。Ruby200SpecialEn のメッセージ集、kaigi_on_rails 等の目次の無い号の本文）を
-      # section.vol-prose にくるむ。紙面いっぱいの幅で一段に流し、目次との間に罫を引く（Issue #186・2026-12-01 taea 判）。
-      # 本文に目次を書いている号（title_mark.gif の行。preRubyKaigi2017〜2019）も、目次の行の組みのまま二段に流す
+      # 特集号の残りの地の文を section.vol-prose にくるむ
       wrap_prose(body) if special
       body.to_html
     end

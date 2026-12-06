@@ -3,7 +3,6 @@
 #
 # 「描画据え置き」工事（class の付け替え等、HTML や CSS の書き方が変わるリファクタ）の定番検収道具。
 # ネットワーク遮断（--host-resolver-rules）+ scale 固定で決定論スクショにしてある。
-# 初出: 2026-07-08 utility 寄せ工事の職人が発明、番頭が tools/ に収蔵。
 #
 # 使い方:
 #   tools/shot-compare.sh <before の _site> <after の _site> [出力ディレクトリ]
@@ -53,7 +52,7 @@ shot() { # $1=root $2=page $3=width $4=outfile $5=scheme
   local url="file://$1/$2" win=$3
   # headless の窓は 500px より狭くならない（--window-size=375 でも innerWidth は 500 のまま、
   # 撮れるのは 500px 画面の左 375px）。狭い幅はその幅の iframe に入れて撮る——iframe の中の
-  # メディアクエリは iframe の幅で効く（2026-10-09 に判明。それまでの 375px 検分は 500px 相当だった）
+  # メディアクエリは iframe の幅で効く
   if (( $3 < 500 )); then
     local wrap="$OUT/.wrap-$3-${RANDOM}.html"
     print -r -- "<!doctype html><html><body style=\"margin:0\"><iframe src=\"$url\" style=\"border:0;display:block;width:$3px;height:12000px\"></iframe></body></html>" > "$wrap"

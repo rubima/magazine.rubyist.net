@@ -1,5 +1,6 @@
 #!/usr/bin/env ruby
-# リニューアルの退行検査。実記事を一時ビルドして、アンカー・目次のリンク・RSS・日付・サムネイル・著者枠の紹介文・複数号の開巻を確かめる
+# リニューアルの退行検査。実記事を一時ビルドして、アンカー・目次のリンク・RSS・日付・サムネイル・著者枠の紹介文・複数号の開巻を確かめる。
+# 書き方の掟（convention_lint.rb）も一緒に見る
 #   bundle exec ruby tools/check_renewal.rb
 # 図版とアイコンの寸法・画像リンクの移動はブラウザでも確認すること
 
@@ -13,6 +14,7 @@ require 'time'
 require 'uri'
 require 'yaml'
 require_relative 'profile_lint'
+require_relative 'convention_lint'
 
 ROOT = File.expand_path('..', __dir__)
 Dir.chdir(ROOT)
@@ -34,6 +36,10 @@ end
 Dir.mktmpdir('rubima-renewal-check-') do |dest|
   site = Jekyll::Site.new(Jekyll.configuration('source' => ROOT, 'destination' => dest, 'quiet' => true))
   site.process
+
+  %w[AGENTS.md CLAUDE.md DESIGN.md proto tools].each do |name|
+    check.call(!File.exist?(File.join(dest, name)), "サイトに #{name} が出ている（_config.yml の exclude に足す）")
+  end
 
   document = lambda do |url|
     path = File.join(dest, URI::DEFAULT_PARSER.unescape(url))
@@ -61,7 +67,7 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
   end
 
   # frontmatter の紹介文（authors: / guests: の profile）に脚注の印を持ち込まない。
-  # 印だけ本文の外へ出ると、本文の脚注の中身が参照を失って kramdown に捨てられる（0050 号 nomitory で踏みかけた）
+  # 印だけ本文の外へ出ると、本文の脚注の中身が参照を失って kramdown に捨てられる
   site.posts.docs.each do |post|
     (Array(post.data['authors']) + Array(post.data['guests'])).each do |person|
       next unless person.is_a?(Hash)
@@ -89,7 +95,7 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
 
     expected = Nokogiri::HTML.fragment(originals.fetch(url)).text
     actual = Nokogiri::HTML.fragment(item.at_xpath('description').text).text
-    # 記事の頭（authors: の profile）へ移した紹介文は、RSS では本文の後ろに「書いた人」として足し直す（Issue #101）。
+    # 記事の頭（authors: の profile）へ移した紹介文は、RSS では本文の後ろに「書いた人」として足し直す。
     # 欠落を見る検査なので、元の本文が頭からそっくり入っていればよい
     check.call(actual.rstrip.start_with?(expected.rstrip), "#{url}: 全文 RSS に内容の欠落")
   end
@@ -99,8 +105,8 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
 
   site.data['series'].each do |series|
     url = "/series/#{series['tag']}/"
-    tiles = document.call(url).css('.cards > a.card')   # シリーズページの記事はトップと同じカード（Issue #37）
-    # 号の目次に載っていない子ページ（toc_child。home_data.rb が付ける）はシリーズに出さない（PR #138）
+    tiles = document.call(url).css('.cards > a.card')   # シリーズページの記事はトップと同じカード
+    # 号の目次に載っていない子ページ（toc_child。home_data.rb が付ける）はシリーズに出さない
     posts = newest.select { |post| post.data['tags'].include?(series['tag']) && !post.data['toc_child'] }
     check.call(tiles.map { |tile| link_path.call(url, tile['href']) } == posts.map(&:url), "#{url}: 公開日順になっていない")
     tiles.zip(posts).each do |tile, post|
@@ -236,7 +242,7 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     end
   end
 
-  # サイト内検索の索引（search.json と search/body-N.json）の妥当性（Issue #129 / #163）
+  # サイト内検索の索引（search.json と search/body-N.json）の妥当性
   search_index = JSON.parse(File.read(File.join(dest, 'search.json')))
   check.call(search_index['v'].is_a?(Array) && !search_index['v'].empty?, 'search.json: 号の一覧 v が空')
   check.call(search_index['p'].is_a?(Array) && !search_index['p'].empty?, 'search.json: 記事一覧 p が空')
@@ -261,7 +267,7 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     check.call(entry && !entry['a'].to_s.empty?, "search.json: credit_list のみの記事 #{post.url} の著者欄が空")
   end
 
-  # 著者枠の紹介文の崩れ（Issue #110）。規則は tools/profile_lint.rb と同じで、落とすのは「崩れ」だけ（「見ておく」は profile_lint.rb で見る）
+  # 著者枠の紹介文の崩れ。規則は tools/profile_lint.rb と同じで、落とすのは「崩れ」だけ（「見ておく」は profile_lint.rb で見る）
   profile_rows, profile_notes = ProfileLint.scan(dest)
   check.call(profile_notes >= 400, "著者枠: 紹介文が #{profile_notes} 件しか見つからない（class が変わって空振りしていないか）")
   profile_rows.select { |row| ProfileLint.broken?(row) }.each do |rule, url, _title, name, snip|
@@ -295,12 +301,15 @@ Dir.mktmpdir('rubima-kaikan-check-') do |root|
   check.call(status.success? && missing.strip.empty?, '開巻: 生成済みの号を再検出している')
 end
 
-# 書いた人（authors: / guests:）に x: を書かない（表示に使わない。X のハンドルは tools/people_merges.yml に置く・2026-11-23 taea 判）
+# 書いた人（authors: / guests:）に x: を書かない（表示に使わない。X のハンドルは tools/people_merges.yml に置く）
 x_in_frontmatter = Dir.glob(File.join(ROOT, 'articles', '**', '*.md')).select do |path|
   text = File.read(path)
   text.start_with?('---') && text.split(/^---\s*$/, 3)[1].to_s.match?(/^\s+x:\s/)
 end
 check.call(x_in_frontmatter.empty?, "書いた人: frontmatter に x: がある（people_merges.yml へ）: #{x_in_frontmatter.map { |p| p.delete_prefix("#{ROOT}/") }.join(', ')}")
 
+conventions = ConventionLint.scan(ROOT)
+check.call(conventions.empty?, conventions.join("\n"))
+
 abort failures.join("\n") unless failures.empty?
-puts "OK: #{checks} checks（アンカー・目次のリンク・RSS・公開日・サムネイル・著者枠の紹介文・複数号の開巻）"
+puts "OK: #{checks} checks（アンカー・目次のリンク・RSS・公開日・サムネイル・著者枠の紹介文・複数号の開巻・書き方の掟）"

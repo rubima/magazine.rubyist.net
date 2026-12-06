@@ -1,24 +1,18 @@
 # frozen_string_literal: true
 
-# 記事の公開日を決める（Issue #47-6・2026-11-11）
+# 記事の公開日を決める。
 #
-# 0063 号（2023-05）から、記事は一本ずつ本家の master にマージした時点で公開されている。
-# 公開日を created_on に人が書く運用だと、書き手は公開日を前もって知りようがなく、
-# 編集者がマージ直前に書き換える手間も要る（書き手の組織のフォークには書き込めないこともある）。
-# そこで 0067 号からは、記事が master に入った日を git から引いて公開日にする。書き手も編集者も何もしなくてよい。
-#
-#   0067 号以降の記事 … git のマージ日（HEAD の first-parent で、そのファイルが足されたコミットの日付。日本時間で切る）
+#   0067 号以降の記事 … git のマージ日（HEAD の first-parent で、そのファイルが足されたコミットの日付）。
 #                        created_on が書いてあっても使わない（書き手の仮の日付に引きずられないため）
-#   それより前の記事   … created_on（20 年ぶんの正本。git の日付は 2017-09 の Jekyll 移行で一括に入った日でしかない）
-#   どちらも取れない   … ファイル名の日付（マージ前のプレビュー、履歴の浅い clone など）
+#   それより前の記事   … created_on（git の日付は Jekyll 移行で一括に入った日でしかない）
+#   どちらも取れない   … ファイル名の日付
 #
 # 記事（post.data）に足すもの:
-#   published_on     … 公開日 "YYYY-MM-DD"。トップの新しい順・記事の「掲載」・地域 Ruby 会議の採番が全部これを見る
-#   published_source … どこから取ったか（git / created_on / filename）。検分用
+#   published_on     … 公開日 "YYYY-MM-DD"
+#   published_source … どこから取ったか（git / created_on / filename）
 #
-# ビルド環境の注意: git の履歴が要る。GitHub Actions は actions/checkout に fetch-depth: 0 を入れる。
-# 履歴が浅い（shallow）と全記事が最後のコミットで足されたように見えるので、その時は git を使わずファイル名に倒す。
-# staging（CF）のビルドでは _site/build-info.txt に履歴の有無を書き出す。
+# git の履歴が要る（CI は fetch-depth: 0）。履歴が浅いと全記事が最後のコミットで足されたように見えるので、
+# その時は git を使わずファイル名に倒す。
 
 require "open3"
 require "date"
@@ -26,8 +20,8 @@ require "date"
 module Rubima
   module PublishedOn
     GIT_SINCE_VOLUME = 67
-    # 日付は日本時間で切る。git の %cs はコミッターのタイムゾーンのままで、GitHub のマージボタンは UTC で記録するため、
-    # 日本時間 0〜9 時のマージが前日になってしまう（PR #84 で zunda さんの指摘）。時刻（%ct）を取って JST に直す
+    # git の %cs はコミッターのタイムゾーンのまま。GitHub のマージボタンは UTC で記録するので、
+    # 日本時間 0〜9 時のマージが前日になる。時刻（%ct）を取って JST に直す
     JST = "+09:00"
     VOLUME_DIR_RE = %r{\Aarticles/(\d{4})/_posts/}
 
@@ -43,7 +37,7 @@ module Rubima
         end
       end
 
-      # created_on は 20 年ぶんの揺れがある（Date / "2013年2月24日" / "2013/02/24" / 無し）
+      # created_on は書式が揺れている（Date / "2013年2月24日" / "2013/02/24" / 無し）
       def parse_created_on(raw)
         return raw if raw.respond_to?(:strftime)
 
@@ -64,7 +58,7 @@ module Rubima
         [post.date.strftime("%Y-%m-%d"), "filename"]
       end
 
-      # { "articles/0067/_posts/xxx.md" => "2026-12-01" }。git が使えなければ nil
+      # { パス => "YYYY-MM-DD" }。git が使えなければ nil
       def git_dates(root)
         shallow, ok = git(root, "rev-parse", "--is-shallow-repository")
         unless ok
@@ -99,7 +93,7 @@ module Rubima
       end
 
       def git(root, *args)
-        # 日本語のパスを "\346..." に化かさない。CI（LANG=C）でも UTF-8 として読む
+        # 日本語のパスを "\346..." に化かさない
         out, _err, st = Open3.capture3("git", "-C", root, "-c", "core.quotepath=false", *args)
         [out.force_encoding(Encoding::UTF_8), st.success?]
       rescue SystemCallError

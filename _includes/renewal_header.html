@@ -1,26 +1,19 @@
 <header class="site-header">
-  {%- comment -%} 案A: 紙面いっぱいに左右へ開き、下に罫線を一本（Issue #8 / #20）。ロゴは仮（作字は Issue #22）。
-      右端は配色スイッチ（Issue #7）。狭幅（≤900px）はロゴとメニューボタンだけの一列にして、
-      ナビはボタンで開くパネルに畳む（Issue #20。開閉は js/renewal.js） {%- endcomment -%}
+  {%- comment -%} 狭幅（≤900px）はナビをボタンで開くパネルに畳む（js/renewal.js） {%- endcomment -%}
   <a class="brand" href="{{base}}{{ site.baseurl }}/">
     <span class="brand-logo">るびま</span>
     <span class="brand-sub">Rubyist Magazine</span>
   </a>
-  {%- comment -%} サイト内検索の口（Issue #129 / #163）。広い画面はロゴの右に置く（taea 赤字 PR #184）。狭幅はメニューのパネルの中の口を使う {%- endcomment %}
   {% include site_search.html place="bar" %}
-  {%- comment -%} Material Symbols Outlined: menu / close（公式 SVG をインライン） {%- endcomment %}
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
     <svg class="nav-toggle-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg>
     <svg class="nav-toggle-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
   </button>
   <nav class="site-nav" id="site-nav" aria-label="サイト">
-    {%- comment -%} バックナンバー / シリーズはドロップダウン（Issue #3）。親リンクは今まで通り一覧ページへ。最新号の項目は外した（Issue #162）。
-        開くのは hover と focus-within（Tab で親に来たら開き、そのまま中へ進める）。CSS だけで動く。
-        狭幅（narrow）はメニューの中で畳み物（アコーディオン）になり、親リンクのタップで開閉する（js/renewal.js） {%- endcomment %}
+    {%- comment -%} ドロップダウンは hover と focus-within で開く（CSS だけ）。狭幅はアコーディオン（js/renewal.js） {%- endcomment %}
     <div class="nav-drop">
       <a href="{{base}}{{ site.baseurl }}/backnumbers.html" aria-haspopup="true">バックナンバー{% include icon_chevron.html dir="down" %}</a>
       <div class="nav-panel nav-panel-years">
-        {%- comment -%} 年は _plugins/home_data.rb の volume_years（backnumbers.md の年見出しと同じ数え方。アンカーは向こうで打つ） {%- endcomment %}
         <ul>
           {%- for y in site.data.home.volume_years %}
           <li><a href="{{base}}{{ site.baseurl }}/backnumbers.html#{{ y }}">{{ y }}年</a></li>
@@ -32,7 +25,7 @@
     <div class="nav-drop">
       <a href="{{base}}{{ site.baseurl }}/series/" aria-haspopup="true">シリーズ{% include icon_chevron.html dir="down" %}</a>
       <div class="nav-panel nav-panel-series">
-        {%- comment -%} 二段組: 左にインタビュー・レポート・コーナー、右に連載（15 本）。数がほぼ釣り合う {%- endcomment -%}
+        {%- comment -%} 二段組: 左にインタビュー・レポート・コーナー、右に連載 {%- endcomment -%}
         {%- assign nav_cols = "interview|インタビュー,report|レポート,corner|コーナー・常設;serial|連載" | split: ";" -%}
         {%- for col in nav_cols %}
         <div class="nav-col">
@@ -53,11 +46,8 @@
         <a class="nav-panel-all" href="{{base}}{{ site.baseurl }}/series/">シリーズ一覧へ{% include icon_chevron.html %}</a>
       </div>
     </div>
-    {%- comment -%} 狭幅: メニューのパネルの一番上（CSS の order）。広い画面ではロゴの右の口を使い、こちらは隠す {%- endcomment %}
     {% include site_search.html place="panel" %}
-    {%- comment -%} 配色スイッチ（Issue #7・案ハ）: ☀ ライト / ◐ 自動（OS に合わせる）/ ☾ ダーク。
-        アイコンは Material Symbols Outlined の light_mode / contrast / dark_mode（公式 SVG をインライン）。
-        状態の正は <html data-theme>（renewal_head.html が描画前に当てる）、操作は js/renewal.js {%- endcomment -%}
+    {%- comment -%} 配色スイッチ。状態の正は <html data-theme>（renewal_head.html が描画前に当てる）、操作は js/renewal.js {%- endcomment -%}
     <span class="theme-switch">
       <span class="theme-seg" role="radiogroup" aria-label="配色">
         <button type="button" role="radio" aria-checked="false" data-theme-set="light" aria-label="ライト" title="ライト" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M565-395q35-35 35-85t-35-85q-35-35-85-35t-85 35q-35 35-35 85t35 85q35 35 85 35t85-35Zm-226.5 56.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM200-440H40v-80h160v80Zm720 0H760v-80h160v80ZM440-760v-160h80v160h-80Zm0 720v-160h80v160h-80ZM256-650l-101-97 57-59 96 100-52 56Zm492 496-97-101 53-55 101 97-57 59Zm-98-550 97-101 59 57-100 96-56-52ZM154-212l101-97 55 53-97 101-59-57Zm326-268Z"/></svg></button>

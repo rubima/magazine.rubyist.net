@@ -1,4 +1,4 @@
--- るびま検分帳の D1（Issue #128）。何度流しても同じ結果になる（IF NOT EXISTS）。
+-- るびま検分帳の D1。何度流しても同じ結果になる（IF NOT EXISTS）。
 --   npx wrangler d1 execute rubima-kenbuncho --remote --file schema.sql
 
 -- ページの一覧。撮り直しのたびに publish.rb が入れ替える（コメントは page_id の文字列で結ぶので消えない）
