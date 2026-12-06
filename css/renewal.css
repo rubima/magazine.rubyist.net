@@ -1258,8 +1258,7 @@
     grid-template-columns: 104px minmax(0, 1fr);
     grid-template-areas:
       "photo head"
-      "date  list"
-      ".     rest";
+      "date  articles";
     align-items: start;
     column-gap: 18px;
     padding: 18px;
@@ -1273,7 +1272,7 @@
     transition: opacity 0.15s ease;
   }
   .shelf-pop.show { opacity: 1; }
-  .shelf-pop .pop-photo { grid-area: photo; align-self: end; width: 104px; height: 104px; border-radius: 8px; overflow: hidden; }
+  .shelf-pop .pop-photo { grid-area: photo; width: 104px; height: 104px; border-radius: 8px; overflow: hidden; }
   .shelf-pop .pop-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .shelf-pop .pop-tile {
     display: flex;
@@ -1286,10 +1285,10 @@
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
   }
-  /* 頭の行・題字・目次の組みは、バックナンバー一覧の見開き（.bn-*）を札の大きさに縮めたもの。
-     題字の塊は写真の下端に揃え、目次の頭の罫線が写真の下端と一本の線になるようにする */
-  .shelf-pop .pop-head { grid-area: head; align-self: end; display: block; min-width: 0; padding-bottom: 10px; }
-  .shelf-pop .pop-mast-name { display: block; font-size: 10px; font-weight: 700; line-height: 1.6; letter-spacing: 0.2em; text-transform: uppercase; }
+  /* 頭の行・題字は、バックナンバー一覧の見開き（.bn-*）を札の大きさに縮めたもの。題字の塊の頭を写真の上端に揃える */
+  .shelf-pop .pop-head { grid-area: head; display: block; min-width: 0; }
+  /* 字の大きさと字間は、右端が号数の数字の右端とおおよそ揃う値（数字の大きさを変えたら測り直す） */
+  .shelf-pop .pop-mast-name { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: 0.34em; text-transform: uppercase; }
   .shelf-pop .pop-date { grid-area: date; display: block; margin-top: 8px; font-size: 11px; line-height: 1.6; letter-spacing: 0.08em; color: var(--color-text-sub); }
   .shelf-pop .pop-name {
     display: block;
@@ -1305,23 +1304,12 @@
   .shelf-pop .pop-name .vol-num-digits { font-size: 68px; line-height: 0.86; }
   .shelf-pop .pop-name .vol-num-go { font-size: 16px; }
   .shelf-pop .pop-name-special { margin-top: 4px; font-size: 18px; line-height: 1.45; }
-  .shelf-pop .pop-list { grid-area: list; display: block; border-top: 1px solid var(--color-border); }
-  .shelf-pop .pop-item { display: block; padding: 6px 0; border-bottom: 1px solid var(--color-border); }
-  /* 行の切り詰めは余白の無い内側で（-webkit-box の padding には 3 行目が覗く） */
-  .shelf-pop .pop-item-title {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1.6;
-  }
-  .shelf-pop .pop-rest { grid-area: rest; display: block; margin-top: 6px; font-size: 11px; letter-spacing: 0.08em; text-align: right; color: var(--color-text-sub); }
+  .shelf-pop .pop-articles { grid-area: articles; display: block; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--color-border); font-size: 11.5px; line-height: 1.75; color: var(--color-text-sub); }
   @media (max-width: 480px) {
     .shelf-pop { grid-template-columns: 80px minmax(0, 1fr); column-gap: 14px; padding: 14px; }
     .shelf-pop .pop-photo { width: 80px; height: 80px; }
     .shelf-pop .pop-name .vol-num-digits { font-size: 52px; }
+    .shelf-pop .pop-mast-name { font-size: 9px; letter-spacing: 0.27em; }
     .shelf-pop .pop-date { font-size: 10px; letter-spacing: 0; }
   }
 

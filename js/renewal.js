@@ -292,15 +292,8 @@ document.addEventListener('DOMContentLoaded', function () {
     pop.appendChild(head);
     pop.appendChild(el('span', 'pop-date', d.date));
     if (d.items && d.items.length) {
-      var list = el('span', 'pop-list');
-      d.items.forEach(function (t) {
-        var item = el('span', 'pop-item');
-        item.appendChild(el('span', 'pop-item-title', t));
-        list.appendChild(item);
-      });
-      pop.appendChild(list);
+      pop.appendChild(el('span', 'pop-articles', d.items.concat(d.rest ? ['ほか…'] : []).join(' / ')));
     }
-    if (d.rest) pop.appendChild(el('span', 'pop-rest', 'ほか ' + d.rest + ' 本'));
     pop.classList.add('show');
     var r = spine.getBoundingClientRect();
     var w = pop.offsetWidth;
