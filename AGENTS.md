@@ -1,1 +1,147 @@
-CLAUDE.md
+# るびまリニューアル — エージェント向けの手引き
+
+Rubyist Magazine（るびま、magazine.rubyist.net）のデザインリニューアルのリポジトリ。
+本家 `rubima/magazine.rubyist.net` の private ミラー（`rubima/rubima-renewal`）。
+
+## ブランチ
+
+| ブランチ | 役割 |
+|---|---|
+| `master` | 本家の写し。直接コミットしない（上流同期だけ） |
+| `renewal` | リニューアルの幹（default branch）。作業ブランチはここから切り、PR でここへ戻す |
+
+- 上流同期: `git fetch upstream && git checkout master && git merge --ff-only upstream/master && git checkout renewal && git merge master`
+- 本家に提案する時は `master..renewal` の差分が全貌になる
+
+## 進行表
+
+https://github.com/orgs/rubima/projects/1 （Backlog → Todo → In Progress → Review → Done）
+
+- PR 本文に `closes #N` / `refs #N` を書いて Issue と紐づける（カンバンの自動化がこれで動く）
+- PR は列なしで入ってくるので、出したら Review に置く
+  （`gh project item-list 1 --owner rubima --format json` で item id を引いて `gh project item-edit`）
+
+## ビルドと確認
+
+```bash
+bundle install
+bundle exec jekyll build                  # _site/ に生成
+bundle exec jekyll serve --port 4001      # ローカル確認
+bundle exec ruby tools/check_renewal.rb   # 退行検査（PR の前に手で回す。CI では走らない）
+```
+
+- デプロイ: Cloudflare Workers Builds（push で自動）。`bundle exec jekyll build` → `npx wrangler deploy`（`wrangler.jsonc` が `_site` を静的配信）
+- 本番: https://rubima-renewal.igiari.workers.dev/ （production branch は `renewal`）
+- ブランチプレビュー: `https://<ブランチ名>-rubima-renewal.igiari.workers.dev/`
+- 見た目を変えないリファクタの検収は `tools/shot-compare.sh`（before / after の画素比較。使い方はスクリプト冒頭）
+
+## 構成
+
+各ファイルの役目は、ファイルの頭のコメントに書いてある。ここは地図だけ。
+
+| 場所 | 中身 |
+|---|---|
+| `_layouts/` | `home`（トップ）/ `post`（記事と号のページの二役。`tags` に `index` があれば号）/ `default`（汎用）/ `series` |
+| `_includes/` | 部品。`home/`（トップの節）・`volume/`（号のページ）・`article/`（記事ページ）。`index_toc.md` が号の目次 |
+| `_plugins/` | ビルド時の加工。`home_data.rb` がデータの元締め（`site.data.home` と記事・号への後付け） |
+| `_data/` | `series.yml`（シリーズ台帳。足すと `/series/<tag>/` ができる）・`authors.yml`（`authors:` の無い記事の著者台帳） |
+| `css/renewal.css` | 全スタイル。素の CSS 一本・ビルド無し（旧 `theme.css` 等は未使用） |
+| `js/renewal.js` / `js/search.js` | 本文の DOM の後始末・ヘッダ・スライドショー等 / サイト内検索 |
+| `tools/` | `check_renewal.rb`（退行検査）・`profile_lint.rb`（著者枠の崩れ）・`kaikan.rb`（WIP 号の index 生成）・`generate_ogp.rb`・`review/` と `kenbuncho/`（検分帳。`tools/kenbuncho/README.md`）・`people_merges.yml`（人の名寄せの正本） |
+| `proto/` | デザインの試作と、運用の決め事（`RULES.md`） |
+| `articles/NNNN/_posts/` | 記事（`YYYY-MM-DD-名前.md`）と号 index（`*-index.md`） |
+
+## 設計方針
+
+1. **既存記事の本文はなるべく触らない**。20 年分の記事に服だけ着せ替える。表示時の加工（plugin・CSS・JS）で済むならそれを先に考える。
+   本文を直すのは必要な時だけ、文字は変えず構造（見出し・空行・リスト）だけ。コミットは `content:` で分ける。
+   frontmatter のメタデータは機械で足してよい
+2. **書き手が置いた並びを動かさない**。写真の位置も原稿のうち。JS で組み替えない
+3. **編集部の運用を重くしない**。新機能は「yml に足すだけ」「マージするだけ」に寄せる
+4. **幅は二段構え**: 記事本文 740px（`--container-article`）、タイル面 1080px
+5. **WIP 号**: 号 index の frontmatter `wip: true` で「編集中」表示 + noindex + 目次の自動収集。
+   Ship = 巻頭言と `articles_in_volume` を書いて `wip` を外す
+
+## 書いた人（authors:）の決め方
+
+書いた人の欄は「**記事の文を書いた人**」の欄。顔・GitHub・紹介文は一人を指す前提で作ってある。クレジットを漏れなく拾う場ではない。
+
+**入れる**
+- 本文の「書いた人：」の行、節ごとの「書いた人」の欄、本文末の署名（署名に並ぶ人は、一部の節しか書いていなくても全員）
+- 役つきで本文に名がある人: 訳・注釈・編集・まとめ（`role:` を付ける）
+- 対談・インタビュー: 聞き手は `authors:` に `role: 聞き手`、語り手は `guests:`
+- 本文に個人の書き手があれば**個人だけ**。元の目次の名乗りが「〇〇 Ruby 会議 NN 実行委員会」でも団体は並べない
+
+**入れない**
+- 撮影・写真提供の人（名前は本文に残る）
+- 寄せ書き: 編集後記・周年のたより・「識者からのメッセージ」など。一人ずつ署名があっても `るびま編集部`（github: rubima）か、元の目次の署名で畳む
+- 文末のあいさつだけに名がある人
+- 敬称つき・サービス上の別名のままの名前（`tools/people_merges.yml` の本名に寄せる）
+
+**人数は 6 人くらいが目安**（`guests:` は別に数える）。7 人以上になりそうなら団体名で畳むか相談する。
+呼び名だけで誰か分からない人が多い時と、個人が分からない時は団体名のまま。迷ったら本家の号の目次の「書いた人 :」を基準にする。
+
+**書く欄は `name` / `github` / `role` / `profile` だけ。`x:` は書かない**（`check_renewal.rb` が落とす）。
+X のハンドルは `tools/people_merges.yml` の `x:` に置く。ただし紹介文の原文に筆者が書いていたアカウントや所属の書き添えは落とさず、
+原文の書き方のまま `profile:` の頭に戻す。
+
+**検分・レビューで直す時**
+1. 直すのは誤りだけ（違う人に付いている・誤記・本文に無い人）。足せる情報（クレジットの補い・ID の追加）は PR に入れず、一覧で提案する
+2. マージ済みの号と書き方が変わる直しは入れずに「要相談」として出す。揃いが網羅より先
+3. 書いた人を変える時は、本文の根拠の行（ファイルと行番号・引用）を PR に添える
+4. 名前を替えたら `tools/people_merges.yml` にも足す
+5. 紹介文（`profile:`）の切れたリンクは張り替えない（当時の本人の文として残す）
+
+## スタイリングの掟
+
+`css/renewal.css` 一本を手で書く。
+
+1. **層は三つ**（`@layer base, components, templates;`。詳細度より層の順が先に効く）
+   - `base` … 要素の素地
+   - `components` … 部品・md 語彙・JS が付け外しする状態
+   - `templates` … テンプレの一点物。`_layouts` / `_includes` のファイルごとに節を切る。components より常に勝つ
+2. **md（記事本文・号 index）から使う class は components 層**
+3. **記事本文のタイポグラフィは要素セレクタ**（`.article-body h2` 等）
+4. **class 名は意味で付ける**（`.hero-title`。`.mt-4` のような見た目の名前は付けない）
+5. **狭幅の折り目は 900px と 480px の二つ**。`max-width` で書き、同じ要素なら 480px を後に置く
+6. **CSS の入れ子（`&`・ルールの中の `@media`）は使わない**。Safari / iOS 17.2 未満・Chrome 120 未満が丸ごと読み飛ばす
+7. **ダークは `:root` のトークンを差し替えるだけ**。ダークの `:root` は `[data-theme="dark"]` と
+   `@media (prefers-color-scheme: dark)` の `:not([data-theme="light"])` の**二か所に同じ中身**がある。両方直すこと。
+   部品の側に素の `@media (prefers-color-scheme: dark)` を書かない（OS がダークでスイッチを「ライト」にした人にだけ効く）
+8. **明朝（`--font-serif` / `--font-display`）には `letter-spacing: var(--tracking-serif)` と
+   `font-feature-settings: var(--feature-serif)` を必ず添える**（書かないと親の字間を継ぐ。仮ロゴ `.brand-logo` の字間だけ別）
+
+## 罠
+
+**Jekyll / Liquid**
+- **相対パス**: このサイトは `{{base}}` で `../` を数える。新しいレイアウトでも `{% include base.html %}` を先頭に置く
+- **号かどうかの判定は `page.tags contains 'index'`**。`articles_in_volume` の有無で見ない（WIP 号に無い）
+- **Liquid の `where` は plugin が後付けした値（`volume_num` 等）を拾えず、黙って 0 件を返す**。`where_exp` を使う
+- **並べ替えは Liquid でやらず `site.data.home.posts` / `series_posts` を使う**。Liquid の `sort` は 1 キーで同日の順が保証されない。
+  「新しい順」は公開日（`published_on`）で数える（ファイル名の日付は地域会議レポートだと開催日寄りでずれる）
+- **公開日は git の履歴が無いと 0067 号以降が狂う**（`_plugins/published_on.rb`）。CI の checkout は `fetch-depth: 0`
+- **引数なしの `Date.new` は例外でなく紀元前 4712 年を返す**。読めない日付を rescue 頼みで倒さない
+- **Markdown の中に置かれる include（`index_toc.md` とその部品）は空行を出さない**。根は block 要素（div）にする
+  （インライン要素で始めると kramdown が段落として読む）
+
+**CSS**
+- **記事本文（`.article-body`）は reset の外**。20 年分の md が UA 既定の余白に頼っている。
+  素に戻しているのは案A の面（`.site-header` / `.home` / `.site-footer` / `.article-chrome` 等）の中だけ
+- **号の目次（`.vol-toc`）は本文（`.post-body`）の中に置かれる**。目次に部品を足す時は templates 層の index_toc.md の節に書く
+  （components 層に書くと `.post-body p` 等に負ける）
+- **`hidden` 属性は CSS の `display` に負ける**。`hidden` で出し入れする要素には `.x[hidden] { display: none; }` を添える
+- **横のはみ出しの犯人は要素とは限らない**（折れない長い URL・文中の code）。`tools/review/shoot.mjs` が名指しできる
+
+**ビルド環境**
+- **CI は LANG 未設定**で、日本語ファイル名が ASCII-8BIT になり Jekyll が落ちる。`_plugins/encoding_utf8.rb` が対策（消さない）。
+  macOS では再現しない
+- **Gemfile.lock の PLATFORMS** は `ruby` / `x86_64-linux` / `arm64-darwin` の 3 つが要る。
+  `bundle lock --add-platform` は既存のものを落とすことがあるので、実行後に確かめる
+- **CF の「Retry deployment」は同じコミットを焼き直すだけ**。直したのに同じエラーが出る時はビルド対象のコミットを疑う
+- **CF の production branch は `renewal`**（Settings → Build → Branch control）。ここが違うと `wrangler versions upload` だけが走り、
+  ビルドが緑でもサイトが更新されない
+
+**スクリーンショット（Chrome headless）**
+- **OS のダークモードを拾う**。ライトで撮るなら `--blink-settings=preferredColorScheme=1`
+- **窓は 500px より狭くならない**。狭い幅は iframe に入れて撮る（`tools/shot-compare.sh` がそうしている）
+- ダークの検分は、OS の配色とスイッチが逆向きの組み合わせも見る（Playwright の `emulateMedia({ colorScheme })`）
