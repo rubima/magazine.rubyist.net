@@ -50,6 +50,16 @@
   /* 明朝は全部プロポーショナル詰め。--tracking-serif の隣に必ず添える（仮ロゴにも当てる） */
   --feature-serif: "palt";
 
+  /* 動きのバネ。designbookmark.com/motion の tokens.css の共有プリセット（stiffness damping）を、
+     下の @supports で linear() に焼いてある。ここの cubic-bezier は linear() を読めないブラウザ向けの近似。
+     バネで動かすのは開く・入る・寄る時だけ。閉じる・消える時は素っ気なく速く */
+  --ease-settle: cubic-bezier(0.34, 1.32, 0.64, 1);   /* 280 22: 着地で一度だけ小さく越える。パネル・ポップ・寸法 */
+  --dur-settle: 0.47s;
+  --ease-pop: cubic-bezier(0.34, 1.8, 0.64, 1);       /* 520 16: ぷるんと弾む。小さな印（矢印・虫眼鏡）と写真の出 */
+  --dur-pop: 0.7s;
+  --ease-fade: cubic-bezier(0.22, 1, 0.36, 1);        /* 420 32: ほぼ越えない。字のフェードと小さな滑り */
+  --dur-fade: 0.4s;
+
   /* 本棚の背表紙 */
   --spine-a: #f8f6ed;
   --spine-b: #efe8d8;
@@ -76,6 +86,28 @@
   --code-variable: #2a6870;
   --code-regex: #9a5200;
   --code-line-hl: #fbf3d9;
+}
+
+/* バネの曲線そのもの（上の --ease-* の本物）。質量 1 で 0→1 を解いて 30 点で刻んだ。
+   長さ（--dur-*）は揺れが 0.4% に収まるまで */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-settle: linear(0, 0.031, 0.108, 0.214, 0.333, 0.456, 0.578, 0.686, 0.78, 0.86, 0.924, 0.974, 1.011, 1.037, 1.053, 1.061, 1.064, 1.062, 1.057, 1.05, 1.042, 1.035, 1.027, 1.02, 1.014, 1.009, 1.005, 1.002, 0.999, 0.998, 1);
+    --ease-pop: linear(0, 0.127, 0.419, 0.755, 1.043, 1.23, 1.305, 1.284, 1.204, 1.101, 1.006, 0.94, 0.909, 0.909, 0.93, 0.961, 0.991, 1.014, 1.027, 1.029, 1.024, 1.014, 1.005, 0.997, 0.992, 0.991, 0.992, 0.995, 0.998, 1, 1);
+    --ease-fade: linear(0, 0.034, 0.113, 0.221, 0.334, 0.452, 0.558, 0.657, 0.742, 0.811, 0.869, 0.914, 0.949, 0.974, 0.993, 1.005, 1.013, 1.017, 1.019, 1.019, 1.018, 1.016, 1.014, 1.012, 1.009, 1.007, 1.006, 1.004, 1.003, 1.002, 1);
+  }
+}
+
+/* 視差効果を減らす設定ではバネを解いて、短く素直に動かす。部品の側で止めている所はそちらが勝つ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ease-settle: ease;
+    --dur-settle: 0.2s;
+    --ease-pop: ease;
+    --dur-pop: 0.2s;
+    --ease-fade: ease;
+    --dur-fade: 0.2s;
+  }
 }
 
 /* ダーク: <html data-theme> が付いていればそれに従い、無ければ OS の prefers-color-scheme に従う。
@@ -239,7 +271,7 @@
     height: 15px;
     fill: currentColor;
     opacity: 0.55;
-    transition: transform 0.2s ease;
+    transition: transform 0.15s ease;
   }
   .nav-panel {
     position: absolute;
@@ -255,8 +287,10 @@
     line-height: 1.6;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-4px);
-    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.15s;
+    /* 親の文字頭あたりから、少し縮んだ所から弾んで開く。閉じる時は素っ気なく */
+    transform: translateY(-6px) scale(0.96);
+    transform-origin: 22px 0;
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s;
   }
   /* 親とパネルの隙間（margin-top）を見えない橋で渡す */
   .nav-panel::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px; }
@@ -268,18 +302,18 @@
       opacity: 1;
       visibility: visible;
       transform: none;
-      transition-delay: 0s;
+      transition: opacity var(--dur-fade) var(--ease-fade), transform var(--dur-settle) var(--ease-settle), visibility 0s;
     }
     .nav-drop:hover > a svg,
-    .nav-drop:focus-within > a svg { transform: rotate(180deg); }
+    .nav-drop:focus-within > a svg { transform: rotate(180deg); transition: transform var(--dur-settle) var(--ease-settle); }
   }
   .nav-drop.is-open .nav-panel {
     opacity: 1;
     visibility: visible;
     transform: none;
-    transition-delay: 0s;
+    transition: opacity var(--dur-fade) var(--ease-fade), transform var(--dur-settle) var(--ease-settle), visibility 0s;
   }
-  .nav-drop.is-open > a svg { transform: rotate(180deg); }
+  .nav-drop.is-open > a svg { transform: rotate(180deg); transition: transform var(--dur-settle) var(--ease-settle); }
   .nav-panel ul { list-style: none; margin: 0; padding: 0; }
   .site-nav .nav-panel a {
     display: block;
@@ -298,7 +332,7 @@
   /* シリーズ: 二段組 */
   .nav-panel-series { display: grid; grid-template-columns: auto auto; gap: 0 40px; padding-top: 24px; }
   /* 二段組のパネルは幅がある。左揃えだと窓の右端を突き破り、閉じていても横スクロールが出るので、親の右端に揃える */
-  .nav-panel-series { left: auto; right: -22px; }
+  .nav-panel-series { left: auto; right: -22px; transform-origin: calc(100% - 22px) 0; }
   .nav-group + .nav-group { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-border); }
   .nav-panel-years ul { display: grid; grid-template-columns: repeat(4, auto); gap: 0 22px; }
   .site-nav .nav-panel-years a { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
@@ -314,9 +348,13 @@
     grid-column: 1 / -1;
   }
   .site-nav .nav-panel a.nav-panel-all:hover { color: var(--color-accent); }
-  .nav-panel-all svg { width: 15px; height: 15px; fill: currentColor; }
+  .nav-panel-all svg { width: 15px; height: 15px; fill: currentColor; transition: transform 0.2s ease; }
+  .nav-panel-all:hover svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
   @media (prefers-reduced-motion: reduce) {
-    .nav-panel, .nav-drop > a svg { transition: none; }
+    .nav-panel, .nav-drop > a svg, .nav-panel-all svg { transition: none; }
+    .nav-drop:is(:hover, :focus-within, .is-open) .nav-panel,
+    .nav-drop:is(:hover, :focus-within, .is-open) > a svg,
+    .nav-panel-all:hover svg { transition: none; }
   }
 
   /* --- 狭幅のメニューボタン --- */
@@ -846,7 +884,7 @@
     fill: currentColor;
     transition: transform 0.2s ease;
   }
-  .reco-col h4 a:hover svg { transform: translateX(3px); }
+  .reco-col h4 a:hover svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
   .reco-col .m { display: block; margin-top: 2px; font-size: 11.5px; color: var(--color-text-sub); }
 
   /* 畳む境目: 本文と柱の一組（1068px）の外に左右 24px 以上の余白が取れなくなる幅 */
@@ -935,7 +973,8 @@
     font-feature-settings: var(--feature-serif);
   }
 
-  /* リンクの作法（全サイト共通）: 既定グレー → hover で Ruby 赤 + chevron が 3px 右へ */
+  /* リンクの作法（全サイト共通）: 既定グレー → hover で Ruby 赤 + chevron が 3px 右へ。
+     矢印は寄る時だけバネで弾ませ、戻りは素っ気なく（行き来しても騒がしくならない） */
   .section-more {
     display: inline-flex;
     align-items: center;
@@ -950,7 +989,7 @@
     fill: currentColor;
     transition: transform 0.2s ease;
   }
-  .section-more:hover svg { transform: translateX(3px); }
+  .section-more:hover svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
 
   .title-link {
     display: inline-flex;
@@ -965,7 +1004,7 @@
     margin-top: 4px;
     transition: transform 0.2s ease, fill 0.2s ease;
   }
-  .title-link:hover svg { fill: var(--color-accent); transform: translateX(3px); }
+  .title-link:hover svg { fill: var(--color-accent); transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop), fill 0.2s ease; }
 
   /* ---------- ヒーロー: 最新号（一点物は templates 層の home/hero.html の節） ----------
      目次の著者欄（.hc-author）は顔の寸法を親から当てる */
@@ -1048,7 +1087,7 @@
   }
   .btn svg { width: 18px; height: 18px; fill: currentColor; transition: transform 0.2s ease; }
   .btn:hover { background: var(--color-ruby-deep); transform: translateY(-1px); }
-  .btn:hover svg { transform: translateX(3px); }
+  .btn:hover svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
 
   /* ---------- 号数の組み（_includes/volume_num.html） ----------
      数字と「号」の大きさは置き場所が決める */
@@ -1208,7 +1247,7 @@
     background-repeat: no-repeat;
   }
   .spine:hover,
-  .spine:focus-visible { transform: translateY(-8px); }
+  .spine:focus-visible { transform: translateY(-8px); transition: transform var(--dur-settle) var(--ease-settle); }
   .spine:focus-visible { outline: 1.5px solid var(--color-accent); outline-offset: 1.5px; }
   .spine b { font-weight: 700; }
 
@@ -1275,9 +1314,19 @@
     letter-spacing: 0.02em;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.15s ease;
+    /* 背表紙の方から弾んで出る。起点（--pop-origin）は js/renewal.js が背の位置から配る */
+    transform: translateY(6px) scale(0.92);
+    transform-origin: var(--pop-origin, 50% 100%);
+    transition: opacity 0.12s ease, transform 0.12s ease;
   }
-  .shelf-pop.show { opacity: 1; }
+  .shelf-pop.show {
+    opacity: 1;
+    transform: none;
+    transition: opacity var(--dur-fade) var(--ease-fade), transform var(--dur-pop) var(--ease-pop);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shelf-pop, .shelf-pop.show { transform: none; transition: opacity 0.15s ease; }
+  }
   .vol-chip .pop-photo { flex: 0 0 104px; width: 104px; height: 104px; border-radius: 8px; overflow: hidden; }
   .vol-chip .pop-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .vol-chip .pop-tile {
@@ -1469,6 +1518,11 @@
     .shelf-band { margin-top: 80px; }
     .site-footer { padding: 56px 24px 0; }
   }
+  /* 狭幅の畳み物は流れの中に開くので、寸法は動かさず中身だけ上からそっと降ろす */
+  @media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .nav-drop.is-open .nav-panel { animation: nav-unfold var(--dur-fade) var(--ease-fade); }
+  }
+  @keyframes nav-unfold { from { opacity: 0; translate: 0 -6px; } }
   @media (max-width: 480px) {
     /* ヘッダのシリーズ・ドロップダウンは一段に */
     .nav-panel-series { grid-template-columns: minmax(0, 1fr); }
@@ -1485,6 +1539,30 @@
     .footer-links { gap: 32px; }
     .footer-brand .brand-sub { display: none; }
     .footer-links > div + div { padding-left: 32px; }
+  }
+
+  /* --- スクロールで入ってくる一枚。js/renewal.js が窓の下にあるものに .rv を付けて伏せ、窓に入ったら .rv-in。
+     字はフェードで、写真の枠は真ん中から弾んで出る。--rv-delay は同時に入った並びの順の時差（JS が配る）。
+     fill は backwards: 終わったら手を離し、hover の scale 等の邪魔をしない --- */
+  .rv:not(.rv-in) { opacity: 0; }
+  .rv-in { animation: rv-fade calc(var(--dur-fade) * 1.6) var(--ease-fade) var(--rv-delay, 0s) backwards; }
+  .rv-in :is(.card-thumb, .index-thumb, .bn-photos) { animation: rv-pop var(--dur-pop) var(--ease-pop) var(--rv-delay, 0s) backwards; }
+  @keyframes rv-fade { from { opacity: 0; translate: 0 8px; } }
+  @keyframes rv-pop { from { transform: scale(0.9); } }
+  @media (prefers-reduced-motion: reduce) {
+    .rv:not(.rv-in) { opacity: 1; }
+    .rv-in, .rv-in :is(.card-thumb, .index-thumb, .bn-photos) { animation: none; }
+  }
+  /* 記事の写真（js/renewal.js の .rv-img）。本文の中なのでフェードだけ、タイルより短く */
+  .rv-img:not(.rv-in) { opacity: 0; }
+  .rv-img.rv-in { animation: rv-img-fade 0.35s var(--ease-fade) backwards; }
+  @keyframes rv-img-fade { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .rv-img:not(.rv-in) { opacity: 1; }
+    .rv-img.rv-in { animation: none; }
+  }
+  @media print {
+    .rv:not(.rv-in), .rv-img:not(.rv-in) { opacity: 1; }
   }
 }
 
@@ -1552,14 +1630,24 @@
     transition: border-color 0.2s ease, background-color 0.2s ease, width 0.2s ease;
   }
   .site-search input::placeholder { color: var(--color-text-sub); }
-  .site-search input:focus { outline: none; border-color: var(--color-accent); background: var(--color-field-focus); width: 280px; }
+  .site-search input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    background: var(--color-field-focus);
+    width: 280px;
+    transition: border-color 0.2s ease, background-color 0.2s ease, width var(--dur-settle) var(--ease-settle);
+  }
+  /* 口に入ったら虫眼鏡が赤く灯って一度ぷるんと弾む */
+  .site-search-icon { transition: fill 0.2s ease; }
+  .site-search:focus-within .site-search-icon { fill: var(--color-accent); animation: search-icon-pop var(--dur-pop) var(--ease-pop); }
+  @keyframes search-icon-pop { from { scale: 0.7; } }
   @media (min-width: 901px) and (max-width: 1039px) {
     /* ナビの一列を保つため虫眼鏡ぶんまで細くして、押したら開く。
        開いた枠は行の流れから浮かせる（押し出すとヘッダが二段に折れる） */
     .site-search-bar { width: 40px; height: 39px; }
     .site-search-bar:focus-within { z-index: 10; }
     .site-header { padding-left: 20px; padding-right: 20px; }
-    .site-search-bar .site-search-icon { z-index: 2; left: 12px; transition: left 0.2s ease; }
+    .site-search-bar .site-search-icon { z-index: 2; left: 12px; transition: left 0.2s ease, fill 0.2s ease; }
     .site-search-bar:focus-within .site-search-icon { left: 14px; }
     .site-search input { width: 40px; padding-right: 0; cursor: pointer; }
     .site-search-bar input:not(:focus) { color: transparent; caret-color: transparent; }
@@ -1575,7 +1663,8 @@
     .site-search input, .site-search input:focus { width: 100%; padding-top: 10px; padding-bottom: 10px; font-size: 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .site-search input, .site-search-bar .site-search-icon { transition: none; }
+    .site-search input, .site-search input:focus, .site-search-bar .site-search-icon { transition: none; }
+    .site-search:focus-within .site-search-icon { animation: none; }
   }
 
   /* type="search" の「×」（Chrome / Safari）を Material Symbols の close に替える */
@@ -1860,13 +1949,13 @@
   /* ---------- _includes/volume/hero.html ---------- */
   .vol-hero { background: var(--color-bg-soft); }
   /* 写真の帯: 列は二回並べてあるので、半分（-50%）送ったところで頭に戻すと継ぎ目が出ない。
-     隙間は gap でなく写真の右の余白で取る（gap だと半分の境目に一つ足りず、戻る時に 3px 跳ねる）。
+     写真は隙間なく突き合わせる。間を空けるなら gap でなく写真の右の余白で取る（gap だと半分の境目に一つ足りず、戻る時に跳ねる）。
      速さは写真の数に比例させて、何枚の号でも同じ速さに見せる */
   .vol-reel { --reel-h: clamp(220px, 22vw, 360px); position: relative; overflow: hidden; background: var(--color-tint); }
   /* JS が操作を有効にしてから動かす。再生位置は animation-play-state で保つ */
   .vol-reel-track { display: flex; width: max-content; animation: vol-reel calc(var(--reel-n) * 9s) linear infinite paused; }
   .vol-reel.is-playing .vol-reel-track { animation-play-state: running; }
-  .vol-reel-track img { display: block; flex: none; height: var(--reel-h); width: auto; margin-right: 3px; }
+  .vol-reel-track img { display: block; flex: none; height: var(--reel-h); width: auto; }
   @keyframes vol-reel { to { translate: -50% 0; } }
   .vol-reel-toggle {
     position: absolute;

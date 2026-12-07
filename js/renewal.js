@@ -303,6 +303,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (top < 8) top = r.bottom + 14;   // 上に収まらない時は下へ
     pop.style.left = left + 'px';
     pop.style.top = top + 'px';
+    // 弾む起点は背表紙の真上（下に出た時は真下）。端に寄せて置いた時も背の方から湧いて見える
+    pop.style.setProperty('--pop-origin', (r.left + r.width / 2 - left) + 'px ' + (top < r.top ? '100%' : '0'));
   }
   function hide() { hideTimer = setTimeout(function () { pop.classList.remove('show'); }, 120); }
 
@@ -327,6 +329,71 @@ document.addEventListener('DOMContentLoaded', function () {
     if (target) { pinned = true; show(target); clearTimeout(hideTimer); }
   }
 })();
+
+// ---------- スクロールで入ってくる一枚 ----------
+// 窓の下にあるタイルだけを伏せ（.rv）、窓に入ったら .rv-in で出す（動きは CSS）。
+// 最初から窓の中にあるものは伏せない。読み込んだ瞬間にちらつかせず、上の方は待たせずに読ませる。
+// 記事の本文には掛けない（読んでいる最中に字や図が遅れて出ると邪魔になる）
+(function () {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var items = document.querySelectorAll('.card, .index-list > li, .bn-spread, .section-head, .shelf-head, .home-about');
+  if (!items.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    var n = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      // 一度に入った並び（カードの一列など）は左から順に少しずつ遅らせる。長く待たせないよう 4 枚目で頭打ち
+      e.target.style.setProperty('--rv-delay', Math.min(n++, 4) * 0.06 + 's');
+      e.target.classList.add('rv-in');
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  var fold = window.innerHeight;
+  Array.prototype.forEach.call(items, function (el) {
+    if (el.getBoundingClientRect().top < fold) return;
+    el.classList.add('rv');
+    io.observe(el);
+  });
+})();
+
+// ---------- 記事の写真をそっと出す ----------
+// 本文は読む場所なので、弾ませも浮かせもせず、フェードだけ。読み込み終わりのパッと出るガタつきを均す程度の濃さ。
+// 掛けるのは表示幅 240px 以上の画像だけ（本文の img は段落の中でも一枚ずつ塊で出る）。
+// 話者アイコン・書影の並び・回り込み・表の中は外す。
+// 本文の後始末（.heading-icon / .img-row の印付け）が済んでから選ぶので、先に登録された DOMContentLoaded の後に走らせる
+document.addEventListener('DOMContentLoaded', function () {
+  var body = document.getElementById('post-body');
+  if (!body || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var MIN_W = 240;
+
+  function eligible(img) {
+    return !img.closest('table, h1, h2, h3, h4, h5, h6, .img-row') && !/\b(right|left)\b/.test(img.className);
+  }
+  // 寸法は読み込むまで分からないので、伏せておいて窓に入った時に決める。読めなかった画像は代わりの字を見せる
+  function settle(img) {
+    if (!img.complete) {
+      img.addEventListener('load', function () { settle(img); }, { once: true });
+      img.addEventListener('error', function () { settle(img); }, { once: true });
+      return;
+    }
+    if (!img.naturalWidth || img.getBoundingClientRect().width < MIN_W) img.classList.remove('rv-img');
+    else img.classList.add('rv-in');
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      settle(e.target);
+    });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  var fold = window.innerHeight;
+  Array.prototype.forEach.call(body.querySelectorAll('img'), function (img) {
+    if (!eligible(img) || img.getBoundingClientRect().top < fold) return;
+    img.classList.add('rv-img');
+    io.observe(img);
+  });
+});
 
 // ---------- 配色スイッチ ----------
 // 状態の正は <html data-theme>（'light' / 'dark'、無し = OS に合わせる）。
