@@ -1079,9 +1079,9 @@ function rkBody(t) {
   var NS = 'http://www.w3.org/2000/svg';
   // 水: 柱の間隔 GAP、波の速さ C（px/秒）、平らに戻ろうとする力 RESTORE（波に少し分散が出て水らしくなる）。
   // 一歩 STEP 秒の半陰的オイラーで、C·STEP/GAP が 1 を十分下回る所に置く
-  var GAP = 8, C = 800, K = (C / GAP) * (C / GAP), RESTORE = 8, STEP = 1 / 240;
-  var PERIOD = 0.42;  // 板の一往復。波長は約 C × PERIOD
-  var G = 700;        // るびまくんにも雫にも同じ重力
+  var GAP = 8, C = 1400, K = (C / GAP) * (C / GAP), RESTORE = 8, STEP = 1 / 240;
+  var PERIOD = 0.3;   // 板の一往復。波長は約 C × PERIOD
+  var G = 1500;       // るびまくんにも雫にも同じ重力
   var JIG_SIGN = [1, -1, 1, -1, 1];
   var drops = [];
   for (var n = 0; n < 18; n++) {
@@ -1124,8 +1124,8 @@ function rkBody(t) {
   var rand = function (lo, hi) { return lo + Math.random() * (hi - lo); };
 
   var simulate = function (dt) {
-    // 左端は板。立ち上がりは半周期、二周期半ほど送ってから静かに止める
-    var paddle = A * smooth(t / (PERIOD / 2)) * (1 - smooth((t - PERIOD * 2.2) / (PERIOD * 0.8)));
+    // 左端は板。立ち上がりは半周期、二周期ほど送ってから静かに止める
+    var paddle = A * smooth(t / (PERIOD / 2)) * (1 - smooth((t - PERIOD * 1.6) / (PERIOD * 0.8)));
     h[0] = paddle * Math.sin(2 * Math.PI * t / PERIOD);
     for (var i = 1; i < N; i++) {
       var right = i < N - 1 ? h[i + 1] : h[i - 1];   // 右の壁は鏡（波がそのまま返る）
@@ -1139,27 +1139,26 @@ function rkBody(t) {
     var hx = heightAt(k.x);
     if (k.phase === 'wait') {
       // 波の先頭が着いて、頭上の水が上がり始めたら
-      if (t > x0 / C && ((h[ix0] > prevH && h[ix0] > A * 0.2) || t > x0 / C + 0.8)) { k.phase = 'boil'; k.boilAt = t; }
+      if (t > x0 / C && ((h[ix0] > prevH && h[ix0] > A * 0.2) || t > x0 / C + 0.5)) { k.phase = 'boil'; k.boilAt = t; }
       prevH = h[ix0];
     }
     if (k.phase === 'boil') {
-      // 0.2 秒だけ下から押して、波頭をもう一段盛り上げる（押す長さは決め打ち。水位を見て押すと自分で押し続ける）
-      if (t - k.boilAt < 0.2) push(f, x0, kunW * 0.45, 900 * A);
+      // 一瞬だけ下から押して、波頭をもう一段盛り上げる（押す長さは決め打ち。水位を見て押すと自分で押し続ける）
+      if (t - k.boilAt < 0.1) push(f, x0, kunW * 0.45, 1600 * A);
       else {
         k.phase = 'fly';
-        k.vy = k.vy0 = Math.sqrt(2 * G * (kunH + 40));
-        k.vx = kunW * 2.3;
+        k.vy = k.vy0 = Math.sqrt(2 * G * (kunH + 20));
+        k.vx = kunW * 3;
         k.out = false;
         k.flyAt = t;
-        jumper.style.visibility = 'visible';
-        for (var s = 0; s < 6; s++) spawn(k.x + rand(-0.4, 0.4) * kunW, SEA_UP - hx, rand(-40, 160), -rand(170, 290));
+        for (var s = 0; s < 4; s++) spawn(k.x + rand(-0.4, 0.4) * kunW, SEA_UP - hx, rand(-40, 200), -rand(220, 360));
       }
       return;
     }
     if (k.phase === 'fly' || k.phase === 'sink') {
       if (k.phase === 'sink') {
         // 水の中は抵抗で速さがすぐ抜ける
-        var drag = Math.exp(-7 * dt);
+        var drag = Math.exp(-10 * dt);
         k.vx *= drag; k.vy = k.vy * drag - G * 0.2 * dt;
       } else {
         k.vy -= G * dt;
@@ -1169,29 +1168,31 @@ function rkBody(t) {
       hx = heightAt(k.x);
       if (k.phase === 'fly' && !k.out) {
         // 抜けるまでの一瞬、体が水を連れて上がる。連れすぎると水面が追いついて抜けられないので時間で切る
-        if (k.y < hx && t - k.flyAt < 0.12) push(f, k.x, kunW * 0.4, 6000);
+        if (k.y < hx && t - k.flyAt < 0.06) push(f, k.x, kunW * 0.4, 9000);
         else if (k.y >= hx || k.vy <= 0) {
           k.out = true;
-          jigVel = -1.5;   // 水から抜ける勢いで縦に伸び、宙でぷるぷる
-          for (var j = 0; j < 3; j++) spawn(k.x + rand(-0.25, 0.25) * kunW, SEA_UP - k.y, k.vx * 0.3 + rand(-20, 20), -k.vy * 0.15);
+          jigVel = -1.2;   // 水から抜ける勢いで縦に伸び、宙でぷるぷる
+          for (var j = 0; j < 2; j++) spawn(k.x + rand(-0.25, 0.25) * kunW, SEA_UP - k.y, k.vx * 0.3 + rand(-30, 30), -k.vy * 0.15);
         }
       }
       if (k.phase === 'fly' && k.out && k.vy < 0 && k.y < hx) {
         k.phase = 'sink';
         k.sinkAt = t;
-        push(v, k.x, kunW * 0.5, -190);
-        for (var m = 0; m < 9; m++) {
+        push(v, k.x, kunW * 0.5, -150);
+        for (var m = 0; m < 6; m++) {
           var side = m % 3 ? 1 : -1;   // 進む向き（右）に多く散る
-          spawn(k.x + side * rand(0.2, 0.5) * kunW, SEA_UP - hx, side * rand(40, 170), -rand(150, 270));
+          spawn(k.x + side * rand(0.2, 0.5) * kunW, SEA_UP - hx, side * rand(50, 220), -rand(200, 340));
         }
       }
-      if (k.phase === 'sink' && t - k.sinkAt > 0.45 || k.y < -kunH * 3) {
+      if (k.phase === 'sink' && t - k.sinkAt > 0.25 || k.y < -kunH * 3) {
         k.phase = 'gone';
         jumper.style.visibility = '';
         quietAt = t;
       }
       // 体の軸を進む向きに寄せる。上りは尖りが左下に残り、下りは尖りから右下へ刺さる
       var tilt = k.phase === 'sink' ? -16 : 16 * k.vy / k.vy0;
+      // 見せるのは置き場所を決めるのと同じ所で（跳んだ一歩が描画の直前だと、置く前の左上に一瞬出る）
+      if (k.phase !== 'gone') jumper.style.visibility = 'visible';
       jumper.style.transform = 'translate3d(' + (k.x - kunW / 2).toFixed(1) + 'px,' + (SEA_UP - k.y - kunH).toFixed(1) + 'px,0) rotate(' + tilt.toFixed(1) + 'deg)';
       kun.style.setProperty('--look-x', '0.7');
       kun.style.setProperty('--look-y', k.vy > 0 ? '-0.7' : '0.8');
@@ -1243,16 +1244,16 @@ function rkBody(t) {
     }
     // るびまくんが潜って少ししたら減衰を強めて凪がせる。出入りで押し上げたぶんの水位のずれは、
     // 減衰だけだとゆっくりしか戻らないので、高さそのものも少しずつ平らへ寄せる
-    if (quietAt && t - quietAt > 0.25) {
-      damp = Math.min(3, damp + dt * 6);
-      var relax = Math.exp(-2.5 * dt);
+    if (quietAt) {
+      damp = Math.min(4, damp + dt * 10);
+      var relax = Math.exp(-4 * dt);
       for (var j = 0; j < N; j++) h[j] *= relax;
     }
     kunBody.setAttribute('d', rkBody(RK_BASE.map(function (v0, i) { return Math.max(2, v0 + jig * 110 * JIG_SIGN[i]); })));
     if (Math.abs(jig) > 0.0005) kunBody.setAttribute('transform', 'translate(0 150) scale(' + (1 + jig).toFixed(4) + ' ' + (1 - jig).toFixed(4) + ') translate(0 -150)');
     else kunBody.removeAttribute('transform');
     draw();
-    var still = quietAt && t - quietAt > 0.6 && !drops.some(function (d) { return d.live; }) &&
+    var still = quietAt && t - quietAt > 0.3 && !drops.some(function (d) { return d.live; }) &&
       h.every(function (x, i) { return Math.abs(x) < 0.3 && Math.abs(v[i]) < 6; });
     if (still || t > 8) finish(); else frame = requestAnimationFrame(tick);
   };
@@ -1277,7 +1278,7 @@ function rkBody(t) {
     running = true;
     W = footer.clientWidth;
     wave.setAttribute('viewBox', '0 0 ' + W + ' ' + (SEA_UP + SEA_DOWN));
-    A = W < 480 ? 3.5 : 5;
+    A = W < 480 ? 2.5 : 3.5;
     N = Math.ceil(W / GAP) + 1;
     h = new Float32Array(N); v = new Float32Array(N); f = new Float32Array(N);
     kunH = kun.getBoundingClientRect().height || 44;
