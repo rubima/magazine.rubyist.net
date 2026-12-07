@@ -337,6 +337,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var radios = Array.prototype.slice.call(document.querySelectorAll('.theme-seg [role="radio"]'));
   if (!radios.length) return;
   var ORDER = ['light', 'system', 'dark'];
+  var pill = springPill(radios[0].parentNode, radios);
 
   function current() {
     var t = root.getAttribute('data-theme');
@@ -349,6 +350,7 @@ document.addEventListener('DOMContentLoaded', function () {
       r.setAttribute('aria-checked', on ? 'true' : 'false');
       r.tabIndex = on ? 0 : -1;
     });
+    if (pill) pill.to(ORDER.indexOf(mode));
   }
   function set(mode, focus) {
     if (mode === 'system') root.removeAttribute('data-theme');
@@ -382,6 +384,72 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   sync();
 })();
+
+
+// 配色スイッチの座布団をゴムのように伸ばして運ぶ。
+// 左右の端が別々のバネで、進む側は硬く、残る側は緩い。その差で伸び、止まる時に一度弾む。
+// バネの値（stiffness damping）は designbookmark.com の Rubber dock（tokens.css の --dock-*）に揃えてある
+function springPill(seg, buttons) {
+  if (!window.requestAnimationFrame || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+  var LEAD = [640, 38], TRAIL = [150, 16], POP = [520, 16];
+  function S(x, kc) { return { x: x, v: 0, t: x, k: kc[0], c: kc[1] }; }
+  function tune(s, kc) { s.k = kc[0]; s.c = kc[1]; }
+  function step(s, dt) { s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; }
+  function still(s, eps) { return Math.abs(s.x - s.t) < eps && Math.abs(s.v) < eps * 20; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  var L = S(0, LEAD), R = S(0, LEAD);
+  var pops = buttons.map(function () { return S(1, POP); });
+  var at = -1, size = 0, raf = 0, last = 0;
+
+  // CSS の座布団と同じ原点（一つ目のボタンの左上）から数える。止めて CSS に返す時に継ぎ目が出ない
+  function left(i) { return buttons[i].offsetLeft - buttons[0].offsetLeft; }
+
+  function render() {
+    var l = Math.min(L.x, R.x), w = Math.max(Math.abs(R.x - L.x), size * 0.4);
+    // 伸びた分だけ細る（面積をおおよそ保つ）
+    var h = size * clamp(1 / Math.sqrt(w / size), 0.66, 1.1);
+    seg.style.setProperty('--pill-x', l + 'px');
+    seg.style.setProperty('--pill-y', (size - h) / 2 + 'px');
+    seg.style.setProperty('--pill-w', w + 'px');
+    seg.style.setProperty('--pill-h', h + 'px');
+    pops.forEach(function (p, i) { buttons[i].firstChild.style.transform = 'scale(' + p.x + ')'; });
+  }
+  // 止まったら CSS の位置へ返す。寸法の折り目（900px）や狭幅のメニュー開閉を JS で追わずに済む
+  function rest() {
+    raf = 0;
+    seg.classList.remove('is-springy');
+    buttons.forEach(function (b) { b.firstChild.style.transform = ''; });
+  }
+  function frame(now) {
+    var dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+    for (var k = 0; k < 4; k++) [L, R].concat(pops).forEach(function (s) { step(s, dt / 4); });
+    if (still(L, 0.05) && still(R, 0.05) && pops.every(function (p) { return still(p, 0.002); })) { rest(); return; }
+    render();
+    raf = requestAnimationFrame(frame);
+  }
+
+  return {
+    to: function (i) {
+      var from = at;
+      at = i;
+      if (from < 0 || from === i) return;
+      size = buttons[0].offsetWidth;
+      if (!size) return;   // 畳まれたメニューの中では見えないので動かさない
+      if (!raf) {
+        L.x = left(from); R.x = L.x + size;
+        L.v = R.v = 0;
+      }
+      L.t = left(i); R.t = L.t + size;
+      tune(L, i > from ? TRAIL : LEAD);
+      tune(R, i > from ? LEAD : TRAIL);
+      pops[i].v -= 3.2;
+      render();
+      seg.classList.add('is-springy');
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    }
+  };
+}
 
 // ---------- ヘッダのドロップダウン ----------
 // 広い画面は CSS だけ（hover / focus-within）。狭幅（≤900px）は親リンクのタップで .is-open を付け外し、

@@ -353,29 +353,39 @@
     padding: 3px;
     border-radius: 999px;
     border: 1px solid var(--color-border);
+    --pill-step: 30px;   /* ボタン幅 28px + gap 2px */
+    --pill-at: 1;        /* 既定 = 自動（真ん中） */
   }
-  /* 座布団の位置は <html data-theme> の有無と値から決める。一歩 = ボタン幅 28px + gap 2px */
+  :root[data-theme="light"] .theme-seg { --pill-at: 0; }
+  :root[data-theme="dark"] .theme-seg { --pill-at: 2; }
+  /* 座布団の位置は <html data-theme> の有無と値から決める */
   .theme-seg::before {
     content: "";
     position: absolute;
     top: 3px;
     left: 3px;
     width: 28px;
-    height: 24px;
+    height: 28px;
     border-radius: 999px;
     background: var(--color-text-sub);
-    transform: translateX(30px);   /* 既定 = 自動（真ん中） */
+    transform: translateX(calc(var(--pill-step) * var(--pill-at)));
     transition: transform 0.28s cubic-bezier(0.34, 1.32, 0.64, 1);
   }
-  :root[data-theme="light"] .theme-seg::before { transform: translateX(0); }
-  :root[data-theme="dark"] .theme-seg::before { transform: translateX(60px); }
+  /* バネで動かす間は js/renewal.js が座布団のずれ・幅・高さを配る。
+     付く前と止めた人（視差効果を減らす）は上の CSS だけの位置で出る */
+  .theme-seg.is-springy::before {
+    width: var(--pill-w);
+    height: var(--pill-h);
+    transform: translate3d(var(--pill-x), var(--pill-y), 0);
+    transition: none;
+  }
   .theme-seg button {
     position: relative;
     z-index: 1;
     display: grid;
     place-items: center;
     width: 28px;
-    height: 24px;
+    height: 28px;
     margin: 0;
     padding: 0;
     border: 0;
@@ -1437,12 +1447,10 @@
     .site-nav .nav-panel a.nav-panel-all { margin-top: 12px; }
     /* 配色スイッチ: 指で押すので一回り大きく。座布団の一歩も ボタン幅 36 + gap 3 = 39px に掛け直す */
     .theme-switch { margin: 22px 0 0; }
-    .theme-seg { gap: 3px; }
-    .theme-seg button { width: 36px; height: 30px; }
+    .theme-seg { gap: 3px; --pill-step: 39px; }
+    .theme-seg button { width: 36px; height: 36px; }
     .theme-seg svg { width: 18px; height: 18px; }
-    .theme-seg::before { width: 36px; height: 30px; transform: translateX(39px); }
-    :root[data-theme="light"] .theme-seg::before { transform: translateX(0); }
-    :root[data-theme="dark"] .theme-seg::before { transform: translateX(78px); }
+    .theme-seg::before { width: 36px; height: 36px; }
     /* 2列: 4列用の nth 指定を打ち消してから 2列用の罫線を引き直す */
     .cards { grid-template-columns: 1fr 1fr; gap: 46px 36px; }
     .card:nth-child(n)::before { content: ""; left: -18px; }
