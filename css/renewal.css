@@ -1841,13 +1841,13 @@
   /* ---------- _includes/volume/hero.html ---------- */
   .vol-hero { background: var(--color-bg-soft); }
   /* 写真の帯: 列は二回並べてあるので、半分（-50%）送ったところで頭に戻すと継ぎ目が出ない。
-     隙間は gap でなく写真の右の余白で取る（gap だと半分の境目に一つ足りず、戻る時に 3px 跳ねる）。
+     写真は隙間なく突き合わせる。間を空けるなら gap でなく写真の右の余白で取る（gap だと半分の境目に一つ足りず、戻る時に跳ねる）。
      速さは写真の数に比例させて、何枚の号でも同じ速さに見せる */
   .vol-reel { --reel-h: clamp(220px, 22vw, 360px); position: relative; overflow: hidden; background: var(--color-tint); }
   /* JS が操作を有効にしてから動かす。再生位置は animation-play-state で保つ */
   .vol-reel-track { display: flex; width: max-content; animation: vol-reel calc(var(--reel-n) * 9s) linear infinite paused; }
   .vol-reel.is-playing .vol-reel-track { animation-play-state: running; }
-  .vol-reel-track img { display: block; flex: none; height: var(--reel-h); width: auto; margin-right: 3px; }
+  .vol-reel-track img { display: block; flex: none; height: var(--reel-h); width: auto; }
   @keyframes vol-reel { to { translate: -50% 0; } }
   .vol-reel-toggle {
     position: absolute;
