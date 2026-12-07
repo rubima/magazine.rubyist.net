@@ -1600,9 +1600,37 @@
     /* 明朝の字面は箱の下寄り */
     .site-header .brand { position: relative; top: -1.5px; }
     .site-header .brand-logo { position: relative; top: -1px; }
+    .brand-mark { position: relative; top: 1.5px; }   /* 字面の補正（上の .brand の -1.5px）を打ち消して、ヘッダの真ん中に置く */
   }
   @media (max-width: 900px) {
     .site-header { align-items: center; padding: 16px 20px; }
+  }
+  /* るびまくん。目線は --look-x / --look-y（-1〜1）を JS が配り、白目ごと少し・黒目はもう少し寄せる。
+     .rk-blink（瞬き）と .rk-puru（ぷるぷる）は JS が付けて、animationend で外す */
+  .brand-mark { display: block; flex: none; margin-right: -4px; }
+  .rubimakun { display: block; height: 32px; width: auto; aspect-ratio: 348 / 294; overflow: visible; }
+  .rubimakun .rk-eyes,
+  .rubimakun .rk-pupil { transition: transform var(--dur-settle) var(--ease-settle); }
+  .rubimakun .rk-eyes { transform: translate(calc(var(--look-x, 0) * 5px), calc(var(--look-y, 0) * 4px)); }
+  .rubimakun .rk-pupil { transform: translate(calc(var(--look-x, 0) * 8px), calc(var(--look-y, 0) * 7px)); }
+  .rubimakun .rk-eye { transform-box: fill-box; transform-origin: center; }
+  .rubimakun.rk-blink .rk-eye { animation: rk-blink 0.2s ease-in-out; }
+  .rubimakun.rk-puru { transform-origin: 50% 100%; animation: rk-puru 0.75s ease-out; }
+  @keyframes rk-blink { 45%, 55% { transform: scaleY(0.08); } }
+  @keyframes rk-puru {
+    14% { transform: scale(1.07, 0.9); }
+    30% { transform: scale(0.95, 1.05) rotate(-3deg); }
+    46% { transform: scale(1.02, 0.98) rotate(2.5deg); }
+    62% { transform: rotate(-1.5deg); }
+    80% { transform: rotate(0.6deg); }
+  }
+  /* スマホはるびまくんが居るぶん一列に収まらないので、欧文の副題を外す */
+  @media (max-width: 480px) {
+    .site-header .brand-sub { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rubimakun .rk-eyes, .rubimakun .rk-pupil { transition: none; transform: none; }
+    .rubimakun.rk-blink .rk-eye, .rubimakun.rk-puru { animation: none; }
   }
   /* 検索の口（_includes/site_search.html）。広い画面はロゴの右（.site-search-bar）、狭幅はメニューのパネルの一番上（.site-search-panel） */
   .site-search { position: relative; display: inline-flex; align-items: center; align-self: center; }

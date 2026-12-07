@@ -888,3 +888,110 @@ function springPill(seg, buttons) {
     a.setAttribute('rel', rel.join(' '));
   });
 })();
+
+// ---------- ヘッダのるびまくん（_includes/rubimakun.svg） ----------
+// 瞬き・ぷるぷる・目線は間をばらして「たまに」。角丸の揺らぎは SMIL で輪郭の d を回す（Safari でも d が動く唯一の道）。
+// 視差効果を減らす設定では何も足さない。窓から外れている間とタブが裏の間は止める
+var RK_BASE = [19, 28, 33, 28, 19];
+function rkBody(t) {
+  // 左右対称の五角形（上辺の右・右の角・下の尖り・左の角・上辺の左）の角を丸める。t は角から丸め始める長さ
+  var V = [[91, 0], [182, 91], [0, 303], [-182, 91], [-91, 0]];
+  var f = function (n) { return Math.sign(n) * Math.round(Math.abs(n) * 10) / 10; };
+  var at = function (v, w, len) {
+    var dx = w[0] - v[0], dy = w[1] - v[1], l = Math.hypot(dx, dy);
+    return [v[0] + dx / l * len, v[1] + dy / l * len];
+  };
+  var d = 'M0 0';
+  V.forEach(function (v, i) {
+    var a = at(v, V[(i + 4) % 5], t[i]), b = at(v, V[(i + 1) % 5], t[i]);
+    d += 'L' + f(a[0]) + ' ' + f(a[1]) +
+      'C' + f(a[0] + (v[0] - a[0]) * 0.55) + ' ' + f(a[1] + (v[1] - a[1]) * 0.55) + ' ' +
+      f(b[0] + (v[0] - b[0]) * 0.55) + ' ' + f(b[1] + (v[1] - b[1]) * 0.55) + ' ' + f(b[0]) + ' ' + f(b[1]);
+  });
+  return d + 'Z';
+}
+(function () {
+  var svg = document.querySelector('.site-header .rubimakun');
+  if (!svg || !window.matchMedia) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var body = svg.querySelector('.rk-body');
+  var timers = {}, seen = true, running = false, morph = null;
+
+  // 角ごとに別の向きへ膨らませて戻す。左右で揃えないのが生き物らしさ
+  var shapes = [RK_BASE, [38, 18, 50, 42, 11], [11, 44, 24, 16, 36], [30, 36, 58, 38, 30], RK_BASE];
+  var buildMorph = function () {
+    if (!svg.pauseAnimations) return null;
+    var a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'd');
+    a.setAttribute('dur', '9s');
+    a.setAttribute('repeatCount', 'indefinite');
+    a.setAttribute('calcMode', 'spline');
+    a.setAttribute('keyTimes', '0;0.25;0.5;0.75;1');
+    a.setAttribute('keySplines', '0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1');
+    a.setAttribute('values', shapes.map(rkBody).join(';'));
+    return a;
+  };
+
+  // 動いている最中に重ねて付けない（付け直して頭から再生させると、強制レイアウトが要る）
+  var once = function (cls) { svg.classList.add(cls); };
+  svg.addEventListener('animationend', function (e) {
+    if (e.animationName === 'rk-blink') svg.classList.remove('rk-blink');
+    if (e.animationName === 'rk-puru') svg.classList.remove('rk-puru');
+  });
+  var rand = function (lo, hi) { return lo + Math.random() * (hi - lo); };
+  var acts = {
+    blink: [2500, 6500, function () {
+      once('rk-blink');
+      if (Math.random() < 0.25) setTimeout(function () { once('rk-blink'); }, 260);
+    }],
+    // 斜め上・斜め下を見て、ときどき正面に戻る
+    look: [2800, 6000, function () {
+      var front = Math.random() < 0.35;
+      var x = front ? 0 : (Math.random() < 0.5 ? -1 : 1) * rand(0.6, 1);
+      var y = front ? 0 : (Math.random() < 0.5 ? -1 : 1) * rand(0.6, 1);
+      svg.style.setProperty('--look-x', x.toFixed(2));
+      svg.style.setProperty('--look-y', y.toFixed(2));
+    }],
+    puru: [9000, 18000, function () { once('rk-puru'); }]
+  };
+  var loop = function (k) {
+    timers[k] = setTimeout(function () { acts[k][2](); loop(k); }, rand(acts[k][0], acts[k][1]));
+  };
+
+  var start = function () {
+    if (running) return;
+    running = true;
+    Object.keys(acts).forEach(loop);
+    if (morph) svg.unpauseAnimations();
+  };
+  var stop = function () {
+    if (!running) return;
+    running = false;
+    Object.keys(timers).forEach(function (k) { clearTimeout(timers[k]); });
+    if (morph) svg.pauseAnimations();
+  };
+  var sync = function () {
+    if (reduce.matches) {
+      stop();
+      if (morph) { morph.remove(); morph = null; body.setAttribute('d', rkBody(RK_BASE)); }
+      svg.style.removeProperty('--look-x');
+      svg.style.removeProperty('--look-y');
+      return;
+    }
+    if (!morph && (morph = buildMorph())) body.appendChild(morph);
+    if (seen && !document.hidden) start(); else stop();
+  };
+
+  document.querySelector('.site-header .brand').addEventListener('mouseenter', function () {
+    if (!reduce.matches) once('rk-puru');
+  });
+  document.addEventListener('visibilitychange', sync);
+  if (reduce.addEventListener) reduce.addEventListener('change', sync);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      seen = entries[entries.length - 1].isIntersecting;
+      sync();
+    }).observe(svg);
+  }
+  sync();
+})();
