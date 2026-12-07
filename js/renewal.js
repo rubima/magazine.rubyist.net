@@ -1058,7 +1058,7 @@ function rkBody(t) {
 // ---------- フッタの波とるびまくん（_includes/renewal_footer.html の .footer-sea） ----------
 // footer が窓に入った時と、ポインタが footer の上端に触れた時（タッチは上端のそばを押した時）に一度ずつ。
 // 水面は 8px ごとの柱を波動方程式で解く。左端の板を一定の周期で揺らして規則正しい波を送り、右の壁で返す。
-// 波頭がるびまくんの所に来たら、下から押し上げた水の盛り上がりから右上へ放物線で跳び、右下へ頭から潜る。
+// 波頭がるびまくんの所に来たら、押し上げた水の盛り上がりからちゃぷんと顔を出し、一瞬ぷるっとして、じゃぶっと戻る。
 // 出入りで水面を押して波紋が広がり、しぶきは速さの向きに伸びた雫で描く。最後に減衰を強めて凪がせる。
 // 動いていない間は何も描かず rAF も回さない。終わってから COOL ミリ秒は鳴らない。
 // 視差効果を減らす設定では一度も動かさない（CSS も海ごと消す）
@@ -1074,7 +1074,7 @@ function rkBody(t) {
   var jumper = sea.querySelector('.footer-jumper');
   var kun = jumper.querySelector('.rubimakun');
   var kunBody = kun.querySelector('.rk-body');
-  var SEA_UP = 120, SEA_DOWN = 44;   // css/renewal.css の .footer-sea と揃える。水面の平らな線は y = SEA_UP
+  var SEA_UP = 120, SEA_DOWN = 52;   // css/renewal.css の .footer-sea と揃える。水面の平らな線は y = SEA_UP
   var COOL = 3000;
   var NS = 'http://www.w3.org/2000/svg';
   // 水: 柱の間隔 GAP、波の速さ C（px/秒）、平らに戻ろうとする力 RESTORE（波に少し分散が出て水らしくなる）。
@@ -1082,6 +1082,7 @@ function rkBody(t) {
   var GAP = 8, C = 1400, K = (C / GAP) * (C / GAP), RESTORE = 8, STEP = 1 / 240;
   var PERIOD = 0.3;   // 板の一往復。波長は約 C × PERIOD
   var G = 1500;       // るびまくんにも雫にも同じ重力
+  var PEEK = -0.15;   // 顔を出した時の下端の、平らな線からの高さ（体の高さに対する比）。波に乗って体の半分強が水の上に出る
   var JIG_SIGN = [1, -1, 1, -1, 1];
   var drops = [];
   for (var n = 0; n < 18; n++) {
@@ -1134,7 +1135,7 @@ function rkBody(t) {
     for (i = 1; i < N; i++) h[i] += v[i] * dt;
   };
 
-  // るびまくんは k = { x, y（下端の高さ、上が正）, vx, vy, phase }。phase: wait → boil → fly → sink → gone
+  // るびまくんは k = { x, y（下端の高さ、上が正）, vy, phase }。phase: wait → boil → rise → peek → drop → sink → gone
   var moveKun = function (dt) {
     var hx = heightAt(k.x);
     if (k.phase === 'wait') {
@@ -1146,57 +1147,56 @@ function rkBody(t) {
       // 一瞬だけ下から押して、波頭をもう一段盛り上げる（押す長さは決め打ち。水位を見て押すと自分で押し続ける）
       if (t - k.boilAt < 0.1) push(f, x0, kunW * 0.45, 1600 * A);
       else {
-        k.phase = 'fly';
-        k.vy = k.vy0 = Math.sqrt(2 * G * (kunH + 20));
-        k.vx = kunW * 3;
-        k.out = false;
-        k.flyAt = t;
-        for (var s = 0; s < 4; s++) spawn(k.x + rand(-0.4, 0.4) * kunW, SEA_UP - hx, rand(-40, 200), -rand(220, 360));
+        k.phase = 'rise';
+        k.vy = Math.sqrt(2 * G * (PEEK * kunH - k.y));
+        k.riseAt = t;
       }
       return;
     }
-    if (k.phase === 'fly' || k.phase === 'sink') {
+    if (k.phase === 'gone' || k.phase === 'wait') return;
+    if (k.phase === 'rise') {
+      k.vy -= G * dt;
+      k.y += k.vy * dt;
+      hx = heightAt(k.x);
+      // 出る一瞬、体が水を連れて上がる
+      if (t - k.riseAt < 0.06) push(f, k.x, kunW * 0.4, 7000);
+      if (!k.surfaced && k.y + kunH > hx) {
+        k.surfaced = true;
+        for (var s = 0; s < 4; s++) spawn(k.x + (s % 2 ? 1 : -1) * rand(0.25, 0.5) * kunW, SEA_UP - hx, (s % 2 ? 1 : -1) * rand(30, 110), -rand(160, 260));
+      }
+      // 頂で止まって、水に浮いたまま一瞬ぷるっ
+      if (k.vy <= 0) { k.phase = 'peek'; k.peekAt = t; k.peekY = k.y - hx; jigVel = 1.5; }
+    } else if (k.phase === 'peek') {
+      k.y = heightAt(k.x) + k.peekY;   // 水面と一緒に揺れる
+      if (t - k.peekAt > 0.26) { k.phase = 'drop'; k.vy = 0; }
+    } else {
       if (k.phase === 'sink') {
-        // 水の中は抵抗で速さがすぐ抜ける
         var drag = Math.exp(-10 * dt);
-        k.vx *= drag; k.vy = k.vy * drag - G * 0.2 * dt;
+        k.vy = k.vy * drag - G * 0.2 * dt;
       } else {
         k.vy -= G * dt;
       }
-      k.x += k.vx * dt;
       k.y += k.vy * dt;
       hx = heightAt(k.x);
-      if (k.phase === 'fly' && !k.out) {
-        // 抜けるまでの一瞬、体が水を連れて上がる。連れすぎると水面が追いついて抜けられないので時間で切る
-        if (k.y < hx && t - k.flyAt < 0.06) push(f, k.x, kunW * 0.4, 9000);
-        else if (k.y >= hx || k.vy <= 0) {
-          k.out = true;
-          jigVel = -1.2;   // 水から抜ける勢いで縦に伸び、宙でぷるぷる
-          for (var j = 0; j < 2; j++) spawn(k.x + rand(-0.25, 0.25) * kunW, SEA_UP - k.y, k.vx * 0.3 + rand(-30, 30), -k.vy * 0.15);
-        }
-      }
-      if (k.phase === 'fly' && k.out && k.vy < 0 && k.y < hx) {
+      // 頭まで沈む所でじゃぶっ
+      if (k.phase === 'drop' && k.y + kunH < hx) {
         k.phase = 'sink';
         k.sinkAt = t;
-        push(v, k.x, kunW * 0.5, -150);
-        for (var m = 0; m < 6; m++) {
-          var side = m % 3 ? 1 : -1;   // 進む向き（右）に多く散る
-          spawn(k.x + side * rand(0.2, 0.5) * kunW, SEA_UP - hx, side * rand(50, 220), -rand(200, 340));
-        }
+        push(v, k.x, kunW * 0.5, -130);
+        for (var m = 0; m < 5; m++) spawn(k.x + (m % 2 ? 1 : -1) * rand(0.2, 0.5) * kunW, SEA_UP - hx, (m % 2 ? 1 : -1) * rand(40, 150), -rand(180, 300));
       }
-      if (k.phase === 'sink' && t - k.sinkAt > 0.25 || k.y < -kunH * 3) {
+      // 頭が沈みきったら消す。それより深く追うと、海の下端（SEA_DOWN）を抜けて footer の上に透ける
+      if (k.phase === 'sink' && (k.y + kunH < hx - 4 || t - k.sinkAt > 0.2)) {
         k.phase = 'gone';
         jumper.style.visibility = '';
         quietAt = t;
+        return;
       }
-      // 体の軸を進む向きに寄せる。上りは尖りが左下に残り、下りは尖りから右下へ刺さる
-      var tilt = k.phase === 'sink' ? -16 : 16 * k.vy / k.vy0;
-      // 見せるのは置き場所を決めるのと同じ所で（跳んだ一歩が描画の直前だと、置く前の左上に一瞬出る）
-      if (k.phase !== 'gone') jumper.style.visibility = 'visible';
-      jumper.style.transform = 'translate3d(' + (k.x - kunW / 2).toFixed(1) + 'px,' + (SEA_UP - k.y - kunH).toFixed(1) + 'px,0) rotate(' + tilt.toFixed(1) + 'deg)';
-      kun.style.setProperty('--look-x', '0.7');
-      kun.style.setProperty('--look-y', k.vy > 0 ? '-0.7' : '0.8');
     }
+    // 見せるのは置き場所を決めるのと同じ所で（出た一歩が描画の直前だと、置く前の左上に一瞬出る）
+    jumper.style.visibility = 'visible';
+    jumper.style.transform = 'translate3d(' + (k.x - kunW / 2).toFixed(1) + 'px,' + (SEA_UP - k.y - kunH).toFixed(1) + 'px,0)';
+    kun.style.setProperty('--look-y', k.phase === 'rise' ? '-0.7' : k.phase === 'peek' ? '0' : '0.8');
   };
 
   var moveDrops = function (dt) {
@@ -1285,7 +1285,7 @@ function rkBody(t) {
     kunW = kunH * 348 / 294;
     x0 = W * (W < 480 ? 0.6 : 0.72);
     ix0 = col(x0);
-    k = { x: x0, y: -kunH * 0.95, vx: 0, vy: 0, phase: 'wait' };
+    k = { x: x0, y: -kunH * 0.95, vy: 0, phase: 'wait' };
     t = 0; last = 0; acc = 0; damp = 0.6; jig = 0; jigVel = 0; prevH = 0; quietAt = 0;
     air.style.visibility = 'visible';
     frame = requestAnimationFrame(tick);
