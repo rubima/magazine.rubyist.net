@@ -5,6 +5,8 @@ permalink: /search.json
 {%- comment -%}
 サイト内検索の目録。search.html の JS が検索する時にだけ取りに来る（ほかのページは読まない）。
   v … 号（Ship 済みの番号つきの号）: n = 号数 "0042" / u = 号の目次の URL / d = 発行年月
+      / ph = 写真（images/ からのパス・任意） / i = 載った記事の題（先頭の数本） / r = i に載せきれなかった本数
+      ph・i・r は本棚の号概要ポップと同じ値（site.data.home.shelf_pop）
   p … 記事（_plugins/search_index.rb が並べた site.data.search.posts）:
       t = 題（巻頭言は headline 付き） / u = URL / v = 号数 / vl = 特集号名（任意） / d = 公開日 / a = 表示用の書いた人 / ak = 検索用の関係者・GitHub ID（任意）
   c … 本文の束（search/body-N.json）の URL。束 k の i 番目 = p の k × k_size + i 番目の記事の本文
@@ -13,7 +15,8 @@ URL は先頭の / 付き。search.html はサイトの根にあるので「.」
 {"v":[
 {%- assign first = true -%}
 {%- for v in site.data.home.volumes -%}{%- if v.num -%}
-{%- unless first -%},{%- endunless -%}{%- assign first = false %}
-{"n":{{ v.num | jsonify }},"u":{{ v.url | jsonify }},"d":{{ v.date_label | jsonify }}}
+{%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+{%- assign pop = site.data.home.shelf_pop[v.key] %}
+{"n":{{ v.num | jsonify }},"u":{{ v.url | jsonify }},"d":{{ v.date_label | jsonify }},"ph":{{ pop.photo | jsonify }},"i":{{ pop.items | jsonify }},"r":{{ pop.rest | jsonify }}}
 {%- endif -%}{%- endfor %}
 ],"c":{{ site.data.search.chunks | jsonify }},"k":{{ site.data.search.chunk | jsonify }},"p":{{ site.data.search.posts | jsonify }}}

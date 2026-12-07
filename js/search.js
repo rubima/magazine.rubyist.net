@@ -259,26 +259,56 @@
     return li;
   }
 
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  // _includes/volume_num.html と同じ組み（頭の 0 を薄く）
+  function volNum(num) {
+    var n = String(parseInt(num, 10));
+    var digits = el('span', 'vol-num-digits');
+    var zero = num.slice(0, num.length - n.length);
+    if (zero) digits.appendChild(el('span', 'vol-num-zero', zero));
+    digits.appendChild(document.createTextNode(n));
+    var v = el('span', 'vol-num');
+    v.appendChild(digits);
+    v.appendChild(el('span', 'vol-num-go', '号'));
+    var name = el('span', 'pop-name');
+    name.appendChild(v);
+    return name;
+  }
+
+  // 中身は本棚の号概要ポップ（js/renewal.js）と同じ札。並びだけ CSS で横に開く
   function showVolBanner(vol) {
     volBannerEl.textContent = '';
     if (!vol) {
       volBannerEl.hidden = true;
       return;
     }
-    var a = document.createElement('a');
-    a.className = 'search-vol-banner-link';
+    var a = el('a', 'search-vol-banner-link vol-chip');
     a.href = safeUrl(vol.u);
+    a.setAttribute('aria-label', vol.n + ' 号の目次を開く' + (vol.d ? '（' + vol.d + '）' : ''));
 
-    var num = document.createElement('span');
-    num.className = 'search-vol-banner-num';
-    num.textContent = vol.n + ' 号の目次を開く';
-    a.appendChild(num);
+    var photo = el('span', 'pop-photo' + (vol.ph ? '' : ' pop-tile'), vol.ph ? '' : vol.n);
+    if (vol.ph) {
+      var img = document.createElement('img');
+      img.alt = '';
+      img.src = safeUrl('/images/' + vol.ph);
+      photo.appendChild(img);
+    }
+    a.appendChild(photo);
 
-    if (vol.d) {
-      var date = document.createElement('span');
-      date.className = 'search-vol-banner-date';
-      date.textContent = vol.d;
-      a.appendChild(date);
+    var body = el('span', 'pop-body');
+    body.appendChild(el('span', 'pop-mast-name', 'Rubyist Magazine'));
+    body.appendChild(volNum(vol.n));
+    if (vol.d) body.appendChild(el('span', 'pop-date', vol.d));
+    a.appendChild(body);
+
+    if (vol.i && vol.i.length) {
+      a.appendChild(el('span', 'pop-articles', vol.i.concat(vol.r ? ['ほか…'] : []).join(' / ')));
     }
 
     volBannerEl.appendChild(a);
