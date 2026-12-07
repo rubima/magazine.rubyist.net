@@ -1057,9 +1057,11 @@ function rkBody(t) {
 
 // ---------- フッタの波とるびまくん（_includes/renewal_footer.html の .footer-sea） ----------
 // footer が窓に入った時と、ポインタが footer の上端に触れた時（タッチは上端のそばを押した時）に一度ずつ。
-// 赤い面が左から波打ち、右寄りでるびまくんが跳ねてぷるぷるし、潜って波が収まる。約 3 秒。
-// 波の面・しぶき・るびまくんは rAF で描き、動いていない間は path を空にして何も描かない。
-// 終わってから COOL ミリ秒は鳴らない。視差効果を減らす設定では一度も動かさない（CSS も海ごと消す）
+// 水面は 8px ごとの柱を波動方程式で解く。左端の板を一定の周期で揺らして規則正しい波を送り、右の壁で返す。
+// 波頭がるびまくんの所に来たら、下から押し上げた水の盛り上がりから右上へ放物線で跳び、右下へ頭から潜る。
+// 出入りで水面を押して波紋が広がり、しぶきは速さの向きに伸びた雫で描く。最後に減衰を強めて凪がせる。
+// 動いていない間は何も描かず rAF も回さない。終わってから COOL ミリ秒は鳴らない。
+// 視差効果を減らす設定では一度も動かさない（CSS も海ごと消す）
 (function () {
   var footer = document.querySelector('.site-footer');
   var sea = footer && footer.querySelector('.footer-sea');
@@ -1068,126 +1070,202 @@ function rkBody(t) {
   var wave = sea.querySelector('.footer-wave');
   var surface = sea.querySelector('.footer-wave-surface');
   var splashG = sea.querySelector('.footer-splash');
+  var air = sea.querySelector('.footer-air');
   var jumper = sea.querySelector('.footer-jumper');
   var kun = jumper.querySelector('.rubimakun');
   var kunBody = kun.querySelector('.rk-body');
   var SEA_UP = 120, SEA_DOWN = 44;   // css/renewal.css の .footer-sea と揃える。水面の平らな線は y = SEA_UP
-  var COOL = 3000, T_END = 3.0;
+  var COOL = 3000;
   var NS = 'http://www.w3.org/2000/svg';
-  var drops = [];
-  for (var i = 0; i < 14; i++) {
-    var c = document.createElementNS(NS, 'circle');
-    c.setAttribute('r', '0');
-    splashG.appendChild(c);
-    drops.push({ el: c, live: false });
-  }
+  // 水: 柱の間隔 GAP、波の速さ C（px/秒）、平らに戻ろうとする力 RESTORE（波に少し分散が出て水らしくなる）。
+  // 一歩 STEP 秒の半陰的オイラーで、C·STEP/GAP が 1 を十分下回る所に置く
+  var GAP = 8, C = 800, K = (C / GAP) * (C / GAP), RESTORE = 8, STEP = 1 / 240;
+  var PERIOD = 0.42;  // 板の一往復。波長は約 C × PERIOD
+  var G = 700;        // るびまくんにも雫にも同じ重力
   var JIG_SIGN = [1, -1, 1, -1, 1];
+  var drops = [];
+  for (var n = 0; n < 18; n++) {
+    var el = document.createElementNS(NS, 'path');
+    splashG.appendChild(el);
+    drops.push({ el: el, live: false });
+  }
   var running = false, coolUntil = 0, frame = 0;
-  var W, amp, x0, kunW, kunH, t, last, bump, bumpVel, jig, jigVel, splashed;
+  var W, A, N, h, v, f, x0, ix0, kunW, kunH, t, last, acc, damp, jig, jigVel, k, prevH, quietAt;
 
   var smooth = function (e) { e = Math.min(1, Math.max(0, e)); return e * e * (3 - 2 * e); };
-  // 0.5 秒で立ち上がり、1.7 秒から収まり始めて T_END で凪ぐ
-  var envelope = function (s) { return smooth(s / 0.5) * (1 - smooth((s - 1.7) / (T_END - 1.7))); };
-  // 水面の、平らな線からの高さ。波頭は左から窓の幅を 1 秒で渡る。うねりは二つの sin を右へ流す。
-  // 平均の水位ごと持ち上げるので、谷でも平らな線より下がらない
+  var col = function (x) { return Math.max(0, Math.min(N - 1, Math.round(x / GAP))); };
+  // 柱の間をならした、x での水面の高さ（上が正）
   var heightAt = function (x) {
-    var front = smooth((t * W * 1.15 - x) / (W * 0.3));
-    var h = amp * envelope(t) * front *
-      (1 + 0.55 * Math.sin(x / 42 - t * 5.6) + 0.35 * Math.sin(x / 24 - t * 8.2 + 1.3));
-    var g = (x - x0) / 34;
-    return Math.max(0, h + bump * Math.exp(-g * g));
+    var p = Math.max(0, Math.min(N - 1, x / GAP)), i = Math.floor(p), e = p - i;
+    return i >= N - 1 ? h[N - 1] : h[i] + (h[i + 1] - h[i]) * e;
+  };
+  // x を中心に幅 w の釣鐘で arr（力か速さ）へ amount を足す。足したぶんを全体から均して引き、水の量を保つ
+  // （保たないと押し上げた水が残って、狭い画面ほど水位ごとずれる）
+  var push = function (arr, x, w, amount) {
+    var c = x / GAP, r = Math.ceil(w * 2.5 / GAP), sum = 0;
+    for (var i = Math.max(1, Math.floor(c - r)); i <= Math.min(N - 1, Math.ceil(c + r)); i++) {
+      var g = (i - c) * GAP / w, add = amount * Math.exp(-g * g);
+      arr[i] += add;
+      sum += add;
+    }
+    for (i = 1; i < N; i++) arr[i] -= sum / (N - 1);
   };
 
-  var splash = function (n, x, y) {
-    var made = 0;
-    drops.forEach(function (d) {
-      if (d.live || made >= n) return;
-      made++;
+  var spawn = function (x, y, vx, vy) {
+    for (var i = 0; i < drops.length; i++) {
+      var d = drops[i];
+      if (d.live) continue;
       d.live = true;
-      // るびまくんの両脇から。体の前に粒が重ならないように
-      d.x = x + (made % 2 ? 1 : -1) * kunW * (0.3 + Math.random() * 0.25);
-      d.y = y;
-      d.vx = (d.x - x) * 3 + (Math.random() - 0.5) * 50;
-      d.vy = -170 - Math.random() * 170;
-      d.r = 1.8 + Math.random() * 2.6;
+      d.x = x; d.y = y; d.vx = vx; d.vy = vy;
+      d.r = 1.3 + Math.random() * 1.6;
+      return;
+    }
+  };
+  var rand = function (lo, hi) { return lo + Math.random() * (hi - lo); };
+
+  var simulate = function (dt) {
+    // 左端は板。立ち上がりは半周期、二周期半ほど送ってから静かに止める
+    var paddle = A * smooth(t / (PERIOD / 2)) * (1 - smooth((t - PERIOD * 2.2) / (PERIOD * 0.8)));
+    h[0] = paddle * Math.sin(2 * Math.PI * t / PERIOD);
+    for (var i = 1; i < N; i++) {
+      var right = i < N - 1 ? h[i + 1] : h[i - 1];   // 右の壁は鏡（波がそのまま返る）
+      v[i] += (K * (h[i - 1] + right - 2 * h[i]) - RESTORE * h[i] - damp * v[i] + f[i]) * dt;
+    }
+    for (i = 1; i < N; i++) h[i] += v[i] * dt;
+  };
+
+  // るびまくんは k = { x, y（下端の高さ、上が正）, vx, vy, phase }。phase: wait → boil → fly → sink → gone
+  var moveKun = function (dt) {
+    var hx = heightAt(k.x);
+    if (k.phase === 'wait') {
+      // 波の先頭が着いて、頭上の水が上がり始めたら
+      if (t > x0 / C && ((h[ix0] > prevH && h[ix0] > A * 0.2) || t > x0 / C + 0.8)) { k.phase = 'boil'; k.boilAt = t; }
+      prevH = h[ix0];
+    }
+    if (k.phase === 'boil') {
+      // 0.2 秒だけ下から押して、波頭をもう一段盛り上げる（押す長さは決め打ち。水位を見て押すと自分で押し続ける）
+      if (t - k.boilAt < 0.2) push(f, x0, kunW * 0.45, 900 * A);
+      else {
+        k.phase = 'fly';
+        k.vy = k.vy0 = Math.sqrt(2 * G * (kunH + 40));
+        k.vx = kunW * 2.3;
+        k.out = false;
+        k.flyAt = t;
+        jumper.style.visibility = 'visible';
+        for (var s = 0; s < 6; s++) spawn(k.x + rand(-0.4, 0.4) * kunW, SEA_UP - hx, rand(-40, 160), -rand(170, 290));
+      }
+      return;
+    }
+    if (k.phase === 'fly' || k.phase === 'sink') {
+      if (k.phase === 'sink') {
+        // 水の中は抵抗で速さがすぐ抜ける
+        var drag = Math.exp(-7 * dt);
+        k.vx *= drag; k.vy = k.vy * drag - G * 0.2 * dt;
+      } else {
+        k.vy -= G * dt;
+      }
+      k.x += k.vx * dt;
+      k.y += k.vy * dt;
+      hx = heightAt(k.x);
+      if (k.phase === 'fly' && !k.out) {
+        // 抜けるまでの一瞬、体が水を連れて上がる。連れすぎると水面が追いついて抜けられないので時間で切る
+        if (k.y < hx && t - k.flyAt < 0.12) push(f, k.x, kunW * 0.4, 6000);
+        else if (k.y >= hx || k.vy <= 0) {
+          k.out = true;
+          jigVel = -1.5;   // 水から抜ける勢いで縦に伸び、宙でぷるぷる
+          for (var j = 0; j < 3; j++) spawn(k.x + rand(-0.25, 0.25) * kunW, SEA_UP - k.y, k.vx * 0.3 + rand(-20, 20), -k.vy * 0.15);
+        }
+      }
+      if (k.phase === 'fly' && k.out && k.vy < 0 && k.y < hx) {
+        k.phase = 'sink';
+        k.sinkAt = t;
+        push(v, k.x, kunW * 0.5, -190);
+        for (var m = 0; m < 9; m++) {
+          var side = m % 3 ? 1 : -1;   // 進む向き（右）に多く散る
+          spawn(k.x + side * rand(0.2, 0.5) * kunW, SEA_UP - hx, side * rand(40, 170), -rand(150, 270));
+        }
+      }
+      if (k.phase === 'sink' && t - k.sinkAt > 0.45 || k.y < -kunH * 3) {
+        k.phase = 'gone';
+        jumper.style.visibility = '';
+        quietAt = t;
+      }
+      // 体の軸を進む向きに寄せる。上りは尖りが左下に残り、下りは尖りから右下へ刺さる
+      var tilt = k.phase === 'sink' ? -16 : 16 * k.vy / k.vy0;
+      jumper.style.transform = 'translate3d(' + (k.x - kunW / 2).toFixed(1) + 'px,' + (SEA_UP - k.y - kunH).toFixed(1) + 'px,0) rotate(' + tilt.toFixed(1) + 'deg)';
+      kun.style.setProperty('--look-x', '0.7');
+      kun.style.setProperty('--look-y', k.vy > 0 ? '-0.7' : '0.8');
+    }
+  };
+
+  var moveDrops = function (dt) {
+    drops.forEach(function (d) {
+      if (!d.live) return;
+      d.vy += G * dt;
+      d.x += d.vx * dt;
+      d.y += d.vy * dt;
+      if (d.vy > 0 && d.y > SEA_UP - heightAt(d.x)) {
+        d.live = false;
+        d.el.removeAttribute('d');
+        if (d.x > 0 && d.x < W) v[col(d.x)] -= 18;   // 落ちた所に小さな波紋
+        return;
+      }
+      // 頭を進む向きに、尾を後ろへ。速いほど尾が伸びる
+      var r = d.r, speed = Math.hypot(d.vx, d.vy), L = Math.min(r * 4.5, r + speed * 0.022);
+      var a = Math.atan2(d.vy, d.vx) * 180 / Math.PI;
+      d.el.setAttribute('d', 'M' + (-L).toFixed(1) + ' 0Q' + (-r * 0.4).toFixed(1) + ' ' + (-r).toFixed(1) + ' 0 ' + (-r).toFixed(1) +
+        'A' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 0 1 0 ' + r.toFixed(1) + 'Q' + (-r * 0.4).toFixed(1) + ' ' + r.toFixed(1) + ' ' + (-L).toFixed(1) + ' 0Z');
+      d.el.setAttribute('transform', 'translate(' + d.x.toFixed(1) + ' ' + d.y.toFixed(1) + ') rotate(' + a.toFixed(0) + ')');
     });
   };
 
-  // るびまくんの下端の、平らな線からの高さ（負が水中）と、目線の上下を時刻から決める
-  var RISE = [0.85, 1.25], FALL = [1.85, 2.2], PEAK = 46;
-  var kunAt = function (s) {
-    var under = -(kunH + 4);
-    if (s < RISE[0] || s > FALL[1] + 0.05) return null;
-    if (s < RISE[1]) {
-      var e = (s - RISE[0]) / (RISE[1] - RISE[0]);
-      return { y: under + (PEAK - under) * (1 - Math.pow(1 - e, 3)), look: -0.9 };
-    }
-    if (s < FALL[0]) return { y: PEAK + 2.5 * Math.sin((s - RISE[1]) * 9), look: 0 };
-    var f = Math.min(1, (s - FALL[0]) / (FALL[1] - FALL[0]));
-    return { y: PEAK + (under - PEAK) * f * f, look: 0.9 };
-  };
-
   var draw = function () {
-    var bottom = SEA_UP + SEA_DOWN, step = W / Math.max(8, Math.round(W / 24)), pts = [];
-    for (var x = 0; x <= W + 0.5; x += step) pts.push([x, SEA_UP - heightAt(x)]);
-    var r1 = function (n) { return Math.round(n * 10) / 10; };
-    var d = 'M0 ' + bottom + 'L0 ' + r1(pts[0][1]);
-    for (var k = 1; k < pts.length - 1; k++) {
-      d += 'Q' + r1(pts[k][0]) + ' ' + r1(pts[k][1]) + ' ' +
-        r1((pts[k][0] + pts[k + 1][0]) / 2) + ' ' + r1((pts[k][1] + pts[k + 1][1]) / 2);
-    }
-    var lastPt = pts[pts.length - 1];
-    surface.setAttribute('d', d + 'L' + r1(lastPt[0]) + ' ' + r1(lastPt[1]) + 'L' + r1(lastPt[0]) + ' ' + bottom + 'Z');
+    var bottom = SEA_UP + SEA_DOWN, r1 = function (n) { return Math.round(n * 10) / 10; };
+    var y = function (i) { return r1(SEA_UP - h[i]); };
+    var d = 'M0 ' + bottom + 'L0 ' + y(0);
+    for (var i = 1; i < N - 1; i++) d += 'Q' + i * GAP + ' ' + y(i) + ' ' + (i + 0.5) * GAP + ' ' + r1(SEA_UP - (h[i] + h[i + 1]) / 2);
+    surface.setAttribute('d', d + 'L' + W + ' ' + y(N - 1) + 'L' + W + ' ' + bottom + 'Z');
   };
 
   var tick = function (now) {
     var dt = last ? Math.min(now - last, 50) / 1000 : 0;
     last = now;
-    t += dt;
-    // 跳ねた所の盛り上がりはバネで（200 7）。水から出る時と潜る時に下から突き上げる
-    bumpVel += (-200 * bump - 7 * bumpVel) * dt;
-    bump += bumpVel * dt;
-    jigVel += (-520 * jig - 6 * jigVel) * dt;
-    jig += jigVel * dt;
-
-    var k = kunAt(t);
-    if (k) {
-      if (!splashed.out && k.y > -kunH * 0.5) { splashed.out = true; bumpVel += 150; splash(7, x0, SEA_UP - heightAt(x0)); }
-      if (!splashed.puru && t >= RISE[1]) { splashed.puru = true; jigVel = 1.7; }
-      if (!splashed.back && t > FALL[0] && k.y < 0) { splashed.back = true; bumpVel += 190; splash(7, x0, SEA_UP - heightAt(x0)); }
-      jumper.style.visibility = 'visible';
-      jumper.style.transform = 'translate3d(' + (x0 - kunW / 2).toFixed(1) + 'px,' + (SEA_UP - k.y - kunH).toFixed(1) + 'px,0)';
-      kun.style.setProperty('--look-y', k.look);
-    } else {
-      jumper.style.visibility = '';
+    acc += dt;
+    while (acc >= STEP) {
+      acc -= STEP;
+      t += STEP;
+      for (var i = 0; i < N; i++) f[i] = 0;
+      moveKun(STEP);
+      simulate(STEP);
+      moveDrops(STEP);
+      jigVel += (-520 * jig - 6 * jigVel) * STEP;
+      jig += jigVel * STEP;
     }
-    kunBody.setAttribute('d', rkBody(RK_BASE.map(function (v, i) { return Math.max(2, v + jig * 110 * JIG_SIGN[i]); })));
+    // るびまくんが潜って少ししたら減衰を強めて凪がせる。出入りで押し上げたぶんの水位のずれは、
+    // 減衰だけだとゆっくりしか戻らないので、高さそのものも少しずつ平らへ寄せる
+    if (quietAt && t - quietAt > 0.25) {
+      damp = Math.min(3, damp + dt * 6);
+      var relax = Math.exp(-2.5 * dt);
+      for (var j = 0; j < N; j++) h[j] *= relax;
+    }
+    kunBody.setAttribute('d', rkBody(RK_BASE.map(function (v0, i) { return Math.max(2, v0 + jig * 110 * JIG_SIGN[i]); })));
     if (Math.abs(jig) > 0.0005) kunBody.setAttribute('transform', 'translate(0 150) scale(' + (1 + jig).toFixed(4) + ' ' + (1 - jig).toFixed(4) + ') translate(0 -150)');
     else kunBody.removeAttribute('transform');
-
-    drops.forEach(function (d) {
-      if (!d.live) return;
-      d.vy += 980 * dt;
-      d.x += d.vx * dt;
-      d.y += d.vy * dt;
-      if (d.vy > 0 && d.y > SEA_UP - heightAt(d.x)) { d.live = false; d.el.setAttribute('r', '0'); return; }
-      d.el.setAttribute('cx', d.x.toFixed(1));
-      d.el.setAttribute('cy', d.y.toFixed(1));
-      d.el.setAttribute('r', d.r.toFixed(1));
-    });
-
     draw();
-    var calm = t > T_END && Math.abs(bump) < 0.3 && !drops.some(function (d) { return d.live; });
-    if (calm) finish(); else frame = requestAnimationFrame(tick);
+    var still = quietAt && t - quietAt > 0.6 && !drops.some(function (d) { return d.live; }) &&
+      h.every(function (x, i) { return Math.abs(x) < 0.3 && Math.abs(v[i]) < 6; });
+    if (still || t > 8) finish(); else frame = requestAnimationFrame(tick);
   };
 
   var finish = function () {
     running = false;
     cancelAnimationFrame(frame);
     surface.removeAttribute('d');
-    drops.forEach(function (d) { d.live = false; d.el.setAttribute('r', '0'); });
+    air.style.visibility = '';
+    drops.forEach(function (d) { d.live = false; d.el.removeAttribute('d'); });
     jumper.style.visibility = '';
     jumper.style.transform = '';
+    kun.style.removeProperty('--look-x');
     kun.style.removeProperty('--look-y');
     kunBody.setAttribute('d', rkBody(RK_BASE));
     kunBody.removeAttribute('transform');
@@ -1199,15 +1277,19 @@ function rkBody(t) {
     running = true;
     W = footer.clientWidth;
     wave.setAttribute('viewBox', '0 0 ' + W + ' ' + (SEA_UP + SEA_DOWN));
-    amp = W < 480 ? 9 : 14;
+    A = W < 480 ? 3.5 : 5;
+    N = Math.ceil(W / GAP) + 1;
+    h = new Float32Array(N); v = new Float32Array(N); f = new Float32Array(N);
     kunH = kun.getBoundingClientRect().height || 44;
     kunW = kunH * 348 / 294;
-    x0 = W * (W < 480 ? 0.76 : 0.8);
-    t = 0; last = 0; bump = 0; bumpVel = 0; jig = 0; jigVel = 0;
-    splashed = {};
+    x0 = W * (W < 480 ? 0.6 : 0.72);
+    ix0 = col(x0);
+    k = { x: x0, y: -kunH * 0.95, vx: 0, vy: 0, phase: 'wait' };
+    t = 0; last = 0; acc = 0; damp = 0.6; jig = 0; jigVel = 0; prevH = 0; quietAt = 0;
+    air.style.visibility = 'visible';
     frame = requestAnimationFrame(tick);
   };
-  reduce.addEventListener && reduce.addEventListener('change', function () { if (reduce.matches && running) finish(); });
+  if (reduce.addEventListener) reduce.addEventListener('change', function () { if (reduce.matches && running) finish(); });
 
   // 窓の下から 120px 入ったら。出きったら次に入る時まで待つ
   if ('IntersectionObserver' in window) {
