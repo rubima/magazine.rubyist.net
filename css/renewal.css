@@ -844,6 +844,10 @@
   /* いま読んでいる節（JS が li に .is-current） */
   .rail-toc li.is-current::before { background: var(--color-accent); opacity: 1; }
   .rail-toc li.is-current > a { color: var(--color-accent); }
+  /* 目次を押したら見出しまでなめらかに流す。止まる位置は見出しの scroll-margin-top が柱の高さに揃えている */
+  @media (prefers-reduced-motion: no-preference) {
+    html:has(.rail-toc) { scroll-behavior: smooth; }
+  }
 
   .rail-share { display: flex; gap: 10px; align-items: center; padding-top: 18px; }
 
@@ -2561,7 +2565,7 @@
   @media (prefers-reduced-motion: reduce) {
     .bn-years a, .bn-years a::before, .bn-years a::after { transition: none; }
   }
-  /* 年表の点を押した時だけなめらかに流す（記事の柱の目次は即座に飛ぶまま） */
+  /* 年表の点を押したらなめらかに流す */
   @media (prefers-reduced-motion: no-preference) {
     html:has(.bn-years) { scroll-behavior: smooth; }
   }
