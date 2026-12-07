@@ -303,6 +303,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (top < 8) top = r.bottom + 14;   // 上に収まらない時は下へ
     pop.style.left = left + 'px';
     pop.style.top = top + 'px';
+    // 弾む起点は背表紙の真上（下に出た時は真下）。端に寄せて置いた時も背の方から湧いて見える
+    pop.style.setProperty('--pop-origin', (r.left + r.width / 2 - left) + 'px ' + (top < r.top ? '100%' : '0'));
   }
   function hide() { hideTimer = setTimeout(function () { pop.classList.remove('show'); }, 120); }
 
@@ -326,6 +328,32 @@ document.addEventListener('DOMContentLoaded', function () {
     var target = shelf.querySelector('.spine[data-key="' + mp[1] + '"]');
     if (target) { pinned = true; show(target); clearTimeout(hideTimer); }
   }
+})();
+
+// ---------- スクロールで入ってくる一枚 ----------
+// 窓の下にあるタイルだけを伏せ（.rv）、窓に入ったら .rv-in で出す（動きは CSS）。
+// 最初から窓の中にあるものは伏せない。読み込んだ瞬間にちらつかせず、上の方は待たせずに読ませる。
+// 記事の本文には掛けない（読んでいる最中に字や図が遅れて出ると邪魔になる）
+(function () {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var items = document.querySelectorAll('.card, .index-list > li, .bn-spread, .section-head, .shelf-head, .home-about');
+  if (!items.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    var n = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      // 一度に入った並び（カードの一列など）は左から順に少しずつ遅らせる。長く待たせないよう 4 枚目で頭打ち
+      e.target.style.setProperty('--rv-delay', Math.min(n++, 4) * 0.06 + 's');
+      e.target.classList.add('rv-in');
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  var fold = window.innerHeight;
+  Array.prototype.forEach.call(items, function (el) {
+    if (el.getBoundingClientRect().top < fold) return;
+    el.classList.add('rv');
+    io.observe(el);
+  });
 })();
 
 // ---------- 配色スイッチ ----------
