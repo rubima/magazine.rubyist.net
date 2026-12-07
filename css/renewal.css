@@ -1552,8 +1552,16 @@
     .rv:not(.rv-in) { opacity: 1; }
     .rv-in, .rv-in :is(.card-thumb, .index-thumb, .bn-photos) { animation: none; }
   }
+  /* 記事の写真（js/renewal.js の .rv-img）。本文の中なのでフェードだけ、タイルより短く */
+  .rv-img:not(.rv-in) { opacity: 0; }
+  .rv-img.rv-in { animation: rv-img-fade 0.35s var(--ease-fade) backwards; }
+  @keyframes rv-img-fade { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .rv-img:not(.rv-in) { opacity: 1; }
+    .rv-img.rv-in { animation: none; }
+  }
   @media print {
-    .rv:not(.rv-in) { opacity: 1; }
+    .rv:not(.rv-in), .rv-img:not(.rv-in) { opacity: 1; }
   }
 }
 
