@@ -890,9 +890,10 @@ function springPill(seg, buttons) {
 })();
 
 // ---------- ヘッダのるびまくん（_includes/rubimakun.svg） ----------
-// 瞬き・ぷるぷる・目線は間をばらして「たまに」。マウスのある端末では、動いている間だけ目線がポインタを追う。
-// 輪郭の d は rAF で毎フレーム作り直す: ゆっくり巡る角丸の揺らぎに、見ている向きの角をゆるめる分をバネで足す
-// （SMIL では目線に応じた足し込みができず、CSS の d: path() は Safari が動かない）。
+// 瞬き・ぷるぷる・目線は間をばらして「たまに」。マウスが近くに来た時だけ、目線がポインタを追う。
+// 輪郭の d は rAF で毎フレーム作り直す: ゆっくり巡る角丸の揺らぎに、見ている向きの角をゆるめる分と、
+// ぷるぷる（輪郭だけの潰れと角丸の震え。目は据え置き）をバネで足す
+// （SMIL では足し込みができず、CSS の d: path() は Safari が動かない）。
 // 視差効果を減らす設定では何も足さない。窓から外れている間とタブが裏の間は止める
 var RK_BASE = [19, 28, 33, 28, 19];
 function rkBody(t) {
@@ -931,6 +932,10 @@ function rkBody(t) {
   var LOOSEN = 26;
   var look = [0, 0];
   var bias = [0, 0, 0, 0, 0], vel = [0, 0, 0, 0, 0];
+  // ぷるぷるは揺れの大きさ 1 本をバネで減衰させ、輪郭の縦横の潰れと角丸に振り分ける。弾ませる時は速度だけ与える
+  var jig = 0, jigVel = 0;
+  var JIG_SIGN = [1, -1, 1, -1, 1];
+  var puru = function () { jigVel = 1.7; };
 
   var lookAt = function (x, y) {
     look = [x, y];
@@ -952,16 +957,22 @@ function rkBody(t) {
       var target = Math.max(0, look[0] * dirs[i][0] + look[1] * dirs[i][1]) * LOOSEN;
       vel[i] += (520 * (target - bias[i]) - 16 * vel[i]) * dt;
       bias[i] += vel[i] * dt;
-      return v + (shapes[k + 1][i] - v) * e + Math.max(-8, bias[i]);
+      return Math.max(2, v + (shapes[k + 1][i] - v) * e + Math.max(-8, bias[i]) + jig * 110 * JIG_SIGN[i]);
     });
+    // 減衰を弱めた（520 6）バネで、四、五回むにむにして止まる
+    jigVel += (-520 * jig - 6 * jigVel) * dt;
+    jig += jigVel * dt;
+    if (Math.abs(jig) < 0.0005 && Math.abs(jigVel) < 0.01) jig = jigVel = 0;
     body.setAttribute('d', rkBody(r));
+    // 顔の真ん中の高さ（y=150）を軸に、横に広がる時は縦に縮む
+    if (jig) body.setAttribute('transform', 'translate(0 150) scale(' + (1 + jig).toFixed(4) + ' ' + (1 - jig).toFixed(4) + ') translate(0 -150)');
+    else body.removeAttribute('transform');
   };
 
   // 動いている最中に重ねて付けない（付け直して頭から再生させると、強制レイアウトが要る）
   var once = function (cls) { svg.classList.add(cls); };
   svg.addEventListener('animationend', function (e) {
     if (e.animationName === 'rk-blink') svg.classList.remove('rk-blink');
-    if (e.animationName === 'rk-puru') svg.classList.remove('rk-puru');
   });
   var rand = function (lo, hi) { return lo + Math.random() * (hi - lo); };
   var acts = {
@@ -977,7 +988,7 @@ function rkBody(t) {
       lookAt(front ? 0 : (Math.random() < 0.5 ? -1 : 1) * rand(0.6, 1),
         front ? 0 : (Math.random() < 0.5 ? -1 : 1) * rand(0.6, 1));
     }],
-    puru: [9000, 18000, function () { once('rk-puru'); }]
+    puru: [9000, 18000, puru]
   };
   var loop = function (k) {
     timers[k] = setTimeout(function () { acts[k][2](); loop(k); }, rand(acts[k][0], acts[k][1]));
@@ -1000,7 +1011,9 @@ function rkBody(t) {
     if (reduce.matches) {
       stop();
       body.setAttribute('d', rkBody(RK_BASE));
+      body.removeAttribute('transform');
       look = [0, 0];
+      jig = jigVel = 0;
       ['--look-x', '--look-y'].forEach(function (k) { svg.style.removeProperty(k); });
       return;
     }
@@ -1008,9 +1021,10 @@ function rkBody(t) {
   };
 
   document.querySelector('.site-header .brand').addEventListener('mouseenter', function () {
-    if (!reduce.matches) once('rk-puru');
+    if (running) puru();
   });
-  // ポインタの方角へ向く。遠いほど大きく（240px 先で振り切る）。rAF 一回ぶんに間引く
+  // ポインタが中心から 180px 以内に来た時だけ、その方角へ向く（60px 先で振り切る）。rAF 一回ぶんに間引く。
+  // 離れたら追うのをやめ、気まぐれの目線が次の番で引き取る
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     var px = 0, py = 0, queued = false;
     var follow = function () {
@@ -1019,13 +1033,14 @@ function rkBody(t) {
       var r = svg.getBoundingClientRect();
       var dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
       var dist = Math.hypot(dx, dy);
-      var k = dist ? Math.min(1, dist / 240) / dist : 0;
+      if (dist > 180) { following = 0; return; }
+      following = Date.now();
+      var k = dist ? Math.min(1, dist / 60) / dist : 0;
       lookAt(dx * k, dy * k);
     };
     document.addEventListener('pointermove', function (e) {
       if (!running) return;
       px = e.clientX; py = e.clientY;
-      following = Date.now();
       if (!queued) { queued = true; requestAnimationFrame(follow); }
     }, { passive: true });
   }
