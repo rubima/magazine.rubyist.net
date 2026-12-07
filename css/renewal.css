@@ -795,8 +795,20 @@
     display: flex;
     flex-direction: column;
     max-height: calc(100vh - 80px);
+    /* 地の余白は貼り付く前から持たせ、色だけを出し入れする（余白ごと出すと中身が跳ねる）。
+       負の margin で、貼り付く前の中身の位置は余白の無かった時のまま */
+    margin: -20px -12px 0;
+    padding: 20px 16px;
+    border-radius: var(--radius-card);
+    background-color: transparent;
     font-size: 12.5px;
     line-height: 1.8;
+    transition: background-color 0.2s ease;
+  }
+  /* 記事の頭（同じ地の色）が去ったら、柱にその地を敷く */
+  .article-rail.is-stuck {
+    background-color: var(--color-bg-soft);
+    transition: background-color var(--dur-fade) var(--ease-fade);
   }
   /* 書いた人（柱と狭幅の枠で共用）。顔は .article-sign と同じ事情で親から寸法を当てる */
   .rail-author { padding-bottom: 20px; border-bottom: 1px solid var(--color-border); }
@@ -842,11 +854,8 @@
     opacity: 0;
     transition: grid-template-rows 0.3s ease, opacity 0.3s ease;
   }
-  /* 矢印は HTML では題の後ろ。order で上へ */
   .rail-title > a {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    display: block;
     min-height: 0;
     overflow: hidden;
     font-family: var(--font-sans);
@@ -857,8 +866,31 @@
     transition: color 0.15s ease;
   }
   .rail-title > a:hover { color: var(--color-accent); }
-  .rail-title svg { order: -1; flex-shrink: 0; align-self: center; width: 20px; height: 20px; fill: currentColor; opacity: 0; transform: translateY(3px); transition: opacity 0.2s ease, transform 0.2s ease; }
-  .rail-title > a:is(:hover, :focus-visible) svg { opacity: 0.8; transform: none; }
+  /* 矢印: 題に触れた時だけ、柱の上辺から地と同じ色の半円に乗って顔を出す。
+     containing block は柱（sticky）なので、題の a の overflow: hidden に切られない。
+     見えない間は pointer-events を切る（透明な半円に触れて題が赤くならないように） */
+  .rail-title svg {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    box-sizing: border-box;
+    width: 48px;
+    height: 24px;
+    padding: 4px 14px 0;
+    border-radius: 24px 24px 0 0;
+    background: var(--color-bg-soft);
+    fill: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 6px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .article-rail.is-stuck .rail-title > a:is(:hover, :focus-visible) svg {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+    transition: opacity var(--dur-fade) var(--ease-fade), transform var(--dur-settle) var(--ease-settle);
+  }
   .article-rail.is-stuck .rail-title { grid-template-rows: 1fr; opacity: 1; }
   .article-rail.is-stuck .rail-title > a { padding-bottom: 18px; border-bottom: 1px solid var(--color-border); }
   /* 題の下の空きは次の枠の上に持たせる（題の側に margin を持たせると、書いた人の無い記事で目次の上が二重に空く） */
