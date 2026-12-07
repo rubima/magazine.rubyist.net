@@ -1860,6 +1860,25 @@
   @media (max-width: 480px) {
     .footer-org img { height: 28px; }
   }
+  /* 波の海。上端の上 120px と下 44px にまたがる。下にはみ出すぶんは、潜っているるびまくんを赤で覆うため
+     （footer の上の余白 56px より浅くして、字には掛けない）。寸法を変えたら js/renewal.js の SEA_UP / SEA_DOWN も */
+  .site-footer { position: relative; }
+  .footer-sea {
+    position: absolute;
+    left: 0; right: 0; top: -120px;
+    height: 164px;
+    pointer-events: none;
+  }
+  .footer-wave { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .footer-wave path, .footer-splash circle { fill: var(--color-footer); }
+  .footer-jumper { position: absolute; top: 0; left: 0; visibility: hidden; will-change: transform; }
+  .footer-jumper .rubimakun { height: 44px; }
+  @media (max-width: 480px) {
+    .footer-jumper .rubimakun { height: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .footer-sea { display: none; }
+  }
 
   /* ---------- _includes/author_byline.html ---------- */
   .byline-link:hover { color: var(--color-accent); }

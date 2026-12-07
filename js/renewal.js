@@ -1054,3 +1054,183 @@ function rkBody(t) {
   }
   sync();
 })();
+
+// ---------- フッタの波とるびまくん（_includes/renewal_footer.html の .footer-sea） ----------
+// footer が窓に入った時と、ポインタが footer の上端に触れた時（タッチは上端のそばを押した時）に一度ずつ。
+// 赤い面が左から波打ち、右寄りでるびまくんが跳ねてぷるぷるし、潜って波が収まる。約 3 秒。
+// 波の面・しぶき・るびまくんは rAF で描き、動いていない間は path を空にして何も描かない。
+// 終わってから COOL ミリ秒は鳴らない。視差効果を減らす設定では一度も動かさない（CSS も海ごと消す）
+(function () {
+  var footer = document.querySelector('.site-footer');
+  var sea = footer && footer.querySelector('.footer-sea');
+  if (!sea || !window.matchMedia || !window.requestAnimationFrame) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var wave = sea.querySelector('.footer-wave');
+  var surface = sea.querySelector('.footer-wave-surface');
+  var splashG = sea.querySelector('.footer-splash');
+  var jumper = sea.querySelector('.footer-jumper');
+  var kun = jumper.querySelector('.rubimakun');
+  var kunBody = kun.querySelector('.rk-body');
+  var SEA_UP = 120, SEA_DOWN = 44;   // css/renewal.css の .footer-sea と揃える。水面の平らな線は y = SEA_UP
+  var COOL = 3000, T_END = 3.0;
+  var NS = 'http://www.w3.org/2000/svg';
+  var drops = [];
+  for (var i = 0; i < 14; i++) {
+    var c = document.createElementNS(NS, 'circle');
+    c.setAttribute('r', '0');
+    splashG.appendChild(c);
+    drops.push({ el: c, live: false });
+  }
+  var JIG_SIGN = [1, -1, 1, -1, 1];
+  var running = false, coolUntil = 0, frame = 0;
+  var W, amp, x0, kunW, kunH, t, last, bump, bumpVel, jig, jigVel, splashed;
+
+  var smooth = function (e) { e = Math.min(1, Math.max(0, e)); return e * e * (3 - 2 * e); };
+  // 0.5 秒で立ち上がり、1.7 秒から収まり始めて T_END で凪ぐ
+  var envelope = function (s) { return smooth(s / 0.5) * (1 - smooth((s - 1.7) / (T_END - 1.7))); };
+  // 水面の、平らな線からの高さ。波頭は左から窓の幅を 1 秒で渡る。うねりは二つの sin を右へ流す。
+  // 平均の水位ごと持ち上げるので、谷でも平らな線より下がらない
+  var heightAt = function (x) {
+    var front = smooth((t * W * 1.15 - x) / (W * 0.3));
+    var h = amp * envelope(t) * front *
+      (1 + 0.55 * Math.sin(x / 42 - t * 5.6) + 0.35 * Math.sin(x / 24 - t * 8.2 + 1.3));
+    var g = (x - x0) / 34;
+    return Math.max(0, h + bump * Math.exp(-g * g));
+  };
+
+  var splash = function (n, x, y) {
+    var made = 0;
+    drops.forEach(function (d) {
+      if (d.live || made >= n) return;
+      made++;
+      d.live = true;
+      // るびまくんの両脇から。体の前に粒が重ならないように
+      d.x = x + (made % 2 ? 1 : -1) * kunW * (0.3 + Math.random() * 0.25);
+      d.y = y;
+      d.vx = (d.x - x) * 3 + (Math.random() - 0.5) * 50;
+      d.vy = -170 - Math.random() * 170;
+      d.r = 1.8 + Math.random() * 2.6;
+    });
+  };
+
+  // るびまくんの下端の、平らな線からの高さ（負が水中）と、目線の上下を時刻から決める
+  var RISE = [0.85, 1.25], FALL = [1.85, 2.2], PEAK = 46;
+  var kunAt = function (s) {
+    var under = -(kunH + 4);
+    if (s < RISE[0] || s > FALL[1] + 0.05) return null;
+    if (s < RISE[1]) {
+      var e = (s - RISE[0]) / (RISE[1] - RISE[0]);
+      return { y: under + (PEAK - under) * (1 - Math.pow(1 - e, 3)), look: -0.9 };
+    }
+    if (s < FALL[0]) return { y: PEAK + 2.5 * Math.sin((s - RISE[1]) * 9), look: 0 };
+    var f = Math.min(1, (s - FALL[0]) / (FALL[1] - FALL[0]));
+    return { y: PEAK + (under - PEAK) * f * f, look: 0.9 };
+  };
+
+  var draw = function () {
+    var bottom = SEA_UP + SEA_DOWN, step = W / Math.max(8, Math.round(W / 24)), pts = [];
+    for (var x = 0; x <= W + 0.5; x += step) pts.push([x, SEA_UP - heightAt(x)]);
+    var r1 = function (n) { return Math.round(n * 10) / 10; };
+    var d = 'M0 ' + bottom + 'L0 ' + r1(pts[0][1]);
+    for (var k = 1; k < pts.length - 1; k++) {
+      d += 'Q' + r1(pts[k][0]) + ' ' + r1(pts[k][1]) + ' ' +
+        r1((pts[k][0] + pts[k + 1][0]) / 2) + ' ' + r1((pts[k][1] + pts[k + 1][1]) / 2);
+    }
+    var lastPt = pts[pts.length - 1];
+    surface.setAttribute('d', d + 'L' + r1(lastPt[0]) + ' ' + r1(lastPt[1]) + 'L' + r1(lastPt[0]) + ' ' + bottom + 'Z');
+  };
+
+  var tick = function (now) {
+    var dt = last ? Math.min(now - last, 50) / 1000 : 0;
+    last = now;
+    t += dt;
+    // 跳ねた所の盛り上がりはバネで（200 7）。水から出る時と潜る時に下から突き上げる
+    bumpVel += (-200 * bump - 7 * bumpVel) * dt;
+    bump += bumpVel * dt;
+    jigVel += (-520 * jig - 6 * jigVel) * dt;
+    jig += jigVel * dt;
+
+    var k = kunAt(t);
+    if (k) {
+      if (!splashed.out && k.y > -kunH * 0.5) { splashed.out = true; bumpVel += 150; splash(7, x0, SEA_UP - heightAt(x0)); }
+      if (!splashed.puru && t >= RISE[1]) { splashed.puru = true; jigVel = 1.7; }
+      if (!splashed.back && t > FALL[0] && k.y < 0) { splashed.back = true; bumpVel += 190; splash(7, x0, SEA_UP - heightAt(x0)); }
+      jumper.style.visibility = 'visible';
+      jumper.style.transform = 'translate3d(' + (x0 - kunW / 2).toFixed(1) + 'px,' + (SEA_UP - k.y - kunH).toFixed(1) + 'px,0)';
+      kun.style.setProperty('--look-y', k.look);
+    } else {
+      jumper.style.visibility = '';
+    }
+    kunBody.setAttribute('d', rkBody(RK_BASE.map(function (v, i) { return Math.max(2, v + jig * 110 * JIG_SIGN[i]); })));
+    if (Math.abs(jig) > 0.0005) kunBody.setAttribute('transform', 'translate(0 150) scale(' + (1 + jig).toFixed(4) + ' ' + (1 - jig).toFixed(4) + ') translate(0 -150)');
+    else kunBody.removeAttribute('transform');
+
+    drops.forEach(function (d) {
+      if (!d.live) return;
+      d.vy += 980 * dt;
+      d.x += d.vx * dt;
+      d.y += d.vy * dt;
+      if (d.vy > 0 && d.y > SEA_UP - heightAt(d.x)) { d.live = false; d.el.setAttribute('r', '0'); return; }
+      d.el.setAttribute('cx', d.x.toFixed(1));
+      d.el.setAttribute('cy', d.y.toFixed(1));
+      d.el.setAttribute('r', d.r.toFixed(1));
+    });
+
+    draw();
+    var calm = t > T_END && Math.abs(bump) < 0.3 && !drops.some(function (d) { return d.live; });
+    if (calm) finish(); else frame = requestAnimationFrame(tick);
+  };
+
+  var finish = function () {
+    running = false;
+    cancelAnimationFrame(frame);
+    surface.removeAttribute('d');
+    drops.forEach(function (d) { d.live = false; d.el.setAttribute('r', '0'); });
+    jumper.style.visibility = '';
+    jumper.style.transform = '';
+    kun.style.removeProperty('--look-y');
+    kunBody.setAttribute('d', rkBody(RK_BASE));
+    kunBody.removeAttribute('transform');
+    coolUntil = Date.now() + COOL;
+  };
+
+  var play = function () {
+    if (running || reduce.matches || document.hidden || Date.now() < coolUntil) return;
+    running = true;
+    W = footer.clientWidth;
+    wave.setAttribute('viewBox', '0 0 ' + W + ' ' + (SEA_UP + SEA_DOWN));
+    amp = W < 480 ? 9 : 14;
+    kunH = kun.getBoundingClientRect().height || 44;
+    kunW = kunH * 348 / 294;
+    x0 = W * (W < 480 ? 0.76 : 0.8);
+    t = 0; last = 0; bump = 0; bumpVel = 0; jig = 0; jigVel = 0;
+    splashed = {};
+    frame = requestAnimationFrame(tick);
+  };
+  reduce.addEventListener && reduce.addEventListener('change', function () { if (reduce.matches && running) finish(); });
+
+  // 窓の下から 120px 入ったら。出きったら次に入る時まで待つ
+  if ('IntersectionObserver' in window) {
+    var armed = true;
+    new IntersectionObserver(function (entries) {
+      var e = entries[entries.length - 1];
+      if (e.isIntersecting && armed) { armed = false; play(); }
+      if (!e.isIntersecting && e.boundingClientRect.top > 0) armed = true;
+    }, { rootMargin: '0px 0px -120px 0px' }).observe(footer);
+  }
+
+  // 上端の線から上下 18px（タッチは 36px）。ポインタの動きは rAF 一回ぶんに間引く
+  var nearEdge = function (y, reach) { return Math.abs(y - footer.getBoundingClientRect().top) <= reach; };
+  var py = 0, queued = false;
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse' || running) return;
+    py = e.clientY;
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(function () { queued = false; if (nearEdge(py, 18)) play(); });
+    }
+  }, { passive: true });
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' && nearEdge(e.clientY, 36)) play();
+  }, { passive: true });
+})();
