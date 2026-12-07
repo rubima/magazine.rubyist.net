@@ -1177,9 +1177,9 @@ function rkBody(t) {
       // 頂で止まって、ぷるっとしてからしばらくぷかぷか浮く
       if (k.vy <= 0) { k.phase = 'float'; k.floatAt = t; k.floatY = k.y - hx; jigVel = 1.5; }
     } else if (k.phase === 'float') {
-      // 水面と一緒に揺れ、浮力でゆっくり上下する。途中で一度瞬き
+      // 水面と一緒に揺れ、浮力でゆっくり上下する。ちらっと左上を見て正面に戻り、一度瞬き
       k.y = heightAt(k.x) + k.floatY + 1.6 * Math.sin((t - k.floatAt) * 7);
-      if (!k.blinked && t - k.floatAt > 0.45) { k.blinked = true; kun.classList.add('rk-blink'); }
+      if (!k.blinked && t - k.floatAt > 0.78) { k.blinked = true; kun.classList.add('rk-blink'); }
       if (t - k.floatAt > FLOAT) {
         // ちょっと飛び上がる
         k.phase = 'hop';
@@ -1217,7 +1217,9 @@ function rkBody(t) {
     // 見せるのは置き場所を決めるのと同じ所で（出た一歩が描画の直前だと、置く前の左上に一瞬出る）
     jumper.style.visibility = 'visible';
     jumper.style.transform = 'translate3d(' + (k.x - kunW / 2).toFixed(1) + 'px,' + (SEA_UP - k.y - kunH).toFixed(1) + 'px,0)';
-    kun.style.setProperty('--look-y', k.phase === 'rise' || k.phase === 'hop' ? '-0.7' : k.phase === 'float' ? '0' : '0.8');
+    var glance = k.phase === 'float' && t - k.floatAt > 0.15 && t - k.floatAt < 0.6;
+    kun.style.setProperty('--look-x', glance ? '-0.85' : '0');
+    kun.style.setProperty('--look-y', glance || k.phase === 'rise' || k.phase === 'hop' ? '-0.7' : k.phase === 'float' ? '0' : '0.8');
   };
 
   var moveDrops = function (dt) {
