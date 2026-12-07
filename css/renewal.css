@@ -1634,7 +1634,7 @@
   .search-status a { color: var(--color-accent); text-decoration: underline; }
   .search-vol-banner { margin-top: 20px; max-width: 820px; }
   .search-vol-banner[hidden] { display: none; }
-  /* 札（.vol-chip）を横に開き、載った記事を右の段に出す。狭いと記事の段は下へ回る */
+  /* 札（.vol-chip）を横に開き、載った記事を右の段に出す */
   .search-vol-banner-link {
     display: flex;
     flex-wrap: wrap;
@@ -1650,9 +1650,21 @@
   .search-vol-banner-link:hover { border-color: var(--color-accent); }
   .search-vol-banner-link .pop-photo { margin-right: -10px; }
   .search-vol-banner-link .pop-body { flex: 0 0 auto; }
-  .search-vol-banner-link .pop-articles { flex: 1 1 220px; margin-top: 0; padding-top: 2px; font-size: 13px; transition: color 0.2s ease; }
+  .search-vol-banner-link .pop-date { margin-top: 12px; }
+  .search-vol-banner-link .pop-date::after { content: none; }
+  .search-vol-side { display: flex; flex: 1 1 220px; flex-direction: column; align-self: stretch; gap: 12px; }
+  /* 頭は号数の数字の頭に揃える（題字の行 + 数字の上の余白ぶん下げる。数字の大きさを変えたら測り直す） */
+  .search-vol-banner-link .pop-articles { margin-top: 0; padding-top: 20px; font-size: 13px; transition: color 0.2s ease; }
   .search-vol-banner-link:hover .pop-articles { color: var(--color-text); }
+  .search-vol-more { align-self: flex-end; margin-top: auto; }
+  .search-vol-banner-link:hover .search-vol-more { color: var(--color-accent); }
+  .search-vol-banner-link:hover .search-vol-more svg { transform: translateX(3px); }
   .search-vol-banner:not([hidden]) + .search-results { margin-top: 40px; }
+  /* 狭いと記事の段は札の下に一段で回す（自然に折り返す幅に任せると、頭の下げ幅が宙に浮く） */
+  @media (max-width: 900px) {
+    .search-vol-side { flex-basis: 100%; }
+    .search-vol-banner-link .pop-articles { padding-top: 0; }
+  }
   @media (max-width: 480px) {
     .search-vol-banner-link { gap: 14px; padding: 14px; }
     .search-vol-banner-link .pop-photo { margin-right: 0; }

@@ -20,6 +20,8 @@
   var baseTitle = document.title;
 
   var PAGE = 50;
+  // _includes/icon_chevron.html の右向きと同じ形
+  var CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>';
   var CONCURRENCY = 4;
   // NFKC 前の生文字で判定する（① や ² が数字へ化けて誤リダイレクトするのを防ぐ）
   var RAW_NUM_RE = /^(第)?([0-9０-９]+)(号)?$/;
@@ -307,9 +309,15 @@
     if (vol.d) body.appendChild(el('span', 'pop-date', vol.d));
     a.appendChild(body);
 
+    var side = el('span', 'search-vol-side');
     if (vol.i && vol.i.length) {
-      a.appendChild(el('span', 'pop-articles', vol.i.concat(vol.r ? ['ほか…'] : []).join(' / ')));
+      side.appendChild(el('span', 'pop-articles', vol.i.concat(vol.r ? ['ほか…'] : []).join(' / ')));
     }
+    // 札全体が一つのリンクなので、入れ子の a にせず飾りの span で「見る」を添える
+    var more = el('span', 'section-more search-vol-more', vol.n + ' 号を見る');
+    more.insertAdjacentHTML('beforeend', CHEVRON);
+    side.appendChild(more);
+    a.appendChild(side);
 
     volBannerEl.appendChild(a);
     volBannerEl.hidden = false;
