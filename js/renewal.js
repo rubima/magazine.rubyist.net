@@ -356,6 +356,45 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 })();
 
+// ---------- 記事の写真をそっと出す ----------
+// 本文は読む場所なので、弾ませも浮かせもせず、フェードだけ。読み込み終わりのパッと出るガタつきを均す程度の濃さ。
+// 掛けるのは表示幅 240px 以上の画像だけ（本文の img は段落の中でも一枚ずつ塊で出る）。
+// 話者アイコン・書影の並び・回り込み・表の中は外す。
+// 本文の後始末（.heading-icon / .img-row の印付け）が済んでから選ぶので、先に登録された DOMContentLoaded の後に走らせる
+document.addEventListener('DOMContentLoaded', function () {
+  var body = document.getElementById('post-body');
+  if (!body || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var MIN_W = 240;
+
+  function eligible(img) {
+    return !img.closest('table, h1, h2, h3, h4, h5, h6, .img-row') && !/\b(right|left)\b/.test(img.className);
+  }
+  // 寸法は読み込むまで分からないので、伏せておいて窓に入った時に決める。読めなかった画像は代わりの字を見せる
+  function settle(img) {
+    if (!img.complete) {
+      img.addEventListener('load', function () { settle(img); }, { once: true });
+      img.addEventListener('error', function () { settle(img); }, { once: true });
+      return;
+    }
+    if (!img.naturalWidth || img.getBoundingClientRect().width < MIN_W) img.classList.remove('rv-img');
+    else img.classList.add('rv-in');
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      settle(e.target);
+    });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  var fold = window.innerHeight;
+  Array.prototype.forEach.call(body.querySelectorAll('img'), function (img) {
+    if (!eligible(img) || img.getBoundingClientRect().top < fold) return;
+    img.classList.add('rv-img');
+    io.observe(img);
+  });
+});
+
 // ---------- 配色スイッチ ----------
 // 状態の正は <html data-theme>（'light' / 'dark'、無し = OS に合わせる）。
 // 初回の当て込みは renewal_head.html のインラインスクリプト（描画前）
