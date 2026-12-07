@@ -242,7 +242,7 @@
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 26px;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.02em;
     font-feature-settings: var(--feature-serif);
     white-space: nowrap;
   }
@@ -1605,14 +1605,18 @@
   @media (max-width: 900px) {
     .site-header { align-items: center; padding: 16px 20px; }
   }
-  /* るびまくん。目線は --look-x / --look-y（-1〜1）を JS が配り、白目ごと少し・黒目はもう少し寄せる。
+  /* るびまくん。目線は --look-x / --look-y（-1〜1）と --look-s（横の縮み）を JS が配る。
+     白目と黒目は同心のまま一緒に滑らせ、見る向きの側で少し細めて、顔が丸みに沿って向きを変えたように見せる。
      .rk-blink（瞬き）と .rk-puru（ぷるぷる）は JS が付けて、animationend で外す */
   .brand-mark { display: block; flex: none; margin-right: -4px; }
-  .rubimakun { display: block; height: 32px; width: auto; aspect-ratio: 348 / 294; overflow: visible; }
-  .rubimakun .rk-eyes,
-  .rubimakun .rk-pupil { transition: transform var(--dur-settle) var(--ease-settle); }
-  .rubimakun .rk-eyes { transform: translate(calc(var(--look-x, 0) * 5px), calc(var(--look-y, 0) * 4px)); }
-  .rubimakun .rk-pupil { transform: translate(calc(var(--look-x, 0) * 8px), calc(var(--look-y, 0) * 7px)); }
+  .rubimakun { display: block; height: 38px; width: auto; aspect-ratio: 348 / 294; overflow: visible; }
+  .rubimakun .rk-eyes {
+    transform: translate(calc(var(--look-x, 0) * 22px), calc(var(--look-y, 0) * 16px));
+    scale: var(--look-s, 1) 1;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform var(--dur-settle) var(--ease-settle), scale var(--dur-settle) var(--ease-settle);
+  }
   .rubimakun .rk-eye { transform-box: fill-box; transform-origin: center; }
   .rubimakun.rk-blink .rk-eye { animation: rk-blink 0.2s ease-in-out; }
   .rubimakun.rk-puru { transform-origin: 50% 100%; animation: rk-puru 0.75s ease-out; }
@@ -1624,12 +1628,17 @@
     62% { transform: rotate(-1.5deg); }
     80% { transform: rotate(0.6deg); }
   }
-  /* スマホはるびまくんが居るぶん一列に収まらないので、欧文の副題を外す */
+  /* スマホはるびまくんが居るぶん、字を詰めて小さくし、メニューのボタンと一列に収める。
+     360px より狭い所は窓の幅に合わせて全体を縮める（320px でぎりぎり） */
   @media (max-width: 480px) {
-    .site-header .brand-sub { display: none; }
+    .site-header .brand { gap: 9px; }
+    .brand-mark { margin-right: -2px; }
+    .rubimakun { height: clamp(26px, 8.9vw, 32px); }
+    .site-header .brand-logo { font-size: clamp(22px, 7.5vw, 27px); letter-spacing: 0; }
+    .site-header .brand-sub { font-size: clamp(8px, 2.64vw, 9.5px); letter-spacing: 0.12em; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .rubimakun .rk-eyes, .rubimakun .rk-pupil { transition: none; transform: none; }
+    .rubimakun .rk-eyes { transition: none; transform: none; scale: none; }
     .rubimakun.rk-blink .rk-eye, .rubimakun.rk-puru { animation: none; }
   }
   /* 検索の口（_includes/site_search.html）。広い画面はロゴの右（.site-search-bar）、狭幅はメニューのパネルの一番上（.site-search-panel） */

@@ -890,7 +890,8 @@ function springPill(seg, buttons) {
 })();
 
 // ---------- ヘッダのるびまくん（_includes/rubimakun.svg） ----------
-// 瞬き・ぷるぷる・目線は間をばらして「たまに」。角丸の揺らぎは SMIL で輪郭の d を回す（Safari でも d が動く唯一の道）。
+// 瞬き・ぷるぷる・目線は間をばらして「たまに」。マウスのある端末では、動いている間だけ目線がポインタを追う。
+// 角丸の揺らぎは SMIL で輪郭の d を回す（Safari でも d が動く唯一の道）。
 // 視差効果を減らす設定では何も足さない。窓から外れている間とタブが裏の間は止める
 var RK_BASE = [19, 28, 33, 28, 19];
 function rkBody(t) {
@@ -916,6 +917,14 @@ function rkBody(t) {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var body = svg.querySelector('.rk-body');
   var timers = {}, seen = true, running = false, morph = null;
+  var following = 0;   // ポインタを追っている間は、最後に動いた時刻。気まぐれの目線はその間お休み
+
+  // 横を向くほど目の並びを細める（顔の丸みに沿って回り込んだように見える）
+  var lookAt = function (x, y) {
+    svg.style.setProperty('--look-x', x.toFixed(2));
+    svg.style.setProperty('--look-y', y.toFixed(2));
+    svg.style.setProperty('--look-s', (1 - Math.abs(x) * 0.12).toFixed(3));
+  };
 
   // 角ごとに別の向きへ膨らませて戻す。左右で揃えないのが生き物らしさ
   var shapes = [RK_BASE, [38, 18, 50, 42, 11], [11, 44, 24, 16, 36], [30, 36, 58, 38, 30], RK_BASE];
@@ -946,11 +955,11 @@ function rkBody(t) {
     }],
     // 斜め上・斜め下を見て、ときどき正面に戻る
     look: [2800, 6000, function () {
+      if (following && Date.now() - following < 2500) return;
+      following = 0;
       var front = Math.random() < 0.35;
-      var x = front ? 0 : (Math.random() < 0.5 ? -1 : 1) * rand(0.6, 1);
-      var y = front ? 0 : (Math.random() < 0.5 ? -1 : 1) * rand(0.6, 1);
-      svg.style.setProperty('--look-x', x.toFixed(2));
-      svg.style.setProperty('--look-y', y.toFixed(2));
+      lookAt(front ? 0 : (Math.random() < 0.5 ? -1 : 1) * rand(0.6, 1),
+        front ? 0 : (Math.random() < 0.5 ? -1 : 1) * rand(0.6, 1));
     }],
     puru: [9000, 18000, function () { once('rk-puru'); }]
   };
@@ -974,8 +983,7 @@ function rkBody(t) {
     if (reduce.matches) {
       stop();
       if (morph) { morph.remove(); morph = null; body.setAttribute('d', rkBody(RK_BASE)); }
-      svg.style.removeProperty('--look-x');
-      svg.style.removeProperty('--look-y');
+      ['--look-x', '--look-y', '--look-s'].forEach(function (k) { svg.style.removeProperty(k); });
       return;
     }
     if (!morph && (morph = buildMorph())) body.appendChild(morph);
@@ -985,6 +993,25 @@ function rkBody(t) {
   document.querySelector('.site-header .brand').addEventListener('mouseenter', function () {
     if (!reduce.matches) once('rk-puru');
   });
+  // ポインタの方角へ向く。遠いほど大きく（240px 先で振り切る）。rAF 一回ぶんに間引く
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var px = 0, py = 0, queued = false;
+    var follow = function () {
+      queued = false;
+      if (!running) return;
+      var r = svg.getBoundingClientRect();
+      var dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
+      var dist = Math.hypot(dx, dy);
+      var k = dist ? Math.min(1, dist / 240) / dist : 0;
+      lookAt(dx * k, dy * k);
+    };
+    document.addEventListener('pointermove', function (e) {
+      if (!running) return;
+      px = e.clientX; py = e.clientY;
+      following = Date.now();
+      if (!queued) { queued = true; requestAnimationFrame(follow); }
+    }, { passive: true });
+  }
   document.addEventListener('visibilitychange', sync);
   if (reduce.addEventListener) reduce.addEventListener('change', sync);
   if ('IntersectionObserver' in window) {
