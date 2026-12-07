@@ -888,3 +888,169 @@ function springPill(seg, buttons) {
     a.setAttribute('rel', rel.join(' '));
   });
 })();
+
+// ---------- ヘッダのるびまくん（_includes/rubimakun.svg） ----------
+// 瞬き・ぷるぷる・目線は間をばらして「たまに」。マウスが近くに来た時だけ、目線がポインタを追う。
+// 輪郭の d は rAF で毎フレーム作り直す: ゆっくり巡る角丸の揺らぎに、見ている向きの角をゆるめる分と、
+// ぷるぷる（輪郭だけの潰れと角丸の震え。目は据え置き）をバネで足す
+// （SMIL では足し込みができず、CSS の d: path() は Safari が動かない）。
+// 視差効果を減らす設定では何も足さない。窓から外れている間とタブが裏の間は止める
+var RK_BASE = [19, 28, 33, 28, 19];
+function rkBody(t) {
+  // 左右対称の五角形（上辺の右・右の角・下の尖り・左の角・上辺の左）の角を丸める。t は角から丸め始める長さ
+  var V = [[91, 0], [182, 91], [0, 303], [-182, 91], [-91, 0]];
+  var f = function (n) { return Math.sign(n) * Math.round(Math.abs(n) * 10) / 10; };
+  var at = function (v, w, len) {
+    var dx = w[0] - v[0], dy = w[1] - v[1], l = Math.hypot(dx, dy);
+    return [v[0] + dx / l * len, v[1] + dy / l * len];
+  };
+  var d = 'M0 0';
+  V.forEach(function (v, i) {
+    var a = at(v, V[(i + 4) % 5], t[i]), b = at(v, V[(i + 1) % 5], t[i]);
+    d += 'L' + f(a[0]) + ' ' + f(a[1]) +
+      'C' + f(a[0] + (v[0] - a[0]) * 0.55) + ' ' + f(a[1] + (v[1] - a[1]) * 0.55) + ' ' +
+      f(b[0] + (v[0] - b[0]) * 0.55) + ' ' + f(b[1] + (v[1] - b[1]) * 0.55) + ' ' + f(b[0]) + ' ' + f(b[1]);
+  });
+  return d + 'Z';
+}
+(function () {
+  var svg = document.querySelector('.site-header .rubimakun');
+  if (!svg || !window.matchMedia || !window.requestAnimationFrame) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var body = svg.querySelector('.rk-body');
+  var timers = {}, seen = true, running = false, frame = 0;
+  var following = 0;   // ポインタを追っている間は、最後に動いた時刻。気まぐれの目線はその間お休み
+
+  // 角ごとに別の向きへ膨らませて戻す。左右で揃えないのが生き物らしさ。9 秒で一巡
+  var shapes = [RK_BASE, [38, 18, 50, 42, 11], [11, 44, 24, 16, 36], [30, 36, 58, 38, 30], RK_BASE];
+  var CYCLE = 9000;
+  // 各角の、顔の真ん中（0, 120）から見た向き。目線との内積が正の角ほどゆるめる
+  var dirs = [[91, -120], [182, -29], [0, 183], [-182, -29], [-91, -120]].map(function (v) {
+    var l = Math.hypot(v[0], v[1]);
+    return [v[0] / l, v[1] / l];
+  });
+  var LOOSEN = 26;
+  var look = [0, 0];
+  var bias = [0, 0, 0, 0, 0], vel = [0, 0, 0, 0, 0];
+  // ぷるぷるは揺れの大きさ 1 本をバネで減衰させ、輪郭の縦横の潰れと角丸に振り分ける。弾ませる時は速度だけ与える
+  var jig = 0, jigVel = 0;
+  var JIG_SIGN = [1, -1, 1, -1, 1];
+  var puru = function () { jigVel = 1.7; };
+
+  var lookAt = function (x, y) {
+    look = [x, y];
+    svg.style.setProperty('--look-x', x.toFixed(2));
+    svg.style.setProperty('--look-y', y.toFixed(2));
+  };
+
+  // 止めていた間は時計も止める（再開した時に形が跳ばない）
+  var clock = 0, last = 0;
+  var tick = function (now) {
+    frame = requestAnimationFrame(tick);
+    var dt = last ? Math.min(now - last, 50) / 1000 : 0;
+    last = now;
+    clock += dt * 1000;
+    var p = (clock % CYCLE) / CYCLE * 4, k = Math.floor(p), e = p - k;
+    e = e * e * (3 - 2 * e);
+    var r = shapes[k].map(function (v, i) {
+      // 角のゆるみはバネで追わせる（520 16 = --ease-pop と同じ弾み）。着地で一度ぷるんと越える
+      var target = Math.max(0, look[0] * dirs[i][0] + look[1] * dirs[i][1]) * LOOSEN;
+      vel[i] += (520 * (target - bias[i]) - 16 * vel[i]) * dt;
+      bias[i] += vel[i] * dt;
+      return Math.max(2, v + (shapes[k + 1][i] - v) * e + Math.max(-8, bias[i]) + jig * 110 * JIG_SIGN[i]);
+    });
+    // 減衰を弱めた（520 6）バネで、四、五回むにむにして止まる
+    jigVel += (-520 * jig - 6 * jigVel) * dt;
+    jig += jigVel * dt;
+    if (Math.abs(jig) < 0.0005 && Math.abs(jigVel) < 0.01) jig = jigVel = 0;
+    body.setAttribute('d', rkBody(r));
+    // 顔の真ん中の高さ（y=150）を軸に、横に広がる時は縦に縮む
+    if (jig) body.setAttribute('transform', 'translate(0 150) scale(' + (1 + jig).toFixed(4) + ' ' + (1 - jig).toFixed(4) + ') translate(0 -150)');
+    else body.removeAttribute('transform');
+  };
+
+  // 動いている最中に重ねて付けない（付け直して頭から再生させると、強制レイアウトが要る）
+  var once = function (cls) { svg.classList.add(cls); };
+  svg.addEventListener('animationend', function (e) {
+    if (e.animationName === 'rk-blink') svg.classList.remove('rk-blink');
+  });
+  var rand = function (lo, hi) { return lo + Math.random() * (hi - lo); };
+  var acts = {
+    blink: [2500, 6500, function () {
+      once('rk-blink');
+      if (Math.random() < 0.25) setTimeout(function () { once('rk-blink'); }, 260);
+    }],
+    // 斜め上・斜め下を見て、ときどき正面に戻る
+    look: [2800, 6000, function () {
+      if (following && Date.now() - following < 2500) return;
+      following = 0;
+      var front = Math.random() < 0.35;
+      lookAt(front ? 0 : (Math.random() < 0.5 ? -1 : 1) * rand(0.6, 1),
+        front ? 0 : (Math.random() < 0.5 ? -1 : 1) * rand(0.6, 1));
+    }],
+    puru: [9000, 18000, puru]
+  };
+  var loop = function (k) {
+    timers[k] = setTimeout(function () { acts[k][2](); loop(k); }, rand(acts[k][0], acts[k][1]));
+  };
+
+  var start = function () {
+    if (running) return;
+    running = true;
+    Object.keys(acts).forEach(loop);
+    last = 0;
+    frame = requestAnimationFrame(tick);
+  };
+  var stop = function () {
+    if (!running) return;
+    running = false;
+    Object.keys(timers).forEach(function (k) { clearTimeout(timers[k]); });
+    cancelAnimationFrame(frame);
+  };
+  var sync = function () {
+    if (reduce.matches) {
+      stop();
+      body.setAttribute('d', rkBody(RK_BASE));
+      body.removeAttribute('transform');
+      look = [0, 0];
+      jig = jigVel = 0;
+      ['--look-x', '--look-y'].forEach(function (k) { svg.style.removeProperty(k); });
+      return;
+    }
+    if (seen && !document.hidden) start(); else stop();
+  };
+
+  document.querySelector('.site-header .brand').addEventListener('mouseenter', function () {
+    if (running) puru();
+  });
+  // ポインタが中心から 180px 以内に来た時だけ、その方角へ向く（60px 先で振り切る）。rAF 一回ぶんに間引く。
+  // 離れたら追うのをやめ、気まぐれの目線が次の番で引き取る
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var px = 0, py = 0, queued = false;
+    var follow = function () {
+      queued = false;
+      if (!running) return;
+      var r = svg.getBoundingClientRect();
+      var dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
+      var dist = Math.hypot(dx, dy);
+      if (dist > 180) { following = 0; return; }
+      following = Date.now();
+      var k = dist ? Math.min(1, dist / 60) / dist : 0;
+      lookAt(dx * k, dy * k);
+    };
+    document.addEventListener('pointermove', function (e) {
+      if (!running) return;
+      px = e.clientX; py = e.clientY;
+      if (!queued) { queued = true; requestAnimationFrame(follow); }
+    }, { passive: true });
+  }
+  document.addEventListener('visibilitychange', sync);
+  if (reduce.addEventListener) reduce.addEventListener('change', sync);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      seen = entries[entries.length - 1].isIntersecting;
+      sync();
+    }).observe(svg);
+  }
+  sync();
+})();
