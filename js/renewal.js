@@ -896,6 +896,14 @@ function springPill(seg, buttons) {
 // （SMIL では足し込みができず、CSS の d: path() は Safari が動かない）。
 // 視差効果を減らす設定では何も足さない。窓から外れている間とタブが裏の間は止める
 var RK_BASE = [19, 28, 33, 28, 19];
+// 角ごとに別の向きへ膨らませて戻す巡り。左右で揃えないのが生き物らしさ。ヘッダとフッタで同じ巡りを使う
+var RK_SHAPES = [RK_BASE, [38, 18, 50, 42, 11], [11, 44, 24, 16, 36], [30, 36, 58, 38, 30], RK_BASE];
+// 巡りの p（0〜1）での角の長さ。区切りの間は smoothstep で補う
+function rkCycle(p) {
+  var q = (p % 1) * 4, k = Math.floor(q), e = q - k;
+  e = e * e * (3 - 2 * e);
+  return RK_SHAPES[k].map(function (v, i) { return v + (RK_SHAPES[k + 1][i] - v) * e; });
+}
 function rkBody(t) {
   // 左右対称の五角形（上辺の右・右の角・下の尖り・左の角・上辺の左）の角を丸める。t は角から丸め始める長さ
   var V = [[91, 0], [182, 91], [0, 303], [-182, 91], [-91, 0]];
@@ -921,9 +929,7 @@ function rkBody(t) {
   var timers = {}, seen = true, running = false, frame = 0;
   var following = 0;   // ポインタを追っている間は、最後に動いた時刻。気まぐれの目線はその間お休み
 
-  // 角ごとに別の向きへ膨らませて戻す。左右で揃えないのが生き物らしさ。9 秒で一巡
-  var shapes = [RK_BASE, [38, 18, 50, 42, 11], [11, 44, 24, 16, 36], [30, 36, 58, 38, 30], RK_BASE];
-  var CYCLE = 9000;
+  var CYCLE = 9000;   // RK_SHAPES を 9 秒で一巡
   // 各角の、顔の真ん中（0, 120）から見た向き。目線との内積が正の角ほどゆるめる
   var dirs = [[91, -120], [182, -29], [0, 183], [-182, -29], [-91, -120]].map(function (v) {
     var l = Math.hypot(v[0], v[1]);
@@ -950,14 +956,12 @@ function rkBody(t) {
     var dt = last ? Math.min(now - last, 50) / 1000 : 0;
     last = now;
     clock += dt * 1000;
-    var p = (clock % CYCLE) / CYCLE * 4, k = Math.floor(p), e = p - k;
-    e = e * e * (3 - 2 * e);
-    var r = shapes[k].map(function (v, i) {
+    var r = rkCycle(clock / CYCLE).map(function (v, i) {
       // 角のゆるみはバネで追わせる（520 16 = --ease-pop と同じ弾み）。着地で一度ぷるんと越える
       var target = Math.max(0, look[0] * dirs[i][0] + look[1] * dirs[i][1]) * LOOSEN;
       vel[i] += (520 * (target - bias[i]) - 16 * vel[i]) * dt;
       bias[i] += vel[i] * dt;
-      return Math.max(2, v + (shapes[k + 1][i] - v) * e + Math.max(-8, bias[i]) + jig * 110 * JIG_SIGN[i]);
+      return Math.max(2, v + Math.max(-8, bias[i]) + jig * 110 * JIG_SIGN[i]);
     });
     // 減衰を弱めた（520 6）バネで、四、五回むにむにして止まる
     jigVel += (-520 * jig - 6 * jigVel) * dt;
@@ -1084,6 +1088,7 @@ function rkBody(t) {
   var PERIOD = 0.3;   // 板の一往復。波長は約 C × PERIOD
   var G = 1500;       // るびまくんにも雫にも同じ重力
   var FLOAT = 1.1;    // ぷかぷか浮いている長さ（秒）
+  var MUNI = 2.4;     // 角丸の巡り（RK_SHAPES）の一巡（秒）
   var PEEK = -0.15;   // 顔を出した時の下端の、平らな線からの高さ（体の高さに対する比）。波に乗って体の半分強が水の上に出る
   var JIG_SIGN = [1, -1, 1, -1, 1];
   var drops = [];
@@ -1096,7 +1101,7 @@ function rkBody(t) {
     if (e.animationName === 'rk-blink') kun.classList.remove('rk-blink');
   });
   var running = false, coolUntil = 0, frame = 0;
-  var W, A, N, h, v, f, x0, ix0, kunW, kunH, t, last, acc, damp, jig, jigVel, k, prevH, quietAt;
+  var W, A, N, muni, h, v, f, x0, ix0, kunW, kunH, t, last, acc, damp, jig, jigVel, k, prevH, quietAt;
 
   var smooth = function (e) { e = Math.min(1, Math.max(0, e)); return e * e * (3 - 2 * e); };
   var col = function (x) { return Math.max(0, Math.min(N - 1, Math.round(x / GAP))); };
@@ -1265,7 +1270,8 @@ function rkBody(t) {
       var relax = Math.exp(-4 * dt);
       for (var j = 0; j < N; j++) h[j] *= relax;
     }
-    kunBody.setAttribute('d', rkBody(RK_BASE.map(function (v0, i) { return Math.max(2, v0 + jig * 110 * JIG_SIGN[i]); })));
+    // ヘッダと同じ角丸の巡りで、見えている間ずっとむにむにさせる。見えるのは一瞬なので巡りは速め
+    kunBody.setAttribute('d', rkBody(rkCycle(muni + t / MUNI).map(function (v0, i) { return Math.max(2, v0 + jig * 110 * JIG_SIGN[i]); })));
     if (Math.abs(jig) > 0.0005) kunBody.setAttribute('transform', 'translate(0 150) scale(' + (1 + jig).toFixed(4) + ' ' + (1 - jig).toFixed(4) + ') translate(0 -150)');
     else kunBody.removeAttribute('transform');
     draw();
@@ -1303,6 +1309,7 @@ function rkBody(t) {
     x0 = W * (W < 480 ? 0.6 : 0.72);
     ix0 = col(x0);
     k = { x: x0, y: -kunH * 0.95, vy: 0, phase: 'wait' };
+    muni = Math.random();   // 毎回ちがう形から
     t = 0; last = 0; acc = 0; damp = 0.6; jig = 0; jigVel = 0; prevH = 0; quietAt = 0;
     air.style.visibility = 'visible';
     frame = requestAnimationFrame(tick);
