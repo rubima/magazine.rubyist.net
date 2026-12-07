@@ -891,7 +891,8 @@ function springPill(seg, buttons) {
 
 // ---------- ヘッダのるびまくん（_includes/rubimakun.svg） ----------
 // 瞬き・ぷるぷる・目線は間をばらして「たまに」。マウスのある端末では、動いている間だけ目線がポインタを追う。
-// 角丸の揺らぎは SMIL で輪郭の d を回す（Safari でも d が動く唯一の道）。
+// 輪郭の d は rAF で毎フレーム作り直す: ゆっくり巡る角丸の揺らぎに、見ている向きの角をゆるめる分をバネで足す
+// （SMIL では目線に応じた足し込みができず、CSS の d: path() は Safari が動かない）。
 // 視差効果を減らす設定では何も足さない。窓から外れている間とタブが裏の間は止める
 var RK_BASE = [19, 28, 33, 28, 19];
 function rkBody(t) {
@@ -913,32 +914,47 @@ function rkBody(t) {
 }
 (function () {
   var svg = document.querySelector('.site-header .rubimakun');
-  if (!svg || !window.matchMedia) return;
+  if (!svg || !window.matchMedia || !window.requestAnimationFrame) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var body = svg.querySelector('.rk-body');
-  var timers = {}, seen = true, running = false, morph = null;
+  var timers = {}, seen = true, running = false, frame = 0;
   var following = 0;   // ポインタを追っている間は、最後に動いた時刻。気まぐれの目線はその間お休み
 
-  // 横を向くほど目の並びを細める（顔の丸みに沿って回り込んだように見える）
+  // 角ごとに別の向きへ膨らませて戻す。左右で揃えないのが生き物らしさ。9 秒で一巡
+  var shapes = [RK_BASE, [38, 18, 50, 42, 11], [11, 44, 24, 16, 36], [30, 36, 58, 38, 30], RK_BASE];
+  var CYCLE = 9000;
+  // 各角の、顔の真ん中（0, 120）から見た向き。目線との内積が正の角ほどゆるめる
+  var dirs = [[91, -120], [182, -29], [0, 183], [-182, -29], [-91, -120]].map(function (v) {
+    var l = Math.hypot(v[0], v[1]);
+    return [v[0] / l, v[1] / l];
+  });
+  var LOOSEN = 26;
+  var look = [0, 0];
+  var bias = [0, 0, 0, 0, 0], vel = [0, 0, 0, 0, 0];
+
   var lookAt = function (x, y) {
+    look = [x, y];
     svg.style.setProperty('--look-x', x.toFixed(2));
     svg.style.setProperty('--look-y', y.toFixed(2));
-    svg.style.setProperty('--look-s', (1 - Math.abs(x) * 0.12).toFixed(3));
   };
 
-  // 角ごとに別の向きへ膨らませて戻す。左右で揃えないのが生き物らしさ
-  var shapes = [RK_BASE, [38, 18, 50, 42, 11], [11, 44, 24, 16, 36], [30, 36, 58, 38, 30], RK_BASE];
-  var buildMorph = function () {
-    if (!svg.pauseAnimations) return null;
-    var a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
-    a.setAttribute('attributeName', 'd');
-    a.setAttribute('dur', '9s');
-    a.setAttribute('repeatCount', 'indefinite');
-    a.setAttribute('calcMode', 'spline');
-    a.setAttribute('keyTimes', '0;0.25;0.5;0.75;1');
-    a.setAttribute('keySplines', '0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1');
-    a.setAttribute('values', shapes.map(rkBody).join(';'));
-    return a;
+  // 止めていた間は時計も止める（再開した時に形が跳ばない）
+  var clock = 0, last = 0;
+  var tick = function (now) {
+    frame = requestAnimationFrame(tick);
+    var dt = last ? Math.min(now - last, 50) / 1000 : 0;
+    last = now;
+    clock += dt * 1000;
+    var p = (clock % CYCLE) / CYCLE * 4, k = Math.floor(p), e = p - k;
+    e = e * e * (3 - 2 * e);
+    var r = shapes[k].map(function (v, i) {
+      // 角のゆるみはバネで追わせる（520 16 = --ease-pop と同じ弾み）。着地で一度ぷるんと越える
+      var target = Math.max(0, look[0] * dirs[i][0] + look[1] * dirs[i][1]) * LOOSEN;
+      vel[i] += (520 * (target - bias[i]) - 16 * vel[i]) * dt;
+      bias[i] += vel[i] * dt;
+      return v + (shapes[k + 1][i] - v) * e + Math.max(-8, bias[i]);
+    });
+    body.setAttribute('d', rkBody(r));
   };
 
   // 動いている最中に重ねて付けない（付け直して頭から再生させると、強制レイアウトが要る）
@@ -971,22 +987,23 @@ function rkBody(t) {
     if (running) return;
     running = true;
     Object.keys(acts).forEach(loop);
-    if (morph) svg.unpauseAnimations();
+    last = 0;
+    frame = requestAnimationFrame(tick);
   };
   var stop = function () {
     if (!running) return;
     running = false;
     Object.keys(timers).forEach(function (k) { clearTimeout(timers[k]); });
-    if (morph) svg.pauseAnimations();
+    cancelAnimationFrame(frame);
   };
   var sync = function () {
     if (reduce.matches) {
       stop();
-      if (morph) { morph.remove(); morph = null; body.setAttribute('d', rkBody(RK_BASE)); }
-      ['--look-x', '--look-y', '--look-s'].forEach(function (k) { svg.style.removeProperty(k); });
+      body.setAttribute('d', rkBody(RK_BASE));
+      look = [0, 0];
+      ['--look-x', '--look-y'].forEach(function (k) { svg.style.removeProperty(k); });
       return;
     }
-    if (!morph && (morph = buildMorph())) body.appendChild(morph);
     if (seen && !document.hidden) start(); else stop();
   };
 

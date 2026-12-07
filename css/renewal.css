@@ -1605,17 +1605,14 @@
   @media (max-width: 900px) {
     .site-header { align-items: center; padding: 16px 20px; }
   }
-  /* るびまくん。目線は --look-x / --look-y（-1〜1）と --look-s（横の縮み）を JS が配る。
-     白目と黒目は同心のまま一緒に滑らせ、見る向きの側で少し細めて、顔が丸みに沿って向きを変えたように見せる。
+  /* るびまくん。目線は --look-x / --look-y（-1〜1）を JS が配る。目は真円・同心のまま位置だけ滑らせる
+     （見ている向きの輪郭の角がゆるむのは JS が d で描く）。
      .rk-blink（瞬き）と .rk-puru（ぷるぷる）は JS が付けて、animationend で外す */
   .brand-mark { display: block; flex: none; margin-right: -4px; }
   .rubimakun { display: block; height: 38px; width: auto; aspect-ratio: 348 / 294; overflow: visible; }
   .rubimakun .rk-eyes {
     transform: translate(calc(var(--look-x, 0) * 22px), calc(var(--look-y, 0) * 16px));
-    scale: var(--look-s, 1) 1;
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform var(--dur-settle) var(--ease-settle), scale var(--dur-settle) var(--ease-settle);
+    transition: transform var(--dur-settle) var(--ease-settle);
   }
   .rubimakun .rk-eye { transform-box: fill-box; transform-origin: center; }
   .rubimakun.rk-blink .rk-eye { animation: rk-blink 0.2s ease-in-out; }
@@ -1638,7 +1635,7 @@
     .site-header .brand-sub { font-size: clamp(8px, 2.64vw, 9.5px); letter-spacing: 0.12em; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .rubimakun .rk-eyes { transition: none; transform: none; scale: none; }
+    .rubimakun .rk-eyes { transition: none; transform: none; }
     .rubimakun.rk-blink .rk-eye, .rubimakun.rk-puru { animation: none; }
   }
   /* 検索の口（_includes/site_search.html）。広い画面はロゴの右（.site-search-bar）、狭幅はメニューのパネルの一番上（.site-search-panel） */
