@@ -1,0 +1,87 @@
+# 刊行(ship): workflow_dispatch で指定した号の刊行用 Draft PR を自動作成・更新する
+#
+# 仕組み:
+#   1. 既存の ship/<号数> ブランチがあればワークツリーに取り込み、手書き内容を維持する
+#   2. tools/ship.rb が表紙の WIP 解除・発行日リネーム・articles_in_volume 生成と
+#      巻頭言・編集後記の雛形作成（未作成時のみ）を行う
+#   3. 進行チェックリスト付きの Draft PR を作成（または更新）する
+
+name: ship (prepare volume release)
+
+on:
+  workflow_dispatch:
+    inputs:
+      volume:
+        description: "刊行する号数（4桁、例: 0066）"
+        required: true
+        type: string
+      release_date:
+        description: "発行日（YYYY-MM-DD。空欄なら当日 JST）"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ship-${{ github.ref }}-${{ inputs.volume }}
+  cancel-in-progress: false
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # 0067 号以降の公開日を git のマージ日から引くため（_plugins/published_on.rb）
+
+      - name: 刊行用の表紙・雛形を生成
+        id: ship
+        env:
+          VOLUME: ${{ inputs.volume }}
+          RELEASE_DATE: ${{ inputs.release_date }}
+        run: |
+          if ! [[ "$VOLUME" =~ ^[0-9]{4}$ ]]; then
+            echo "::error::号数は 4 桁の数字で指定してください（例: 0066）: ${VOLUME}"
+            exit 1
+          fi
+
+          BRANCH="ship/${VOLUME}"
+          # 既存の Draft PR 上で編集部が書き足した巻頭言・編集後記・紹介文を消さないよう先に取り込む
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$BRANCH"
+            git merge --squash --no-stat FETCH_HEAD
+            git reset
+          fi
+
+          if [ -n "$RELEASE_DATE" ]; then
+            ruby tools/ship.rb "$VOLUME" "$RELEASE_DATE"
+          else
+            ruby tools/ship.rb "$VOLUME"
+          fi
+
+          echo "volume=${VOLUME}" >> "$GITHUB_OUTPUT"
+
+      - name: 刊行用 Draft PR を作成
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: ship/${{ steps.ship.outputs.volume }}
+          draft: true
+          title: "📖 刊行: ${{ steps.ship.outputs.volume }} 号の表紙・編集後記"
+          commit-message: "刊行準備: ${{ steps.ship.outputs.volume }} 号の表紙・雛形を更新"
+          body: |
+            ${{ steps.ship.outputs.volume }} 号の刊行（Ship）用 Draft PR です。
+            表紙の `wip: true` を外して `articles_in_volume` の初期値を用意し、未作成だった巻頭言・編集後記の雛形を生成しました。
+
+            ## 刊行前チェックリスト
+
+            - [ ] 巻頭言が揃っている
+            - [ ] 各記事の並び順（上位 2 本＝大カード）と `comment` を確認した
+            - [ ] 表紙写真を指定したい場合は `hero_image` / `hero_caption` を書いた
+            - [ ] 編集後記・次号予告を書いた
+            - [ ] 発行日（ファイル名の日付・`short_title`）が月をまたいでズレていない
+
+            ※ 刊行前に新しく記事がマージされた場合は、このワークフローを同じ号数で再実行すると、手書きした内容や並び順を保ったまま新記事だけ追記されます。
+
+            :crab: この PR は ship workflow が自動で作成しました

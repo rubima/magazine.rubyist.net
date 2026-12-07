@@ -120,34 +120,29 @@ $ bundle exec jekyll serve -I --future
 
 ## 新しい号数としてリリースする場合 — 刊行（Ship）
 
-### 表紙と編集後記の準備
-
-1. 編集に参加した人から編集後記を集めておきます
-1. 巻頭言を準備します
-
-TODO: 編集後記を集める方法を考える。Git に慣れている人が多ければ早めに新規号数用のブランチと Pull Request を作っておいて、記事の公開後に `master` ブランチから merge しなおすのが良いかもしれない。
-
 ### 記事のリリース
 
 1. リリース対象の記事のうち個別の記事としてリリースされていないものの Pull Request を merge します
 1. 下記の「リリース時に新しい記事のURLを確認する」手順で対象の記事の URL を取得して表示内容を確認します
 
-### 表紙と編集後記のリリース
+### 刊行用 Draft PR の作成と仕上げ
 
-1. 上記の記事の公開作業を反映した最新の `master` ブランチから号数に対応したブランチ (0066 号なら `0066`) を作成します。ブランチ内で:
-1. 表紙の原稿を更新・作成します
-   1. 開巻済みの `articles/<号数>/_posts/<日付>-index.md` を編集します (ファイル名の日付を発行日に揃えます)。まだ表紙が無い場合は新規作成するか、`ruby editing_tools/generate_index_and_editors_note.rb <号数> <発行日>` で表紙と編集後記の雛形を生成できます
-   1. フロントマターの `wip: true` を削除し、`short_title` を `<号数>号(<yyyy>-<mm>)` に更新します
-   1. フロントマターの `tags` キーを `"<号数> index"` とします。`index` タグは号のページ用レイアウトの判定に使います
-   1. フロントマターの `articles_in_volume` キー内に今号に含める記事を並べる順 (上にある記事ほど大きいカードで表示されます) で列挙します
-      - `id` として、記事のパス (`/articles/…`) を記入します
-      - 著者は各記事の `authors:` から自動取得されるため、`articles_in_volume` には `authors` を書きません
-      - 各記事・編集後記の `comment` (紹介文) を記入します。書き方・文字数・編集後記や常設記事の扱いについては [doc/article_summaries.md](./article_summaries.md) を、各キーの仕様は [`_includes/index_toc.md` ファイル](../_includes/index_toc.md?plain=1)の冒頭を参照してください (難易度の記載は 0066 号から廃止しました)
-      - 号の表紙写真を明示したい場合は、任意で `hero_image` (`/images/` からの相対パス) と `hero_caption` を指定できます
-   1. 本文に、誌の紹介・目次 (`{% include index_toc.md %}`)・次号予告・おねがいを記入します
-1. 編集後記 (`articles/<号数>/_posts/<発行日>-<号数>-EditorsNote.md`) を作成します (`authors:` は `るびま編集部` / `github: rubima` とします)
-1. 「0066号の表紙・編集後記」として Pull Request を作成します
-1. Pull Request を merge します
+刊行の 1〜2 週間前に Draft PR を立てて、PR 上で巻頭言・編集後記・紹介文を持ち寄る運用にも対応しています。
+
+1. GitHub Actions ([`.github/workflows/ship.yml`](/.github/workflows/ship.yml)) の `workflow_dispatch`（Actions タブ → `ship (prepare volume release)` → `Run workflow`）で号数（例: `0066`）と発行日（空欄なら当日）を指定して実行します
+   - 対象号の表紙（`*-index.md`）から `wip: true` を外して発行日のファイル名・`short_title` へ更新し、`articles_in_volume` の初期値（並び順と仮の `comment`）を自動生成した Draft PR が作成されます
+   - 巻頭言 (`*-<号数>-ForeWord.md`) と編集後記 (`*-<号数>-EditorsNote.md`) は未作成の場合のみ雛形が生成されます
+   - 手元で同じ処理を実行したい場合は `ruby tools/ship.rb <号数> [発行日]` を実行します
+   - 刊行前に新しい記事が追加された場合は、同じ号数で再実行すると、手書き済みの巻頭言・編集後記・`comment`・並び順・次号予告などを壊さずに新記事だけを追記できます
+1. 自動作成された Draft PR のチェックリストに沿って中身を整えます
+   - 巻頭言を準備・記載します
+   - 表紙のフロントマター `articles_in_volume` の並び順（上にある記事ほど大きいカードで表示され、上位 2 本が大カードになります）と各記事の `comment`（初期値として `summary:` または本文冒頭の抜粋が入っています）を確認・調整します
+     - 著者は各記事の `authors:` から自動取得されるため、`articles_in_volume` には `authors` を書きません
+     - `comment` の書き方・文字数・編集後記や常設記事の扱いについては [doc/article_summaries.md](./article_summaries.md) を、各キーの仕様は [`_includes/index_toc.md` ファイル](../_includes/index_toc.md?plain=1)の冒頭を参照してください (難易度の記載は 0066 号から廃止しました)
+   - 号の表紙写真を明示したい場合は、任意で `hero_image` (`/images/` からの相対パス) と `hero_caption` を指定します
+   - 編集後記 (`articles/<号数>/_posts/<発行日>-<号数>-EditorsNote.md`、`authors:` は `るびま編集部` / `github: rubima`) と表紙本文の「次号予告」を記入します
+   - 発行日（表紙ファイル名の日付・`short_title`）が月をまたいでズレていないか確認します
+1. Draft PR を Ready for review にして merge します
 1. 下記の「リリース時に新しい記事のURLを確認する」手順で表紙と編集後記の URL を取得して表示内容を確認します
 
 ### リリース時に新しい記事のURLを確認する
