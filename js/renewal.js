@@ -1058,7 +1058,8 @@ function rkBody(t) {
 // ---------- フッタの波とるびまくん（_includes/renewal_footer.html の .footer-sea） ----------
 // footer が窓に入った時と、ポインタが footer の上端に触れた時（タッチは上端のそばを押した時）に一度ずつ。
 // 水面は 8px ごとの柱を波動方程式で解く。左端の板を一定の周期で揺らして規則正しい波を送り、右の壁で返す。
-// 波頭がるびまくんの所に来たら、押し上げた水の盛り上がりからちゃぷんと顔を出し、一瞬ぷるっとして、じゃぶっと戻る。
+// 波頭がるびまくんの所に来たら、押し上げた水の盛り上がりからちゃぷんと顔を出してぷるっ、しばらくぷかぷか浮いて、
+// ちょっと飛び上がってから勢いよくじゃぶっと潜る。
 // 出入りで水面を押して波紋が広がり、しぶきは速さの向きに伸びた雫で描く。最後に減衰を強めて凪がせる。
 // 動いていない間は何も描かず rAF も回さない。終わってから COOL ミリ秒は鳴らない。
 // 視差効果を減らす設定では一度も動かさない（CSS も海ごと消す）
@@ -1082,6 +1083,7 @@ function rkBody(t) {
   var GAP = 8, C = 1400, K = (C / GAP) * (C / GAP), RESTORE = 8, STEP = 1 / 240;
   var PERIOD = 0.3;   // 板の一往復。波長は約 C × PERIOD
   var G = 1500;       // るびまくんにも雫にも同じ重力
+  var FLOAT = 1.1;    // ぷかぷか浮いている長さ（秒）
   var PEEK = -0.15;   // 顔を出した時の下端の、平らな線からの高さ（体の高さに対する比）。波に乗って体の半分強が水の上に出る
   var JIG_SIGN = [1, -1, 1, -1, 1];
   var drops = [];
@@ -1090,6 +1092,9 @@ function rkBody(t) {
     splashG.appendChild(el);
     drops.push({ el: el, live: false });
   }
+  kun.addEventListener('animationend', function (e) {
+    if (e.animationName === 'rk-blink') kun.classList.remove('rk-blink');
+  });
   var running = false, coolUntil = 0, frame = 0;
   var W, A, N, h, v, f, x0, ix0, kunW, kunH, t, last, acc, damp, jig, jigVel, k, prevH, quietAt;
 
@@ -1135,7 +1140,7 @@ function rkBody(t) {
     for (i = 1; i < N; i++) h[i] += v[i] * dt;
   };
 
-  // るびまくんは k = { x, y（下端の高さ、上が正）, vy, phase }。phase: wait → boil → rise → peek → drop → sink → gone
+  // るびまくんは k = { x, y（下端の高さ、上が正）, vy, phase }。phase: wait → boil → rise → float → hop → dive → sink → gone
   var moveKun = function (dt) {
     var hx = heightAt(k.x);
     if (k.phase === 'wait') {
@@ -1164,11 +1169,20 @@ function rkBody(t) {
         k.surfaced = true;
         for (var s = 0; s < 4; s++) spawn(k.x + (s % 2 ? 1 : -1) * rand(0.25, 0.5) * kunW, SEA_UP - hx, (s % 2 ? 1 : -1) * rand(30, 110), -rand(160, 260));
       }
-      // 頂で止まって、水に浮いたまま一瞬ぷるっ
-      if (k.vy <= 0) { k.phase = 'peek'; k.peekAt = t; k.peekY = k.y - hx; jigVel = 1.5; }
-    } else if (k.phase === 'peek') {
-      k.y = heightAt(k.x) + k.peekY;   // 水面と一緒に揺れる
-      if (t - k.peekAt > 0.26) { k.phase = 'drop'; k.vy = 0; }
+      // 頂で止まって、ぷるっとしてからしばらくぷかぷか浮く
+      if (k.vy <= 0) { k.phase = 'float'; k.floatAt = t; k.floatY = k.y - hx; jigVel = 1.5; }
+    } else if (k.phase === 'float') {
+      // 水面と一緒に揺れ、浮力でゆっくり上下する。途中で一度瞬き
+      k.y = heightAt(k.x) + k.floatY + 1.6 * Math.sin((t - k.floatAt) * 7);
+      if (!k.blinked && t - k.floatAt > 0.45) { k.blinked = true; kun.classList.add('rk-blink'); }
+      if (t - k.floatAt > FLOAT) {
+        // ちょっと飛び上がる
+        k.phase = 'hop';
+        k.vy = Math.sqrt(2 * G * kunH * 0.5);
+        jigVel = -1.1;
+        hx = heightAt(k.x);
+        for (var q = 0; q < 2; q++) spawn(k.x + (q ? 1 : -1) * rand(0.3, 0.45) * kunW, SEA_UP - hx, (q ? 1 : -1) * rand(20, 70), -rand(120, 180));
+      }
     } else {
       if (k.phase === 'sink') {
         var drag = Math.exp(-10 * dt);
@@ -1176,14 +1190,16 @@ function rkBody(t) {
       } else {
         k.vy -= G * dt;
       }
+      // 飛び上がった頂を過ぎたら、蹴るように勢いをつけて潜る
+      if (k.phase === 'hop' && k.vy < 0) { k.phase = 'dive'; k.vy -= 260; }
       k.y += k.vy * dt;
       hx = heightAt(k.x);
       // 頭まで沈む所でじゃぶっ
-      if (k.phase === 'drop' && k.y + kunH < hx) {
+      if (k.phase === 'dive' && k.y + kunH < hx) {
         k.phase = 'sink';
         k.sinkAt = t;
-        push(v, k.x, kunW * 0.5, -130);
-        for (var m = 0; m < 5; m++) spawn(k.x + (m % 2 ? 1 : -1) * rand(0.2, 0.5) * kunW, SEA_UP - hx, (m % 2 ? 1 : -1) * rand(40, 150), -rand(180, 300));
+        push(v, k.x, kunW * 0.5, -170);
+        for (var m = 0; m < 7; m++) spawn(k.x + (m % 2 ? 1 : -1) * rand(0.2, 0.55) * kunW, SEA_UP - hx, (m % 2 ? 1 : -1) * rand(40, 170), -rand(200, 340));
       }
       // 頭が沈みきったら消す。それより深く追うと、海の下端（SEA_DOWN）を抜けて footer の上に透ける
       if (k.phase === 'sink' && (k.y + kunH < hx - 4 || t - k.sinkAt > 0.2)) {
@@ -1196,7 +1212,7 @@ function rkBody(t) {
     // 見せるのは置き場所を決めるのと同じ所で（出た一歩が描画の直前だと、置く前の左上に一瞬出る）
     jumper.style.visibility = 'visible';
     jumper.style.transform = 'translate3d(' + (k.x - kunW / 2).toFixed(1) + 'px,' + (SEA_UP - k.y - kunH).toFixed(1) + 'px,0)';
-    kun.style.setProperty('--look-y', k.phase === 'rise' ? '-0.7' : k.phase === 'peek' ? '0' : '0.8');
+    kun.style.setProperty('--look-y', k.phase === 'rise' || k.phase === 'hop' ? '-0.7' : k.phase === 'float' ? '0' : '0.8');
   };
 
   var moveDrops = function (dt) {
@@ -1268,6 +1284,7 @@ function rkBody(t) {
     jumper.style.transform = '';
     kun.style.removeProperty('--look-x');
     kun.style.removeProperty('--look-y');
+    kun.classList.remove('rk-blink');
     kunBody.setAttribute('d', rkBody(RK_BASE));
     kunBody.removeAttribute('transform');
     coolUntil = Date.now() + COOL;
