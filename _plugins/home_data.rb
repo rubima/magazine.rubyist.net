@@ -484,15 +484,19 @@ module Rubima
       end
     end
 
+    POP_ITEMS = 3
+
+    # 番号のある号は num を、特集号は name を js/renewal.js が題字に組む
     def pop_of(volume)
-      titles = volume["posts"].first(3).map { |p| p.data["title"] }
-      titles << "ほか…" if volume["posts"].size > 3
+      posts = volume["posts"]
       {
-        "title" => volume["title"],
+        "num" => volume["num"],
+        "name" => volume["num"] ? nil : volume["title"].delete_prefix("Rubyist Magazine "),
         "date" => volume["date_label"],
         "photo" => volume["photo"],
         "tile" => volume["num"] || "特集",
-        "articles" => titles.join(" / "),
+        "items" => posts.first(POP_ITEMS).map { |p| p.data["title"] },
+        "rest" => [posts.size - POP_ITEMS, 0].max,
       }
     end
   end
