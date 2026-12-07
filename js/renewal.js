@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', function () {
   next.addEventListener('click', function () { scroller.scrollBy({ left: step(), behavior: 'smooth' }); });
 
   var pop = document.createElement('div');
-  pop.className = 'shelf-pop';
+  pop.className = 'shelf-pop vol-chip';
   pop.setAttribute('aria-hidden', 'true');
   document.body.appendChild(pop);
   var hideTimer;

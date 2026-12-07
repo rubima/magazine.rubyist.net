@@ -20,6 +20,8 @@
   var baseTitle = document.title;
 
   var PAGE = 50;
+  // _includes/icon_chevron.html の右向きと同じ形
+  var CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>';
   var CONCURRENCY = 4;
   // NFKC 前の生文字で判定する（① や ² が数字へ化けて誤リダイレクトするのを防ぐ）
   var RAW_NUM_RE = /^(第)?([0-9０-９]+)(号)?$/;
@@ -259,27 +261,63 @@
     return li;
   }
 
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  // _includes/volume_num.html と同じ組み（頭の 0 を薄く）
+  function volNum(num) {
+    var n = String(parseInt(num, 10));
+    var digits = el('span', 'vol-num-digits');
+    var zero = num.slice(0, num.length - n.length);
+    if (zero) digits.appendChild(el('span', 'vol-num-zero', zero));
+    digits.appendChild(document.createTextNode(n));
+    var v = el('span', 'vol-num');
+    v.appendChild(digits);
+    v.appendChild(el('span', 'vol-num-go', '号'));
+    var name = el('span', 'pop-name');
+    name.appendChild(v);
+    return name;
+  }
+
+  // 中身は本棚の号概要ポップ（js/renewal.js）と同じ札。並びだけ CSS で横に開く
   function showVolBanner(vol) {
     volBannerEl.textContent = '';
     if (!vol) {
       volBannerEl.hidden = true;
       return;
     }
-    var a = document.createElement('a');
-    a.className = 'search-vol-banner-link';
+    var a = el('a', 'search-vol-banner-link vol-chip');
     a.href = safeUrl(vol.u);
+    a.setAttribute('aria-label', vol.n + ' 号の目次を開く' + (vol.d ? '（' + vol.d + '）' : ''));
 
-    var num = document.createElement('span');
-    num.className = 'search-vol-banner-num';
-    num.textContent = vol.n + ' 号の目次を開く';
-    a.appendChild(num);
-
-    if (vol.d) {
-      var date = document.createElement('span');
-      date.className = 'search-vol-banner-date';
-      date.textContent = vol.d;
-      a.appendChild(date);
+    var photo = el('span', 'pop-photo' + (vol.ph ? '' : ' pop-tile'), vol.ph ? '' : vol.n);
+    if (vol.ph) {
+      var img = document.createElement('img');
+      img.alt = '';
+      img.src = safeUrl('/images/' + vol.ph);
+      photo.appendChild(img);
     }
+    a.appendChild(photo);
+
+    var body = el('span', 'pop-body');
+    body.appendChild(el('span', 'pop-mast-name', 'Rubyist Magazine'));
+    body.appendChild(volNum(vol.n));
+    if (vol.d) body.appendChild(el('span', 'pop-date', vol.d));
+    a.appendChild(body);
+
+    var side = el('span', 'search-vol-side');
+    if (vol.i && vol.i.length) {
+      side.appendChild(el('span', 'pop-articles', vol.i.concat(vol.r ? ['ほか…'] : []).join(' / ')));
+    }
+    // 札全体が一つのリンクなので、入れ子の a にせず飾りの span で「見る」を添える
+    var more = el('span', 'section-more search-vol-more', vol.n + ' 号を見る');
+    more.insertAdjacentHTML('beforeend', CHEVRON);
+    side.appendChild(more);
+    a.appendChild(side);
 
     volBannerEl.appendChild(a);
     volBannerEl.hidden = false;
