@@ -1,4 +1,4 @@
-{%- comment -%} 記事の後ろのレコメンド: 最新記事 / 同じ号（号の無い記事は同じシリーズ）/ 最新号（JS がランダムな号に差し替える）。
+{%- comment -%} 記事の後ろのレコメンド: 同じ号（号の無い記事は同じシリーズ）/ 最新記事 / 最新号（JS がランダムな号に差し替える）。
     子ページ（toc_child）は出さない。include.series = 記事の属するシリーズ（任意） {%- endcomment -%}
 {%- assign latest = site.data.home.latest -%}
 {%- assign col_title = nil -%}
@@ -30,19 +30,6 @@
 {%- endfor -%}
 <section class="article-chrome recommend">
   <div class="recommend-grid">
-    <div class="reco-col">
-      <h4>るびまの最新記事</h4>
-      <ul>
-        {%- assign shown = 0 -%}
-        {%- for p in site.data.home.recent -%}
-          {%- if shown >= 4 -%}{%- break -%}{%- endif -%}
-          {%- if p.id == page.id -%}{%- continue -%}{%- endif -%}
-          {%- assign first = p.author_list | first %}
-        <li><a href="{{ base }}{{ p.url }}">{{ p.title }}<span class="m">{% if first %}{{ first.name }}{% if p.author_list.size > 1 %} ほか{% endif %} ·{% endif %}{{ p.published_on | slice: 0, 7 }}</span></a></li>
-          {%- assign shown = shown | plus: 1 -%}
-        {%- endfor %}
-      </ul>
-    </div>
     {%- if col_posts.size > 0 %}
     <div class="reco-col">
       <h4>{% if col_url %}<a href="{{ base }}{{ col_url }}">{{ col_title }}{% include icon_chevron.html %}</a>{% else %}{{ col_title }}{% endif %}</h4>
@@ -56,6 +43,19 @@
       {%- endif %}
     </div>
     {%- endif %}
+    <div class="reco-col">
+      <h4>るびまの最新記事</h4>
+      <ul>
+        {%- assign shown = 0 -%}
+        {%- for p in site.data.home.recent -%}
+          {%- if shown >= 4 -%}{%- break -%}{%- endif -%}
+          {%- if p.id == page.id -%}{%- continue -%}{%- endif -%}
+          {%- assign first = p.author_list | first %}
+        <li><a href="{{ base }}{{ p.url }}">{{ p.title }}<span class="m">{% if first %}{{ first.name }}{% if p.author_list.size > 1 %} ほか{% endif %} ·{% endif %}{{ p.published_on | slice: 0, 7 }}</span></a></li>
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endfor %}
+      </ul>
+    </div>
     {%- if latest %}
     <div class="reco-pick" id="rubima-gacha" data-current="{{ page.volume_num }}" data-base="{{ base }}{{ site.baseurl }}">
     <a class="reco-latest" href="{{ base }}{{ latest.url }}">
