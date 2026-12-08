@@ -2831,16 +2831,17 @@
   .vol-cards-feature .card-summary { margin-bottom: 14px; font-size: 14px; }
   /* 写真の無い記事（.vol-card-text）は色面を置かず、題と説明文で読ませる */
   .vol-cards-3 .card-thumb,
-  .vol-cards-4 .card-thumb { aspect-ratio: 3 / 2; }
+  :is(.vol-cards-4, .vol-cards-small) .card-thumb { aspect-ratio: 3 / 2; }
   .vol-card-text .card-summary { -webkit-line-clamp: 8; }
   /* 写真の無い記事は、著者を底へ寄せずに説明文のすぐ下に置く（底へ寄せると写真の丈ぶんの空きが挟まる）。
      写真の無い札だけの段は底で揃える */
   .vol-cards:has(.card-thumb) .vol-card-text > .tile-authors { margin-top: 0; }
   /* 小さい段 */
-  .vol-cards-4 .card-thumb { margin-bottom: 14px; }
-  .vol-cards-4 .card-heading { margin-bottom: 12px; font-size: 17px; line-height: 1.55; }
-  .vol-cards-4 .card-summary { margin-bottom: 14px; font-size: 12.5px; line-height: 1.85; }
-  .vol-cards-4 .tile-authors { font-size: 12px; }
+  /* 小さい段の組み。.vol-cards-small は列の数の違う格子（トップの二大連載の 2 列）にこの組みを着せる印 */
+  :is(.vol-cards-4, .vol-cards-small) .card-thumb { margin-bottom: 14px; }
+  :is(.vol-cards-4, .vol-cards-small) .card-heading { margin-bottom: 12px; font-size: 17px; line-height: 1.55; }
+  :is(.vol-cards-4, .vol-cards-small) .card-summary { margin-bottom: 14px; font-size: 12.5px; line-height: 1.85; }
+  :is(.vol-cards-4, .vol-cards-small) .tile-authors { font-size: 12px; }
   /* 中の段の組み。.vol-cards-mid は列の数の違う格子（トップの最新記事の 4 列）にこの組みを着せる印。小さい段より後に置いて勝たせる */
   .vol-cards-mid .card-thumb { margin-bottom: 16px; }
   :is(.vol-cards-3, .vol-cards-mid) .card-heading { margin-bottom: 12px; font-size: 20px; line-height: 1.55; }
@@ -3021,24 +3022,16 @@
   .home-recent .card-heading { font-size: clamp(17px, 1.4vw, 20px); }
 
   /* ---------- _includes/home/indexes.html + series_cards.html ---------- */
-  .home-series-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 96px; }
+  /* 二つは別の連載なので、カードの列の間（48px）よりはっきり広く空けて罫を引く */
+  .home-series-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 160px; }
   /* 左右で段の丈が違っても「一覧」の行は底で揃える */
   .home-series { position: relative; display: flex; flex-direction: column; min-width: 0; }
   .home-series-more { margin-top: auto; }
   .home-series + .home-series::before {
     content: "";
     position: absolute;
-    left: -48px; top: 0; bottom: 0;
+    left: -80px; top: 0; bottom: 0;
     border-left: 1px solid var(--color-border);
-  }
-  /* 半分の幅に大きい段を 2 列で組むので、列の間と題を詰める */
-  .home-series .card-heading { font-size: clamp(20px, 1.7vw, 24px); }
-  @media (min-width: 901px) {
-    .home-series .vol-cards-feature { column-gap: 48px; }
-    .home-series .vol-cards-feature .card::before { left: -24px; }
-    .home-series .vol-cards-feature .card:nth-child(n+3)::after { left: -48px; }
-    .home-series .vol-cards-feature .card:nth-child(2n+1)::after { left: 0; }
-    .home-series .vol-cards-feature .card:last-child:nth-child(2n+1)::after { right: calc(-1 * (100% + 48px)); }
   }
   @media (max-width: 900px) {
     .home-series-grid { grid-template-columns: minmax(0, 1fr); gap: 80px; }
