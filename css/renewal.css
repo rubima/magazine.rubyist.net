@@ -1602,6 +1602,26 @@
   .wrap-narrow, .wrap-wide { margin-inline: auto; padding-top: 32px; padding-bottom: 64px; }
   .wrap-narrow { max-width: var(--container-narrow); }
   .wrap-wide { max-width: var(--container-wide); }
+  /* シリーズの写真は号の目次の小さいタイル（.vol-cards-3 / -4）と同じ 3:2 に。字だけのカードと並んでも写真が段を引き伸ばしすぎない */
+  .series .card-thumb { aspect-ratio: 3 / 2; margin-bottom: 14px; }
+  /* 字の組みも号の目次の小さい段（.vol-cards-4）に揃える */
+  .series .card-heading { margin-bottom: 12px; font-size: 17px; line-height: 1.55; }
+  .series .card-summary { margin-bottom: 14px; line-height: 1.85; }
+  .series .author-chip { font-size: 12px; }
+  .series .author-chip :is(img, .noface) { width: 22px; height: 22px; }
+  /* 最後の段が半端な時は、号の目次（.vol-cards-4）と同じく空き枠との境に縦罫を引き、上の横罫も紙面の右端まで延ばす */
+  .card-end-rule { display: none; }
+  @media (min-width: 901px) {
+    .series .card-end-rule { display: block; position: absolute; top: 0; bottom: 0; right: -24px; border-right: 1px solid var(--color-border); pointer-events: none; }
+    .series .card:nth-child(4n) .card-end-rule { display: none; }
+    .series .card:last-child:nth-child(4n+3)::after { right: calc(-1 * (100% + 48px)); }
+    .series .card:last-child:nth-child(4n+2)::after { right: calc(-2 * (100% + 48px)); }
+    .series .card:last-child:nth-child(4n+1)::after { right: calc(-3 * (100% + 48px)); }
+  }
+  @media (min-width: 481px) and (max-width: 900px) {
+    .series .card:nth-child(2n+1) .card-end-rule { display: block; position: absolute; top: 0; bottom: 0; right: -18px; border-right: 1px solid var(--color-border); pointer-events: none; }
+    .series .card:last-child:nth-child(2n+3)::after { right: calc(-100% - 36px); }
+  }
   /* シリーズ詳細のスマホ: 説明文つきのカードは一枚が長いので、罫の上下を広く取る */
   @media (max-width: 480px) {
     .series .cards { gap: 56px; }
@@ -2738,7 +2758,7 @@
   .series-row-posts .card::after { content: none; }
   .series-row-posts .card::before { content: ""; left: -24px; }
   .series-row-posts .card:first-child::before { content: none; }
-  .series-row-posts .card-thumb { margin-bottom: 12px; }
+  .series-row-posts .card-thumb { margin-bottom: 12px; aspect-ratio: 3 / 2; }
   .series-row-posts .card-heading { margin-bottom: 0; font-size: 14px; }
   .series-row-posts .card-summary { margin-top: 10px; }
   .series-row-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; }
