@@ -890,7 +890,7 @@ function springPill(seg, buttons) {
 })();
 
 // ---------- ヘッダのるびまくん（_includes/rubimakun.svg） ----------
-// 瞬き・ぷるぷる・目線は間をばらして「たまに」。マウスが近くに来た時だけ、目線がポインタを追う。
+// 瞬き・ぷるぷる・目線は間をばらして「たまに」（初めて見えた時だけ、ふよふよしながら二度続けて瞬く）。マウスが近くに来た時だけ、目線がポインタを追う。
 // 輪郭の d は rAF で毎フレーム作り直す: ゆっくり巡る角丸の揺らぎに、見ている向きの角をゆるめる分と、
 // ぷるぷる（輪郭だけの潰れと角丸の震え。目は据え置き）をバネで足す
 // （SMIL では足し込みができず、CSS の d: path() は Safari が動かない）。
@@ -939,9 +939,11 @@ function rkBody(t) {
   var look = [0, 0];
   var bias = [0, 0, 0, 0, 0], vel = [0, 0, 0, 0, 0];
   // ぷるぷるは揺れの大きさ 1 本をバネで減衰させ、輪郭の縦横の潰れと角丸に振り分ける。弾ませる時は速度だけ与える
-  var jig = 0, jigVel = 0;
+  // バネの固さと減衰は弾ませる時に選ぶ。普段は 520 6 で四、五回むにむに、表出時の挨拶は FUYO でゆっくりふよ〜ん
+  var jig = 0, jigVel = 0, jigK = 520, jigC = 6;
   var JIG_SIGN = [1, -1, 1, -1, 1];
-  var puru = function () { jigVel = 1.7; };
+  var PURU = [1.7, 520, 6], FUYO = [0.3, 60, 2.5];
+  var puru = function (s) { s = s || PURU; jigVel = s[0]; jigK = s[1]; jigC = s[2]; };
 
   var lookAt = function (x, y) {
     look = [x, y];
@@ -963,8 +965,7 @@ function rkBody(t) {
       bias[i] += vel[i] * dt;
       return Math.max(2, v + Math.max(-8, bias[i]) + jig * 110 * JIG_SIGN[i]);
     });
-    // 減衰を弱めた（520 6）バネで、四、五回むにむにして止まる
-    jigVel += (-520 * jig - 6 * jigVel) * dt;
+    jigVel += (-jigK * jig - jigC * jigVel) * dt;
     jig += jigVel * dt;
     if (Math.abs(jig) < 0.0005 && Math.abs(jigVel) < 0.01) jig = jigVel = 0;
     body.setAttribute('d', rkBody(r));
@@ -997,11 +998,24 @@ function rkBody(t) {
   var loop = function (k) {
     timers[k] = setTimeout(function () { acts[k][2](); loop(k); }, rand(acts[k][0], acts[k][1]));
   };
+  // 初めて窓に入った時だけ、ふよふよしながらぱちぱちっと二度瞬いて「動く」と気づかせる。
+  // ふよふよは普段のぷるぷるより遅く柔らかく（気づかせたいだけで、驚かせたくない）。そのあと普段の瞬きの番に渡す。
+  // 途中で止められたら、次に見えた時にやり直す
+  var GREET = [700, 260];
+  var greeted = false;
+  var greet = function (i) {
+    if (i === GREET.length) { greeted = true; loop('blink'); return; }
+    timers.blink = setTimeout(function () {
+      if (i === 0) puru(FUYO);
+      once('rk-blink');
+      greet(i + 1);
+    }, GREET[i]);
+  };
 
   var start = function () {
     if (running) return;
     running = true;
-    Object.keys(acts).forEach(loop);
+    Object.keys(acts).forEach(function (k) { if (k === 'blink' && !greeted) greet(0); else loop(k); });
     last = 0;
     frame = requestAnimationFrame(tick);
   };
