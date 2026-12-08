@@ -1,13 +1,19 @@
-{%- comment -%} 連載の新しい順 5 件。号の目次の小さい段と同じカードを 1 行に並べる（900px 以下は 4 件で 2 × 2）。trim = 題の頭から落とす連載名 {%- endcomment -%}
+{%- comment -%} 連載の新しい順 5 件。号の目次の小さい段と同じカードを 1 行に並べる（900px 以下は 4 件で 2 × 2）。
+    trim = 題の頭から落とす連載名。tag = _data/series.yml の tag（説明文と件数をシリーズページと同じ所から引く） {%- endcomment -%}
+{%- assign series_entry = site.data.series | where: "tag", include.tag | first -%}
+{%- assign series_count = site.data.home.series_posts[include.tag] | size -%}
 <div class="home-series">
   <div class="section-head">
     <h2 class="section-title"><a class="title-link" href="{{ include.href }}">{{ include.title }}{% include icon_chevron.html %}</a></h2>
   </div>
+  {%- if series_entry.description %}
+  <p class="home-series-desc">{{ series_entry.description }}</p>
+  {%- endif %}
   <div class="vol-cards vol-cards-small">
   {%- for p in include.posts %}
     {%- assign series_title = p.title | remove_first: include.trim | strip %}
     {% include volume/toc_card.html post=p title=series_title summary=true heading="h3" vol=true %}
   {%- endfor %}
   </div>
-  <p class="home-series-more"><a class="section-more" href="{{ include.href }}">{{ include.title }}一覧{% include icon_chevron.html %}</a></p>
+  <p class="home-series-more"><a class="section-more" href="{{ include.href }}">全 {{ series_count }} 件を見る{% include icon_chevron.html %}</a></p>
 </div>
