@@ -140,8 +140,9 @@ X のハンドルは `tools/people_merges.yml` の `x:` に置く。ただし紹
 7. **ダークは `:root` のトークンを差し替えるだけ**。ダークの `:root` は `[data-theme="dark"]` と
    `@media (prefers-color-scheme: dark)` の `:not([data-theme="light"])` の**二か所に同じ中身**がある。両方直すこと。
    部品の側に素の `@media (prefers-color-scheme: dark)` を書かない（OS がダークでスイッチを「ライト」にした人にだけ効く）
-8. **字の大きさと縦の余白は rem、横の余白・幅・罫は px**。rem はブラウザの文字の大きさの設定に付いていく。
-   px の箱に収める字（顔の頭文字・背表紙など）、窓の幅で決める `clamp()` の字、他の px の寸法と組の余白は px のまま
+8. **字の大きさは rem、余白・幅・罫は px**。rem はブラウザの文字の大きさの設定に付いていく。
+   px の値が読めるよう `calc(13.5rem / 16)` と書く（16px は `1rem`）。
+   px の箱に収める字（顔の頭文字・背表紙など）と、窓の幅で決める `clamp()` の字は px のまま
 9. **見出しと題・短い説明文は `word-break: auto-phrase`**（文節で折る）。見出しは base 層でまとめて当ててある。
    長い地の文には掛けない
 10. **明朝（`--font-serif` / `--font-display`）には `letter-spacing: var(--tracking-serif)` と
