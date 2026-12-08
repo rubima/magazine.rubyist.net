@@ -1343,9 +1343,7 @@
     z-index: 50;
     width: 420px;
     max-width: calc(100vw - 32px);
-    display: flex;
-    align-items: flex-start;
-    gap: 18px;
+    display: flow-root;
     padding: 18px;
     background: var(--color-bg);
     border: 1px solid var(--color-border);
@@ -1369,24 +1367,12 @@
   }
   .vol-chip .pop-photo { flex: 0 0 104px; width: 104px; height: 104px; border-radius: 8px; overflow: hidden; }
   .vol-chip .pop-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .vol-chip .pop-tile {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--color-tint);
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 17px;
-    letter-spacing: var(--tracking-serif);
-    font-feature-settings: var(--feature-serif);
-  }
   /* 号の札（.vol-chip）の中身。本棚のポップと検索結果の号の案内（search.html）が同じ札を使う。
      頭の行・題字は、バックナンバー一覧の見開き（.bn-*）を札の大きさに縮めたもの */
   .vol-chip .pop-body { display: block; flex: 1; min-width: 0; }
   /* 字の大きさと字間は、右端が号数の数字の右端とおおよそ揃う値（数字の大きさを変えたら測り直す） */
-  .vol-chip .pop-mast-name { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: 0.34em; text-transform: uppercase; }
-  .vol-chip .pop-date { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 11px; line-height: 1.6; letter-spacing: 0.08em; color: var(--color-text); }
-  .vol-chip .pop-date::after { content: ""; flex: 1; border-top: 1px solid var(--color-border); }
+  .vol-chip .pop-mast-name { display: block; margin-bottom: 9px; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: 0.34em; text-transform: uppercase; }
+  .vol-chip .pop-date { display: block; margin-top: 12px; font-size: 11px; line-height: 1.6; letter-spacing: 0.08em; color: var(--color-text); }
   .vol-chip .pop-name {
     display: block;
     font-family: var(--font-display);
@@ -1401,8 +1387,13 @@
   .vol-chip .pop-name .vol-num-go { font-size: 16px; }
   .vol-chip .pop-name-special { margin-top: 4px; font-size: 18px; line-height: 1.45; }
   .vol-chip .pop-articles { display: block; margin-top: 18px; font-size: 11.5px; line-height: 1.75; color: var(--color-text-sub); }
+  /* ポップでは写真を浮かせ、記事の一覧だけ写真の下へ回して枠の幅いっぱいに流す。
+     clear を跨ぐと margin-top は消えるので、上の間は padding で取る */
+  .shelf-pop .pop-photo { float: left; margin-right: 18px; }
+  .shelf-pop .pop-articles { clear: left; margin-top: 0; padding-top: 18px; }
   @media (max-width: 480px) {
-    .shelf-pop { gap: 14px; padding: 14px; }
+    .shelf-pop { padding: 14px; }
+    .shelf-pop .pop-photo { margin-right: 14px; }
     .vol-chip .pop-photo { flex-basis: 80px; width: 80px; height: 80px; }
     .vol-chip .pop-name .vol-num-digits { font-size: 52px; }
     .vol-chip .pop-mast-name { font-size: 9px; letter-spacing: 0.27em; }
@@ -1814,8 +1805,6 @@
   .search-vol-banner-link:hover { border-color: var(--color-accent); }
   .search-vol-banner-link .pop-photo { margin-right: -10px; }
   .search-vol-banner-link .pop-body { flex: 0 0 auto; }
-  .search-vol-banner-link .pop-date { margin-top: 12px; }
-  .search-vol-banner-link .pop-date::after { content: none; }
   .search-vol-side { display: flex; flex: 1 1 220px; flex-direction: column; align-self: stretch; gap: 12px; }
   .search-vol-banner-link .pop-articles { margin-top: 0; font-size: 13px; transition: color 0.2s ease; }
   .search-vol-banner-link .pop-name { transition: color 0.2s ease; }
