@@ -1,4 +1,4 @@
-{%- comment -%} 記事の後ろのレコメンド: 最新号 / 同じ号（号の無い記事は同じシリーズ）/ 最新記事。
+{%- comment -%} 記事の後ろのレコメンド: 最新記事 / 同じ号（号の無い記事は同じシリーズ）/ 最新号（JS がランダムな号に差し替える）。
     子ページ（toc_child）は出さない。include.series = 記事の属するシリーズ（任意） {%- endcomment -%}
 {%- assign latest = site.data.home.latest -%}
 {%- assign col_title = nil -%}
@@ -30,8 +30,34 @@
 {%- endfor -%}
 <section class="article-chrome recommend">
   <div class="recommend-grid">
+    <div class="reco-col">
+      <h4>るびまの最新記事</h4>
+      <ul>
+        {%- assign shown = 0 -%}
+        {%- for p in site.data.home.recent -%}
+          {%- if shown >= 4 -%}{%- break -%}{%- endif -%}
+          {%- if p.id == page.id -%}{%- continue -%}{%- endif -%}
+          {%- assign first = p.author_list | first %}
+        <li><a href="{{ base }}{{ p.url }}">{{ p.title }}<span class="m">{% if first %}{{ first.name }}{% if p.author_list.size > 1 %} ほか{% endif %} ·{% endif %}{{ p.published_on | slice: 0, 7 }}</span></a></li>
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- if col_posts.size > 0 %}
+    <div class="reco-col">
+      <h4>{% if col_url %}<a href="{{ base }}{{ col_url }}">{{ col_title }}{% include icon_chevron.html %}</a>{% else %}{{ col_title }}{% endif %}</h4>
+      <ul>
+        {%- for p in col_posts %}
+        <li><a href="{{ base }}{{ p.url }}">{{ p.title }}<span class="m">{% if p.volume_num %}{{ p.volume_num }} 号 · {% endif %}{{ p.published_on | slice: 0, 7 }}</span></a></li>
+        {%- endfor %}
+      </ul>
+      {%- if col_url %}
+      <p class="reco-more"><a class="section-more" href="{{ base }}{{ col_url }}">全ての記事{% include icon_chevron.html %}</a></p>
+      {%- endif %}
+    </div>
+    {%- endif %}
     {%- if latest %}
-    <div id="rubima-gacha" data-current="{{ page.volume_num }}" data-base="{{ base }}{{ site.baseurl }}">
+    <div class="reco-pick" id="rubima-gacha" data-current="{{ page.volume_num }}" data-base="{{ base }}{{ site.baseurl }}">
     <a class="reco-latest" href="{{ base }}{{ latest.url }}">
       {%- if latest.photo %}<div class="reco-latest-img"><img src="{{ base }}{{ site.baseurl }}/images/{{ latest.photo }}"{% include img_pos.html image=latest.photo %} alt="" loading="lazy"></div>{% endif %}
       <p class="reco-latest-title">最新号{% if latest.num %} {{ latest.num }}{% endif %} を読む</p>
@@ -54,31 +80,5 @@
     </script>
     </div>
     {%- endif %}
-    {%- if col_posts.size > 0 %}
-    <div class="reco-col">
-      <h4>{% if col_url %}<a href="{{ base }}{{ col_url }}">{{ col_title }}{% include icon_chevron.html %}</a>{% else %}{{ col_title }}{% endif %}</h4>
-      <ul>
-        {%- for p in col_posts %}
-        <li><a href="{{ base }}{{ p.url }}">{{ p.title }}<span class="m">{% if p.volume_num %}{{ p.volume_num }} 号 · {% endif %}{{ p.published_on | slice: 0, 7 }}</span></a></li>
-        {%- endfor %}
-      </ul>
-      {%- if col_url %}
-      <p class="reco-more"><a class="section-more" href="{{ base }}{{ col_url }}">全ての記事{% include icon_chevron.html %}</a></p>
-      {%- endif %}
-    </div>
-    {%- endif %}
-    <div class="reco-col">
-      <h4>るびまの最新記事</h4>
-      <ul>
-        {%- assign shown = 0 -%}
-        {%- for p in site.data.home.recent -%}
-          {%- if shown >= 4 -%}{%- break -%}{%- endif -%}
-          {%- if p.id == page.id -%}{%- continue -%}{%- endif -%}
-          {%- assign first = p.author_list | first %}
-        <li><a href="{{ base }}{{ p.url }}">{{ p.title }}<span class="m">{% if first %}{{ first.name }}{% if p.author_list.size > 1 %} ほか{% endif %} ·{% endif %}{{ p.published_on | slice: 0, 7 }}</span></a></li>
-          {%- assign shown = shown | plus: 1 -%}
-        {%- endfor %}
-      </ul>
-    </div>
   </div>
 </section>
