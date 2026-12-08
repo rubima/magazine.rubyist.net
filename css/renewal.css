@@ -1601,6 +1601,12 @@
   .series .card-summary { margin-bottom: 14px; line-height: 1.85; }
   .series .author-chip { font-size: 12px; }
   .series .author-chip :is(img, .noface) { width: 22px; height: 22px; }
+  /* hover では号の目次のカード（.vol-card）と同じく、説明文と著者を地の色に上げ、顔を少し寄せる */
+  .series .card-summary,
+  .series .author-chip { transition: color 0.2s ease; }
+  .series .author-chip :is(img, .noface) { transition: scale 0.25s ease; }
+  .series .card:is(:hover, :focus-visible) :is(.card-summary, .author-chip) { color: var(--color-text); }
+  .series .card:is(:hover, :focus-visible) .author-chip :is(img, .noface) { scale: 1.12; }
   /* 最後の段が半端な時は、号の目次（.vol-cards-4）と同じく空き枠との境に縦罫を引き、上の横罫も紙面の右端まで延ばす */
   .card-end-rule { display: none; }
   @media (min-width: 901px) {
