@@ -1849,13 +1849,13 @@
   /* ---------- _includes/renewal_footer.html ---------- */
   .footer-main {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     gap: 48px;
     max-width: var(--container-wide);
     margin-inline: auto;
   }
   .footer-invite { max-width: 440px; }
+  .footer-main > .footer-links { flex: none; }   /* 狭まったら縮むのは寄稿の案内の側（リンクの字を折らない） */
   .footer-invite h3 { margin-bottom: 12px; font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
   .footer-invite p { margin-bottom: 22px; font-size: 13.5px; line-height: 2.1; color: var(--fsub); }
   .footer-share { display: flex; gap: 10px; margin-bottom: 26px; }
@@ -1878,8 +1878,12 @@
   .footer-org { display: inline-flex; transition: opacity 0.2s ease; }
   .footer-org:hover { opacity: 0.75; }
   .footer-org img { width: auto; height: 34px; }
+  /* 横並びのまま折り返させず、縦に積むのは 900px からだけ。積んだら寄稿の案内も二列も幅いっぱいに広げる
+     （折り返した中途の段や、積んだあとの右に空きを残さない） */
   @media (max-width: 900px) {
     .footer-main { flex-direction: column; }
+    .footer-invite { max-width: none; }
+    .footer-links > div { flex: auto; }
   }
   @media (max-width: 480px) {
     .footer-org img { height: 28px; }
