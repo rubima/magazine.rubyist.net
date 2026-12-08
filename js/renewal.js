@@ -337,7 +337,7 @@ document.addEventListener('DOMContentLoaded', function () {
 // 記事の本文には掛けない（読んでいる最中に字や図が遅れて出ると邪魔になる）
 (function () {
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var items = document.querySelectorAll('.card, .index-list > li, .bn-spread, .section-head, .shelf-head, .home-about');
+  var items = document.querySelectorAll('.card, .bn-spread, .section-head, .shelf-head, .home-about');
   if (!items.length) return;
   var io = new IntersectionObserver(function (entries) {
     var n = 0;
