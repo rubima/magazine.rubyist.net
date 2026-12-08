@@ -1885,9 +1885,11 @@
     .footer-org img { height: 28px; }
   }
   /* 波の海。上端の上 120px と下 52px にまたがる。下にはみ出すぶんは、潜っているるびまくんを赤で覆うため
-     （footer の上の余白 56px より浅くして、字には掛けない）。寸法を変えたら .footer-air の top と js/renewal.js の SEA_UP / SEA_DOWN も */
+     （footer の上の余白 56px より浅くして、字には掛けない）。寸法を変えたら .footer-air の top と js/renewal.js の SEA_UP / SEA_DOWN も。
+     --jumper-right は画面の右端からるびまくんの右端までの間（js/renewal.js が読む）。窓の幅によらず右端から測った所に出る */
   .site-footer { position: relative; }
   .footer-sea {
+    --jumper-right: 120px;
     position: absolute;
     left: 0; right: 0; top: -120px;
     height: 172px;
@@ -1900,6 +1902,7 @@
   .footer-jumper { position: absolute; top: 0; left: 0; visibility: hidden; will-change: transform; }
   .footer-jumper .rubimakun { height: 44px; }
   @media (max-width: 480px) {
+    .footer-sea { --jumper-right: 64px; }
     .footer-jumper .rubimakun { height: 36px; }
   }
   @media (prefers-reduced-motion: reduce) {

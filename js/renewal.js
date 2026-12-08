@@ -1308,7 +1308,8 @@ function rkBody(t) {
     h = new Float32Array(N); v = new Float32Array(N); f = new Float32Array(N);
     kunH = kun.getBoundingClientRect().height || 44;
     kunW = kunH * 348 / 294;
-    x0 = W * (W < 480 ? 0.6 : 0.72);
+    // 右端から測る。窓が狭すぎて左へはみ出す時は、左の端に体ひとつぶん残す
+    x0 = Math.max(kunW, W - (parseFloat(getComputedStyle(sea).getPropertyValue('--jumper-right')) || 0) - kunW / 2);
     ix0 = col(x0);
     k = { x: x0, y: -kunH * 0.95, vy: 0, phase: 'wait' };
     muni = Math.random();   // 毎回ちがう形から
