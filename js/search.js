@@ -294,14 +294,15 @@
     a.href = safeUrl(vol.u);
     a.setAttribute('aria-label', vol.n + ' 号の目次を開く' + (vol.d ? '（' + vol.d + '）' : ''));
 
-    var photo = el('span', 'pop-photo' + (vol.ph ? '' : ' pop-tile'), vol.ph ? '' : vol.n);
+    // 写真の無い号は写真の枠ごと出さない（本棚のポップと揃える）
     if (vol.ph) {
+      var photo = el('span', 'pop-photo');
       var img = document.createElement('img');
       img.alt = '';
       img.src = safeUrl('/images/' + vol.ph);
       photo.appendChild(img);
+      a.appendChild(photo);
     }
-    a.appendChild(photo);
 
     var body = el('span', 'pop-body');
     body.appendChild(el('span', 'pop-mast-name', 'Rubyist Magazine'));

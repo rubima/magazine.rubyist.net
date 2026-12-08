@@ -534,12 +534,13 @@
      一度きりの見た目は templates 層の post.html / article/*.html の節
      ============================================================ */
 
-  /* 広い画面では「本文 740 + 間 40 + 柱 264 + 右の余白 24」= 1068px を一組にして画面の真ん中へ */
+  /* 広い画面では「本文 764 + 間 40 + 柱 288 + 右の余白 36」= 1128px を一組にして画面の真ん中へ。
+     本文の字の左端と柱の地の右端が、レコメンド枠・号の表紙と同じ 1080px の幅に揃う */
   .article-shell { position: relative; }
   /* 本文の列: 柱の基準 */
   .article-main { position: relative; }
   @media (min-width: 1121px) {
-    .article-shell { max-width: 1068px; margin: 0 auto; padding-right: 328px; }
+    .article-shell { --container-article: 764px; max-width: calc(var(--container-wide) + 48px); margin: 0 auto; padding-right: 364px; }
   }
 
   .article-body {
@@ -742,6 +743,9 @@
   .article-body:is(.author-note, .author-note-shared) > :last-child { margin-bottom: 0; }
   .article-body:is(.author-note, .author-note-shared) dt { margin: 0; font-size: inherit; }
   .article-body:is(.author-note, .author-note-shared) img { max-width: 160px; margin: 8px 0; }
+  /* 紹介文の頭の似顔絵は文と同じ段落に置かれている。行の中に置くと文が絵の下端に貼り付くので一段に立てる
+     （二枚以上並ぶ段落は書影の並びなので行のまま） */
+  .article-body:is(.author-note, .author-note-shared) img:only-of-type { display: block; margin-bottom: 12px; }
   /* 著者枠は .article-chrome のリセットの内側なので、リンクの色を差し色に戻す */
   .article-body:is(.author-note, .author-note-shared) a:not(.footnote) { color: var(--color-accent); }
   /* 照合できなかった節は人名が h3 / h4 のまま並ぶ */
@@ -786,8 +790,8 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    right: -304px;      /* 列（740）の右へはみ出す。柱の右端は一組（1068）の右端から 24px 内側 */
-    width: 264px;       /* 本文との間の余白 32px + 中身 232px */
+    right: -328px;      /* 列（764）の右へはみ出す。柱の右端は一組（1128）の右端から 36px 内側（地の負の margin 12px で 24px に届く） */
+    width: 288px;       /* 本文との間の余白 32px + 中身 256px */
     padding-left: 32px;
   }
   .article-rail {
@@ -925,7 +929,7 @@
   .reco-col h4 a:hover svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
   .reco-col .m { display: block; margin-top: 2px; font-size: 11.5px; color: var(--color-text-sub); }
 
-  /* 畳む境目: 本文と柱の一組（1068px）の外に左右 24px 以上の余白が取れなくなる幅 */
+  /* 畳む境目: 本文と柱の一組が、左右 24px の余白を残して収まらなくなる幅 */
   @media (max-width: 1120px) {
     .article-rail-col { display: none; }
     .mobile-rail {
@@ -1332,9 +1336,7 @@
     z-index: 50;
     width: 420px;
     max-width: calc(100vw - 32px);
-    display: flex;
-    align-items: flex-start;
-    gap: 18px;
+    display: flow-root;
     padding: 18px;
     background: var(--color-bg);
     border: 1px solid var(--color-border);
@@ -1358,24 +1360,12 @@
   }
   .vol-chip .pop-photo { flex: 0 0 104px; width: 104px; height: 104px; border-radius: 8px; overflow: hidden; }
   .vol-chip .pop-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .vol-chip .pop-tile {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--color-tint);
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 17px;
-    letter-spacing: var(--tracking-serif);
-    font-feature-settings: var(--feature-serif);
-  }
   /* 号の札（.vol-chip）の中身。本棚のポップと検索結果の号の案内（search.html）が同じ札を使う。
      頭の行・題字は、バックナンバー一覧の見開き（.bn-*）を札の大きさに縮めたもの */
   .vol-chip .pop-body { display: block; flex: 1; min-width: 0; }
   /* 字の大きさと字間は、右端が号数の数字の右端とおおよそ揃う値（数字の大きさを変えたら測り直す） */
-  .vol-chip .pop-mast-name { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: 0.34em; text-transform: uppercase; }
-  .vol-chip .pop-date { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 11px; line-height: 1.6; letter-spacing: 0.08em; color: var(--color-text); }
-  .vol-chip .pop-date::after { content: ""; flex: 1; border-top: 1px solid var(--color-border); }
+  .vol-chip .pop-mast-name { display: block; margin-bottom: 9px; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: 0.34em; text-transform: uppercase; }
+  .vol-chip .pop-date { display: block; margin-top: 12px; font-size: 11px; line-height: 1.6; letter-spacing: 0.08em; color: var(--color-text); }
   .vol-chip .pop-name {
     display: block;
     font-family: var(--font-display);
@@ -1390,8 +1380,13 @@
   .vol-chip .pop-name .vol-num-go { font-size: 16px; }
   .vol-chip .pop-name-special { margin-top: 4px; font-size: 18px; line-height: 1.45; }
   .vol-chip .pop-articles { display: block; margin-top: 18px; font-size: 11.5px; line-height: 1.75; color: var(--color-text-sub); }
+  /* ポップでは写真を浮かせ、記事の一覧だけ写真の下へ回して枠の幅いっぱいに流す。
+     clear を跨ぐと margin-top は消えるので、上の間は padding で取る */
+  .shelf-pop .pop-photo { float: left; margin-right: 18px; }
+  .shelf-pop .pop-articles { clear: left; margin-top: 0; padding-top: 18px; }
   @media (max-width: 480px) {
-    .shelf-pop { gap: 14px; padding: 14px; }
+    .shelf-pop { padding: 14px; }
+    .shelf-pop .pop-photo { margin-right: 14px; }
     .vol-chip .pop-photo { flex-basis: 80px; width: 80px; height: 80px; }
     .vol-chip .pop-name .vol-num-digits { font-size: 52px; }
     .vol-chip .pop-mast-name { font-size: 9px; letter-spacing: 0.27em; }
@@ -1590,6 +1585,26 @@
   .wrap-narrow, .wrap-wide { margin-inline: auto; padding-top: 32px; padding-bottom: 64px; }
   .wrap-narrow { max-width: var(--container-narrow); }
   .wrap-wide { max-width: var(--container-wide); }
+  /* シリーズの写真は号の目次の小さいタイル（.vol-cards-3 / -4）と同じ 3:2 に。字だけのカードと並んでも写真が段を引き伸ばしすぎない */
+  .series .card-thumb { aspect-ratio: 3 / 2; margin-bottom: 14px; }
+  /* 字の組みも号の目次の小さい段（.vol-cards-4）に揃える */
+  .series .card-heading { margin-bottom: 12px; font-size: 17px; line-height: 1.55; }
+  .series .card-summary { margin-bottom: 14px; line-height: 1.85; }
+  .series .author-chip { font-size: 12px; }
+  .series .author-chip :is(img, .noface) { width: 22px; height: 22px; }
+  /* 最後の段が半端な時は、号の目次（.vol-cards-4）と同じく空き枠との境に縦罫を引き、上の横罫も紙面の右端まで延ばす */
+  .card-end-rule { display: none; }
+  @media (min-width: 901px) {
+    .series .card-end-rule { display: block; position: absolute; top: 0; bottom: 0; right: -24px; border-right: 1px solid var(--color-border); pointer-events: none; }
+    .series .card:nth-child(4n) .card-end-rule { display: none; }
+    .series .card:last-child:nth-child(4n+3)::after { right: calc(-1 * (100% + 48px)); }
+    .series .card:last-child:nth-child(4n+2)::after { right: calc(-2 * (100% + 48px)); }
+    .series .card:last-child:nth-child(4n+1)::after { right: calc(-3 * (100% + 48px)); }
+  }
+  @media (min-width: 481px) and (max-width: 900px) {
+    .series .card:nth-child(2n+1) .card-end-rule { display: block; position: absolute; top: 0; bottom: 0; right: -18px; border-right: 1px solid var(--color-border); pointer-events: none; }
+    .series .card:last-child:nth-child(2n+3)::after { right: calc(-100% - 36px); }
+  }
   /* シリーズ詳細のスマホ: 説明文つきのカードは一枚が長いので、罫の上下を広く取る */
   @media (max-width: 480px) {
     .series .cards { gap: 56px; }
@@ -1619,6 +1634,8 @@
   }
   @media (max-width: 900px) {
     .site-header { align-items: center; padding: 16px 20px; }
+    /* 広い画面のようにロゴを持ち上げないぶん、仮名の明朝は字の重みが下に溜まって見える。欧文もそこまで下げて並べる */
+    .site-header .brand-sub { top: 2.5px; }
   }
   /* るびまくん。目線は --look-x / --look-y（-1〜1）を JS が配る。目は真円・同心のまま位置だけ滑らせる
      （見ている向きの輪郭の角がゆるむのは JS が d で描く）。
@@ -1639,7 +1656,7 @@
     .brand-mark { margin-right: -1px; }
     .rubimakun { height: clamp(26px, 8.9vw, 32px); }
     .site-header .brand-logo { font-size: clamp(22px, 7.5vw, 27px); letter-spacing: 0; }
-    .site-header .brand-sub { font-size: clamp(8px, 2.64vw, 9.5px); letter-spacing: 0.12em; }
+    .site-header .brand-sub { top: 2px; font-size: clamp(8px, 2.64vw, 9.5px); letter-spacing: 0.12em; }
   }
   @media (prefers-reduced-motion: reduce) {
     .rubimakun .rk-eyes { transition: none; transform: none; }
@@ -1780,8 +1797,6 @@
   .search-vol-banner-link:hover { border-color: var(--color-accent); }
   .search-vol-banner-link .pop-photo { margin-right: -10px; }
   .search-vol-banner-link .pop-body { flex: 0 0 auto; }
-  .search-vol-banner-link .pop-date { margin-top: 12px; }
-  .search-vol-banner-link .pop-date::after { content: none; }
   .search-vol-side { display: flex; flex: 1 1 220px; flex-direction: column; align-self: stretch; gap: 12px; }
   .search-vol-banner-link .pop-articles { margin-top: 0; font-size: 13px; transition: color 0.2s ease; }
   .search-vol-banner-link .pop-name { transition: color 0.2s ease; }
@@ -1847,7 +1862,7 @@
   }
   .footer-invite { max-width: 440px; }
   .footer-main > .footer-links { flex: none; }   /* 狭まったら縮むのは寄稿の案内の側（リンクの字を折らない） */
-  .footer-invite h3 { margin-bottom: 12px; font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
+  .footer-invite h3 { margin-bottom: 12px; font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
   .footer-invite p { margin-bottom: 22px; font-size: 13.5px; line-height: 2.1; color: var(--fsub); }
   .footer-share { display: flex; gap: 10px; margin-bottom: 26px; }
   .footer-rule { border-top: 1px solid var(--fline); padding-top: 22px; }
@@ -1870,9 +1885,10 @@
   .footer-org:hover { opacity: 0.75; }
   .footer-org img { width: auto; height: 34px; }
   /* 横並びのまま折り返させず、縦に積むのは 900px からだけ。積んだら寄稿の案内も二列も幅いっぱいに広げる
-     （折り返した中途の段や、積んだあとの右に空きを残さない） */
+     （折り返した中途の段や、積んだあとの右に空きを残さない）。
+     積んだ間は寄稿のボタンの下が詰まって見えるので、下の段（.footer-bottom の margin-top）と同じだけ空ける */
   @media (max-width: 900px) {
-    .footer-main { flex-direction: column; }
+    .footer-main { flex-direction: column; gap: 72px; }
     .footer-invite { max-width: none; }
     .footer-links > div { flex: auto; }
   }
@@ -2409,11 +2425,13 @@
   .recommend { margin-top: 56px; padding: 90px 24px 110px; border-top: 1px solid var(--color-border); }
   .recommend-grid {
     display: grid;
-    grid-template-columns: 5fr 4fr 4fr;
+    grid-template-columns: 4fr 4fr 5fr;
     gap: 48px;
     max-width: var(--container-wide);
     margin-inline: auto;
   }
+  /* 号の列が無い記事でも、ランダムの号は右端の広い列に置く */
+  .reco-pick { grid-column: 3; }
   .reco-latest { display: block; }
   .reco-latest-img { margin-bottom: 18px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-card); }
   .reco-latest-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s ease; }
@@ -2472,6 +2490,7 @@
   .reco-gacha-date { margin-bottom: 6px; }
   @media (max-width: 900px) {
     .recommend-grid { grid-template-columns: 1fr; gap: 44px; }
+    .reco-pick { grid-column: auto; }
   }
   @media (max-width: 480px) {
     .reco-gacha-header { gap: 4px 10px; }
@@ -2726,7 +2745,7 @@
   .series-row-posts .card::after { content: none; }
   .series-row-posts .card::before { content: ""; left: -24px; }
   .series-row-posts .card:first-child::before { content: none; }
-  .series-row-posts .card-thumb { margin-bottom: 12px; }
+  .series-row-posts .card-thumb { margin-bottom: 12px; aspect-ratio: 3 / 2; }
   .series-row-posts .card-heading { margin-bottom: 0; font-size: 14px; }
   .series-row-posts .card-summary { margin-top: 10px; }
   .series-row-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; }

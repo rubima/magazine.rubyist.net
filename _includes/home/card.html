@@ -1,6 +1,7 @@
 {%- comment -%} 記事のカード。
     include.trim: 題の頭から落とす連載名。include.summary: 説明文を出す。
-    include.nothumb: 写真の枠ごと出さない。include.noauthor: 著者欄を省く {%- endcomment -%}
+    include.nothumb: 写真の枠ごと出さない。include.noauthor: 著者欄を省く。
+    include.end_rule: 右にも縦罫を引く（最後の段が半端な時の、空き枠との境） {%- endcomment -%}
 {%- assign p = include.post -%}
 {%- assign card_title = p.title -%}
 {%- if include.trim and include.trim != "" -%}
@@ -26,4 +27,7 @@
   {%- unless include.noauthor %}
   <p class="author-chip">{% include author_chip.html post=p wide=true %}</p>
   {%- endunless %}
+  {%- if include.end_rule %}
+  <span class="card-end-rule" aria-hidden="true"></span>
+  {%- endif %}
 </a>
