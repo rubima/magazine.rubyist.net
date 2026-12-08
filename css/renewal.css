@@ -217,6 +217,10 @@
   a { color: var(--color-link); }
 
   main { padding: 0 20px; }
+
+  /* 見出しは文節で折る（Chrome 119+ の BudouX。ほかのブラウザは素の折り返しのまま）。
+     長い地の文には掛けない（行末の凸凹が大きくなる）。見出しでない題と短い説明文は、部品の側で足す */
+  :where(h1, h2, h3, h4, h5, h6) { word-break: auto-phrase; }
 }
 
 @layer components {
@@ -825,7 +829,7 @@
   .rail-toc h4 { margin-bottom: 0.75rem; font-size: 0.65625rem; font-weight: 500; letter-spacing: 0.22em; color: var(--color-text-sub); }
   .rail-toc ul { list-style: none; }
   /* 項目の頭にグレーの点 */
-  .rail-toc li { position: relative; margin-bottom: 0.5rem; padding-left: 13px; line-height: 1.6; }
+  .rail-toc li { position: relative; margin-bottom: 0.5rem; padding-left: 13px; line-height: 1.6; word-break: auto-phrase; }
   .rail-toc li::before {
     content: "";
     position: absolute;
@@ -872,6 +876,7 @@
     font-weight: 700;
     line-height: 1.55;
     color: var(--color-text);
+    word-break: auto-phrase;
     transition: color 0.15s ease;
   }
   .rail-title > a:hover { color: var(--color-accent); }
@@ -913,7 +918,7 @@
   .reco-col h4 { margin-bottom: 1.125rem; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.2em; color: var(--color-text-sub); }
   .reco-col ul { list-style: none; border-top: 1px solid var(--color-border); }
   .reco-col li { border-bottom: 1px solid var(--color-border); }
-  .reco-col li > a { display: block; padding: 0.8125rem 2px; font-size: 0.84375rem; line-height: 1.7; }
+  .reco-col li > a { display: block; padding: 0.8125rem 2px; font-size: 0.84375rem; line-height: 1.7; word-break: auto-phrase; }
   .reco-col li > a:hover { color: var(--color-accent); }
   .reco-col h4 a { transition: color 0.2s ease; }
   .reco-col h4 a:hover { color: var(--color-accent); }
@@ -1365,7 +1370,7 @@
   .vol-chip .pop-name .vol-num { gap: 6px; }
   .vol-chip .pop-name .vol-num-digits { font-size: 4.25rem; line-height: 0.86; }
   .vol-chip .pop-name .vol-num-go { font-size: 1rem; }
-  .vol-chip .pop-name-special { margin-top: 4px; font-size: 1.125rem; line-height: 1.45; }
+  .vol-chip .pop-name-special { margin-top: 4px; font-size: 1.125rem; line-height: 1.45; word-break: auto-phrase; }
   .vol-chip .pop-articles { display: block; margin-top: 1.125rem; font-size: 0.71875rem; line-height: 1.75; color: var(--color-text-sub); }
   /* ポップでは写真を浮かせ、記事の一覧だけ写真の下へ回して枠の幅いっぱいに流す。
      clear を跨ぐと margin-top は消えるので、上の間は padding で取る */
@@ -1808,7 +1813,7 @@
   .search-hit:last-child { border-bottom: 1px solid var(--color-border); }
   .search-hit a { display: block; padding: 1.125rem 0; }
   .search-hit a:hover .search-hit-title { color: var(--color-accent); }
-  .search-hit-title { display: block; font-family: var(--font-sans); font-weight: 700; font-size: 1.125rem; line-height: 1.6; }
+  .search-hit-title { display: block; font-family: var(--font-sans); font-weight: 700; font-size: 1.125rem; line-height: 1.6; word-break: auto-phrase; }
   .search-hit-meta { display: block; margin-top: 4px; font-size: 0.78125rem; letter-spacing: 0.04em; color: var(--color-text-sub); transition: color 0.2s ease; }
   .search-hit-snippet { display: block; margin-top: 0.5rem; font-size: 0.84375rem; line-height: 1.85; color: var(--color-text-sub); overflow-wrap: anywhere; transition: color 0.2s ease; }
   .search-hit a:hover .search-hit-meta, .search-hit a:hover .search-hit-snippet { color: var(--color-text); }
@@ -1856,7 +1861,7 @@
   .footer-invite { max-width: 440px; }
   .footer-main > .footer-links { flex: none; }   /* 狭まったら縮むのは寄稿の案内の側（リンクの字を折らない） */
   .footer-invite h3 { margin-bottom: 0.75rem; font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
-  .footer-invite p { margin-bottom: 1.375rem; font-size: 0.84375rem; line-height: 2.1; color: var(--footer-sub); }
+  .footer-invite p { margin-bottom: 1.375rem; font-size: 0.84375rem; line-height: 2.1; color: var(--footer-sub); word-break: auto-phrase; }
   .footer-share { display: flex; gap: 10px; margin-bottom: 1.625rem; }
   .footer-rule { border-top: 1px solid var(--footer-line); padding-top: 1.375rem; }
   .footer-mail { display: inline-flex; align-items: center; gap: 3px; }
@@ -2090,6 +2095,7 @@
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
     color: var(--color-text);
+    word-break: auto-phrase;
   }
   /* 巻頭言 */
   .vol-foreword {
@@ -2324,6 +2330,7 @@
     padding: 0.5625rem 2px 0.5625rem 4px;
     font-size: 0.90625rem;
     line-height: 1.55;
+    word-break: auto-phrase;
   }
   .backnumber-list a { color: var(--color-text); transition: color 0.2s ease; }
   .backnumber-list a:hover { color: var(--color-accent); }
@@ -2423,8 +2430,8 @@
   .reco-latest-img { margin-bottom: 1.125rem; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-card); }
   .reco-latest-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s ease; }
   .reco-latest:hover .reco-latest-img img { scale: 1.03; }
-  .reco-latest-title { margin-bottom: 0.5rem; font-family: var(--font-serif); font-size: 1.3125rem; font-weight: 600; letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
-  .reco-latest-desc { font-size: 0.8125rem; line-height: 1.9; color: var(--color-text-sub); }
+  .reco-latest-title { margin-bottom: 0.5rem; font-family: var(--font-serif); font-size: 1.3125rem; font-weight: 600; letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); word-break: auto-phrase; }
+  .reco-latest-desc { font-size: 0.8125rem; line-height: 1.9; color: var(--color-text-sub); word-break: auto-phrase; }
   .reco-more { margin-top: 1rem; text-align: right; }
   /* るびまガチャ */
   .reco-gacha { display: block; }
@@ -2473,7 +2480,7 @@
   .reco-gacha-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s ease; }
   .reco-gacha:hover .reco-gacha-img img { scale: 1.03; }
   .reco-gacha-date,
-  .reco-gacha-desc { font-size: 0.8125rem; line-height: 1.9; color: var(--color-text-sub); transition: color 0.2s ease; }
+  .reco-gacha-desc { font-size: 0.8125rem; line-height: 1.9; color: var(--color-text-sub); word-break: auto-phrase; transition: color 0.2s ease; }
   .reco-gacha-date { margin-bottom: 0.375rem; }
   @media (max-width: 900px) {
     .recommend-grid { grid-template-columns: 1fr; gap: 44px; }
@@ -2498,7 +2505,7 @@
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
   }
-  .listing-lead { max-width: 820px; margin-top: 1rem; font-size: 0.90625rem; line-height: 1.9; color: var(--color-text-sub); }
+  .listing-lead { max-width: 820px; margin-top: 1rem; font-size: 0.90625rem; line-height: 1.9; color: var(--color-text-sub); word-break: auto-phrase; }
   .listing-lead a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   .listing-meta { margin-top: 0.625rem; font-size: 0.8125rem; letter-spacing: 0.06em; color: var(--color-text-sub); }
   .listing-more { margin-top: 4rem; padding-top: 1.125rem; border-top: 1px solid var(--color-border); text-align: right; }
@@ -2678,6 +2685,7 @@
     font-size: 0.84375rem;
     font-weight: 700;
     line-height: 1.6;
+    word-break: auto-phrase;
     transition: color 0.2s ease;
   }
   .bn-list a:hover .bn-item-title { color: var(--color-accent); }
@@ -2712,7 +2720,7 @@
   /* ---------- series/index.md（シリーズ一覧） ---------- */
   .series-group + .series-group { margin-top: 6.875rem; }
   .series-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; padding-bottom: 1.125rem; border-bottom: 1px solid var(--color-border); }
-  .series-group-desc { font-size: 0.8125rem; color: var(--color-text-sub); }
+  .series-group-desc { font-size: 0.8125rem; color: var(--color-text-sub); word-break: auto-phrase; }
   @media (max-width: 900px) {
     .series-group + .series-group { margin-top: 5rem; }
   }
@@ -2726,7 +2734,7 @@
   .series-row-title .nobr { white-space: nowrap; }
   /* 矢印は字の下端に揃えると下がって見える */
   .series-row-title .title-link svg { display: inline-block; width: 28px; height: 28px; margin: 0 0 0 2px; vertical-align: -2px; }
-  .series-row-desc { margin-top: 0.625rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); font-size: 0.875rem; line-height: 1.85; color: var(--color-text-sub); }
+  .series-row-desc { margin-top: 0.625rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); font-size: 0.875rem; line-height: 1.85; color: var(--color-text-sub); word-break: auto-phrase; }
   /* タイルはトップの最新記事（.cards の罫線グリッド）と同じあしらい */
   .series-row-posts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 48px; margin-top: 1.75rem; }
   .series-row-posts .card::after { content: none; }
@@ -2768,13 +2776,14 @@
     font-size: 0.78125rem;
     line-height: 1.8;
     color: var(--color-text-sub);
+    word-break: auto-phrase;
   }
 
   /* ---------- _includes/index_toc.md + volume/toc_card.html（号の目次） ----------
      目次は目次原稿の本文（.post-body）の中に置かれるので、本文の組版をここで素に戻す。
      詳細度ゼロ（:where）なので、下の部品の指定は全部これに勝つ */
   :where(.vol-toc) :where(h2, h3, p, ul, ol, li, dl, dt, dd) { margin: 0; padding: 0; }
-  :where(.vol-toc) :where(a) { color: inherit; text-decoration: none; word-break: normal; }
+  :where(.vol-toc) :where(a) { color: inherit; text-decoration: none; word-break: inherit; }   /* 本文のリンクの break-all を継がず、題の文節折りを継ぐ */
   :where(.vol-toc) :where(img) { margin: 0; border-radius: 0; }
   .vol-toc .tile-authors img,
   .vol-toc .tile-authors .noface { width: 22px; height: 22px; border-radius: 50%; }
@@ -2830,7 +2839,6 @@
     font-family: var(--font-serif);
     font-size: 1.75rem;
     line-height: 1.5;
-    word-break: auto-phrase;   /* 文節で折る（Chrome 119+） */
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
   }
@@ -2969,7 +2977,7 @@
     padding: 0.625rem 2px;
     font-size: 0.84375rem;
   }
-  .hero-item-title { font-weight: 700; line-height: 1.65; transition: color 0.2s ease; }
+  .hero-item-title { font-weight: 700; line-height: 1.65; word-break: auto-phrase; transition: color 0.2s ease; }
   .hero-list > li > a:hover .hero-item-title { color: var(--color-accent); }
   .hero-frame { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-card); }
   .hero-slide img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s ease; }
@@ -3032,7 +3040,7 @@
   .home-series + .home-series { margin-top: 5rem; }
   /* 見出しの下に連載の説明（シリーズページと同じ文）。見出しとカードの間（44px）の中に収める */
   .home-series .section-head { margin-bottom: 0.75rem; }
-  .home-series-desc { margin-bottom: 2.25rem; font-size: 0.875rem; line-height: 1.85; color: var(--color-text-sub); }
+  .home-series-desc { margin-bottom: 2.25rem; font-size: 0.875rem; line-height: 1.85; color: var(--color-text-sub); word-break: auto-phrase; }
   /* 広い紙面に小さい段のカードを 5 列 1 行（1 枚の幅が号の目次の小さい段とほぼ同じになる） */
   .home-series .vol-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .home-series .vol-cards .card:first-child::before { content: none; }
@@ -3051,7 +3059,7 @@
   /* ---------- _includes/home/shelf.html ---------- */
   .shelf-head { margin-bottom: 2.75rem; text-align: center; }
   .shelf-head .title-link { justify-content: center; }
-  .shelf-lead { margin-top: 0.625rem; font-size: 0.8125rem; color: var(--color-text-sub); }
+  .shelf-lead { margin-top: 0.625rem; font-size: 0.8125rem; color: var(--color-text-sub); word-break: auto-phrase; }
   .shelf-frame { position: relative; }
   .shelf-more { margin-top: 1.5rem; padding-inline: 48px; text-align: right; }
   @media (max-width: 480px) {
