@@ -1863,13 +1863,15 @@
     display: flex;
     justify-content: space-between;
     gap: 48px;
-    max-width: var(--container-wide);
-    margin-inline: auto;
   }
-  .footer-invite { max-width: 440px; }
+  /* 中身の幅はトップの紙面（.home-wrap）と揃える。左右の余白も .site-footer の padding が .home-wrap と同じ。
+     下の段（.footer-bottom）は上限を付けず、footer の左右いっぱいに張る */
+  .footer-main { max-width: var(--container-home); margin-inline: auto; }
+  /* 案内の文は一文ずつ行を改める（文の途中の半端な所で折らない）。狭くて一文が入らない時は文節で折る */
+  .footer-invite p > span { display: block; word-break: auto-phrase; }
   .footer-main > .footer-links { flex: none; }   /* 狭まったら縮むのは寄稿の案内の側（リンクの字を折らない） */
   .footer-invite h3 { margin-bottom: 12px; font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
-  .footer-invite p { margin-bottom: 22px; font-size: 13.5px; line-height: 2.1; color: var(--fsub); }
+  .footer-invite p { margin-bottom: 32px; font-size: 13.5px; line-height: 2.1; color: var(--fsub); }
   .footer-share { display: flex; gap: 10px; margin-bottom: 26px; }
   .footer-rule { border-top: 1px solid var(--fline); padding-top: 22px; }
   .footer-mail { display: inline-flex; align-items: center; gap: 3px; }
@@ -1895,7 +1897,6 @@
      積んだ間は寄稿のボタンの下が詰まって見えるので、下の段（.footer-bottom の margin-top）と同じだけ空ける */
   @media (max-width: 900px) {
     .footer-main { flex-direction: column; gap: 72px; }
-    .footer-invite { max-width: none; }
     .footer-links > div { flex: auto; }
   }
   @media (max-width: 480px) {
