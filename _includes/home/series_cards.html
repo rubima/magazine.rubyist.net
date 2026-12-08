@@ -1,0 +1,13 @@
+{%- comment -%} 連載の新しい順 4 件。号の目次の大きい段と同じカードを 2 列 × 2 行。trim = 題の頭から落とす連載名 {%- endcomment -%}
+<div class="home-series">
+  <div class="section-head">
+    <h2 class="section-title"><a class="title-link" href="{{ include.href }}">{{ include.title }}{% include icon_chevron.html %}</a></h2>
+  </div>
+  <div class="vol-cards vol-cards-2 vol-cards-feature">
+  {%- for p in include.posts %}
+    {%- assign series_title = p.title | remove_first: include.trim | strip %}
+    {% include volume/toc_card.html post=p title=series_title summary=true heading="h3" vol=true %}
+  {%- endfor %}
+  </div>
+  <p class="home-series-more"><a class="section-more" href="{{ include.href }}">{{ include.title }}一覧{% include icon_chevron.html %}</a></p>
+</div>

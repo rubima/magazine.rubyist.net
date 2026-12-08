@@ -37,6 +37,7 @@
   --radius-card: 14px;
   --container-narrow: 640px;
   --container-wide: 1080px;
+  --container-home: 1344px;     /* トップの紙面の幅。一覧を広く見渡せるように（記事・号のページは読む幅のまま） */
   --container-article: 740px;   /* 記事本文の幅（padding 込み） */
   /* 英数優先 → 日本語 webfont → 各デバイスの日本語フォント */
   --font-sans: "Plus Jakarta Sans", "Noto Sans JP", -apple-system, BlinkMacSystemFont,
@@ -993,7 +994,8 @@
 
   /* ---------- トップページの枠 ---------- */
   .home { padding: 0; }   /* 帯を紙面いっぱいに敷くため、base の main の padding を外す */
-  .home-wrap { max-width: calc(var(--container-wide) + 48px); margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  /* 左右の 48px はヘッダの左右と揃える */
+  .home-wrap { max-width: calc(var(--container-home) + 96px); margin: 0 auto; padding-left: 48px; padding-right: 48px; }
   .home-section { padding-top: 110px; }
 
   .section-head {
@@ -1182,16 +1184,6 @@
   .chip-stack .noface,
   .chip-stack img { box-shadow: 0 0 0 2px var(--color-bg); }
   .chip-stack > * + * { margin-left: -7px; }
-
-  /* ---------- 二大連載 index ---------- */
-  .index-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 200px; }
-  .index-grid > div { position: relative; min-width: 0; }
-  .index-grid > div + div::before {
-    content: "";
-    position: absolute;
-    left: -100px; top: 0; bottom: 0;
-    border-left: 1px solid var(--color-border);
-  }
 
   /* ---------- 本棚（全バックナンバー） ---------- */
   .shelf-band {
@@ -1536,8 +1528,7 @@
       border-top: 1px solid var(--color-border);
     }
     .card:nth-child(2n+1)::after { left: 0; }
-    .index-grid { grid-template-columns: minmax(0, 1fr); gap: 70px; }
-    .index-grid > div + div::before { content: none; }
+    .home-wrap { padding-left: 24px; padding-right: 24px; }
     .home-section { padding-top: 80px; }
     .shelf-band { margin-top: 80px; }
     .site-footer { padding: 56px 24px 0; }
@@ -1570,12 +1561,12 @@
      fill は backwards: 終わったら手を離し、hover の scale 等の邪魔をしない --- */
   .rv:not(.rv-in) { opacity: 0; }
   .rv-in { animation: rv-fade calc(var(--dur-fade) * 1.6) var(--ease-fade) var(--rv-delay, 0s) backwards; }
-  .rv-in :is(.card-thumb, .index-thumb, .bn-photos) { animation: rv-pop var(--dur-pop) var(--ease-pop) var(--rv-delay, 0s) backwards; }
+  .rv-in :is(.card-thumb, .bn-photos) { animation: rv-pop var(--dur-pop) var(--ease-pop) var(--rv-delay, 0s) backwards; }
   @keyframes rv-fade { from { opacity: 0; translate: 0 8px; } }
   @keyframes rv-pop { from { transform: scale(0.9); } }
   @media (prefers-reduced-motion: reduce) {
     .rv:not(.rv-in) { opacity: 1; }
-    .rv-in, .rv-in :is(.card-thumb, .index-thumb, .bn-photos) { animation: none; }
+    .rv-in, .rv-in :is(.card-thumb, .bn-photos) { animation: none; }
   }
   /* 記事の写真（js/renewal.js の .rv-img）。本文の中なのでフェードだけ、タイルより短く */
   .rv-img:not(.rv-in) { opacity: 0; }
@@ -2818,10 +2809,10 @@
   .vol-card:hover .card-summary,
   .vol-card:focus-within .card-summary { color: var(--color-text); }
   /* 重なりをほどくと名前の字が横にずれて揺れるので、顔は場所を取らない scale だけで大きくする */
-  .vol-toc .tile-authors { transition: color 0.2s ease; }
-  .vol-toc .tile-authors :is(img, .noface) { transition: scale 0.25s ease; }
-  .vol-toc :is(.vol-card:hover, .vol-card:focus-within) .tile-authors { color: var(--color-text); }
-  .vol-toc :is(.vol-card:hover, .vol-card:focus-within) .tile-authors :is(img, .noface) { scale: 1.12; }
+  .vol-card .tile-authors { transition: color 0.2s ease; }
+  .vol-card .tile-authors :is(img, .noface) { transition: scale 0.25s ease; }
+  :is(.vol-card:hover, .vol-card:focus-within) .tile-authors { color: var(--color-text); }
+  :is(.vol-card:hover, .vol-card:focus-within) .tile-authors :is(img, .noface) { scale: 1.12; }
   /* 大きい段 */
   .vol-cards-feature { column-gap: 80px; }
   .vol-cards-feature .card::before { left: -40px; }
@@ -2841,8 +2832,6 @@
   /* 写真の無い記事（.vol-card-text）は色面を置かず、題と説明文で読ませる */
   .vol-cards-3 .card-thumb,
   .vol-cards-4 .card-thumb { aspect-ratio: 3 / 2; }
-  .vol-cards-3 .card-heading { margin-bottom: 12px; font-size: 20px; line-height: 1.55; }
-  .vol-cards-3 .card-summary { margin-bottom: 14px; font-size: 13.5px; line-height: 1.9; }
   .vol-card-text .card-summary { -webkit-line-clamp: 8; }
   /* 写真の無い記事は、著者を底へ寄せずに説明文のすぐ下に置く（底へ寄せると写真の丈ぶんの空きが挟まる）。
      写真の無い札だけの段は底で揃える */
@@ -2852,6 +2841,11 @@
   .vol-cards-4 .card-heading { margin-bottom: 12px; font-size: 17px; line-height: 1.55; }
   .vol-cards-4 .card-summary { margin-bottom: 14px; font-size: 12.5px; line-height: 1.85; }
   .vol-cards-4 .tile-authors { font-size: 12px; }
+  /* 中の段の組み。.vol-cards-mid は列の数の違う格子（トップの最新記事の 4 列）にこの組みを着せる印。小さい段より後に置いて勝たせる */
+  .vol-cards-mid .card-thumb { margin-bottom: 16px; }
+  :is(.vol-cards-3, .vol-cards-mid) .card-heading { margin-bottom: 12px; font-size: 20px; line-height: 1.55; }
+  :is(.vol-cards-3, .vol-cards-mid) .card-summary { margin-bottom: 14px; font-size: 13.5px; line-height: 1.9; }
+  .vol-cards-mid .tile-authors { font-size: 12.5px; }
 
   /* 常設記事・外部リンク・編集後記 */
   .vol-extra-out { margin-left: 6px; font-weight: 400; color: var(--color-text-sub); transition: color 0.2s ease; }
@@ -3019,20 +3013,37 @@
   .card-date { margin-bottom: 6px; font-size: 12px; color: var(--color-text-sub); }
   .card-heading { margin-bottom: 10px; font-size: 15.5px; font-weight: 700; line-height: 1.65; transition: color 0.2s ease; }
   .card:hover .card-heading { color: var(--color-accent); }
-  .recent-more { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--color-border); text-align: right; }
+  /* 号の目次のカード（volume/toc_card.html）を着回す。段の頭は見出しが受け持つので上の余白と、下の「すべて」の罫と重なる底の罫を外す */
+  .home .vol-cards { padding-top: 0; border-bottom: 0; }
+  .recent-more,
+  .home-series-more { padding-top: 18px; border-top: 1px solid var(--color-border); text-align: right; }
+  /* 紙面の幅が縮む 901〜1200px あたりでも 4 列に収まるよう、題だけ小さい段の大きさまで縮める */
+  .home-recent .card-heading { font-size: clamp(17px, 1.4vw, 20px); }
 
-  /* ---------- _includes/home/index_list.html ---------- */
-  .index-list { list-style: none; border-top: 1px solid var(--color-border); }
-  .index-list > li { border-bottom: 1px solid var(--color-border); }
-  .index-list > li > a { display: flex; align-items: center; gap: 18px; padding: 16px 2px; }
-  .index-thumb { flex-shrink: 0; width: 88px; height: 62px; overflow: hidden; border-radius: 8px; }
-  .index-thumb img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s ease; }
-  .index-list > li > a:hover .index-thumb img { scale: 1.05; }
-  .index-thumb-none { background: var(--color-tint); }
-  .index-title { font-size: 14px; font-weight: 700; line-height: 1.6; transition: color 0.2s ease; }
-  .index-list > li > a:hover .index-title { color: var(--color-accent); }
-  .index-meta { font-size: 12px; color: var(--color-text-sub); }
-  .index-more { margin-top: 22px; text-align: right; }
+  /* ---------- _includes/home/indexes.html + series_cards.html ---------- */
+  .home-series-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 96px; }
+  /* 左右で段の丈が違っても「一覧」の行は底で揃える */
+  .home-series { position: relative; display: flex; flex-direction: column; min-width: 0; }
+  .home-series-more { margin-top: auto; }
+  .home-series + .home-series::before {
+    content: "";
+    position: absolute;
+    left: -48px; top: 0; bottom: 0;
+    border-left: 1px solid var(--color-border);
+  }
+  /* 半分の幅に大きい段を 2 列で組むので、列の間と題を詰める */
+  .home-series .card-heading { font-size: clamp(20px, 1.7vw, 24px); }
+  @media (min-width: 901px) {
+    .home-series .vol-cards-feature { column-gap: 48px; }
+    .home-series .vol-cards-feature .card::before { left: -24px; }
+    .home-series .vol-cards-feature .card:nth-child(n+3)::after { left: -48px; }
+    .home-series .vol-cards-feature .card:nth-child(2n+1)::after { left: 0; }
+    .home-series .vol-cards-feature .card:last-child:nth-child(2n+1)::after { right: calc(-1 * (100% + 48px)); }
+  }
+  @media (max-width: 900px) {
+    .home-series-grid { grid-template-columns: minmax(0, 1fr); gap: 80px; }
+    .home-series + .home-series::before { content: none; }
+  }
 
   /* ---------- _includes/home/shelf.html ---------- */
   .shelf-head { margin-bottom: 44px; text-align: center; }
