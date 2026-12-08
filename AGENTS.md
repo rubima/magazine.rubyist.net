@@ -131,13 +131,21 @@ X のハンドルは `tools/people_merges.yml` の `x:` に置く。ただし紹
    - `templates` … テンプレの一点物。`_layouts` / `_includes` のファイルごとに節を切る。components より常に勝つ
 2. **md（記事本文・号 index）から使う class は components 層**
 3. **記事本文のタイポグラフィは要素セレクタ**（`.article-body h2` 等）
-4. **class 名は意味で付ける**（`.hero-title`。`.mt-4` のような見た目の名前は付けない）
+4. **class 名は意味で付ける**（`.hero-title`。`.mt-4` のような見た目の名前は付けない）。
+   形は「部品-部分」のケバブケース（`.vol-hero-head`）。変種も同じ `-` で繋ぎ（`.vol-cards-feature` / `.shelf-btn-prev`）、
+   JS が付け外しする状態は `.is-*`（`.is-open`）。BEM の `__` / `--` は使わない。
+   局所の custom property も略さない（`--footer-paper`。`--fp` にしない）
 5. **狭幅の折り目は 900px と 480px の二つ**。`max-width` で書き、同じ要素なら 480px を後に置く
 6. **CSS の入れ子（`&`・ルールの中の `@media`）は使わない**。Safari / iOS 17.2 未満・Chrome 120 未満が丸ごと読み飛ばす
 7. **ダークは `:root` のトークンを差し替えるだけ**。ダークの `:root` は `[data-theme="dark"]` と
    `@media (prefers-color-scheme: dark)` の `:not([data-theme="light"])` の**二か所に同じ中身**がある。両方直すこと。
    部品の側に素の `@media (prefers-color-scheme: dark)` を書かない（OS がダークでスイッチを「ライト」にした人にだけ効く）
-8. **明朝（`--font-serif` / `--font-display`）には `letter-spacing: var(--tracking-serif)` と
+8. **字の大きさは rem、余白・幅・罫は px**。rem はブラウザの文字の大きさの設定に付いていく。
+   px の値が読めるよう `calc(13.5rem / 16)` と書く（16px は `1rem`）。
+   px の箱に収める字（顔の頭文字・背表紙など）と、窓の幅で決める `clamp()` の字は px のまま
+9. **見出しと題・短い説明文は `word-break: auto-phrase`**（文節で折る）。見出しは base 層でまとめて当ててある。
+   長い地の文には掛けない
+10. **明朝（`--font-serif` / `--font-display`）には `letter-spacing: var(--tracking-serif)` と
    `font-feature-settings: var(--feature-serif)` を必ず添える**（書かないと親の字間を継ぐ。仮ロゴ `.brand-logo` の字間だけ別）
 
 ## 罠
