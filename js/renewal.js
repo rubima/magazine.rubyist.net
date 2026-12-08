@@ -890,7 +890,7 @@ function springPill(seg, buttons) {
 })();
 
 // ---------- ヘッダのるびまくん（_includes/rubimakun.svg） ----------
-// 瞬き・ぷるぷる・目線は間をばらして「たまに」（瞬きだけ、初めて見えた時に数回続けて）。マウスが近くに来た時だけ、目線がポインタを追う。
+// 瞬き・ぷるぷる・目線は間をばらして「たまに」（瞬きだけ、初めて見えた時に二度続けて）。マウスが近くに来た時だけ、目線がポインタを追う。
 // 輪郭の d は rAF で毎フレーム作り直す: ゆっくり巡る角丸の揺らぎに、見ている向きの角をゆるめる分と、
 // ぷるぷる（輪郭だけの潰れと角丸の震え。目は据え置き）をバネで足す
 // （SMIL では足し込みができず、CSS の d: path() は Safari が動かない）。
@@ -997,9 +997,9 @@ function rkBody(t) {
   var loop = function (k) {
     timers[k] = setTimeout(function () { acts[k][2](); loop(k); }, rand(acts[k][0], acts[k][1]));
   };
-  // 初めて窓に入った時だけ、ぱちぱち、ぱちっと瞬いて「動く」と気づかせる。そのあと普段の瞬きの番に渡す。
+  // 初めて窓に入った時だけ、ぱちぱちっと二度瞬いて「動く」と気づかせる。そのあと普段の瞬きの番に渡す。
   // 途中で止められたら、次に見えた時にやり直す
-  var GREET = [700, 260, 1100];
+  var GREET = [700, 260];
   var greeted = false;
   var greet = function (i) {
     if (i === GREET.length) { greeted = true; loop('blink'); return; }
