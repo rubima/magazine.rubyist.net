@@ -8,7 +8,7 @@
 #   toc_child    … 号の目次に載っていない子ページ（連載の 2 ページ目・添削のソース等）。シリーズの一覧とおすすめに出さない
 #   author_list / credit_list / guest_list … 書いた人・役割つきの人・登場する人。frontmatter の authors: / guests: から。
 #                  authors: の無い記事は post_author を _data/authors.yml で引く
-#   headline     … 巻頭言の題（本文の頭の見出し）
+#   headline     … 巻頭言の題（本文の頭の見出し）。地の文から始まる巻頭言は frontmatter の headline: で与える
 #
 # 号 index（post.data）に足すもの:
 #   volume     … その号の概要（site.data.home.volumes の 1 件と同じ形。WIP 号にも配る）
@@ -22,7 +22,7 @@
 #
 # 任意の frontmatter:
 #   号 index: hero_image, hero_caption, special_title
-#   記事:     thumbnail_image, thumbnail_position（object-position の値）, thumbnail_text, pickup
+#   記事:     thumbnail_image, thumbnail_position（object-position の値）, thumbnail_text, pickup, headline（巻頭言）
 
 require "cgi"
 require "digest"
