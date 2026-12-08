@@ -277,13 +277,15 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!d) return;
     clearTimeout(hideTimer);
     pop.textContent = '';
-    var photo = el('span', 'pop-photo' + (d.photo ? '' : ' pop-tile'), d.photo ? '' : d.tile);
+    // 写真の無い号は写真の枠ごと出さず、文字を札の幅いっぱいに流す
     if (d.photo) {
+      var photo = el('span', 'pop-photo');
       // 写真はポップを開いた瞬間に src を差す（棚ぜんぶの写真を先読みしない）
       var img = document.createElement('img');
       img.alt = '';
       img.src = imagesBase + d.photo;
       photo.appendChild(img);
+      pop.appendChild(photo);
     }
     var body = el('span', 'pop-body');
     body.appendChild(el('span', 'pop-mast-name', 'Rubyist Magazine'));
@@ -292,7 +294,6 @@ document.addEventListener('DOMContentLoaded', function () {
     if (d.items && d.items.length) {
       body.appendChild(el('span', 'pop-articles', d.items.concat(d.rest ? ['ほか…'] : []).join(' / ')));
     }
-    pop.appendChild(photo);
     pop.appendChild(body);
     pop.classList.add('show');
     var r = spine.getBoundingClientRect();

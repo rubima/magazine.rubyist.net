@@ -494,7 +494,6 @@ module Rubima
         "name" => volume["num"] ? nil : volume["title"].delete_prefix("Rubyist Magazine "),
         "date" => volume["date_label"],
         "photo" => volume["photo"],
-        "tile" => volume["num"] || "特集",
         "items" => posts.first(POP_ITEMS).map { |p| p.data["title"] },
         "rest" => [posts.size - POP_ITEMS, 0].max,
       }
