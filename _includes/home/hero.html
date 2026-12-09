@@ -1,17 +1,17 @@
-{%- comment -%} 1. 最新号。写真は JS が無い・1 枚だけ・「視差効果を減らす」の時は 1 枚目だけ出る（js/renewal.js） {%- endcomment -%}
+{%- comment -%} 1. 最新号。雑誌の表紙の組み: 題字と号数・巻頭言 / 写真 / 号内の記事の三段（900px 以下は縦に積む）。
+    写真は JS が無い・1 枚だけ・「視差効果を減らす」の時は 1 枚目だけ出る（js/renewal.js） {%- endcomment -%}
 {%- assign latest = site.data.home.latest -%}
 <div class="hero-band" id="latest">
   <section class="home-wrap">
+    <p class="hero-copy">『るびま』は、Ruby に関する技術記事はもちろんのこと、Rubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。</p>
     <div class="hero-grid">
-      <div>
-        <p class="hero-eyebrow"><span class="hero-mast">Rubyist Magazine</span><span class="hero-date">{{ latest.date_label }}</span></p>
+      <div class="hero-id">
+        <p class="hero-eyebrow"><span class="hero-badge">最新号</span><span class="hero-date">{{ latest.date_label }}</span></p>
+        <p class="hero-mast">Rubyist Magazine</p>
         <h1 class="hero-title"><a href="{{ base }}{{ latest.url }}"{% if latest.num %} aria-label="Rubyist Magazine {{ latest.num }} 号"{% endif %}>{% if latest.num %}{% include volume_num.html num=latest.num %}{% else %}{{ latest.title }}{% endif %}</a></h1>
-        <ul class="hero-list">
-        {%- for p in latest.posts limit: 6 %}
-          <li><a href="{{ base }}{{ p.url }}"><span class="hero-item-title">{{ p.title }}</span><span class="hc-author">{% include author_chip.html post=p %}</span></a></li>
-        {%- endfor %}
-        </ul>
-        <a class="btn" href="{{ base }}{{ latest.url }}">{% if latest.num %}{{ latest.num }} 号{% else %}この号{% endif %}を読む{% include icon_chevron.html %}</a>
+        {%- if site.data.home.latest_foreword %}
+        {% include foreword_link.html e=site.data.home.latest_foreword %}
+        {%- endif %}
       </div>
       {%- assign slides = latest.slides -%}
       {%- if slides.size > 0 %}
@@ -38,6 +38,14 @@
         </div>
       </div>
       {%- endif %}
+      <div class="hero-side">
+        <ul class="hero-list">
+        {%- for p in latest.posts limit: 6 %}
+          <li><a href="{{ base }}{{ p.url }}"><span class="hero-item-title">{{ p.title }}</span><span class="hc-author">{% include author_chip.html post=p %}</span></a></li>
+        {%- endfor %}
+        </ul>
+        <a class="btn" href="{{ base }}{{ latest.url }}">{% if latest.num %}{{ latest.num }} 号{% else %}この号{% endif %}を読む{% include icon_chevron.html %}</a>
+      </div>
     </div>
   </section>
 </div>

@@ -466,6 +466,33 @@
   .tile-authors .noface { font-size: 10.5px; }
   .tile-authors .chip-name { white-space: normal; }
 
+  /* ---------- 巻頭言の札（_includes/foreword_link.html。号のページの頭・トップのヒーロー） ---------- */
+  .vol-foreword {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+  }
+  /* 紹介文との間の短い罫は「巻頭言」の字の幅に揃える（align-items: flex-start で幅が字に縮む） */
+  .vol-foreword-label { padding-top: 24px; border-top: 1px solid var(--color-border); font-size: calc(14rem / 16); font-weight: 700; line-height: 1.6; transition: color 0.2s ease; }
+  .vol-foreword-title {
+    font-family: var(--font-serif);
+    font-size: calc(26rem / 16);
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+    word-break: auto-phrase;
+    transition: color 0.2s ease;
+  }
+  .vol-foreword > .tile-authors { margin-top: 4px; transition: color 0.2s ease; }
+  .vol-foreword > .tile-authors :is(img, .noface) { transition: scale 0.25s ease; }
+  .vol-foreword:is(:hover, :focus-visible) :is(.vol-foreword-label, .vol-foreword-title) { color: var(--color-accent); }
+  .vol-foreword:is(:hover, :focus-visible) > .tile-authors { color: var(--color-text); }
+  .vol-foreword:is(:hover, :focus-visible) > .tile-authors :is(img, .noface) { scale: 1.12; }
+
   /* ---------- 本文の素地（記事と号 index で共用） ---------- */
   .post-body h1, .post-body h2 { font-size: calc(22rem / 16); margin: 2.2em 0 0.6em; line-height: 1.5; }
   .post-body h3 { font-size: calc(18rem / 16); margin: 2em 0 0.5em; }
@@ -2099,32 +2126,6 @@
     color: var(--color-text);
     word-break: auto-phrase;
   }
-  /* 巻頭言 */
-  .vol-foreword {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-    color: inherit;
-    text-decoration: none;
-  }
-  /* 紹介文との間の短い罫は「巻頭言」の字の幅に揃える（align-items: flex-start で幅が字に縮む） */
-  .vol-foreword-label { padding-top: 24px; border-top: 1px solid var(--color-border); font-size: calc(14rem / 16); font-weight: 700; line-height: 1.6; transition: color 0.2s ease; }
-  .vol-foreword-title {
-    font-family: var(--font-serif);
-    font-size: calc(26rem / 16);
-    font-weight: 700;
-    line-height: 1.5;
-    letter-spacing: var(--tracking-serif);
-    font-feature-settings: var(--feature-serif);
-    word-break: auto-phrase;
-    transition: color 0.2s ease;
-  }
-  .vol-foreword > .tile-authors { margin-top: 4px; transition: color 0.2s ease; }
-  .vol-foreword > .tile-authors :is(img, .noface) { transition: scale 0.25s ease; }
-  .vol-foreword:is(:hover, :focus-visible) :is(.vol-foreword-label, .vol-foreword-title) { color: var(--color-accent); }
-  .vol-foreword:is(:hover, :focus-visible) > .tile-authors { color: var(--color-text); }
-  .vol-foreword:is(:hover, :focus-visible) > .tile-authors :is(img, .noface) { scale: 1.12; }
   .vol-title {
     margin-top: -10px;   /* 大きな数字は行の上に空きを抱えている */
     font-family: var(--font-display);
@@ -2227,7 +2228,7 @@
     .vol-hero-id { padding-right: 0; }
     .vol-hero-side { max-width: none; margin-top: 20px; padding: 0; border-left: 0; }
     .vol-hero-copy { font-size: calc(15rem / 16); }
-    .vol-foreword-title { font-size: calc(21rem / 16); }
+    .vol-hero .vol-foreword-title { font-size: calc(21rem / 16); }
     .vol-mast-name { font-size: calc(17rem / 16); }
     .vol-title { margin-top: 2px; font-size: calc(34rem / 16); }
     .vol-title .vol-num-digits { font-size: calc(104rem / 16); }
@@ -2949,63 +2950,96 @@
   }
 
   /* ---------- _includes/home/hero.html ---------- */
-  .hero-band { padding-top: 64px; padding-bottom: 78px; background: var(--color-bg-soft); }
-  .hero-grid { display: grid; grid-template-columns: 5fr 6fr; align-items: center; gap: 64px; }
-  .hero-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
-  .hero-mast { font-size: 1rem; font-weight: 700; line-height: 1.4; letter-spacing: 0.38em; text-transform: uppercase; }
-  .hero-date { position: relative; top: 1px; display: flex; flex: 1; align-items: center; gap: 14px; font-size: calc(12.5rem / 16); letter-spacing: 0.08em; color: var(--color-text-sub); }
-  .hero-date::before { content: ""; flex: 1; border-top: 1px solid var(--color-border); }
+  .hero-band { padding-top: 56px; padding-bottom: 48px; background: var(--color-bg-soft); }
+  .hero-copy {
+    margin-bottom: 48px;
+    font-family: var(--font-serif);
+    font-size: calc(17rem / 16);
+    line-height: 1.9;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+    text-align: center;
+    word-break: auto-phrase;
+  }
+  /* 三段の幅は 5 : 9 : 5。写真の段の下に操作部が付くので、左右の段は写真の高さに合わせて中ほどに置く */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 9fr) minmax(0, 5fr);
+    align-items: start;
+    gap: 44px;
+  }
+  .hero-id { align-self: center; margin-bottom: 36px; }
+  .hero-side { align-self: center; }
+  /* 題字と号数の字は段の幅で決める（窓の幅で決めると 900〜1100px の三段で段からはみ出す） */
+  .hero-id { container-type: inline-size; }
+  .hero-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 22px; }
+  .hero-badge {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--color-ruby);
+    color: var(--color-on-ruby);
+    font-size: calc(12.5rem / 16);
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+  }
+  .hero-date { font-size: calc(17rem / 16); font-weight: 500; letter-spacing: 0.1em; }
+  .hero-mast { font-size: min(calc(20rem / 16), 6.2cqi); font-weight: 700; line-height: 1.4; letter-spacing: 0.32em; white-space: nowrap; text-transform: uppercase; }
   .hero-title {
-    margin-top: -6px;   /* 大きな数字は行の上に空きを抱えている */
-    margin-bottom: 12px;
+    margin-bottom: 30px;
     font-family: var(--font-display);
     font-size: calc(46rem / 16);
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.2;
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
   }
   .hero-title a { transition: color 0.2s ease; }
-  .hero-title .vol-num-digits { font-size: calc(104rem / 16); }
-  .hero-title .vol-num-go { font-size: calc(24rem / 16); }
+  .hero-title .vol-num { gap: 4px; }
+  .hero-title .vol-num-digits { font-size: min(40cqi, 150px); letter-spacing: -0.02em; }
+  .hero-title .vol-num-go { font-size: min(8.5cqi, 32px); }
   .hero-title a:hover { color: var(--color-accent); }
-  .hero-list { margin-bottom: 24px; list-style: none; border-top: 1px solid var(--color-border); }
+  .hero-id .vol-foreword-label { padding-top: 26px; }
+  .hero-id .vol-foreword-title { font-size: calc(30rem / 16); }
+  .hero-frame { position: relative; aspect-ratio: 6 / 5; overflow: hidden; border-radius: 32px; }
+  .hero-slide img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s ease; }
+  .hero-slide:hover img { scale: 1.02; }
+  .hero-foot { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 14px; }
+  /* 操作部は hidden 属性付きで出て、JS が動ける時だけ外す。
+     display: flex は UA の [hidden] に勝ってしまうので、[hidden] の時は隠すと明示する */
+  .hero-controls { display: flex; align-items: center; gap: 8px; }
+  .hero-controls[hidden] { display: none; }
+  .hero-cap { min-width: 0; font-size: calc(11rem / 16); text-align: center; color: var(--color-text-sub); }
+  .hero-list { margin-bottom: 30px; list-style: none; border-top: 1px solid var(--color-border); }
   .hero-list > li { border-bottom: 1px solid var(--color-border); }
   .hero-list > li > a {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 10px 2px;
-    font-size: calc(13.5rem / 16);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px 2px;
+    font-size: calc(14rem / 16);
   }
-  .hero-item-title { font-weight: 700; line-height: 1.65; word-break: auto-phrase; transition: color 0.2s ease; }
+  .hero-list .hc-author { max-width: 100%; font-size: calc(11rem / 16); }
+  .hero-item-title { font-weight: 700; line-height: 1.6; word-break: auto-phrase; transition: color 0.2s ease; }
   .hero-list > li > a:hover .hero-item-title { color: var(--color-accent); }
-  .hero-frame { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-card); }
-  .hero-slide img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s ease; }
-  .hero-slide:hover img { scale: 1.02; }
-  .hero-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 10px; }
-  /* 操作部は hidden 属性付きで出て、JS が動ける時だけ外す。
-     display: flex は UA の [hidden] に勝ってしまうので、[hidden] の時は隠すと明示する */
-  .hero-controls { display: flex; flex-shrink: 0; align-items: center; gap: 8px; }
-  .hero-controls[hidden] { display: none; }
-  .hero-cap { min-width: 0; margin-left: auto; font-size: calc(11rem / 16); text-align: right; color: var(--color-text-sub); }
   @media (max-width: 900px) {
     .hero-band { padding-top: 40px; padding-bottom: 56px; }
+    .hero-copy { margin-bottom: 32px; font-size: calc(15rem / 16); text-align: left; }
     .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .hero-mast { font-size: calc(14rem / 16); }
-    .hero-title { margin-top: 2px; font-size: calc(34rem / 16); }
-    .hero-title .vol-num-digits { font-size: calc(88rem / 16); }
+    .hero-id { margin-bottom: 0; }
+    .hero-title .vol-num-digits { font-size: min(36cqi, 150px); }
+    .hero-title .vol-num-go { font-size: min(7.5cqi, 32px); }
+    .hero-id .vol-foreword-title { font-size: calc(24rem / 16); }
+    .hero-frame { border-radius: 24px; }
   }
   @media (max-width: 480px) {
-    .hero-eyebrow { flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 0; }
-    .hero-date { top: 0; flex: none; }
-    .hero-date::before { content: none; }
-    .hero-mast { font-size: calc(12.5rem / 16); }
-    .hero-title { font-size: calc(29rem / 16); }
-    .hero-title .vol-num-digits { font-size: calc(72rem / 16); }
-    .hero-title .vol-num-go { font-size: calc(20rem / 16); }
-    .hero-list > li > a { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .hero-band { padding-top: 32px; }
+    .hero-mast { letter-spacing: 0.28em; }
+    .hero-date { font-size: calc(15rem / 16); }
+    .hero-title { margin-bottom: 24px; }
+    .hero-id .vol-foreword-title { font-size: calc(21rem / 16); }
+    .hero-frame { border-radius: 18px; }
   }
 
   /* ---------- _includes/home/recent.html + card.html ---------- */
