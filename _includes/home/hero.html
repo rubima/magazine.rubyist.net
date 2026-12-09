@@ -20,21 +20,14 @@
           <a class="hero-slide{% if forloop.first %} is-active{% endif %}" href="{{ base }}{{ latest.url }}"{% unless forloop.first %} tabindex="-1" aria-hidden="true"{% endunless %}><img src="{{ base }}{{ site.baseurl }}/images/{{ s.image }}"{% include img_pos.html image=s.image %} alt="{{ s.caption | remove: ' より' | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async"></a>
         {%- endfor %}
         </figure>
-        <div class="hero-foot">
-          {%- if slides.size > 1 %}
-          <div class="hero-controls" hidden>
-            <button class="hero-toggle" type="button" aria-label="一時停止"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-            {%- for s in slides %}
-            <button class="hero-dot{% if forloop.first %} is-active{% endif %}" type="button" aria-label="{{ forloop.index }} 枚目"{% if forloop.first %} aria-current="true"{% endif %}></button>
-            {%- endfor %}
-          </div>
-          {%- endif %}
-          <div class="hero-cap">
+        {%- if slides.size > 1 %}
+        <div class="hero-controls" hidden>
+          <button class="hero-toggle" type="button" aria-label="一時停止"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
           {%- for s in slides %}
-            <p{% if forloop.first %} class="is-active"{% endif %}>{{ s.caption }}</p>
+          <button class="hero-dot{% if forloop.first %} is-active{% endif %}" type="button" aria-label="{{ forloop.index }} 枚目"{% if forloop.first %} aria-current="true"{% endif %}></button>
           {%- endfor %}
-          </div>
         </div>
+        {%- endif %}
       </div>
       {%- endif %}
       <div class="hero-side">

@@ -632,7 +632,6 @@ function springPill(seg, buttons) {
   var slides = show.querySelectorAll('.hero-slide');
   var controls = show.querySelector('.hero-controls');
   if (slides.length < 2 || !controls) return;
-  var caps = show.querySelectorAll('.hero-cap > p');
   var dots = show.querySelectorAll('.hero-dot');
   var toggle = show.querySelector('.hero-toggle');
   var INTERVAL = 6000;
@@ -640,7 +639,7 @@ function springPill(seg, buttons) {
   var cur = 0, timer = null, userPaused = reduce, hovering = false;
 
   function go(n) {
-    [slides, caps, dots].forEach(function (list) {
+    [slides, dots].forEach(function (list) {
       if (list[cur]) list[cur].classList.remove('is-active');
       if (list[n]) list[n].classList.add('is-active');
     });
