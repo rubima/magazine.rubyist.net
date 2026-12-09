@@ -1,44 +1,48 @@
-{%- comment -%} 1. 最新号。雑誌の表紙の組み: 左に写真、右に題字と号数・巻頭言・号内の記事（900px 以下は 題字 → 写真 → 巻頭言 → 記事 の順に積む）。
-    写真は JS が無い・1 枚だけ・「視差効果を減らす」の時は 1 枚目だけ出る（js/renewal.js） {%- endcomment -%}
+{%- comment -%} 1. 最新号。雑誌の表紙の組み: 左半分を写真の升（一辺 = 帯の丈 / 2 の正方形を 3 列 × 2 段、右に寄せて左の列は裁ち落とし）、
+    右半分に題字と号数・巻頭言・号内の記事。右下の角はページがめくれていて、るびまくんが覗く。
+    写真の升は飾り（リンクも alt も付けず、読み上げない）。各升に写真を全部重ねておき、JS が is-active を一つずつ送って順繰りに入れ替える
+    （js/renewal.js。JS が無い・「視差効果を減らす」の時は最初の並びのまま止まる） {%- endcomment -%}
 {%- assign latest = site.data.home.latest -%}
+{%- assign photos = latest.cover_photos -%}
+{%- assign label = 'この号' -%}{%- if latest.num %}{%- capture label %}{{ latest.num }} 号{% endcapture %}{%- endif -%}
 <div class="hero-band" id="latest">
-  <section class="home-wrap">
-    <div class="hero-grid">
+  <div class="hero-cover">
+    {%- if photos.size > 0 %}
+    <div class="hero-photos">
+      <div class="hero-tiles" aria-hidden="true">
+        {%- for t in (1..6) %}
+        {%- assign first = forloop.index0 | modulo: photos.size %}
+        <div class="hero-tile">
+          {%- for s in photos %}<img src="{{ base }}{{ site.baseurl }}/images/{{ s.image }}"{% include img_pos.html image=s.image %}{% if forloop.index0 == first %} class="is-active"{% endif %} alt="" decoding="async">{% endfor -%}
+        </div>
+        {%- endfor %}
+      </div>
+      <p class="hero-copy"><span>『るびま』は、Ruby に関する技術記事はもちろんのこと、</span><span>Rubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。</span></p>
+      {%- if photos.size > 1 %}
+      <button class="hero-toggle" type="button" aria-label="写真の入れ替えを一時停止" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+      {%- endif %}
+    </div>
+    {%- endif %}
+    <div class="hero-body">
       <div class="hero-id">
         <p class="hero-eyebrow"><span class="hero-badge">最新号</span><span class="hero-date">{{ latest.date_label }}</span></p>
         <p class="hero-mast">Rubyist Magazine</p>
-        <h1 class="hero-title"><a href="{{ base }}{{ latest.url }}"{% if latest.num %} aria-label="Rubyist Magazine {{ latest.num }} 号"{% endif %}>{% if latest.num %}{% include volume_num.html num=latest.num %}{% else %}{{ latest.title }}{% endif %}</a></h1>
+        <div class="hero-title-row">
+          <h1 class="hero-title"><a href="{{ base }}{{ latest.url }}"{% if latest.num %} aria-label="Rubyist Magazine {{ latest.num }} 号"{% endif %}>{% if latest.num %}{% include volume_num.html num=latest.num %}{% else %}{{ latest.title }}{% endif %}</a></h1>
+          <a class="btn hero-read" href="{{ base }}{{ latest.url }}" aria-label="{{ label }}を読む">読む{% include icon_chevron.html %}</a>
+        </div>
       </div>
       {%- if site.data.home.latest_foreword %}
       <div class="hero-foreword">{% include foreword_link.html e=site.data.home.latest_foreword %}</div>
       {%- endif %}
-      {%- assign slides = latest.slides -%}
-      {%- if slides.size > 0 %}
-      <div class="hero-show" role="region" aria-roledescription="carousel" aria-label="{% if latest.num %}{{ latest.num }} 号{% else %}この号{% endif %}の写真">
-        <figure class="hero-frame">
-        {%- for s in slides %}
-          <a class="hero-slide{% if forloop.first %} is-active{% endif %}" href="{{ base }}{{ latest.url }}"{% unless forloop.first %} tabindex="-1" aria-hidden="true"{% endunless %}><img src="{{ base }}{{ site.baseurl }}/images/{{ s.image }}"{% include img_pos.html image=s.image %} alt="{{ s.caption | remove: ' より' | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async"></a>
-        {%- endfor %}
-        </figure>
-        {%- if slides.size > 1 %}
-        <div class="hero-controls" hidden>
-          <button class="hero-toggle" type="button" aria-label="一時停止"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-          {%- for s in slides %}
-          <button class="hero-dot{% if forloop.first %} is-active{% endif %}" type="button" aria-label="{{ forloop.index }} 枚目"{% if forloop.first %} aria-current="true"{% endif %}></button>
-          {%- endfor %}
-        </div>
-        {%- endif %}
-      </div>
-      {%- endif %}
-      <div class="hero-side">
-        <ul class="hero-list">
-        {%- for p in latest.posts limit: 6 %}
-          <li><a href="{{ base }}{{ p.url }}"><span class="hero-item-title">{{ p.title }}</span><span class="hc-author">{% include author_chip.html post=p %}</span></a></li>
-        {%- endfor %}
-        </ul>
-        <a class="hero-more" href="{{ base }}{{ latest.url }}">{% if latest.num %}{{ latest.num }} 号{% else %}この号{% endif %}を読む{% include icon_chevron.html %}</a>
-      </div>
+      <ul class="hero-list">
+      {%- for p in latest.posts limit: 6 %}
+        <li><a href="{{ base }}{{ p.url }}"><span class="hero-item-title">{{ p.title }}</span><span class="hc-author">{% include author_chip.html post=p %}</span></a></li>
+      {%- endfor %}
+      </ul>
+      <a class="hero-more" href="{{ base }}{{ latest.url }}">{{ label }}を読む{% include icon_chevron.html %}</a>
     </div>
-    <p class="hero-copy">『るびま』は、Ruby に関する技術記事はもちろんのこと、Rubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。</p>
-  </section>
+    {%- comment -%} 右下のめくれ。「号を読む」と組で動く（どちらに乗っても、めくれが深くなってるびまくんが浮く）。同じ行き先なのでタブでは止めない {%- endcomment -%}
+    <a class="hero-curl" href="{{ base }}{{ latest.url }}" tabindex="-1" aria-hidden="true"><span class="hero-curl-kun">{% include rubimakun.svg %}</span><span class="hero-curl-flap"></span></a>
+  </div>
 </div>
