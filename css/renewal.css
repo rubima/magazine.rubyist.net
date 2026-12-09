@@ -2950,58 +2950,63 @@
   }
 
   /* ---------- _includes/home/hero.html ---------- */
-  .hero-band { padding-top: 56px; padding-bottom: 48px; background: var(--color-bg-soft); }
-  .hero-copy {
-    margin-bottom: 48px;
-    font-family: var(--font-serif);
-    font-size: calc(17rem / 16);
-    line-height: 1.9;
-    letter-spacing: var(--tracking-serif);
-    font-feature-settings: var(--feature-serif);
-    text-align: center;
-    word-break: auto-phrase;
-  }
-  /* 三段の幅は 5 : 9 : 5。写真の段の下に操作部が付くので、左右の段は写真の高さに合わせて中ほどに置く */
+  .hero-band { padding-top: 64px; padding-bottom: 56px; background: var(--color-bg-soft); }
+  /* 左に写真、右に 題字と号数 / 巻頭言 / 記事。写真は右の三つの段をまたぐ。
+     900px 以下は 題字 → 写真 → 巻頭言 → 記事 の順に積む（号数を最初に見せる） */
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 9fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "show id" "show foreword" "show side";
     align-items: start;
-    gap: 44px;
+    gap: 0 56px;
+    max-width: var(--container-wide);
+    margin-inline: auto;
   }
-  .hero-id { align-self: center; margin-bottom: 36px; }
-  .hero-side { align-self: center; }
-  /* 題字と号数の字は段の幅で決める（窓の幅で決めると 900〜1100px の三段で段からはみ出す） */
-  .hero-id { container-type: inline-size; }
-  .hero-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 22px; }
+  /* 写真は右の段の丈いっぱいに伸ばす（写真は absolute で丈を持たないので、丈は右の段が決める） */
+  .hero-show { grid-area: show; align-self: stretch; display: flex; flex-direction: column; }
+  .hero-foreword { grid-area: foreword; }
+  .hero-side { grid-area: side; }
+  /* 題字と号数の字は段の幅で決める（窓の幅で決めると 900〜1100px で段からはみ出す） */
+  .hero-id { grid-area: id; container-type: inline-size; }
+  .hero-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 20px; }
+  /* 札は墨の面。赤い面はボタンと「今ここ」に取っておく（DESIGN.md トンマナ） */
   .hero-badge {
-    padding: 4px 12px;
+    padding: 5px 14px;
     border-radius: 999px;
-    background: var(--color-ruby);
-    color: var(--color-on-ruby);
-    font-size: calc(12.5rem / 16);
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-size: calc(13rem / 16);
     font-weight: 700;
     line-height: 1.5;
     letter-spacing: 0.08em;
   }
-  .hero-date { font-size: calc(17rem / 16); font-weight: 500; letter-spacing: 0.1em; }
-  .hero-mast { font-size: min(calc(20rem / 16), 6.2cqi); font-weight: 700; line-height: 1.4; letter-spacing: 0.32em; white-space: nowrap; text-transform: uppercase; }
+  .hero-date { font-size: calc(19rem / 16); font-weight: 500; letter-spacing: 0.06em; }
+  .hero-mast { font-size: min(calc(30rem / 16), 5.4cqi); font-weight: 700; line-height: 1.3; letter-spacing: 0.24em; white-space: nowrap; text-transform: uppercase; }
   .hero-title {
-    margin-bottom: 30px;
+    margin-top: 2px;
+    margin-bottom: 18px;
     font-family: var(--font-display);
     font-size: calc(46rem / 16);
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.1;
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
   }
   .hero-title a { transition: color 0.2s ease; }
   .hero-title .vol-num { gap: 4px; }
-  .hero-title .vol-num-digits { font-size: min(40cqi, 150px); letter-spacing: -0.02em; }
-  .hero-title .vol-num-go { font-size: min(8.5cqi, 32px); }
+  .hero-title .vol-num-digits { font-size: min(30cqi, 170px); letter-spacing: -0.02em; }
+  .hero-title .vol-num-go { font-size: min(6.4cqi, 36px); }
   .hero-title a:hover { color: var(--color-accent); }
-  .hero-id .vol-foreword-label { padding-top: 26px; }
-  .hero-id .vol-foreword-title { font-size: calc(30rem / 16); }
-  .hero-frame { position: relative; aspect-ratio: 6 / 5; overflow: hidden; border-radius: 32px; }
+  /* 巻頭言は一行に寝かせる: 「巻頭言」・題・書いた人（右寄せ） */
+  .hero-foreword .vol-foreword { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding-bottom: 14px; }
+  .hero-foreword .vol-foreword-label { flex-shrink: 0; padding-top: 0; border-top: 0; font-size: calc(13rem / 16); }
+  .hero-foreword .vol-foreword-title { min-width: 0; font-size: calc(24rem / 16); line-height: 1.4; }
+  .hero-foreword .vol-foreword > .tile-authors { margin-top: 0; margin-left: auto; font-size: calc(11rem / 16); }
+  .hero-foreword .tile-authors .chip-name { white-space: nowrap; }
+  .hero-foreword .tile-authors img,
+  .hero-foreword .tile-authors .noface { width: 18px; height: 18px; }
+  .hero-frame { position: relative; flex: 1; min-height: 360px; overflow: hidden; border-radius: 32px; }
   .hero-slide img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s ease; }
   .hero-slide:hover img { scale: 1.02; }
   .hero-foot { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 14px; }
@@ -3010,36 +3015,64 @@
   .hero-controls { display: flex; align-items: center; gap: 8px; }
   .hero-controls[hidden] { display: none; }
   .hero-cap { min-width: 0; font-size: calc(11rem / 16); text-align: center; color: var(--color-text-sub); }
-  .hero-list { margin-bottom: 30px; list-style: none; border-top: 1px solid var(--color-border); }
+  .hero-list { list-style: none; border-top: 1px solid var(--color-border); }
   .hero-list > li { border-bottom: 1px solid var(--color-border); }
   .hero-list > li > a {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    padding: 12px 2px;
-    font-size: calc(14rem / 16);
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 2px;
+    font-size: calc(13rem / 16);
   }
-  .hero-list .hc-author { max-width: 100%; font-size: calc(11rem / 16); }
-  .hero-item-title { font-weight: 700; line-height: 1.6; word-break: auto-phrase; transition: color 0.2s ease; }
+  .hero-list .hc-author { max-width: 40%; }
+  .hero-item-title { font-weight: 700; line-height: 1.65; word-break: auto-phrase; transition: color 0.2s ease; }
   .hero-list > li > a:hover .hero-item-title { color: var(--color-accent); }
+  .hero-more {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    margin-top: 14px;
+    font-size: calc(14rem / 16);
+    font-weight: 700;
+    color: var(--color-text-sub);
+    transition: color 0.2s ease;
+  }
+  .hero-more svg { width: 18px; height: 18px; fill: currentColor; transition: transform 0.2s ease; }
+  .hero-more:hover { color: var(--color-accent); }
+  .hero-more:hover svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
+  .hero-copy {
+    margin-top: 48px;
+    font-family: var(--font-serif);
+    font-size: calc(17rem / 16);
+    line-height: 1.9;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+    text-align: center;
+    word-break: auto-phrase;
+  }
   @media (max-width: 900px) {
-    .hero-band { padding-top: 40px; padding-bottom: 56px; }
-    .hero-copy { margin-bottom: 32px; font-size: calc(15rem / 16); text-align: left; }
-    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .hero-id { margin-bottom: 0; }
-    .hero-title .vol-num-digits { font-size: min(36cqi, 150px); }
-    .hero-title .vol-num-go { font-size: min(7.5cqi, 32px); }
-    .hero-id .vol-foreword-title { font-size: calc(24rem / 16); }
-    .hero-frame { border-radius: 24px; }
+    .hero-band { padding-top: 40px; padding-bottom: 48px; }
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-template-areas: "id" "show" "foreword" "side";
+      gap: 28px;
+    }
+    .hero-title { margin-bottom: 0; }
+    .hero-foreword .vol-foreword { padding-bottom: 0; }
+    .hero-foreword .vol-foreword-title { font-size: calc(24rem / 16); }
+    .hero-frame { flex: none; min-height: 0; aspect-ratio: 7 / 6; border-radius: 24px; }
+    .hero-copy { margin-top: 36px; font-size: calc(15rem / 16); text-align: left; }
   }
   @media (max-width: 480px) {
     .hero-band { padding-top: 32px; }
-    .hero-mast { letter-spacing: 0.28em; }
-    .hero-date { font-size: calc(15rem / 16); }
-    .hero-title { margin-bottom: 24px; }
-    .hero-id .vol-foreword-title { font-size: calc(21rem / 16); }
+    .hero-date { font-size: calc(16rem / 16); }
+    .hero-mast { letter-spacing: 0.2em; }
+    .hero-foreword .vol-foreword-title { font-size: calc(21rem / 16); }
     .hero-frame { border-radius: 18px; }
+    .hero-list > li > a { flex-direction: column; align-items: flex-start; gap: 4px; }
   }
 
   /* ---------- _includes/home/recent.html + card.html ---------- */
