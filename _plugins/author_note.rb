@@ -197,7 +197,7 @@ module Rubima
       heads.each do |seg|
         text = normalize(text_of(seg[:head]))
         owner = (authors - owners.values).find do |a|
-          a.values_at("key", "name", "fullname", "github", "x").compact.any? { |label| text.include?(normalize(label)) }
+          a.values_at("key", "name", "github", "x").compact.any? { |label| text.include?(normalize(label)) }
         end
         owners[seg] = owner if owner
       end

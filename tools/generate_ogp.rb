@@ -28,13 +28,10 @@ ACCENT = '#b8273f'
 
 FileUtils.mkdir_p(OUT)
 
-AUTHORS = YAML.load_file(File.join(ROOT, '_data', 'authors.yml'))
-
-# post_author（台帳キーのカンマ区切り）を表示名にする。台帳に無ければキーのまま
-def author_names(raw)
-  raw.to_s.split(/\s*[,、]\s*/).reject(&:empty?).map do |key|
-    ((AUTHORS[key] || {})['name'] || key).tr('　', ' ')
-  end.join('・')
+# 書いた人の名前。記事ページのタイトル下と同じく role: の付いた人（訳・編集など）は出さない
+def author_names(authors)
+  Array(authors).select { |a| a.is_a?(Hash) && a['role'].to_s.strip.empty? }
+                .map { |a| a['name'].to_s.tr('　', ' ').strip }.reject(&:empty?).join('・')
 end
 
 def first_image(body)
@@ -70,7 +67,7 @@ posts.each do |path|
   end
 
   title  = fm['title'].to_s
-  author = author_names(fm['post_author'])
+  author = author_names(fm['authors'])
   photo  = first_image(body)
 
   footer = author.empty? ? 'Rubyist Magazine' : "#{author} ・ Rubyist Magazine"

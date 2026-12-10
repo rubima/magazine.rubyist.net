@@ -6,8 +6,7 @@
 #   volume_url   … その号の目次の URL
 #   volume_label … 特集号（号数の無い号）の記事にだけ。号の題
 #   toc_child    … 号の目次に載っていない子ページ（連載の 2 ページ目・添削のソース等）。シリーズの一覧とおすすめに出さない
-#   author_list / credit_list / guest_list … 書いた人・役割つきの人・登場する人。frontmatter の authors: / guests: から。
-#                  authors: の無い記事は post_author を _data/authors.yml で引く
+#   author_list / credit_list / guest_list … 書いた人・役割つきの人・登場する人。frontmatter の authors: / guests: から
 #   headline     … 巻頭言の題（本文の頭の見出し）。地の文から始まる巻頭言は frontmatter の headline: で与える
 #
 # 号 index（post.data）に足すもの:
@@ -140,14 +139,9 @@ module Rubima
           Jekyll.logger.warn "Tags:", "号数タグ \"#{dir}\" がありません（#{post.relative_path}）。tags: \"#{dir} 種別\" のように \" で囲んでください"
         end
       end
-      if post.data["authors"].is_a?(Array)
-        people = post.data["authors"].select { |x| x.is_a?(Hash) }.map { |x| person(x, post) }.compact
-        post.data["author_list"] = people.reject { |p| p["role"] }
-        post.data["credit_list"] = people.select { |p| p["role"] }
-      else
-        post.data["author_list"] = author_list(post.data["post_author"], post)
-        post.data["credit_list"] = []
-      end
+      people = Array(post.data["authors"]).select { |x| x.is_a?(Hash) }.map { |x| person(x, post) }.compact
+      post.data["author_list"] = people.reject { |p| p["role"] }
+      post.data["credit_list"] = people.select { |p| p["role"] }
       post.data["guest_list"] = Array(post.data["guests"]).select { |x| x.is_a?(Hash) }.map { |x| person(x, post) }.compact
       post.data["headline"] ||= headline_of(post) if tags_of(post).include?("ForeWord")
     end
@@ -204,45 +198,10 @@ module Rubima
       nil
     end
 
-    def author_list(raw, post = nil)
-      return [] if raw.to_s.strip.empty?
-      ledger = @site.data["authors"] || {}
-      raw.to_s.split(/\s*[,、]\s*/).reject(&:empty?).map do |key|
-        info = ledger[key]
-        unless info
-          # 台帳に無い著者は名前だけで出す。書き手が台帳に自分を足し忘れた合図なので警告する
-          Jekyll.logger.warn "Authors:", "_data/authors.yml に \"#{key}\" がありません（#{post ? post.relative_path : raw}）"
-          info = {}
-        end
-        name = (info["name"] || key).tr("　", " ")   # 全角スペースは誌面で間延びするので半角に
-        fullname = info["fullname"]&.tr("　", " ")
-        {
-          "key" => key,
-          "name" => name,
-          "fullname" => fullname,
-          "display" => fullname || name,
-          "handle" => info["github"] || info["x"],
-          "profile_url" => profile_url(info),
-          "initial" => (fullname || name)[0],
-          "icon" => info["icon"] || local_face(info["github"]),
-          "github" => info["github"],
-          "x" => info["x"],
-          "bio" => info["bio"],
-          "url" => info["url"],
-        }
-      end
-    end
-
-    def profile_url(info)
-      return "https://github.com/#{info["github"]}" if info["github"]
-      return "https://x.com/#{info["x"]}" if info["x"]
-      nil
-    end
-
     # tools/fetch_avatars.rb が焼いた顔（手で置いた png / jpg も）。無ければ nil で、author_face.html が GitHub 直リンク → 頭文字の丸へ倒す
     FACE_EXTS = %w[webp png jpg jpeg].freeze
-    def local_face(stem, present = stem)
-      return nil if present.to_s.empty?
+    def local_face(stem)
+      return nil if stem.to_s.empty?
       FACE_EXTS.each do |ext|
         rel = "/images/authors/#{stem}.#{ext}"
         return rel if File.exist?(File.join(@site.source, rel))

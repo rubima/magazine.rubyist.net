@@ -45,7 +45,7 @@ ruby tools/convention_lint.rb             # 書き方の掟だけを一瞬で見
 | `_layouts/` | `home`（トップ）/ `post`（記事と号のページの二役。`tags` に `index` があれば号）/ `default`（汎用）/ `series` |
 | `_includes/` | 部品。`home/`（トップの節）・`volume/`（号のページ）・`article/`（記事ページ）。`index_toc.md` が号の目次 |
 | `_plugins/` | ビルド時の加工。`home_data.rb` がデータの元締め（`site.data.home` と記事・号への後付け） |
-| `_data/` | `series.yml`（シリーズ台帳。足すと `/series/<tag>/` ができる）・`authors.yml`（`authors:` の無い記事の著者台帳） |
+| `_data/` | `series.yml`（シリーズ台帳。足すと `/series/<tag>/` ができる） |
 | `css/renewal.css` | 全スタイル。素の CSS 一本・ビルド無し（旧 `theme.css` 等は未使用） |
 | `js/renewal.js` / `js/search.js` | 本文の DOM の後始末・ヘッダ・スライドショー等 / サイト内検索 |
 | `tools/` | `check_renewal.rb`（退行検査）・`convention_lint.rb`（書き方の掟）・`profile_lint.rb`（著者枠の崩れ）・`kaikan.rb`（WIP 号の index 生成）・`ship.rb`（刊行用の表紙・雛形生成）・`generate_ogp.rb`・`review/` と `kenbuncho/`（検分帳。`tools/kenbuncho/README.md`）・`people_merges.yml`（人の名寄せの正本） |
