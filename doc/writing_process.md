@@ -57,6 +57,19 @@ authors:
   - 顔アイコンはGitHubのアバターを使用します。顔を出したくない場合やGitHubアカウントが無い場合は`github:`を省略してください（名前の頭文字が表示されます）。
   - 載せたいSNSアカウントやURLがあれば、`profile:`の中に通常のMarkdownリンクとして書いてください（`profile:`内に脚注参照`[^1]`や見出し・表は書かないでください）。
   - 対談・インタビュー記事などで語り手を紹介したい場合は、聞き手に`role: 聞き手`を付け、語り手を`guests:`に同じ形式（`name`・`github`・`profile`）で書けます。
+
+    ```yaml
+    authors:
+      - name: 聞き手の名前
+        github: GitHubユーザー名（任意）
+        role: 聞き手
+    guests:
+      - name: 語り手の名前
+        github: GitHubユーザー名（任意）
+        profile: |
+          一言プロフィール（任意。Markdown可）
+    ```
+
 - `short_title:`は省略可能です（記載しても構いません）。
 - `summary:`は任意です。検索・SNSや目次カードに表示する紹介文を自分で指定したい場合に書いてください（詳しくは[紹介文のルール](./article_summaries.md)を参照してください）。
 - tagsについては、`号数`の他に種別を記してください。
