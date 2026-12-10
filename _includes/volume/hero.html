@@ -42,14 +42,8 @@ JS が動くまでは静止・ボタンは隠す。
     <div class="vol-hero-side">
       <p class="vol-hero-copy">『るびま』は、Ruby に関する技術記事はもちろんのこと、Rubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。</p>
       {%- if v.lead %}<div class="vol-hero-copy vol-hero-lead">{{ v.lead }}</div>{% endif %}
-      {%- comment -%} 巻頭言。題の無い号は「巻頭言」だけ {%- endcomment -%}
       {%- for e in page.volume_toc.forewords %}
-      <a class="vol-foreword" href="{{ base }}{{ e.post.url }}">
-        <span class="vol-foreword-label">巻頭言</span>
-        {%- if e.headline %}<span class="vol-foreword-title">{{ e.headline }}</span>{% endif %}
-        {%- if e.post.author_list.size > 0 %}{% include tile_authors.html authors=e.post.author_list %}
-        {%- elsif e.authors_text %}<p class="tile-authors"><span class="chip-name">{{ e.authors_text }}</span></p>{% endif %}
-      </a>
+      {% include foreword_link.html e=e %}
       {%- endfor %}
       {%- if v.wip %}{% include volume/wip_note.html at="top" %}{% endif %}
     </div>

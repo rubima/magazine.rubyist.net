@@ -17,6 +17,7 @@
 #   posts        … 全記事の新しい順。並べ替えは Liquid でやらずここから取る（Liquid の sort は 1 キーで同日の順が保証されない）
 #   series_posts … シリーズの tag → 記事（toc_child は除く）
 #   latest / recent / hotlinks / regional … トップの各節
+#   latest_foreword … 最新号の巻頭言（volume_toc の forewords の 1 件と同じ形。目次原稿に巻頭言の無い号は nil）
 #   volumes      … Ship 済みの号（新しい順）。shelf / shelf_pop / volume_years / issue_count も WIP 号を数えない
 #
 # 任意の frontmatter:
@@ -69,6 +70,7 @@ module Rubima
       link_neighbors(volumes)
 
       published = volumes.reject { |v| v["wip"] }
+      latest_index = indexes.zip(volumes).find { |_, v| v.equal?(published.first) }&.first
       articles = posts.reject { |p| (tags_of(p) & BOILERPLATE_TAGS).any? }
 
       site.data["home"] = {
@@ -76,6 +78,7 @@ module Rubima
         "image_positions" => image_positions(posts),
         "series_posts" => series_posts(site, posts),
         "latest" => published.first,
+        "latest_foreword" => latest_index && latest_index.data["volume_toc"]["forewords"].first,
         "recent" => articles.first(8),
         "hotlinks" => articles.select { |p| tags_of(p).include?("Hotlinks") }.first(5),
         "regional" => articles.select { |p| tags_of(p).include?("regionalRubyKaigi") }.first(5),
@@ -252,7 +255,8 @@ module Rubima
         "photo_credit" => if idx.data["hero_image"] then idx.data["hero_caption"]
                           elsif photo_post then "#{photo_post.data["title"]} より"
                           end,
-        "slides" => slides_of(idx, photo_order),
+        "slides" => (cover_photos = slides_of(idx, photo_order, COVER_PHOTO_MAX)).first(SLIDE_MAX),
+        "cover_photos" => cover_photos,
         "lead" => (lead_of(idx) if num),
         # 地色 = 号数 % 3、節目（創刊号 + 10 号毎）は赤、判型 = 号数 % 4
         "bind" => if num.nil? then "wide"
@@ -266,6 +270,8 @@ module Rubima
     # 号の写真（トップのスライドショー・号のページの頭の帯・バックナンバーの見開き）。hero_image があれば 1 枚目に固定。
     # hero_image は記事に紐づかないので url 無し
     SLIDE_MAX = 5
+    # トップのヒーローの写真の升（3 列 × 2 段）。slides と同じ選び方で数だけ多く取る（頭の SLIDE_MAX 枚は slides と同じ）
+    COVER_PHOTO_MAX = 6
     # 目次原稿の誌の紹介の後ろ、最初の見出しの前にある段落。
     # 本文と同じ Markdown の変換を通すので、post.html は同じ HTML を本文から remove できる
     VOL_COPY_RE = /\A『るびま』は、/
@@ -278,7 +284,7 @@ module Rubima
       @site.find_converter_instance(Jekyll::Converters::Markdown).convert(body).strip
     end
 
-    def slides_of(idx, members)
+    def slides_of(idx, members, max = SLIDE_MAX)
       slides = []
       seen = {} # 中身が同じファイルは一度だけ（別の記事の画像ディレクトリに同じ表紙が置かれていることがある）
       if (cover = idx.data["hero_image"])
@@ -296,13 +302,13 @@ module Rubima
       # 足りなければ、記事を順に回って本文の写真を一枚ずつ足す。
       # 二枚目より後は画面写し・図が混じりやすいので、写真らしい jpg だけ拾う
       pools = members.map { |p| [p, photos_of(p) - [p.data["first_image"]]] }
-      while slides.size < SLIDE_MAX && pools.any? { |(_, pool)| pool.any? }
+      while slides.size < max && pools.any? { |(_, pool)| pool.any? }
         pools.each do |(p, pool)|
           add.(p, pool.shift)
-          break if slides.size >= SLIDE_MAX
+          break if slides.size >= max
         end
       end
-      slides.first(SLIDE_MAX)
+      slides.first(max)
     end
 
     # 長い辺が PHOTO_MIN に満たない絵（顔アイコン等）は拾わない。

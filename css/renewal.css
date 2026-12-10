@@ -466,6 +466,33 @@
   .tile-authors .noface { font-size: 10.5px; }
   .tile-authors .chip-name { white-space: normal; }
 
+  /* ---------- 巻頭言の札（_includes/foreword_link.html。号のページの頭） ---------- */
+  .vol-foreword {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+  }
+  /* 紹介文との間の短い罫は「巻頭言」の字の幅に揃える（align-items: flex-start で幅が字に縮む） */
+  .vol-foreword-label { padding-top: 24px; border-top: 1px solid var(--color-border); font-size: calc(14rem / 16); font-weight: 700; line-height: 1.6; transition: color 0.2s ease; }
+  .vol-foreword-title {
+    font-family: var(--font-serif);
+    font-size: calc(26rem / 16);
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+    word-break: auto-phrase;
+    transition: color 0.2s ease;
+  }
+  .vol-foreword > .tile-authors { margin-top: 4px; transition: color 0.2s ease; }
+  .vol-foreword > .tile-authors :is(img, .noface) { transition: scale 0.25s ease; }
+  .vol-foreword:is(:hover, :focus-visible) :is(.vol-foreword-label, .vol-foreword-title) { color: var(--color-accent); }
+  .vol-foreword:is(:hover, :focus-visible) > .tile-authors { color: var(--color-text); }
+  .vol-foreword:is(:hover, :focus-visible) > .tile-authors :is(img, .noface) { scale: 1.12; }
+
   /* ---------- 本文の素地（記事と号 index で共用） ---------- */
   .post-body h1, .post-body h2 { font-size: calc(22rem / 16); margin: 2.2em 0 0.6em; line-height: 1.5; }
   .post-body h3 { font-size: calc(18rem / 16); margin: 2em 0 0.5em; }
@@ -1059,53 +1086,16 @@
   .hc-author img { background: var(--color-bg); }
   .hc-author .noface { font-size: 9.5px; }
 
-  /* ヒーローのスライドショー（JS が is-active を付け替える） */
-  .hero-slide {
-    position: absolute;
-    inset: 0;
-    display: block;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.9s ease, visibility 0.9s ease;
-  }
-  .hero-slide.is-active { opacity: 1; visibility: visible; }
-  .hero-cap > p { display: none; line-height: 1.7; }
-  .hero-cap > p.is-active { display: block; }
-  .hero-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    margin-right: 2px;
-    border-radius: 50%;
-    padding: 0;
-    border: 1px solid var(--color-border);
-    background: transparent;
-    color: var(--color-text-sub);
-    cursor: pointer;
-    transition: color 0.2s ease, border-color 0.2s ease;
-  }
-  .hero-toggle:hover { color: var(--color-accent); border-color: var(--color-accent); }
-  .hero-toggle svg { width: 12px; height: 12px; fill: currentColor; }
+  /* ヒーローの写真の升（JS が各升の is-active を送る）。新しい写真を上に重ねて浮かべ、古い写真は浮かび終わってから消す
+     （両方を同時に薄めると、間で地の色が透ける） */
+  .hero-tile img { opacity: 0; transition: opacity 0s linear 1s; }
+  .hero-tile img.is-active { z-index: 1; opacity: 1; transition: opacity 0.9s ease; }
   .hero-toggle .i-play,
-  .hero-show.is-paused .hero-toggle .i-pause { display: none; }
-  .hero-show.is-paused .hero-toggle .i-play { display: block; }
-  .hero-dot {
-    width: 7px;
-    height: 7px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: var(--color-text-sub);
-    opacity: 0.3;
-    cursor: pointer;
-    transition: background 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
-  }
-  .hero-dot:hover { opacity: 0.6; }
-  .hero-dot.is-active { background: var(--color-accent); opacity: 1; transform: scale(1.2); }
+  .hero-photos.is-paused .hero-toggle .i-pause { display: none; }
+  .hero-photos.is-paused .hero-toggle .i-play { display: block; }
   @media (prefers-reduced-motion: reduce) {
-    .hero-slide { transition: none; }
+    .hero-tile img,
+    .hero-tile img.is-active { transition: none; }
   }
 
   .btn {
@@ -2099,32 +2089,6 @@
     color: var(--color-text);
     word-break: auto-phrase;
   }
-  /* 巻頭言 */
-  .vol-foreword {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-    color: inherit;
-    text-decoration: none;
-  }
-  /* 紹介文との間の短い罫は「巻頭言」の字の幅に揃える（align-items: flex-start で幅が字に縮む） */
-  .vol-foreword-label { padding-top: 24px; border-top: 1px solid var(--color-border); font-size: calc(14rem / 16); font-weight: 700; line-height: 1.6; transition: color 0.2s ease; }
-  .vol-foreword-title {
-    font-family: var(--font-serif);
-    font-size: calc(26rem / 16);
-    font-weight: 700;
-    line-height: 1.5;
-    letter-spacing: var(--tracking-serif);
-    font-feature-settings: var(--feature-serif);
-    word-break: auto-phrase;
-    transition: color 0.2s ease;
-  }
-  .vol-foreword > .tile-authors { margin-top: 4px; transition: color 0.2s ease; }
-  .vol-foreword > .tile-authors :is(img, .noface) { transition: scale 0.25s ease; }
-  .vol-foreword:is(:hover, :focus-visible) :is(.vol-foreword-label, .vol-foreword-title) { color: var(--color-accent); }
-  .vol-foreword:is(:hover, :focus-visible) > .tile-authors { color: var(--color-text); }
-  .vol-foreword:is(:hover, :focus-visible) > .tile-authors :is(img, .noface) { scale: 1.12; }
   .vol-title {
     margin-top: -10px;   /* 大きな数字は行の上に空きを抱えている */
     font-family: var(--font-display);
@@ -2227,7 +2191,7 @@
     .vol-hero-id { padding-right: 0; }
     .vol-hero-side { max-width: none; margin-top: 20px; padding: 0; border-left: 0; }
     .vol-hero-copy { font-size: calc(15rem / 16); }
-    .vol-foreword-title { font-size: calc(21rem / 16); }
+    .vol-hero .vol-foreword-title { font-size: calc(21rem / 16); }
     .vol-mast-name { font-size: calc(17rem / 16); }
     .vol-title { margin-top: 2px; font-size: calc(34rem / 16); }
     .vol-title .vol-num-digits { font-size: calc(104rem / 16); }
@@ -2946,63 +2910,360 @@
   }
 
   /* ---------- _includes/home/hero.html ---------- */
-  .hero-band { padding-top: 64px; padding-bottom: 78px; background: var(--color-bg-soft); }
-  .hero-grid { display: grid; grid-template-columns: 5fr 6fr; align-items: center; gap: 64px; }
-  .hero-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
-  .hero-mast { font-size: 1rem; font-weight: 700; line-height: 1.4; letter-spacing: 0.38em; text-transform: uppercase; }
-  .hero-date { position: relative; top: 1px; display: flex; flex: 1; align-items: center; gap: 14px; font-size: calc(12.5rem / 16); letter-spacing: 0.08em; color: var(--color-text-sub); }
-  .hero-date::before { content: ""; flex: 1; border-top: 1px solid var(--color-border); }
+  /* 帯は窓幅いっぱい。中の字の端はトップの紙面（.home-wrap）の端に揃えるので、帯の幅（cqw）から紙面の端を割り出す */
+  .hero-band { position: relative; overflow: hidden; background: var(--color-bg-soft); container-type: inline-size; }
+  /* 左半分は写真、右半分は字。帯の丈は右の字が決め、写真の升はその丈に合わせる。
+     開いた時の表出（全体で 0.8 秒ほど。字は 0.4 秒で読める）:
+     写真が中央から一枚ずつ芽吹く（手前の 4 枚 → 裁ち落としの列）→ 字が上から順に浮かぶ → 最後に右下の角がめくれて、るびまくんが顔を出す */
+  .hero-cover {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  /* 写真が生まれる: 丸みの強いひと回り小さな升が中央から芽吹き、ふくらんで角の丸い升に落ち着く（揺らさない）。間合いはわざと不揃いに */
+  @keyframes hero-bud {
+    from { opacity: 0; scale: 0.9; border-radius: 30%; }
+  }
+  @keyframes hero-rise {
+    from { opacity: 0; translate: 0 10px; }
+  }
+  /* 角のめくれは無から折れ返り、るびまくんは陰から覗く */
+  @keyframes hero-fold {
+    from { scale: 0; }
+  }
+  @keyframes hero-peek {
+    from { opacity: 0; translate: 10px 14px; }
+  }
+  /* 芽吹く起点は、手前の 4 枚が向き合う角（升の真ん中の十字）。裁ち落としの列は隣の升の側から */
+  .hero-tile { animation: hero-bud var(--dur-settle) var(--ease-settle) backwards; }
+  .hero-tile:nth-child(1) { transform-origin: right bottom; animation-delay: 0ms; }
+  .hero-tile:nth-child(2) { transform-origin: left bottom; animation-delay: 150ms; }
+  .hero-tile:nth-child(3) { transform-origin: right top; animation-delay: 210ms; }
+  .hero-tile:nth-child(4) { transform-origin: left top; animation-delay: 80ms; }
+  .hero-tile:nth-child(5) { transform-origin: right bottom; animation-delay: 290ms; }
+  .hero-tile:nth-child(6) { transform-origin: right top; animation-delay: 340ms; }
+  .hero-copy { animation: hero-rise var(--dur-fade) var(--ease-fade) 260ms backwards; }
+  .hero-body > * { animation: hero-rise var(--dur-fade) var(--ease-fade) backwards; }
+  .hero-body > :nth-child(1) { animation-delay: 60ms; }
+  .hero-body > :nth-child(2) { animation-delay: 130ms; }
+  .hero-body > :nth-child(3) { animation-delay: 190ms; }
+  .hero-body > :nth-child(4) { animation-delay: 240ms; }
+  .hero-curl::before,
+  .hero-curl::after,
+  .hero-curl-flap { animation: hero-fold var(--dur-pop) var(--ease-pop) 420ms backwards; }
+  .hero-curl-kun { animation: hero-peek var(--dur-settle) var(--ease-settle) 620ms backwards; }
+
+  /* 写真の升。角を丸めた正方形を 3 列 × 2 段、隙間をあけて右に寄せて並べ、左にはみ出した列は裁ち落とす。
+     一辺 = (帯の丈 − 上下の余白 − 段の隙間) / 2。手前の 4 枚（右の 2 列）が 1〜4 枚目、裁ち落とす列が 5・6 枚目 */
+  .hero-photos {
+    --tile-pad: 60px;    /* 帯の上下の余白 */
+    --tile-end: 10px;    /* 右端（字の側）の余白 */
+    --tile-gap: 14px;
+    --tile: calc((100cqh - var(--tile-pad) * 2 - var(--tile-gap)) / 2);
+    position: relative;
+    overflow: hidden;
+    container-type: size;
+  }
+  .hero-tiles {
+    position: absolute;
+    inset: var(--tile-pad) var(--tile-end) var(--tile-pad) auto;
+    display: grid;
+    grid-template-columns: repeat(3, var(--tile));
+    grid-template-rows: repeat(2, var(--tile));
+    gap: var(--tile-gap);
+  }
+  .hero-tile { position: relative; overflow: hidden; border-radius: 20px; }
+  .hero-tile:nth-child(1) { grid-area: 1 / 2; }
+  .hero-tile:nth-child(2) { grid-area: 1 / 3; }
+  .hero-tile:nth-child(3) { grid-area: 2 / 2; }
+  .hero-tile:nth-child(4) { grid-area: 2 / 3; }
+  .hero-tile:nth-child(5) { grid-area: 1 / 1; }
+  .hero-tile:nth-child(6) { grid-area: 2 / 1; }
+  .hero-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* 紹介文は上下の段の継ぎ目を真ん中に置く（写真の真ん中＝顔の多い所にかからない）。
+     字の頭を紙面の左端に揃え、地の白は字の余白ぶん外へ張り出す（写真の場は帯の左半分なので、帯の幅 = 200cqw） */
+  .hero-copy {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: calc(max(48px, calc((200cqw - var(--container-home)) / 2)) - 22px);
+    right: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .hero-copy > span {
+    padding: 5px 22px;
+    background: var(--color-bg);
+    font-family: var(--font-serif);
+    font-size: min(calc(24rem / 16), calc((100cqw - 96px) / 24));   /* 一行目（一番長い）が帯の左半分に収まる大きさ */
+    font-weight: 600;
+    line-height: 1.6;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+    word-break: auto-phrase;
+  }
+  /* 一時停止は右下の写真（4 枚目）の右下の角に収める */
+  .hero-toggle {
+    position: absolute;
+    z-index: 2;
+    right: calc(var(--tile-end) + 10px);
+    bottom: calc(var(--tile-pad) + 10px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    color: var(--color-text-sub);
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  .hero-toggle[hidden] { display: none; }
+  .hero-toggle:hover { color: var(--color-accent); }
+  .hero-toggle svg { width: 14px; height: 14px; fill: currentColor; }
+
+  /* 字の側 */
+  /* 右端は紙面の右端に揃える（帯の幅 100cqw から紙面の端を割り出す） */
+  .hero-body { min-width: 0; padding: 72px max(48px, calc((100cqw - var(--container-home)) / 2)) 72px 64px; }
+  /* 題字と号数の字は段の幅で決める */
+  .hero-id { container-type: inline-size; }
+  .hero-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 16px; }
+  /* 札は墨の面。赤い面は「読む」のボタンに取っておく（DESIGN.md トンマナ） */
+  .hero-badge {
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-size: calc(13rem / 16);
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+  }
+  .hero-date { font-size: calc(17rem / 16); font-weight: 500; letter-spacing: 0.06em; }
+  .hero-mast { font-size: min(calc(42rem / 16), 6.8cqi); font-weight: 700; line-height: 1.3; letter-spacing: 0.24em; white-space: nowrap; text-transform: uppercase; }
+  /* 誌名と号数の間は、段が広いと詰め（-4px）、横並びの組みで段が細る（帯 1280px → 916px）ほど開ける（6px まで）。号数が小さくなると字の上の空きも減って詰まって見えるので */
+  .hero-title-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px clamp(16px, calc(4.4cqi + 0.8px), 24px); margin-top: clamp(-4px, calc(25px - 5.5cqi), 6px); margin-bottom: 44px; }
   .hero-title {
-    margin-top: -6px;   /* 大きな数字は行の上に空きを抱えている */
-    margin-bottom: 12px;
     font-family: var(--font-display);
     font-size: calc(46rem / 16);
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.1;
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
   }
   .hero-title a { transition: color 0.2s ease; }
-  .hero-title .vol-num-digits { font-size: calc(104rem / 16); }
-  .hero-title .vol-num-go { font-size: calc(24rem / 16); }
-  .hero-title a:hover { color: var(--color-accent); }
-  .hero-list { margin-bottom: 24px; list-style: none; border-top: 1px solid var(--color-border); }
-  .hero-list > li { border-bottom: 1px solid var(--color-border); }
-  .hero-list > li > a {
-    display: flex;
+  .hero-title .vol-num { gap: 4px; }
+  /* 号数の字は段の幅で決める。横並びの組みで段が細る（528px → 346px）ほど段に占める割合を上げ、「読む」は逆に小さくして一行に収める */
+  .hero-title .vol-num-digits { font-size: min(calc(21.1cqi + 24px), 142.5px); letter-spacing: -0.02em; }
+  .hero-title .vol-num-go { font-size: min(5.7cqi, 34px); }
+  /* 号数・「読む」・「NNNN 号を読む」・角のめくれは同じ行き先（最新号）。どれに乗っても四つそろって灯る:
+     号数が赤くなり「読む」が浮いて矢印が進み、「NNNN 号を読む」が赤くなって矢印が進み、めくれが開いてるびまくんが覗く */
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-title a { color: var(--color-accent); }
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .vol-num-zero { color: inherit; opacity: 1; }
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-read { background: var(--color-ruby-deep); transform: translateY(-1px); }
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-read svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
+  /* 「読む」の下の端は号数の字の足（ベースライン）に揃える。号数の箱の下の端は足より字の大きさの 6.3% 下にある（号数の字の大きさ × 0.063） */
+  /* 大きな字は字面の左に空きを抱えている（号数の「0」= Zen Old Mincho で 0.056em、誌名の「R」= Plus Jakarta Sans で 0.071em）。
+     その分左へ出して、見た目の左の線を「最新号」の札と揃える */
+  .hero-title .vol-num-digits { margin-left: -0.056em; }
+  .hero-mast { margin-left: -0.071em; }
+  .hero-read { margin-bottom: min(calc(1.33cqi + 1.5px), 9px); padding: 0.714em 1.143em 0.714em 1.571em; font-size: clamp(calc(12.5rem / 16), calc(0.824cqi + 9.65px), calc(14rem / 16)); }
+  /* 巻頭言の一行（home/hero_foreword.html）。下の記事の一行と同じ組み（顔・題・名前）で、題だけ明朝で大きく。
+     「――巻頭言」は題の末尾に小さく添える。顔は題の一行目に揃える */
+  .hero-fw {
+    /* 題は段の幅で縮める。横並びの組みは帯が狭まると段が細り題が 3 行に折れるので、帯 1280px の 26px から帯 916px の 21px へなめらかに */
+    --fw-size: clamp(calc(21rem / 16), calc(1.374cqw + 8.4px), calc(26rem / 16));
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
+    gap: 16px;
+    padding: 0 2px 14px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .hero-fw .hero-item-face { margin-top: calc((var(--fw-size) * 1.4 - 26px) / 2); }
+  .hero-fw-title {
+    font-family: var(--font-serif);
+    font-size: var(--fw-size);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+    word-break: auto-phrase;
+    transition: color 0.2s ease;
+  }
+  .hero-fw-label {
+    margin-left: 0.4em;
+    font-family: var(--font-sans);
+    font-size: calc(13rem / 16);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--color-text-sub);
+    white-space: nowrap;
+    /* 題の字の縦の真ん中に揃える（和字の字面の中心はベースラインの 0.38em 上。題と添え字の字の差の分だけ持ち上げる） */
+    vertical-align: calc((var(--fw-size) - 13rem / 16) * 0.38);
+  }
+  .hero-fw:is(:hover, :focus-visible) .hero-fw-title { color: var(--color-accent); }
+  .hero-fw .hc-author { max-width: 16em; }
+  .hero-list { list-style: none; border-top: 1px solid var(--color-border); }
+  .hero-list > li { border-bottom: 1px solid var(--color-border); }
+  /* 記事の一行: 顔（書いた人の一人目）・題・名前（右端・薄墨）。顔は題の一行目に揃える */
+  .hero-list > li > a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
     gap: 16px;
     padding: 10px 2px;
-    font-size: calc(13.5rem / 16);
+    font-size: calc(14rem / 16);
   }
+  .hero-item-face { align-self: start; display: flex; width: 26px; height: 26px; margin-top: calc((1.65em - 26px) / 2); margin-right: -4px; }
+  .hero-item-face img,
+  .hero-item-face .noface { width: 26px; height: 26px; border-radius: 50%; }
+  .hero-item-face img { background: var(--color-bg); }
+  .hero-item-face .noface { font-size: 12px; }
+  .hero-list .hc-author { max-width: 16em; }
   .hero-item-title { font-weight: 700; line-height: 1.65; word-break: auto-phrase; transition: color 0.2s ease; }
-  .hero-list > li > a:hover .hero-item-title { color: var(--color-accent); }
-  .hero-frame { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-card); }
-  .hero-slide img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s ease; }
-  .hero-slide:hover img { scale: 1.02; }
-  .hero-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 10px; }
-  /* 操作部は hidden 属性付きで出て、JS が動ける時だけ外す。
-     display: flex は UA の [hidden] に勝ってしまうので、[hidden] の時は隠すと明示する */
-  .hero-controls { display: flex; flex-shrink: 0; align-items: center; gap: 8px; }
-  .hero-controls[hidden] { display: none; }
-  .hero-cap { min-width: 0; margin-left: auto; font-size: calc(11rem / 16); text-align: right; color: var(--color-text-sub); }
+  .hero-list > li > a:is(:hover, :focus-visible) .hero-item-title { color: var(--color-accent); }
+  /* 目次の一行（巻頭言も）に乗ると、題は赤、薄墨の字（名前・「――巻頭言」）は墨に、顔は少しふくらむ */
+  .hero-item-face :is(img, .noface) { transition: scale 0.25s ease; }
+  :is(.hero-list > li > a, .hero-fw) .hc-author,
+  .hero-fw-label { transition: color 0.2s ease; }
+  :is(.hero-list > li > a, .hero-fw):is(:hover, :focus-visible) :is(.hc-author, .hero-fw-label) { color: var(--color-text); }
+  :is(.hero-list > li > a, .hero-fw):is(:hover, :focus-visible) .hero-item-face :is(img, .noface) { scale: 1.12; }
+  .hero-more {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 2px;
+    margin-top: 28px;
+    font-size: calc(14rem / 16);
+    color: var(--color-text-sub);
+    transition: color 0.2s ease;
+  }
+  /* 「ほか N 本」は一回り小さく、「号を読む」と字の下の線で揃える。間は全角ほどあける */
+  .hero-more-rest { margin-right: 1em; font-size: calc(12rem / 16); }
+  .hero-more svg { align-self: center; width: 18px; height: 18px; fill: currentColor; transition: transform 0.2s ease; }
+  /* 段の右の余白（(帯の幅 − 紙面の幅) / 2）が角のめくれとるびまくん（右端から約 80px）＋ひと息に足りなくなると、
+     右寄せの「号を読む」がめくれに食われる（帯 1480px あたりから。ふよふよの揺れの分も見て）。帯 1600px 未満では左に寄せ、目次の続きとして読ませる。900px 以下の積んだ組みもめくれが字の高さまで来るので、そのまま左。
+     右寄せのまま少しだけよける手は、半端な位置に見えるうえ、hover でるびまくんが跳ねると字にかかるのでやめた */
+  @container (max-width: 1599px) {
+    .hero-more { justify-content: flex-start; }
+  }
+
+  /* 右下のめくれ。帯の角が左上へ折れて、下のページ（次の節の地の色）が覗く。折れた紙の陰にるびまくんが居る。
+     「号を読む」かめくれに乗ると、字が赤くなり、めくれが深くなって、るびまくんがふよっと浮く */
+  .hero-curl { position: absolute; z-index: 3; right: 0; bottom: 0; width: 72px; height: 72px; }
+  .hero-curl::before,
+  .hero-curl::after,
+  .hero-curl-flap { position: absolute; inset: 0; transform-origin: 100% 100%; transition: scale var(--dur-settle) var(--ease-settle); }
+  /* 下のページ */
+  .hero-curl::before {
+    content: "";
+    background: var(--color-bg);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+  /* 折り目の際に落ちる紙の陰。紙は両端で帯に付いたままなので、陰は折り目の真ん中で濃く、両端（帯の縁）へ向かって消える。
+     帯の下の縁で陰がぶつ切れにならない */
+  .hero-curl::after {
+    content: "";
+    z-index: 0;   /* 後ろの擬似要素だが、るびまくんと紙（z-index: 1）の下に敷く */
+    background: linear-gradient(135deg, transparent 50%, rgb(0 0 0 / 0.12) 50%, transparent 70%);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    -webkit-mask-image: radial-gradient(closest-side at 50% 50%, #000 15%, transparent 100%);
+    mask-image: radial-gradient(closest-side at 50% 50%, #000 15%, transparent 100%);
+  }
+  .hero-curl-flap { z-index: 1; filter: drop-shadow(-2px -2px 4px rgb(0 0 0 / 0.12)); }
+  .hero-curl-flap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* 紙の裏。先は明るく、折り目へ向かって丸く翳る */
+    background: linear-gradient(135deg, var(--color-bg) 0%, color-mix(in srgb, var(--color-border) 35%, var(--color-bg)) 32%, color-mix(in srgb, var(--color-border) 100%, var(--color-text-sub) 12%) 50%, transparent 50%);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+  .hero-curl-kun {
+    position: absolute;
+    z-index: 1;
+    left: -8px;
+    bottom: 46px;
+    rotate: -14deg;
+    transition: translate var(--dur-pop) var(--ease-pop);
+  }
+  /* 瞬き・目線・輪郭の揺らぎはヘッダと同じ暮らし（js/renewal.js の rkLife）。ここではそれに、ゆっくりふよふよ浮き沈みを足す */
+  .hero-curl-kun .rubimakun { height: 48px; animation: hero-kun-bob 3.6s ease-in-out 1.2s infinite; }
+  @keyframes hero-kun-bob {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    30% { translate: 0 -3px; rotate: -3deg; }
+    65% { translate: 0 -1px; rotate: 2.5deg; }
+  }
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-more { color: var(--color-accent); }
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-more svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-curl::before,
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-curl::after,
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-curl-flap { scale: 1.3; }
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-curl-kun { translate: -12px -34px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-tile,
+    .hero-copy,
+    .hero-body > *,
+    .hero-curl::before,
+    .hero-curl::after,
+    .hero-curl-flap,
+    .hero-curl-kun,
+    .hero-curl-kun .rubimakun { animation: none; }
+    .hero-curl::before,
+    .hero-curl::after,
+    .hero-curl-flap,
+    .hero-curl-kun { transition: none; }
+  }
   @media (max-width: 900px) {
-    .hero-band { padding-top: 40px; padding-bottom: 56px; }
-    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .hero-mast { font-size: calc(14rem / 16); }
-    .hero-title { margin-top: 2px; font-size: calc(34rem / 16); }
-    .hero-title .vol-num-digits { font-size: calc(88rem / 16); }
+    /* 写真を上に、字を下に積む。升は 2 列 × 2 段が丸ごと見え、左の 3 列目が半分ほど覗く大きさに。
+       升の一辺は帯の幅から割り出し（右の端 + 升の間 2 つを引いて 2.5 升ぶん）、写真の場の高さはそこから決める */
+    .hero-cover { grid-template-columns: minmax(0, 1fr); }
+    .hero-photos {
+      --tile-pad: 16px; --tile-end: 16px; --tile-gap: 12px;
+      --tile: calc((100cqw - var(--tile-end) - var(--tile-gap) * 2) / 2.5);
+      height: calc(var(--tile) * 2 + var(--tile-gap) + var(--tile-pad) * 2);
+    }
+    .hero-tile { border-radius: 14px; }
+    .hero-copy > span { padding: 6px 14px; font-size: calc(17rem / 16); }
+    .hero-copy { left: 24px; right: 24px; }
+    .hero-body { padding: 36px 24px 88px; }
+    .hero-fw { --fw-size: calc(24rem / 16); }
+    /* 札・誌名・号数の行間を詰めるのは広い画面だけ。狭い画面は元の空きのまま */
+    .hero-eyebrow { margin-bottom: 22px; }
+    .hero-title-row { margin-top: 4px; gap: 12px 24px; }
+    /* 号数と「読む」の大きさの加減も横並びの組みだけ。積んだ組みは元の割合 */
+    .hero-title .vol-num-digits { font-size: min(25.65cqi, 142.5px); }
+    .hero-read { margin-bottom: min(1.62cqi, 9px); font-size: calc(14rem / 16); }
   }
   @media (max-width: 480px) {
-    .hero-eyebrow { flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 0; }
-    .hero-date { top: 0; flex: none; }
-    .hero-date::before { content: none; }
-    .hero-mast { font-size: calc(12.5rem / 16); }
-    .hero-title { font-size: calc(29rem / 16); }
-    .hero-title .vol-num-digits { font-size: calc(72rem / 16); }
-    .hero-title .vol-num-go { font-size: calc(20rem / 16); }
-    .hero-list > li > a { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .hero-copy { left: 12px; right: 12px; gap: 6px; }
+    .hero-copy > span { padding: 5px 10px; font-size: calc(13rem / 16); }
+    .hero-badge { padding: 4px 12px; font-size: calc(12rem / 16); }
+    .hero-date { font-size: calc(14rem / 16); }
+    /* スマホは誌名を段の幅いっぱいに張り、号数を大きく、「読む」を小さく（号数の足に揃える下の空きは号数の字 × 0.063） */
+    .hero-mast { font-size: 7.8cqi; letter-spacing: 0.2em; }
+    .hero-title-row { gap: 12px 14px; }
+    /* 号数は「読む」（幅 75px ほど・字の大きさは変えない）と間の 14px を除いた残りに一行で収まる大きさ。上限は 30cqi */
+    .hero-title .vol-num-digits { font-size: min(calc(39.6cqi - 38px), 30cqi); }
+    .hero-read { margin-bottom: min(calc(2.495cqi - 2.39px), 1.89cqi); padding: 8px 12px 8px 16px; font-size: calc(12rem / 16); }
+    .hero-fw { --fw-size: calc(21rem / 16); }
+    .hero-list > li > a,
+    .hero-fw { grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; }
+    .hero-list .hc-author,
+    .hero-fw .hc-author { grid-column: 2; max-width: none; }
+    .hero-curl { width: 60px; height: 60px; }
+    .hero-curl-kun { left: -6px; bottom: 38px; }
+    .hero-curl-kun .rubimakun { height: 38px; }
   }
 
   /* ---------- _includes/home/recent.html + card.html ---------- */

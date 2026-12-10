@@ -622,60 +622,50 @@ function springPill(seg, buttons) {
   });
 })();
 
-// ---------- トップのヒーローのスライドショー ----------
+// ---------- トップのヒーローの写真の升 ----------
+// 升 i は (i + shift) 枚目を出す。shift を一つ進めるたびに、升を一つずつ少し遅らせて送るので、写真が升を順繰りに渡っていく
+// （写真が 6 枚あれば、同じ写真が二つの升に同時に出ることは無い）。
 // 5 秒を超えて勝手に動くものには止める手段が要る（WCAG 2.2.2）ので一時停止ボタンを付け、
-// マウスを乗せている間・キーボードで中に居る間・タブが裏にある間も止める。
-// 「視差効果を減らす」の人には最初から止めて出す
+// マウスを乗せている間・タブが裏にある間も止める。「視差効果を減らす」の人には最初から止めて出す
 (function () {
-  var show = document.querySelector('.hero-show');
-  if (!show) return;
-  var slides = show.querySelectorAll('.hero-slide');
-  var controls = show.querySelector('.hero-controls');
-  if (slides.length < 2 || !controls) return;
-  var caps = show.querySelectorAll('.hero-cap > p');
-  var dots = show.querySelectorAll('.hero-dot');
-  var toggle = show.querySelector('.hero-toggle');
-  var INTERVAL = 6000;
+  var box = document.querySelector('.hero-photos');
+  if (!box) return;
+  var tiles = box.querySelectorAll('.hero-tile');
+  var toggle = box.querySelector('.hero-toggle');
+  if (!toggle || !tiles.length) return;
+  var n = tiles[0].querySelectorAll('img').length;
+  if (n < 2) return;
+  var INTERVAL = 5000;
+  var STAGGER = 160;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cur = 0, timer = null, userPaused = reduce, hovering = false;
+  var shift = 0, timer = null, userPaused = reduce, hovering = false;
 
-  function go(n) {
-    [slides, caps, dots].forEach(function (list) {
-      if (list[cur]) list[cur].classList.remove('is-active');
-      if (list[n]) list[n].classList.add('is-active');
+  function step() {
+    shift++;
+    Array.prototype.forEach.call(tiles, function (tile, i) {
+      setTimeout(function () {
+        var imgs = tile.querySelectorAll('img');
+        var cur = tile.querySelector('img.is-active');
+        if (cur) cur.classList.remove('is-active');
+        imgs[(i + shift) % n].classList.add('is-active');
+      }, i * STAGGER);
     });
-    slides[cur].setAttribute('tabindex', '-1');
-    slides[cur].setAttribute('aria-hidden', 'true');
-    slides[n].removeAttribute('tabindex');
-    slides[n].removeAttribute('aria-hidden');
-    dots[cur].removeAttribute('aria-current');
-    dots[n].setAttribute('aria-current', 'true');
-    cur = n;
   }
 
   function sync() {
     clearInterval(timer);
     timer = null;
-    if (!userPaused && !hovering && !document.hidden) {
-      timer = setInterval(function () { go((cur + 1) % slides.length); }, INTERVAL);
-    }
-    show.classList.toggle('is-paused', userPaused);
-    toggle.setAttribute('aria-label', userPaused ? '再生' : '一時停止');
+    if (!userPaused && !hovering && !document.hidden) timer = setInterval(step, INTERVAL);
+    box.classList.toggle('is-paused', userPaused);
+    toggle.setAttribute('aria-label', userPaused ? '写真の入れ替えを再生' : '写真の入れ替えを一時停止');
   }
 
   toggle.addEventListener('click', function () { userPaused = !userPaused; sync(); });
-  Array.prototype.forEach.call(dots, function (dot, n) {
-    dot.addEventListener('click', function () { go(n); sync(); });   // 選んだ 1 枚から数え直す
-  });
-  var fig = show.querySelector('figure');
-  fig.addEventListener('mouseenter', function () { hovering = true; sync(); });
-  fig.addEventListener('mouseleave', function () { hovering = false; sync(); });
-  // 再生ボタンを押した直後にフォーカスで止まらないよう、操作部は除く
-  fig.addEventListener('focusin', function () { hovering = true; sync(); });
-  fig.addEventListener('focusout', function () { hovering = false; sync(); });
+  box.addEventListener('mouseenter', function () { hovering = true; sync(); });
+  box.addEventListener('mouseleave', function () { hovering = false; sync(); });
   document.addEventListener('visibilitychange', sync);
 
-  controls.hidden = false;
+  toggle.hidden = false;
   sync();
 })();
 
@@ -890,7 +880,7 @@ function springPill(seg, buttons) {
   });
 })();
 
-// ---------- ヘッダのるびまくん（_includes/rubimakun.svg） ----------
+// ---------- ヘッダ・ヒーローの角のるびまくん（_includes/rubimakun.svg） ----------
 // 瞬き・ぷるぷる・目線は間をばらして「たまに」（初めて見えた時だけ、ふよふよしながら二度続けて瞬く）。マウスが近くに来た時だけ、目線がポインタを追う。
 // 輪郭の d は rAF で毎フレーム作り直す: ゆっくり巡る角丸の揺らぎに、見ている向きの角をゆるめる分と、
 // ぷるぷる（輪郭だけの潰れと角丸の震え。目は据え置き）をバネで足す
@@ -922,8 +912,8 @@ function rkBody(t) {
   });
   return d + 'Z';
 }
-(function () {
-  var svg = document.querySelector('.site-header .rubimakun');
+// ヘッダとトップのヒーローの角（.hero-curl）のるびまくんが同じ暮らしをする。poke に乗ると、ぷるっとする
+function rkLife(svg, poke) {
   if (!svg || !window.matchMedia || !window.requestAnimationFrame) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var body = svg.querySelector('.rk-body');
@@ -1039,7 +1029,7 @@ function rkBody(t) {
     if (seen && !document.hidden) start(); else stop();
   };
 
-  document.querySelector('.site-header .brand').addEventListener('mouseenter', function () {
+  if (poke) poke.addEventListener('mouseenter', function () {
     if (running) puru();
   });
   // ポインタが中心から 180px 以内に来た時だけ、その方角へ向く（60px 先で振り切る）。rAF 一回ぶんに間引く。
@@ -1072,7 +1062,9 @@ function rkBody(t) {
     }).observe(svg);
   }
   sync();
-})();
+}
+rkLife(document.querySelector('.site-header .rubimakun'), document.querySelector('.site-header .brand'));
+rkLife(document.querySelector('.hero-curl .rubimakun'), document.querySelector('.hero-curl'));
 
 // ---------- フッタの波とるびまくん（_includes/renewal_footer.html の .footer-sea） ----------
 // footer が窓に入った時と、ポインタが footer の上端に触れた時（タッチは上端のそばを押した時）に一度ずつ。
