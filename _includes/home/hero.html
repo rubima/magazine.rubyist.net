@@ -41,9 +41,9 @@
         <li><a href="{{ base }}{{ p.url }}"><span class="hero-item-face">{% if who %}{% include author_face.html a=who %}{% endif %}</span><span class="hero-item-title">{{ p.title }}</span><span class="hc-author">{% if who %}<span class="chip-name">{{ who.name }}{% if p.author_list.size > 1 %} ほか{% endif %}</span>{% endif %}</span></a></li>
       {%- endfor %}
       </ul>
-      {%- comment -%} 目次は号の一部だけ。載せきれない本数を「……ほか N 本」と添え、号を読むへつなぐ {%- endcomment -%}
+      {%- comment -%} 目次は号の一部だけ。載せきれない本数を「ほか N 本」と添え、号を読むへつなぐ {%- endcomment -%}
       {%- assign rest = latest.posts.size | minus: 6 %}
-      <a class="hero-more" href="{{ base }}{{ latest.url }}">{% if rest > 0 %}<span class="hero-more-rest">……ほか {{ rest }} 本</span>{% endif %}{{ label }}を読む{% include icon_chevron.html %}</a>
+      <a class="hero-more" href="{{ base }}{{ latest.url }}">{% if rest > 0 %}<span class="hero-more-rest">ほか {{ rest }} 本</span>{% endif %}{{ label }}を読む{% include icon_chevron.html %}</a>
     </div>
     {%- comment -%} 右下のめくれ。「号を読む」と組で動く（どちらに乗っても、めくれが深くなってるびまくんが浮く）。同じ行き先なのでタブでは止めない {%- endcomment -%}
     <a class="hero-curl" href="{{ base }}{{ latest.url }}" tabindex="-1" aria-hidden="true"><span class="hero-curl-kun">{% include rubimakun.svg %}</span><span class="hero-curl-flap"></span></a>
