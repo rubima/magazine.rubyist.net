@@ -3052,7 +3052,7 @@
   .hero-date { font-size: calc(17rem / 16); font-weight: 500; letter-spacing: 0.06em; }
   .hero-mast { font-size: min(calc(42rem / 16), 6.8cqi); font-weight: 700; line-height: 1.3; letter-spacing: 0.24em; white-space: nowrap; text-transform: uppercase; }
   /* 誌名と号数の間は、段が広いと詰め（-4px）、横並びの組みで段が細る（帯 1280px → 916px）ほど開ける（6px まで）。号数が小さくなると字の上の空きも減って詰まって見えるので */
-  .hero-title-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px; margin-top: clamp(-4px, calc(25px - 5.5cqi), 6px); margin-bottom: 44px; }
+  .hero-title-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px clamp(16px, calc(4.4cqi + 0.8px), 24px); margin-top: clamp(-4px, calc(25px - 5.5cqi), 6px); margin-bottom: 44px; }
   .hero-title {
     font-family: var(--font-display);
     font-size: calc(46rem / 16);
@@ -3063,7 +3063,8 @@
   }
   .hero-title a { transition: color 0.2s ease; }
   .hero-title .vol-num { gap: 4px; }
-  .hero-title .vol-num-digits { font-size: min(25.65cqi, 142.5px); letter-spacing: -0.02em; }
+  /* 号数の字は段の幅で決める。横並びの組みで段が細る（528px → 346px）ほど段に占める割合を上げ、「読む」は逆に小さくして一行に収める */
+  .hero-title .vol-num-digits { font-size: min(calc(21.1cqi + 24px), 142.5px); letter-spacing: -0.02em; }
   .hero-title .vol-num-go { font-size: min(5.7cqi, 34px); }
   /* 号数・「読む」・「NNNN 号を読む」・角のめくれは同じ行き先（最新号）。どれに乗っても四つそろって灯る:
      号数が赤くなり「読む」が浮いて矢印が進み、「NNNN 号を読む」が赤くなって矢印が進み、めくれが開いてるびまくんが覗く */
@@ -3071,12 +3072,12 @@
   .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .vol-num-zero { color: inherit; opacity: 1; }
   .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-read { background: var(--color-ruby-deep); transform: translateY(-1px); }
   .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-read svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
-  /* 「読む」の下の端は号数の字の足（ベースライン）に揃える。号数の箱の下の端は足より字の大きさの 6.3% 下にある（号数の字 = 27cqi） */
+  /* 「読む」の下の端は号数の字の足（ベースライン）に揃える。号数の箱の下の端は足より字の大きさの 6.3% 下にある（号数の字の大きさ × 0.063） */
   /* 大きな字は字面の左に空きを抱えている（号数の「0」= Zen Old Mincho で 0.056em、誌名の「R」= Plus Jakarta Sans で 0.071em）。
      その分左へ出して、見た目の左の線を「最新号」の札と揃える */
   .hero-title .vol-num-digits { margin-left: -0.056em; }
   .hero-mast { margin-left: -0.071em; }
-  .hero-read { margin-bottom: min(1.62cqi, 9px); padding: 10px 16px 10px 22px; font-size: calc(14rem / 16); }
+  .hero-read { margin-bottom: min(calc(1.33cqi + 1.5px), 9px); padding: 0.714em 1.143em 0.714em 1.571em; font-size: clamp(calc(12.5rem / 16), calc(0.824cqi + 9.65px), calc(14rem / 16)); }
   /* 巻頭言の一行（home/hero_foreword.html）。下の記事の一行と同じ組み（顔・題・名前）で、題だけ明朝で大きく。
      「――巻頭言」は題の末尾に小さく添える。顔は題の一行目に揃える */
   .hero-fw {
@@ -3237,7 +3238,10 @@
     .hero-fw { --fw-size: calc(24rem / 16); }
     /* 札・誌名・号数の行間を詰めるのは広い画面だけ。狭い画面は元の空きのまま */
     .hero-eyebrow { margin-bottom: 22px; }
-    .hero-title-row { margin-top: 4px; }
+    .hero-title-row { margin-top: 4px; gap: 12px 24px; }
+    /* 号数と「読む」の大きさの加減も横並びの組みだけ。積んだ組みは元の割合 */
+    .hero-title .vol-num-digits { font-size: min(25.65cqi, 142.5px); }
+    .hero-read { margin-bottom: min(1.62cqi, 9px); font-size: calc(14rem / 16); }
   }
   @media (max-width: 480px) {
     .hero-copy { left: 12px; right: 12px; gap: 6px; }
