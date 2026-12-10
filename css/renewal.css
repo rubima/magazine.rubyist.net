@@ -2913,7 +2913,8 @@
   }
 
   /* ---------- _includes/home/hero.html ---------- */
-  .hero-band { position: relative; overflow: hidden; background: var(--color-bg-soft); }
+  /* 帯は窓幅いっぱい。中の字の端はトップの紙面（.home-wrap）の端に揃えるので、帯の幅（cqw）から紙面の端を割り出す */
+  .hero-band { position: relative; overflow: hidden; background: var(--color-bg-soft); container-type: inline-size; }
   /* 左半分は写真、右半分は字。帯の丈は右の字が決め、写真の升はその丈に合わせる。
      開いた時に、左上から右下へ紙をめくるように現れる */
   .hero-cover {
@@ -2947,12 +2948,12 @@
   .hero-tile:nth-child(6) { grid-area: 2 / 1; }
   .hero-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   /* 紹介文は上下の段の継ぎ目を真ん中に置く（写真の真ん中＝顔の多い所にかからない）。
-     左端は手前の 2 列の左端から少し入れる */
+     左端は紙面の左端に揃える（写真の場は帯の左半分なので、帯の幅 = 200cqw） */
   .hero-copy {
     position: absolute;
     z-index: 2;
     top: 50%;
-    left: max(16px, calc(100% - 100cqh + 20px));
+    left: max(48px, calc((200cqw - var(--container-home)) / 2));
     right: 16px;
     display: flex;
     flex-direction: column;
@@ -2995,8 +2996,8 @@
   .hero-toggle svg { width: 14px; height: 14px; fill: currentColor; }
 
   /* 字の側 */
-  .hero-body { min-width: 0; padding: 72px 48px 72px 64px; }
-  .hero-body > * { max-width: 560px; }
+  /* 右端は紙面の右端に揃える（帯の幅 100cqw から紙面の端を割り出す） */
+  .hero-body { min-width: 0; padding: 72px max(48px, calc((100cqw - var(--container-home)) / 2)) 72px 64px; }
   /* 題字と号数の字は段の幅で決める */
   .hero-id { container-type: inline-size; }
   .hero-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 22px; }
@@ -3013,7 +3014,7 @@
   }
   .hero-date { font-size: calc(19rem / 16); font-weight: 500; letter-spacing: 0.06em; }
   .hero-mast { font-size: min(calc(34rem / 16), 5.5cqi); font-weight: 700; line-height: 1.3; letter-spacing: 0.24em; white-space: nowrap; text-transform: uppercase; }
-  .hero-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px; margin-top: 4px; margin-bottom: 26px; }
+  .hero-title-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 36px; margin-top: 4px; margin-bottom: 44px; }
   .hero-title {
     font-family: var(--font-display);
     font-size: calc(46rem / 16);
@@ -3027,10 +3028,11 @@
   .hero-title .vol-num-digits { font-size: min(27cqi, 150px); letter-spacing: -0.02em; }
   .hero-title .vol-num-go { font-size: min(6cqi, 36px); }
   .hero-title a:hover { color: var(--color-accent); }
-  .hero-read { padding: 14px 22px 14px 30px; font-size: calc(17rem / 16); }
+  /* 「読む」の下の端は号数の字の足（ベースライン）に揃える。号数の箱の下の端は足より字の大きさの 6.3% 下にある（号数の字 = 27cqi） */
+  .hero-read { margin-bottom: min(1.71cqi, 9.5px); padding: 14px 22px 14px 30px; font-size: calc(17rem / 16); }
   /* 巻頭言は一行に寝かせる: 「巻頭言」・題・書いた人（右寄せ）。収まらない幅では書いた人を次の行へ */
-  .hero-foreword .vol-foreword { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding-bottom: 14px; }
-  .hero-foreword .vol-foreword-label { flex-shrink: 0; padding-top: 0; border-top: 0; font-size: calc(13rem / 16); }
+  .hero-foreword .vol-foreword { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding-bottom: 14px; }
+  .hero-foreword .vol-foreword-label { flex-shrink: 0; padding-top: 0; border-top: 0; font-size: calc(13rem / 16); font-weight: 400; }
   .hero-foreword .vol-foreword-title { min-width: 0; font-size: calc(24rem / 16); line-height: 1.4; }
   .hero-foreword .vol-foreword > .tile-authors { margin-top: 0; margin-left: auto; font-size: calc(11rem / 16); }
   .hero-foreword .tile-authors .chip-name { white-space: nowrap; }
@@ -3054,7 +3056,7 @@
     align-items: center;
     justify-content: flex-end;
     gap: 2px;
-    margin-top: 14px;
+    margin-top: 28px;
     font-size: calc(14rem / 16);
     color: var(--color-text-sub);
     transition: color 0.2s ease;
@@ -3106,8 +3108,8 @@
     .hero-cover { grid-template-columns: minmax(0, 1fr); }
     .hero-photos { aspect-ratio: 1 / 1; }
     .hero-copy > span { padding: 6px 14px; font-size: calc(15rem / 16); }
+    .hero-copy { left: 24px; right: 24px; }
     .hero-body { padding: 36px 24px 88px; }
-    .hero-body > * { max-width: none; }
     .hero-foreword .vol-foreword-title { font-size: calc(22rem / 16); }
   }
   @media (max-width: 480px) {
