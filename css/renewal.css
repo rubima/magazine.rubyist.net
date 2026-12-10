@@ -3171,12 +3171,18 @@
   }
   .hero-curl-kun {
     position: absolute;
-    left: -2px;
-    bottom: 52px;
+    left: -8px;
+    bottom: 50px;
     rotate: -14deg;
     transition: translate var(--dur-pop) var(--ease-pop);
   }
-  .hero-curl-kun .rubimakun { height: 34px; }
+  /* 瞬き・目線・輪郭の揺らぎはヘッダと同じ暮らし（js/renewal.js の rkLife）。ここではそれに、ゆっくりふよふよ浮き沈みを足す */
+  .hero-curl-kun .rubimakun { height: 42px; animation: hero-kun-bob 3.6s ease-in-out 1.2s infinite; }
+  @keyframes hero-kun-bob {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    30% { translate: 0 -3px; rotate: -3deg; }
+    65% { translate: 0 -1px; rotate: 2.5deg; }
+  }
   .hero-cover:has(.hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-more { color: var(--color-accent); }
   .hero-cover:has(.hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-more svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
   .hero-cover:has(.hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-curl::before,
@@ -3189,7 +3195,8 @@
     .hero-body > *,
     .hero-curl::before,
     .hero-curl-flap,
-    .hero-curl-kun { animation: none; }
+    .hero-curl-kun,
+    .hero-curl-kun .rubimakun { animation: none; }
     .hero-curl::before,
     .hero-curl-flap,
     .hero-curl-kun { transition: none; }
@@ -3217,8 +3224,8 @@
     .hero-list .hc-author,
     .hero-fw .hc-author { grid-column: 2; max-width: none; }
     .hero-curl { width: 60px; height: 60px; }
-    .hero-curl-kun { bottom: 42px; }
-    .hero-curl-kun .rubimakun { height: 28px; }
+    .hero-curl-kun { left: -6px; bottom: 41px; }
+    .hero-curl-kun .rubimakun { height: 34px; }
   }
 
   /* ---------- _includes/home/recent.html + card.html ---------- */

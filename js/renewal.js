@@ -880,7 +880,7 @@ function springPill(seg, buttons) {
   });
 })();
 
-// ---------- ヘッダのるびまくん（_includes/rubimakun.svg） ----------
+// ---------- ヘッダ・ヒーローの角のるびまくん（_includes/rubimakun.svg） ----------
 // 瞬き・ぷるぷる・目線は間をばらして「たまに」（初めて見えた時だけ、ふよふよしながら二度続けて瞬く）。マウスが近くに来た時だけ、目線がポインタを追う。
 // 輪郭の d は rAF で毎フレーム作り直す: ゆっくり巡る角丸の揺らぎに、見ている向きの角をゆるめる分と、
 // ぷるぷる（輪郭だけの潰れと角丸の震え。目は据え置き）をバネで足す
@@ -912,8 +912,8 @@ function rkBody(t) {
   });
   return d + 'Z';
 }
-(function () {
-  var svg = document.querySelector('.site-header .rubimakun');
+// ヘッダとトップのヒーローの角（.hero-curl）のるびまくんが同じ暮らしをする。poke に乗ると、ぷるっとする
+function rkLife(svg, poke) {
   if (!svg || !window.matchMedia || !window.requestAnimationFrame) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var body = svg.querySelector('.rk-body');
@@ -1029,7 +1029,7 @@ function rkBody(t) {
     if (seen && !document.hidden) start(); else stop();
   };
 
-  document.querySelector('.site-header .brand').addEventListener('mouseenter', function () {
+  if (poke) poke.addEventListener('mouseenter', function () {
     if (running) puru();
   });
   // ポインタが中心から 180px 以内に来た時だけ、その方角へ向く（60px 先で振り切る）。rAF 一回ぶんに間引く。
@@ -1062,7 +1062,9 @@ function rkBody(t) {
     }).observe(svg);
   }
   sync();
-})();
+}
+rkLife(document.querySelector('.site-header .rubimakun'), document.querySelector('.site-header .brand'));
+rkLife(document.querySelector('.hero-curl .rubimakun'), document.querySelector('.hero-curl'));
 
 // ---------- フッタの波とるびまくん（_includes/renewal_footer.html の .footer-sea） ----------
 // footer が窓に入った時と、ポインタが footer の上端に触れた時（タッチは上端のそばを押した時）に一度ずつ。
