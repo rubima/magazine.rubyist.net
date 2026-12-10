@@ -39,7 +39,7 @@ layout: post
 title: タイトル名
 tags: "0067 シリーズ名"
 summary: 記事のひとこと紹介（任意。省略時は目次や本文冒頭から自動で決まります）
-authors:
+authors: # 必須（1人以上）
   - name: 書いた人の名前（敬称なし・必須）
     github: GitHubユーザー名（任意。リンクと顔アイコンに使用）
     role: 聞き手 / 訳 など役割がある場合のみ（任意）
@@ -47,6 +47,11 @@ authors:
       一言プロフィール（任意。Markdown可）
   - name: 共著者の名前（連名の場合のみ。単独執筆なら削除）
     github: 共著者のGitHubユーザー名（任意）
+# guests: # 任意（対談・インタビュー記事などで語り手を紹介する場合のみ）
+#   - name: 語り手の名前（敬称なし・必須）
+#     github: GitHubユーザー名（任意）
+#     profile: |
+#       一言プロフィール（任意。Markdown可）
 ---
 {% include base.html %}
 ```
@@ -59,12 +64,12 @@ authors:
   - 対談・インタビュー記事などで語り手を紹介したい場合は、聞き手に`role: 聞き手`を付け、語り手を`guests:`に同じ形式（`name`・`github`・`profile`）で書けます。
 
     ```yaml
-    authors:
-      - name: 聞き手の名前
+    authors: # 必須
+      - name: 聞き手の名前（敬称なし・必須）
         github: GitHubユーザー名（任意）
         role: 聞き手
-    guests:
-      - name: 語り手の名前
+    guests: # 任意（対談・インタビュー記事などで語り手を紹介する場合のみ）
+      - name: 語り手の名前（敬称なし・必須）
         github: GitHubユーザー名（任意）
         profile: |
           一言プロフィール（任意。Markdown可）
