@@ -37,7 +37,8 @@
       {%- endif %}
       <ul class="hero-list">
       {%- for p in latest.posts limit: 6 %}
-        <li><a href="{{ base }}{{ p.url }}"><span class="hero-item-title">{{ p.title }}</span><span class="hc-author">{% include author_chip.html post=p %}</span></a></li>
+        {%- assign who = p.author_list | first %}
+        <li><a href="{{ base }}{{ p.url }}"><span class="hero-item-face">{% if who %}{% include author_face.html a=who %}{% endif %}</span><span class="hero-item-title">{{ p.title }}</span><span class="hc-author">{% if who %}<span class="chip-name">{{ who.name }}{% if p.author_list.size > 1 %} ほか{% endif %}</span>{% endif %}</span></a></li>
       {%- endfor %}
       </ul>
       <a class="hero-more" href="{{ base }}{{ latest.url }}">{{ label }}を読む{% include icon_chevron.html %}</a>
