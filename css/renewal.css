@@ -3150,11 +3150,9 @@
   /* 「ほか N 本」は一回り小さく、「号を読む」と字の下の線で揃える。間は全角ほどあける */
   .hero-more-rest { margin-right: 1em; font-size: calc(12rem / 16); }
   .hero-more svg { align-self: center; width: 18px; height: 18px; fill: currentColor; transition: transform 0.2s ease; }
-  /* 段の右の余白（(帯の幅 − 紙面の幅) / 2）が角のめくれとるびまくん（右端から約 80px）＋ひと息に足りなくなると、
-     右寄せの「号を読む」がめくれに食われる（帯 1480px あたりから。ふよふよの揺れの分も見て）。帯 1600px 未満では左に寄せ、目次の続きとして読ませる。900px 以下の積んだ組みもめくれが字の高さまで来るので、そのまま左 */
-  @container (max-width: 1599px) {
-    .hero-more { justify-content: flex-start; }
-  }
+  /* 段の右の余白（(帯の幅 − 紙面の幅) / 2。最低 48px）が細ると、右寄せの「号を読む」が角のめくれとるびまくん（右端から約 85px）に食われる。
+     足りない分だけ右に空きを取って左へよける。広い画面では 0 のまま、幅が詰まるほどするすると寄る */
+  .hero-more { margin-right: max(0px, calc(104px - max(48px, (100cqw - var(--container-home)) / 2))); }
 
   /* 右下のめくれ。帯の角が左上へ折れて、下のページ（次の節の地の色）が覗く。折れた紙の陰にるびまくんが居る。
      「号を読む」かめくれに乗ると、字が赤くなり、めくれが深くなって、るびまくんがふよっと浮く */
@@ -3232,11 +3230,15 @@
     .hero-copy { left: 24px; right: 24px; }
     .hero-body { padding: 36px 24px 88px; }
     .hero-fw { --fw-size: calc(24rem / 16); }
+    /* 積んだ組みは段の右の余白が 24px。めくれが字の高さまで来るのでその分よける */
+    .hero-more { margin-right: 80px; }
     /* 札・誌名・号数の行間を詰めるのは広い画面だけ。狭い画面は元の空きのまま */
     .hero-eyebrow { margin-bottom: 22px; }
     .hero-title-row { margin-top: 4px; }
   }
   @media (max-width: 480px) {
+    /* スマホはめくれが小さく、字の下で収まるので右端まで出す */
+    .hero-more { margin-right: 0; }
     .hero-copy { left: 12px; right: 12px; gap: 6px; }
     .hero-copy > span { padding: 5px 10px; font-size: calc(13rem / 16); }
     .hero-date { font-size: calc(15rem / 16); }
