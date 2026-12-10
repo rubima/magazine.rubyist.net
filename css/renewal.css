@@ -2916,17 +2916,43 @@
   /* 帯は窓幅いっぱい。中の字の端はトップの紙面（.home-wrap）の端に揃えるので、帯の幅（cqw）から紙面の端を割り出す */
   .hero-band { position: relative; overflow: hidden; background: var(--color-bg-soft); container-type: inline-size; }
   /* 左半分は写真、右半分は字。帯の丈は右の字が決め、写真の升はその丈に合わせる。
-     開いた時に、左上から右下へ紙をめくるように現れる */
+     開いた時の表出（全体で 0.8 秒ほど。字は 0.4 秒で読める）:
+     写真を一枚ずつ机に置く（手前の 4 枚 → 裁ち落としの列）→ 字が上から順に浮かぶ → 最後に右下の角がめくれて、るびまくんが顔を出す */
   .hero-cover {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    animation: hero-reveal 0.6s var(--ease-fade) backwards;
   }
-  @keyframes hero-reveal {
-    from { clip-path: polygon(0 0, 0 0, 0 0); }
-    to { clip-path: polygon(0 0, 200% 0, 0 200%); }
+  /* 紙が置かれる: 少し浮いて大きい所から、すとんと着地する */
+  @keyframes hero-place {
+    from { opacity: 0; translate: 0 -14px; scale: 1.04; }
   }
+  @keyframes hero-rise {
+    from { opacity: 0; translate: 0 10px; }
+  }
+  /* 角のめくれは無から折れ返り、るびまくんは陰から覗く */
+  @keyframes hero-fold {
+    from { scale: 0; }
+  }
+  @keyframes hero-peek {
+    from { opacity: 0; translate: 10px 14px; }
+  }
+  .hero-tile { animation: hero-place var(--dur-settle) var(--ease-settle) backwards; }
+  .hero-tile:nth-child(1) { animation-delay: 0ms; }
+  .hero-tile:nth-child(2) { animation-delay: 60ms; }
+  .hero-tile:nth-child(3) { animation-delay: 120ms; }
+  .hero-tile:nth-child(4) { animation-delay: 180ms; }
+  .hero-tile:nth-child(5) { animation-delay: 240ms; }
+  .hero-tile:nth-child(6) { animation-delay: 280ms; }
+  .hero-copy { animation: hero-rise var(--dur-fade) var(--ease-fade) 260ms backwards; }
+  .hero-body > * { animation: hero-rise var(--dur-fade) var(--ease-fade) backwards; }
+  .hero-body > :nth-child(1) { animation-delay: 60ms; }
+  .hero-body > :nth-child(2) { animation-delay: 130ms; }
+  .hero-body > :nth-child(3) { animation-delay: 190ms; }
+  .hero-body > :nth-child(4) { animation-delay: 240ms; }
+  .hero-curl::before,
+  .hero-curl-flap { animation: hero-fold var(--dur-pop) var(--ease-pop) 420ms backwards; }
+  .hero-curl-kun { animation: hero-peek var(--dur-settle) var(--ease-settle) 620ms backwards; }
 
   /* 写真の升。一辺 = 帯の丈 / 2 の正方形（50cqh）を 3 列 × 2 段、右に寄せて並べ、左にはみ出した列は裁ち落とす。
      手前の 4 枚（右の 2 列）が 1〜4 枚目、裁ち落とす列が 5・6 枚目 */
@@ -3098,7 +3124,12 @@
   .hero-cover:has(.hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-curl-kun { translate: -12px -34px; }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-cover { animation: none; }
+    .hero-tile,
+    .hero-copy,
+    .hero-body > *,
+    .hero-curl::before,
+    .hero-curl-flap,
+    .hero-curl-kun { animation: none; }
     .hero-curl::before,
     .hero-curl-flap,
     .hero-curl-kun { transition: none; }
