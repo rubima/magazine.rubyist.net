@@ -6,6 +6,7 @@ created_on: 2005-09-06
 tags: 0009 BundledLibraries
 authors:
   - name: 成瀬
+    github: nurse
     profile: |
       [成瀬ゆい](http://airemix.com/)
 
