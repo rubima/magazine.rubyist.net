@@ -3053,7 +3053,10 @@
   .hero-title .vol-num { gap: 4px; }
   .hero-title .vol-num-digits { font-size: min(27cqi, 150px); letter-spacing: -0.02em; }
   .hero-title .vol-num-go { font-size: min(6cqi, 36px); }
-  .hero-title a:hover { color: var(--color-accent); }
+  /* 号数と「読む」は同じ行き先。どちらに乗っても、号数が赤くなり「読む」が浮いて矢印が進む */
+  .hero-title-row:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible)) .hero-title a { color: var(--color-accent); }
+  .hero-title-row:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible)) .hero-read { background: var(--color-ruby-deep); transform: translateY(-1px); }
+  .hero-title-row:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible)) .hero-read svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
   /* 「読む」の下の端は号数の字の足（ベースライン）に揃える。号数の箱の下の端は足より字の大きさの 6.3% 下にある（号数の字 = 27cqi） */
   .hero-read { margin-bottom: min(1.71cqi, 9.5px); padding: 14px 22px 14px 30px; font-size: calc(17rem / 16); }
   /* 巻頭言は一行に寝かせる: 「巻頭言」・題・書いた人（右寄せ）。収まらない幅では書いた人を次の行へ */
