@@ -2923,13 +2923,9 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  /* 写真が生まれる: 丸みの強い小さめの升が中央から芽吹き、縦横に一度ずつ小さく揺れて角の丸い升に落ち着く。間合いはわざと不揃いに */
+  /* 写真が生まれる: 丸みの強い小さめの升が中央から芽吹き、ふくらんで角の丸い升に落ち着く（揺らさない）。間合いはわざと不揃いに */
   @keyframes hero-bud {
-    0% { opacity: 0; scale: 0.6; border-radius: 40%; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
-    15% { opacity: 1; }
-    42% { scale: 1.025 0.98; border-radius: 26%; animation-timing-function: ease-in-out; }
-    68% { scale: 0.99 1.012; border-radius: 12%; animation-timing-function: ease-in-out; }
-    100% { scale: 1; }
+    from { opacity: 0; scale: 0.6; border-radius: 40%; }
   }
   @keyframes hero-rise {
     from { opacity: 0; translate: 0 10px; }
@@ -2942,7 +2938,7 @@
     from { opacity: 0; translate: 10px 14px; }
   }
   /* 芽吹く起点は、手前の 4 枚が向き合う角（升の真ん中の十字）。裁ち落としの列は隣の升の側から */
-  .hero-tile { animation: hero-bud 0.6s backwards; }
+  .hero-tile { animation: hero-bud var(--dur-settle) var(--ease-settle) backwards; }
   .hero-tile:nth-child(1) { transform-origin: right bottom; animation-delay: 0ms; }
   .hero-tile:nth-child(2) { transform-origin: left bottom; animation-delay: 150ms; }
   .hero-tile:nth-child(3) { transform-origin: right top; animation-delay: 210ms; }
