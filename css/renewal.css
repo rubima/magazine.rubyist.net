@@ -3128,7 +3128,13 @@
   .hero-item-face .noface { font-size: 12px; }
   .hero-list .hc-author { max-width: 16em; }
   .hero-item-title { font-weight: 700; line-height: 1.65; word-break: auto-phrase; transition: color 0.2s ease; }
-  .hero-list > li > a:hover .hero-item-title { color: var(--color-accent); }
+  .hero-list > li > a:is(:hover, :focus-visible) .hero-item-title { color: var(--color-accent); }
+  /* 目次の一行（巻頭言も）に乗ると、題は赤、薄墨の字（名前・「――巻頭言」）は墨に、顔は少しふくらむ */
+  .hero-item-face :is(img, .noface) { transition: scale 0.25s ease; }
+  :is(.hero-list > li > a, .hero-fw) .hc-author,
+  .hero-fw-label { transition: color 0.2s ease; }
+  :is(.hero-list > li > a, .hero-fw):is(:hover, :focus-visible) :is(.hc-author, .hero-fw-label) { color: var(--color-text); }
+  :is(.hero-list > li > a, .hero-fw):is(:hover, :focus-visible) .hero-item-face :is(img, .noface) { scale: 1.12; }
   .hero-more {
     display: flex;
     align-items: center;
