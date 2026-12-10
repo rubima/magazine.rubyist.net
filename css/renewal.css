@@ -3228,9 +3228,14 @@
     .hero-curl-kun { transition: none; }
   }
   @media (max-width: 900px) {
-    /* 写真を上に、字を下に積む。写真の場は正方形（升は 2 列 × 2 段が見える） */
+    /* 写真を上に、字を下に積む。升は 2 列 × 2 段が丸ごと見え、左の 3 列目が半分ほど覗く大きさに。
+       升の一辺は帯の幅から割り出し（右の端 + 升の間 2 つを引いて 2.5 升ぶん）、写真の場の高さはそこから決める */
     .hero-cover { grid-template-columns: minmax(0, 1fr); }
-    .hero-photos { --tile-pad: 16px; --tile-end: 16px; --tile-gap: 12px; aspect-ratio: 1 / 1; }
+    .hero-photos {
+      --tile-pad: 16px; --tile-end: 16px; --tile-gap: 12px;
+      --tile: calc((100cqw - var(--tile-end) - var(--tile-gap) * 2) / 2.5);
+      height: calc(var(--tile) * 2 + var(--tile-gap) + var(--tile-pad) * 2);
+    }
     .hero-tile { border-radius: 14px; }
     .hero-copy > span { padding: 6px 14px; font-size: calc(17rem / 16); }
     .hero-copy { left: 24px; right: 24px; }
