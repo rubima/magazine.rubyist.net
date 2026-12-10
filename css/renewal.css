@@ -2917,15 +2917,20 @@
   .hero-band { position: relative; overflow: hidden; background: var(--color-bg-soft); container-type: inline-size; }
   /* 左半分は写真、右半分は字。帯の丈は右の字が決め、写真の升はその丈に合わせる。
      開いた時の表出（全体で 0.8 秒ほど。字は 0.4 秒で読める）:
-     写真を一枚ずつ机に置く（手前の 4 枚 → 裁ち落としの列）→ 字が上から順に浮かぶ → 最後に右下の角がめくれて、るびまくんが顔を出す */
+     写真が中央から一枚ずつ芽吹く（手前の 4 枚 → 裁ち落としの列）→ 字が上から順に浮かぶ → 最後に右下の角がめくれて、るびまくんが顔を出す */
   .hero-cover {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  /* 紙が置かれる: 少し浮いて大きい所から、すとんと着地する */
-  @keyframes hero-place {
-    from { opacity: 0; translate: 0 -14px; scale: 1.04; }
+  /* 写真が生まれる: 丸い粒が中央から芽吹き、縦横にぽよぽよ揺れながら角の丸い升に落ち着く */
+  @keyframes hero-bud {
+    0% { opacity: 0; scale: 0.2; border-radius: 50%; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+    12% { opacity: 1; }
+    38% { scale: 1.05 0.95; border-radius: 34%; animation-timing-function: ease-in-out; }
+    58% { scale: 0.97 1.03; border-radius: 16%; animation-timing-function: ease-in-out; }
+    78% { scale: 1.012 0.99; animation-timing-function: ease-in-out; }
+    100% { scale: 1; }
   }
   @keyframes hero-rise {
     from { opacity: 0; translate: 0 10px; }
@@ -2937,13 +2942,14 @@
   @keyframes hero-peek {
     from { opacity: 0; translate: 10px 14px; }
   }
-  .hero-tile { animation: hero-place var(--dur-settle) var(--ease-settle) backwards; }
-  .hero-tile:nth-child(1) { animation-delay: 0ms; }
-  .hero-tile:nth-child(2) { animation-delay: 60ms; }
-  .hero-tile:nth-child(3) { animation-delay: 120ms; }
-  .hero-tile:nth-child(4) { animation-delay: 180ms; }
-  .hero-tile:nth-child(5) { animation-delay: 240ms; }
-  .hero-tile:nth-child(6) { animation-delay: 280ms; }
+  /* 芽吹く起点は、手前の 4 枚が向き合う角（升の真ん中の十字）。裁ち落としの列は隣の升の側から */
+  .hero-tile { animation: hero-bud 0.8s backwards; }
+  .hero-tile:nth-child(1) { transform-origin: right bottom; animation-delay: 0ms; }
+  .hero-tile:nth-child(2) { transform-origin: left bottom; animation-delay: 50ms; }
+  .hero-tile:nth-child(3) { transform-origin: right top; animation-delay: 90ms; }
+  .hero-tile:nth-child(4) { transform-origin: left top; animation-delay: 130ms; }
+  .hero-tile:nth-child(5) { transform-origin: right bottom; animation-delay: 200ms; }
+  .hero-tile:nth-child(6) { transform-origin: right top; animation-delay: 240ms; }
   .hero-copy { animation: hero-rise var(--dur-fade) var(--ease-fade) 260ms backwards; }
   .hero-body > * { animation: hero-rise var(--dur-fade) var(--ease-fade) backwards; }
   .hero-body > :nth-child(1) { animation-delay: 60ms; }
