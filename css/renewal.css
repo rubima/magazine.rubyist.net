@@ -3064,11 +3064,12 @@
   .hero-title .vol-num { gap: 4px; }
   .hero-title .vol-num-digits { font-size: min(25.65cqi, 142.5px); letter-spacing: -0.02em; }
   .hero-title .vol-num-go { font-size: min(5.7cqi, 34px); }
-  /* 号数と「読む」は同じ行き先。どちらに乗っても、号数が赤くなり「読む」が浮いて矢印が進む */
-  .hero-title-row:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible)) .hero-title a { color: var(--color-accent); }
-  .hero-title-row:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible)) .vol-num-zero { color: inherit; opacity: 1; }
-  .hero-title-row:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible)) .hero-read { background: var(--color-ruby-deep); transform: translateY(-1px); }
-  .hero-title-row:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible)) .hero-read svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
+  /* 号数・「読む」・「NNNN 号を読む」・角のめくれは同じ行き先（最新号）。どれに乗っても四つそろって灯る:
+     号数が赤くなり「読む」が浮いて矢印が進み、「NNNN 号を読む」が赤くなって矢印が進み、めくれが開いてるびまくんが覗く */
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-title a { color: var(--color-accent); }
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .vol-num-zero { color: inherit; opacity: 1; }
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-read { background: var(--color-ruby-deep); transform: translateY(-1px); }
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-read svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
   /* 「読む」の下の端は号数の字の足（ベースライン）に揃える。号数の箱の下の端は足より字の大きさの 6.3% 下にある（号数の字 = 27cqi） */
   /* 大きな字は字面の左に空きを抱えている（号数の「0」= Zen Old Mincho で 0.056em、誌名の「R」= Plus Jakarta Sans で 0.071em）。
      その分左へ出して、見た目の左の線を「最新号」の札と揃える */
@@ -3196,12 +3197,12 @@
     30% { translate: 0 -3px; rotate: -3deg; }
     65% { translate: 0 -1px; rotate: 2.5deg; }
   }
-  .hero-cover:has(.hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-more { color: var(--color-accent); }
-  .hero-cover:has(.hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-more svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
-  .hero-cover:has(.hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-curl::before,
-  .hero-cover:has(.hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-curl::after,
-  .hero-cover:has(.hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-curl-flap { scale: 1.3; }
-  .hero-cover:has(.hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-curl-kun { translate: -12px -34px; }
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-more { color: var(--color-accent); }
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-more svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-curl::before,
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-curl::after,
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-curl-flap { scale: 1.3; }
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-curl-kun { translate: -12px -34px; }
 
   @media (prefers-reduced-motion: reduce) {
     .hero-tile,
