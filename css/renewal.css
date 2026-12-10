@@ -2954,18 +2954,26 @@
   .hero-curl-flap { animation: hero-fold var(--dur-pop) var(--ease-pop) 420ms backwards; }
   .hero-curl-kun { animation: hero-peek var(--dur-settle) var(--ease-settle) 620ms backwards; }
 
-  /* 写真の升。一辺 = 帯の丈 / 2 の正方形（50cqh）を 3 列 × 2 段、右に寄せて並べ、左にはみ出した列は裁ち落とす。
-     手前の 4 枚（右の 2 列）が 1〜4 枚目、裁ち落とす列が 5・6 枚目 */
-  .hero-photos { position: relative; overflow: hidden; container-type: size; }
+  /* 写真の升。角を丸めた正方形を 3 列 × 2 段、隙間をあけて右に寄せて並べ、左にはみ出した列は裁ち落とす。
+     一辺 = (帯の丈 − 上下の余白 − 段の隙間) / 2。手前の 4 枚（右の 2 列）が 1〜4 枚目、裁ち落とす列が 5・6 枚目 */
+  .hero-photos {
+    --tile-pad: 30px;    /* 帯の上下の余白 */
+    --tile-end: 10px;    /* 右端（字の側）の余白 */
+    --tile-gap: 20px;
+    --tile: calc((100cqh - var(--tile-pad) * 2 - var(--tile-gap)) / 2);
+    position: relative;
+    overflow: hidden;
+    container-type: size;
+  }
   .hero-tiles {
     position: absolute;
-    inset: 0;
+    inset: var(--tile-pad) var(--tile-end) var(--tile-pad) auto;
     display: grid;
-    grid-template-columns: repeat(3, 50cqh);
-    grid-template-rows: repeat(2, 50cqh);
-    justify-content: end;
+    grid-template-columns: repeat(3, var(--tile));
+    grid-template-rows: repeat(2, var(--tile));
+    gap: var(--tile-gap);
   }
-  .hero-tile { position: relative; overflow: hidden; }
+  .hero-tile { position: relative; overflow: hidden; border-radius: 20px; }
   .hero-tile:nth-child(1) { grid-area: 1 / 2; }
   .hero-tile:nth-child(2) { grid-area: 1 / 3; }
   .hero-tile:nth-child(3) { grid-area: 2 / 2; }
@@ -2974,25 +2982,25 @@
   .hero-tile:nth-child(6) { grid-area: 2 / 1; }
   .hero-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   /* 紹介文は上下の段の継ぎ目を真ん中に置く（写真の真ん中＝顔の多い所にかからない）。
-     左端は紙面の左端に揃える（写真の場は帯の左半分なので、帯の幅 = 200cqw） */
+     字の頭を紙面の左端に揃え、地の白は字の余白ぶん外へ張り出す（写真の場は帯の左半分なので、帯の幅 = 200cqw） */
   .hero-copy {
     position: absolute;
     z-index: 2;
     top: 50%;
-    left: max(48px, calc((200cqw - var(--container-home)) / 2));
+    left: calc(max(48px, calc((200cqw - var(--container-home)) / 2)) - 22px);
     right: 16px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: 12px;
     transform: translateY(-50%);
     pointer-events: none;
   }
   .hero-copy > span {
-    padding: 8px 18px;
+    padding: 12px 22px;
     background: var(--color-bg);
     font-family: var(--font-serif);
-    font-size: min(calc(23rem / 16), calc((100cqw - 64px) / 26));   /* 一行目（一番長い）が帯の左半分に収まる大きさ */
+    font-size: min(calc(26rem / 16), calc((100cqw - 96px) / 24));   /* 一行目（一番長い）が帯の左半分に収まる大きさ */
     font-weight: 600;
     line-height: 1.6;
     letter-spacing: var(--tracking-serif);
@@ -3151,7 +3159,8 @@
   @media (max-width: 900px) {
     /* 写真を上に、字を下に積む。写真の場は正方形（升は 2 列 × 2 段が見える） */
     .hero-cover { grid-template-columns: minmax(0, 1fr); }
-    .hero-photos { aspect-ratio: 1 / 1; }
+    .hero-photos { --tile-pad: 16px; --tile-end: 16px; --tile-gap: 12px; aspect-ratio: 1 / 1; }
+    .hero-tile { border-radius: 14px; }
     .hero-copy > span { padding: 6px 14px; font-size: calc(17rem / 16); }
     .hero-copy { left: 24px; right: 24px; }
     .hero-body { padding: 36px 24px 88px; }
