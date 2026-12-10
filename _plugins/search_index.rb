@@ -41,7 +41,7 @@ module Rubima
       shown_low = shown_str.unicode_normalize(:nfkc).downcase
 
       # 表示名に含まれない名前・ID も検索で当たるようにする
-      extras = (authors + credits + guests).flat_map { |x| [x["name"], x["fullname"], x["github"]] }
+      extras = (authors + credits + guests).flat_map { |x| [x["name"], x["github"]] }
         .map { |s| s.to_s.strip }
         .reject(&:empty?)
         .uniq
