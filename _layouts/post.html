@@ -52,6 +52,15 @@
     </header>
       <div class="article-shell">
         <div class="article-main" id="article-main">
+        {%- comment -%} 柱を畳んだ幅で、狭幅の目次の枠が窓の上へ去ったら上に貼り付く目次（js/renewal.js が #toc と同じ項目を入れる） {%- endcomment %}
+        <div class="toc-bar article-chrome" id="toc-bar" hidden>
+          <button type="button" class="toc-bar-head" aria-expanded="false" aria-controls="toc-bar-drawer">
+            <span class="toc-bar-label">目次</span><span class="toc-bar-current" id="toc-bar-current"></span>{% include icon_chevron.html dir="down" %}
+          </button>
+          <div class="toc-bar-drawer" id="toc-bar-drawer" inert>
+            <nav class="rail-toc" id="toc-bar-toc" aria-label="目次"></nav>
+          </div>
+        </div>
         <div class="mobile-rail article-chrome">
           {%- if page.author_list.size > 0 or page.credit_list.size > 0 %}
           <div class="mr-box">{% include article/rail_author.html %}</div>
