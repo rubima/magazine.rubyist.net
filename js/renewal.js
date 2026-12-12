@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  var tocs = [document.getElementById('toc'), document.getElementById('side-toc')].filter(Boolean);
+  var tocs = [document.getElementById('toc'), document.getElementById('side-toc'), document.getElementById('toc-bar-toc')].filter(Boolean);
   if (body && tocs.length) {
     var hs = body.querySelectorAll(deepToc ? 'h2, h3, h4, h5, h6' : 'h2, h3');
     if (hs.length >= 2) {
@@ -158,13 +158,59 @@ document.addEventListener('DOMContentLoaded', function () {
       });
       var tocBox = document.getElementById('toc-box');
       if (tocBox) tocBox.hidden = false;
-      watchCurrent(hs, tocs);
+      var onCurrent = tocBox ? stickTocBar(tocBox, hs) : null;
+      watchCurrent(hs, tocs, onCurrent);
     }
+  }
+
+  // 貼り付く目次: 狭幅の目次の枠（#toc-box）が窓の上へ去ってから、本文の末尾が窓の上へ去るまで出す。
+  // 柱を畳まない幅では CSS が消すので、枠は窓の下にも上にも出ず、ここは働かない。
+  // 戻り値は watchCurrent が「いま」の見出しを配る口
+  function stickTocBar(tocBox, hs) {
+    var bar = document.getElementById('toc-bar');
+    var head = bar && bar.querySelector('.toc-bar-head');
+    var drawer = document.getElementById('toc-bar-drawer');
+    var label = document.getElementById('toc-bar-current');
+    if (!bar || !head || !drawer || !label || !('IntersectionObserver' in window)) return null;
+    bar.hidden = false;
+    var boxGone = false, bodyLeft = false;
+    function setOpen(open) {
+      bar.classList.toggle('is-open', open);
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      drawer.inert = !open;
+      if (!open) return;
+      var cur = drawer.querySelector('li.is-current');
+      var nav = drawer.firstElementChild;
+      if (cur && nav) nav.scrollTop = cur.offsetTop - nav.offsetTop - 40;
+    }
+    function sync() {
+      var shown = boxGone && !bodyLeft;
+      bar.classList.toggle('is-shown', shown);
+      if (!shown) setOpen(false);
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var above = !e.isIntersecting && e.boundingClientRect.bottom <= 0;
+        if (e.target === tocBox) boxGone = above; else bodyLeft = above;
+      });
+      sync();
+    });
+    io.observe(tocBox);
+    io.observe(body);
+    head.addEventListener('click', function () { setOpen(!bar.classList.contains('is-open')); });
+    drawer.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('click', function (e) { if (!bar.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && bar.classList.contains('is-open')) { setOpen(false); head.focus(); }
+    });
+    return function (idx) {
+      label.textContent = idx >= 0 ? hs[idx].textContent.trim() : '';
+    };
   }
 
   // 画面の上から 120px の線より上に頭が来た最後の見出しを「いま」とする。
   // 柱の目次が枠の中で転がる時は、いまの項目が枠の外に出ないよう枠だけ転がす（窓は動かさない）
-  function watchCurrent(hs, tocs) {
+  function watchCurrent(hs, tocs, onCurrent) {
     var LINE = 120;
     var items = tocs.map(function (toc) { return toc.querySelectorAll('li'); });
     var current = -1;
@@ -177,6 +223,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       if (idx === current) return;
       current = idx;
+      if (onCurrent) onCurrent(idx);
       items.forEach(function (lis, t) {
         lis.forEach(function (li, i) { li.classList.toggle('is-current', i === idx); });
         var li = lis[idx];
