@@ -2269,6 +2269,97 @@
   .source-link a:hover { color: var(--color-accent); }
   .source-link svg { width: 16px; height: 16px; flex-shrink: 0; fill: currentColor; }
 
+  /* 貼り付く目次（js/renewal.js が .is-shown / .is-open）。柱の目次がある幅では出さない */
+  .toc-bar { display: none; }
+  @media (max-width: 1120px) {
+    .toc-bar {
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-bg);
+      box-shadow: 0 6px 18px rgb(0 0 0 / 0.06);
+      transform: translateY(calc(-100% - 20px));
+      visibility: hidden;
+      /* 隠す時は滑り終えてから visibility を落とす（先に落とすと消えてから滑る） */
+      transition: transform var(--dur-fade) var(--ease-fade), visibility 0s linear var(--dur-fade);
+    }
+    .toc-bar[hidden] { display: none; }
+    /* 越えるバネだと上辺に隙間が覗くので、出る時も越えない --ease-fade */
+    .toc-bar.is-shown { transform: none; visibility: visible; transition: transform var(--dur-fade) var(--ease-fade), visibility 0s; }
+    .toc-bar-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: var(--container-article);
+      margin: 0 auto;
+      padding: 12px 24px;
+      border: 0;
+      background: none;
+      color: var(--color-text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .toc-bar-label {
+      flex-shrink: 0;
+      padding-right: 12px;
+      border-right: 1px solid var(--color-border);
+      font-size: calc(10.5rem / 16);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      line-height: 1.6;
+      color: var(--color-accent);
+    }
+    /* いまの見出しは一行で切る（長い題で帯が太らないように） */
+    .toc-bar-current {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      font-size: calc(13.5rem / 16);
+      font-weight: 700;
+      line-height: 1.6;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .toc-bar-head svg {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      fill: var(--color-text-sub);
+      transition: rotate 0.2s ease;
+    }
+    .toc-bar.is-open .toc-bar-head svg { rotate: 180deg; transition: rotate var(--dur-pop) var(--ease-pop); }
+    /* grid の 0fr → 1fr で高さを開く。余白は ul に持たせる（nav に持たせると閉じても余白の分だけ覗く） */
+    .toc-bar-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--dur-fade) var(--ease-fade);
+    }
+    .toc-bar.is-open .toc-bar-drawer { grid-template-rows: 1fr; }
+    .toc-bar-drawer .rail-toc {
+      min-height: 0;
+      max-height: 60vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 0;
+      border: 0;
+      font-size: calc(13.5rem / 16);
+    }
+    .toc-bar-drawer ul { max-width: var(--container-article); margin: 0 auto; padding: 4px 24px 20px; }
+    .toc-bar-drawer li { margin-bottom: 12px; }
+    .toc-bar-drawer li:last-child { margin-bottom: 0; }
+    /* 目次から飛んだ見出しを、帯の下に少し空けて止める（h4 以下は md に目次がある記事だけ拾う） */
+    .article-body :is(h2, h3, h4, h5, h6), .toc-anchor { scroll-margin-top: 72px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .toc-bar, .toc-bar.is-shown, .toc-bar-head svg, .toc-bar.is-open .toc-bar-head svg, .toc-bar-drawer { transition: none; }
+  }
+
   /* ---------- _includes/article/backnumber.html（連載一覧） ---------- */
   .backnumber { margin-top: 56px; }
   .backnumber-kicker { display: flex; align-items: baseline; gap: 12px; font-size: calc(11rem / 16); letter-spacing: 0.2em; color: var(--color-accent); }
