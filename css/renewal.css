@@ -2470,18 +2470,24 @@
   .who-name { font-size: calc(13rem / 16); font-weight: 700; }
 
   /* ---------- _includes/article/recommend.html ---------- */
-  .recommend { margin-top: 56px; padding: 90px 24px 110px; border-top: 1px solid var(--color-border); }
+  .recommend { margin-top: 56px; padding: 64px 24px 80px; border-top: 1px solid var(--color-border); }
   .recommend-grid {
     display: grid;
     grid-template-columns: 4fr 4fr 5fr;
-    gap: 48px;
+    gap: 40px;
     max-width: var(--container-wide);
     margin-inline: auto;
   }
   /* 号の列が無い記事でも、ランダムの号は右端の広い列に置く */
   .reco-pick { grid-column: 3; }
+  /* 拾い物の号は、記事の一覧と分けて紙の地の上に置く */
+  .reco-latest,
+  .reco-gacha { padding: 24px; border-radius: 22px; background: var(--color-bg-soft); }
+  /* 中の写真の角を枠と同じにすると、余白のぶん内側の方が丸く見える。外の角を大きく、中を小さく */
+  .reco-latest-img,
+  .reco-gacha-img { border-radius: 10px; }
   .reco-latest { display: block; }
-  .reco-latest-img { margin-bottom: 18px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-card); }
+  .reco-latest-img { margin-bottom: 18px; aspect-ratio: 16 / 10; overflow: hidden; }
   .reco-latest-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s ease; }
   .reco-latest:hover .reco-latest-img img { scale: 1.03; }
   .reco-latest-title { margin-bottom: 8px; font-family: var(--font-serif); font-size: calc(21rem / 16); font-weight: 600; letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); word-break: auto-phrase; }
@@ -2493,7 +2499,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 14px;
+    gap: 4px 10px;
     margin-bottom: 10px;
     font-family: var(--font-display);
     font-weight: 600;
@@ -2508,7 +2514,7 @@
     display: flex;
     flex: 1;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     font-family: var(--font-sans);
     font-size: calc(11rem / 16);
     font-weight: 500;
@@ -2518,7 +2524,7 @@
     transition: color 0.2s ease;
   }
   .reco-gacha-label::before,
-  .reco-gacha-label::after { content: ""; flex: 1; min-width: 16px; border-top: 1px solid var(--color-border); }
+  .reco-gacha-label::after { content: ""; flex: 1; min-width: 8px; border-top: 1px solid var(--color-border); }
   /* 字間は最後の字の後ろにも付くので、左の罫を同じだけ詰めて札を真ん中に */
   .reco-gacha-label::before { margin-right: 0.2em; }
   .reco-gacha-header .vol-num { transition: color 0.2s ease; }
@@ -2530,22 +2536,22 @@
   .reco-gacha:focus-visible .reco-gacha-date,
   .reco-gacha:hover .reco-gacha-desc,
   .reco-gacha:focus-visible .reco-gacha-desc { color: var(--color-text); }
-  .reco-gacha-img { margin-bottom: 18px; aspect-ratio: 2 / 1; overflow: hidden; border-radius: var(--radius-card); }
+  .reco-gacha-img { margin-bottom: 18px; aspect-ratio: 2 / 1; overflow: hidden; }
   .reco-gacha-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s ease; }
   .reco-gacha:hover .reco-gacha-img img { scale: 1.03; }
   .reco-gacha-date,
   .reco-gacha-desc { font-size: calc(13rem / 16); line-height: 1.9; color: var(--color-text-sub); word-break: auto-phrase; transition: color 0.2s ease; }
   .reco-gacha-date { margin-bottom: 6px; }
+  .reco-latest-desc,
+  .reco-gacha-desc { line-height: 1.7; }
   @media (max-width: 900px) {
+    .recommend { padding-block: 48px 64px; }
     .recommend-grid { grid-template-columns: 1fr; gap: 44px; }
     .reco-pick { grid-column: auto; }
   }
   @media (max-width: 480px) {
     .reco-gacha-header { gap: 4px 10px; }
     .reco-gacha-header .vol-num-digits { font-size: calc(40rem / 16); }
-    .reco-gacha-label { gap: 8px; }
-    .reco-gacha-label::before,
-    .reco-gacha-label::after { min-width: 8px; }
   }
 
   /* ---------- _includes/listing_head.html ---------- */
