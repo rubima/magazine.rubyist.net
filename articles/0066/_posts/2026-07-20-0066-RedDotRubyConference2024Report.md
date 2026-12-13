@@ -15,7 +15,7 @@ authors:
 
 ## はじめに
 
-この記事は、2024 年 7 月 25 日 (金)、26 日 (土) にシンガポールにて開催された [Red Dot Ruby Conference 2024](https://reddotrubyconf.com/) 
+この記事は、2024 年 7 月 25 日 (金)、26 日 (土) にシンガポールにて開催された [Red Dot Ruby Conference 2024](https://www.rubyevents.org/events/red-dot-ruby-conference-2024) 
 の参加レポートです。  
 記事の内容は、日本からの参加者の一人であるえりりんが参加してきた感想などをまとめた記事となります。  
 写真は私と柴田さんが撮影したものです。
