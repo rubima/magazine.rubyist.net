@@ -122,7 +122,7 @@ luccafortさんは[関西Ruby会議 08](https://regional.rubykaigi.org/kansai08/
 
 この問題を解決するために登場したのが[CocoaPods](https://cocoapods.org/)です。依存関係の解決からダウンロード、Xcodeプロジェクトへの統合までを自動化してくれるパッケージマネージャーで、RubyGemsやBundlerを手本に設計されました。実装言語もRubyです。
 
-[nomad-cli](https://nomad-cli.com/)や[fastlane](https://fastlane.tools/)など、その後に登場したツールも Rubyの影響を強く受けています。当時のiOS ツール開発者にはRubyやRailsの経験者が多かったことが背景にあるようです。
+[nomad-cli](https://github.com/nomad-cli)や[fastlane](https://fastlane.tools/)など、その後に登場したツールも Rubyの影響を強く受けています。当時のiOS ツール開発者にはRubyやRailsの経験者が多かったことが背景にあるようです。
 
 ### Rubyへの恩返し
 
