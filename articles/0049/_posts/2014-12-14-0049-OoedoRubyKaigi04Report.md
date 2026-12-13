@@ -88,11 +88,11 @@ RSpec で記述でき、MySQL にクエリを投げたりも出来るため簡�
 
 [資料](https://speakerdeck.com/winston/random-ruby-and-rails-tips)
 
-次はシンガポールから来日した [RedDotRubyConf](http://www.reddotrubyconf.com/) のオーガナイザー @winstonyw こと Winston Teo さんの発表です。
+次はシンガポールから来日した [RedDotRubyConf](https://www.rubyevents.org/events/series/red-dot-ruby-conference) のオーガナイザー @winstonyw こと Winston Teo さんの発表です。
 
 最初に日本語で挨拶をされていました。日本大好きだそうです。
 
-まずは自己紹介を兼ねて [RedDotRubyConf](http://www.reddotrubyconf.com/) にみんなも来てほしいというということと、[Singapore Ruby Group](http://www.meetup.com/Singapore-Ruby-Group/) の紹介をされていました。
+まずは自己紹介を兼ねて [RedDotRubyConf](https://www.rubyevents.org/events/series/red-dot-ruby-conference) にみんなも来てほしいというということと、[Singapore Ruby Group](http://www.meetup.com/Singapore-Ruby-Group/) の紹介をされていました。
 
 Singapore Ruby Group は小さいけど活動は活発に行っているようで、今回はそこで発表された Ruby と Rails の tips の中から 30 個の tips を発表されていました。どれも知っていれば RubyLife が更に良くなるような tips ばかりですので是非資料をみていただければと思います。
 
