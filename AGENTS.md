@@ -32,6 +32,8 @@ ruby tools/convention_lint.rb             # 書き方の掟だけを一瞬で見
 ruby tools/design_lint.rb                 # デザインの掟の違反と、トークンを通らない生の値の一覧（違反は check_renewal にも入っている）
 ```
 
+- 記事のリンクを直してマージしたら、renewal の上で `bundle exec ruby tools/kenbuncho/relink.rb --since HEAD~1` を回す（検分帳のリンク切れの欄を、そのページだけ送り直す。`tools/kenbuncho/README.md`）
+
 - デプロイ: Cloudflare Workers Builds（push で自動）。`bundle exec jekyll build` → `npx wrangler deploy`（`wrangler.jsonc` が `_site` を静的配信）
 - 本番: https://rubima-renewal.igiari.workers.dev/ （production branch は `renewal`）
 - ブランチプレビュー: `https://<ブランチ名>-rubima-renewal.igiari.workers.dev/`
