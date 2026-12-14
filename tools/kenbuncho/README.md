@@ -48,6 +48,20 @@ ruby tools/kenbuncho/publish.rb                                            # D1 
 外部は実際に取りに行き、404 / 410・ドメインが無い・つながらないものを「切れている」、
 時間切れ・403・5xx・よそのサイトへの転送などを「要確認」とする（機械では決めきれないので人が見る）。
 
+## 直したページだけ送り直す（リンク切れ）
+
+記事のリンクを直して `renewal` にマージしたら、そのページの「リンク切れ」だけを送り直す。撮り直しの材料は要らない。
+
+```bash
+git switch renewal && git pull
+bundle exec ruby tools/kenbuncho/relink.rb --since HEAD~1             # マージコミットで変わった記事
+bundle exec ruby tools/kenbuncho/relink.rb articles/0043/_posts/….md  # 記事を名指しで
+```
+
+- `--dry-run` を付けると、ページごとの「切れている / 要確認」の数がどう変わるかだけ見せる（D1 に書かない）
+- 書き換えるのは `pages.links` だけ。画面写真・警告・ページの一覧はそのまま（新しく足したページは撮り直しで入る）
+- web.archive.org は node の fetch に 429 を返すので、写しへ張り替えたリンクは「要確認」に残る
+
 ## 手元で動かす
 
 ```bash
