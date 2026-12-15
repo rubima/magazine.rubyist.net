@@ -409,7 +409,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!peekTimer) peekTimer = setTimeout(function () {
       pop.classList.add('is-peek');
       poyoTimer = setTimeout(poyo, 420);   // 這い出し（CSS の 0.55s）がほぼ着いたところ
-    }, 1200);
+    }, 500);
     var r = spine.getBoundingClientRect();
     var w = pop.offsetWidth;
     var h = pop.offsetHeight;
