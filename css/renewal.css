@@ -2072,11 +2072,15 @@
   .vol-notice-body > :last-child { margin-bottom: 0; }
   /* 見出しの長い案内（.is-wide）がある号は、その号の案内の左の列を全部広げて揃える */
   .volume .post-body:has(> .vol-notice.is-wide) > .vol-notice { grid-template-columns: 148px minmax(0, 1fr); }
+  /* 狭い幅では左の列が本文の幅を食うので、見出しを上に載せて一列にする */
+  @media (max-width: 900px) {
+    .vol-notice,
+    .volume .post-body:has(> .vol-notice.is-wide) > .vol-notice { grid-template-columns: minmax(0, 1fr); }
+    .vol-notice .vol-notice-title { top: 0; margin-bottom: 10px; padding: 0; text-align: left; }
+    .vol-notice-body { padding-left: 0; border-left: 0; }
+  }
   @media (max-width: 480px) {
-    .vol-notice { grid-template-columns: minmax(0, 88px) minmax(0, 1fr); margin: 30px 0; }
-    .volume .post-body:has(> .vol-notice.is-wide) > .vol-notice { grid-template-columns: minmax(0, 104px) minmax(0, 1fr); }
-    .vol-notice .vol-notice-title { padding-right: 14px; }
-    .vol-notice-body { padding-left: 14px; }
+    .vol-notice { margin: 30px 0; }
   }
   /* 本文に目次を書いている号（0064 号まで）: 見出しの頭の title_mark.gif を外して、罫線で区切った目次の行に */
   .volume :is(.post-body, .vol-prose) > :is(h2, h3, h4) > img[src$="title_mark.gif"] { display: none; }
@@ -2183,6 +2187,7 @@
   .vol-hero-copy {
     font-family: var(--font-serif);
     font-size: calc(16.5rem / 16);
+    font-weight: 600;
     line-height: 2.05;
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
