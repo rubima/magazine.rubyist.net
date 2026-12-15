@@ -12,7 +12,7 @@ listing: true
 2004 年の創刊号から全号を年ごとに並べています。シリーズ・連載単位で読みたい方は<a href="{{ base }}{{ site.baseurl }}/series/">シリーズ一覧</a>へ。
 {%- endcapture -%}
 {%- capture bn_meta -%}
-{{ site.data.home.years_since }} 年・通算 {{ site.data.home.issue_count }} 号
+{{ site.data.home.years_since }} 年・通算 {{ site.data.home.volume_count }} 冊
 {%- endcapture -%}
 {% include listing_head.html eyebrow="Back Numbers" title="バックナンバー" lead=bn_lead meta=bn_meta %}
 

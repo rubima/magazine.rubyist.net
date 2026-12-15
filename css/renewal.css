@@ -1073,10 +1073,14 @@
     justify-content: space-between;
     margin-bottom: 44px;
   }
+  /* 狭い幅で二行に折れた時に間延びしないよう、行送りは見出しの段（1.5）に詰める。
+     一行の時の箱の高さは .home の行送り（1.95）のままに見せたいので、詰めた半行ぶん（(1.95 - 1.5) / 2）を上下の margin で戻す */
   .section-title {
+    margin-block: 0.225em;
     font-family: var(--font-display);
     font-weight: 600;
     font-size: calc(27rem / 16);
+    line-height: var(--leading-heading);
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
   }
@@ -1099,17 +1103,17 @@
   }
   .section-more:hover svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
 
-  .title-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    transition: color var(--dur-quick) var(--ease-quick);
-  }
+  /* 題字は字の流れに乗せる（inline）。flex にすると、題が折り返した時に矢印が行の右端へ離れて付く。
+     最後の一字と矢印は _includes/title_tail.html が .nobr で一つの塊にする */
+  .title-link { transition: color var(--dur-quick) var(--ease-quick); }
   .title-link:hover { color: var(--color-accent); }
+  .title-link .nobr { white-space: nowrap; }
   .title-link svg {
+    display: inline-block;
     width: 24px; height: 24px;
+    margin-left: 3px;
+    vertical-align: -2px;
     fill: var(--color-text-sub);
-    margin-top: 4px;
     transition: transform var(--dur-quick) var(--ease-quick), fill var(--dur-quick) var(--ease-quick);
   }
   .title-link:hover svg { fill: var(--color-accent); transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop), fill var(--dur-quick) var(--ease-quick); }
@@ -1275,6 +1279,21 @@
     padding-top: 12px;    /* hover の浮きが scroller に切られないように */
     box-sizing: content-box;
   }
+  /* 棚板から上へ、墨の網点（2px 角・Bayer 4×4 の組織的ディザ）をまばらにしながら立ちのぼらせ、棚の奥行きにする。
+     点の濃さは一つに揃え、グラデーションは点の密度だけで描く（下 3/4 から上で 0 へ）。
+     高さは背の 2/3 ほど。棚と一緒に流れ、左右は .shelf-scroller の mask で本と一緒に消える。
+     濃さは opacity で決める。背は position: relative なので、この層より前に描かれる */
+  .shelf::before {
+    content: "";
+    position: absolute;
+    left: -48px;
+    right: -48px;
+    bottom: 0;
+    height: 88px;
+    pointer-events: none;
+    opacity: 0.08;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 44' shape-rendering='crispEdges'%3E%3Cpath fill='%231f1e1b' d='M0 4h1v1h-1zM2 6h1v1h-1zM0 8h1v1h-1zM2 10h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM1 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM1 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM1 25h1v1h-1zM3 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM1 27h1v1h-1zM3 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM1 29h1v1h-1zM3 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM1 31h1v1h-1zM3 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM1 33h1v1h-1zM3 33h1v1h-1zM0 34h1v1h-1zM2 34h1v1h-1zM1 35h1v1h-1zM3 35h1v1h-1zM0 36h1v1h-1zM1 36h1v1h-1zM2 36h1v1h-1zM1 37h1v1h-1zM3 37h1v1h-1zM0 38h1v1h-1zM2 38h1v1h-1zM3 38h1v1h-1zM1 39h1v1h-1zM3 39h1v1h-1zM0 40h1v1h-1zM1 40h1v1h-1zM2 40h1v1h-1zM3 40h1v1h-1zM1 41h1v1h-1zM3 41h1v1h-1zM0 42h1v1h-1zM1 42h1v1h-1zM2 42h1v1h-1zM3 42h1v1h-1zM1 43h1v1h-1zM3 43h1v1h-1z'/%3E%3C/svg%3E") left bottom / 8px 88px repeat-x;
+  }
   /* 棚板 */
   .shelf::after {
     content: "";
@@ -1299,13 +1318,16 @@
     padding-top: 10px;
     transition: transform var(--dur-quick) var(--ease-quick);
     --spine-foil: rgba(160, 140, 90, 0.5);
+    /* 布張りの目: 1px の墨と 1px の透明を横に織る */
+    --spine-cloth: rgba(31, 30, 27, 0.05);
     background-image:
       linear-gradient(var(--spine-foil), var(--spine-foil)),
       linear-gradient(var(--spine-foil), var(--spine-foil)),
+      linear-gradient(var(--spine-cloth) 1px, transparent 1px),
       linear-gradient(to right, rgba(31,30,27,0.02), rgba(31,30,27,0) 25%, rgba(31,30,27,0) 70%, rgba(31,30,27,0.025));
-    background-size: calc(100% - 10px) 1px, calc(100% - 10px) 1px, 100% 100%;
-    background-position: 5px 4px, 5px calc(100% - 4px), 0 0;
-    background-repeat: no-repeat;
+    background-size: calc(100% - 10px) 1px, calc(100% - 10px) 1px, 100% 2px, 100% 100%;
+    background-position: 5px 4px, 5px calc(100% - 4px), 0 0, 0 0;
+    background-repeat: no-repeat, no-repeat, repeat-y, no-repeat;
   }
   .spine:hover,
   .spine:focus-visible { transform: translateY(-8px); transition: transform var(--dur-settle) var(--ease-settle); }
@@ -1362,10 +1384,9 @@
   .shelf-pop {
     position: fixed;
     z-index: var(--z-popover);
-    width: 420px;
+    width: 380px;
     max-width: calc(100vw - 32px);
-    display: flow-root;
-    padding: 18px;
+    padding: 22px;
     background: var(--color-bg);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
@@ -1385,6 +1406,38 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .shelf-pop, .shelf-pop.show { transform: none; transition: opacity 0.15s ease; }
+  }
+  .shelf-pop-body { display: flow-root; }
+  /* 札の右上の角の向こうから、るびまくんが少し右へ傾いて（25°）、対角線に沿って顔を出してキョロキョロする。
+     窓（.shelf-pop-peek）は角を真ん中に置いた 100px 四方。札の枠の外側の形（角丸 14px = --radius-card）を
+     clip-path でくり抜き、札の裏から覗いて見せる。角丸を変えたら path の 14 も直す。
+     .is-peek は js/renewal.js が札を開き続けて少し経ってから付ける（背を渡り歩く間は出しっぱなしにして、ちらつかせない） */
+  .shelf-pop-peek {
+    position: absolute;
+    top: -51px;
+    right: -51px;
+    width: 100px;
+    height: 100px;
+    pointer-events: none;
+    clip-path: path("M0 0H100V100H50V64A14 14 0 0 0 36 50H0Z");
+  }
+  /* 移り・傾き・潰れを translate / rotate / scale に分けて、それぞれ別に動かす。
+     出る時は出だしをじわっと遅くして這い出す（行き過ぎない曲線）。着いてからのぽよっとキョロキョロは
+     js/renewal.js が scale・--look-x・輪郭の d で動かす */
+  .shelf-pop-peek .rubimakun {
+    position: absolute;
+    left: -6px;
+    top: 62px;
+    height: 38px;
+    rotate: 25deg;
+    transition: translate var(--dur-quick) var(--ease-quick);
+  }
+  .shelf-pop.is-peek .shelf-pop-peek .rubimakun {
+    translate: 32px -32px;
+    transition: translate 0.55s cubic-bezier(0.5, 0, 0.25, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shelf-pop-peek { display: none; }
   }
   /* 号の札（.vol-chip）の中身。本棚のポップと検索結果の号の案内（search.html）が同じ札を使う。
      頭の行・題字は、バックナンバー一覧の見開き（.bn-*）を札の大きさに縮めたもの */
@@ -1413,7 +1466,7 @@
   .shelf-pop .pop-photo { float: left; margin-right: 18px; }
   .shelf-pop .pop-articles { clear: left; margin-top: 0; padding-top: 18px; }
   @media (max-width: 480px) {
-    .shelf-pop { padding: 14px; }
+    .shelf-pop { padding: 16px; }
     .shelf-pop .pop-photo { margin-right: 14px; }
     .vol-chip .pop-photo { flex-basis: 80px; width: 80px; height: 80px; }
     .vol-chip .pop-name .vol-num-digits { font-size: calc(52rem / 16); }
@@ -2837,8 +2890,6 @@
   .series-row + .series-row { margin-top: 20px; }
   .series-group-head + .series-row { margin-top: 32px; }
   .series-row-title { font-family: var(--font-display); font-size: var(--text-4xl); font-weight: 600; line-height: 1.35; letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
-  .series-row-title .title-link { display: inline; }
-  .series-row-title .nobr { white-space: nowrap; }
   /* 矢印は字の下端に揃えると下がって見える */
   .series-row-title .title-link svg { display: inline-block; width: 28px; height: 28px; margin: 0 0 0 2px; vertical-align: -2px; }
   .series-row-desc { margin-top: 10px; padding-bottom: 24px; border-bottom: 1px solid var(--color-border); font-size: var(--text-sm); line-height: 1.85; color: var(--color-text-sub); word-break: auto-phrase; }
@@ -3462,7 +3513,6 @@
 
   /* ---------- _includes/home/shelf.html ---------- */
   .shelf-head { margin-bottom: 44px; text-align: center; }
-  .shelf-head .title-link { justify-content: center; }
   .shelf-lead { margin-top: 10px; font-size: var(--text-xs); color: var(--color-text-sub); word-break: auto-phrase; }
   .shelf-frame { position: relative; }
   .shelf-more { margin-top: 24px; padding-inline: 48px; text-align: right; }

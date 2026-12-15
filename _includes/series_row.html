@@ -2,13 +2,9 @@
 {%- assign sr_posts = site.data.home.series_posts[include.s.tag] -%}
 {%- assign sr_new = sr_posts | first -%}
 {%- assign sr_shown = sr_posts | slice: 0, 4 -%}
-{%- comment -%} 狭い画面で題が折り返しても矢印が一字だけ次の行へ落ちないよう、最後の一字と矢印を一つの塊に {%- endcomment -%}
-{%- assign sr_len = include.s.title | size | minus: 1 -%}
-{%- assign sr_head = include.s.title | slice: 0, sr_len -%}
-{%- assign sr_tail = include.s.title | slice: sr_len, 1 -%}
 {%- capture sr_href %}{{ base }}{{ site.baseurl }}/series/{{ include.s.tag }}/{% endcapture -%}
 <section class="series-row">
-  <h3 class="series-row-title"><a class="title-link" href="{{ sr_href }}">{{ sr_head }}<span class="nobr">{{ sr_tail }}{% include icon_chevron.html %}</span></a></h3>
+  <h3 class="series-row-title"><a class="title-link" href="{{ sr_href }}">{% include title_tail.html text=include.s.title %}</a></h3>
   <p class="series-row-desc">{{ include.s.description }}</p>
   <div class="series-row-posts">
   {%- for p in sr_shown %}
