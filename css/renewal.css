@@ -1191,6 +1191,25 @@
     border-top: 1px solid var(--color-border);
   }
   .card:nth-child(4n+1)::after { left: 0; }
+  /* 押せるカードは、まわりに一段深い紙を敷く。
+     ::before / ::after は罫に使っているので、地は box-shadow の広がりで外へ張り出す（中の組みも罫の位置も動かさない）。
+     張り出しは、列の間の罫（隙間の真ん中）まで 16px 残る幅にとどめる。列の間を 64px（狭い幅は 36px）にしているのはそのため */
+  .card {
+    --card-hover-spread: 16px;
+    --card-hover-bg: var(--color-bg-soft);
+    border-radius: var(--radius-md);
+    transition: background-color var(--dur-quick) var(--ease-quick), box-shadow var(--dur-quick) var(--ease-quick);
+  }
+  :is(a.card, .vol-card:not(.vol-card-nolink)):focus-within {
+    background-color: var(--card-hover-bg);
+    box-shadow: 0 0 0 var(--card-hover-spread) var(--card-hover-bg);
+  }
+  @media (hover: hover) {
+    :is(a.card, .vol-card:not(.vol-card-nolink)):hover {
+      background-color: var(--card-hover-bg);
+      box-shadow: 0 0 0 var(--card-hover-spread) var(--card-hover-bg);
+    }
+  }
 
   /* カードの中身は templates 層（home/card.html の節） */
 
@@ -1596,6 +1615,7 @@
     .theme-seg::before { width: 36px; height: 36px; }
     /* 2列: 4列用の nth 指定を打ち消してから 2列用の罫線を引き直す */
     .cards { grid-template-columns: 1fr 1fr; gap: 46px 36px; }
+    .card { --card-hover-spread: 12px; }
     .card:nth-child(n)::before { content: ""; left: -18px; }
     .card:nth-child(2n+1)::before { content: none; }
     .card:nth-child(n)::after { content: none; }
@@ -1683,7 +1703,12 @@
   /* 最後の段が半端な時は、号の目次（.vol-cards-4）と同じく空き枠との境に縦罫を引き、上の横罫も紙面の右端まで延ばす */
   .card-end-rule { display: none; }
   @media (min-width: 901px) {
-    .series .card-end-rule { display: block; position: absolute; top: 0; bottom: 0; right: -24px; border-right: 1px solid var(--color-border); pointer-events: none; }
+    /* 列の間は号の目次の段と同じ 64px（hover の地と罫の間を空ける） */
+    .series .cards { column-gap: 64px; }
+    .series .card::before { left: -32px; }
+    .series .card:nth-child(n+5)::after { left: -64px; }
+    .series .card:nth-child(4n+1)::after { left: 0; }
+    .series .card-end-rule { display: block; position: absolute; top: 0; bottom: 0; right: -32px; border-right: 1px solid var(--color-border); pointer-events: none; }
     .series .card:nth-child(4n) .card-end-rule { display: none; }
     .series .card:last-child:nth-child(4n+3)::after { right: calc(-1 * (100% + 64px)); }
     .series .card:last-child:nth-child(4n+2)::after { right: calc(-2 * (100% + 64px)); }
@@ -2903,6 +2928,12 @@
   .series-row-posts .card::after { content: none; }
   .series-row-posts .card::before { content: ""; left: -24px; }
   .series-row-posts .card:first-child::before { content: none; }
+  /* 行の地がもう一段深い紙なので、hover では逆に明るい紙を敷く */
+  .series-row-posts .card { --card-hover-bg: var(--color-bg); }
+  @media (min-width: 901px) {
+    .series-row-posts { column-gap: 64px; }
+    .series-row-posts .card::before { left: -32px; }
+  }
   .series-row-posts .card-thumb { margin-bottom: 12px; aspect-ratio: 3 / 2; }
   .series-row-posts .card-heading { margin-bottom: 0; font-size: var(--text-sm); }
   .series-row-posts .card-summary { margin-top: 10px; }
@@ -2925,6 +2956,8 @@
     .series-row-posts { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; }
     .series-row-posts::-webkit-scrollbar { display: none; }
     .series-row-posts .card { flex: 0 0 64%; }
+    /* 横に流す箱は張り出した地を切ってしまうので、地は敷かない */
+    .series-row-posts .card { --card-hover-bg: transparent; }
     .series-row-posts .card::before,
     .series-row-posts .card::after { content: none; }
   }
@@ -2991,24 +3024,6 @@
   .vol-card .tile-authors :is(img, .noface) { transition: scale 0.25s ease; }
   :is(.vol-card:hover, .vol-card:focus-within) .tile-authors { color: var(--color-text); }
   :is(.vol-card:hover, .vol-card:focus-within) .tile-authors :is(img, .noface) { scale: 1.12; }
-  /* 号の目次では、押せる一枚のまわりに一段深い紙を敷く。
-     ::before / ::after は罫に使っているので、地は box-shadow の広がりで外へ張り出す（中の組みも罫の位置も動かさない）。
-     張り出しは列の間の罫（隙間の真ん中）に届かない幅にとどめる */
-  .vol-toc .vol-card {
-    --card-hover-spread: 16px;
-    border-radius: var(--radius-md);
-    transition: background-color var(--dur-quick) var(--ease-quick), box-shadow var(--dur-quick) var(--ease-quick);
-  }
-  .vol-toc .vol-card:not(.vol-card-nolink):focus-within {
-    background-color: var(--color-bg-soft);
-    box-shadow: 0 0 0 var(--card-hover-spread) var(--color-bg-soft);
-  }
-  @media (hover: hover) {
-    .vol-toc .vol-card:not(.vol-card-nolink):hover {
-      background-color: var(--color-bg-soft);
-      box-shadow: 0 0 0 var(--card-hover-spread) var(--color-bg-soft);
-    }
-  }
   /* 大きい段 */
   .vol-cards-feature { column-gap: 80px; }
   .vol-cards-feature .card::before { left: -40px; }
@@ -3024,14 +3039,14 @@
     font-feature-settings: var(--feature-serif);
   }
   .vol-cards-feature .card-summary { margin-bottom: 14px; font-size: var(--text-sm); }
-  /* 号の目次の中・小の段: hover の地が罫に寄りすぎないよう、列の間を広げて罫をその真ん中に置き直す。
-     トップの最新記事も .vol-cards-4 を着ているので :where(.vol-toc) で絞る（詳細度を上げると 900px 以下の組みに勝ってしまう） */
-  :where(.vol-toc) :is(.vol-cards-3, .vol-cards-4) { column-gap: 64px; }
-  :where(.vol-toc) :is(.vol-cards-3, .vol-cards-4) .card::before { left: -32px; }
-  :where(.vol-toc) .vol-cards-3 .card:nth-child(n+4)::after,
-  :where(.vol-toc) .vol-cards-4 .card:nth-child(n+5)::after { left: -64px; }
-  :where(.vol-toc) .vol-cards-3 .card:nth-child(3n+1)::after,
-  :where(.vol-toc) .vol-cards-4 .card:nth-child(4n+1)::after { left: 0; }
+  /* 中・小の段: hover の地が罫に寄りすぎないよう、列の間を広げて罫をその真ん中に置き直す
+     （この組みは 900px 以下の組みより詳細度を上げない。上げると狭い幅の 2 列にまで勝つ） */
+  :is(.vol-cards-3, .vol-cards-4) { column-gap: 64px; }
+  :is(.vol-cards-3, .vol-cards-4) .card::before { left: -32px; }
+  .vol-cards-3 .card:nth-child(n+4)::after,
+  .vol-cards-4 .card:nth-child(n+5)::after { left: -64px; }
+  .vol-cards-3 .card:nth-child(3n+1)::after,
+  .vol-cards-4 .card:nth-child(4n+1)::after { left: 0; }
   /* 写真の無い記事（.vol-card-text）は色面を置かず、題と説明文で読ませる */
   .vol-cards-3 .card-thumb,
   :is(.vol-cards-4, .vol-cards-small) .card-thumb { aspect-ratio: 3 / 2; }
@@ -3062,7 +3077,7 @@
   /* 最後のカードの右が空き枠なら、その間にも縦罫を引く */
   .vol-extra-end-rule { position: absolute; top: 0; bottom: 0; right: -24px; border-right: 1px solid var(--color-border); pointer-events: none; }
   .vol-extras .card:nth-child(4n) .vol-extra-end-rule { display: none; }
-  :where(.vol-toc .vol-cards-4) .vol-extra-end-rule { right: -32px; }
+  .vol-cards-4 .vol-extra-end-rule { right: -32px; }
 
   /* 編集中の号のお知らせ（volume/wip_note.html） */
   .vol-wip-note {
@@ -3090,7 +3105,6 @@
   @media (max-width: 900px) {
     /* 2 列: 列の数ごとの罫を打ち消してから引き直す */
     .vol-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px 36px; padding: 36px 0; }
-    .vol-toc .vol-card { --card-hover-spread: 12px; }
     .vol-cards .card:nth-child(n)::before { content: ""; left: -18px; }
     .vol-cards .card:nth-child(2n+1)::before { content: none; }
     .vol-cards .card:nth-child(n)::after { content: none; }
@@ -3114,18 +3128,15 @@
   }
   /* 大きい段は列の間が広い（80px）ので、hover の地も大きく張り出す。罫までの残りは他の段と同じ 16px */
   @media (min-width: 901px) {
-    .vol-toc .vol-cards-feature .vol-card { --card-hover-spread: 24px; }
+    .vol-cards-feature .vol-card { --card-hover-spread: 24px; }
   }
   /* 最後の段が半端でも、上の横罫は空き枠を含めた紙面の右端まで */
   @media (min-width: 901px) {
-    .vol-cards-4 .card:last-child:nth-child(4n+3)::after { right: calc(-1 * (100% + 48px)); }
-    .vol-cards-4 .card:last-child:nth-child(4n+2)::after { right: calc(-2 * (100% + 48px)); }
-    .vol-cards-4 .card:last-child:nth-child(4n+1)::after { right: calc(-3 * (100% + 48px)); }
-    :where(.vol-toc) .vol-cards-4 .card:last-child:nth-child(4n+3)::after { right: calc(-1 * (100% + 64px)); }
-    :where(.vol-toc) .vol-cards-4 .card:last-child:nth-child(4n+2)::after { right: calc(-2 * (100% + 64px)); }
-    :where(.vol-toc) .vol-cards-4 .card:last-child:nth-child(4n+1)::after { right: calc(-3 * (100% + 64px)); }
-    :where(.vol-toc) .vol-cards-3 .card:last-child:nth-child(3n+2)::after { right: calc(-1 * (100% + 64px)); }
-    :where(.vol-toc) .vol-cards-3 .card:last-child:nth-child(3n+1)::after { right: calc(-2 * (100% + 64px)); }
+    .vol-cards-4 .card:last-child:nth-child(4n+3)::after { right: calc(-1 * (100% + 64px)); }
+    .vol-cards-4 .card:last-child:nth-child(4n+2)::after { right: calc(-2 * (100% + 64px)); }
+    .vol-cards-4 .card:last-child:nth-child(4n+1)::after { right: calc(-3 * (100% + 64px)); }
+    .vol-cards-3 .card:last-child:nth-child(3n+2)::after { right: calc(-1 * (100% + 64px)); }
+    .vol-cards-3 .card:last-child:nth-child(3n+1)::after { right: calc(-2 * (100% + 64px)); }
     .vol-cards-feature .card:last-child:nth-child(2n+1)::after { right: calc(-1 * (100% + 80px)); }
   }
   @media (min-width: 481px) and (max-width: 900px) {
@@ -3539,6 +3550,11 @@
   /* 広い紙面に小さい段のカードを 5 列 1 行（1 枚の幅が号の目次の小さい段とほぼ同じになる） */
   .home-series .vol-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .home-series .vol-cards .card:first-child::before { content: none; }
+  /* 列の間は号の目次の段と同じ 64px（hover の地と罫の間を空ける） */
+  @media (min-width: 901px) {
+    .home-series .vol-cards { column-gap: 64px; }
+    .home-series .vol-cards .card::before { left: -32px; }
+  }
   /* 紙面が縮んで 5 列が窮屈な時は題を一回り小さく */
   .home-series .card-heading { font-size: clamp(15px, 1.2vw, 17px); }
   @media (max-width: 900px) {
