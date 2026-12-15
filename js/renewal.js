@@ -294,8 +294,71 @@ document.addEventListener('DOMContentLoaded', function () {
   var pop = document.createElement('div');
   pop.className = 'shelf-pop vol-chip';
   pop.setAttribute('aria-hidden', 'true');
+  // 中身は背ごとに body の方だけ作り直す。覗くるびまくんは札に据え置き（作り直すと動きが頭から始まってちらつく）
+  var popBody = el('div', 'shelf-pop-body');
+  pop.appendChild(popBody);
+  var kun = document.getElementById('shelf-kun');
+  var kunSvg = null, kunBody = null;
+  if (kun) {
+    var peek = el('span', 'shelf-pop-peek');
+    peek.appendChild(kun.content.cloneNode(true));
+    pop.appendChild(peek);
+    kunSvg = peek.querySelector('.rubimakun');
+    kunBody = kunSvg.querySelector('.rk-body');
+  }
   document.body.appendChild(pop);
-  var hideTimer;
+  var hideTimer, peekTimer, poyoTimer, poyoFrame;
+
+  // 角から出きったら、ぽよっと一回り膨らんで弾んで戻り、そのあと右・左と見回して正面に戻るのを 6 秒ごとに繰り返す。
+  // 輪郭はヘッダと同じ作り（rkBody・RK_DIRS は下のるびまくんの節）: 見ている向きの角をバネでゆるめ、膨らむほど角丸もゆるむ。
+  // ぽよっのバネはヘッダのぷるぷるより柔らかく（固さ 200・減衰 8）、横に少し多めに膨らませる。目の移りは CSS の --look-x が受け持つ
+  var KYORO = [[0.6, 0], [1.3, 1], [2.0, -1], [2.7, 0]];   // 見回し一巡の中の [秒, 向き]。一巡 6 秒
+  function kunReset() {
+    cancelAnimationFrame(poyoFrame);
+    if (!kunSvg) return;
+    kunSvg.style.removeProperty('scale');
+    kunSvg.style.removeProperty('--look-x');
+    kunBody.setAttribute('d', rkBody(RK_BASE));
+  }
+  function poyo() {
+    if (!kunSvg || !window.requestAnimationFrame) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var x = 0, v = 1.6, t = 0, last = 0, lookX = 0;
+    var bias = [0, 0, 0, 0, 0], vel = [0, 0, 0, 0, 0];
+    cancelAnimationFrame(poyoFrame);
+    var step = function (now) {
+      poyoFrame = requestAnimationFrame(step);
+      var dt = last ? Math.min(now - last, 50) / 1000 : 0;
+      last = now;
+      t += dt;
+      v += (-200 * x - 8 * v) * dt;
+      x += v * dt;
+      if (Math.abs(x) < 0.001 && Math.abs(v) < 0.02) x = v = 0;
+      var c = t % 6, look = 0;
+      KYORO.forEach(function (k) { if (c >= k[0]) look = k[1]; });
+      if (t < 1) look = 0;   // ぽよっが収まるまでは正面
+      if (look !== lookX) { lookX = look; kunSvg.style.setProperty('--look-x', look); }
+      var r = RK_BASE.map(function (b, i) {
+        var target = Math.max(0, lookX * RK_DIRS[i][0]) * RK_LOOSEN;
+        vel[i] += (520 * (target - bias[i]) - 16 * vel[i]) * dt;
+        bias[i] += vel[i] * dt;
+        return Math.max(2, b + Math.max(-8, bias[i]) + x * 90);
+      });
+      if (x) kunSvg.style.scale = (1 + x).toFixed(4) + ' ' + (1 + x * 0.6).toFixed(4);
+      else kunSvg.style.removeProperty('scale');
+      kunBody.setAttribute('d', rkBody(r));
+    };
+    poyoFrame = requestAnimationFrame(step);
+  }
+
+  // 札が開いたままの間に一度だけ顔を出させる。閉じたら引っ込めて、次に開いた時はまた待つ
+  function close() {
+    pop.classList.remove('show', 'is-peek');
+    clearTimeout(peekTimer);
+    clearTimeout(poyoTimer);
+    peekTimer = null;
+    kunReset();
+  }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -323,7 +386,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var d = issues[spine.getAttribute('data-key')];
     if (!d) return;
     clearTimeout(hideTimer);
-    pop.textContent = '';
+    popBody.textContent = '';
     // 写真の無い号は写真の枠ごと出さず、文字を札の幅いっぱいに流す
     if (d.photo) {
       var photo = el('span', 'pop-photo');
@@ -332,7 +395,7 @@ document.addEventListener('DOMContentLoaded', function () {
       img.alt = '';
       img.src = imagesBase + d.photo;
       photo.appendChild(img);
-      pop.appendChild(photo);
+      popBody.appendChild(photo);
     }
     var body = el('span', 'pop-body');
     body.appendChild(el('span', 'pop-mast-name', 'Rubyist Magazine'));
@@ -341,8 +404,12 @@ document.addEventListener('DOMContentLoaded', function () {
     if (d.items && d.items.length) {
       body.appendChild(el('span', 'pop-articles', d.items.concat(d.rest ? ['ほか…'] : []).join(' / ')));
     }
-    pop.appendChild(body);
+    popBody.appendChild(body);
     pop.classList.add('show');
+    if (!peekTimer) peekTimer = setTimeout(function () {
+      pop.classList.add('is-peek');
+      poyoTimer = setTimeout(poyo, 420);   // 這い出し（CSS の 0.55s）がほぼ着いたところ
+    }, 1200);
     var r = spine.getBoundingClientRect();
     var w = pop.offsetWidth;
     var h = pop.offsetHeight;
@@ -354,7 +421,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // 弾む起点は背表紙の真上（下に出た時は真下）。端に寄せて置いた時も背の方から湧いて見える
     pop.style.setProperty('--pop-origin', (r.left + r.width / 2 - left) + 'px ' + (top < r.top ? '100%' : '0'));
   }
-  function hide() { hideTimer = setTimeout(function () { pop.classList.remove('show'); }, 120); }
+  function hide() { hideTimer = setTimeout(close, 120); }
 
   ['mouseover', 'focusin'].forEach(function (ev) {
     shelf.addEventListener(ev, function (e) {
@@ -366,7 +433,7 @@ document.addEventListener('DOMContentLoaded', function () {
     shelf.addEventListener(ev, function (e) { if (e.target.closest('.spine')) hide(); });
   });
   var pinned = false;   // 検分用の裏口でポップを開いたままにする時だけ true
-  scroller.addEventListener('scroll', function () { if (!pinned) pop.classList.remove('show'); }, { passive: true });
+  scroller.addEventListener('scroll', function () { if (!pinned) close(); }, { passive: true });
 
   // 検分用の裏口: ?scroll=800 で棚を送った状態に / ?pop=0053 でその号のポップを開いたまま
   var ms = location.search.match(/scroll=(\d+)/);
@@ -934,6 +1001,12 @@ function springPill(seg, buttons) {
 // （SMIL では足し込みができず、CSS の d: path() は Safari が動かない）。
 // 視差効果を減らす設定では何も足さない。窓から外れている間とタブが裏の間は止める
 var RK_BASE = [19, 28, 33, 28, 19];
+// 各角の、顔の真ん中（0, 120）から見た向き。目線との内積が正の角ほど、最大 RK_LOOSEN ゆるめる
+var RK_DIRS = [[91, -120], [182, -29], [0, 183], [-182, -29], [-91, -120]].map(function (v) {
+  var l = Math.hypot(v[0], v[1]);
+  return [v[0] / l, v[1] / l];
+});
+var RK_LOOSEN = 26;
 // 角ごとに別の向きへ膨らませて戻す巡り。左右で揃えないのが生き物らしさ。ヘッダとフッタで同じ巡りを使う
 var RK_SHAPES = [RK_BASE, [38, 18, 50, 42, 11], [11, 44, 24, 16, 36], [30, 36, 58, 38, 30], RK_BASE];
 // 巡りの p（0〜1）での角の長さ。区切りの間は smoothstep で補う
@@ -968,12 +1041,7 @@ function rkLife(svg, poke) {
   var following = 0;   // ポインタを追っている間は、最後に動いた時刻。気まぐれの目線はその間お休み
 
   var CYCLE = 9000;   // RK_SHAPES を 9 秒で一巡
-  // 各角の、顔の真ん中（0, 120）から見た向き。目線との内積が正の角ほどゆるめる
-  var dirs = [[91, -120], [182, -29], [0, 183], [-182, -29], [-91, -120]].map(function (v) {
-    var l = Math.hypot(v[0], v[1]);
-    return [v[0] / l, v[1] / l];
-  });
-  var LOOSEN = 26;
+  var dirs = RK_DIRS, LOOSEN = RK_LOOSEN;
   var look = [0, 0];
   var bias = [0, 0, 0, 0, 0], vel = [0, 0, 0, 0, 0];
   // ぷるぷるは揺れの大きさ 1 本をバネで減衰させ、輪郭の縦横の潰れと角丸に振り分ける。弾ませる時は速度だけ与える
