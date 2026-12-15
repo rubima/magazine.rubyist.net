@@ -10,6 +10,7 @@ require 'nokogiri'
 require 'tmpdir'
 require 'fileutils'
 require 'open3'
+require 'set'
 require 'time'
 require 'uri'
 require 'yaml'
@@ -232,6 +233,19 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
       target = File.expand_path(asset, File.dirname(path))
       check.call(target.match?(/\.(jpe?g|png|gif|webp)\z/i) && File.file?(target), "#{path.delete_prefix(dest)}: 画像でない／存在しないサムネイル #{asset}")
     end
+  end
+
+  # og:image の画像が実在する。macOS は名前の大文字小文字を区別しないので、ディレクトリの中の名前と突き合わせる
+  # （配信先の Linux では大文字小文字だけ違う名前は見つからない）
+  ogp_dir = File.join(dest, 'images', 'ogp')
+  ogp_names = File.directory?(ogp_dir) ? Dir.children(ogp_dir).to_set : Set.new
+  Dir.glob(File.join(dest, '**', '*.html')).each do |path|
+    # 昔のまま写しただけの HTML には UTF-8 でないものがあるので、バイト列のまま探す
+    image = File.binread(path)[/<meta property="og:image" content="([^"]+)"/n, 1] or next
+    image = image.force_encoding('UTF-8')
+    name = URI::DEFAULT_PARSER.unescape(URI(image).path)
+    check.call(name.start_with?('/images/ogp/') && ogp_names.include?(File.basename(name)),
+               "#{path.delete_prefix(dest)}: og:image の画像が無い #{name}（bundle exec ruby tools/generate_ogp.rb）")
   end
 
   # 記事の頭の肩書き「NNNN 号 | シリーズ」のリンク先が実在する（号の目次の URL は号で違う: NNNN-index.html / index.html）

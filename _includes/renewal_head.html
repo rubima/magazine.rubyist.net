@@ -11,11 +11,13 @@
   <meta property="og:site_name" content="{{ site.title }}">
   {% if page.wip or site.staging %}<meta name="robots" content="noindex">
   {% endif %}<meta property="og:type" content="{% if page.id %}article{% else %}website{% endif %}">
-  {% if page.id %}{% assign ogp_slug = page.id | remove_first: '/' | replace: '/', '-' %}<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/images/ogp/{{ ogp_slug }}.jpg">
+  {%- comment -%} 記事と号の目次は一枚ずつ、それ以外のページは default.jpg。どれも tools/generate_ogp.rb が焼く {%- endcomment %}
+  {% if page.id %}{% assign ogp_slug = page.id | remove_first: '/' | replace: '/', '-' %}{% else %}{% assign ogp_slug = 'default' %}{% endif -%}
+  <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/images/ogp/{{ ogp_slug }}.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  {% else %}<meta property="og:image" content="{{ '/images/rubima_logo_l.png' | prepend: site.baseurl | prepend: site.url }}">
-  <meta name="twitter:card" content="summary">
-  {% endif %}<meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url }}">
+  <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url }}">
   {%- comment -%} 選んだ配色を CSS より先に当てる（後からだと一瞬 OS の色で光る）。キーと値は js/renewal.js と揃える {%- endcomment %}
   {%- comment %} JS が動く時だけ隠す飾りを最初の描画から隠すため、描画前に <html> へ js の印を付ける {%- endcomment %}
   <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('rubima-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>

@@ -1,107 +1,139 @@
 #!/usr/bin/env ruby
-# 仮 OGP 画像ジェネレータ（リニューアル試作）
+# OGP 画像（1200x630）を images/ogp/ に焼く。記事・号の目次ごとに一枚と、それ以外のページ用の default.jpg。
 #
-# 全記事の frontmatter からタイトル・著者を、本文から最初の写真を拾い、
-# 1200x630 の OGP 画像を images/ogp/ に焼く。
+#   cd tools/ogp && npm install                       # 初回だけ（Playwright。手元の Chrome を使う）
+#   bundle exec ruby tools/generate_ogp.rb            # 中身が変わった札だけ
+#   bundle exec ruby tools/generate_ogp.rb --force    # 全部焼き直し（雛形を変えた時は言わなくても全部になる）
+#   bundle exec ruby tools/generate_ogp.rb --only articles-0065-0065-ForeWord,default
 #
-#   ruby tools/generate_ogp.rb          # 差分だけ（元記事より新しい画像はスキップ）
-#   ruby tools/generate_ogp.rb --force  # 全部焼き直し
+# 札の中身は Jekyll にサイトを読ませて、plugin が配る値（_plugins/home_data.rb の headline・published_on・volume・
+# author_list 等）から作る。サイトの画面と同じ値になるように、ここで決め事を持ち直さない。
+# 組みは tools/ogp/card.html、撮影は tools/ogp/shoot.mjs（Playwright + Chrome。字は Google Fonts から読むのでネットが要る）。
 #
-# 【仮実装の注意】
-# - ImageMagick (magick) とヒラギノ角ゴシック（macOS）に依存。
-#   本番はデザインテンプレート確定後に CI 生成 or Worker 動的生成へ引っ越す想定。
-# - 出力はリポジトリにコミットする運用（CF Pages のビルド環境に magick が無いため）。
+# 焼いた画像はリポジトリにコミットする（Cloudflare のビルドに Chrome が無いため）。
+# どの札をどの中身で焼いたかは tools/ogp/digests.json に残し、次回は中身の変わった札だけ焼く。
 
-require 'yaml'
-require 'fileutils'
+require "jekyll"
+require "json"
+require "digest"
+require "tmpdir"
+require "open3"
+require "fileutils"
 
-ROOT  = File.expand_path('..', __dir__)
-OUT   = File.join(ROOT, 'images', 'ogp')
-FONT_B = '/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc'
-FONT_R = '/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc'
-FORCE = ARGV.include?('--force')
+ROOT = File.expand_path("..", __dir__)
+OUT = File.join(ROOT, "images", "ogp")
+OGP_DIR = File.join(ROOT, "tools", "ogp")
+DIGESTS = File.join(OGP_DIR, "digests.json")
+FORCE = ARGV.include?("--force")
+ONLY = (i = ARGV.index("--only")) ? ARGV[i + 1].to_s.split(",") : nil
 
-BG     = '#faf9f7'
-INK    = '#37352f'
-SUB    = '#9b9a97'
-ACCENT = '#b8273f'
+# 号の目次の頭に毎号載る誌の紹介と同じ文
+DESCRIPTION = "『るびま』は、Ruby に関する技術記事はもちろんのこと、\nRubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。"
+# 常設のページ（First Step Ruby・バックナンバー）はファイル名に仮の日付 2000-01-01 が付いている。創刊より前の日付は出さない
+FOUNDED_ON = "2004-09-01"
+# 号の札の概要に並べる記事の数。本棚の札（_plugins/home_data.rb の POP_ITEMS）と揃える
+POP_ITEMS = 3
+
+abort "先に cd tools/ogp && npm install" unless File.directory?(File.join(OGP_DIR, "node_modules", "playwright"))
+
+def slug_of(post)
+  post.id.delete_prefix("/").tr("/", "-")
+end
+
+def rel_image(path)
+  path && "images/#{path.delete_prefix('/').delete_prefix('images/')}"
+end
+
+def author(person)
+  { "name" => person["name"], "face" => person["icon"]&.delete_prefix("/"), "initial" => person["initial"] }
+end
+
+def volume_name(title)
+  title.to_s.delete_prefix("Rubyist Magazine ").strip
+end
+
+def volume_card(post)
+  v = post.data["volume"]
+  posts = v["posts"]
+  {
+    "kind" => "volume",
+    "num" => v["num"],
+    "volume_name" => v["num"] ? nil : volume_name(post.data["special_title"] || v["title"]),
+    "date" => v["wip"] ? nil : v["date_label"],
+    "items" => posts.first(POP_ITEMS).map { |p| p.data["title"].to_s },
+    "rest" => posts.size > POP_ITEMS,
+    "photos" => Array(v["cover_photos"]).first(4).map { |s| rel_image(s["image"]) },
+  }
+end
+
+def article_card(post)
+  headline = post.data["headline"].to_s.strip
+  foreword = Array(post.data["tags"]).include?("ForeWord") && !headline.empty?
+  {
+    "kind" => "article",
+    "title" => foreword ? headline : post.data["title"].to_s,
+    "kicker" => foreword ? "巻頭言" : nil,
+    "num" => post.data["volume_num"],
+    "volume_name" => post.data["volume_label"] && volume_name(post.data["volume_label"]),
+    "date" => (post.data["published_on"] if post.data["published_on"].to_s >= FOUNDED_ON),
+    "authors" => Array(post.data["author_list"]).map { |a| author(a) },
+    "photo" => rel_image(post.data["first_image"]),
+    "photo_position" => post.data["thumbnail_position"],
+  }
+end
+
+site = Jekyll::Site.new(Jekyll.configuration("source" => ROOT, "quiet" => true))
+site.reset
+site.read
+site.generate
+
+cards = site.posts.docs.map do |post|
+  card = Array(post.data["tags"]).include?("index") && post.data["volume"] ? volume_card(post) : article_card(post)
+  card.merge("slug" => slug_of(post))
+end
+cards << { "kind" => "generic", "slug" => "default", "description" => DESCRIPTION }
+
+# 雛形・撮影の道具・画像の中身のどれかが変われば焼き直す。画像は大きさだけ見る（差し替えはまず大きさが変わる）
+tool_digest = Digest::SHA256.hexdigest(%w[card.html shoot.mjs].map { |f| File.read(File.join(OGP_DIR, f)) }.join)
+digest_of = lambda do |card|
+  files = [card["photo"], *card["photos"], *Array(card["authors"]).map { |a| a["face"] }].compact
+  sizes = files.map { |f| [f, File.size?(File.join(ROOT, f))] }
+  Digest::SHA256.hexdigest(JSON.generate([tool_digest, card, sizes]))
+end
+
+done = File.exist?(DIGESTS) ? JSON.parse(File.read(DIGESTS)) : {}
+todo = cards.select do |card|
+  next ONLY.include?(card["slug"]) if ONLY
+  FORCE || done[card["slug"]] != digest_of.(card) || !File.exist?(File.join(OUT, "#{card['slug']}.jpg"))
+end
+
+# macOS は名前の大文字小文字を区別しないので、slug の大文字小文字だけが変わると古い名前のファイルに上書きされる。
+# git には古い名前のまま残り、区別する配信先（Linux）では og:image の URL と食い違う
+slugs = cards.map { |c| c["slug"] }
+stale = Dir[File.join(OUT, "*.jpg")].map { |f| File.basename(f, ".jpg") } - slugs
+renamed, stale = stale.partition { |s| slugs.any? { |slug| slug.casecmp?(s) } }
+warn "大文字小文字だけ違う名前の画像（git mv で slug の名前に直す）: #{renamed.join(', ')}" if renamed.any?
+warn "札の無い画像（記事を消した・動かした時の残り。要らなければ消す）: #{stale.join(', ')}" if stale.any?
+
+if todo.empty?
+  puts "焼き直す札はありません（#{cards.size} 枚）"
+  exit
+end
 
 FileUtils.mkdir_p(OUT)
-
-# 書いた人の名前。記事ページのタイトル下と同じく role: の付いた人（訳・編集など）は出さない
-def author_names(authors)
-  Array(authors).select { |a| a.is_a?(Hash) && a['role'].to_s.strip.empty? }
-                .map { |a| a['name'].to_s.tr('　', ' ').strip }.reject(&:empty?).join('・')
+shot = []
+status = Dir.mktmpdir("rubima-ogp-") do |dir|
+  list = File.join(dir, "cards.json")
+  File.write(list, JSON.generate(todo))
+  out, st = Open3.capture2("node", File.join(OGP_DIR, "shoot.mjs"), list, OUT)
+  shot = out.lines.map(&:strip)
+  st
 end
 
-def first_image(body)
-  body.scan(%r{/images/([^\s\)"'#\?]+)}) do |m|
-    cand = m[0]
-    next if cand.include?('title_mark')
-    next unless cand =~ /\.(png|jpe?g|gif|webp)\z/i
-    f = File.join(ROOT, 'images', cand)
-    return f if File.exist?(f)
-  end
-  nil
-end
+by_slug = cards.to_h { |c| [c["slug"], c] }
+shot.each { |slug| done[slug] = digest_of.(by_slug[slug]) }
+done.select! { |slug, _| by_slug.key?(slug) }
+File.write(DIGESTS, JSON.pretty_generate(done.sort.to_h) + "\n")
 
-posts = Dir.glob(File.join(ROOT, 'articles', '**', '_posts', '*.md')).sort
-done = skipped = failed = 0
-
-posts.each do |path|
-  src = File.read(path)
-  next unless src =~ /\A---\s*\n(.*?)\n---\s*\n(.*)\z/m
-  fm_raw, body = $1, $2
-  fm = YAML.safe_load(fm_raw, permitted_classes: [Date]) rescue nil
-  next unless fm && fm['title']
-
-  rel  = path.sub(ROOT + '/', '')
-  dir  = File.dirname(File.dirname(rel))                        # articles/0065
-  name = File.basename(rel, '.md').sub(/\A\d{4}-\d{2}-\d{2}-/, '')
-  slug = "#{dir}/#{name}".gsub('/', '-')                        # articles-0065-0065-Foo
-  out  = File.join(OUT, "#{slug}.jpg")
-
-  if !FORCE && File.exist?(out) && File.mtime(out) > File.mtime(path)
-    skipped += 1
-    next
-  end
-
-  title  = fm['title'].to_s
-  author = author_names(fm['authors'])
-  photo  = first_image(body)
-
-  footer = author.empty? ? 'Rubyist Magazine' : "#{author} ・ Rubyist Magazine"
-
-  cmd = ['magick', '-size', '1200x630', "xc:#{BG}"]
-  text_w = 1040
-  if photo
-    text_w = 560
-    cmd += ['(', photo, '-resize', '520x630^', '-gravity', 'center', '-extent', '520x630', ')',
-            '-gravity', 'east', '-composite']
-  end
-  cmd += ['-fill', ACCENT, '-draw', 'rectangle 0,0 16,630']
-  # ブランド（左上）
-  cmd += ['(', '-gravity', 'NorthWest', '-background', 'none', '-fill', ACCENT, '-font', FONT_B,
-          '-pointsize', '36', 'label:るびま。', ')',
-          '-gravity', 'NorthWest', '-geometry', '+64+48', '-composite']
-  # タイトル（左揃え・自動折返し・最大64pt）
-  cmd += ['(', '-gravity', 'NorthWest', '-background', 'none', '-fill', INK, '-font', FONT_B,
-          '-define', 'caption:max-pointsize=64',
-          '-size', "#{text_w}x330", "caption:#{title}", ')',
-          '-gravity', 'NorthWest', '-geometry', '+64+140', '-composite']
-  # フッタ（著者 ・ Rubyist Magazine）
-  cmd += ['(', '-gravity', 'NorthWest', '-background', 'none', '-fill', SUB, '-font', FONT_R,
-          '-define', 'caption:max-pointsize=24',
-          '-size', "#{text_w}x36", "caption:#{footer}", ')',
-          '-gravity', 'SouthWest', '-geometry', '+64+44', '-composite']
-  cmd += ['-quality', '85', out]
-
-  if system(*cmd, err: File::NULL)
-    done += 1
-  else
-    failed += 1
-    warn "NG: #{rel}"
-  end
-end
-
-puts "done=#{done} skipped=#{skipped} failed=#{failed} -> #{OUT}"
+puts "焼いた: #{shot.size} / #{todo.size} 枚 -> #{OUT}"
+exit(status.success? ? 0 : 1)
