@@ -59,7 +59,8 @@ def volume_card(post)
     "kind" => "volume",
     "num" => v["num"],
     "volume_name" => v["num"] ? nil : volume_name(post.data["special_title"] || v["title"]),
-    "date" => v["wip"] ? nil : v["date_label"],
+    # 未刊行の号は発行年月の場所に「編集中」。号のページの頭（_includes/volume/hero.html）と同じ
+    "date" => v["wip"] ? "編集中" : v["date_label"],
     "items" => posts.first(POP_ITEMS).map { |p| p.data["title"].to_s },
     "rest" => posts.size > POP_ITEMS,
     "photos" => Array(v["cover_photos"]).first(4).map { |s| rel_image(s["image"]) },
