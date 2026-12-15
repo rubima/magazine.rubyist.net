@@ -2991,6 +2991,24 @@
   .vol-card .tile-authors :is(img, .noface) { transition: scale 0.25s ease; }
   :is(.vol-card:hover, .vol-card:focus-within) .tile-authors { color: var(--color-text); }
   :is(.vol-card:hover, .vol-card:focus-within) .tile-authors :is(img, .noface) { scale: 1.12; }
+  /* 号の目次では、押せる一枚のまわりに一段深い紙を敷く。
+     ::before / ::after は罫に使っているので、地は box-shadow の広がりで外へ張り出す（中の組みも罫の位置も動かさない）。
+     張り出しは列の間の罫（隙間の真ん中）に届かない幅にとどめる */
+  .vol-toc .vol-card {
+    --card-hover-spread: 16px;
+    border-radius: var(--radius-md);
+    transition: background-color var(--dur-quick) var(--ease-quick), box-shadow var(--dur-quick) var(--ease-quick);
+  }
+  .vol-toc .vol-card:not(.vol-card-nolink):focus-within {
+    background-color: var(--color-bg-soft);
+    box-shadow: 0 0 0 var(--card-hover-spread) var(--color-bg-soft);
+  }
+  @media (hover: hover) {
+    .vol-toc .vol-card:not(.vol-card-nolink):hover {
+      background-color: var(--color-bg-soft);
+      box-shadow: 0 0 0 var(--card-hover-spread) var(--color-bg-soft);
+    }
+  }
   /* 大きい段 */
   .vol-cards-feature { column-gap: 80px; }
   .vol-cards-feature .card::before { left: -40px; }
@@ -3063,6 +3081,7 @@
   @media (max-width: 900px) {
     /* 2 列: 列の数ごとの罫を打ち消してから引き直す */
     .vol-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px 36px; padding: 36px 0; }
+    .vol-toc .vol-card { --card-hover-spread: 12px; }
     .vol-cards .card:nth-child(n)::before { content: ""; left: -18px; }
     .vol-cards .card:nth-child(2n+1)::before { content: none; }
     .vol-cards .card:nth-child(n)::after { content: none; }
