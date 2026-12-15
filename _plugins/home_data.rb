@@ -18,7 +18,7 @@
 #   series_posts … シリーズの tag → 記事（toc_child は除く）
 #   latest / recent / hotlinks / regional … トップの各節
 #   latest_foreword … 最新号の巻頭言（volume_toc の forewords の 1 件と同じ形。目次原稿に巻頭言の無い号は nil）
-#   volumes      … Ship 済みの号（新しい順）。shelf / shelf_pop / volume_years / issue_count も WIP 号を数えない
+#   volumes      … Ship 済みの号（新しい順）。shelf / shelf_pop / volume_years / volume_count も WIP 号を数えない
 #
 # 任意の frontmatter:
 #   号 index: hero_image, hero_caption, special_title
@@ -85,7 +85,7 @@ module Rubima
         "volumes" => published,
         "shelf" => with_year_marks(published),
         "shelf_pop" => published.to_h { |v| [v["key"], pop_of(v)] },
-        "issue_count" => published.count { |v| v["num"] },
+        "volume_count" => published.size,   # 特集号も一冊と数える（号数は最新号を見れば分かるので、棚の冊数の方を出す）
         "volume_years" => published.map { |v| v["year"] }.uniq,
         "years_since" => ((site.time.year * 12 + site.time.month) - (FOUNDED[0] * 12 + FOUNDED[1])) / 12,
       }
