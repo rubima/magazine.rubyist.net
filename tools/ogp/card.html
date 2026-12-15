@@ -1,0 +1,255 @@
+<!doctype html>
+<!--
+  OGP 画像の雛形。tools/ogp/shoot.mjs が開き、render(card) で一枚ずつ組んで 1200x630 で撮る。
+  card の形は tools/generate_ogp.rb の cards が作る（kind: article / volume / generic）。画像のパスはリポジトリの根からの相対。
+
+  X は Twitter Card の左下にページの題の札を被せる。左下（幅 800 x 高さ 110）には読ませたい物を置かない。
+  色と書体は css/renewal.css の :root（ライト）に揃える。号数の組みは _includes/volume_num.html と同じ（頭の 0 を薄く）。
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..800&family=Zen+Old+Mincho:wght@600;700&family=Plus+Jakarta+Sans:wght@400..800&display=block" rel="stylesheet">
+<style>
+:root {
+  --ink: #1f1e1b;
+  --sub: #726e64;
+  --bg: #faf9f5;
+  --ruby: #ae1a2f;
+  --border: #e4e1d6;
+  --tint: #eadad1;
+  --display: "Zen Old Mincho", "Noto Serif JP", serif;
+  --sans: "Plus Jakarta Sans", "Noto Sans JP", sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--bg); }
+.card { position: relative; width: 1200px; height: 630px; background: var(--bg); color: var(--ink); font-family: var(--sans); overflow: hidden; }
+.card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(ellipse at 100% 100%, rgba(234, 218, 209, 0.35), transparent 55%);
+}
+.mincho { font-family: var(--display); font-weight: 700; font-feature-settings: "palt"; letter-spacing: 0; }
+.title { word-break: auto-phrase; line-break: strict; overflow-wrap: anywhere; }
+
+.band { position: absolute; left: 64px; right: 64px; top: 0; height: 120px; display: flex; align-items: center; gap: 14px; }
+.band .rk { width: 52px; height: auto; flex: none; }
+.band .logo { font-size: 44px; line-height: 1; }
+.band .sub { font-size: 16px; font-weight: 700; letter-spacing: 0.22em; color: var(--ink); text-transform: uppercase; margin-left: 4px; position: relative; top: 2px; white-space: nowrap; }
+.band .vol { margin-left: auto; white-space: nowrap; }
+.band .vnum { font-size: 56px; line-height: 1; }
+.band .vname { font-size: 30px; line-height: 1; }
+
+.vnum, .vname { font-family: var(--display); font-weight: 600; font-feature-settings: "palt"; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.vnum .z { color: var(--sub); opacity: 0.45; }
+.vnum .go { font-size: 0.5em; margin-left: 0.15em; }
+
+.kicker { font-family: var(--display); font-size: 24px; font-weight: 700; color: var(--ruby); letter-spacing: 0.06em; }
+
+.who { display: flex; align-items: center; gap: 16px; font-size: 26px; font-weight: 600; min-width: 0; }
+.who .face { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; flex: none; background: var(--tint); box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--border); }
+.who .ini { display: grid; place-items: center; color: var(--ink); font-size: 26px; }
+.who .faces { display: flex; flex: none; }
+.who .faces > * + * { margin-left: -14px; }
+.who .names { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who .etc { color: var(--sub); font-weight: 500; font-size: 22px; margin-left: 10px; }
+
+/* 記事: 題・掲載日・書いた人を、上の帯の下から左下の札の上までに収める */
+.body { position: absolute; left: 64px; top: 140px; height: 370px; display: flex; flex-direction: column; }
+.body .title { margin-top: 8px; }
+.body .pub { font-size: 22px; color: var(--sub); font-weight: 500; letter-spacing: 0.02em; margin-top: 22px; font-variant-numeric: tabular-nums; }
+.body .who { margin-top: auto; }
+.a-photo .body { width: 600px; }
+.a-photo .photo { position: absolute; right: 56px; top: 140px; width: 440px; height: 440px; border-radius: 14px; object-fit: cover; }
+.a-plain .body { right: 64px; }
+
+/* 号の表紙 */
+.vol .band { right: auto; width: 520px; }
+.vol .mast { position: absolute; left: 64px; top: 132px; width: 470px; }
+.vol .mast .name { font-size: 30px; font-weight: 700; letter-spacing: 0.2em; color: var(--ink); line-height: 1; white-space: nowrap; }
+.vol .mast .vnum { font-size: 168px; line-height: 1; display: block; margin: 4px 0 0 -0.05em; }
+.vol .mast .vnum .go { font-size: 44px; }
+.vol .mast .vname { display: block; font-size: 72px; line-height: 1.2; white-space: normal; word-break: auto-phrase; margin: 24px 0 8px; }
+.vol .mast .date { font-size: 22px; color: var(--sub); margin-top: 6px; font-weight: 500; }
+/* 本棚の札（js/renewal.js の pop-articles）と同じ概要 */
+.vol .mast .sum { font-size: 17px; color: var(--sub); margin-top: 18px; line-height: 1.75; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.vol .photos { position: absolute; right: 0; top: 0; width: 615px; height: 630px; display: grid; gap: 4px; background: var(--bg); }
+.vol .photos img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 0; }
+.vol .photos.n1 { grid-template: 1fr / 1fr; }
+.vol .photos.n2 { grid-template: 1fr 1fr / 1fr; }
+.vol .photos.n3 { grid-template: 1fr 1fr / 1fr 1fr; }
+.vol .photos.n3 img:first-child { grid-row: 1 / 3; }
+.vol .photos.n4 { grid-template: 1fr 1fr / 1fr 1fr; }
+.vol .photos.n0 { background: var(--tint); display: grid; place-items: center; }
+.vol .photos.n0 .rk { width: 220px; height: auto; }
+
+/* 汎用（サイトのトップ・号に属さないページ） */
+.gen .lockup { position: absolute; left: 168px; top: 168px; display: flex; align-items: center; gap: 26px; }
+.gen .lockup .rk { width: 222px; height: auto; }
+.gen .lockup .logo { font-size: 150px; line-height: 1; margin-left: -4px; }
+.gen .lockup .sub { font-size: 31px; font-weight: 700; letter-spacing: 0.36em; color: var(--ink); margin-top: 20px; white-space: nowrap; }
+.gen .desc { position: absolute; left: 222px; top: 440px; font-family: var(--display); font-weight: 600; font-feature-settings: "palt"; font-size: 24px; line-height: 1.6; color: var(--ink); }
+.gen .kun { position: absolute; height: auto; overflow: visible; }
+</style>
+</head>
+<body>
+<div id="card" class="card"></div>
+<script>
+// るびまくんの輪郭と目線は js/renewal.js の rkBody / rkCycle / rkLife、目の滑りは css/renewal.css の .rk-eyes と同じ式。
+// あちらの形を変えたらここも合わせる
+const RK_BASE = [19, 28, 33, 28, 19];
+const RK_SHAPES = [RK_BASE, [38, 18, 50, 42, 11], [11, 44, 24, 16, 36], [30, 36, 58, 38, 30], RK_BASE];
+function rkCycle(p) {
+  let q = (p % 1) * 4, k = Math.floor(q), e = q - k;
+  e = e * e * (3 - 2 * e);
+  return RK_SHAPES[k].map((v, i) => v + (RK_SHAPES[k + 1][i] - v) * e);
+}
+function rkBody(t) {
+  const V = [[91, 0], [182, 91], [0, 303], [-182, 91], [-91, 0]];
+  const f = (n) => Math.sign(n) * Math.round(Math.abs(n) * 10) / 10;
+  const at = (v, w, len) => {
+    const dx = w[0] - v[0], dy = w[1] - v[1], l = Math.hypot(dx, dy);
+    return [v[0] + dx / l * len, v[1] + dy / l * len];
+  };
+  let d = "M0 0";
+  V.forEach((v, i) => {
+    const a = at(v, V[(i + 4) % 5], t[i]), b = at(v, V[(i + 1) % 5], t[i]);
+    d += "L" + f(a[0]) + " " + f(a[1]) +
+      "C" + f(a[0] + (v[0] - a[0]) * 0.55) + " " + f(a[1] + (v[1] - a[1]) * 0.55) + " " +
+      f(b[0] + (v[0] - b[0]) * 0.55) + " " + f(b[1] + (v[1] - b[1]) * 0.55) + " " + f(b[0]) + " " + f(b[1]);
+  });
+  return d + "Z";
+}
+const DIRS = [[91, -120], [182, -29], [0, 183], [-182, -29], [-91, -120]].map(([x, y]) => [x / Math.hypot(x, y), y / Math.hypot(x, y)]);
+// 止まった絵なので、ヘッダの暮らしのある一瞬を描く。目線 (lx, ly) は -1〜1、phase は角丸の巡りの位置。
+// 瞬きは止まった絵だと半目に見えて怖いので描かない
+function kunSvg({ cls = "rk", style = "", lx = 0, ly = 0, phase = 0 } = {}) {
+  const t = rkCycle(phase).map((v, i) => Math.max(2, v + Math.max(0, lx * DIRS[i][0] + ly * DIRS[i][1]) * 26));
+  const eyes = [-43.4, 43.4].map((cx) =>
+    `<circle fill="#faf9f5" cx="${cx}" cy="102.2" r="32.1"/><circle fill="#1f1e1b" cx="${cx}" cy="102.2" r="17.9"/>`).join("");
+  return `<svg class="${cls}" style="${style}" viewBox="-174 -2 348 294" xmlns="http://www.w3.org/2000/svg">` +
+    `<path fill="#ae1a2f" d="${rkBody(t)}"/><g transform="translate(${(lx * 22).toFixed(1)} ${(ly * 16).toFixed(1)})">${eyes}</g></svg>`;
+}
+// 汎用の一枚に散らするびまくん: x, y, 幅, 傾き, 目線 x, 目線 y, 角丸の巡りの位置。左下の札の場所は空ける
+const SCATTER = [
+  [-22, 8, 108, -32, 0.9, -0.7, 0.15],
+  [92, 82, 96, 22, -1, 0.3, 0.4],
+  [222, 14, 98, 24, 0.8, 0.8, 0.62],
+  [-18, 196, 78, -14, 1, -0.2, 0.85],
+  [952, 66, 104, 0, 0, 0, 0],
+  [1072, 144, 90, 16, -0.9, -0.6, 0.3],
+  [950, 206, 86, -12, -0.3, 1, 0.55],
+  [1018, 306, 98, 20, 0.9, 0.5, 0.7],
+  [1112, 398, 98, -10, -1, -0.8, 0.1],
+];
+
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const src = (p) => "../../" + p.split("/").map(encodeURIComponent).join("/");
+const brand = (sub = true) => kunSvg() + `<span class="logo mincho">るびま</span>` + (sub ? `<span class="sub">Rubyist Magazine</span>` : "");
+function vnum(num) {
+  const n = String(parseInt(num, 10));
+  const zero = num.slice(0, num.length - n.length);
+  return `<span class="vnum">${zero ? `<span class="z">${zero}</span>` : ""}${n}<span class="go">号</span></span>`;
+}
+function volMark(c) {
+  if (c.num) return vnum(c.num);
+  if (c.volume_name) return `<span class="vname">${esc(c.volume_name)}</span>`;
+  return "";
+}
+function faceHtml(a) {
+  return a.face ? `<img class="face" src="${src(a.face)}" alt="">` : `<span class="face ini">${esc(a.initial)}</span>`;
+}
+function whoHtml(c) {
+  const as = c.authors || [];
+  if (!as.length) return "";
+  const shown = as.slice(0, 2);
+  const names = as.length === 2 ? shown.map((a) => esc(a.name)).join("・") : esc(as[0].name);
+  return `<div class="who"><span class="faces">${shown.map(faceHtml).join("")}</span>` +
+    `<span class="names">${names}</span>${as.length > 2 ? `<span class="etc">ほか</span>` : ""}</div>`;
+}
+
+// 題は箱に収まるいちばん大きい段で組む。短い題（巻頭言の headline など）ほど大きく出る
+function fitTitle(el, sizes, maxHeight) {
+  for (const s of sizes) {
+    el.style.fontSize = s + "px";
+    el.style.lineHeight = s >= 72 ? "1.3" : "1.42";
+    if (el.scrollHeight <= maxHeight) return;
+  }
+  el.style.display = "-webkit-box";
+  el.style.webkitBoxOrient = "vertical";
+  el.style.overflow = "hidden";
+  el.style.webkitLineClamp = String(Math.floor(maxHeight / (sizes.at(-1) * 1.42)));
+}
+
+function article(c) {
+  const root = document.getElementById("card");
+  root.className = "card " + (c.photo ? "a-photo" : "a-plain");
+  root.innerHTML =
+    `<div class="band">${brand()}<span class="vol">${volMark(c)}</span></div>` +
+    `<div class="body">` +
+      (c.kicker ? `<div class="kicker">${esc(c.kicker)}</div>` : "") +
+      `<h1 class="title mincho">${esc(c.title)}</h1>` +
+      (c.date ? `<div class="pub">${esc(c.date)} 掲載</div>` : "") +
+      whoHtml(c) +
+    `</div>` +
+    (c.photo ? `<img class="photo" src="${src(c.photo)}" style="object-position:${esc(c.photo_position || "center")}" alt="">` : "");
+  // 題に使える高さ = 本文の箱から、題以外の段と、その間の空き（題の上 8・掲載日の上 22・書いた人の上に最低 24）を引いた残り。
+  // 字が届いてから測る
+  return () => {
+    const body = root.querySelector(".body"), title = root.querySelector(".title");
+    const others = [...body.children].filter((e) => e !== title).reduce((h, e) => h + e.offsetHeight, 0);
+    const room = body.clientHeight - others - 8 - 22 - 24;
+    fitTitle(title, c.photo ? [56, 50, 44, 40, 36] : [84, 72, 62, 54, 48, 42], room);
+  };
+}
+
+function volume(c) {
+  const root = document.getElementById("card");
+  root.className = "card vol";
+  const photos = (c.photos || []).slice(0, 4);
+  const items = (c.items || []).map(esc).concat(c.rest ? ["ほか…"] : []).join(" / ");
+  root.innerHTML =
+    `<div class="band">${brand(false)}</div>` +
+    `<div class="mast">` +
+      `<div class="name">RUBYIST MAGAZINE</div>` +
+      volMark(c) +
+      (c.date ? `<div class="date">${esc(c.date)}</div>` : "") +
+      (items ? `<p class="sum">${items}</p>` : "") +
+    `</div>` +
+    `<div class="photos n${photos.length}">` +
+      (photos.length ? photos.map((p) => `<img src="${src(p)}" alt="">`).join("") : kunSvg()) +
+    `</div>`;
+  // 特集号の名前は長さがまちまち。概要まで左下の札の上（y = 500）に収まる段で組む
+  const name = root.querySelector(".vname");
+  if (!name) return null;
+  return () => {
+    const mast = root.querySelector(".mast");
+    for (const s of [72, 60, 50, 42, 36]) {
+      name.style.fontSize = s + "px";
+      if (mast.offsetTop + mast.offsetHeight <= 500) return;
+    }
+  };
+}
+
+function generic(c) {
+  const root = document.getElementById("card");
+  root.className = "card gen";
+  root.innerHTML =
+    SCATTER.map(([x, y, w, rot, lx, ly, phase]) =>
+      kunSvg({ cls: "kun", style: `left:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg)`, lx, ly, phase })).join("") +
+    `<div class="lockup">${kunSvg()}<div><div class="logo mincho">るびま</div><div class="sub">RUBYIST MAGAZINE</div></div></div>` +
+    `<p class="desc">${esc(c.description).replace(/\n/g, "<br>")}</p>`;
+}
+
+// shoot.mjs が呼ぶ。字と画像が揃うまで待ってから返す
+window.render = async (c) => {
+  const fit = ({ article, volume, generic })[c.kind](c);
+  await document.fonts.ready;
+  if (fit) fit();
+  await Promise.all([...document.images].map((img) => img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; })));
+  return [...document.images].filter((img) => !img.naturalWidth).map((img) => img.getAttribute("src"));
+};
+</script>
+</body>
+</html>
