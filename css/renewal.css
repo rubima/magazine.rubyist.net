@@ -1685,9 +1685,9 @@
   @media (min-width: 901px) {
     .series .card-end-rule { display: block; position: absolute; top: 0; bottom: 0; right: -24px; border-right: 1px solid var(--color-border); pointer-events: none; }
     .series .card:nth-child(4n) .card-end-rule { display: none; }
-    .series .card:last-child:nth-child(4n+3)::after { right: calc(-1 * (100% + 48px)); }
-    .series .card:last-child:nth-child(4n+2)::after { right: calc(-2 * (100% + 48px)); }
-    .series .card:last-child:nth-child(4n+1)::after { right: calc(-3 * (100% + 48px)); }
+    .series .card:last-child:nth-child(4n+3)::after { right: calc(-1 * (100% + 64px)); }
+    .series .card:last-child:nth-child(4n+2)::after { right: calc(-2 * (100% + 64px)); }
+    .series .card:last-child:nth-child(4n+1)::after { right: calc(-3 * (100% + 64px)); }
   }
   @media (min-width: 481px) and (max-width: 900px) {
     .series .card:nth-child(2n+1) .card-end-rule { display: block; position: absolute; top: 0; bottom: 0; right: -18px; border-right: 1px solid var(--color-border); pointer-events: none; }
@@ -3024,11 +3024,14 @@
     font-feature-settings: var(--feature-serif);
   }
   .vol-cards-feature .card-summary { margin-bottom: 14px; font-size: var(--text-sm); }
-  /* 中の段: hover の地が罫に寄りすぎないよう、列の間を広げて罫をその真ん中に置き直す */
-  .vol-cards-3 { column-gap: 64px; }
-  .vol-cards-3 .card::before { left: -32px; }
-  .vol-cards-3 .card:nth-child(n+4)::after { left: -64px; }
-  .vol-cards-3 .card:nth-child(3n+1)::after { left: 0; }
+  /* 号の目次の中・小の段: hover の地が罫に寄りすぎないよう、列の間を広げて罫をその真ん中に置き直す。
+     トップの最新記事も .vol-cards-4 を着ているので :where(.vol-toc) で絞る（詳細度を上げると 900px 以下の組みに勝ってしまう） */
+  :where(.vol-toc) :is(.vol-cards-3, .vol-cards-4) { column-gap: 64px; }
+  :where(.vol-toc) :is(.vol-cards-3, .vol-cards-4) .card::before { left: -32px; }
+  :where(.vol-toc) .vol-cards-3 .card:nth-child(n+4)::after,
+  :where(.vol-toc) .vol-cards-4 .card:nth-child(n+5)::after { left: -64px; }
+  :where(.vol-toc) .vol-cards-3 .card:nth-child(3n+1)::after,
+  :where(.vol-toc) .vol-cards-4 .card:nth-child(4n+1)::after { left: 0; }
   /* 写真の無い記事（.vol-card-text）は色面を置かず、題と説明文で読ませる */
   .vol-cards-3 .card-thumb,
   :is(.vol-cards-4, .vol-cards-small) .card-thumb { aspect-ratio: 3 / 2; }
@@ -3059,6 +3062,7 @@
   /* 最後のカードの右が空き枠なら、その間にも縦罫を引く */
   .vol-extra-end-rule { position: absolute; top: 0; bottom: 0; right: -24px; border-right: 1px solid var(--color-border); pointer-events: none; }
   .vol-extras .card:nth-child(4n) .vol-extra-end-rule { display: none; }
+  :where(.vol-toc .vol-cards-4) .vol-extra-end-rule { right: -32px; }
 
   /* 編集中の号のお知らせ（volume/wip_note.html） */
   .vol-wip-note {
@@ -3113,8 +3117,11 @@
     .vol-cards-4 .card:last-child:nth-child(4n+3)::after { right: calc(-1 * (100% + 48px)); }
     .vol-cards-4 .card:last-child:nth-child(4n+2)::after { right: calc(-2 * (100% + 48px)); }
     .vol-cards-4 .card:last-child:nth-child(4n+1)::after { right: calc(-3 * (100% + 48px)); }
-    .vol-cards-3 .card:last-child:nth-child(3n+2)::after { right: calc(-1 * (100% + 64px)); }
-    .vol-cards-3 .card:last-child:nth-child(3n+1)::after { right: calc(-2 * (100% + 64px)); }
+    :where(.vol-toc) .vol-cards-4 .card:last-child:nth-child(4n+3)::after { right: calc(-1 * (100% + 64px)); }
+    :where(.vol-toc) .vol-cards-4 .card:last-child:nth-child(4n+2)::after { right: calc(-2 * (100% + 64px)); }
+    :where(.vol-toc) .vol-cards-4 .card:last-child:nth-child(4n+1)::after { right: calc(-3 * (100% + 64px)); }
+    :where(.vol-toc) .vol-cards-3 .card:last-child:nth-child(3n+2)::after { right: calc(-1 * (100% + 64px)); }
+    :where(.vol-toc) .vol-cards-3 .card:last-child:nth-child(3n+1)::after { right: calc(-2 * (100% + 64px)); }
     .vol-cards-feature .card:last-child:nth-child(2n+1)::after { right: calc(-1 * (100% + 80px)); }
   }
   @media (min-width: 481px) and (max-width: 900px) {
