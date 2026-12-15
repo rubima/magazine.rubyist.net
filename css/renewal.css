@@ -1103,17 +1103,17 @@
   }
   .section-more:hover svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
 
-  .title-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    transition: color var(--dur-quick) var(--ease-quick);
-  }
+  /* 題字は字の流れに乗せる（inline）。flex にすると、題が折り返した時に矢印が行の右端へ離れて付く。
+     最後の一字と矢印は _includes/title_tail.html が .nobr で一つの塊にする */
+  .title-link { transition: color var(--dur-quick) var(--ease-quick); }
   .title-link:hover { color: var(--color-accent); }
+  .title-link .nobr { white-space: nowrap; }
   .title-link svg {
+    display: inline-block;
     width: 24px; height: 24px;
+    margin-left: 3px;
+    vertical-align: -2px;
     fill: var(--color-text-sub);
-    margin-top: 4px;
     transition: transform var(--dur-quick) var(--ease-quick), fill var(--dur-quick) var(--ease-quick);
   }
   .title-link:hover svg { fill: var(--color-accent); transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop), fill var(--dur-quick) var(--ease-quick); }
@@ -2890,8 +2890,6 @@
   .series-row + .series-row { margin-top: 20px; }
   .series-group-head + .series-row { margin-top: 32px; }
   .series-row-title { font-family: var(--font-display); font-size: var(--text-4xl); font-weight: 600; line-height: 1.35; letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
-  .series-row-title .title-link { display: inline; }
-  .series-row-title .nobr { white-space: nowrap; }
   /* 矢印は字の下端に揃えると下がって見える */
   .series-row-title .title-link svg { display: inline-block; width: 28px; height: 28px; margin: 0 0 0 2px; vertical-align: -2px; }
   .series-row-desc { margin-top: 10px; padding-bottom: 24px; border-bottom: 1px solid var(--color-border); font-size: var(--text-sm); line-height: 1.85; color: var(--color-text-sub); word-break: auto-phrase; }
@@ -3515,7 +3513,6 @@
 
   /* ---------- _includes/home/shelf.html ---------- */
   .shelf-head { margin-bottom: 44px; text-align: center; }
-  .shelf-head .title-link { justify-content: center; }
   .shelf-lead { margin-top: 10px; font-size: var(--text-xs); color: var(--color-text-sub); word-break: auto-phrase; }
   .shelf-frame { position: relative; }
   .shelf-more { margin-top: 24px; padding-inline: 48px; text-align: right; }
