@@ -3252,6 +3252,7 @@
     font-feature-settings: var(--feature-serif);
     word-break: auto-phrase;
   }
+  .hero-copy-fold { display: none; }   /* 一行目の折り目。スマホだけで効かせる */
   /* 一時停止は右下の写真（4 枚目）の右下の角に収める */
   .hero-toggle {
     position: absolute;
@@ -3492,10 +3493,20 @@
     .hero-read { margin-bottom: min(1.62cqi, 9px); font-size: var(--text-sm); }
   }
   @media (max-width: 480px) {
-    .hero-copy { left: 12px; right: 12px; gap: 6px; }
-    /* スマホは一行目が帯に収まる大きさだと小さすぎるので、字を上げて文節で折らせる。
-       折れた行は左右の長さを均す（読点のあとの数文字だけが次の行に落ちないように） */
-    .hero-copy > span { padding: 5px 10px; font-size: var(--text-md); text-wrap: balance; }
+    /* スマホは一行目が帯に収まる大きさだと小さすぎるので、字を上げて一行目を「Ruby に関する」の後ろで折る
+       （成り行きで折らせると、読点のあとの数文字だけが次の行に落ちる）。
+       折った行でも地の白が帯の幅まで伸びないよう、span を行の中の箱にして白を一行ずつ字の幅で敷き、span の終わりで改行する */
+    .hero-copy { left: 12px; right: 12px; display: block; }
+    .hero-copy-fold { display: inline; }
+    .hero-copy > span {
+      display: inline;
+      padding: 6px 10px;
+      font-size: var(--text-md);
+      line-height: 2.6;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    .hero-copy > span::after { content: "\A"; white-space: pre; }
     .hero-badge { padding: 4px 12px; font-size: var(--text-2xs); }
     .hero-date { font-size: var(--text-sm); }
     /* スマホは誌名を段の幅いっぱいに張り、号数を大きく、「読む」を小さく（号数の足に揃える下の空きは号数の字 × 0.063） */
