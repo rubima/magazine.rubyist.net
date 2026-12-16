@@ -320,7 +320,9 @@
   .nav-panel {
     position: absolute;
     top: 100%;
-    left: -22px;   /* パネルの文字頭を親の文字頭に揃える */
+    /* 二段組のシリーズは幅があり、左揃えだと窓の右端を突き破る（閉じていても横スクロールが出る）。
+       向きを揃えるため、どのパネルも親の右端に揃えて左下へ開く */
+    right: -22px;
     min-width: 200px;
     padding: 18px 22px 14px;
     margin-top: 10px;
@@ -331,9 +333,9 @@
     line-height: var(--leading-ui);
     opacity: 0;
     visibility: hidden;
-    /* 親の文字頭あたりから、少し縮んだ所から弾んで開く。閉じる時は素っ気なく */
+    /* 親の右端あたり（山形の矢印の下）から、少し縮んだ所から弾んで開く。閉じる時は素っ気なく */
     transform: translateY(-6px) scale(0.96);
-    transform-origin: 22px 0;
+    transform-origin: calc(100% - 22px) 0;
     transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s;
   }
   /* 親とパネルの隙間（margin-top）を見えない橋で渡す */
@@ -374,8 +376,7 @@
     color: var(--color-text-sub);
   }
   /* シリーズ: 二段組 */
-  /* 二段組のパネルは幅がある。左揃えだと窓の右端を突き破り、閉じていても横スクロールが出るので、親の右端に揃える */
-  .nav-panel-series { display: grid; grid-template-columns: auto auto; gap: 0 40px; left: auto; right: -22px; padding-top: 24px; transform-origin: calc(100% - 22px) 0; }
+  .nav-panel-series { display: grid; grid-template-columns: auto auto; gap: 0 40px; padding-top: 24px; }
   .nav-group + .nav-group { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-border); }
   .nav-panel-years ul { display: grid; grid-template-columns: repeat(4, auto); gap: 0 22px; }
   .site-nav .nav-panel-years a { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
