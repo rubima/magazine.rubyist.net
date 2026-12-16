@@ -3493,7 +3493,9 @@
   }
   @media (max-width: 480px) {
     .hero-copy { left: 12px; right: 12px; gap: 6px; }
-    .hero-copy > span { padding: 5px 10px; font-size: var(--text-xs); }
+    /* スマホは一行目が帯に収まる大きさだと小さすぎるので、字を上げて文節で折らせる。
+       折れた行は左右の長さを均す（読点のあとの数文字だけが次の行に落ちないように） */
+    .hero-copy > span { padding: 5px 10px; font-size: var(--text-md); text-wrap: balance; }
     .hero-badge { padding: 4px 12px; font-size: var(--text-2xs); }
     .hero-date { font-size: var(--text-sm); }
     /* スマホは誌名を段の幅いっぱいに張り、号数を大きく、「読む」を小さく（号数の足に揃える下の空きは号数の字 × 0.063） */
@@ -3565,6 +3567,16 @@
   }
   @media (max-width: 480px) {
     .home-series .vol-cards { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* ---------- カードの題（トップ・号のページ・シリーズ共通のスマホの組み） ---------- */
+  /* スマホはカードが一列になり紙面の幅いっぱいを使えるので、どの段の題も号の目次の中の段の大きさに揃えて上げる。
+     段ごとの大きさの指定（.home-recent / .home-series / .series / :is(.vol-cards-4, .vol-cards-small)）より後に置いて勝たせる */
+  @media (max-width: 480px) {
+    .vol-cards .card-heading,
+    .series .card-heading { font-size: var(--text-xl); }
+    /* シリーズ一覧の横に流すタイルは幅が狭い（64%）ので一段控える */
+    .series-row-posts .card-heading { font-size: var(--text-base); }
   }
 
   /* ---------- _includes/home/shelf.html ---------- */
