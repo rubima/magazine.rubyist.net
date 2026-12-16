@@ -627,6 +627,16 @@
   .post-body iframe { max-width: 100%; }
   .post-body table { border-collapse: collapse; display: block; overflow-x: auto; margin: 0 0 1.1em; }
   .post-body th, .post-body td { border: 1px solid var(--color-border); padding: 6px 12px; font-size: calc(14.5rem / 16); }
+  /* 横に流せる表の端に影を落とす。iOS はスクロールバーを触るまで見せないので、影が「続きがある」の合図になる。
+     地の色の覆い（local）が中身と一緒に動いて端の影（scroll）を隠すので、収まる表や端まで流した側には影が出ない */
+  .post-body table {
+    --table-edge-shadow: color-mix(in srgb, var(--color-text) 16%, transparent);
+    background:
+      linear-gradient(to right, var(--color-bg) 30%, transparent) left / 32px 100% no-repeat local,
+      linear-gradient(to left, var(--color-bg) 30%, transparent) right / 32px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, var(--table-edge-shadow), transparent) left / 12px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, var(--table-edge-shadow), transparent) right / 12px 100% no-repeat scroll;
+  }
 
   /* ============================================================
      記事ページ
@@ -720,6 +730,11 @@
     border-color: transparent;
   }
   .article-body th, .article-body td { font-size: calc(15.5rem / 16); }
+  @media (max-width: 480px) {
+    /* 自動の割り付けは長い列に幅を寄せ、短い列を一、二字の縦書き同然に潰す。潰れるより横に流す方が読める */
+    .post-body th, .post-body td { min-width: 8em; padding: 4px 8px; }
+    .post-body :is(th, td), .article-body :is(th, td) { font-size: var(--text-xs); }
+  }
   /* インタビューの対話: md の定義リストをそのまま受ける */
   .article-body dl { margin: 0 0 30px; }
   .article-body dt {
