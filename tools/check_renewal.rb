@@ -427,6 +427,53 @@ Dir.mktmpdir('rubima-ship-check-') do |root|
   check.call(status.success?, "刊行: 無効な PR ブランチ #{ship_branch}")
 end
 
+# 紹介文（summary）の優先順位: 同号目次の comment > 記事の summary: > 本文冒頭抜粋（常設記事は目次の comment で上書きしない）
+mock_doc = Struct.new(:id, :relative_path, :data, :content, keyword_init: true)
+mock_posts = Struct.new(:docs, keyword_init: true)
+mock_site = Struct.new(:posts, keyword_init: true)
+summary_index = mock_doc.new(
+  id: '/articles/9999/index',
+  relative_path: 'articles/9999/_posts/2026-08-01-index.md',
+  data: {
+    'tags' => %w[9999 index],
+    'articles_in_volume' => [
+      { 'id' => '/articles/9999/9999-Both', 'comment' => '表紙で整えた紹介文です。' },
+      { 'id' => '/articles/9999/9999-OnlySummary', 'comment' => '' },
+      { 'id' => '/articles/first_step_ruby/FirstStepRuby', 'comment' => '9999 号だけの常設記事紹介文です。' },
+    ],
+  },
+  content: ''
+)
+summary_both = mock_doc.new(
+  id: '/articles/9999/9999-Both',
+  relative_path: 'articles/9999/_posts/2026-07-01-9999-Both.md',
+  data: { 'tags' => ['9999'], 'summary' => '記事に書いた紹介文です。' },
+  content: '本文の冒頭テキストですが、表紙の comment や記事の summary より優先度は低いはずです。'
+)
+summary_only = mock_doc.new(
+  id: '/articles/9999/9999-OnlySummary',
+  relative_path: 'articles/9999/_posts/2026-07-02-9999-OnlySummary.md',
+  data: { 'tags' => ['9999'], 'summary' => '記事に書いた紹介文です。' },
+  content: '本文の冒頭テキストですが、記事の summary が明示されているのでそちらが使われるはずです。'
+)
+summary_lead = mock_doc.new(
+  id: '/articles/9999/9999-LeadOnly',
+  relative_path: 'articles/9999/_posts/2026-07-03-9999-LeadOnly.md',
+  data: { 'tags' => ['9999'] },
+  content: '表紙の comment も記事の summary も無いので、この本文冒頭が自動で抜粋されるはずです。'
+)
+summary_permanent = mock_doc.new(
+  id: '/articles/first_step_ruby/FirstStepRuby',
+  relative_path: 'articles/first_step_ruby/_posts/2004-09-10-FirstStepRuby.md',
+  data: { 'tags' => ['FirstStepRuby'], 'summary' => '常設記事そのものの紹介文です。' },
+  content: 'Ruby をはじめるための常設記事の本文冒頭です。'
+)
+Rubima::Summary.new.generate(mock_site.new(posts: mock_posts.new(docs: [summary_index, summary_both, summary_only, summary_lead, summary_permanent])))
+check.call(summary_both.data['summary'] == '表紙で整えた紹介文です。' && summary_both.data['summary_source'] == 'index', '紹介文: 表紙の comment が記事の summary: より優先されていない')
+check.call(summary_only.data['summary'] == '記事に書いた紹介文です。' && summary_only.data['summary_source'].nil?, '紹介文: 表紙の comment が空のときに記事の summary: が維持されていない')
+check.call(summary_lead.data['summary'].to_s.include?('この本文冒頭が自動で抜粋') && summary_lead.data['summary_source'] == 'lead', '紹介文: 本文冒頭からの自動抜粋が動いていない')
+check.call(summary_permanent.data['summary'] == '常設記事そのものの紹介文です。' && summary_permanent.data['summary_source'].nil?, '紹介文: 常設記事が号の目次の comment で上書きされた')
+
 # 書いた人（authors: / guests:）に x: を書かない（表示に使わない。X のハンドルは tools/people_merges.yml に置く）
 x_in_frontmatter = Dir.glob(File.join(ROOT, 'articles', '**', '*.md')).select do |path|
   text = File.read(path)
