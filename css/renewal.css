@@ -489,8 +489,40 @@
   :root[data-theme="dark"] .theme-seg [data-theme-set="dark"] {
     color: var(--color-bg);
   }
+  /* 名前の札。絵だけでは三択の意味が伝わらないので、指を置いた・フォーカスしたらすぐ出す。
+     ::after は押せる高さに使っているので ::before に書く */
+  .theme-seg button::before {
+    content: attr(aria-label);
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-size: var(--text-3xs);
+    line-height: var(--leading-none);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -2px);
+    transition: opacity var(--dur-quick) var(--ease-quick), transform var(--dur-quick) var(--ease-quick);
+  }
+  .theme-seg button:focus-visible::before {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  /* 指で触ると :hover が残るので、マウスの時だけ */
+  @media (hover: hover) {
+    .theme-seg button:hover::before {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+  /* 狭幅（メニューパネルの中）で横に添える今の状態の名前。札の代わり */
+  .theme-name { display: none; }
   @media (prefers-reduced-motion: reduce) {
-    .theme-seg::before, .theme-seg button { transition: none; }
+    .theme-seg::before, .theme-seg button, .theme-seg button::before { transition: none; }
   }
 
   .page-title { font-size: var(--text-3xl); line-height: var(--leading-heading); }
@@ -1614,6 +1646,13 @@
     .theme-seg button { width: 36px; height: 36px; }
     .theme-seg svg { width: 18px; height: 18px; }
     .theme-seg::before { width: 36px; height: 36px; }
+    /* 指では札が出ないので、名前を横に常に添える */
+    .theme-seg button::before { content: none; }
+    .theme-name { display: inline; margin-left: 12px; font-size: var(--text-2xs); color: var(--color-text-sub); }
+    .theme-name span { display: none; }
+    :root:not([data-theme]) .theme-name [data-theme-name="system"],
+    :root[data-theme="light"] .theme-name [data-theme-name="light"],
+    :root[data-theme="dark"] .theme-name [data-theme-name="dark"] { display: inline; }
     /* 2列: 4列用の nth 指定を打ち消してから 2列用の罫線を引き直す */
     .cards { grid-template-columns: 1fr 1fr; gap: 46px 36px; }
     .card { --card-hover-spread: 12px; }
