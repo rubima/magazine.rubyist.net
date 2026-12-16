@@ -45,10 +45,6 @@ module Rubima
         meta['title'].to_s
       end
 
-      def pickup?
-        meta['pickup'] == true
-      end
-
       def author_names
         Array(meta['authors']).filter_map do |entry|
           entry['name'].to_s.tr('　', ' ').strip if entry.is_a?(Hash)
@@ -272,10 +268,9 @@ module Rubima
       end
     end
 
-    # _plugins/home_data.rb と同じ順: pickup: true を先頭、残りは公開日の新しい順
+    # 初期値は公開日の新しい順。推したい記事は編集部が articles_in_volume の行を上へ動かす
     def sort_normal_articles(articles)
-      newest = articles.sort_by { |a| [a.published_on, a.file_date, a.relative_path] }.reverse
-      newest.partition(&:pickup?).flatten
+      articles.sort_by { |a| [a.published_on, a.file_date, a.relative_path] }.reverse
     end
 
     # _plugins/published_on.rb と同じ規則で公開日を引く
