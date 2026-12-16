@@ -64,33 +64,12 @@ GitHub Actions の `ship (prepare volume release)`（または手元の `ruby to
 1. `ship` が作った Draft PR で、表紙の `articles_in_volume[].comment` を確認します。
    - `TODO:` が残っている箇所（主に新規作成した編集後記や、冒頭に地の文が無い記事）を書き換えます。
    - 自動抜粋が不自然に途切れている記事があれば、短い紹介文に整えます。
+   - 編集後記の `comment` には、その号のトピックや季節感に沿う短い紹介文を書きます（未記入の場合は編集後記本文から自動抜粋して補います）。
+   - `comment` 内では外部リンク `[表示名](https://...)` や過去記事リンク `[表示名]({{base}}{% post_url articles/号数/日付-記事名 %})` も使えます。号の表紙ではクリックできるリンクとして表示し、トップ・シリーズ・OGP ではリンクの表示文字だけを残して取り込みます。
 2. 執筆者が記事の `summary:` を書いていた記事でも、表紙の `articles_in_volume[].comment` を調整すれば全箇所（号の表紙・トップ・シリーズ・OGP）にその内容が反映されます。記事側の `summary:` を書き換えたり削除したりする必要はありません。
 3. 刊行後に紹介文を修正したくなった場合も、表紙の `articles_in_volume[].comment` を直せば全箇所に反映されます。
 
-## 号の表紙（`articles_in_volume`）での書き方
-
-号の表紙のフロントマター `articles_in_volume` に各記事の `comment` を書きます。著者は各記事の `authors:` から自動取得するため、目次に `authors` は書きません。
-
-```yaml
-articles_in_volume:
-- id: /articles/0066/0066-ForeWord
-  title: 巻頭言
-  comment: るびま編集長 高橋征義からの 0066 号発行の挨拶です。
-- id: /articles/first_step_ruby/FirstStepRuby
-  comment: Ruby をはじめるにあたって必要な情報をご紹介します。本稿は Rubyist Magazine 常設記事です。
-- id: /articles/0066/0066-NagaraRubyKaigi01Report
-  comment: 2025 年 9 月に開催されたながら Ruby 会議 01 のレポートです。
-- url: https://cosen.se/ruby-no-kai/RubyEventCheck
-  title: RubyEventCheck
-  comment: Ruby 関連、または Rubyist が興味を持ちそうなイベントをご紹介します。本稿は [日本 Ruby の会 公式 Wiki](https://cosen.se/ruby-no-kai/) にて常時更新されている同名ページへのリンクとなります。
-- id: /articles/0066/0066-EditorsNote
-  comment: 0066 号の刊行にあたって、編集部からのご挨拶をお届けします。
-```
-
-- **難易度**: 0066 号から廃止しました。新しい号の `comment` に `(難易度：低)` 等は書きません（過去号に付いているものは表示時に外して日付の隣に出します）。
-- **リンク**: `comment` 内では外部リンク `[表示名](https://...)` に加え、過去記事へのリンク `[表示名]({{base}}{% post_url articles/号数/日付-記事名 %})` も使えます。号の表紙ではクリックできるリンクとして表示し、トップ・シリーズ・OGP ではリンクの表示文字だけを残して取り込みます。
-- **編集後記の `comment`**: その号のトピックや季節感に沿う短い紹介文を目次側に書きます。未記入の場合は編集後記本文から自動抜粋して補います（編集後記の本文自体は書き換えません）。
-- **行き先の無いお知らせ**: 連載の休載などリンク先が無い項目は、`id` も `url` も書かず `title` と `comment` だけを指定します。
+※ `articles_in_volume` の YAML 書式（`id` / `url`・外部リンク・休載のお知らせの書き方・難易度廃止など）は [doc/editing_process.md](./editing_process.md) の「表紙の目次（`articles_in_volume`）の書き方」を参照してください。
 
 ## 自動抜粋・文字数短縮・行数上限の仕様
 
