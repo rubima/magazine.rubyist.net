@@ -22,7 +22,7 @@
 #
 # 任意の frontmatter:
 #   号 index: hero_image, hero_caption, special_title
-#   記事:     thumbnail_image, thumbnail_position（object-position の値）, thumbnail_text, pickup, headline（巻頭言）
+#   記事:     thumbnail_image, thumbnail_position（object-position の値）, thumbnail_text, headline（巻頭言）
 
 require "cgi"
 require "digest"
@@ -230,16 +230,17 @@ module Rubima
       num = idx.data["title"].to_s[NUMBERED_TITLE_RE, 1]
       # articles_in_volume がある号はそこに載っている記事（特集号は記事が別ディレクトリに居るので id で辿る）。
       # 無い WIP 号は同じディレクトリの記事
-      curated = Array(idx.data["articles_in_volume"]).map { |x| x["id"] }.compact
-      members = curated.empty? ? (by_dir[dir] || []) : @posts.select { |p| curated.include?(p.id) }
+      curated = Array(idx.data["articles_in_volume"]).filter_map { |x| x["id"]&.to_s if x.is_a?(Hash) }
+      newest = curated.empty? ? (by_dir[dir] || []) : @posts.select { |p| curated.include?(p.id) }
       # 目次原稿に巻頭言を載せていない号もあるので、号のディレクトリまで見る
-      foreword = (members + (by_dir[dir] || [])).find { |p| tags_of(p).include?("ForeWord") }
-      members = members.reject do |p|
+      foreword = (newest + (by_dir[dir] || [])).find { |p| tags_of(p).include?("ForeWord") }
+      newest = newest.reject do |p|
         (tags_of(p) & BOILERPLATE_TAGS).any? || p.relative_path.start_with?("articles/first_step_ruby/")
       end
-      # pickup: true の記事は号内の先頭へ。写真は pickup と切り離して新しい順のまま選ぶ（映えるのはイベントレポートの写真なので）
-      photo_order = members
-      members = members.partition { |p| p.data["pickup"] == true }.flatten
+      # 記事の並びは目次原稿の順（号のページと、トップ・バックナンバー等の一覧を揃える。推したい記事は目次の上へ書く）。
+      # 写真は目次の順と切り離して新しい順のまま選ぶ（映えるのはイベントレポートの写真なので）
+      photo_order = newest
+      members = curated.empty? ? newest : newest.sort_by { |p| curated.index(p.id) }
 
       photo_post = photo_order.find { |p| p.data["first_image"] }
       n = num.to_i

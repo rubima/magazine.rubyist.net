@@ -134,6 +134,23 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     check.call(Time.parse(item.at_xpath('pubDate').text).strftime('%F') == post.data['published_on'], "RSS: 公開日の誤表示（#{post.url}）")
   end
 
+  # バックナンバーの号の記事は、号のページと同じ目次原稿（articles_in_volume）の順で出す
+  spreads = document.call('/backnumbers.html').css('.bn-spread')
+  check.call(!spreads.empty?, 'バックナンバー: 号の見開きが一つも無い')   # class が変わって空振りしていないかの番
+  spreads.each do |spread|
+    volume_url = link_path.call('/backnumbers.html', spread.at_css('.bn-name a')['href'])
+    index = site.posts.docs.find { |post| post.url == volume_url }
+    curated = Array(index&.data&.dig('articles_in_volume')).filter_map { |entry| entry['id'] if entry.is_a?(Hash) }
+    next if curated.empty?
+
+    expected = curated.filter_map { |id| posts_by_id[id.to_s] }
+                      .reject { |post| (Array(post.data['tags']) & %w[index ForeWord EditorsNote]).any? || post.relative_path.start_with?('articles/first_step_ruby/') }
+    shown = spread.css('.bn-list li:not(.bn-foreword) a').map { |a| link_path.call('/backnumbers.html', a['href']) }
+    # 見開きに出すのは頭の 6 本、巻頭言を載せる号は 5 本（volume_spread.html の toc_max）
+    limit = spread.at_css('.bn-foreword') ? 5 : 6
+    check.call(shown == expected.first(limit).map(&:url), "バックナンバー: #{volume_url} の記事が目次原稿の順になっていない")
+  end
+
   site.posts.docs.select { |post| post.data['wip'] }.each do |index|
     tiles = document.call(index.url).css('.vol-toc .vol-cards:not(.vol-extras) .vol-card')   # 公開日順の記事カード（常設記事と編集後記を除く）
     check.call(!tiles.empty?, "#{index.url}: 目次のカードが一枚も無い")   # class が変わって空振りしていないかの番
@@ -339,13 +356,12 @@ Dir.mktmpdir('rubima-ship-check-') do |root|
     layout: post
     title: 古い記事
     tags: "0067"
-    pickup: true
     authors:
       - name: 執筆者 A
     ---
     {% include base.html %}
 
-    この記事は pickup 指定があるため、公開日が古くても通常記事の先頭に並ぶはずです。
+    この記事は公開日が古いため、初期値では新しい記事より後ろに並ぶはずです。
   MD
   File.write(File.join(posts, '2026-07-10-0067-NewArticle.md'), <<~MD)
     ---
@@ -377,14 +393,14 @@ Dir.mktmpdir('rubima-ship-check-') do |root|
   expected_order = [
     '/articles/0067/0067-ForeWord',
     '/articles/first_step_ruby/FirstStepRuby',
-    '/articles/0067/0067-OldArticle',
     '/articles/0067/0067-NewArticle',
+    '/articles/0067/0067-OldArticle',
     'https://cosen.se/ruby-no-kai/RubyEventCheck',
     '/articles/0067/0067-EditorsNote',
   ]
   check.call(entries.map { |e| e['id'] || e['url'] } == expected_order, '刊行: articles_in_volume の初期順が仕様と一致しない')
-  check.call(entries[2]['comment'].include?('pickup 指定があるため'), '刊行: 本文冒頭からの comment 抜粋が入っていない')
-  check.call(entries[3]['comment'] == '明示された紹介文です。', '刊行: summary からの comment 引き継ぎができていない')
+  check.call(entries[3]['comment'].include?('公開日が古いため'), '刊行: 本文冒頭からの comment 抜粋が入っていない')
+  check.call(entries[2]['comment'] == '明示された紹介文です。', '刊行: summary からの comment 引き継ぎができていない')
   check.call(raw_index.include?('# 古い記事') && raw_index.include?('# 新しい記事'), '刊行: 記事タイトルの YAML コメントが無い')
 
   # 編集部が手書きした内容を保ったまま新記事追記・日付更新できるか（冪等性）
@@ -424,14 +440,14 @@ Dir.mktmpdir('rubima-ship-check-') do |root|
   expected_after = [
     '/articles/0067/0067-ForeWord',
     '/articles/first_step_ruby/FirstStepRuby',
-    '/articles/0067/0067-OldArticle',
     '/articles/0067/0067-NewArticle',
+    '/articles/0067/0067-OldArticle',
     '/articles/0067/0067-AddedLater',
     'https://cosen.se/ruby-no-kai/RubyEventCheck',
     '/articles/0067/0067-EditorsNote',
   ]
   check.call(after_order == expected_after, '刊行: 再実行時の新記事挿入位置が仕様と一致しない')
-  check.call(meta_after['articles_in_volume'][3]['comment'] == '手書きの紹介文です。', '刊行: 手書きの comment が上書きされた')
+  check.call(meta_after['articles_in_volume'][2]['comment'] == '手書きの紹介文です。', '刊行: 手書きの comment が上書きされた')
 
   ship_wf = YAML.load_file(File.join(ROOT, '.github', 'workflows', 'ship.yml'))
   ship_pr = ship_wf.fetch('jobs').fetch('ship').fetch('steps').find { |step| step['uses'].to_s.start_with?('peter-evans/create-pull-request@') }
