@@ -1,12 +1,13 @@
 # 記事の説明文（summary）を、すでにある文から決める。新しく文は作らない。
 #
-#   a. 号の目次の一言紹介（難易度の括弧は外す）
-#   b. 本文の冒頭の地の文
-#   c. 無し → renewal_head.html がサイトの説明文に倒す
+#   a. 号の目次の一言紹介（難易度の括弧は外す。記事の summary: より優先）
+#   b. 記事フロントマターの summary:
+#   c. 本文の冒頭の地の文
+#   d. 無し → renewal_head.html がサイトの説明文に倒す
 #
 # 記事（post.data）に足すもの:
 #   summary        … 説明文（長ければ文の切れ目で約 120 字に詰めて「…」）
-#   summary_source … index（a）/ lead（b）
+#   summary_source … index（a）/ lead（c）。b は未設定
 
 module Rubima
   class Summary < Jekyll::Generator
@@ -18,7 +19,7 @@ module Rubima
 
     def generate(site)
       VolumeIndex.each_entry(site) do |post, text|
-        next if post.data["summary"]
+        next if post.data["summary_source"] == "index"
 
         value = clip(from_index(text))
         next if value.empty?
@@ -28,7 +29,7 @@ module Rubima
       end
 
       site.posts.docs.each do |post|
-        next if post.data["summary"]
+        next unless post.data["summary"].to_s.strip.empty?
         next if Array(post.data["tags"]).include?("index")
 
         value = clip(lead(post.content, definitions: Array(post.data["tags"]).include?("EditorsNote")))
