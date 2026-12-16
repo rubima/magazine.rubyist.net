@@ -3253,6 +3253,7 @@
     font-feature-settings: var(--feature-serif);
     word-break: auto-phrase;
   }
+  .hero-copy-fold { display: none; }   /* 一行目の折り目。スマホだけで効かせる */
   /* 一時停止は右下の写真（4 枚目）の右下の角に収める */
   .hero-toggle {
     position: absolute;
@@ -3493,8 +3494,20 @@
     .hero-read { margin-bottom: min(1.62cqi, 9px); font-size: var(--text-sm); }
   }
   @media (max-width: 480px) {
-    .hero-copy { left: 12px; right: 12px; gap: 6px; }
-    .hero-copy > span { padding: 5px 10px; font-size: var(--text-xs); }
+    /* スマホは一行目が帯に収まる大きさだと小さすぎるので、字を上げて一行目を「Ruby に関する」の後ろで折る
+       （成り行きで折らせると、読点のあとの数文字だけが次の行に落ちる）。
+       折った行でも地の白が帯の幅まで伸びないよう、span を行の中の箱にして白を一行ずつ字の幅で敷き、span の終わりで改行する */
+    .hero-copy { left: 12px; right: 12px; display: block; }
+    .hero-copy-fold { display: inline; }
+    .hero-copy > span {
+      display: inline;
+      padding: 6px 10px;
+      font-size: var(--text-md);
+      line-height: 2.6;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    .hero-copy > span::after { content: "\A"; white-space: pre; }
     .hero-badge { padding: 4px 12px; font-size: var(--text-2xs); }
     .hero-date { font-size: var(--text-sm); }
     /* スマホは誌名を段の幅いっぱいに張り、号数を大きく、「読む」を小さく（号数の足に揃える下の空きは号数の字 × 0.063） */
@@ -3566,6 +3579,16 @@
   }
   @media (max-width: 480px) {
     .home-series .vol-cards { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* ---------- カードの題（トップ・号のページ・シリーズ共通のスマホの組み） ---------- */
+  /* スマホはカードが一列になり紙面の幅いっぱいを使えるので、どの段の題も号の目次の中の段の大きさに揃えて上げる。
+     段ごとの大きさの指定（.home-recent / .home-series / .series / :is(.vol-cards-4, .vol-cards-small)）より後に置いて勝たせる */
+  @media (max-width: 480px) {
+    .vol-cards .card-heading,
+    .series .card-heading { font-size: var(--text-xl); }
+    /* シリーズ一覧の横に流すタイルは幅が狭い（64%）ので一段控える */
+    .series-row-posts .card-heading { font-size: var(--text-base); }
   }
 
   /* ---------- _includes/home/shelf.html ---------- */
