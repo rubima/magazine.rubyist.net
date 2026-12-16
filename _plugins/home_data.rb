@@ -232,6 +232,8 @@ module Rubima
       # 無い WIP 号は同じディレクトリの記事
       curated = Array(idx.data["articles_in_volume"]).filter_map { |x| x["id"]&.to_s if x.is_a?(Hash) }
       newest = curated.empty? ? (by_dir[dir] || []) : @posts.select { |p| curated.include?(p.id) }
+      # 目次原稿に巻頭言を載せていない号もあるので、号のディレクトリまで見る
+      foreword = (newest + (by_dir[dir] || [])).find { |p| tags_of(p).include?("ForeWord") }
       newest = newest.reject do |p|
         (tags_of(p) & BOILERPLATE_TAGS).any? || p.relative_path.start_with?("articles/first_step_ruby/")
       end
@@ -252,6 +254,7 @@ module Rubima
         "year" => idx.date.year,
         "date_label" => "#{idx.date.year} 年 #{idx.date.month} 月発行",
         "posts" => members,
+        "foreword" => foreword,
         "photo" => idx.data["hero_image"] || (photo_post && photo_post.data["first_image"]),
         "photo_credit" => if idx.data["hero_image"] then idx.data["hero_caption"]
                           elsif photo_post then "#{photo_post.data["title"]} より"

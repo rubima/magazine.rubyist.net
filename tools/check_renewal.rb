@@ -145,9 +145,10 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
 
     expected = curated.filter_map { |id| posts_by_id[id.to_s] }
                       .reject { |post| (Array(post.data['tags']) & %w[index ForeWord EditorsNote]).any? || post.relative_path.start_with?('articles/first_step_ruby/') }
-    shown = spread.css('.bn-list a').map { |a| link_path.call('/backnumbers.html', a['href']) }
-    # 見開きに出すのは頭の 6 本（volume_spread.html の toc_max）
-    check.call(shown == expected.first(6).map(&:url), "バックナンバー: #{volume_url} の記事が目次原稿の順になっていない")
+    shown = spread.css('.bn-list li:not(.bn-foreword) a').map { |a| link_path.call('/backnumbers.html', a['href']) }
+    # 見開きに出すのは頭の 6 本、巻頭言を載せる号は 5 本（volume_spread.html の toc_max）
+    limit = spread.at_css('.bn-foreword') ? 5 : 6
+    check.call(shown == expected.first(limit).map(&:url), "バックナンバー: #{volume_url} の記事が目次原稿の順になっていない")
   end
 
   site.posts.docs.select { |post| post.data['wip'] }.each do |index|
