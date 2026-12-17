@@ -1,7 +1,8 @@
 {%- comment -%} 共有ボタン（今見ているページを共有）。フッタと記事サイドバーで共用 {%- endcomment -%}
 {%- capture share_url %}{{ page.url | prepend: site.baseurl | prepend: site.url }}{% endcapture -%}
 {%- capture share_text %}{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}{% endcapture -%}
-<a class="share-icon" href="https://twitter.com/intent/tweet?url={{ share_url | url_encode }}&amp;text={{ share_text | url_encode }}" target="_blank" rel="noopener" aria-label="X で共有"><span class="share-x">𝕏</span></a>
+{%- comment -%} X は url= を拾わない入り口（アプリ・twitter.com からの転送）があるので、URL は text の末尾に入れる。url_encode は空白を + にするが X は + を空白に戻さないことがあるので %20 に直す（字としての + は %2B になっているので巻き込まない） {%- endcomment %}
+<a class="share-icon" href="https://x.com/intent/tweet?text={{ share_text | append: ' ' | append: share_url | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener" aria-label="X で共有"><span class="share-x">𝕏</span></a>
 <a class="share-icon" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url | url_encode }}" target="_blank" rel="noopener" aria-label="Facebook で共有">f</a>
 <a class="share-icon" href="https://b.hatena.ne.jp/entry/panel/?url={{ share_url | url_encode }}" target="_blank" rel="noopener" aria-label="はてなブックマークに追加">B!</a>
 {%- comment -%} Mastodon はサーバが人ごとに違うので、共有先のサーバを選ばせる share.joinmastodon.org を挟む。#text はサーバに送られない {%- endcomment %}
