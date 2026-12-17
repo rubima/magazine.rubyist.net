@@ -279,7 +279,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var x = scroller.scrollLeft;
     scroller.classList.toggle('is-short', max <= 4);
     scroller.classList.toggle('is-scrolled', x > 4);
-    scroller.classList.toggle('at-end', x >= max - 4);
+    scroller.classList.toggle('is-at-end', x >= max - 4);
     prev.disabled = x <= 4;
     next.disabled = x >= max - 4;
   }
@@ -353,7 +353,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // 札が開いたままの間に一度だけ顔を出させる。閉じたら引っ込めて、次に開いた時はまた待つ
   function close() {
-    pop.classList.remove('show', 'is-peek');
+    pop.classList.remove('is-open', 'is-peek');
     clearTimeout(peekTimer);
     clearTimeout(poyoTimer);
     peekTimer = null;
@@ -405,7 +405,7 @@ document.addEventListener('DOMContentLoaded', function () {
       body.appendChild(el('span', 'pop-articles', d.items.concat(d.rest ? ['ほか…'] : []).join(' / ')));
     }
     popBody.appendChild(body);
-    pop.classList.add('show');
+    pop.classList.add('is-open');
     if (!peekTimer) peekTimer = setTimeout(function () {
       pop.classList.add('is-peek');
       poyoTimer = setTimeout(poyo, 420);   // 這い出し（CSS の 0.55s）がほぼ着いたところ
@@ -446,7 +446,7 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 
 // ---------- スクロールで入ってくる一枚 ----------
-// 窓の下にあるタイルだけを伏せ（.rv）、窓に入ったら .rv-in で出す（動きは CSS）。
+// 窓の下にあるタイルだけを伏せ（.is-reveal）、窓に入ったら .is-revealed で出す（動きは CSS）。
 // 最初から窓の中にあるものは伏せない。読み込んだ瞬間にちらつかせず、上の方は待たせずに読ませる。
 // 記事の本文には掛けない（読んでいる最中に字や図が遅れて出ると邪魔になる）
 (function () {
@@ -459,14 +459,14 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!e.isIntersecting) return;
       // 一度に入った並び（カードの一列など）は左から順に少しずつ遅らせる。長く待たせないよう 4 枚目で頭打ち
       e.target.style.setProperty('--rv-delay', Math.min(n++, 4) * 0.06 + 's');
-      e.target.classList.add('rv-in');
+      e.target.classList.add('is-revealed');
       io.unobserve(e.target);
     });
   }, { rootMargin: '0px 0px -6% 0px' });
   var fold = window.innerHeight;
   Array.prototype.forEach.call(items, function (el) {
     if (el.getBoundingClientRect().top < fold) return;
-    el.classList.add('rv');
+    el.classList.add('is-reveal');
     io.observe(el);
   });
 })();
@@ -491,8 +491,8 @@ document.addEventListener('DOMContentLoaded', function () {
       img.addEventListener('error', function () { settle(img); }, { once: true });
       return;
     }
-    if (!img.naturalWidth || img.getBoundingClientRect().width < MIN_W) img.classList.remove('rv-img');
-    else img.classList.add('rv-in');
+    if (!img.naturalWidth || img.getBoundingClientRect().width < MIN_W) img.classList.remove('is-reveal-img');
+    else img.classList.add('is-revealed');
   }
 
   var io = new IntersectionObserver(function (entries) {
@@ -505,7 +505,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var fold = window.innerHeight;
   Array.prototype.forEach.call(body.querySelectorAll('img'), function (img) {
     if (!eligible(img) || img.getBoundingClientRect().top < fold) return;
-    img.classList.add('rv-img');
+    img.classList.add('is-reveal-img');
     io.observe(img);
   });
 });
@@ -1083,13 +1083,13 @@ function rkLife(svg, poke) {
   // 動いている最中に重ねて付けない（付け直して頭から再生させると、強制レイアウトが要る）
   var once = function (cls) { svg.classList.add(cls); };
   svg.addEventListener('animationend', function (e) {
-    if (e.animationName === 'rk-blink') svg.classList.remove('rk-blink');
+    if (e.animationName === 'rk-blink') svg.classList.remove('is-blinking');
   });
   var rand = function (lo, hi) { return lo + Math.random() * (hi - lo); };
   var acts = {
     blink: [2500, 6500, function () {
-      once('rk-blink');
-      if (Math.random() < 0.25) setTimeout(function () { once('rk-blink'); }, 260);
+      once('is-blinking');
+      if (Math.random() < 0.25) setTimeout(function () { once('is-blinking'); }, 260);
     }],
     // 斜め上・斜め下を見て、ときどき正面に戻る
     look: [2800, 6000, function () {
@@ -1113,7 +1113,7 @@ function rkLife(svg, poke) {
     if (i === GREET.length) { greeted = true; loop('blink'); return; }
     timers.blink = setTimeout(function () {
       if (i === 0) puru(FUYO);
-      once('rk-blink');
+      once('is-blinking');
       greet(i + 1);
     }, GREET[i]);
   };
@@ -1220,7 +1220,7 @@ rkLife(document.querySelector('.hero-curl .rubimakun'), document.querySelector('
     drops.push({ el: el, live: false });
   }
   kun.addEventListener('animationend', function (e) {
-    if (e.animationName === 'rk-blink') kun.classList.remove('rk-blink');
+    if (e.animationName === 'rk-blink') kun.classList.remove('is-blinking');
   });
   var running = false, coolUntil = 0, frame = 0;
   var W, A, N, muni, h, v, f, x0, ix0, kunW, kunH, t, last, acc, damp, jig, jigVel, k, prevH, quietAt;
@@ -1301,7 +1301,7 @@ rkLife(document.querySelector('.hero-curl .rubimakun'), document.querySelector('
     } else if (k.phase === 'float') {
       // 水面と一緒に揺れ、浮力でゆっくり上下する。ちらっと左上を見て正面に戻り、一度瞬き
       k.y = heightAt(k.x) + k.floatY + 1.6 * Math.sin((t - k.floatAt) * 7);
-      if (!k.blinked && t - k.floatAt > 0.78) { k.blinked = true; kun.classList.add('rk-blink'); }
+      if (!k.blinked && t - k.floatAt > 0.78) { k.blinked = true; kun.classList.add('is-blinking'); }
       if (t - k.floatAt > FLOAT) {
         // ちょっと飛び上がる
         k.phase = 'hop';
@@ -1414,7 +1414,7 @@ rkLife(document.querySelector('.hero-curl .rubimakun'), document.querySelector('
     jumper.style.transform = '';
     kun.style.removeProperty('--look-x');
     kun.style.removeProperty('--look-y');
-    kun.classList.remove('rk-blink');
+    kun.classList.remove('is-blinking');
     kunBody.setAttribute('d', rkBody(RK_BASE));
     kunBody.removeAttribute('transform');
     coolUntil = Date.now() + COOL;
