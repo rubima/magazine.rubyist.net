@@ -1,8 +1,10 @@
 ---
-layout: post
+layout: default
 title: 記事を書いてみようと思ったあなたへ　るびまは OSS です！
 short_title: るびまに記事を書きたい方へ
-post_author: shokola
+authors:
+  - name: 寺嶋 章子
+    github: shokola
 created_on: 2026-11-18
 ---
 {% include base.html %}
