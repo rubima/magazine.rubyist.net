@@ -1,0 +1,44 @@
+{%- comment -%} 文末の書いた人・登場する人・編集後記の箱。記事ページと常設ページで共用 {%- endcomment -%}
+{%- assign byline = page.author_list | concat: page.credit_list -%}
+{%- if byline.size > 0 or page.guest_list.size > 0 or page.afterword or page.author_note %}
+<div class="end-box">
+  {%- for anchor in page.author_note_anchors %}<span id="{{ anchor | escape }}"></span>{% endfor %}
+  {%- if byline.size > 0 or page.author_note %}
+  <p class="author-note-title" id="written-by">書いた人</p>
+  {%- endif %}
+  {%- if byline.size > 0 %}
+  <div class="author-grid">
+  {%- for a in byline %}
+  <div class="author-entry">
+    {%- for anchor in a.note_anchors %}<span id="{{ anchor | escape }}"></span>{% endfor %}
+    <div class="article-sign">
+      {% include author_face.html a=a %}
+      <p class="sign-name"><span>{{ a.display }}{% if a.role %}<span class="sign-role">{{ a.role }}</span>{% endif %}</span>{% include author_links.html a=a %}</p>
+    </div>
+    {%- comment -%} 本文から切り出した著者紹介（_plugins/author_note.rb） {%- endcomment %}
+    {%- if a.note %}<div class="article-body author-note">{{ a.note }}</div>{% endif %}
+  </div>
+  {%- endfor %}
+  </div>
+  {%- endif %}
+  {%- if page.guest_list.size > 0 %}
+  <p class="author-note-title" id="guests">登場する人</p>
+  <div class="author-grid">
+  {%- for a in page.guest_list %}
+  <div class="author-entry">
+    <div class="article-sign">
+      {% include author_face.html a=a %}
+      <p class="sign-name"><span>{{ a.display }}</span>{% include author_links.html a=a %}</p>
+    </div>
+    {%- if a.note %}<div class="article-body author-note">{{ a.note }}</div>{% endif %}
+  </div>
+  {%- endfor %}
+  </div>
+  {%- endif %}
+  {%- comment -%} 人に割り振れなかった残り {%- endcomment %}
+  {%- if page.author_note %}
+  <div class="article-body author-note-shared">{{ page.author_note }}</div>
+  {%- endif %}
+  {%- if page.afterword %}<p class="afterword">{{ page.afterword }}</p>{% endif %}
+</div>
+{%- endif %}

@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: page
 title: 記事を書いてみようと思ったあなたへ　るびまは OSS です！
 short_title: るびまに記事を書きたい方へ
 authors:

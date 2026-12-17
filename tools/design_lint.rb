@@ -114,7 +114,8 @@ module DesignLint
     decls.each do |d|
       next if d[:prop].start_with?("--")
       value, n, prop = d[:value], d[:line], d[:prop]
-      value.scan(/#\h{3,8}\b|rgba?\([^)]*\)/) { |c| e[:color][c.gsub(/\s+/, " ")] << n }
+      # mask の色は透け具合だけが効く（黒でも白でも同じ）ので数えない
+      value.scan(/#\h{3,8}\b|rgba?\([^)]*\)/) { |c| e[:color][c.gsub(/\s+/, " ")] << n } unless prop.match?(/mask/)
       if prop.match?(/\A(transition|animation)/)
         value.scan(/cubic-bezier\([^)]*\)|(?<![\w-])ease(?:-in-out|-in|-out)?\b/) { |m| e[:easing][m] << n }
         value.scan(/(?<![\w-])\d*\.?\d+m?s\b/) { |m| e[:duration][m] << n unless m.match?(/\A0m?s\z/) }
