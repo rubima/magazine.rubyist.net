@@ -1321,7 +1321,7 @@
     -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 90%, transparent);
             mask-image: linear-gradient(to right, transparent, #000 6%, #000 90%, transparent);
   }
-  .shelf-scroller.at-end {
+  .shelf-scroller.is-at-end {
     -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 100%);
             mask-image: linear-gradient(to right, transparent, #000 6%, #000 100%);
   }
@@ -1481,13 +1481,13 @@
     transform-origin: var(--pop-origin, 50% 100%);
     transition: opacity 0.12s ease, transform 0.12s ease;
   }
-  .shelf-pop.show {
+  .shelf-pop.is-open {
     opacity: 1;
     transform: none;
     transition: opacity var(--dur-fade) var(--ease-fade), transform var(--dur-pop) var(--ease-pop);
   }
   @media (prefers-reduced-motion: reduce) {
-    .shelf-pop, .shelf-pop.show { transform: none; transition: opacity 0.15s ease; }
+    .shelf-pop, .shelf-pop.is-open { transform: none; transition: opacity 0.15s ease; }
   }
   .shelf-pop-body { display: flow-root; }
   /* 札の右上の角の向こうから、るびまくんが少し右へ傾いて（25°）、対角線に沿って顔を出してキョロキョロする。
@@ -1723,28 +1723,28 @@
     .footer-links > div + div { padding-left: var(--space-lg); }
   }
 
-  /* ---------- スクロールで入ってくる一枚。js/renewal.js が窓の下にあるものに .rv を付けて伏せ、窓に入ったら .rv-in。
+  /* ---------- スクロールで入ってくる一枚。js/renewal.js が窓の下にあるものに .is-reveal を付けて伏せ、窓に入ったら .is-revealed。
      字はフェードで、写真の枠は真ん中から弾んで出る。--rv-delay は同時に入った並びの順の時差（JS が配る）。
      fill は backwards: 終わったら手を離し、hover の scale 等の邪魔をしない ---------- */
-  .rv:not(.rv-in) { opacity: 0; }
-  .rv-in { animation: rv-fade calc(var(--dur-fade) * 1.6) var(--ease-fade) var(--rv-delay, 0s) backwards; }
-  .rv-in :is(.card-thumb, .bn-photos) { animation: rv-pop var(--dur-pop) var(--ease-pop) var(--rv-delay, 0s) backwards; }
+  .is-reveal:not(.is-revealed) { opacity: 0; }
+  .is-revealed { animation: rv-fade calc(var(--dur-fade) * 1.6) var(--ease-fade) var(--rv-delay, 0s) backwards; }
+  .is-revealed :is(.card-thumb, .bn-photos) { animation: rv-pop var(--dur-pop) var(--ease-pop) var(--rv-delay, 0s) backwards; }
   @keyframes rv-fade { from { opacity: 0; translate: 0 8px; } }
   @keyframes rv-pop { from { transform: scale(0.9); } }
   @media (prefers-reduced-motion: reduce) {
-    .rv:not(.rv-in) { opacity: 1; }
-    .rv-in, .rv-in :is(.card-thumb, .bn-photos) { animation: none; }
+    .is-reveal:not(.is-revealed) { opacity: 1; }
+    .is-revealed, .is-revealed :is(.card-thumb, .bn-photos) { animation: none; }
   }
-  /* 記事の写真（js/renewal.js の .rv-img）。本文の中なのでフェードだけ、タイルより短く */
-  .rv-img:not(.rv-in) { opacity: 0; }
-  .rv-img.rv-in { animation: rv-img-fade 0.35s var(--ease-fade) backwards; }
+  /* 記事の写真（js/renewal.js の .is-reveal-img）。本文の中なのでフェードだけ、タイルより短く */
+  .is-reveal-img:not(.is-revealed) { opacity: 0; }
+  .is-reveal-img.is-revealed { animation: rv-img-fade 0.35s var(--ease-fade) backwards; }
   @keyframes rv-img-fade { from { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
-    .rv-img:not(.rv-in) { opacity: 1; }
-    .rv-img.rv-in { animation: none; }
+    .is-reveal-img:not(.is-revealed) { opacity: 1; }
+    .is-reveal-img.is-revealed { animation: none; }
   }
   @media print {
-    .rv:not(.rv-in), .rv-img:not(.rv-in) { opacity: 1; }
+    .is-reveal:not(.is-revealed), .is-reveal-img:not(.is-revealed) { opacity: 1; }
   }
 }
 
@@ -1822,7 +1822,7 @@
   }
   /* るびまくん。目線は --look-x / --look-y（-1〜1）を JS が配る。目は真円・同心のまま位置だけ滑らせる
      （見ている向きの輪郭の角がゆるむのは JS が d で描く）。
-     .rk-blink（瞬き）は JS が付けて、animationend で外す */
+     .is-blinking（瞬き）は JS が付けて、animationend で外す */
   .brand-mark { display: block; flex: none; margin-right: -3px; }
   .rubimakun { display: block; height: 38px; width: auto; aspect-ratio: 348 / 294; overflow: visible; }
   .rubimakun .rk-eyes {
@@ -1830,7 +1830,7 @@
     transition: transform var(--dur-settle) var(--ease-settle);
   }
   .rubimakun .rk-eye { transform-box: fill-box; transform-origin: center; }
-  .rubimakun.rk-blink .rk-eye { animation: rk-blink 0.2s ease-in-out; }
+  .rubimakun.is-blinking .rk-eye { animation: rk-blink 0.2s ease-in-out; }
   @keyframes rk-blink { 45%, 55% { transform: scaleY(0.08); } }
   /* スマホはるびまくんが居るぶん、字を詰めて小さくし、メニューのボタンと一列に収める。
      360px より狭い所は窓の幅に合わせて全体を縮める（320px でぎりぎり） */
@@ -1843,7 +1843,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .rubimakun .rk-eyes { transition: none; transform: none; }
-    .rubimakun.rk-blink .rk-eye { animation: none; }
+    .rubimakun.is-blinking .rk-eye { animation: none; }
   }
   /* 検索の口（_includes/site_search.html）。広い画面はロゴの右（.site-search-bar）、狭幅はメニューのパネルの一番上（.site-search-panel） */
   .site-search { position: relative; display: inline-flex; align-items: center; align-self: center; }
