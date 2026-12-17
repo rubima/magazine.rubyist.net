@@ -1,0 +1,74 @@
+# OGP 画像自動更新(ogp): 記事や画像が push されたら差分のある OGP 画像だけ焼いて PR を出す
+#
+# 仕組み:
+#   1. articles/**・images/**（images/ogp/** は除く）の push で起動する
+#   2. tools/generate_ogp.rb が digests.json と比べて中身が変わった／未生成の札だけ焼く
+#   3. 差分があれば PR を作成・更新する（編集部はマージするだけ）
+#
+# 未生成の間は _includes/renewal_head.html が default.jpg にフォールバックするため 404 にならない。
+
+name: ogp (auto update OGP images)
+
+on:
+  push:
+    branches: [master, renewal]
+    paths:
+      - "articles/**"
+      - "images/**"
+      - "!images/ogp/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# push が重なっても同じブランチを同時に書き換えない
+concurrency:
+  group: ogp-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ogp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # 0067 号以降の公開日を git のマージ日から引くため（_plugins/published_on.rb）
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+          bundler-cache: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: tools/ogp/package-lock.json
+
+      - name: OGP 撮影用の依存を導入
+        working-directory: tools/ogp
+        run: npm ci
+
+      - name: 差分のある OGP 画像だけ生成
+        run: |
+          if ! command -v google-chrome >/dev/null 2>&1; then
+            (cd tools/ogp && npx playwright install chromium)
+          fi
+          bundle exec ruby tools/generate_ogp.rb
+
+      - name: OGP 画像更新 PR を作成
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: ogp/${{ github.ref_name }}-update
+          title: "🖼️ OGP 画像を更新"
+          commit-message: "🖼️ OGP 画像を更新"
+          body: |
+            記事・画像の変更に合わせて、差分のある OGP 画像（`images/ogp/`）と `tools/ogp/digests.json` を自動生成しました。
+
+            - 中身が変わった札・未生成の札だけを焼き直しています
+            - マージすると GitHub Pages のデプロイが走り、更新された OGP 画像が反映されます
+
+            :crab: この PR は ogp workflow が自動で作成しました

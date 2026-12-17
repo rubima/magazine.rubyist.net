@@ -8,6 +8,7 @@
 #   toc_child    … 号の目次に載っていない子ページ（連載の 2 ページ目・添削のソース等）。シリーズの一覧とおすすめに出さない
 #   author_list / credit_list / guest_list … 書いた人・役割つきの人・登場する人。frontmatter の authors: / guests: から
 #   headline     … 巻頭言の題（本文の頭の見出し）。地の文から始まる巻頭言は frontmatter の headline: で与える
+#   ogp_image    … OGP 画像のファイル名（拡張子無し）。未生成の間は "default" へフォールバックする
 #
 # 常設ページ（layout: page の page.data）に足すもの: author_list / credit_list / guest_list（記事と同じ形）
 #
@@ -44,6 +45,8 @@ module Rubima
 
     def generate(site)
       @site = site
+      ogp_dir = File.join(site.source, "images", "ogp")
+      @ogp_files = File.directory?(ogp_dir) ? Dir.children(ogp_dir).to_h { |name| [name, true] } : {}
       site.posts.docs.each { |p| decorate(p) }
       site.pages.each { |pg| decorate_people(pg) if pg.data["layout"] == "page" }
       # ファイル名の日付は地域会議レポートだと開催日に寄せてあり、公開順とずれるので公開日で数える。
@@ -147,6 +150,8 @@ module Rubima
       end
       decorate_people(post)
       post.data["headline"] ||= headline_of(post) if tags_of(post).include?("ForeWord")
+      ogp_slug = post.id.delete_prefix("/").tr("/", "-")
+      post.data["ogp_image"] = @ogp_files["#{ogp_slug}.jpg"] ? ogp_slug : "default"
     end
 
     def decorate_people(doc)

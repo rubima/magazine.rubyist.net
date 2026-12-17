@@ -11,8 +11,8 @@
   <meta property="og:site_name" content="{{ site.title }}">
   {% if page.wip or site.staging %}<meta name="robots" content="noindex">
   {% endif %}<meta property="og:type" content="{% if page.id %}article{% else %}website{% endif %}">
-  {%- comment -%} 記事と号の目次は一枚ずつ、それ以外のページは default.jpg。どれも tools/generate_ogp.rb が焼く {%- endcomment %}
-  {% if page.id %}{% assign ogp_slug = page.id | remove_first: '/' | replace: '/', '-' %}{% else %}{% assign ogp_slug = 'default' %}{% endif -%}
+  {%- comment -%} 記事と号の目次は一枚ずつ、それ以外のページと未生成の間は default.jpg。どれも tools/generate_ogp.rb が焼く {%- endcomment %}
+  {% assign ogp_slug = page.ogp_image | default: 'default' -%}
   <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/images/ogp/{{ ogp_slug }}.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
