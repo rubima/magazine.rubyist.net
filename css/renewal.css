@@ -41,7 +41,10 @@
   --radius-md: 8px;               /* 札の写真・コードの板・小さな面 */
   --radius-sm: 4px;               /* 文中の code・役の札 */
   /* 影は墨で落とす。ダークでも同じ値のまま（暗い地では沈んで目立たない） */
-  --shadow-float: 0 12px 32px rgba(31, 30, 27, 0.14);   /* 浮いて出る札・パネル */
+  /* 影の墨。字の墨（--color-text）と違ってダークでも明るくならない（暗い地に落とす影も墨のまま）。
+     影や紙の汚しは、この墨を color-mix で透かして使う */
+  --color-shadow: #1f1e1b;
+  --shadow-float: 0 12px 32px color-mix(in srgb, var(--color-shadow) 14%, transparent);   /* 浮いて出る札・パネル */
   /* 重なりの層。部品の中だけで効く 0〜3 は生の数のまま書いてよい */
   --z-float: 20;                  /* 画面の隅に浮かぶ小物 */
   --z-sticky: 30;                 /* 貼り付く帯 */
@@ -1099,7 +1102,7 @@
       padding: 10px 18px;
       border-radius: 999px;
       background: var(--color-bg);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12), 0 0 0 1px var(--color-border);
+      box-shadow: 0 4px 18px color-mix(in srgb, var(--color-shadow) 12%, transparent), 0 0 0 1px var(--color-border);
       transform: translateX(-50%);
       transition: transform 0.3s ease, opacity 0.3s ease;
     }
@@ -1339,7 +1342,7 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 2px 8px rgba(31, 30, 27, 0.10);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--color-shadow) 10%, transparent);
     transition: color var(--dur-quick) var(--ease-quick), border-color var(--dur-quick) var(--ease-quick), opacity var(--dur-quick) var(--ease-quick);
   }
   .shelf-btn svg { width: 22px; height: 22px; fill: currentColor; }
@@ -1398,12 +1401,12 @@
     transition: transform var(--dur-quick) var(--ease-quick);
     --spine-foil: rgba(160, 140, 90, 0.5);
     /* 布張りの目: 1px の墨と 1px の透明を横に織る */
-    --spine-cloth: rgba(31, 30, 27, 0.05);
+    --spine-cloth: color-mix(in srgb, var(--color-shadow) 5%, transparent);
     background-image:
       linear-gradient(var(--spine-foil), var(--spine-foil)),
       linear-gradient(var(--spine-foil), var(--spine-foil)),
       linear-gradient(var(--spine-cloth) 1px, transparent 1px),
-      linear-gradient(to right, rgba(31,30,27,0.02), rgba(31,30,27,0) 25%, rgba(31,30,27,0) 70%, rgba(31,30,27,0.025));
+      linear-gradient(to right, color-mix(in srgb, var(--color-shadow) 2%, transparent), transparent 25%, transparent 70%, color-mix(in srgb, var(--color-shadow) 2.5%, transparent));
     background-size: calc(100% - 10px) 1px, calc(100% - 10px) 1px, 100% 2px, 100% 100%;
     background-position: 5px 4px, 5px calc(100% - 4px), 0 0, 0 0;
     background-repeat: no-repeat, no-repeat, repeat-y, no-repeat;
@@ -1557,15 +1560,15 @@
     background: var(--color-footer);
     color: var(--footer-paper);
     padding: 76px var(--space-xl) 0;
-    --footer-paper: #faf9f5;
-    --footer-line: rgba(250, 249, 245, 0.3);
-    --footer-sub:  rgba(250, 249, 245, 0.72);
+    --footer-paper: var(--color-on-ruby);
+    --footer-line: color-mix(in srgb, var(--color-on-ruby) 30%, transparent);
+    --footer-sub:  color-mix(in srgb, var(--color-on-ruby) 72%, transparent);
   }
   .btn-ghost {
     display: inline-block;
     font-size: var(--text-xs);
     padding: 10px var(--space-md);
-    border: 1px solid rgba(250, 249, 245, 0.65);
+    border: 1px solid color-mix(in srgb, var(--color-on-ruby) 65%, transparent);
     border-radius: 999px;
     transition: all var(--dur-quick) var(--ease-quick);
   }
@@ -1597,7 +1600,7 @@
   /* 𝕏 は字形の重心が低く、ほかの2つより下がって見えるので持ち上げる */
   .share-x { display: block; transform: translateY(-1.5px); }
   .share-icon svg { width: 13px; height: 13px; fill: currentColor; }
-  .site-footer .share-icon { border-color: rgba(250, 249, 245, 0.5); color: var(--footer-paper); }
+  .site-footer .share-icon { border-color: color-mix(in srgb, var(--color-on-ruby) 50%, transparent); color: var(--footer-paper); }
   .site-footer .share-icon:hover {
     background: var(--footer-paper);
     color: var(--color-footer);
@@ -1626,7 +1629,7 @@
       padding: var(--space-3xs) 20px 28px;
       background: var(--color-bg);
       border-bottom: 1px solid var(--color-border);
-      box-shadow: 0 18px 32px -18px rgba(31, 30, 27, 0.22);
+      box-shadow: 0 18px 32px -18px color-mix(in srgb, var(--color-shadow) 22%, transparent);
       font-size: var(--text-md);
       line-height: var(--leading-ui);
     }
@@ -2486,7 +2489,7 @@
       z-index: var(--z-sticky);
       border-bottom: 1px solid var(--color-border);
       background: var(--color-bg);
-      box-shadow: 0 6px 18px rgb(0 0 0 / 0.06);
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--color-shadow) 6%, transparent);
       transform: translateY(calc(-100% - 20px));
       visibility: hidden;
       /* 隠す時は滑り終えてから visibility を落とす（先に落とすと消えてから滑る） */
@@ -3495,12 +3498,12 @@
   .hero-curl::after {
     content: "";
     z-index: 0;   /* 後ろの擬似要素だが、るびまくんと紙（z-index: 1）の下に敷く */
-    background: linear-gradient(135deg, transparent 50%, rgb(0 0 0 / 0.12) 50%, transparent 70%);
+    background: linear-gradient(135deg, transparent 50%, color-mix(in srgb, var(--color-shadow) 12%, transparent) 50%, transparent 70%);
     clip-path: polygon(100% 0, 100% 100%, 0 100%);
     -webkit-mask-image: radial-gradient(closest-side at 50% 50%, #000 15%, transparent 100%);
     mask-image: radial-gradient(closest-side at 50% 50%, #000 15%, transparent 100%);
   }
-  .hero-curl-flap { z-index: 1; filter: drop-shadow(-2px -2px 4px rgb(0 0 0 / 0.12)); }
+  .hero-curl-flap { z-index: 1; filter: drop-shadow(-2px -2px 4px color-mix(in srgb, var(--color-shadow) 12%, transparent)); }
   .hero-curl-flap::before {
     content: "";
     position: absolute;
