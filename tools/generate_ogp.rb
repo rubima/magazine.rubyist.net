@@ -29,7 +29,7 @@ ONLY = (i = ARGV.index("--only")) ? ARGV[i + 1].to_s.split(",") : nil
 
 # 号の目次の頭に毎号載る誌の紹介と同じ文
 DESCRIPTION = "『るびま』は、Ruby に関する技術記事はもちろんのこと、\nRubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。"
-# 常設のページ（First Step Ruby・バックナンバー）はファイル名に仮の日付 2000-01-01 が付いている。創刊より前の日付は出さない
+# 常設のページ（First Step Ruby・バックナンバー）はファイル名に仮の日付（2000 年の元日）が付いている。創刊より前の日付は出さない
 FOUNDED_ON = "2004-09-01"
 # 号の札の概要に並べる記事の数。本棚の札（_plugins/home_data.rb の POP_ITEMS）と揃える
 POP_ITEMS = 3
