@@ -426,10 +426,28 @@ Dir.mktmpdir('rubima-ship-check-') do |root|
   _, status = Open3.capture2e('ruby', ship_script, '--root', root, '0067', '2026-09-02')
   check.call(status.success?, '刊行: 再実行が失敗した')
   check.call(!File.exist?(index_path), '刊行: 日付変更時に古い index が残っている')
+  check.call(!File.exist?(foreword_path), '刊行: 日付変更時に古い巻頭言が残っている')
+  check.call(!File.exist?(editors_note_path), '刊行: 日付変更時に古い編集後記が残っている')
   renamed_index = File.join(posts, '2026-09-02-index.md')
+  renamed_foreword = File.join(posts, '2026-09-02-0067-ForeWord.md')
+  renamed_editors_note = File.join(posts, '2026-09-02-0067-EditorsNote.md')
   check.call(File.exist?(renamed_index), '刊行: 新しい日付の index が生成されていない')
-  check.call(File.read(foreword_path).include?('手書きの巻頭言'), '刊行: 既存の巻頭言が上書きされた')
-  check.call(File.read(editors_note_path).include?('手書きの編集後記'), '刊行: 既存の編集後記が上書きされた')
+  check.call(File.exist?(renamed_foreword) && File.read(renamed_foreword).include?('手書きの巻頭言'), '刊行: 巻頭言の日付追従または手書き内容の保持に失敗')
+  check.call(File.exist?(renamed_editors_note) && File.read(renamed_editors_note).include?('手書きの編集後記'), '刊行: 編集後記の日付追従または手書き内容の保持に失敗')
+
+  # 0066 号以前は巻頭言の created_on も新しい発行日に追従させる
+  posts66 = File.join(root, 'articles', '0066', '_posts')
+  FileUtils.mkdir_p(posts66)
+  File.write(File.join(posts66, '2026-07-01-index.md'), "---\nlayout: post\ntitle: Rubyist Magazine 0066 号\nshort_title: 0066号（編集中）\ntags: 0066 index\nwip: true\n---\n")
+  _, status = Open3.capture2e('ruby', ship_script, '--root', root, '0066', '2026-12-17')
+  check.call(status.success?, '刊行: 0066 号の初回実行が失敗した')
+  fw66_old = File.join(posts66, '2026-12-17-0066-ForeWord.md')
+  File.write(fw66_old, File.read(fw66_old).sub('TODO: 巻頭言の本文を書く', '手書きの 0066 巻頭言'))
+  _, status = Open3.capture2e('ruby', ship_script, '--root', root, '0066', '2027-01-10')
+  fw66_new = File.join(posts66, '2027-01-10-0066-ForeWord.md')
+  check.call(status.success? && !File.exist?(fw66_old) && File.exist?(fw66_new), '刊行: 0066 号の再実行で巻頭言が新しい日付へ移動されていない')
+  fw66_body = File.exist?(fw66_new) ? File.read(fw66_new) : ''
+  check.call(fw66_body.include?('created_on: 2027-01-10') && fw66_body.include?('手書きの 0066 巻頭言'), '刊行: 0066 号の巻頭言の created_on 更新または本文保持に失敗')
 
   raw_after = File.read(renamed_index)
   meta_after = YAML.safe_load(raw_after[/\A---\s*\n(.*?)\n---/m, 1], permitted_classes: [Date])
@@ -455,6 +473,16 @@ Dir.mktmpdir('rubima-ship-check-') do |root|
   ship_branch = ship_pr.fetch('with').fetch('branch').gsub('${{ steps.ship.outputs.volume }}', '0067')
   _, status = Open3.capture2e('git', 'check-ref-format', '--branch', ship_branch)
   check.call(status.success?, "刊行: 無効な PR ブランチ #{ship_branch}")
+
+  ogp_wf = YAML.load_file(File.join(ROOT, '.github', 'workflows', 'ogp.yml'))
+  ogp_paths = Array(ogp_wf.dig('on', 'push', 'paths') || ogp_wf.dig(true, 'push', 'paths'))
+  check.call(ogp_paths.include?('!images/ogp/**'), 'OGP: ogp.yml の push paths から images/ogp/** が除外されていない')
+  ogp_pr = ogp_wf.fetch('jobs').fetch('ogp').fetch('steps').find { |step| step['uses'].to_s.start_with?('peter-evans/create-pull-request@') }
+  %w[master renewal].each do |base|
+    ogp_branch = ogp_pr.fetch('with').fetch('branch').gsub('${{ github.ref_name }}', base)
+    _, status = Open3.capture2e('git', 'check-ref-format', '--branch', ogp_branch)
+    check.call(status.success?, "OGP: 無効な PR ブランチ #{ogp_branch}")
+  end
 end
 
 # 紹介文（summary）の優先順位: 同号目次の comment > 記事の summary: > 本文冒頭抜粋（常設記事は目次の comment で上書きしない）

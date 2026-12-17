@@ -161,10 +161,7 @@ module Rubima
 
     def ensure_foreword(actions)
       existing = find_special_post(:foreword)
-      if existing
-        actions << "維持: #{rel(existing)}"
-        return existing
-      end
+      return sync_special_post_date(existing, actions, update_created_on: @volume.to_i < GIT_SINCE_VOLUME) if existing
 
       path = File.join(@posts_dir, "#{@release_date}-#{@volume}-ForeWord.md")
       # 0066 号までは script/checker.rb が created_on を求める（0067 号以降は git のマージ日を使うため不要）
@@ -191,10 +188,7 @@ module Rubima
 
     def ensure_editors_note(actions)
       existing = find_special_post(:editors_note)
-      if existing
-        actions << "維持: #{rel(existing)}"
-        return existing
-      end
+      return sync_special_post_date(existing, actions, update_created_on: false) if existing
 
       path = File.join(@posts_dir, "#{@release_date}-#{@volume}-EditorsNote.md")
       File.write(path, <<~MD)
@@ -214,6 +208,42 @@ module Rubima
       MD
       actions << "作成: #{rel(path)}"
       path
+    end
+
+    # 発行日を変えて再実行した時、手書き本文を保ったまま巻頭言・編集後記の日付も表紙と揃える
+    def sync_special_post_date(existing, actions, update_created_on:)
+      basename = File.basename(existing)
+      target_path =
+        if basename.match?(/\A\d{4}-\d{2}-\d{2}-/)
+          File.join(@posts_dir, basename.sub(/\A\d{4}-\d{2}-\d{2}-/, "#{@release_date}-"))
+        else
+          existing
+        end
+
+      raw = File.read(existing, encoding: 'UTF-8')
+      updated = update_created_on ? rewrite_frontmatter_created_on(raw, @release_date) : raw
+
+      if existing == target_path && updated == raw
+        actions << "維持: #{rel(existing)}"
+        return existing
+      end
+
+      File.write(target_path, updated)
+      if existing != target_path
+        FileUtils.rm_f(existing)
+        actions << "移動: #{rel(existing)} -> #{rel(target_path)}"
+      else
+        actions << "更新: #{rel(target_path)}"
+      end
+      target_path
+    end
+
+    def rewrite_frontmatter_created_on(text, date)
+      match = text.match(/\A(---\s*\r?\n)(.*?)(\r?\n---\s*(?:\r?\n|\z).*\z)/m)
+      return text unless match
+
+      frontmatter = match[2].sub(/^created_on:[ \t]*.*$/, "created_on: #{date}")
+      "#{match[1]}#{frontmatter}#{match[3]}"
     end
 
     def find_special_post(kind)
