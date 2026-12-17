@@ -46,7 +46,7 @@ ruby tools/design_lint.rb --update-baseline   # 例外が減った時に基準�
 
 | 場所 | 中身 |
 |---|---|
-| `_layouts/` | `home`（トップ）/ `post`（記事と号のページの二役。`tags` に `index` があれば号）/ `default`（汎用）/ `series` |
+| `_layouts/` | `home`（トップ）/ `post`（記事と号のページの二役。`tags` に `index` があれば号）/ `page`（常設ページ。FAQ など号に紐づかない読み物を記事と同じ組みで）/ `default`（汎用）/ `series` |
 | `_includes/` | 部品。`home/`（トップの節）・`volume/`（号のページ）・`article/`（記事ページ）。`index_toc.md` が号の目次 |
 | `_plugins/` | ビルド時の加工。`home_data.rb` がデータの元締め（`site.data.home` と記事・号への後付け） |
 | `_data/` | `series.yml`（シリーズ台帳。足すと `/series/<tag>/` ができる） |
