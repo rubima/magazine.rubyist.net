@@ -2,8 +2,10 @@
 # OGP 画像（1200x630）を images/ogp/ に焼く。記事・号の目次ごとに一枚と、それ以外のページ用の default.jpg。
 #
 #   cd tools/ogp && npm install                       # 初回だけ（Playwright。手元の Chrome を使う）
-#   bundle exec ruby tools/generate_ogp.rb            # 中身が変わった札だけ
-#   bundle exec ruby tools/generate_ogp.rb --force    # 全部焼き直し（雛形を変えた時は言わなくても全部になる）
+#   bundle exec ruby tools/generate_ogp.rb                       # 中身が変わった札だけ
+#   bundle exec ruby tools/generate_ogp.rb --dry-run             # 焼く札を並べるだけ
+#   bundle exec ruby tools/generate_ogp.rb --force               # 全部焼き直し
+#   bundle exec ruby tools/generate_ogp.rb --force --kind volume # 号の札だけ焼き直し（article / volume / generic）
 #   bundle exec ruby tools/generate_ogp.rb --only articles-0065-0065-ForeWord,default
 #
 # 札の中身は Jekyll にサイトを読ませて、plugin が配る値（_plugins/home_data.rb の headline・published_on・volume・
@@ -12,6 +14,10 @@
 #
 # 焼いた画像はリポジトリにコミットする（Cloudflare のビルドに Chrome が無いため）。
 # どの札をどの中身で焼いたかは tools/ogp/digests.json に残し、次回は中身の変わった札だけ焼く。
+#
+# 同じ札を焼いても JPEG のバイト列は毎回少し揺れる（Chrome が可変フォントの字を描くたびに縁の画素が揃わない）。
+# 揺れだけの差分をコミットに混ぜないよう、雛形（card.html・shoot.mjs）は札ごとの digest に入れない。
+# 雛形を変えたら警告だけ出すので、見た目の変わる札を --force（--kind・--only で絞る）で焼く。--force で焼くと雛形の変更は済みになる。
 
 require "jekyll"
 require "json"
@@ -25,7 +31,9 @@ OUT = File.join(ROOT, "images", "ogp")
 OGP_DIR = File.join(ROOT, "tools", "ogp")
 DIGESTS = File.join(OGP_DIR, "digests.json")
 FORCE = ARGV.include?("--force")
+DRY_RUN = ARGV.include?("--dry-run")
 ONLY = (i = ARGV.index("--only")) ? ARGV[i + 1].to_s.split(",") : nil
+KINDS = (i = ARGV.index("--kind")) ? ARGV[i + 1].to_s.split(",") : nil
 
 # 号の目次の頭に毎号載る誌の紹介と同じ文
 DESCRIPTION = "『るびま』は、Ruby に関する技術記事はもちろんのこと、\nRubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。"
@@ -94,18 +102,25 @@ cards = site.posts.docs.map do |post|
 end
 cards << { "kind" => "generic", "slug" => "default", "description" => DESCRIPTION }
 
-# 雛形・撮影の道具・画像の中身のどれかが変われば焼き直す。画像は大きさだけ見る（差し替えはまず大きさが変わる）
-tool_digest = Digest::SHA256.hexdigest(%w[card.html shoot.mjs].map { |f| File.read(File.join(OGP_DIR, f)) }.join)
+# 札の中身か、載せる画像が変われば焼き直す。画像は大きさだけ見る（差し替えはまず大きさが変わる）
+template_digest = Digest::SHA256.hexdigest(%w[card.html shoot.mjs].map { |f| File.read(File.join(OGP_DIR, f)) }.join)
 digest_of = lambda do |card|
   files = [card["photo"], *card["photos"], *Array(card["authors"]).map { |a| a["face"] }].compact
   sizes = files.map { |f| [f, File.size?(File.join(ROOT, f))] }
-  Digest::SHA256.hexdigest(JSON.generate([tool_digest, card, sizes]))
+  Digest::SHA256.hexdigest(JSON.generate([card, sizes]))
 end
 
-done = File.exist?(DIGESTS) ? JSON.parse(File.read(DIGESTS)) : {}
+saved = File.exist?(DIGESTS) ? JSON.parse(File.read(DIGESTS)) : {}
+done = saved["cards"] || {}
 todo = cards.select do |card|
   next ONLY.include?(card["slug"]) if ONLY
+  next false if KINDS && !KINDS.include?(card["kind"])
   FORCE || done[card["slug"]] != digest_of.(card) || !File.exist?(File.join(OUT, "#{card['slug']}.jpg"))
+end
+
+if saved["template"] != template_digest && !FORCE
+  warn "雛形（tools/ogp/card.html・shoot.mjs）が前に焼いた時から変わっています。中身の変わった札しか焼きません。" \
+       "見た目の変わる札を --force で焼き直してください（--kind article,volume,generic か --only で絞れる）"
 end
 
 # macOS は名前の大文字小文字を区別しないので、slug の大文字小文字だけが変わると古い名前のファイルに上書きされる。
@@ -118,6 +133,12 @@ warn "札の無い画像（記事を消した・動かした時の残り。要�
 
 if todo.empty?
   puts "焼き直す札はありません（#{cards.size} 枚）"
+  exit
+end
+
+if DRY_RUN
+  puts todo.map { |c| c["slug"] }
+  puts "焼く札: #{todo.size} / #{cards.size} 枚（--dry-run なので焼いていない）"
   exit
 end
 
@@ -134,7 +155,8 @@ end
 by_slug = cards.to_h { |c| [c["slug"], c] }
 shot.each { |slug| done[slug] = digest_of.(by_slug[slug]) }
 done.select! { |slug, _| by_slug.key?(slug) }
-File.write(DIGESTS, JSON.pretty_generate(done.sort.to_h) + "\n")
+template = FORCE && status.success? ? template_digest : saved["template"]
+File.write(DIGESTS, JSON.pretty_generate({ "template" => template, "cards" => done.sort.to_h }) + "\n")
 
 puts "焼いた: #{shot.size} / #{todo.size} 枚 -> #{OUT}"
 exit(status.success? ? 0 : 1)
