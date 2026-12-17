@@ -5,7 +5,7 @@
 #   ruby tools/design_lint.rb --summary    # 件数だけ
 #
 # 掟違反（直す） … AGENTS.md に書いてある決め事を破っているもの。一件でもあれば終了コード 1
-# 例外（見ておく）… :root のトークン（色・字の大きさ・行送り・字間・動き・角丸・影・重なりの段）を通らない生の値。直すか、トークンに昇格させるか、例外として認めるかを人が決める。
+# 例外（見ておく）… :root のトークン（色・字の大きさ・行送り・字間・余白・動き・角丸・影・重なりの段）を通らない生の値。直すか、トークンに昇格させるか、例外として認めるかを人が決める。
 #                   件数が増えていないかを PR の前後で見比べる使い方を想定している（終了コードには効かない）
 
 module DesignLint
@@ -17,6 +17,8 @@ module DesignLint
   BREAKPOINTS = %w[480px 481px 900px 901px 1120px 1121px].freeze
   # 丸（50%）と錠剤形（999px）は形の指定で、トークンにしなくても意味が読める
   RADIUS_SHAPES = %w[50% 999px 0].freeze
+  # 余白の段に乗せる性質。3px 以下の目の調整・負の張り出し・calc() の中は段の外に数えない
+  SPACING = /\A(margin|padding)(-(top|right|bottom|left|block|inline|block-start|block-end|inline-start|inline-end))?\z|\A(row-|column-)?gap\z/
 
   module_function
 
@@ -91,20 +93,23 @@ module DesignLint
       next if d[:prop].start_with?("--")
       value, n, prop = d[:value], d[:line], d[:prop]
       value.scan(/#\h{3,8}\b|rgba?\([^)]*\)/) { |c| e["色が生の値"][c.gsub(/\s+/, " ")] << n }
-if prop.match?(/\A(transition|animation)/)
-  value.scan(/cubic-bezier\([^)]*\)|(?<![\w-])ease(?:-in-out|-in|-out)?\b/) { |m| e["イージングが段の外（--ease-* を通らない）"][m] << n }
-  value.scan(/(?<![\w-])\d*\.?\d+m?s\b/) { |m| e["時間が段の外（--dur-* を通らない）"][m] << n unless m.match?(/\A0m?s\z/) }
-end
-if prop == "font-size"
-  e["字の大きさが段の外（--text-* を通らない）"][value] << n if value.match?(/\A(calc\([\d.]+rem \/ 16\)|[\d.]+rem)\z/)
-  e["字の大きさが px（px の箱の字なら構わない）"][value] << n if value.match?(/\A[\d.]+px\z/)
-end
-e["行送りが段の外（--leading-* を通らない）"][value] << n if prop == "line-height" && !value.match?(/\Avar\(|\A(0|normal|inherit)\z/)
-e["字間が段の外（--tracking-* を通らない）"][value] << n if prop == "letter-spacing" && !value.match?(/\Avar\(|\A(0|normal|inherit)\z/)
-e["書体が生の値"][value] << n if prop == "font-family" && !value.match?(/\Avar\(|\Ainherit\z/)
-e["角丸が生の値"][value] << n if prop == "border-radius" && !value.start_with?("var(") && !RADIUS_SHAPES.include?(value)
-e["影が生の色で落ちている"][value] << n if prop == "box-shadow" && value.match?(/#\h{3,8}\b|rgba?\(/)
-e["重なり順が層の外（--z-* を通らない 4 以上）"][value] << n if prop == "z-index" && value.match?(/\A\d+\z/) && value.to_i > 3
+      if prop.match?(/\A(transition|animation)/)
+        value.scan(/cubic-bezier\([^)]*\)|(?<![\w-])ease(?:-in-out|-in|-out)?\b/) { |m| e["イージングが段の外（--ease-* を通らない）"][m] << n }
+        value.scan(/(?<![\w-])\d*\.?\d+m?s\b/) { |m| e["時間が段の外（--dur-* を通らない）"][m] << n unless m.match?(/\A0m?s\z/) }
+      end
+      if prop == "font-size"
+        e["字の大きさが段の外（--text-* を通らない）"][value] << n if value.match?(/\A(calc\([\d.]+rem \/ 16\)|[\d.]+rem)\z/)
+        e["字の大きさが px（px の箱の字なら構わない）"][value] << n if value.match?(/\A[\d.]+px\z/)
+      end
+      e["行送りが段の外（--leading-* を通らない）"][value] << n if prop == "line-height" && !value.match?(/\Avar\(|\A(0|normal|inherit)\z/)
+      e["字間が段の外（--tracking-* を通らない）"][value] << n if prop == "letter-spacing" && !value.match?(/\Avar\(|\A(0|normal|inherit)\z/)
+      e["書体が生の値"][value] << n if prop == "font-family" && !value.match?(/\Avar\(|\Ainherit\z/)
+      e["角丸が生の値"][value] << n if prop == "border-radius" && !value.start_with?("var(") && !RADIUS_SHAPES.include?(value)
+      e["影が生の色で落ちている"][value] << n if prop == "box-shadow" && value.match?(/#\h{3,8}\b|rgba?\(/)
+      e["重なり順が層の外（--z-* を通らない 4 以上）"][value] << n if prop == "z-index" && value.match?(/\A\d+\z/) && value.to_i > 3
+      if SPACING.match?(prop) && !value.match?(/\(|--/)
+        value.split.each { |t| e["余白が段の外（--space-* を通らない 4px 以上）"][t] << n if t.match?(/\A\d*\.?\d+px\z/) && t.to_f >= 4 }
+      end
     end
     body.each do |line, n|
       next unless line =~ /@media\s*([^{]+)/
