@@ -29,7 +29,8 @@ bundle exec jekyll build                  # _site/ に生成
 bundle exec jekyll serve --port 4001      # ローカル確認
 bundle exec ruby tools/check_renewal.rb   # 退行検査（PR の前に手で回す。CI では走らない）
 ruby tools/convention_lint.rb             # 書き方の掟だけを一瞬で見る（check_renewal にも入っている）
-ruby tools/design_lint.rb                 # デザインの掟の違反と、トークンを通らない生の値の一覧（違反は check_renewal にも入っている）
+ruby tools/design_lint.rb                 # デザインの掟の違反と、トークンを通らない生の値の一覧（違反と例外の増加は check_renewal にも入っている）
+ruby tools/design_lint.rb --update-baseline   # 例外が減った時に基準（tools/design_lint_baseline.yml）を下げる
 ```
 
 - 記事のリンクを直してマージしたら、renewal の上で `bundle exec ruby tools/kenbuncho/relink.rb --since HEAD~1` を回す（検分帳のリンク切れの欄を、そのページだけ送り直す。`tools/kenbuncho/README.md`）
@@ -51,7 +52,7 @@ ruby tools/design_lint.rb                 # デザインの掟の違反と、ト
 | `_data/` | `series.yml`（シリーズ台帳。足すと `/series/<tag>/` ができる） |
 | `css/renewal.css` | 全スタイル。素の CSS 一本・ビルド無し（旧 `theme.css` 等は未使用） |
 | `js/renewal.js` / `js/search.js` | 本文の DOM の後始末・ヘッダ・スライドショー等 / サイト内検索 |
-| `tools/` | `check_renewal.rb`（退行検査）・`convention_lint.rb`（書き方の掟）・`design_lint.rb`（デザインの掟と例外の棚卸し）・`profile_lint.rb`（著者枠の崩れ）・`kaikan.rb`（WIP 号の index 生成）・`ship.rb`（刊行用の表紙・雛形生成）・`generate_ogp.rb` と `ogp/`（OGP 画像。焼いて `images/ogp/` にコミットする）・`review/` と `kenbuncho/`（検分帳。`tools/kenbuncho/README.md`）・`people_merges.yml`（人の名寄せの正本） |
+| `tools/` | `check_renewal.rb`（退行検査）・`convention_lint.rb`（書き方の掟）・`design_lint.rb` と `design_lint_baseline.yml`（デザインの掟と例外の棚卸し・例外の件数の上限）・`profile_lint.rb`（著者枠の崩れ）・`kaikan.rb`（WIP 号の index 生成）・`ship.rb`（刊行用の表紙・雛形生成）・`generate_ogp.rb` と `ogp/`（OGP 画像。焼いて `images/ogp/` にコミットする）・`review/` と `kenbuncho/`（検分帳。`tools/kenbuncho/README.md`）・`people_merges.yml`（人の名寄せの正本） |
 | `proto/` | デザインの試作。サイトには出さない |
 | `DESIGN.md` | デザイン憲法（コンセプト・五箇条・トンマナ・禁じ手） |
 | `articles/NNNN/_posts/` | 記事（`YYYY-MM-DD-名前.md`）と号 index（`*-index.md`） |
@@ -147,7 +148,9 @@ X のハンドルは `tools/people_merges.yml` の `x:` に置く。ただし紹
    px の値が読めるよう `calc(13.5rem / 16)` と書く（16px は `1rem`）。
    px の箱に収める字（顔の頭文字・背表紙など）と、窓の幅で決める `clamp()` の字は px のまま
 11. **字の大きさ・行送り・字間・余白・角丸・影・重なり順は `:root` の段（`--text-*` / `--leading-*` / `--tracking-*` / `--space-*` / `--radius-*` / `--shadow-*` / `--z-*`）から選ぶ**。
-   段の外の値を書く前に、近い段で足りないか確かめる。段の外の値は `tools/design_lint.rb` の「例外」に並ぶ。
+   段の外の値を書く前に、近い段で足りないか確かめる。段の外の値は `tools/design_lint.rb` の「例外」に並び、
+   種類ごとの件数が基準（`tools/design_lint_baseline.yml`）より増えると `check_renewal.rb` が落とす。
+   どうしても段の外が要る時は、PR に理由を書いて基準を上げる（`--update-baseline`）。減らした時も基準を下げる
    段を増やす時は `:root` に足す（部品の側で新しい生の値を増やさない）
 9. **見出しと題・短い説明文は `word-break: auto-phrase`**（文節で折る）。見出しは base 層でまとめて当ててある。
    長い地の文には掛けない
