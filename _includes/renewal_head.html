@@ -1,6 +1,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- comment -%} 計測は本番のビルド（GitHub Pages の JEKYLL_ENV=production）だけ。手元と試作（site.staging）の閲覧を本番の数字に混ぜない {%- endcomment %}
+  {%- if jekyll.environment == "production" and site.staging != true %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FLTF5ZZGHM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FLTF5ZZGHM');
+  </script>
+  {%- endif %}
   {%- capture page_full_title %}{{ page.title }}{% if page.headline %}：{{ page.headline }}{% endif %}{% endcapture %}
   <title>{% if page.title %}{{ page_full_title | escape }} - {{ site.title }}{% else %}{{ site.title | escape }}{% endif %}</title>
   {%- comment -%} 本文の抜粋（excerpt）は 1 行目の base.html の include だけで空になるので使わない {%- endcomment -%}
