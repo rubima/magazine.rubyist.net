@@ -9,6 +9,8 @@
 #   author_list / credit_list / guest_list … 書いた人・役割つきの人・登場する人。frontmatter の authors: / guests: から
 #   headline     … 巻頭言の題（本文の頭の見出し）。地の文から始まる巻頭言は frontmatter の headline: で与える
 #
+# 常設ページ（layout: page の page.data）に足すもの: author_list / credit_list / guest_list（記事と同じ形）
+#
 # 号 index（post.data）に足すもの:
 #   volume     … その号の概要（site.data.home.volumes の 1 件と同じ形。WIP 号にも配る）
 #   volume_toc … 目次原稿の順のまま役どころで分けた目次: forewords / features・middle・rest（上ほど大きく組む）/ extras / afterwords / missing
@@ -43,6 +45,7 @@ module Rubima
     def generate(site)
       @site = site
       site.posts.docs.each { |p| decorate(p) }
+      site.pages.each { |pg| decorate_people(pg) if pg.data["layout"] == "page" }
       # ファイル名の日付は地域会議レポートだと開催日に寄せてあり、公開順とずれるので公開日で数える。
       # パスまで見ると、同じ日の連載は本編が先頭に決まる
       posts = @posts = site.posts.docs.sort_by { |p| [p.data["published_on"], p.date, p.relative_path] }.reverse
@@ -142,11 +145,15 @@ module Rubima
           Jekyll.logger.warn "Tags:", "号数タグ \"#{dir}\" がありません（#{post.relative_path}）。tags: \"#{dir} 種別\" のように \" で囲んでください"
         end
       end
-      people = Array(post.data["authors"]).select { |x| x.is_a?(Hash) }.map { |x| person(x, post) }.compact
-      post.data["author_list"] = people.reject { |p| p["role"] }
-      post.data["credit_list"] = people.select { |p| p["role"] }
-      post.data["guest_list"] = Array(post.data["guests"]).select { |x| x.is_a?(Hash) }.map { |x| person(x, post) }.compact
+      decorate_people(post)
       post.data["headline"] ||= headline_of(post) if tags_of(post).include?("ForeWord")
+    end
+
+    def decorate_people(doc)
+      people = Array(doc.data["authors"]).select { |x| x.is_a?(Hash) }.map { |x| person(x, doc) }.compact
+      doc.data["author_list"] = people.reject { |p| p["role"] }
+      doc.data["credit_list"] = people.select { |p| p["role"] }
+      doc.data["guest_list"] = Array(doc.data["guests"]).select { |x| x.is_a?(Hash) }.map { |x| person(x, doc) }.compact
     end
 
     def person(x, post)

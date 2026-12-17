@@ -1,6 +1,6 @@
 # 本文の「著者について」節を切り出し、記事末の著者枠へ移す。
 #
-# 記事（post.data）に足すもの:
+# 記事（post.data）と常設ページ（layout: page）に足すもの:
 #   article_content … 記事ページ用の本文（紹介を除いた HTML）。post.content は RSS 用に全文のまま残す
 #   author_list[n]["note"] … その人の紹介文。frontmatter の profile: があればそれ、無ければ節の人名見出しを照合して割り振る
 #   author_note     … 誰にも割り振れなかった残り（照合できない節は丸ごと）
@@ -213,4 +213,20 @@ Jekyll::Hooks.register :posts, :post_convert do |post|
   Rubima::AuthorNote.extract(post)
   Rubima::AuthorNote.drop_leading_face(post)
   Rubima::AuthorNote.append_profiles_to_feed(post)
+end
+
+# 常設ページ（layout: page）。Page の Liquid の page は変換の前に作られた Hash の写しで、post_convert で data に足した値が見えない。
+# pre_render で写しを掴んでおき、切り出した結果を書き戻す
+PAGE_NOTE_KEYS = %w[article_content author_note author_note_anchors].freeze
+
+Jekyll::Hooks.register :pages, :pre_render do |page, payload|
+  page.instance_variable_set(:@rubima_liquid_page, payload["page"]) if page.data["layout"] == "page"
+end
+
+Jekyll::Hooks.register :pages, :post_convert do |page|
+  next unless page.data["layout"] == "page"
+
+  Rubima::AuthorNote.extract(page)
+  liquid = page.instance_variable_get(:@rubima_liquid_page)
+  PAGE_NOTE_KEYS.each { |k| liquid[k] = page.data[k] if liquid && page.data.key?(k) }
 end
