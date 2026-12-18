@@ -130,7 +130,7 @@ $ bundle exec jekyll serve -I --future
    - 対象号の表紙（`*-index.md`）から `wip: true` を外して発行日のファイル名・`short_title` へ更新し、`articles_in_volume` の初期値（並び順と仮の `comment`）を自動生成した Draft PR が作成されます
    - 巻頭言 (`*-<号数>-ForeWord.md`) と編集後記 (`*-<号数>-EditorsNote.md`) は未作成の場合のみ雛形が生成されます
    - 手元で同じ処理を実行したい場合は `ruby tools/ship.rb <号数> [発行日]` を実行します
-   - 刊行前に新しい記事が追加された場合は、同じ号数で再実行すると、手書き済みの巻頭言・編集後記・`comment`・並び順・次号予告などを壊さずに新記事だけを追記できます（再実行すると Pull Request 本文のチェックボックスのチェックはリセットされます）
+   - 刊行前に新しい記事が追加された場合は、同じ号数で再実行すると、手書き済みの巻頭言・編集後記・`comment`・並び順・表紙本文などを壊さずに新記事だけを追記できます（再実行すると Pull Request 本文のチェックボックスのチェックはリセットされます）
    - 自動作成された直後の Draft Pull Request では GitHub の仕様上 CI が自動起動しません。ブランチに編集コミットを push するとチェックが走り出します
 1. 自動作成された Draft PR のチェックリストに沿って中身を整えます
    - 巻頭言を準備・記載します
@@ -138,7 +138,7 @@ $ bundle exec jekyll serve -I --future
      - 並び順の初期値は公開日の新しい順です。この順は号のページの目次（上にある記事ほど大きいカードで表示され、上位 2 本が大カードになります）だけでなく、トップページの「最新号」やバックナンバー一覧の記事の並びにも使われます。号の中で特に読んでほしい記事 (久しぶりの技術記事など) があれば、その行を上へ動かしてください (写真のスライドショーの順は変わりません)
      - 詳しい書式は下の「表紙の目次（`articles_in_volume`）の書き方」を、紹介文の優先順位・自動抜粋・文字数の目安は [doc/article_summaries.md](./article_summaries.md) を参照してください
    - 号の表紙写真を明示したい場合は、任意で `hero_image` (`/images/` からの相対パス。複数指定する場合は YAML の配列) を指定します
-   - 編集後記 (`articles/<号数>/_posts/<発行日>-<号数>-EditorsNote.md`、`authors:` は `るびま編集部` / `github: rubima`) と表紙本文の「次号予告」を記入します
+   - 編集後記 (`articles/<号数>/_posts/<発行日>-<号数>-EditorsNote.md`、`authors:` は `るびま編集部` / `github: rubima`) を記入します
    - 発行日（表紙ファイル名の日付・`short_title`）が月をまたいでズレていないか確認します（ズレていた場合は、新しい発行日を指定して `ship` ワークフローを再実行すると、手書き内容を保ったまま表紙・巻頭言・編集後記の日付が揃います）
 1. Draft PR を Ready for review にして merge します
 1. merge 後に GitHub Actions ([`.github/workflows/ogp.yml`](/.github/workflows/ogp.yml)) が巻頭言・編集後記・表紙の OGP 画像を自動で生成・反映します（編集部の作業は不要です）
