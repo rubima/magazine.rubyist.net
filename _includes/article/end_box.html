@@ -16,7 +16,7 @@
       <p class="sign-name"><span>{{ a.display }}{% if a.role %}<span class="sign-role">{{ a.role }}</span>{% endif %}</span>{% include author_links.html a=a %}</p>
     </div>
     {%- comment -%} 本文から切り出した著者紹介（_plugins/author_note.rb） {%- endcomment %}
-    {%- if a.note %}<div class="article-body author-note">{{ a.note }}</div>{% endif %}
+    {%- if a.note %}<div class="article-body author-note">{{ a.note | lazy_images }}</div>{% endif %}
   </div>
   {%- endfor %}
   </div>
@@ -30,14 +30,14 @@
       {% include author_face.html a=a %}
       <p class="sign-name"><span>{{ a.display }}</span>{% include author_links.html a=a %}</p>
     </div>
-    {%- if a.note %}<div class="article-body author-note">{{ a.note }}</div>{% endif %}
+    {%- if a.note %}<div class="article-body author-note">{{ a.note | lazy_images }}</div>{% endif %}
   </div>
   {%- endfor %}
   </div>
   {%- endif %}
   {%- comment -%} 人に割り振れなかった残り {%- endcomment %}
   {%- if page.author_note %}
-  <div class="article-body author-note-shared">{{ page.author_note }}</div>
+  <div class="article-body author-note-shared">{{ page.author_note | lazy_images }}</div>
   {%- endif %}
   {%- if page.afterword %}<p class="afterword">{{ page.afterword }}</p>{% endif %}
 </div>
