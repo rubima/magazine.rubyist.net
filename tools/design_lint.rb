@@ -151,12 +151,12 @@ module DesignLint
   end
 
   def inspect_all(root = ROOT)
-    raw = File.read(File.join(root, CSS))
+    raw = File.read(File.join(root, CSS), encoding: "UTF-8")
     css = strip_comments(raw)
     _, body = split(css)
     offset = body.first ? body.first[1] - 1 : 0
     decls = declarations(body.map(&:first).join).each { |d| d[:line] += offset }
-    js_text = JS.to_h { |p| [p, File.read(File.join(root, p))] }
+    js_text = JS.to_h { |p| [p, File.read(File.join(root, p), encoding: "UTF-8")] }
     [violations(raw, css, body, decls), exceptions(decls, body, js_text)]
   end
 
