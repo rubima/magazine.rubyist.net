@@ -422,12 +422,12 @@ Dir.mktmpdir('rubima-ship-check-') do |root|
   check.call(entries[2]['comment'] == '明示された紹介文です。', '刊行: summary からの comment 引き継ぎができていない')
   check.call(raw_index.include?('# 古い記事') && raw_index.include?('# 新しい記事'), '刊行: 記事タイトルの YAML コメントが無い')
 
+  check.call(!raw_index.include?('次号予告'), '刊行: 表紙の雛形に不要な次号予告が残っている')
   # 編集部が手書きした内容を保ったまま新記事追記・日付更新できるか（冪等性）
   File.write(foreword_path, File.read(foreword_path).sub('TODO: 巻頭言の本文を書く', '手書きの巻頭言'))
   File.write(editors_note_path, File.read(editors_note_path).sub(': Content', ': 手書きの編集後記'))
-  edited = raw_index.sub("tags: \"0067 index\"\n", "tags: \"0067 index\"\nhero_image:\n  - sample-a.jpg\n  - sample-b.jpg\n")
-                    .sub('明示された紹介文です。', '手書きの紹介文です。')
-                    .sub('TODO: ここは書く', '次号もお楽しみに。')
+  edited = "#{raw_index.sub("tags: \"0067 index\"\n", "tags: \"0067 index\"\nhero_image:\n  - sample-a.jpg\n  - sample-b.jpg\n")
+                       .sub('明示された紹介文です。', '手書きの紹介文です。')}\n手書きの表紙追記。\n"
   File.write(index_path, edited)
   File.write(File.join(posts, '2026-08-05-0067-AddedLater.md'), <<~MD)
     ---
@@ -489,7 +489,7 @@ Dir.mktmpdir('rubima-ship-check-') do |root|
   ]
   slides = hd.send(:slides_of, covers, members, 5)
   check.call(slides.map { |s| s['image'] } == [real_a, real_b, real_c], '表紙写真: hero_image の複数指定が指定順に先頭固定・重複排除されていない')
-  check.call(raw_after.include?('次号もお楽しみに。'), '刊行: 既存の次号予告が上書きされた')
+  check.call(raw_after.include?('手書きの表紙追記。'), '刊行: 既存の表紙本文が上書きされた')
   after_order = meta_after['articles_in_volume'].map { |e| e['id'] || e['url'] }
   expected_after = [
     '/articles/0067/0067-ForeWord',
