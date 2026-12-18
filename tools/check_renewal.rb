@@ -513,12 +513,9 @@ Dir.mktmpdir('rubima-ship-check-') do |root|
   ogp_wf = YAML.load_file(File.join(ROOT, '.github', 'workflows', 'ogp.yml'))
   ogp_paths = Array(ogp_wf.dig('on', 'push', 'paths') || ogp_wf.dig(true, 'push', 'paths'))
   check.call(ogp_paths.include?('!images/ogp/**'), 'OGP: ogp.yml の push paths から images/ogp/** が除外されていない')
-  ogp_pr = ogp_wf.fetch('jobs').fetch('ogp').fetch('steps').find { |step| step['uses'].to_s.start_with?('peter-evans/create-pull-request@') }
-  %w[master renewal].each do |base|
-    ogp_branch = ogp_pr.fetch('with').fetch('branch').gsub('${{ github.ref_name }}', base)
-    _, status = Open3.capture2e('git', 'check-ref-format', '--branch', ogp_branch)
-    check.call(status.success?, "OGP: 無効な PR ブランチ #{ogp_branch}")
-  end
+  jekyll_wf = YAML.load_file(File.join(ROOT, '.github', 'workflows', 'jekyll.yml'))
+  jekyll_wfr = Array(jekyll_wf.dig('on', 'workflow_run', 'workflows') || jekyll_wf.dig(true, 'workflow_run', 'workflows'))
+  check.call(jekyll_wfr.include?(ogp_wf['name']), 'OGP: jekyll.yml の workflow_run に ogp.yml のワークフロー名が連動していない')
 end
 
 # 紹介文（summary）の優先順位: 同号目次の comment > 記事の summary: > 本文冒頭抜粋（常設記事は目次の comment で上書きしない）
