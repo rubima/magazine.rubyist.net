@@ -127,6 +127,25 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     check.call(shown == expected, "#{sample.url}: レコメンドが一覧と同じ順になっていない")
   end
 
+  # 最新記事一覧（/recent/）は定型枠と子ページを除いた公開日順の先頭 32 本。トップと記事末の最新記事リンクもここへ向ける
+  expected_recent = newest.reject { |post| (Array(post.data['tags']) & %w[index ForeWord EditorsNote]).any? || post.data['toc_child'] }.first(32)
+  recent_page = document.call('/recent/')
+  recent_cards = recent_page.css('.vol-cards > .vol-card')
+  check.call(recent_cards.map { |card| link_path.call('/recent/', card.at_css('.vol-card-link')['href']) } == expected_recent.map(&:url), '/recent/: 公開日順の先頭 32 本になっていない')
+  recent_cards.zip(expected_recent).each do |card, post|
+    check.call(card.at_css('.card-date time').text == post.data['published_on'], "/recent/: 公開日の誤表示（#{post.url}）")
+  end
+  home_doc = document.call('/')
+  recent_section = home_doc.at_css('.home-recent')&.ancestors('section')&.first
+  check.call(recent_section && link_path.call('/', recent_section.at_css('.section-title a')['href']) == '/recent/', '/: 最新記事の見出しリンクが /recent/ でない')
+  check.call(recent_section && link_path.call('/', recent_section.at_css('.recent-more a')['href']) == '/recent/', '/: 最新記事の末尾リンクが /recent/ でない')
+  sample_article = expected_recent.first
+  if sample_article
+    reco_recent = document.call(sample_article.url).css('.reco-col').find { |col| col.at_css('h4')&.text.to_s.include?('るびまの最新記事') }
+    check.call(reco_recent && link_path.call(sample_article.url, reco_recent.at_css('h4 a')['href']) == '/recent/', "#{sample_article.url}: 記事末の最新記事見出しリンクが /recent/ でない")
+    check.call(reco_recent && link_path.call(sample_article.url, reco_recent.at_css('.reco-more a')['href']) == '/recent/', "#{sample_article.url}: 記事末の最新記事末尾リンクが /recent/ でない")
+  end
+
   items = feed.xpath('//item')
   expected_feed = newest.first(20).reject { |post| post.data['tags'].include?('index') }
   check.call(items.map { |item| URI::DEFAULT_PARSER.unescape(URI(item.at_xpath('link').text).path) } == expected_feed.map(&:url), 'RSS: 公開日の新しい順になっていない')
@@ -244,7 +263,7 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     end
   end
 
-  Dir.glob([File.join(dest, '{articles,series}', '**', '*.html'), File.join(dest, 'backnumbers.html')]).each do |path|
+  Dir.glob([File.join(dest, '{articles,series,recent}', '**', '*.html'), File.join(dest, 'backnumbers.html')]).each do |path|
     Nokogiri::HTML(File.read(path)).css('.card-thumb img, .bn-photo img, .vol-reel img').each do |img|
       asset = URI::DEFAULT_PARSER.unescape(img['src'].split(/[?#]/).first)
       target = File.expand_path(asset, File.dirname(path))

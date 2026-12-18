@@ -19,7 +19,7 @@
 # site.data.home に足すもの:
 #   posts        … 全記事の新しい順。並べ替えは Liquid でやらずここから取る（Liquid の sort は 1 キーで同日の順が保証されない）
 #   series_posts … シリーズの tag → 記事（toc_child は除く）
-#   latest / recent / hotlinks / regional … トップの各節
+#   latest / recent / recent_list / hotlinks / regional … トップと最新記事一覧の各節
 #   latest_foreword … 最新号の巻頭言（volume_toc の forewords の 1 件と同じ形。目次原稿に巻頭言の無い号は nil）
 #   volumes      … Ship 済みの号（新しい順）。shelf / shelf_pop / volume_years / volume_count も WIP 号を数えない
 #
@@ -77,7 +77,7 @@ module Rubima
 
       published = volumes.reject { |v| v["wip"] }
       latest_index = indexes.zip(volumes).find { |_, v| v.equal?(published.first) }&.first
-      articles = posts.reject { |p| (tags_of(p) & BOILERPLATE_TAGS).any? }
+      articles = posts.reject { |p| (tags_of(p) & BOILERPLATE_TAGS).any? || p.data["toc_child"] }
 
       site.data["home"] = {
         "posts" => posts,
@@ -86,6 +86,7 @@ module Rubima
         "latest" => published.first,
         "latest_foreword" => latest_index && latest_index.data["volume_toc"]["forewords"].first,
         "recent" => articles.first(8),
+        "recent_list" => articles.first(32),
         "hotlinks" => articles.select { |p| tags_of(p).include?("Hotlinks") }.first(5),
         "regional" => articles.select { |p| tags_of(p).include?("regionalRubyKaigi") }.first(5),
         "volumes" => published,
