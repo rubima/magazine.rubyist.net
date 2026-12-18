@@ -425,7 +425,7 @@ Dir.mktmpdir('rubima-ship-check-') do |root|
   # 編集部が手書きした内容を保ったまま新記事追記・日付更新できるか（冪等性）
   File.write(foreword_path, File.read(foreword_path).sub('TODO: 巻頭言の本文を書く', '手書きの巻頭言'))
   File.write(editors_note_path, File.read(editors_note_path).sub(': Content', ': 手書きの編集後記'))
-  edited = raw_index.sub("tags: \"0067 index\"\n", "tags: \"0067 index\"\nhero_image: sample.jpg\n")
+  edited = raw_index.sub("tags: \"0067 index\"\n", "tags: \"0067 index\"\nhero_image:\n  - sample-a.jpg\n  - sample-b.jpg\n")
                     .sub('明示された紹介文です。', '手書きの紹介文です。')
                     .sub('TODO: ここは書く', '次号もお楽しみに。')
   File.write(index_path, edited)
@@ -471,7 +471,24 @@ Dir.mktmpdir('rubima-ship-check-') do |root|
   raw_after = File.read(renamed_index)
   meta_after = YAML.safe_load(raw_after[/\A---\s*\n(.*?)\n---/m, 1], permitted_classes: [Date])
   check.call(meta_after['short_title'] == '0067号(2026-09)', '刊行: 再実行で short_title の月が更新されていない')
-  check.call(meta_after['hero_image'] == 'sample.jpg', '刊行: 既存の hero_image が失われた')
+  check.call(meta_after['hero_image'] == %w[sample-a.jpg sample-b.jpg], '刊行: 既存の hero_image（配列）が失われた')
+
+  # HomeData の hero_image 配列指定: 指定順に頭へ固定され、重複や記事側との被りは省かれる
+  hd = Rubima::HomeData.new
+  hd.instance_variable_set(:@site, Struct.new(:source).new(ROOT))
+  real_a = '0066-MatsueRubyKaigi12Report/20_venue1.jpg'
+  real_b = '0066-KaigiOnRails2025Report/kor2025.webp'
+  real_c = '0066-RedDotRubyConference2024/venue.jpg'
+  idx_stub = Struct.new(:data, :relative_path).new({ 'hero_image' => [real_a, "/images/#{real_b}", real_a, 'nonexistent-file.jpg'] }, 'articles/0066/_posts/index.md')
+  covers = hd.send(:hero_images_of, idx_stub)
+  check.call(covers == [real_a, real_b], '表紙写真: hero_image の配列正規化・実在確認・重複除去が仕様と一致しない')
+  post_stub = Struct.new(:data, :url, :content)
+  members = [
+    post_stub.new({ 'first_image' => real_b }, '/b.html', ''),
+    post_stub.new({ 'first_image' => real_c }, '/c.html', ''),
+  ]
+  slides = hd.send(:slides_of, covers, members, 5)
+  check.call(slides.map { |s| s['image'] } == [real_a, real_b, real_c], '表紙写真: hero_image の複数指定が指定順に先頭固定・重複排除されていない')
   check.call(raw_after.include?('次号もお楽しみに。'), '刊行: 既存の次号予告が上書きされた')
   after_order = meta_after['articles_in_volume'].map { |e| e['id'] || e['url'] }
   expected_after = [
