@@ -1,0 +1,22 @@
+---
+layout: default
+title: 最新記事
+wide: true
+hide_title: true
+listing: true
+---
+{% include base.html %}
+{%- assign posts = site.data.home.recent_list -%}
+{%- capture recent_lead -%}
+編集中の号を含め、新しく公開された記事を新しい順に並べています。それ以前の記事は<a href="{{ base }}{{ site.baseurl }}/backnumbers.html">バックナンバー</a>や<a href="{{ base }}{{ site.baseurl }}/search.html">検索</a>から探せます。
+{%- endcapture -%}
+{%- capture recent_meta -%}
+最新 {{ posts | size }} 本
+{%- endcapture -%}
+{% include listing_head.html eyebrow="Recent Articles" title="最新記事" lead=recent_lead meta=recent_meta %}
+<div class="vol-cards vol-cards-4">
+{%- for p in posts %}
+  {% include volume/toc_card.html post=p summary=true heading="h2" vol=true %}
+{%- endfor %}
+</div>
+<div class="listing-more"><a class="section-more" href="{{ base }}{{ site.baseurl }}/backnumbers.html">バックナンバー一覧{% include icon_chevron.html %}</a></div>
