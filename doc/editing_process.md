@@ -112,7 +112,7 @@ $ bundle exec jekyll serve -I --future
    - この Pull Request を merge すると、対象号のページが「編集中」として公開され、以降その号のディレクトリに追加された記事は新しい順に自動で目次に並びます (号の表紙を手動で更新する必要はありません)
    - 編集中（WIP）の号の目次カードの紹介文は、各記事の `summary:` または本文冒頭から自動で表示されます ([紹介文のルール](./article_summaries.md))
    - 著者の顔アイコンは `authors:` の `github:` から自動で表示されるため、画像の事前取得は不要です
-   - 記事を merge すると、GitHub Actions ([`.github/workflows/ogp.yml`](/.github/workflows/ogp.yml)) が差分のある OGP 画像だけを自動生成して Pull Request を作成します。内容を確認して merge するだけで SNS シェア用画像が反映されます（本文の誤字修正など、タイトル・著者・先頭写真が変わらない時は Pull Request は作られません。merge までの間は自動で `default.jpg` にフォールバックするためリンク切れにはなりません）
+   - 記事を merge すると、GitHub Actions ([`.github/workflows/ogp.yml`](/.github/workflows/ogp.yml)) が差分のある OGP 画像だけを自動生成してコミット・反映します（編集部の作業は不要です。反映までの間も自動で `default.jpg` にフォールバックするためリンク切れにはなりません）
 1. 下記の「リリース時に新しい記事のURLを確認する」手順で対象の記事の URL を取得して表示内容を確認します
 
 ## 新しい号数としてリリースする場合 — 刊行（Ship）
@@ -141,7 +141,7 @@ $ bundle exec jekyll serve -I --future
    - 編集後記 (`articles/<号数>/_posts/<発行日>-<号数>-EditorsNote.md`、`authors:` は `るびま編集部` / `github: rubima`) を記入します
    - 発行日（表紙ファイル名の日付・`short_title`）が月をまたいでズレていないか確認します（ズレていた場合は、新しい発行日を指定して `ship` ワークフローを再実行すると、手書き内容を保ったまま表紙・巻頭言・編集後記の日付が揃います）
 1. Draft PR を Ready for review にして merge します
-1. merge 後に GitHub Actions ([`.github/workflows/ogp.yml`](/.github/workflows/ogp.yml)) が巻頭言・編集後記・表紙の OGP 画像を更新する Pull Request を自動で作成するので、それも merge します
+1. merge 後に GitHub Actions ([`.github/workflows/ogp.yml`](/.github/workflows/ogp.yml)) が巻頭言・編集後記・表紙の OGP 画像を自動で生成・反映します（編集部の作業は不要です）
 1. 下記の「リリース時に新しい記事のURLを確認する」手順で表紙と編集後記の URL を取得して表示内容を確認します
 
 #### 表紙の目次（`articles_in_volume`）の書き方

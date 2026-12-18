@@ -1,9 +1,10 @@
-# OGP 画像自動更新(ogp): 記事や画像が push されたら差分のある OGP 画像だけ焼いて PR を出す
+# OGP 画像自動更新(ogp): 記事や画像が push されたら差分のある OGP 画像だけ焼いて自動でコミット＆push する
 #
 # 仕組み:
 #   1. articles/**・images/**（images/ogp/** は除く）の push で起動する
 #   2. tools/generate_ogp.rb が digests.json と比べて中身が変わった／未生成の札だけ焼く
-#   3. 差分があれば PR を作成・更新する（編集部はマージするだけ）
+#   3. 差分があれば対象ブランチへ直接コミット＆push する（編集部の作業は不要）
+#   4. 本番デプロイ（jekyll.yml）は workflow_run でこのワークフローの完了を受けて再デプロイする
 #
 # 未生成の間は _includes/renewal_head.html が default.jpg にフォールバックするため 404 にならない。
 
@@ -20,7 +21,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 # push が重なっても同じブランチを同時に書き換えない
 concurrency:
@@ -59,16 +59,16 @@ jobs:
           fi
           bundle exec ruby tools/generate_ogp.rb
 
-      - name: OGP 画像更新 PR を作成
-        uses: peter-evans/create-pull-request@v7
-        with:
-          branch: ogp/${{ github.ref_name }}-update
-          title: "🖼️ OGP 画像を更新"
-          commit-message: "🖼️ OGP 画像を更新"
-          body: |
-            記事・画像の変更に合わせて、差分のある OGP 画像（`images/ogp/`）と `tools/ogp/digests.json` を自動生成しました。
+      - name: 差分があればコミットして push
+        run: |
+          if [ -z "$(git status --porcelain -- images/ogp tools/ogp/digests.json)" ]; then
+            echo "OGP 画像に差分はありません"
+            exit 0
+          fi
 
-            - 中身が変わった札・未生成の札だけを焼き直しています
-            - マージすると GitHub Pages のデプロイが走り、更新された OGP 画像が反映されます
-
-            :crab: この PR は ogp workflow が自動で作成しました
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/ogp tools/ogp/digests.json
+          git commit -m "🖼️ OGP 画像を更新"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
