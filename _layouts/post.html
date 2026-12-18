@@ -14,7 +14,7 @@
       {%- comment -%} 目次の無い特集号（本文が一枚の記事になっている号）は .is-single {%- endcomment %}
       <div class="volume-main{% if vol_special and page.articles_in_volume == nil %} is-single{% endif %}">
         <div class="post-body">
-          {{ content | remove: vol_copy | remove: page.volume.lead | volume_content: vol_special }}
+          {{ content | remove: vol_copy | remove: page.volume.lead | volume_content: vol_special | lazy_images }}
         </div>
         {%- if page.wip %}{% include volume/wip_note.html at="bottom" %}{% endif %}
       </div>
@@ -77,7 +77,7 @@
         </div>
 
         <article class="article-body post-body" id="post-body"{% if page.message_list %} data-message-list{% endif %}>
-          {% if page.article_content != nil %}{{ page.article_content }}{% else %}{{ content }}{% endif %}
+          {% if page.article_content != nil %}{{ page.article_content | lazy_images: true }}{% else %}{{ content | lazy_images: true }}{% endif %}
         </article>
 
         <div class="article-chrome article-col article-end">
