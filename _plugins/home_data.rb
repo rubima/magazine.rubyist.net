@@ -24,7 +24,7 @@
 #   volumes      … Ship 済みの号（新しい順）。shelf / shelf_pop / volume_years / volume_count も WIP 号を数えない
 #
 # 任意の frontmatter:
-#   号 index: hero_image, hero_caption, special_title
+#   号 index: hero_image（1 枚または配列）, special_title
 #   記事:     thumbnail_image, thumbnail_position（object-position の値）, thumbnail_text, headline（巻頭言）
 
 require "cgi"
@@ -256,6 +256,7 @@ module Rubima
       members = curated.empty? ? newest : newest.sort_by { |p| curated.index(p.id) }
 
       photo_post = photo_order.find { |p| p.data["first_image"] }
+      covers = hero_images_of(idx)
       n = num.to_i
       {
         "key" => dir,
@@ -268,11 +269,8 @@ module Rubima
         "date_label" => "#{idx.date.year} 年 #{idx.date.month} 月発行",
         "posts" => members,
         "foreword" => foreword,
-        "photo" => idx.data["hero_image"] || (photo_post && photo_post.data["first_image"]),
-        "photo_credit" => if idx.data["hero_image"] then idx.data["hero_caption"]
-                          elsif photo_post then "#{photo_post.data["title"]} より"
-                          end,
-        "slides" => (cover_photos = slides_of(idx, photo_order, COVER_PHOTO_MAX)).first(SLIDE_MAX),
+        "photo" => covers.first || (photo_post && photo_post.data["first_image"]),
+        "slides" => (cover_photos = slides_of(covers, photo_order, COVER_PHOTO_MAX)).first(SLIDE_MAX),
         "cover_photos" => cover_photos,
         "lead" => (lead_of(idx) if num),
         # 地色 = 号数 % 3、節目（創刊号 + 10 号毎）は赤、判型 = 号数 % 4
@@ -284,7 +282,7 @@ module Rubima
       }
     end
 
-    # 号の写真（トップのスライドショー・号のページの頭の帯・バックナンバーの見開き）。hero_image があれば 1 枚目に固定。
+    # 号の写真（トップの表紙タイル・号のページの頭の帯・バックナンバーの見開き）。hero_image があれば指定順に頭へ固定。
     # hero_image は記事に紐づかないので url 無し
     SLIDE_MAX = 5
     # トップのヒーローの写真の升（3 列 × 2 段）。slides と同じ選び方で数だけ多く取る（頭の SLIDE_MAX 枚は slides と同じ）
@@ -301,27 +299,40 @@ module Rubima
       @site.find_converter_instance(Jekyll::Converters::Markdown).convert(body).strip
     end
 
-    def slides_of(idx, members, max = SLIDE_MAX)
+    # hero_image は 1 枚の文字列でも複数枚の配列でも受け付ける
+    def hero_images_of(idx)
+      Array(idx.data["hero_image"]).filter_map do |raw|
+        path = raw.to_s.strip.sub(%r{\A/?images/}, "")
+        next if path.empty?
+        unless File.exist?(File.join(@site.source, "images", path))
+          Jekyll.logger.warn "Hero:", "hero_image の #{path} がありません（#{idx.relative_path}）"
+          next
+        end
+        path
+      end.uniq
+    end
+
+    def slides_of(covers, members, max = SLIDE_MAX)
       slides = []
       seen = {} # 中身が同じファイルは一度だけ（別の記事の画像ディレクトリに同じ表紙が置かれていることがある）
-      if (cover = idx.data["hero_image"])
-        slides << { "image" => cover, "caption" => idx.data["hero_caption"] }
-      end
-      add = lambda do |p, img|
+      add = lambda do |img, p = nil|
         return if img.nil? || slides.any? { |s| s["image"] == img }
         file = File.join(@site.source, "images", img)
         key = File.exist?(file) ? Digest::MD5.file(file).hexdigest : img
         return if seen[key]
         seen[key] = true
-        slides << { "image" => img, "caption" => "#{p.data["title"]} より", "url" => p.url }
+        entry = { "image" => img }
+        entry["url"] = p.url if p
+        slides << entry
       end
-      members.each { |p| add.(p, p.data["first_image"]) }
+      covers.each { |img| add.(img) }
+      members.each { |p| add.(p.data["first_image"], p) }
       # 足りなければ、記事を順に回って本文の写真を一枚ずつ足す。
       # 二枚目より後は画面写し・図が混じりやすいので、写真らしい jpg だけ拾う
       pools = members.map { |p| [p, photos_of(p) - [p.data["first_image"]]] }
       while slides.size < max && pools.any? { |(_, pool)| pool.any? }
         pools.each do |(p, pool)|
-          add.(p, pool.shift)
+          add.(pool.shift, p)
           break if slides.size >= max
         end
       end
