@@ -71,7 +71,7 @@ articles_in_volume が無い（= wip の）号では、同じ号ディレクト�
 {%- elsif e.kind != "afterword" and e.no_authors -%}
 {%- elsif row_authors.size > 0 -%}{%- include tile_authors.html authors=row_authors -%}
 {%- endif -%}
-<span class="vol-card-fill" aria-hidden="true"></span>
+<span class="card-fill" aria-hidden="true"></span>
 {%- if forloop.last -%}<span class="vol-extra-end-rule" aria-hidden="true"></span>{%- endif -%}
 </div>
 {%- endfor -%}

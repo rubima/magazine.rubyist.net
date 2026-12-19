@@ -1274,6 +1274,29 @@
     }
   }
 
+  /* 写真の札と並んで写真の無い札の下に空きが残る時は、その空きを点の地で埋める（空いたままだと欠けて見える）。
+     出すのは号の目次・最新記事・シリーズのページ・シリーズ一覧の行。トップは出さない。
+     空きの丈は並びの写真の札が決めるので、埋め草は札の丈を押し広げない（container-type: size で中身の丈を 0 に数える）。
+     札の字との間（--space-md）を引いて、点を打てる丈が --space-4xl に満たない狭い空きは埋めない */
+  .card-fill { display: none; }
+  :is(.vol-toc .vol-cards, .listing .vol-cards, .series .cards, .series-row-posts):has(.card-thumb) .card-fill {
+    display: block; flex: 1 0 0; position: relative; container-type: size;
+  }
+  /* home/card.html の札は素では block なので、埋め草を伸ばせるよう縦の flex にする */
+  :is(.series .cards, .series-row-posts):has(.card-thumb) .card:has(> .card-fill) { display: flex; flex-direction: column; }
+  .card-fill::before {
+    content: "";
+    display: none;
+    position: absolute;
+    inset: var(--space-md) 0 0;
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--color-text-sub) 35%, transparent) 1px, transparent 1.5px);
+    background-size: 12px 12px;
+    background-repeat: space;
+  }
+  @container (min-height: 120px) {
+    .card-fill::before { display: block; }
+  }
+
   /* カードの中身は templates 層（home/card.html の節） */
 
   .author-chip {
@@ -3132,23 +3155,6 @@
   /* 写真の無い記事は、著者を底へ寄せずに説明文のすぐ下に置く（底へ寄せると写真の丈ぶんの空きが挟まる）。
      写真の無い札だけの段は底で揃える */
   .vol-cards:has(.card-thumb) .vol-card-text > .tile-authors { margin-top: 0; }
-  /* 写真の札と並んで写真の無い札の下に空きが残る時は、その空きを点の地で埋める（空いたままだと欠けて見える）。
-     空きの丈は段の写真の札が決めるので、埋め草は札の丈を押し広げない（container-type: size で中身の丈を 0 に数える）。
-     札の字との間（--space-md）を引いて、点を打てる丈が --space-4xl に満たない狭い空きは埋めない */
-  .vol-card-fill { display: none; }
-  .vol-toc .vol-cards:has(.card-thumb) .vol-card-fill { display: block; flex: 1 0 0; position: relative; container-type: size; }
-  .vol-card-fill::before {
-    content: "";
-    display: none;
-    position: absolute;
-    inset: var(--space-md) 0 0;
-    background-image: radial-gradient(circle, color-mix(in srgb, var(--color-text-sub) 35%, transparent) 1px, transparent 1.5px);
-    background-size: 12px 12px;
-    background-repeat: space;
-  }
-  @container (min-height: 120px) {
-    .vol-card-fill::before { display: block; }
-  }
   /* 小さい段 */
   /* 小さい段の組み。.vol-cards-small は列の数の違う格子（トップの二大連載の 2 列）にこの組みを着せる印 */
   :is(.vol-cards-4, .vol-cards-small) .card-thumb { margin-bottom: 14px; }
