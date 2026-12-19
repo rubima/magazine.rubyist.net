@@ -20,7 +20,8 @@ module DesignLint
   BREAKPOINTS = %w[480px 481px 900px 901px 1120px 1121px].freeze
   # 丸（50%）と錠剤形（999px）は形の指定で、トークンにしなくても意味が読める
   RADIUS_SHAPES = %w[50% 999px 0].freeze
-  # 余白の段に乗せる性質。3px 以下の目の調整・負の張り出し・calc() の中は段の外に数えない
+  # 余白の段に乗せる性質。3px 以下の目の調整・負の張り出し・関数（calc() / clamp() / max() 等）の中は段の外に数えない。
+  # var() と並べて書いた生の値（`13px var(--space-md)`）は数える
   SPACING = /\A(margin|padding)(-(top|right|bottom|left|block|inline|block-start|block-end|inline-start|inline-end))?\z|\A(row-|column-)?gap\z/
 
   # 例外の種類。基準ファイル（BASELINE）の鍵にもなるので、鍵を変えたら基準も書き直す
@@ -130,8 +131,8 @@ module DesignLint
       e[:radius][value] << n if prop == "border-radius" && !value.start_with?("var(") && !RADIUS_SHAPES.include?(value)
       e[:shadow][value] << n if prop == "box-shadow" && value.match?(/#\h{3,8}\b|rgba?\(/)
       e[:z_index][value] << n if prop == "z-index" && value.match?(/\A\d+\z/) && value.to_i > 3
-      if SPACING.match?(prop) && !value.match?(/\(|--/)
-        value.split.each { |t| e[:space][t] << n if t.match?(/\A\d*\.?\d+px\z/) && t.to_f >= 4 }
+      if SPACING.match?(prop) && !value.start_with?("--")
+        value.gsub(/(?<f>[\w-]*\((?:[^()]|\g<f>)*\))/, " ").split.each { |t| e[:space][t] << n if t.match?(/\A\d*\.?\d+px\z/) && t.to_f >= 4 }
       end
     end
     body.each do |line, n|
