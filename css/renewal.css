@@ -1684,14 +1684,14 @@
     :root[data-theme="light"] .theme-name [data-theme-name="light"],
     :root[data-theme="dark"] .theme-name [data-theme-name="dark"] { display: inline; }
     /* 2列: 4列用の nth 指定を打ち消してから 2列用の罫線を引き直す */
-    .cards { grid-template-columns: 1fr 1fr; gap: var(--space-xl) var(--space-lg); }
+    .cards { grid-template-columns: 1fr 1fr; gap: var(--space-xl); }
     .card { --card-hover-spread: 12px; }
-    .card:nth-child(n)::before { content: ""; left: -16px; }
+    .card:nth-child(n)::before { content: ""; left: -24px; }
     .card:nth-child(2n+1)::before { content: none; }
     .card:nth-child(n)::after { content: none; }
     .card:nth-child(n+3)::after {
       content: "";
-      left: -32px; right: 0; top: -24px;
+      left: -48px; right: 0; top: -24px;
       border-top: 1px solid var(--color-border);
     }
     .card:nth-child(2n+1)::after { left: 0; }
@@ -1785,8 +1785,8 @@
     .series .card:last-child:nth-child(4n+1)::after { right: calc(-3 * (100% + 64px)); }
   }
   @media (min-width: 481px) and (max-width: 900px) {
-    .series .card:nth-child(2n+1) .card-end-rule { display: block; position: absolute; top: 0; bottom: 0; right: -16px; border-right: 1px solid var(--color-border); pointer-events: none; }
-    .series .card:last-child:nth-child(2n+3)::after { right: calc(-100% - 32px); }
+    .series .card:nth-child(2n+1) .card-end-rule { display: block; position: absolute; top: 0; bottom: 0; right: -24px; border-right: 1px solid var(--color-border); pointer-events: none; }
+    .series .card:last-child:nth-child(2n+3)::after { right: calc(-100% - 48px); }
   }
   /* シリーズ詳細のスマホ: 説明文つきのカードは一枚が長いので、罫の上下を広く取る */
   @media (max-width: 480px) {
@@ -3020,10 +3020,10 @@
   @media (max-width: 900px) {
     .series-row { padding: 30px 28px 22px; }
     .series-row-title { font-size: calc(30rem / 16); }
-    .series-row-posts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-lg); }
-    .series-row-posts .card::before { left: -16px; }
+    .series-row-posts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+    .series-row-posts .card::before { left: -24px; }
     .series-row-posts .card:nth-child(2n+1)::before { content: none; }
-    .series-row-posts .card:nth-child(n+3)::after { content: ""; position: absolute; left: -32px; right: 0; top: -24px; border-top: 1px solid var(--color-border); }
+    .series-row-posts .card:nth-child(n+3)::after { content: ""; position: absolute; left: -48px; right: 0; top: -24px; border-top: 1px solid var(--color-border); }
     .series-row-posts .card:nth-child(2n+1)::after { left: 0; }
   }
   @media (max-width: 480px) {
@@ -3198,13 +3198,13 @@
 
   @media (max-width: 900px) {
     /* 2 列: 列の数ごとの罫を打ち消してから引き直す */
-    .vol-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3xl) var(--space-lg); padding: 36px 0; }
-    .vol-cards .card:nth-child(n)::before { content: ""; left: -16px; }
+    .vol-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3xl) var(--space-xl); padding: 36px 0; }
+    .vol-cards .card:nth-child(n)::before { content: ""; left: -24px; }
     .vol-cards .card:nth-child(2n+1)::before { content: none; }
     .vol-cards .card:nth-child(n)::after { content: none; }
     .vol-cards .card:nth-child(n+3)::after {
       content: "";
-      left: -32px; right: 0; top: -36px;
+      left: -48px; right: 0; top: -36px;
       border-top: 1px solid var(--color-border);
     }
     .vol-cards .card:nth-child(2n+1)::after { left: 0; }
@@ -3217,7 +3217,7 @@
       font-feature-settings: inherit;
     }
     .vol-cards-feature .card-summary { font-size: calc(13.5rem / 16); line-height: var(--leading-body); }
-    .vol-extra-end-rule { right: -16px; }
+    .vol-extra-end-rule { right: -24px; }
     .vol-extras .card:nth-child(2n) .vol-extra-end-rule { display: none; }
   }
   /* 大きい段は列の間が広い（80px）ので、hover の地も大きく張り出す。罫までの残りは他の段と同じ 16px */
@@ -3234,7 +3234,7 @@
     .vol-cards-feature .card:last-child:nth-child(2n+1)::after { right: calc(-1 * (100% + 80px)); }
   }
   @media (min-width: 481px) and (max-width: 900px) {
-    .vol-cards .card:last-child:nth-child(2n+3)::after { right: calc(-100% - 32px); }
+    .vol-cards .card:last-child:nth-child(2n+3)::after { right: calc(-100% - 48px); }
   }
   @media (max-width: 480px) {
     .vol-extra-end-rule { display: none; }
