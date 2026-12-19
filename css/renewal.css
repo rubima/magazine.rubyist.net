@@ -3416,8 +3416,43 @@
   .hero-title .vol-num-digits { margin-left: -0.056em; }
   .hero-mast { margin-left: -0.071em; }
   .hero-read { margin-bottom: min(calc(1.26cqi + 1.44px), 8.5px); padding: 0.714em 1.143em 0.714em 1.571em; font-size: clamp(calc(12.5rem / 16), calc(0.824cqi + 9.65px), calc(14rem / 16)); }
-  /* 巻頭言の一行（home/hero_foreword.html）は目次の一行そのもの。頭の「巻頭言:」だけ薄墨にして記事の題と見分ける */
-  .hero-fw-label { color: var(--color-text-sub); }
+  /* 巻頭言の一行（home/hero_foreword.html）。下の記事の一行と同じ組み（顔・題・名前）で、題だけ明朝で大きく。
+     「巻頭言」は題の末尾に小さく添える。顔は題の一行目に揃える */
+  .hero-fw {
+    /* 題は段の幅で縮める。横並びの組みは帯が狭まると段が細り題が 3 行に折れるので、帯 1280px の 24px から帯 916px の 19px へなめらかに */
+    --fw-size: clamp(calc(19rem / 16), calc(1.264cqw + 7.7px), calc(24rem / 16));
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 0 2px 14px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .hero-fw .hero-item-face { margin-top: calc((var(--fw-size) * 1.4 - 22px) / 2); }
+  .hero-fw-title {
+    font-family: var(--font-serif);
+    font-size: var(--fw-size);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: var(--tracking-serif);
+    font-feature-settings: var(--feature-serif);
+    word-break: auto-phrase;
+    transition: color var(--dur-quick) var(--ease-quick);
+  }
+  .hero-fw-label {
+    margin-left: 0.4em;
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--color-text-sub);
+    white-space: nowrap;
+    /* 題の字の縦の真ん中に揃える（和字の字面の中心はベースラインの 0.38em 上。題と添え字の字の差の分だけ持ち上げる） */
+    vertical-align: calc((var(--fw-size) - 13rem / 16) * 0.38);
+  }
+  .hero-fw:is(:hover, :focus-visible) .hero-fw-title { color: var(--color-accent); }
+  .hero-fw .hc-author { max-width: 16em; }
   .hero-list { list-style: none; border-top: 1px solid var(--color-border); }
   .hero-list > li { border-bottom: 1px solid var(--color-border); }
   /* 記事の一行: 顔（書いた人の一人目）・題・名前（右端・薄墨）。顔は題の一行目に揃える */
@@ -3437,12 +3472,12 @@
   .hero-list .hc-author { max-width: 16em; }
   .hero-item-title { font-weight: 700; line-height: 1.65; word-break: auto-phrase; transition: color var(--dur-quick) var(--ease-quick); }
   .hero-list > li > a:is(:hover, :focus-visible) .hero-item-title { color: var(--color-accent); }
-  /* 目次の一行（巻頭言も）に乗ると、題は「巻頭言:」ごと赤、名前は墨に、顔は少しふくらむ */
+  /* 目次の一行（巻頭言も）に乗ると、題は赤、薄墨の字（名前・「巻頭言」）は墨に、顔は少しふくらむ */
   .hero-item-face :is(img, .noface) { transition: scale 0.25s ease; }
-  .hero-list > li > a :is(.hc-author, .hero-fw-label) { transition: color var(--dur-quick) var(--ease-quick); }
-  .hero-list > li > a:is(:hover, :focus-visible) .hc-author { color: var(--color-text); }
-  .hero-list > li > a:is(:hover, :focus-visible) .hero-fw-label { color: inherit; }
-  .hero-list > li > a:is(:hover, :focus-visible) .hero-item-face :is(img, .noface) { scale: 1.12; }
+  :is(.hero-list > li > a, .hero-fw) .hc-author,
+  .hero-fw-label { transition: color var(--dur-quick) var(--ease-quick); }
+  :is(.hero-list > li > a, .hero-fw):is(:hover, :focus-visible) :is(.hc-author, .hero-fw-label) { color: var(--color-text); }
+  :is(.hero-list > li > a, .hero-fw):is(:hover, :focus-visible) .hero-item-face :is(img, .noface) { scale: 1.12; }
   .hero-more {
     display: flex;
     align-items: baseline;
@@ -3543,6 +3578,7 @@
     .hero-copy > span { padding: 6px 14px; font-size: var(--text-lg); }
     .hero-copy { left: 24px; right: 24px; }
     .hero-body { padding: 44px var(--space-md) 88px; }
+    .hero-fw { --fw-size: calc(22rem / 16); }
     /* 札・誌名・号数の行間を詰めるのは広い画面だけ。狭い画面は元の空きのまま */
     .hero-eyebrow { margin-bottom: 22px; }
     .hero-title-row { margin-top: var(--space-3xs); gap: var(--space-xs) var(--space-md); }
@@ -3573,9 +3609,12 @@
     /* 号数は「読む」（幅 75px ほど・字の大きさは変えない）と間の 14px を除いた残りに一行で収まる大きさ。上限は 30cqi */
     .hero-title .vol-num-digits { font-size: min(calc(37.6cqi - 36.1px), 28.5cqi); }
     .hero-read { margin-bottom: min(calc(2.369cqi - 2.27px), 1.8cqi); padding: var(--space-2xs) var(--space-xs) var(--space-2xs) var(--space-sm); font-size: var(--text-2xs); }
-    .hero-list > li > a { grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; }
+    .hero-fw { --fw-size: calc(20rem / 16); }
+    .hero-list > li > a,
+    .hero-fw { grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; }
     /* 狭い画面では名前を落とし、題だけを並べて目次を軽くする（誰が書いたかは顔が示す） */
-    .hero-list .hc-author { display: none; }
+    .hero-list .hc-author,
+    .hero-fw .hc-author { display: none; }
     .hero-curl { width: 60px; height: 60px; }
     .hero-curl-kun { left: -6px; bottom: 38px; }
     .hero-curl-kun .rubimakun { height: 38px; }

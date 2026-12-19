@@ -32,10 +32,10 @@
           <a class="btn hero-read" href="{{ base }}{{ latest.url }}" aria-label="{{ label }}を読む">読む{% include icon_chevron.html %}</a>
         </div>
       </div>
-      <ul class="hero-list">
       {%- if site.data.home.latest_foreword %}
-        <li>{% include home/hero_foreword.html e=site.data.home.latest_foreword %}</li>
+      <div class="hero-foreword">{% include home/hero_foreword.html e=site.data.home.latest_foreword %}</div>
       {%- endif %}
+      <ul class="hero-list">
       {%- for p in latest.posts limit: 6 %}
         {%- assign who = p.author_list | first %}
         <li><a href="{{ base }}{{ p.url }}"><span class="hero-item-face">{% if who %}{% include author_face.html a=who %}{% endif %}</span><span class="hero-item-title">{{ p.title }}</span><span class="hc-author">{% if who %}<span class="chip-name">{{ who.name }}{% if p.author_list.size > 1 %} ほか{% endif %}</span>{% endif %}</span></a></li>
