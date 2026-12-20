@@ -177,7 +177,7 @@ X のハンドルは `tools/people_merges.yml` の `x:` に置く。ただし紹
 9. **見出しとタイトルは `word-break: auto-phrase`**（文節で折る）。見出しは base 層でまとめて当ててある。
    説明文と地の文には掛けない（行末まで詰めて流す）。一行ずつ帯や行に組んで見せる飾りの文（ヒーローのコピーの帯・フッタの寄稿の案内）は見出しの側
 10. **明朝（`--font-serif` / `--font-display`）には `letter-spacing: var(--tracking-serif)` と
-   `font-feature-settings: var(--feature-serif)` を必ず添える**（書かないと親の字間を継ぐ。仮ロゴ `.brand-logo` の字間だけ別）
+   `font-feature-settings: var(--feature-serif)` を必ず添える**（書かないと親の字間を継ぐ。ロゴ `.brand-logo` の字間だけ別）
 
 ## 罠
 
