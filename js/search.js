@@ -94,7 +94,6 @@
     return indexPromise;
   }
 
-    // 失敗時はキャッシュを消して次回リトライできるようにする
   function loadChunk(i) {
     if (chunkState[i] === 2) return Promise.resolve();
     if (!chunkPromises[i]) {
@@ -124,7 +123,6 @@
     return n;
   }
 
-  // どれか一語でもどこにも無ければ -1
   function score(i, terms) {
     var p = index.p[i];
     var body = bodies[i];
@@ -150,7 +148,6 @@
     state.hits = hits;
   }
 
-  // 重複・包含するスパンはマージする
   function appendMarked(parent, text, terms) {
     if (!text) return;
     var lowText = text.toLowerCase();

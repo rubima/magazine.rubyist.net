@@ -8,7 +8,6 @@ JS が動くまでは静止・ボタンは隠す。
 {%- assign n = shots.size -%}
 {%- comment -%} 写真が 3 枚に満たない号は帯を出さず、題字の段だけにする（同じ写真が繰り返し流れるだけになるので） {%- endcomment -%}
 {%- if n < 3 -%}{%- assign n = 0 -%}{%- endif -%}
-{%- comment -%} 特集号（号数の無い号）は、写真の帯の有る無しに関わらず、題字の下に誌の紹介を同じ列で流す（縦の罫を立てない） {%- endcomment -%}
 <header class="vol-hero{% if n == 0 %} vol-hero-nophoto{% endif %}{% unless v.num %} vol-hero-stack{% endunless %}">
   {%- if n == 1 %}
   {% assign still = shots[0].image %}<div class="vol-reel vol-reel-still" aria-hidden="true"><img src="{{ base }}{{ site.baseurl }}/images/{{ still }}"{% include img_pos.html image=still %} alt="" decoding="async"></div>
