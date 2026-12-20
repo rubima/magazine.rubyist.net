@@ -83,8 +83,8 @@
   --font-mono: "SF Mono", Menlo, Consolas, monospace;
 
   /* 字の大きさの段。--text-base が本文（1rem）。段の外の値は tools/design_lint.rb が拾う。
-     窓の幅で決める clamp() の字と、px の箱に収める字は段に乗せない。
-     段の一番上（34px）より大きな題字・号数の飾りも、置き場ごとに目で決めて段に乗せない */
+     ウィンドウの幅で決める clamp() の字と、px の箱に収める字はトークンにしない。
+     字の大きさのトークンの一番上（34px）より大きなタイトル・号数の飾りも、置き場ごとに目で決めてトークンにしない */
   --text-3xs: calc(11rem / 16);
   --text-2xs: calc(12rem / 16);
   --text-xs: calc(13rem / 16);
@@ -315,8 +315,8 @@
   /* ---------- ヘッダ（全ページ共通）。枠は templates 層（renewal_header.html の節）。ロゴ（.brand）はフッタと共用 ---------- */
   .site-header { position: relative; z-index: var(--z-header); border-bottom: 1px solid var(--color-border); }
   .brand { display: flex; align-items: baseline; gap: var(--space-xs); }
-  /* 仮ロゴ。作字が入ったらこの節ごと差し替える。大きさはヘッダの組み（320px でぎりぎり一列）に合わせた値で段に乗せない。
-     誌名の飾り（.brand-sub ほか RUBYIST MAGAZINE の字）の字間は、字の大きさごとに目で合わせてあるので段に乗せない */
+  /* 仮ロゴ。作字が入ったらこの節ごと差し替える。大きさはヘッダの組み（320px でぎりぎり一列）に合わせた値でトークンにしない。
+     誌名の飾り（.brand-sub ほか RUBYIST MAGAZINE の字）の字間は、字の大きさごとに目で合わせてあるのでトークンにしない */
   .brand-logo {
     font-family: var(--font-display);
     font-weight: 700;
@@ -686,7 +686,7 @@
   /* 本文の列: 柱の基準 */
   .article-main { position: relative; }
   @media (min-width: 1121px) {
-    .article-shell { --container-article: 764px; max-width: calc(var(--container-wide) + 48px); margin: 0 auto; padding-right: 364px; }   /* 間 40 + 柱 288 + 右 36。余白の段でなく幅の組み */
+    .article-shell { --container-article: 764px; max-width: calc(var(--container-wide) + 48px); margin: 0 auto; padding-right: 364px; }   /* 間 40 + 柱 288 + 右 36。余白のトークンでなく幅の組み */
   }
 
   .article-body {
@@ -1439,7 +1439,7 @@
     border-top: 1px solid var(--color-border);
   }
 
-  /* 背表紙。27 × 128px の絵なので、中の字・字間・行送り・余白・角は px のまま（段に乗せない） */
+  /* 背表紙。27 × 128px の絵なので、中の字・字間・行送り・余白・角は px のまま（トークンにしない） */
   .spine {
     position: relative;
     flex: 0 0 27px;
@@ -2063,7 +2063,7 @@
   .search-hit-meta { display: block; margin-top: var(--space-3xs); font-size: var(--text-2xs); letter-spacing: var(--tracking-subtle); color: var(--color-text-sub); transition: color var(--dur-quick) var(--ease-quick); }
   .search-hit-snippet { display: block; margin-top: var(--space-2xs); font-size: var(--text-xs); line-height: var(--leading-note); color: var(--color-text-sub); overflow-wrap: anywhere; transition: color var(--dur-quick) var(--ease-quick); }
   .search-hit a:hover .search-hit-meta, .search-hit a:hover .search-hit-snippet { color: var(--color-text); }
-  /* 字に敷く地は字の背丈に沿うので、角は段（--radius-sm）より小さく */
+  /* 字に敷く地は字の背丈に沿うので、角はトークン（--radius-sm）より小さく */
   .search-hit mark { background: var(--color-accent-soft); color: var(--color-text); padding: 0 1px; border-radius: 2px; }
   .search-more-wrap { margin-top: var(--space-md); }
   .search-volumes { margin-top: var(--space-xl); }
@@ -2081,7 +2081,7 @@
     display: block;
     padding: var(--space-2xs);
     border: 1px solid var(--color-border);
-    border-radius: 6px;   /* 号数だけの小さな升なので、札（--radius-md）より一回り小さく */
+    border-radius: 6px;   /* 号数だけの小さな升なので、小さな面（--radius-md）より一回り小さく */
     font-size: var(--text-2xl);
     line-height: 1.2;   /* 数字だけの一行。升の丈を字に合わせて詰める */
     text-align: center;
@@ -2352,7 +2352,7 @@
     font-feature-settings: var(--feature-serif);
     color: var(--color-text);
   }
-  /* 題字と号数は段の上（34px）より大きい飾りの字。幅ごとに目で決める */
+  /* タイトルと号数は字の大きさのトークンの一番上（34px）より大きい飾りの字。幅ごとに目で決める */
   .vol-title {
     margin-top: -10px;   /* 大きな数字は行の上に空きを抱えている */
     font-family: var(--font-display);
@@ -2444,7 +2444,7 @@
     .vol-pager-num { position: relative; top: -1px; }
     .vol-pager-num .vol-num { gap: 2px; padding-left: 0; }
     .vol-pager-num .vol-num-digits { font-size: var(--text-md); }
-    .vol-pager-num .vol-num-go { font-size: calc(10rem / 16); }   /* 小さな矢印に添える「号」。段の一番下（11px）より一回り小さく */
+    .vol-pager-num .vol-num-go { font-size: calc(10rem / 16); }   /* 小さな矢印に添える「号」。字の大きさのトークンの一番下（11px）より一回り小さく */
     .vol-pager-prev { grid-row: 2; grid-column: 1; justify-self: start; margin: var(--space-2xs) 0; }
     .vol-pager-next { grid-row: 2; grid-column: 2; justify-self: end; margin: var(--space-2xs) 0; }
     .vol-pager-arrow { width: 36px; height: 36px; }
@@ -2478,7 +2478,7 @@
   .article-kicker { margin-bottom: var(--space-md); font-size: var(--text-base); letter-spacing: var(--tracking-label); color: var(--color-accent); }
   .article-kicker a { text-underline-offset: 3px; }
   .article-kicker a:hover { text-decoration-line: underline; }
-  /* 記事の題は段の上（34px）より一回り大きい飾りの字 */
+  /* 記事のタイトルは字の大きさのトークンの一番上（34px）より一回り大きい飾りの字 */
   .article-title {
     margin-bottom: var(--space-lg);
     font-family: var(--font-serif);
@@ -2787,7 +2787,7 @@
     font-variant-numeric: tabular-nums;
   }
   .reco-gacha-header .vol-num { gap: var(--space-3xs); }
-  .reco-gacha-header .vol-num-digits { font-size: calc(48rem / 16); }   /* 号数は飾りの字。段の上より大きく */
+  .reco-gacha-header .vol-num-digits { font-size: calc(48rem / 16); }   /* 号数は飾りの字。字の大きさのトークンより大きく */
   .reco-gacha-header .vol-num-go { font-size: var(--text-base); }
   .reco-gacha-label {
     display: flex;
@@ -2835,7 +2835,7 @@
   /* ---------- _includes/listing_head.html ---------- */
   .listing-head { padding: var(--space-lg) 0 0; margin-bottom: var(--space-3xl); }
   .listing-eyebrow { margin-bottom: var(--space-xs); font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label); color: var(--color-accent); }
-  /* 一覧の題は段の上（34px）より大きい飾りの字 */
+  /* 一覧のタイトルは字の大きさのトークンの一番上（34px）より大きい飾りの字 */
   .listing-title {
     font-family: var(--font-display);
     font-size: calc(42rem / 16);
@@ -2950,7 +2950,7 @@
     font-family: var(--font-display);
     font-size: var(--text-3xl);
     font-weight: 600;
-    line-height: 1.2;   /* 年の数字だけの一行で折れないので、題の段より詰めて右の罫と並べる */
+    line-height: 1.2;   /* 年の数字だけの一行で折れないので、タイトルの行送りのトークンより詰めて右の罫と並べる */
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
     font-variant-numeric: tabular-nums;
@@ -3009,7 +3009,7 @@
     font-feature-settings: var(--feature-serif);
     font-variant-numeric: tabular-nums;
   }
-  .bn-name .vol-num-digits { font-size: calc(84rem / 16); }   /* 号数は飾りの字。段の上より大きく */
+  .bn-name .vol-num-digits { font-size: calc(84rem / 16); }   /* 号数は飾りの字。字の大きさのトークンより大きく */
   .bn-name .vol-num-go { font-size: var(--text-xl); }
   .bn-name a { transition: color var(--dur-quick) var(--ease-quick); }
   .bn-name a:hover { color: var(--color-accent); }
@@ -3365,7 +3365,7 @@
     grid-template-rows: repeat(2, var(--tile));
     gap: var(--tile-gap);
   }
-  .hero-tile { position: relative; overflow: hidden; border-radius: 20px; }   /* 升の一辺（帯の丈から割り出す）に合わせて目で決めた角。札（--radius-card）より大きい */
+  .hero-tile { position: relative; overflow: hidden; border-radius: 20px; }   /* 升の一辺（帯の丈から割り出す）に合わせて目で決めた角。カード（--radius-card）より大きい */
   .hero-tile:nth-child(1) { grid-area: 1 / 2; }
   .hero-tile:nth-child(2) { grid-area: 1 / 3; }
   .hero-tile:nth-child(3) { grid-area: 2 / 2; }
@@ -3441,7 +3441,7 @@
     letter-spacing: var(--tracking-wide);
   }
   .hero-date { font-size: var(--text-lg); font-weight: 500; letter-spacing: var(--tracking-wide); }
-  /* 誌名の字間は字の大きさに目で合わせた値（.brand-logo の節）。題字は段の上より大きい飾りの字で、行送りは号数の大きな数字の字面に合わせて詰める */
+  /* 誌名の字間は字の大きさに目で合わせた値（.brand-logo の節）。タイトルは字の大きさのトークンより大きい飾りの字で、行送りは号数の大きな数字の字面に合わせて詰める */
   .hero-mast { font-size: min(calc(38rem / 16), 6.1cqi); font-weight: 700; line-height: var(--leading-display); letter-spacing: 0.24em; white-space: nowrap; text-transform: uppercase; }
   /* 誌名と号数の間は、段が広いと詰め（-4px）、横並びの組みで段が細る（帯 1280px → 916px）ほど開ける（6px まで）。号数が小さくなると字の上の空きも減って詰まって見えるので */
   .hero-title-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-xs) clamp(16px, calc(4.4cqi + 0.8px), 24px); margin-top: clamp(-4px, calc(25px - 5.5cqi), 6px); margin-bottom: var(--space-xl); }

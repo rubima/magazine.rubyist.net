@@ -1,14 +1,14 @@
 #!/usr/bin/env ruby
 # デザインの決め事（DESIGN.md・AGENTS.md「スタイリングの掟」）から外れた所を css/renewal.css と JS から洗い出す。ビルドは要らない。
 #
-#   ruby tools/design_lint.rb              # 掟違反・見ておく例外の一覧と、認めた例外の件数
+#   ruby tools/design_lint.rb              # lint 違反・見ておく例外の一覧と、認めた例外の件数
 #   ruby tools/design_lint.rb --summary    # 件数だけ
 #
-# 掟違反（直す）  … AGENTS.md に書いてある決め事を破っているもの
-# 例外            … :root のトークン（色・字の大きさ・行送り・字間・余白・動き・角丸・影・重なりの段）を通らない生の値
-#   認めた例外    … 許可の一覧（tools/design_lint_allow.yml）に場所（セレクタと値）ごと理由つきで載っているもの。件数だけ出す
-#   見ておく      … 許可の一覧に無いもの。段から選び直すか、理由を書いて許可の一覧に載せる
-# 掟違反・見ておく例外・許可の一覧にあるのに CSS / JS に無い行のどれかがあれば終了コード 1（check_renewal.rb も落ちる）。
+# lint 違反（直す） … AGENTS.md に書いてある決め事を破っているもの
+# 例外              … :root のトークン（色・字の大きさ・行送り・字間・余白・動き・角丸・影・重なり）を通らない生の値
+#   認めた例外      … 許可の一覧（tools/design_lint_allow.yml）に場所（セレクタと値）ごと理由つきで載っているもの。件数だけ出す
+#   見ておく        … 許可の一覧に無いもの。トークンから選び直すか、理由を書いて許可の一覧に載せる
+# lint 違反・見ておく例外・許可の一覧にあるのに CSS / JS に無い行のどれかがあれば終了コード 1（check_renewal.rb も落ちる）。
 # 値だけでなく場所で照らすのは、同じ値の崩れが別の所に出た時に素通りさせないため
 
 require "set"
@@ -24,7 +24,7 @@ module DesignLint
   BREAKPOINTS = %w[480px 481px 900px 901px 1120px 1121px].freeze
   # 丸（50%）と錠剤形（999px）は形の指定で、トークンにしなくても意味が読める
   RADIUS_SHAPES = %w[50% 999px 0].freeze
-  # 余白の段に乗せる性質。3px 以下の目の調整・負の張り出し・関数（calc() / clamp() / max() 等）の中は段の外に数えない。
+  # 余白のトークンに乗せる性質。3px 以下の目の調整・負の張り出し・関数（calc() / clamp() / max() 等）の中はトークンの外に数えない。
   # var() と並べて書いた生の値（`13px var(--space-md)`）は数える
   SPACING = /\A(margin|padding)(-(top|right|bottom|left|block|inline|block-start|block-end|inline-start|inline-end))?\z|\A(row-|column-)?gap\z/
   # 折り目と JS の例外は宣言のセレクタを持たないので、許可の一覧ではこの名で場所を指す
@@ -33,17 +33,17 @@ module DesignLint
   # 例外の種類。許可の一覧（ALLOW）の鍵にもなるので、鍵を変えたら一覧も書き直す
   KINDS = {
     color: "色が生の値",
-    easing: "イージングが段の外（--ease-* を通らない）",
-    duration: "時間が段の外（--dur-* を通らない）",
-    font_size: "字の大きさが段の外（--text-* を通らない）",
+    easing: "イージングがトークンの外（--ease-* を通らない）",
+    duration: "時間がトークンの外（--dur-* を通らない）",
+    font_size: "字の大きさがトークンの外（--text-* を通らない）",
     font_px: "字の大きさが px（px の箱の字なら構わない）",
-    leading: "行送りが段の外（--leading-* を通らない）",
-    tracking: "字間が段の外（--tracking-* を通らない）",
+    leading: "行送りがトークンの外（--leading-* を通らない）",
+    tracking: "字間がトークンの外（--tracking-* を通らない）",
     font_family: "書体が生の値",
     radius: "角丸が生の値",
     shadow: "影が生の色で落ちている",
     z_index: "重なり順が層の外（--z-* を通らない 4 以上）",
-    space: "余白が段の外（--space-* を通らない 4px 以上）",
+    space: "余白がトークンの外（--space-* を通らない 4px 以上）",
     breakpoint: "折り目が決め事の外",
     js_state: "JS が付け外しする class が .is-* でない（状態なら .is-* に。目印の class なら構わない）",
   }.freeze
@@ -67,7 +67,7 @@ module DesignLint
     selector.gsub(/\s+/, " ").strip
   end
 
-  # 宣言をひとつずつ、属するセレクタと行番号つきで返す。入れ子は掟で禁じているので @media / @layer の一段だけ見ればよい
+  # 宣言をひとつずつ、属するセレクタと行番号つきで返す。入れ子は AGENTS.md で禁じているので @media / @layer の一段だけ見ればよい
   def declarations(css)
     out = []
     stack = []
@@ -197,12 +197,12 @@ module DesignLint
     x[:at].is_a?(Integer) ? "#{CSS}:#{x[:at]}" : x[:at]
   end
 
-  # check_renewal.rb から呼ぶ。掟違反・見ておく例外・使われていない許可を一行ずつ返す
+  # check_renewal.rb から呼ぶ。lint 違反・見ておく例外・使われていない許可を一行ずつ返す
   def scan(root = ROOT)
     v, e = inspect_all(root)
     _, unlisted, stale = sort_out(e, allowlist(root))
-    v.map { |kind, at, what| "デザインの掟: #{kind} — #{CSS} #{at} #{what}" } +
-      unlisted.map { |x| "デザインの例外が許可の一覧に無い: #{KINDS[x[:kind]]} — #{where(x)} #{x[:selector]} { #{x[:value]} }（段から選ぶか、理由を書いて #{ALLOW} に載せる）" } +
+    v.map { |kind, at, what| "デザインの lint: #{kind} — #{CSS} #{at} #{what}" } +
+      unlisted.map { |x| "デザインの例外が許可の一覧に無い: #{KINDS[x[:kind]]} — #{where(x)} #{x[:selector]} { #{x[:value]} }（トークンから選ぶか、理由を書いて #{ALLOW} に載せる）" } +
       stale.map { |a| "許可の一覧にあるのに使われていない: #{a[:kind]} #{a[:selector]} { #{a[:value]} }（#{ALLOW} から消す）" }
   end
 
@@ -211,7 +211,7 @@ module DesignLint
     v, e = inspect_all
     allowed, unlisted, stale = sort_out(e, allowlist)
 
-    puts "== 掟違反（直す）: #{v.size} 件"
+    puts "== lint 違反（直す）: #{v.size} 件"
     v.each { |kind, at, what| puts "  #{kind}  #{at}  #{what}" } unless summary
     puts
     puts "== 見ておく（許可の一覧に無い例外）: #{unlisted.size} 箇所"

@@ -1,6 +1,6 @@
 #!/usr/bin/env ruby
 # リニューアルの退行検査。実記事を一時ビルドして、アンカー・目次のリンク・RSS・日付・サムネイル・著者枠の紹介文・複数号の開巻を確かめる。
-# 書き方の掟（convention_lint.rb）とデザインの掟（design_lint.rb の掟違反と、許可の一覧に無い例外）も一緒に見る
+# 書き方の lint（convention_lint.rb）とデザインの lint（design_lint.rb の違反と、許可の一覧に無い例外）も一緒に見る
 #   bundle exec ruby tools/check_renewal.rb
 # 図版とアイコンの寸法・画像リンクの移動はブラウザでも確認すること
 
@@ -579,4 +579,4 @@ design = DesignLint.scan(ROOT)
 check.call(design.empty?, design.join("\n"))
 
 abort failures.join("\n") unless failures.empty?
-puts "OK: #{checks} checks（アンカー・目次のリンク・RSS・公開日・サムネイル・著者枠の紹介文・複数号の開巻・刊行・書き方の掟・デザインの掟）"
+puts "OK: #{checks} checks（アンカー・目次のリンク・RSS・公開日・サムネイル・著者枠の紹介文・複数号の開巻・刊行・書き方の lint・デザインの lint）"
