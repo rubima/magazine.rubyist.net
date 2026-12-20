@@ -974,8 +974,11 @@
     border-radius: 50%;
     background: var(--color-text-sub);
     opacity: 0.5;
-    transition: background-color var(--dur-quick) var(--ease-quick), opacity var(--dur-quick) var(--ease-quick);
+    transition: background-color var(--dur-quick) var(--ease-quick), opacity var(--dur-quick) var(--ease-quick), transform var(--dur-quick) var(--ease-quick);
   }
+  /* width / height で膨らませると点の中心がずれる。サイズは scale で変える */
+  .rail-toc li:has(> a:hover)::before { background: var(--color-accent); opacity: 1; transform: scale(calc(5 / 4)); }
+  .rail-toc li:is(.h3, .h4, .h5, .h6):has(> a:hover)::before { transform: scale(calc(4 / 3)); }
   .rail-toc li.h3 { margin-left: var(--space-xs); }
   .rail-toc li.h3::before { top: calc(0.8em - 1.5px); width: 3px; height: 3px; }
   /* md に目次を書いた記事だけ h4 以下も拾う（js/renewal.js の deepToc） */
@@ -1605,13 +1608,13 @@
     --footer-dot-size: 3px;
     position: relative;
     margin-bottom: var(--space-xs);
-    padding-left: calc(var(--space-3xs) + var(--footer-dot-size) + var(--space-2xs));
+    padding-left: calc(var(--footer-dot-size) + var(--space-2xs));
   }
   /* 点は a でなく li に付ける（a は inline なので、a に付けると縦の位置が行の高さでなく字の高さから測られる） */
   .footer-links li::before {
     content: "";
     position: absolute;
-    left: var(--space-3xs);
+    left: 0;
     top: calc(0.8em - var(--footer-dot-size) / 2);
     width: var(--footer-dot-size);
     height: var(--footer-dot-size);
