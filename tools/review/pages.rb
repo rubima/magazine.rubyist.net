@@ -7,7 +7,7 @@
 # tags に index を含む記事があるかで見るので、RubyKaja（2012-06-16-kaja.md）も一号として並ぶ。
 # index の無いディレクトリ（backnumber・first_step_ruby）は号のページ無しで記事だけ載る。
 #
-# 一ページぶん: id・種類（volume / article）・号・URL・題・記事の frontmatter の著者（authors: / guests:）・
+# 一ページぶん: id・種類（volume / article）・号・URL・タイトル・記事の frontmatter の著者（authors: / guests:）・
 # 号の目次の紹介文・データの警告（GitHub が無い・紹介文が無い 等）。
 # 画面の検査（はみ出し・読めない画像 等）は shoot.mjs が足す。紹介文の崩れは _site があれば tools/profile_lint.rb の結果も足す。
 

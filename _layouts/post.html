@@ -6,7 +6,7 @@
     {% include renewal_header.html %}
     {% if page.tags contains 'index' %}
     {%- comment -%} 号のページ。目次は本文の中で include される index_toc.md が組む。
-        誌の紹介と号の添え書き（page.volume.lead）は頭の題字の段に出すので、本文からは外す {%- endcomment %}
+        誌の紹介と号の添え書き（page.volume.lead）は頭のタイトルの段に出すので、本文からは外す {%- endcomment %}
     {%- capture vol_copy %}<p>『るびま』は、Ruby に関する技術記事はもちろんのこと、Rubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。</p>{% endcapture %}
     <main class="volume">
       {% include volume/hero.html v=page.volume %}
@@ -35,7 +35,7 @@
           {%- if my_series %}<a class="kicker-series" href="{{ base }}{{ site.baseurl }}/series/{{ my_series.tag }}/">{{ my_series.title }}</a>{% endif -%}
         </p>
         {%- endif %}
-        {%- comment -%} 巻頭言は題（headline）だけを出す。本文の頭の見出しは _plugins/foreword_title.rb が外してある {%- endcomment %}
+        {%- comment -%} 巻頭言はタイトル（headline）だけを出す。本文の頭の見出しは _plugins/foreword_title.rb が外してある {%- endcomment %}
         <h1 class="article-title"{% if page.headline_id %} id="{{ page.headline_id | escape }}"{% endif %}>{% if page.headline %}{{ page.headline | escape }}{% else %}{{ page.title }}{% endif %}</h1>
         {%- comment -%} 縦罫は飾りなので、読み上げでも項目の切れ目が伝わるよう ul / li で組む
             （list-style: none の ul は Safari が一覧扱いをやめるので role="list" を明示） {%- endcomment %}
@@ -65,7 +65,7 @@
 
         <div class="article-rail-col article-chrome">
           <aside class="article-rail">
-            {%- comment -%} 柱が貼り付いたら一番上に題を出す（js/renewal.js） {%- endcomment %}
+            {%- comment -%} 柱が貼り付いたら一番上にタイトルを出す（js/renewal.js） {%- endcomment %}
             <div class="rail-title"><a href="#" tabindex="-1">{{ page.title }}{% if page.headline %}：{{ page.headline | escape }}{% endif %}{% include icon_chevron.html dir="up" %}</a></div>
             {%- if page.author_list.size > 0 or page.credit_list.size > 0 %}
             {% include article/rail_author.html %}

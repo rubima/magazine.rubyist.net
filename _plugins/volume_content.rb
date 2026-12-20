@@ -40,7 +40,7 @@ module Rubima
           heading.remove
         end
       end
-      # 0001〜0004 号の頭の「## Rubyist Magazine 0002号」は題字の段と重なるので外す。
+      # 0001〜0004 号の頭の「## Rubyist Magazine 0002号」はタイトルの段と重なるので外す。
       # 創刊号は創刊のあいさつの節なので、目次の前までを section.vol-greeting にくるむ
       body.children.to_a.each do |heading|
         next unless heading.name == "h2" && heading.text.strip.match?(/\ARubyist Magazine\s*(?:\d+\s*号|創刊号)\z/)

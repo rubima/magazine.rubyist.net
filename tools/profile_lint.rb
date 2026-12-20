@@ -79,7 +79,7 @@ module ProfileLint
     s.include?("'") ? "concat('#{s.split("'").join("', \"'\", '")}')" : "'#{s}'"
   end
 
-  # [[規則, URL, 題, 名前, 抜粋], ...] と、見た紹介文の数を返す
+  # [[規則, URL, タイトル, 名前, 抜粋], ...] と、見た紹介文の数を返す
   def scan(site)
     rows = []
     notes = 0

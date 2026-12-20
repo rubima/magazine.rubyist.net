@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# デザインの決め事（DESIGN.md・AGENTS.md「スタイリングの掟」）から外れた所を css/renewal.css と JS から洗い出す。ビルドは要らない。
+# デザインの決め事（DESIGN.md・AGENTS.md「スタイリングのルール」）から外れた所を css/renewal.css と JS から洗い出す。ビルドは要らない。
 #
 #   ruby tools/design_lint.rb              # lint 違反・見ておく例外の一覧と、認めた例外の件数
 #   ruby tools/design_lint.rb --summary    # 件数だけ

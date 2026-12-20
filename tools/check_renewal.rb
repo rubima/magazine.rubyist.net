@@ -78,14 +78,14 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
     end
   end
 
-  # 巻頭言の題を記事の頭へ移しても、元の見出しに向けた URL が同じ id に着地する
+  # 巻頭言のタイトルを記事の頭へ移しても、元の見出しに向けた URL が同じ id に着地する
   site.posts.docs.select { |post| post.data['headline'] }.each do |post|
     heading = Nokogiri::HTML.fragment(originals.fetch(post.url)).element_children.first
     next unless heading && %w[h1 h2 h3].include?(heading.name) && heading['id']
 
     id = heading['id']
     page = document.call(post.url)
-    check.call(page.at_css('h1.article-title')['id'] == id, "#{post.url}: 巻頭言の題に元の id=#{id} が引き継がれていない")
+    check.call(page.at_css('h1.article-title')['id'] == id, "#{post.url}: 巻頭言のタイトルに元の id=#{id} が引き継がれていない")
     check.call(page.css('[id]').count { |node| node['id'] == id } == 1, "#{post.url}: 巻頭言の id=#{id} が欠落または重複")
     check.call(page.css('#post-body [id]').none? { |node| node['id'] == id }, "#{post.url}: 移した見出しが本文にも残っている（#{id}）")
   end
@@ -311,7 +311,7 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
   by_url = search_index['p'].to_h { |e| [e['u'], e] }
   site.posts.docs.select { |post| post.data['headline'] && !post.data['tags'].include?('index') }.each do |post|
     entry = by_url[post.url]
-    check.call(entry && entry['t'].include?(post.data['headline']), "search.json: 巻頭言 #{post.url} の headline が題に入っていない")
+    check.call(entry && entry['t'].include?(post.data['headline']), "search.json: 巻頭言 #{post.url} の headline がタイトルに入っていない")
   end
   site.posts.docs.select { |post| !post.data['tags'].include?('index') && Array(post.data['author_list']).empty? && Array(post.data['credit_list']).any? }.each do |post|
     entry = by_url[post.url]

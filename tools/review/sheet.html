@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Old+Mincho:wght@700&display=swap">
 <style>
-/* 検分帳: 左に号の索引、右に一ページ一枚の札（画面写真・データ・判定）。るびまの紙と Ruby 赤をそのまま借りる */
+/* 検分帳: 左に号の索引、右に一ページ一枚のカード（画面写真・データ・判定）。るびまの紙と Ruby 赤をそのまま借りる */
 :root {
   --bg: #faf9f5; --paper: #ffffff; --soft: #f1efe7; --ink: #1f1e1b; --sub: #726e64; --line: #e4e1d6;
   --ruby: #ae1a2f; --ruby-soft: #f8e9ec; --ok: #2f6b45; --ok-soft: #e3efe6; --warn: #8a5a00; --warn-soft: #f6ecd5;
@@ -131,7 +131,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <button class="chip" data-filter="warn" aria-pressed="false" id="f-warn">警告あり</button>
       <button class="chip" data-hideinfo aria-pressed="false" id="f-info">お知らせ（info）を隠す</button>
     </div>
-    <p class="note" id="note">各札で「OK」か「直す」を押し、直すところはメモに書いてください。判定は Claude が読み戻して直し、変わったページだけ撮り直します。</p>
+    <p class="note" id="note">各カードで「OK」か「直す」を押し、直すところはメモに書いてください。判定は Claude が読み戻して直し、変わったページだけ撮り直します。</p>
   </div>
 </header>
 
@@ -278,7 +278,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     });
 
     // 判定を押した後でメモを書いた時も保存する（押した瞬間のメモしか届かず、後から書いた字が消えていた）。
-    // 打っている最中に保存すると、db の更新で札が描き直されて手元の字が飛ぶので、枠から出た時に保存する
+    // 打っている最中に保存すると、db の更新でカードが描き直されて手元の字が飛ぶので、枠から出た時に保存する
     memo.addEventListener("input", () => { if (verdicts[k]?.verdict) status.textContent = "メモは枠から出ると保存します"; });
     memo.addEventListener("blur", () => {
       const cur = verdicts[k];

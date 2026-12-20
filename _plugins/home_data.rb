@@ -4,10 +4,10 @@
 #   first_image  … 本文冒頭の画像（/images/ からの相対パス。実在するものだけ）
 #   volume_num   … 所属号 "0065"（articles/NNNN/ 配下の記事だけ）
 #   volume_url   … その号の目次の URL
-#   volume_label … 特集号（号数の無い号）の記事にだけ。号の題
+#   volume_label … 特集号（号数の無い号）の記事にだけ。号のタイトル
 #   toc_child    … 号の目次に載っていない子ページ（連載の 2 ページ目・添削のソース等）。シリーズの一覧とおすすめに出さない
 #   author_list / credit_list / guest_list … 書いた人・役割つきの人・登場する人。frontmatter の authors: / guests: から
-#   headline     … 巻頭言の題（本文の頭の見出し）。地の文から始まる巻頭言は frontmatter の headline: で与える
+#   headline     … 巻頭言のタイトル（本文の頭の見出し）。地の文から始まる巻頭言は frontmatter の headline: で与える
 #   ogp_image    … OGP 画像のファイル名（拡張子無し）。未生成の間は "default" へフォールバックする
 #
 # 常設ページ（layout: page の page.data）に足すもの: author_list / credit_list / guest_list（記事と同じ形）
@@ -471,7 +471,7 @@ module Rubima
 
     POP_ITEMS = 3
 
-    # 番号のある号は num を、特集号は name を js/renewal.js が題字に組む
+    # 番号のある号は num を、特集号は name を js/renewal.js がタイトルに組む
     def pop_of(volume)
       posts = volume["posts"]
       {

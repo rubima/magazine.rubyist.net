@@ -2,22 +2,22 @@
 # OGP 画像（1200x630）を images/ogp/ に焼く。記事・号の目次ごとに一枚と、それ以外のページ用の default.jpg。
 #
 #   cd tools/ogp && npm install                       # 初回だけ（Playwright。手元の Chrome を使う）
-#   bundle exec ruby tools/generate_ogp.rb                       # 中身が変わった札だけ
-#   bundle exec ruby tools/generate_ogp.rb --dry-run             # 焼く札を並べるだけ
+#   bundle exec ruby tools/generate_ogp.rb                       # 中身が変わった OGP 画像だけ
+#   bundle exec ruby tools/generate_ogp.rb --dry-run             # 焼く画像を並べるだけ
 #   bundle exec ruby tools/generate_ogp.rb --force               # 全部焼き直し
-#   bundle exec ruby tools/generate_ogp.rb --force --kind volume # 号の札だけ焼き直し（article / volume / generic）
+#   bundle exec ruby tools/generate_ogp.rb --force --kind volume # 号の OGP 画像だけ焼き直し（article / volume / generic）
 #   bundle exec ruby tools/generate_ogp.rb --only articles-0065-0065-ForeWord,default
 #
-# 札の中身は Jekyll にサイトを読ませて、plugin が配る値（_plugins/home_data.rb の headline・published_on・volume・
+# OGP 画像の中身は Jekyll にサイトを読ませて、plugin が配る値（_plugins/home_data.rb の headline・published_on・volume・
 # author_list 等）から作る。サイトの画面と同じ値になるように、ここで決め事を持ち直さない。
 # 組みは tools/ogp/card.html、撮影は tools/ogp/shoot.mjs（Playwright + Chrome。字は Google Fonts から読むのでネットが要る）。
 #
 # 焼いた画像はリポジトリにコミットする（Cloudflare のビルドに Chrome が無いため）。
-# どの札をどの中身で焼いたかは tools/ogp/digests.json に残し、次回は中身の変わった札だけ焼く。
+# どの画像をどの中身で焼いたかは tools/ogp/digests.json に残し、次回は中身の変わった画像だけ焼く。
 #
-# 同じ札を焼いても JPEG のバイト列は毎回少し揺れる（Chrome が可変フォントの字を描くたびに縁の画素が揃わない）。
-# 揺れだけの差分をコミットに混ぜないよう、雛形（card.html・shoot.mjs）は札ごとの digest に入れない。
-# 雛形を変えたら警告だけ出すので、見た目の変わる札を --force（--kind・--only で絞る）で焼く。--force で焼くと雛形の変更は済みになる。
+# 同じ画像を焼いても JPEG のバイト列は毎回少し揺れる（Chrome が可変フォントの字を描くたびに縁の画素が揃わない）。
+# 揺れだけの差分をコミットに混ぜないよう、雛形（card.html・shoot.mjs）は画像ごとの digest に入れない。
+# 雛形を変えたら警告だけ出すので、見た目の変わる画像を --force（--kind・--only で絞る）で焼く。--force で焼くと雛形の変更は済みになる。
 
 require "jekyll"
 require "json"
@@ -39,7 +39,7 @@ KINDS = (i = ARGV.index("--kind")) ? ARGV[i + 1].to_s.split(",") : nil
 DESCRIPTION = "『るびま』は、Ruby に関する技術記事はもちろんのこと、\nRubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。"
 # 常設のページ（First Step Ruby・バックナンバー）はファイル名に仮の日付（2000 年の元日）が付いている。創刊より前の日付は出さない
 FOUNDED_ON = "2004-09-01"
-# 号の札の概要に並べる記事の数。本棚の札（_plugins/home_data.rb の POP_ITEMS）と揃える
+# 号の OGP 画像の概要に並べる記事の数。本棚のカード（_plugins/home_data.rb の POP_ITEMS）と揃える
 POP_ITEMS = 3
 
 abort "先に cd tools/ogp && npm install" unless File.directory?(File.join(OGP_DIR, "node_modules", "playwright"))
@@ -102,7 +102,7 @@ cards = site.posts.docs.map do |post|
 end
 cards << { "kind" => "generic", "slug" => "default", "description" => DESCRIPTION }
 
-# 札の中身か、載せる画像が変われば焼き直す。画像は大きさだけ見る（差し替えはまず大きさが変わる）
+# OGP 画像の中身か、載せる画像が変われば焼き直す。画像は大きさだけ見る（差し替えはまず大きさが変わる）
 template_digest = Digest::SHA256.hexdigest(%w[card.html shoot.mjs].map { |f| File.read(File.join(OGP_DIR, f)) }.join)
 digest_of = lambda do |card|
   files = [card["photo"], *card["photos"], *Array(card["authors"]).map { |a| a["face"] }].compact
@@ -119,8 +119,8 @@ todo = cards.select do |card|
 end
 
 if saved["template"] != template_digest && !FORCE
-  warn "雛形（tools/ogp/card.html・shoot.mjs）が前に焼いた時から変わっています。中身の変わった札しか焼きません。" \
-       "見た目の変わる札を --force で焼き直してください（--kind article,volume,generic か --only で絞れる）"
+  warn "雛形（tools/ogp/card.html・shoot.mjs）が前に焼いた時から変わっています。中身の変わった画像しか焼きません。" \
+       "見た目の変わる画像を --force で焼き直してください（--kind article,volume,generic か --only で絞れる）"
 end
 
 # macOS は名前の大文字小文字を区別しないので、slug の大文字小文字だけが変わると古い名前のファイルに上書きされる。
@@ -129,16 +129,16 @@ slugs = cards.map { |c| c["slug"] }
 stale = Dir[File.join(OUT, "*.jpg")].map { |f| File.basename(f, ".jpg") } - slugs
 renamed, stale = stale.partition { |s| slugs.any? { |slug| slug.casecmp?(s) } }
 warn "大文字小文字だけ違う名前の画像（git mv で slug の名前に直す）: #{renamed.join(', ')}" if renamed.any?
-warn "札の無い画像（記事を消した・動かした時の残り。要らなければ消す）: #{stale.join(', ')}" if stale.any?
+warn "対になるページの無い画像（記事を消した・動かした時の残り。要らなければ消す）: #{stale.join(', ')}" if stale.any?
 
 if todo.empty?
-  puts "焼き直す札はありません（#{cards.size} 枚）"
+  puts "焼き直す画像はありません（#{cards.size} 枚）"
   exit
 end
 
 if DRY_RUN
   puts todo.map { |c| c["slug"] }
-  puts "焼く札: #{todo.size} / #{cards.size} 枚（--dry-run なので焼いていない）"
+  puts "焼く画像: #{todo.size} / #{cards.size} 枚（--dry-run なので焼いていない）"
   exit
 end
 

@@ -1,7 +1,7 @@
 // 検分帳の撮影と画面の検査。pages.rb の一覧のページを全部開き、撮って、崩れを測る。
 //
 //   cd tools/review && npm install                         # 初回だけ（Playwright。手元の Chrome を使うのでブラウザの取得は要らない）
-//   bundle exec jekyll serve --port 4001                    # 別の窓で
+//   bundle exec jekyll serve --port 4001                    # 別のウィンドウで
 //   bundle exec ruby tools/review/pages.rb 0055 … > tmp/review/pages.json
 //   node tools/review/shoot.mjs tmp/review/pages.json tmp/review/out [--base http://localhost:4001] [--only id,id] [--check-only]
 //   --thumb: 編集部と共有する検分帳（tools/kenbuncho）用。画面の検査は同じだけやり、絵は一ページ一枚だけ
@@ -18,7 +18,7 @@
 //   - 書いた人のいる記事なのに、文末の枠や柱の「書いた人」が出ていない
 //   - 本文目次の撤去で、元の目次や直前の見出しへのアンカーを失っている
 //   - 顔の数が authors: の GitHub の人数より少ない
-//   - 号のページ: 目次のカードの題が空・紹介文がはみ出す
+//   - 号のページ: 目次のカードのタイトルが空・紹介文がはみ出す
 
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -138,7 +138,7 @@ async function inspect(page, kind, label, sourceHtml) {
     if (kind === "volume") {
       for (const c of document.querySelectorAll(".vol-toc .card")) {
         const t = c.querySelector(".card-title, h2, h3");
-        if (!t || !t.textContent.trim()) out.push({ level: "error", msg: `${label}: 目次のカードの題が空（${c.querySelector("a")?.getAttribute("href") ?? "?"}）` });
+        if (!t || !t.textContent.trim()) out.push({ level: "error", msg: `${label}: 目次のカードのタイトルが空（${c.querySelector("a")?.getAttribute("href") ?? "?"}）` });
       }
     }
     return out;
