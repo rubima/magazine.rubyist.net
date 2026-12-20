@@ -283,7 +283,7 @@
     return name;
   }
 
-  // 中身は本棚の号概要ポップ（js/renewal.js）と同じ札。並びだけ CSS で横に開く
+  // 中身は本棚の号概要ポップ（js/renewal.js）と同じチップ。並びだけ CSS で横に開く
   function showVolBanner(vol) {
     volBannerEl.textContent = '';
     if (!vol) {
@@ -314,7 +314,7 @@
     if (vol.i && vol.i.length) {
       side.appendChild(el('span', 'pop-articles', vol.i.concat(vol.r ? ['ほか…'] : []).join(' / ')));
     }
-    // 札全体が一つのリンクなので、入れ子の a にせず飾りの span で「見る」を添える
+    // チップ全体が一つのリンクなので、入れ子の a にせず飾りの span で「見る」を添える
     var more = el('span', 'section-more search-vol-more', vol.n + ' 号を見る');
     more.insertAdjacentHTML('beforeend', CHEVRON);
     side.appendChild(more);
