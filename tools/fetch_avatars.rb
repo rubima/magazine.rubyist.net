@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby
 # 著者アバターのスナップショット
 #
-# 記事の frontmatter（authors: / guests:）の github: を舐めて、著者の顔を images/authors/<login>.webp に 160px 角で焼く。
+# 記事の frontmatter（authors: / guests:）の github: を舐めて、著者のアバターを images/authors/<login>.webp に 160px 角で焼く。
 # _plugins/home_data.rb がこのファイルの実在を見て icon に昇格させる。焼いていない人は GitHub への直リンクで出る。
 #
 #   ruby tools/fetch_avatars.rb              # 無いものだけ
@@ -9,7 +9,7 @@
 #
 # 【運用の注意】
 # - generate_ogp.rb と同じく ImageMagick (magick) 依存・macOS ローカルで実行してコミットする運用
-# - 本人のアカウント削除や改名で取れなくなった顔は、既に焼いてあるものがそのまま残る（消すのは人の判断）
+# - 本人のアカウント削除や改名で取れなくなったアバターは、既に焼いてあるものがそのまま残る（消すのは人の判断）
 
 require 'yaml'
 require 'date'
@@ -37,7 +37,7 @@ def fetch(url, limit = 5)
   end
 end
 
-# 160px 角の webp に整形。GitHub 既定の identicon（2 色）は顔として扱わない
+# 160px 角の webp に整形。GitHub 既定の identicon（2 色）はアバターとして扱わない
 def bake(bytes, out)
   tmp = "#{out}.src"
   File.binwrite(tmp, bytes)

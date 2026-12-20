@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.getElementById('post-body');
 
-  // 文字を伴う見出しの画像だけを話者アイコンにする。画像だけの見出しはスライドや画面写真なので寸法を保つ
+  // 文字を伴う見出しの画像だけを話者アイコンにする。画像だけの見出しはスライドや画面写真なのでサイズを保つ
   if (body) {
     body.querySelectorAll('h2, h3, h4').forEach(function (h) {
       if (!h.textContent.trim()) return;
@@ -80,8 +80,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // md の目次が効いている記事（#markdown-toc）も、柱の目次と二度出しになるので本文から外す。
-  // そのぶん柱の目次を md の目次と同じ深さ（h4 以下も）まで拾う
+  // md の目次が効いている記事（#markdown-toc）も、サイドバーの目次と二度出しになるので本文から外す。
+  // そのぶんサイドバーの目次を md の目次と同じ深さ（h4 以下も）まで拾う
   var deepToc = false;
   if (body) {
     var mdToc = body.querySelector('#markdown-toc');
@@ -163,8 +163,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // 貼り付く目次: 狭幅の目次の枠（#toc-box）が窓の上へ去ってから、本文の末尾が窓の上へ去るまで出す。
-  // 柱を畳まない幅では CSS が消すので、枠は窓の下にも上にも出ず、ここは働かない。
+  // 貼り付く目次: 狭幅の目次の枠（#toc-box）がウィンドウの上へ去ってから、本文の末尾がウィンドウの上へ去るまで出す。
+  // サイドバーを畳まない幅では CSS が消すので、枠はウィンドウの下にも上にも出ず、ここは働かない。
   // 戻り値は watchCurrent が「いま」の見出しを配る口
   function stickTocBar(tocBox, hs) {
     var bar = document.getElementById('toc-bar');
@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // 画面の上から 120px の線より上に頭が来た最後の見出しを「いま」とする。
-  // 柱の目次が枠の中で転がる時は、いまの項目が枠の外に出ないよう枠だけ転がす（窓は動かさない）
+  // サイドバーの目次が枠の中で転がる時は、いまの項目が枠の外に出ないよう枠だけ転がす（ウィンドウは動かさない）
   function watchCurrent(hs, tocs, onCurrent) {
     var LINE = 120;
     var items = tocs.map(function (toc) { return toc.querySelectorAll('li'); });
@@ -262,7 +262,6 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
-// ---------- トップの本棚 ----------
 // データは Liquid が焼いた #shelf-data
 (function () {
   var scroller = document.querySelector('.shelf-scroller');
@@ -294,7 +293,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var pop = document.createElement('div');
   pop.className = 'shelf-pop vol-chip';
   pop.setAttribute('aria-hidden', 'true');
-  // 中身は背ごとに body の方だけ作り直す。覗くるびまくんは札に据え置き（作り直すと動きが頭から始まってちらつく）
+  // 中身は背ごとに body の方だけ作り直す。覗くるびまくんはチップに据え置き（作り直すと動きが頭から始まってちらつく）
   var popBody = el('div', 'shelf-pop-body');
   pop.appendChild(popBody);
   var kun = document.getElementById('shelf-kun');
@@ -309,7 +308,6 @@ document.addEventListener('DOMContentLoaded', function () {
   document.body.appendChild(pop);
   var hideTimer, peekTimer, poyoTimer, poyoFrame;
 
-  // 角から出きったら、ぽよっと一回り膨らんで弾んで戻り、そのあと右・左と見回して正面に戻るのを 6 秒ごとに繰り返す。
   // 輪郭はヘッダと同じ作り（rkBody・RK_DIRS は下のるびまくんの節）: 見ている向きの角をバネでゆるめ、膨らむほど角丸もゆるむ。
   // ぽよっのバネはヘッダのぷるぷるより柔らかく（固さ 200・減衰 8）、横に少し多めに膨らませる。目の移りは CSS の --look-x が受け持つ
   var KYORO = [[0.6, 0], [1.3, 1], [2.0, -1], [2.7, 0]];   // 見回し一巡の中の [秒, 向き]。一巡 6 秒
@@ -351,7 +349,7 @@ document.addEventListener('DOMContentLoaded', function () {
     poyoFrame = requestAnimationFrame(step);
   }
 
-  // 札が開いたままの間に一度だけ顔を出させる。閉じたら引っ込めて、次に開いた時はまた待つ
+  // チップが開いたままの間に一度だけ顔を出させる。閉じたら引っ込めて、次に開いた時はまた待つ
   function close() {
     pop.classList.remove('is-open', 'is-peek');
     clearTimeout(peekTimer);
@@ -387,7 +385,6 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!d) return;
     clearTimeout(hideTimer);
     popBody.textContent = '';
-    // 写真の無い号は写真の枠ごと出さず、文字を札の幅いっぱいに流す
     if (d.photo) {
       var photo = el('span', 'pop-photo');
       // 写真はポップを開いた瞬間に src を差す（棚ぜんぶの写真を先読みしない）
@@ -415,7 +412,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var h = pop.offsetHeight;
     var left = Math.min(Math.max(r.left + r.width / 2 - w / 2, 16), window.innerWidth - w - 16);
     var top = r.top - h - 14;
-    if (top < 8) top = r.bottom + 14;   // 上に収まらない時は下へ
+    if (top < 8) top = r.bottom + 14;
     pop.style.left = left + 'px';
     pop.style.top = top + 'px';
     // 弾む起点は背表紙の真上（下に出た時は真下）。端に寄せて置いた時も背の方から湧いて見える
@@ -445,10 +442,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 })();
 
-// ---------- スクロールで入ってくる一枚 ----------
-// 窓の下にあるタイルだけを伏せ（.is-reveal）、窓に入ったら .is-revealed で出す（動きは CSS）。
-// 最初から窓の中にあるものは伏せない。読み込んだ瞬間にちらつかせず、上の方は待たせずに読ませる。
-// 記事の本文には掛けない（読んでいる最中に字や図が遅れて出ると邪魔になる）
+// ウィンドウの下にあるカードだけを伏せ（.is-reveal）、ウィンドウに入ったら .is-revealed で出す（動きは CSS）。
+// 最初からウィンドウの中にあるものは伏せない。読み込んだ瞬間にちらつかせず、上の方は待たせずに読ませる。
 (function () {
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var items = document.querySelectorAll('.card, .bn-spread, .section-head, .shelf-head, .home-about');
@@ -471,10 +466,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 })();
 
-// ---------- 記事の写真をそっと出す ----------
-// 本文は読む場所なので、弾ませも浮かせもせず、フェードだけ。読み込み終わりのパッと出るガタつきを均す程度の濃さ。
 // 掛けるのは表示幅 240px 以上の画像だけ（本文の img は段落の中でも一枚ずつ塊で出る）。
-// 話者アイコン・書影の並び・回り込み・表の中は外す。
 // 本文の後始末（.heading-icon / .img-row の印付け）が済んでから選ぶので、先に登録された DOMContentLoaded の後に走らせる
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.getElementById('post-body');
@@ -484,7 +476,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function eligible(img) {
     return !img.closest('table, h1, h2, h3, h4, h5, h6, .img-row') && !/\b(right|left)\b/.test(img.className);
   }
-  // 寸法は読み込むまで分からないので、伏せておいて窓に入った時に決める。読めなかった画像は代わりの字を見せる
+  // サイズは読み込むまで分からないので、伏せておいてウィンドウに入った時に決める。読めなかった画像は代わりの字を見せる
   function settle(img) {
     if (!img.complete) {
       img.addEventListener('load', function () { settle(img); }, { once: true });
@@ -510,7 +502,6 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
-// ---------- 配色スイッチ ----------
 // 状態の正は <html data-theme>（'light' / 'dark'、無し = OS に合わせる）。
 // 初回の当て込みは renewal_head.html のインラインスクリプト（描画前）
 (function () {
@@ -597,7 +588,7 @@ function springPill(seg, buttons) {
     seg.style.setProperty('--pill-h', h + 'px');
     pops.forEach(function (p, i) { buttons[i].firstChild.style.transform = 'scale(' + p.x + ')'; });
   }
-  // 止まったら CSS の位置へ返す。寸法の折り目（900px）や狭幅のメニュー開閉を JS で追わずに済む
+  // 止まったら CSS の位置へ返す。サイズの折り目（900px）や狭幅のメニュー開閉を JS で追わずに済む
   function rest() {
     raf = 0;
     seg.classList.remove('is-springy');
@@ -633,7 +624,6 @@ function springPill(seg, buttons) {
   };
 }
 
-// ---------- ヘッダのドロップダウン ----------
 // 広い画面は CSS だけ（hover / focus-within）。狭幅（≤900px）は親リンクのタップで .is-open を付け外し、
 // この時は親リンクで一覧へ飛ばない（パネル底の「一覧へ」が出口）
 (function () {
@@ -673,7 +663,6 @@ function springPill(seg, buttons) {
   closeAll();
 })();
 
-// ---------- 狭幅のメニュー ----------
 // ≤900px はナビをヘッダ下のパネルに畳む。Esc で閉じた時はボタンへ焦点を戻す
 (function () {
   var header = document.querySelector('.site-header');
@@ -703,7 +692,6 @@ function springPill(seg, buttons) {
   else if (mq.addListener) mq.addListener(onChange);   // Safari 13 以前
 })();
 
-// ---------- ヘッダの検索窓: 空欄で Esc を押したらフォーカスを外して畳む ----------
 (function () {
   document.querySelectorAll('.site-search input[name="q"]').forEach(function (inp) {
     inp.addEventListener('keydown', function (e) {
@@ -712,8 +700,7 @@ function springPill(seg, buttons) {
   });
 })();
 
-// ---------- 柱の一番上の題 ----------
-// 本文の列（#article-main）の頭が柱の sticky の線（40px）より上へ去ったら .is-stuck を付け、題を出す
+// 本文の列（#article-main）の頭がサイドバーの sticky の線（40px）より上へ去ったら .is-stuck を付け、タイトルを出す
 (function () {
   var rail = document.querySelector('.article-rail');
   var main = document.getElementById('article-main');
@@ -736,7 +723,6 @@ function springPill(seg, buttons) {
   });
 })();
 
-// ---------- トップのヒーローの写真の升 ----------
 // 升 i は (i + shift) 枚目を出す。shift を一つ進めるたびに、升を一つずつ少し遅らせて送るので、写真が升を順繰りに渡っていく
 // （写真が 6 枚あれば、同じ写真が二つの升に同時に出ることは無い）。
 // 5 秒を超えて勝手に動くものには止める手段が要る（WCAG 2.2.2）ので一時停止ボタンを付け、
@@ -783,8 +769,7 @@ function springPill(seg, buttons) {
   sync();
 })();
 
-// ---------- バックナンバー一覧の年の目次 ----------
-// 数え方は記事の柱の目次（watchCurrent）と同じ。一番上ではどの段も線を越えないので、最初の年を灯しておく
+// 数え方は記事のサイドバーの目次（watchCurrent）と同じ。一番上ではどの段も線を越えないので、最初の年を灯しておく
 (function () {
   var nav = document.querySelector('.bn-years');
   if (!nav) return;
@@ -819,7 +804,6 @@ function springPill(seg, buttons) {
   update();
 })();
 
-// ---------- 号の写真帯 ----------
 (function () {
   var reel = document.querySelector('.vol-reel:not(.vol-reel-still)');
   var toggle = reel && reel.querySelector('.vol-reel-toggle');
@@ -842,8 +826,8 @@ function springPill(seg, buttons) {
   if (motion.addEventListener) motion.addEventListener('change', stopOnReduce);
   else if (motion.addListener) motion.addListener(stopOnReduce);
 
-  // 写真の列は「半分」を二つ並べて半分ずつ送るので、半分が窓より狭いとループの終わりに右端が空く。
-  // 半分の幅を測り、窓に届くまで中身を繰り返して足す
+  // 写真の列は「半分」を二つ並べて半分ずつ送るので、半分がウィンドウより狭いとループの終わりに右端が空く。
+  // 半分の幅を測り、ウィンドウに届くまで中身を繰り返して足す
   var track = reel.querySelector('.vol-reel-track');
   var unitN = parseInt(getComputedStyle(reel).getPropertyValue('--reel-n'), 10) || 0;
   var unit = Array.prototype.slice.call(track.children, 0, unitN);
@@ -875,7 +859,6 @@ function springPill(seg, buttons) {
   toggle.hidden = false;
 })();
 
-// ---------- 号の横移動 ----------
 // 載った側を data-pager に書くだけで、隠す・出すは CSS
 (function () {
   var band = document.querySelector('.vol-hero-band.is-paged');
@@ -905,7 +888,6 @@ function springPill(seg, buttons) {
   band.addEventListener('mouseleave', function () { band.removeAttribute('data-pager'); });
 })();
 
-// ---------- るびまガチャ ----------
 // 記事末尾のおすすめ欄で、最新号の代わりにランダムな号を見せる（#gacha-data から引く）。JS 無しでは最新号のまま
 (function () {
   var el = document.getElementById('rubima-gacha');
@@ -979,8 +961,6 @@ function springPill(seg, buttons) {
   el.appendChild(a);
 })();
 
-// ---------- 本文の外部リンクを新しいタブで ----------
-// るびまの外へ出るリンクだけ。原稿に target が書いてあればそれを尊重する
 (function () {
   var home = ['magazine.rubyist.net', location.host];
   document.querySelectorAll('.post-body a[href], .article-body a[href]').forEach(function (a) {
@@ -995,11 +975,9 @@ function springPill(seg, buttons) {
 })();
 
 // ---------- ヘッダ・ヒーローの角のるびまくん（_includes/rubimakun.svg） ----------
-// 瞬き・ぷるぷる・目線は間をばらして「たまに」（初めて見えた時だけ、ふよふよしながら二度続けて瞬く）。マウスが近くに来た時だけ、目線がポインタを追う。
 // 輪郭の d は rAF で毎フレーム作り直す: ゆっくり巡る角丸の揺らぎに、見ている向きの角をゆるめる分と、
 // ぷるぷる（輪郭だけの潰れと角丸の震え。目は据え置き）をバネで足す
 // （SMIL では足し込みができず、CSS の d: path() は Safari が動かない）。
-// 視差効果を減らす設定では何も足さない。窓から外れている間とタブが裏の間は止める
 var RK_BASE = [19, 28, 33, 28, 19];
 // 各角の、顔の真ん中（0, 120）から見た向き。目線との内積が正の角ほど、最大 RK_LOOSEN ゆるめる
 var RK_DIRS = [[91, -120], [182, -29], [0, 183], [-182, -29], [-91, -120]].map(function (v) {
@@ -1040,7 +1018,7 @@ function rkLife(svg, poke) {
   var timers = {}, seen = true, running = false, frame = 0;
   var following = 0;   // ポインタを追っている間は、最後に動いた時刻。気まぐれの目線はその間お休み
 
-  var CYCLE = 9000;   // RK_SHAPES を 9 秒で一巡
+  var CYCLE = 9000;
   var dirs = RK_DIRS, LOOSEN = RK_LOOSEN;
   var look = [0, 0];
   var bias = [0, 0, 0, 0, 0], vel = [0, 0, 0, 0, 0];
@@ -1091,7 +1069,6 @@ function rkLife(svg, poke) {
       once('is-blinking');
       if (Math.random() < 0.25) setTimeout(function () { once('is-blinking'); }, 260);
     }],
-    // 斜め上・斜め下を見て、ときどき正面に戻る
     look: [2800, 6000, function () {
       if (following && Date.now() - following < 2500) return;
       following = 0;
@@ -1104,8 +1081,7 @@ function rkLife(svg, poke) {
   var loop = function (k) {
     timers[k] = setTimeout(function () { acts[k][2](); loop(k); }, rand(acts[k][0], acts[k][1]));
   };
-  // 初めて窓に入った時だけ、ふよふよしながらぱちぱちっと二度瞬いて「動く」と気づかせる。
-  // ふよふよは普段のぷるぷるより遅く柔らかく（気づかせたいだけで、驚かせたくない）。そのあと普段の瞬きの番に渡す。
+  // 初めてウィンドウに入った時だけ、ふよふよしながらぱちぱちっと二度瞬いて「動く」と気づかせる。
   // 途中で止められたら、次に見えた時にやり直す
   var GREET = [700, 260];
   var greeted = false;
@@ -1182,11 +1158,7 @@ rkLife(document.querySelector('.site-header .rubimakun'), document.querySelector
 rkLife(document.querySelector('.hero-curl .rubimakun'), document.querySelector('.hero-curl'));
 
 // ---------- フッタの波とるびまくん（_includes/renewal_footer.html の .footer-sea） ----------
-// footer が窓に入った時と、ポインタが footer の上端に触れた時（タッチは上端のそばを押した時）に一度ずつ。
 // 水面は 8px ごとの柱を波動方程式で解く。左端の板を一定の周期で揺らして規則正しい波を送り、右の壁で返す。
-// 波頭がるびまくんの所に来たら、押し上げた水の盛り上がりからちゃぷんと顔を出してぷるっ、しばらくぷかぷか浮いて、
-// ちょっと飛び上がってから勢いよくじゃぶっと潜る。
-// 出入りで水面を押して波紋が広がり、しぶきは速さの向きに伸びた雫で描く。最後に減衰を強めて凪がせる。
 // 動いていない間は何も描かず rAF も回さない。終わってから COOL ミリ秒は鳴らない。
 // 視差効果を減らす設定では一度も動かさない（CSS も海ごと消す）
 (function () {
@@ -1296,14 +1268,12 @@ rkLife(document.querySelector('.hero-curl .rubimakun'), document.querySelector('
         k.surfaced = true;
         for (var s = 0; s < 4; s++) spawn(k.x + (s % 2 ? 1 : -1) * rand(0.25, 0.5) * kunW, SEA_UP - hx, (s % 2 ? 1 : -1) * rand(30, 110), -rand(160, 260));
       }
-      // 頂で止まって、ぷるっとしてからしばらくぷかぷか浮く
       if (k.vy <= 0) { k.phase = 'float'; k.floatAt = t; k.floatY = k.y - hx; jigVel = 1.5; }
     } else if (k.phase === 'float') {
       // 水面と一緒に揺れ、浮力でゆっくり上下する。ちらっと左上を見て正面に戻り、一度瞬き
       k.y = heightAt(k.x) + k.floatY + 1.6 * Math.sin((t - k.floatAt) * 7);
       if (!k.blinked && t - k.floatAt > 0.78) { k.blinked = true; kun.classList.add('is-blinking'); }
       if (t - k.floatAt > FLOAT) {
-        // ちょっと飛び上がる
         k.phase = 'hop';
         k.vy = Math.sqrt(2 * G * kunH * 0.5);
         jigVel = -1.1;
@@ -1317,11 +1287,9 @@ rkLife(document.querySelector('.hero-curl .rubimakun'), document.querySelector('
       } else {
         k.vy -= G * dt;
       }
-      // 飛び上がった頂を過ぎたら、蹴るように勢いをつけて潜る
       if (k.phase === 'hop' && k.vy < 0) { k.phase = 'dive'; k.vy -= 260; }
       k.y += k.vy * dt;
       hx = heightAt(k.x);
-      // 頭まで沈む所でじゃぶっ
       if (k.phase === 'dive' && k.y + kunH < hx) {
         k.phase = 'sink';
         k.sinkAt = t;
@@ -1430,18 +1398,18 @@ rkLife(document.querySelector('.hero-curl .rubimakun'), document.querySelector('
     h = new Float32Array(N); v = new Float32Array(N); f = new Float32Array(N);
     kunH = kun.getBoundingClientRect().height || 44;
     kunW = kunH * 348 / 294;
-    // 右端から測る。窓が狭すぎて左へはみ出す時は、左の端に体ひとつぶん残す
+    // 右端から測る。ウィンドウが狭すぎて左へはみ出す時は、左の端に体ひとつぶん残す
     x0 = Math.max(kunW, W - (parseFloat(getComputedStyle(sea).getPropertyValue('--jumper-right')) || 0) - kunW / 2);
     ix0 = col(x0);
     k = { x: x0, y: -kunH * 0.95, vy: 0, phase: 'wait' };
-    muni = Math.random();   // 毎回ちがう形から
+    muni = Math.random();
     t = 0; last = 0; acc = 0; damp = 0.6; jig = 0; jigVel = 0; prevH = 0; quietAt = 0;
     air.style.visibility = 'visible';
     frame = requestAnimationFrame(tick);
   };
   if (reduce.addEventListener) reduce.addEventListener('change', function () { if (reduce.matches && running) finish(); });
 
-  // 窓の下から 120px 入ったら。出きったら次に入る時まで待つ
+  // ウィンドウの下から 120px 入ったら。出きったら次に入る時まで待つ
   if ('IntersectionObserver' in window) {
     var armed = true;
     new IntersectionObserver(function (entries) {

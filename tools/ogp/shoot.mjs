@@ -4,7 +4,7 @@
 //   node tools/ogp/shoot.mjs <cards.json> <出力先>
 //
 // 成功した slug を一行ずつ標準出力に返す（generate_ogp.rb がそれだけを済みとして記録する）。
-// 読めない画像があった札は警告を標準エラーに出し、撮ってはおく（顔の頭文字・写真の無い組みに倒れるわけではないので気づけるように）。
+// 読めない画像があった OGP 画像は警告を標準エラーに出し、撮ってはおく（アバターの頭文字・写真の無い組みに倒れるわけではないので気づけるように）。
 
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -35,7 +35,7 @@ await page.goto(template);
 let failed = 0;
 for (const [i, card] of cards.entries()) {
   try {
-    // 前の札の画像や字の測り値を持ち越さないよう、一枚ごとに開き直す
+    // 前の一枚の画像や字の測り値を持ち越さないよう、一枚ごとに開き直す
     if (i > 0) await page.goto(template);
     const broken = await page.evaluate((c) => window.render(c), card);
     if (broken.length) console.error(`画像が読めない: ${card.slug}: ${broken.join(", ")}`);

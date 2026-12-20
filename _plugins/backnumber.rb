@@ -24,7 +24,6 @@ module Rubima
       CGI.unescapeHTML(html.gsub(/<[^>]+>/, "")).gsub(/\s+/, " ").strip
     end
 
-    # リンク一つ（今の回は太字）だけの行でなければ nil
     def item(li)
       inner = li.strip.sub(%r{\A<p>(.*)</p>\z}m, '\1').strip
       if (m = inner.match(%r{\A<a\b[^>]*\bhref="([^"]*)"[^>]*>(.*?)</a>\z}m))
@@ -54,7 +53,7 @@ module Rubima
     HALF_RE = /\A(.*?)[\s　]*(?:[【\[（(][\s　]*([^】\]）)\s　]{1,6}編)[\s　]*[】\]）)]|([前中後]編))\z/
 
     # 連載名の繰り返しを畳み、回の印（「第 N 回」「最終回」「前編」等）を ord に分ける。
-    # 印を外して題が残らなければ連載名を出す。「第 N 回」があれば前編・後編は題に残す
+    # 印を外してタイトルが残らなければ連載名を出す。「第 N 回」があれば前編・後編はタイトルに残す
     def label_of(text, trim, name)
       rest = text
       rest = rest[trim.size..] if trimmable?(text, trim)
@@ -70,7 +69,7 @@ module Rubima
         ord = label
         label = ""
       end
-      # 「(初級編)」だけでは題にならないので、連載名を戻す
+      # 「(初級編)」だけではタイトルにならないので、連載名を戻す
       label = "#{name} #{label}" if label.match?(/\A[(（][^)）]*[)）]\z/)
       label = name if label.empty? && ord
       { "num" => num, "ord" => ord, "label" => label.empty? ? text : label }

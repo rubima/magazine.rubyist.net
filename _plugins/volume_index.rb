@@ -1,7 +1,7 @@
 # 号の目次（*-index.md）から「この号の記事と、目次に書かれたその記事の紹介」を引く。difficulty.rb と summary.rb が使う。
 #
 # 目次の書き方は 2 通り:
-#   - 本文: 「### …[題]({% post_url articles/NNNN/記事 %})」の見出しから次の見出しまで（0064 号まで）
+#   - 本文: 「### …[タイトル]({% post_url articles/NNNN/記事 %})」の見出しから次の見出しまで（0064 号まで）
 #   - frontmatter: articles_in_volume の id と comment
 # その号の記事にだけ配る。常設記事（FirstStepRuby 等）は毎号違う紹介が付くので配らない。
 

@@ -50,7 +50,7 @@ schemes=(${=SCHEMES-light dark})
 shot() { # $1=root $2=page $3=width $4=outfile $5=scheme
   local pcs=1; [[ $5 == dark ]] && pcs=0   # blink の PreferredColorScheme: 0=dark / 1=light
   local url="file://$1/$2" win=$3
-  # headless の窓は 500px より狭くならない（--window-size=375 でも innerWidth は 500 のまま、
+  # headless のウィンドウは 500px より狭くならない（--window-size=375 でも innerWidth は 500 のまま、
   # 撮れるのは 500px 画面の左 375px）。狭い幅はその幅の iframe に入れて撮る——iframe の中の
   # メディアクエリは iframe の幅で効く
   if (( $3 < 500 )); then

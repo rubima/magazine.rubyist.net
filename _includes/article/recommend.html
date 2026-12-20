@@ -7,11 +7,9 @@
 {%- if page.volume_num -%}
   {%- assign col_title = page.volume_num | append: ' 号' -%}
   {%- assign col_url = page.volume_url -%}
-  {%- comment -%} where は plugin が後付けした volume_num を拾えない（0 件になる）ので where_exp で {%- endcomment -%}
   {%- assign vnum = page.volume_num -%}
   {%- assign col_src = site.data.home.posts | where_exp: "p", "p.volume_num == vnum" -%}
 {%- elsif page.volume_label and page.volume_url -%}
-  {%- comment -%} 特集号（号数の無い号。preRubyKaigi2010 等）の記事は、号の題で同じ列を出す {%- endcomment -%}
   {%- assign col_title = page.volume_label -%}
   {%- assign col_url = page.volume_url -%}
   {%- assign vurl = page.volume_url -%}
@@ -23,7 +21,7 @@
 {%- for p in col_src -%}
   {%- if col_posts.size >= 4 -%}{%- break -%}{%- endif -%}
   {%- if p.id == page.id or p.tags contains 'index' or p.toc_child -%}{%- continue -%}{%- endif -%}
-  {%- if col_url -%}{%- comment -%} 同じ号の列は毎号入る定型枠（巻頭言・編集後記）を外す（トップの一覧と同じ） {%- endcomment -%}
+  {%- if col_url -%}
     {%- if p.tags contains 'ForeWord' or p.tags contains 'EditorsNote' -%}{%- continue -%}{%- endif -%}
   {%- endif -%}
   {%- assign col_posts = col_posts | push: p -%}

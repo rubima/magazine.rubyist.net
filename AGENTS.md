@@ -28,9 +28,8 @@ bundle install
 bundle exec jekyll build                  # _site/ に生成
 bundle exec jekyll serve --port 4001      # ローカル確認
 bundle exec ruby tools/check_renewal.rb   # 退行検査（PR の前に手で回す。CI では走らない）
-ruby tools/convention_lint.rb             # 書き方の掟だけを一瞬で見る（check_renewal にも入っている）
-ruby tools/design_lint.rb                 # デザインの掟の違反と、トークンを通らない生の値の一覧（違反と例外の増加は check_renewal にも入っている）
-ruby tools/design_lint.rb --update-baseline   # 例外が減った時に基準（tools/design_lint_baseline.yml）を下げる
+ruby tools/convention_lint.rb             # 書き方のルールだけを一瞬で見る（check_renewal にも入っている）
+ruby tools/design_lint.rb                 # デザインのルールの違反と、許可の一覧に無い生の値（見ておく）の一覧。認めた例外は件数だけ（check_renewal にも入っている）
 ```
 
 - 記事のリンクを直してマージしたら、renewal の上で `bundle exec ruby tools/kenbuncho/relink.rb --since HEAD~1` を回す（検分帳のリンク切れの欄を、そのページだけ送り直す。`tools/kenbuncho/README.md`）
@@ -52,7 +51,7 @@ ruby tools/design_lint.rb --update-baseline   # 例外が減った時に基準�
 | `_data/` | `series.yml`（シリーズ台帳。足すと `/series/<tag>/` ができる） |
 | `css/renewal.css` | 全スタイル。素の CSS 一本・ビルド無し |
 | `js/renewal.js` / `js/search.js` | 本文の DOM の後始末・ヘッダ・スライドショー等 / サイト内検索 |
-| `tools/` | `check_renewal.rb`（退行検査）・`convention_lint.rb`（書き方の掟）・`design_lint.rb` と `design_lint_baseline.yml`（デザインの掟と例外の棚卸し・例外の件数の上限）・`profile_lint.rb`（著者枠の崩れ）・`kaikan.rb`（WIP 号の index 生成）・`ship.rb`（刊行用の表紙・雛形生成）・`generate_ogp.rb` と `ogp/`（OGP 画像。焼いて `images/ogp/` にコミットする）・`review/` と `kenbuncho/`（検分帳。`tools/kenbuncho/README.md`）・`people_merges.yml`（人の名寄せの正本） |
+| `tools/` | `check_renewal.rb`（退行検査）・`convention_lint.rb`（書き方のルール）・`design_lint.rb` と `design_lint_allow.yml`（デザインのルール と例外の棚卸し・理由つきで認めた例外の一覧）・`profile_lint.rb`（著者枠の崩れ）・`kaikan.rb`（WIP 号の index 生成）・`ship.rb`（刊行用の表紙・雛形生成）・`generate_ogp.rb` と `ogp/`（OGP 画像。焼いて `images/ogp/` にコミットする）・`review/` と `kenbuncho/`（検分帳。`tools/kenbuncho/README.md`）・`people_merges.yml`（人の名寄せの正本） |
 | `proto/` | デザインの試作。サイトには出さない |
 | `DESIGN.md` | デザイン憲法（コンセプト・五箇条・トンマナ・禁じ手） |
 | `articles/NNNN/_posts/` | 記事（`YYYY-MM-DD-名前.md`）と号 index（`*-index.md`） |
@@ -64,7 +63,7 @@ ruby tools/design_lint.rb --update-baseline   # 例外が減った時に基準�
    frontmatter のメタデータは機械で足してよい
 2. **書き手が置いた並びを動かさない**。写真の位置も原稿のうち。JS で組み替えない
 3. **編集部の運用を重くしない**。新機能は「yml に足すだけ」「マージするだけ」に寄せる
-4. **幅は二段構え**: 記事本文 740px（`--container-article`）、タイル面 1080px。柱と並ぶ広い画面（1121px 以上）では本文を 764px にして、本文の字の左端と柱の地の右端をタイル面の 1080px に揃える
+4. **幅は二段構え**: 記事本文 740px（`--container-article`）、カード面 1080px。サイドバーと並ぶ広い画面（1121px 以上）では本文を 764px にして、本文の字の左端とサイドバーのベースの右端をカード面の 1080px に揃える
 5. **WIP 号**: 号 index の frontmatter `wip: true` で「編集中」表示 + noindex + 目次の自動収集。
    Ship = 巻頭言と `articles_in_volume` を書いて `wip` を外す
 
@@ -82,10 +81,36 @@ ruby tools/design_lint.rb --update-baseline   # 例外が減った時に基準�
 禁じ手: トリッキーなナビゲーション / 主張しすぎるアニメーション / 時代遅れに見える懐古 / 本文より目立つ装飾。
 具体の決め事（ヒーロー写真・本棚の装丁・るびまくんなど）も `DESIGN.md` にある。新しく決めたらそこを書き換える。
 
-## コメントと文書の掟
+## 用語
 
-1. **コメントは WHY だけ**: 理由・罠・受け渡しの約束（include の引数、plugin が配る値）・テストの意図。
-   コードを読めば分かる説明は書かない
+コメント・手引き・PR で使う呼び名。旧い呼び名は `tools/convention_lint.rb` が落とす（同じ字で別の意味の言葉は拾わない）。
+新しく呼び名を決めたら、この表に足す。
+
+| 使う | 使わない | 指す物 |
+|---|---|---|
+| トークン | 段 | `:root` の `--text-*` / `--space-*` などの値。段落・二段組・「一段深い紙」の段は別の言葉なのでそのまま |
+| サイドバー | 柱 | 記事ページの右の列（`.article-rail`）と、バックナンバーの右の年の目次。「るびまの柱」のような別の意味の柱はそのまま |
+| アバター | 顔 | 著者の写真の丸（`author_face.html`・`.noface`）。記事・号のカードの写真はサムネイル。「書き手の顔が見える」「顔を出す」・るびまくんの顔・似顔絵はそのまま |
+| サイズ | 寸法 | 箱・画像・アイコンの大きさ |
+| ベース | 地・素地 | 下に敷く面とその色（ベースの色・ベースを敷く・ベースの板）と、要素の素の状態（`base` 層）。地の文・着地・地域・地図は別の言葉なのでそのまま |
+| ウィンドウ | 窓 | ブラウザの表示域（「ウィンドウの幅」） |
+| ルール | 掟 | 人が守る決め事も、機械で落とす検査（`convention_lint.rb` / `design_lint.rb`）の中身も「ルール」。道具そのものは lint |
+| タイトル | 題・題字 | 記事・号・一覧・節のタイトル。副題はサブタイトル |
+| カード | 札 | 記事の一枚（`.card` / `.vol-card`）・巻頭言の一枚（`.vol-foreword`）・検分帳の一枚 |
+| チップ | 札 | 号の案内の小さな一枚（`.vol-chip`） |
+| ラベル | 札 | 小さな印（`.sign-role`・`.hero-badge` など） |
+| OGP 画像 | 札 | OGP の一枚 |
+
+## コメントと文書のルール
+
+1. **コメントは、書いていないと次の人が困ることだけ**。残すのは三つ:
+   - **罠**: 知らずに直すと壊れること（ブラウザの癖・層や詳細度の勝ち負け・読み飛ばされる書き方・計算の都合で動かせない値）
+   - **よそとの約束**: このファイルだけ読んでも見えない受け渡し（JS が付ける class・plugin が配る値・include の引数・テストの意図）
+   - **出どころの見えない数字**: 足し算や実測で決めた値。`calc()` で式に書けるなら、コメントでなく式にする
+
+   書かないもの: コードを読めば分かる説明、見出し代わりの名札、見た目を選んだ理由と経緯（PR に残る）、
+   lint と許可の一覧（`tools/design_lint_allow.yml`）・この手引きに書いてある決まりの繰り返し。
+   templates 層の節の頭の `/* ---------- ファイル名 ---------- */` は目印なので残す
 2. **コメントに経緯を書かない**: Issue / PR の番号、日付、誰の判断か、試してやめた案。それはコミットと PR に書く
    （`tools/convention_lint.rb` が落とす）
 3. **ファイルの役目は、そのファイルの頭のコメントに短く書く**。この手引きには場所の地図だけを置く
@@ -97,7 +122,7 @@ ruby tools/design_lint.rb --update-baseline   # 例外が減った時に基準�
 
 ## 書いた人（authors:）の決め方
 
-書いた人の欄は「**記事の文を書いた人**」の欄。顔・GitHub・紹介文は一人を指す前提で作ってある。クレジットを漏れなく拾う場ではない。
+書いた人の欄は「**記事の文を書いた人**」の欄。アバター・GitHub・紹介文は一人を指す前提で作ってある。クレジットを漏れなく拾う場ではない。
 
 **入れる**
 - 本文の「書いた人：」の行、節ごとの「書いた人」の欄、本文末の署名（署名に並ぶ人は、一部の節しか書いていなくても全員）
@@ -125,12 +150,12 @@ X のハンドルは `tools/people_merges.yml` の `x:` に置く。ただし紹
 4. 名前を替えたら `tools/people_merges.yml` にも足す
 5. 紹介文（`profile:`）の切れたリンクは張り替えない（当時の本人の文として残す）
 
-## スタイリングの掟
+## スタイリングのルール
 
 `css/renewal.css` 一本を手で書く。
 
 1. **層は三つ**（`@layer base, components, templates;`。詳細度より層の順が先に効く）
-   - `base` … 要素の素地
+   - `base` … 要素のベース
    - `components` … 部品・md 語彙・JS が付け外しする状態
    - `templates` … テンプレの一点物。`_layouts` / `_includes` のファイルごとに節を切る。components より常に勝つ
 2. **md（記事本文・号 index）から使う class は components 層**
@@ -146,16 +171,17 @@ X のハンドルは `tools/people_merges.yml` の `x:` に置く。ただし紹
    部品の側に素の `@media (prefers-color-scheme: dark)` を書かない（OS がダークでスイッチを「ライト」にした人にだけ効く）
 8. **字の大きさは rem、余白・幅・罫は px**。rem はブラウザの文字の大きさの設定に付いていく。
    px の値が読めるよう `calc(13.5rem / 16)` と書く（16px は `1rem`）。
-   px の箱に収める字（顔の頭文字・背表紙など）と、窓の幅で決める `clamp()` の字は px のまま
-11. **字の大きさ・行送り・字間・余白・角丸・影・重なり順は `:root` の段（`--text-*` / `--leading-*` / `--tracking-*` / `--space-*` / `--radius-*` / `--shadow-*` / `--z-*`）から選ぶ**。
-   段の外の値を書く前に、近い段で足りないか確かめる。段の外の値は `tools/design_lint.rb` の「例外」に並び、
-   種類ごとの件数が基準（`tools/design_lint_baseline.yml`）より増えると `check_renewal.rb` が落とす。
-   どうしても段の外が要る時は、PR に理由を書いて基準を上げる（`--update-baseline`）。減らした時も基準を下げる
-   段を増やす時は `:root` に足す（部品の側で新しい生の値を増やさない）
-9. **見出しと題は `word-break: auto-phrase`**（文節で折る）。見出しは base 層でまとめて当ててある。
+   px の箱に収める字（アバターの頭文字・背表紙など）と、ウィンドウの幅で決める `clamp()` の字は px のまま
+11. **字の大きさ・行送り・字間・余白・角丸・影・重なり順は `:root` のトークン（`--text-*` / `--leading-*` / `--tracking-*` / `--space-*` / `--radius-*` / `--shadow-*` / `--z-*`）から選ぶ**。
+   トークンの外の値を書く前に、近いトークンで足りないか確かめる。トークンの外の値は `tools/design_lint.rb` が拾い、
+   許可の一覧（`tools/design_lint_allow.yml`）に無いものが一つでもあると「見ておく」に並んで `check_renewal.rb` が落とす。
+   どうしてもトークンの外が要る時は、一覧の理由の組にその場所（セレクタと値）を足す。合う組が無ければ理由ごと組を足す（理由は一覧が正本。CSS の側には書かない）。
+   一覧は値でなく場所で照らす（同じ値の崩れを素通りさせない）。値を直して例外でなくなったら一覧の行も消す（残すと落ちる）
+   トークンを増やす時は `:root` に足す（部品の側で新しい生の値を増やさない）
+9. **見出しとタイトルは `word-break: auto-phrase`**（文節で折る）。見出しは base 層でまとめて当ててある。
    説明文と地の文には掛けない（行末まで詰めて流す）。一行ずつ帯や行に組んで見せる飾りの文（ヒーローのコピーの帯・フッタの寄稿の案内）は見出しの側
 10. **明朝（`--font-serif` / `--font-display`）には `letter-spacing: var(--tracking-serif)` と
-   `font-feature-settings: var(--feature-serif)` を必ず添える**（書かないと親の字間を継ぐ。仮ロゴ `.brand-logo` の字間だけ別）
+   `font-feature-settings: var(--feature-serif)` を必ず添える**（書かないと親の字間を継ぐ。ロゴ `.brand-logo` の字間だけ別）
 
 ## 罠
 
@@ -189,5 +215,5 @@ X のハンドルは `tools/people_merges.yml` の `x:` に置く。ただし紹
 
 **スクリーンショット（Chrome headless）**
 - **OS のダークモードを拾う**。ライトで撮るなら `--blink-settings=preferredColorScheme=1`
-- **窓は 500px より狭くならない**。狭い幅は iframe に入れて撮る（`tools/shot-compare.sh` がそうしている）
+- **ウィンドウは 500px より狭くならない**。狭い幅は iframe に入れて撮る（`tools/shot-compare.sh` がそうしている）
 - ダークの検分は、OS の配色とスイッチが逆向きの組み合わせも見る（Playwright の `emulateMedia({ colorScheme })`）

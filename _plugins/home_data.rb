@@ -4,10 +4,10 @@
 #   first_image  … 本文冒頭の画像（/images/ からの相対パス。実在するものだけ）
 #   volume_num   … 所属号 "0065"（articles/NNNN/ 配下の記事だけ）
 #   volume_url   … その号の目次の URL
-#   volume_label … 特集号（号数の無い号）の記事にだけ。号の題
+#   volume_label … 特集号（号数の無い号）の記事にだけ。号のタイトル
 #   toc_child    … 号の目次に載っていない子ページ（連載の 2 ページ目・添削のソース等）。シリーズの一覧とおすすめに出さない
 #   author_list / credit_list / guest_list … 書いた人・役割つきの人・登場する人。frontmatter の authors: / guests: から
-#   headline     … 巻頭言の題（本文の頭の見出し）。地の文から始まる巻頭言は frontmatter の headline: で与える
+#   headline     … 巻頭言のタイトル（本文の頭の見出し）。地の文から始まる巻頭言は frontmatter の headline: で与える
 #   ogp_image    … OGP 画像のファイル名（拡張子無し）。未生成の間は "default" へフォールバックする
 #
 # 常設ページ（layout: page の page.data）に足すもの: author_list / credit_list / guest_list（記事と同じ形）
@@ -17,7 +17,7 @@
 #   volume_toc … 目次原稿の順のまま役どころで分けた目次: forewords / features・middle・rest（上ほど大きく組む）/ extras / afterwords / missing
 #
 # site.data.home に足すもの:
-#   posts        … 全記事の新しい順。並べ替えは Liquid でやらずここから取る（Liquid の sort は 1 キーで同日の順が保証されない）
+#   posts        … 全記事の新しい順
 #   series_posts … シリーズの tag → 記事（toc_child は除く）
 #   latest / recent / recent_list / hotlinks / regional … トップと最新記事一覧の各節
 #   latest_foreword … 最新号の巻頭言（volume_toc の forewords の 1 件と同じ形。目次原稿に巻頭言の無い号は nil）
@@ -39,7 +39,6 @@ module Rubima
     IMAGE_NAME_RE = %r{([^\s/()"'#?]+\.(?:jpe?g|png|gif|webp))}i
     VOLUME_DIR_RE = %r{\Aarticles/([^/]+)/_posts/}
     NUMBERED_TITLE_RE = /\ARubyist Magazine (\d{4}) 号\z/
-    # 毎号入る定型枠。トップの一覧からは外す
     BOILERPLATE_TAGS = %w[index ForeWord EditorsNote].freeze
     FOUNDED = [2004, 9].freeze
 
@@ -49,7 +48,6 @@ module Rubima
       @ogp_files = File.directory?(ogp_dir) ? Dir.children(ogp_dir).to_h { |name| [name, true] } : {}
       site.posts.docs.each { |p| decorate(p) }
       site.pages.each { |pg| decorate_people(pg) if pg.data["layout"] == "page" }
-      # ファイル名の日付は地域会議レポートだと開催日に寄せてあり、公開順とずれるので公開日で数える。
       # パスまで見ると、同じ日の連載は本編が先頭に決まる
       posts = @posts = site.posts.docs.sort_by { |p| [p.data["published_on"], p.date, p.relative_path] }.reverse
 
@@ -92,7 +90,7 @@ module Rubima
         "volumes" => published,
         "shelf" => with_year_marks(published),
         "shelf_pop" => published.to_h { |v| [v["key"], pop_of(v)] },
-        "volume_count" => published.size,   # 特集号も一冊と数える（号数は最新号を見れば分かるので、棚の冊数の方を出す）
+        "volume_count" => published.size,   # 特集号も一冊と数える
         "volume_years" => published.map { |v| v["year"] }.uniq,
         "years_since" => ((site.time.year * 12 + site.time.month) - (FOUNDED[0] * 12 + FOUNDED[1])) / 12,
       }
@@ -106,7 +104,6 @@ module Rubima
       end
     end
 
-    # 目次に載っていない同じ号の記事は、本編からリンクされる子ページ。目次の無い号（WIP 号）は判定しない
     def mark_toc_children(indexes, by_dir)
       indexes.each do |idx|
         curated = Array(idx.data["articles_in_volume"]).filter_map { |x| x["id"] if x.is_a?(Hash) }
@@ -191,7 +188,6 @@ module Rubima
       (Rubima::PublishedOn.parse_created_on(post.data["created_on"]) || post.date).strftime("%Y-%m-%d")
     end
 
-    # 本文の一枚目がカードに向かない記事のために、frontmatter の thumbnail_image: で差し替えられる
     def thumbnail_image(post)
       path = post.data["thumbnail_image"].to_s.strip.sub(%r{\A/?images/}, "")
       return nil if path.empty?
@@ -200,7 +196,6 @@ module Rubima
       nil
     end
 
-    # リンク切れを掴まないよう実在を確かめる
     def first_image(post)
       post.content.to_s.scan(IMAGE_RE) do |(path)|
         next if path.include?("title_mark")
@@ -214,7 +209,7 @@ module Rubima
       nil
     end
 
-    # tools/fetch_avatars.rb が焼いた顔（手で置いた png / jpg も）。無ければ nil で、author_face.html が GitHub 直リンク → 頭文字の丸へ倒す
+    # tools/fetch_avatars.rb が焼いたアバター（手で置いた png / jpg も）。無ければ nil で、author_face.html が GitHub 直リンク → 頭文字の丸へ倒す
     FACE_EXTS = %w[webp png jpg jpeg].freeze
     def local_face(stem)
       return nil if stem.to_s.empty?
@@ -250,7 +245,6 @@ module Rubima
       newest = newest.reject do |p|
         (tags_of(p) & BOILERPLATE_TAGS).any? || p.relative_path.start_with?("articles/first_step_ruby/")
       end
-      # 記事の並びは目次原稿の順（号のページと、トップ・バックナンバー等の一覧を揃える。推したい記事は目次の上へ書く）。
       # 写真は目次の順と切り離して新しい順のまま選ぶ（映えるのはイベントレポートの写真なので）
       photo_order = newest
       members = curated.empty? ? newest : newest.sort_by { |p| curated.index(p.id) }
@@ -273,7 +267,7 @@ module Rubima
         "slides" => (cover_photos = slides_of(covers, photo_order, COVER_PHOTO_MAX)).first(SLIDE_MAX),
         "cover_photos" => cover_photos,
         "lead" => (lead_of(idx) if num),
-        # 地色 = 号数 % 3、節目（創刊号 + 10 号毎）は赤、判型 = 号数 % 4
+        # ベースの色 = 号数 % 3、節目（創刊号 + 10 号毎）は赤、判型 = 号数 % 4
         "bind" => if num.nil? then "wide"
                   elsif n == 1 || (n % 10).zero? then "red"
                   else %w[a b c][n % 3]
@@ -282,7 +276,7 @@ module Rubima
       }
     end
 
-    # 号の写真（トップの表紙タイル・号のページの頭の帯・バックナンバーの見開き）。hero_image があれば指定順に頭へ固定。
+    # 号の写真（トップのヒーローの写真・号のページの頭の帯・バックナンバーの見開き）。hero_image があれば指定順に頭へ固定。
     # hero_image は記事に紐づかないので url 無し
     SLIDE_MAX = 5
     # トップのヒーローの写真の升（3 列 × 2 段）。slides と同じ選び方で数だけ多く取る（頭の SLIDE_MAX 枚は slides と同じ）
@@ -299,7 +293,6 @@ module Rubima
       @site.find_converter_instance(Jekyll::Converters::Markdown).convert(body).strip
     end
 
-    # hero_image は 1 枚の文字列でも複数枚の配列でも受け付ける
     def hero_images_of(idx)
       Array(idx.data["hero_image"]).filter_map do |raw|
         path = raw.to_s.strip.sub(%r{\A/?images/}, "")
@@ -351,7 +344,7 @@ module Rubima
       end
     end
 
-    # gem を足さずに JPEG の寸法を SOF から読む。読めなければ nil（＝拾う側に倒す）
+    # gem を足さずに JPEG のサイズを SOF から読む。読めなければ nil（＝拾う側に倒す）
     def jpeg_size(file)
       File.open(file, "rb") do |f|
         return nil unless f.read(2) == "\xFF\xD8".b
@@ -455,7 +448,6 @@ module Rubima
       [articles.first(2), articles[2, m] || [], articles[(2 + m)..] || []]
     end
 
-    # 頭の行が見出しの時だけ拾う。地の文から始まる号は題なし
     def headline_of(post)
       post.content.to_s.each_line do |line|
         text = line.strip
@@ -479,7 +471,7 @@ module Rubima
 
     POP_ITEMS = 3
 
-    # 番号のある号は num を、特集号は name を js/renewal.js が題字に組む
+    # 番号のある号は num を、特集号は name を js/renewal.js がタイトルに組む
     def pop_of(volume)
       posts = volume["posts"]
       {
