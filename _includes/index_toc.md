@@ -23,7 +23,7 @@ articles_in_volume:
 - comment キーがある場合は目次に表示します
 
 行き先の無いお知らせ（連載の休載など）の場合、
-- id も url も書かず、title キーだけ指定します (必須)。目次にはリンク無しで題と comment だけ出ます
+- id も url も書かず、title キーだけ指定します (必須)。目次にはリンク無しでタイトルと comment だけ出ます
 
 【リニューアル】振り分けは _plugins/home_data.rb が済ませて page.volume_toc に配る（目次原稿の順は変えない）。
 articles_in_volume が無い（= wip の）号では、同じ号ディレクトリの記事を新しい順に自動で並べる。

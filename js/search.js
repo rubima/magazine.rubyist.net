@@ -1,7 +1,7 @@
 // サイト内検索。search.html だけが読む。
 // 明示的な号数（0042・42号・第42号）はその号の目次へ移り、素の数字は号への案内とキーワード検索を並べて出す。
 // キーワードは空白区切りの AND。大文字小文字と全角半角は区別しない（NFKC + 小文字）。
-// 並びは 題に当たり > 書いた人に当たり > 本文の当たりの数、同点は新しい順
+// 並びは タイトルに当たり > 書いた人に当たり > 本文の当たりの数、同点は新しい順
 (function () {
   var page = document.getElementById('search-page');
   if (!page) return;
@@ -94,7 +94,6 @@
     return indexPromise;
   }
 
-    // 失敗時はキャッシュを消して次回リトライできるようにする
   function loadChunk(i) {
     if (chunkState[i] === 2) return Promise.resolve();
     if (!chunkPromises[i]) {
@@ -124,7 +123,6 @@
     return n;
   }
 
-  // どれか一語でもどこにも無ければ -1
   function score(i, terms) {
     var p = index.p[i];
     var body = bodies[i];
@@ -150,7 +148,6 @@
     state.hits = hits;
   }
 
-  // 重複・包含するスパンはマージする
   function appendMarked(parent, text, terms) {
     if (!text) return;
     var lowText = text.toLowerCase();
@@ -283,7 +280,7 @@
     return name;
   }
 
-  // 中身は本棚の号概要ポップ（js/renewal.js）と同じ札。並びだけ CSS で横に開く
+  // 中身は本棚の号概要ポップ（js/renewal.js）と同じチップ。並びだけ CSS で横に開く
   function showVolBanner(vol) {
     volBannerEl.textContent = '';
     if (!vol) {
@@ -314,7 +311,7 @@
     if (vol.i && vol.i.length) {
       side.appendChild(el('span', 'pop-articles', vol.i.concat(vol.r ? ['ほか…'] : []).join(' / ')));
     }
-    // 札全体が一つのリンクなので、入れ子の a にせず飾りの span で「見る」を添える
+    // チップ全体が一つのリンクなので、入れ子の a にせず飾りの span で「見る」を添える
     var more = el('span', 'section-more search-vol-more', vol.n + ' 号を見る');
     more.insertAdjacentHTML('beforeend', CHEVRON);
     side.appendChild(more);

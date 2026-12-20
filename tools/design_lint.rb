@@ -1,47 +1,52 @@
 #!/usr/bin/env ruby
-# デザインの決め事（DESIGN.md・AGENTS.md「スタイリングの掟」）から外れた所を css/renewal.css と JS から洗い出す。ビルドは要らない。
+# デザインの決め事（DESIGN.md・AGENTS.md「スタイリングのルール」）から外れた所を css/renewal.css と JS から洗い出す。ビルドは要らない。
 #
-#   ruby tools/design_lint.rb              # 掟違反と例外の一覧
-#   ruby tools/design_lint.rb --summary            # 件数だけ
-#   ruby tools/design_lint.rb --update-baseline    # 例外の件数を基準ファイルに書く（減った時に下げる）
+#   ruby tools/design_lint.rb              # ルール違反・見ておく例外の一覧と、認めた例外の件数
+#   ruby tools/design_lint.rb --summary    # 件数だけ
 #
-# 掟違反（直す） … AGENTS.md に書いてある決め事を破っているもの。一件でもあれば終了コード 1
-# 例外（見ておく）… :root のトークン（色・字の大きさ・行送り・字間・余白・動き・角丸・影・重なりの段）を通らない生の値。直すか、トークンに昇格させるか、例外として認めるかを人が決める。
-#                   種類ごとの件数が基準（tools/design_lint_baseline.yml）より増えたら終了コード 1。新しい生の値を増やさず、減らす向きにだけ進めるための歯止め
+# ルール違反（直す） … AGENTS.md に書いてある決め事を破っているもの
+# 例外              … :root のトークン（色・字の大きさ・行送り・字間・余白・動き・角丸・影・重なり）を通らない生の値
+#   認めた例外      … 許可の一覧（tools/design_lint_allow.yml）に場所（セレクタと値）ごと理由つきで載っているもの。件数だけ出す
+#   見ておく        … 許可の一覧に無いもの。トークンから選び直すか、理由を書いて許可の一覧に載せる
+# ルール違反・見ておく例外・許可の一覧にあるのに CSS / JS に無い行のどれかがあれば終了コード 1（check_renewal.rb も落ちる）。
+# 値だけでなく場所で照らすのは、同じ値の崩れが別の所に出た時に素通りさせないため
 
+require "set"
 require "yaml"
 
 module DesignLint
   ROOT = File.expand_path("..", __dir__)
   CSS = "css/renewal.css"
   JS = %w[js/renewal.js js/search.js].freeze
+  ALLOW = "tools/design_lint_allow.yml"
 
-  # 狭幅の折り目は 900px と 480px の二つ（min-width で書く 901px / 481px はその裏）。1120px / 1121px は本文の幅を柱に揃える折り目（AGENTS.md「設計方針」4）
+  # 狭幅の折り目は 900px と 480px の二つ（min-width で書く 901px / 481px はその裏）。1120px / 1121px は本文の幅をサイドバーに揃える折り目（AGENTS.md「設計方針」4）
   BREAKPOINTS = %w[480px 481px 900px 901px 1120px 1121px].freeze
   # 丸（50%）と錠剤形（999px）は形の指定で、トークンにしなくても意味が読める
   RADIUS_SHAPES = %w[50% 999px 0].freeze
-  # 余白の段に乗せる性質。3px 以下の目の調整・負の張り出し・関数（calc() / clamp() / max() 等）の中は段の外に数えない。
+  # 余白のトークンに乗せる性質。3px 以下の目の調整・負の張り出し・関数（calc() / clamp() / max() 等）の中はトークンの外に数えない。
   # var() と並べて書いた生の値（`13px var(--space-md)`）は数える
   SPACING = /\A(margin|padding)(-(top|right|bottom|left|block|inline|block-start|block-end|inline-start|inline-end))?\z|\A(row-|column-)?gap\z/
+  # 折り目と JS の例外は宣言のセレクタを持たないので、許可の一覧ではこの名で場所を指す
+  MEDIA = "@media"
 
-  # 例外の種類。基準ファイル（BASELINE）の鍵にもなるので、鍵を変えたら基準も書き直す
+  # 例外の種類。許可の一覧（ALLOW）の鍵にもなるので、鍵を変えたら一覧も書き直す
   KINDS = {
     color: "色が生の値",
-    easing: "イージングが段の外（--ease-* を通らない）",
-    duration: "時間が段の外（--dur-* を通らない）",
-    font_size: "字の大きさが段の外（--text-* を通らない）",
+    easing: "イージングがトークンの外（--ease-* を通らない）",
+    duration: "時間がトークンの外（--dur-* を通らない）",
+    font_size: "字の大きさがトークンの外（--text-* を通らない）",
     font_px: "字の大きさが px（px の箱の字なら構わない）",
-    leading: "行送りが段の外（--leading-* を通らない）",
-    tracking: "字間が段の外（--tracking-* を通らない）",
+    leading: "行送りがトークンの外（--leading-* を通らない）",
+    tracking: "字間がトークンの外（--tracking-* を通らない）",
     font_family: "書体が生の値",
     radius: "角丸が生の値",
     shadow: "影が生の色で落ちている",
     z_index: "重なり順が層の外（--z-* を通らない 4 以上）",
-    space: "余白が段の外（--space-* を通らない 4px 以上）",
+    space: "余白がトークンの外（--space-* を通らない 4px 以上）",
     breakpoint: "折り目が決め事の外",
     js_state: "JS が付け外しする class が .is-* でない（状態なら .is-* に。目印の class なら構わない）",
   }.freeze
-  BASELINE = "tools/design_lint_baseline.yml"
 
   module_function
 
@@ -57,7 +62,12 @@ module DesignLint
     [lines[0...start], lines[start..].each_with_index.map { |l, i| [l, start + i + 1] }]
   end
 
-  # 宣言をひとつずつ、属するセレクタと行番号つきで返す。入れ子は掟で禁じているので @media / @layer の一段だけ見ればよい
+  # 許可の一覧と照らすセレクタの形。改行と字下げを一つの空白に畳む
+  def normalize(selector)
+    selector.gsub(/\s+/, " ").strip
+  end
+
+  # 宣言をひとつずつ、属するセレクタと行番号つきで返す。入れ子は AGENTS.md で禁じているので @media / @layer の一段だけ見ればよい
   def declarations(css)
     out = []
     stack = []
@@ -74,7 +84,7 @@ module DesignLint
         buf = +""
       when ";"
         prop, value = buf.split(":", 2)
-        out << { selector: stack.last.to_s, prop: prop.strip, value: value.strip, line: buf_line } if value && prop.strip.match?(/\A-?-?[\w-]+\z/)
+        out << { selector: normalize(stack.last.to_s), prop: prop.strip, value: value.strip, line: buf_line } if value && prop.strip.match?(/\A-?-?[\w-]+\z/)
         buf = +""
       else
         buf_line = line_no if buf.strip.empty? && !ch.match?(/\s/)
@@ -110,41 +120,42 @@ module DesignLint
     v
   end
 
+  # 例外を { kind:, selector:, value:, at: } の並びで返す。at は CSS なら行番号、JS なら "path:行"
   def exceptions(decls, body, js_text)
-    e = Hash.new { |h, k| h[k] = Hash.new { |hh, kk| hh[kk] = [] } }
+    e = []
+    add = ->(kind, d, value) { e << { kind: kind, selector: d[:selector], value: value, at: d[:line] } }
     decls.each do |d|
       next if d[:prop].start_with?("--")
-      value, n, prop = d[:value], d[:line], d[:prop]
+      value, prop = d[:value], d[:prop]
       # mask の色は透け具合だけが効く（黒でも白でも同じ）ので数えない
-      value.scan(/#\h{3,8}\b|rgba?\([^)]*\)/) { |c| e[:color][c.gsub(/\s+/, " ")] << n } unless prop.match?(/mask/)
+      value.scan(/#\h{3,8}\b|rgba?\([^)]*\)/) { |c| add.(:color, d, c.gsub(/\s+/, " ")) } unless prop.match?(/mask/)
       if prop.match?(/\A(transition|animation)/)
-        value.scan(/cubic-bezier\([^)]*\)|(?<![\w-])ease(?:-in-out|-in|-out)?\b/) { |m| e[:easing][m] << n }
-        value.scan(/(?<![\w-])\d*\.?\d+m?s\b/) { |m| e[:duration][m] << n unless m.match?(/\A0m?s\z/) }
+        value.scan(/cubic-bezier\([^)]*\)|(?<![\w-])ease(?:-in-out|-in|-out)?\b/) { |m| add.(:easing, d, m) }
+        value.scan(/(?<![\w-])\d*\.?\d+m?s\b/) { |m| add.(:duration, d, m) unless m.match?(/\A0m?s\z/) }
       end
       if prop == "font-size"
-        e[:font_size][value] << n if value.match?(/\A(calc\([\d.]+rem \/ 16\)|[\d.]+rem)\z/)
-        e[:font_px][value] << n if value.match?(/\A[\d.]+px\z/)
+        add.(:font_size, d, value) if value.match?(/\A(calc\([\d.]+rem \/ 16\)|[\d.]+rem)\z/)
+        add.(:font_px, d, value) if value.match?(/\A[\d.]+px\z/)
       end
-      e[:leading][value] << n if prop == "line-height" && !value.match?(/\Avar\(|\A(0|normal|inherit)\z/)
-      e[:tracking][value] << n if prop == "letter-spacing" && !value.match?(/\Avar\(|\A(0|normal|inherit)\z/)
-      e[:font_family][value] << n if prop == "font-family" && !value.match?(/\Avar\(|\Ainherit\z/)
-      e[:radius][value] << n if prop == "border-radius" && !value.start_with?("var(") && !RADIUS_SHAPES.include?(value)
-      e[:shadow][value] << n if prop == "box-shadow" && value.match?(/#\h{3,8}\b|rgba?\(/)
-      e[:z_index][value] << n if prop == "z-index" && value.match?(/\A\d+\z/) && value.to_i > 3
+      add.(:leading, d, value) if prop == "line-height" && !value.match?(/\Avar\(|\A(0|normal|inherit)\z/)
+      add.(:tracking, d, value) if prop == "letter-spacing" && !value.match?(/\Avar\(|\A(0|normal|inherit)\z/)
+      add.(:font_family, d, value) if prop == "font-family" && !value.match?(/\Avar\(|\Ainherit\z/)
+      add.(:radius, d, value) if prop == "border-radius" && !value.start_with?("var(") && !RADIUS_SHAPES.include?(value)
+      add.(:shadow, d, value) if prop == "box-shadow" && value.match?(/#\h{3,8}\b|rgba?\(/)
+      add.(:z_index, d, value) if prop == "z-index" && value.match?(/\A\d+\z/) && value.to_i > 3
       if SPACING.match?(prop) && !value.start_with?("--")
-        value.gsub(/(?<f>[\w-]*\((?:[^()]|\g<f>)*\))/, " ").split.each { |t| e[:space][t] << n if t.match?(/\A\d*\.?\d+px\z/) && t.to_f >= 4 }
+        value.gsub(/(?<f>[\w-]*\((?:[^()]|\g<f>)*\))/, " ").split.each { |t| add.(:space, d, t) if t.match?(/\A\d*\.?\d+px\z/) && t.to_f >= 4 }
       end
     end
     body.each do |line, n|
       next unless line =~ /@media\s*([^{]+)/
       query = $1.strip
-      widths = query.scan(/\d+px/)
-      e[:breakpoint][query] << n unless (widths - BREAKPOINTS).empty?
+      e << { kind: :breakpoint, selector: MEDIA, value: query, at: n } unless (query.scan(/\d+px/) - BREAKPOINTS).empty?
     end
     js_text.each do |path, text|
       text.each_line.with_index(1) do |line, n|
         line.scan(/classList\.(?:add|remove|toggle)\(['"]([\w-]+)/) do |(cls)|
-          e[:js_state][cls] << "#{path}:#{n}" unless cls.start_with?("is-")
+          e << { kind: :js_state, selector: path, value: cls, at: "#{path}:#{n}" } unless cls.start_with?("is-")
         end
       end
     end
@@ -161,66 +172,62 @@ module DesignLint
     [violations(raw, css, body, decls), exceptions(decls, body, js_text)]
   end
 
-  def counts(exceptions)
-    KINDS.keys.to_h { |id| [id.to_s, exceptions[id].values.sum(&:size)] }
+  # 許可の一覧を [{ why:, kind:, selector:, value: }] に開く。一覧の形は tools/design_lint_allow.yml の頭のコメント
+  def allowlist(root = ROOT)
+    path = File.join(root, ALLOW)
+    return [] unless File.exist?(path)
+    (YAML.safe_load_file(path) || []).flat_map do |group|
+      (group["at"] || {}).flat_map do |kind, places|
+        raise "#{ALLOW}: 知らない種類 #{kind}（#{KINDS.keys.join(' / ')} のどれか）" unless KINDS.key?(kind.to_sym)
+        places.map { |sel, value| { why: group["why"], kind: kind.to_sym, selector: normalize(sel.to_s), value: value.to_s } }
+      end
+    end
   end
 
-  def baseline(root = ROOT)
-    path = File.join(root, BASELINE)
-    File.exist?(path) ? YAML.safe_load_file(path) || {} : {}
+  # 例外を、許可の一覧にある物（認めた例外）と無い物（見ておく）に分け、一覧にあるのに使われていない行も返す
+  def sort_out(exceptions, allow)
+    key = ->(x) { [x[:kind], x[:selector], x[:value]] }
+    allowed_keys = allow.to_set { |a| key.(a) }
+    allowed, unlisted = exceptions.partition { |x| allowed_keys.include?(key.(x)) }
+    used = exceptions.to_set { |x| key.(x) }
+    [allowed, unlisted, allow.reject { |a| used.include?(key.(a)) }]
   end
 
-  # 基準より増えた例外。基準に無い種類は 0 件が基準
-  def increases(exceptions, root = ROOT)
-    base = baseline(root)
-    counts(exceptions).filter_map { |id, now| [id, base.fetch(id, 0), now] if now > base.fetch(id, 0) }
+  def where(x)
+    x[:at].is_a?(Integer) ? "#{CSS}:#{x[:at]}" : x[:at]
   end
 
-  # check_renewal.rb から呼ぶ。掟違反と、基準より増えた例外を一行ずつ返す
+  # check_renewal.rb から呼ぶ。ルール違反・見ておく例外・使われていない許可を一行ずつ返す
   def scan(root = ROOT)
     v, e = inspect_all(root)
-    v.map { |kind, where, what| "デザインの掟: #{kind} — #{CSS} #{where} #{what}" } +
-      increases(e, root).map { |id, base, now| "デザインの例外が増えた: #{KINDS[id.to_sym]} #{base} → #{now} 箇所（段から選ぶか、例外として認めるなら ruby tools/design_lint.rb --update-baseline）" }
-  end
-
-  def write_baseline(exceptions, root = ROOT)
-    header = "# tools/design_lint.rb の例外の件数の上限。check_renewal.rb はこれより増えたら落とす。\n" \
-             "# 減ったら ruby tools/design_lint.rb --update-baseline で下げて締める（手で書き換えない）\n"
-    File.write(File.join(root, BASELINE), header + counts(exceptions).to_yaml.sub(/\A---\n/, ""))
+    _, unlisted, stale = sort_out(e, allowlist(root))
+    v.map { |kind, at, what| "デザインのルール: #{kind} — #{CSS} #{at} #{what}" } +
+      unlisted.map { |x| "デザインの例外が許可の一覧に無い: #{KINDS[x[:kind]]} — #{where(x)} #{x[:selector]} { #{x[:value]} }（トークンから選ぶか、理由を書いて #{ALLOW} に載せる）" } +
+      stale.map { |a| "許可の一覧にあるのに使われていない: #{a[:kind]} #{a[:selector]} { #{a[:value]} }（#{ALLOW} から消す）" }
   end
 
   def run(argv)
     summary = argv.include?("--summary")
     v, e = inspect_all
-    if argv.include?("--update-baseline")
-      write_baseline(e)
-      puts "基準を書き直した: #{BASELINE}"
-      return 0
-    end
-    base = baseline
+    allowed, unlisted, stale = sort_out(e, allowlist)
 
-    puts "== 掟違反（直す）: #{v.size} 件"
-    v.each { |kind, where, what| puts "  #{kind}  #{where}  #{what}" } unless summary
+    puts "== ルール違反（直す）: #{v.size} 件"
+    v.each { |kind, at, what| puts "  #{kind}  #{at}  #{what}" } unless summary
     puts
-    puts "== 例外（見ておく）"
-    e.each do |id, values|
-      uses = values.values.sum(&:size)
-      limit = base.fetch(id.to_s, 0)
-      mark = uses > limit ? "  ← 基準 #{limit} より増えた" : (uses < limit ? "  （基準 #{limit}。下げられる）" : "")
-      puts "  #{KINDS[id]}: #{values.size} 種 / #{uses} 箇所#{mark}"
-      next if summary
-      values.sort_by { |_, ns| -ns.size }.each do |value, ns|
-        where = ns.first(8).map { |x| x.is_a?(Integer) ? "L#{x}" : x }.join(" ")
-        where += " …" if ns.size > 8
-        puts format("    %4d  %-40s %s", ns.size, value[0, 60], where)
-      end
+    puts "== 見ておく（許可の一覧に無い例外）: #{unlisted.size} 箇所"
+    unlisted.group_by { |x| x[:kind] }.each do |kind, xs|
+      puts "  #{KINDS[kind]}: #{xs.size} 箇所"
+      xs.each { |x| puts "    #{where(x)}  #{x[:selector]} { #{x[:value]} }" } unless summary
     end
-    grown = increases(e)
-    lowered = counts(e).count { |id, now| now < base.fetch(id, 0) }
+    unless stale.empty?
+      puts
+      puts "== 許可の一覧にあるのに使われていない: #{stale.size} 行（#{ALLOW} から消す）"
+      stale.each { |a| puts "    #{a[:kind]}  #{a[:selector]} { #{a[:value]} }" } unless summary
+    end
     puts
-    puts "例外が基準より増えた種類が #{grown.size} 種類ある（#{BASELINE}）" unless grown.empty?
-    puts "例外が減った。ruby tools/design_lint.rb --update-baseline で基準を下げる" if lowered.positive?
-    v.empty? && grown.empty? ? 0 : 1
+    puts "== 認めた例外（#{ALLOW}）: #{allowed.size} 箇所"
+    allowed.group_by { |x| x[:kind] }.each { |kind, xs| puts "  #{KINDS[kind]}: #{xs.size} 箇所" }
+    v.empty? && unlisted.empty? && stale.empty? ? 0 : 1
   end
 end
 

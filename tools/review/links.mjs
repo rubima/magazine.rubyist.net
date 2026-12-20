@@ -5,7 +5,7 @@
 //   node tools/review/links.mjs tmp/review/pages.json tmp/review/links.json [--site _site] [--no-external] [--only id,id]
 //
 // 見るのは本文のリンク（<a href>）と画像（<img src>）だけ（記事は #post-body の中、号のページは目次原稿の本文）。
-// ヘッダ・フッタ・柱・文末の書いた人の枠は見ない（紹介文のリンクは当時のまま残す決まり）。
+// ヘッダ・フッタ・サイドバー・文末の書いた人の枠は見ない（紹介文のリンクは当時のまま残す決まり）。
 // 画像は shoot.mjs も「読めない画像」として見ているが、あちらは一ページ 5 枚までしか書かないので、一覧はこちらが正本。
 //
 // - サイト内のリンク（相対・/ 始まり・magazine.rubyist.net）: _site にファイルがあるか、# の先の id があるかを見る。確実
