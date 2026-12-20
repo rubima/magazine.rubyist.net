@@ -28,6 +28,7 @@ module Rubima
       left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>',
       right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>'
     }.freeze
+    TOC_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>'
 
     module_function
 
@@ -83,7 +84,7 @@ module Rubima
       prev = links[:prev]
       toc = links[:toc]
       nxt = links[:next]
-      mid = toc ? %(<a class="page-nav-toc" href="#{CGI.escapeHTML(toc)}">目次</a>) : %(<span class="page-nav-toc" aria-hidden="true"></span>)
+      mid = toc ? %(<a class="page-nav-toc" href="#{CGI.escapeHTML(toc)}">#{TOC_ICON}<span>目次</span></a>) : %(<span class="page-nav-toc" aria-hidden="true"></span>)
       %(<nav class="page-nav" aria-label="ページ送り">) +
         side(prev, "page-nav-prev", "前のページ", :left) + mid +
         side(nxt, "page-nav-next", "次のページ", :right) +
