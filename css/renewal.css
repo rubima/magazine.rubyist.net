@@ -372,8 +372,27 @@
     transition: color var(--dur-quick) var(--ease-quick);
   }
   .site-nav .nav-panel a:hover { color: var(--color-accent); }
+  .site-nav .nav-panel li a {
+    --nav-dot-size: 3px;
+    position: relative;
+    padding-left: calc(var(--space-3xs) + var(--nav-dot-size) + var(--space-2xs));
+  }
+  .site-nav .nav-panel li a::before {
+    content: "";
+    position: absolute;
+    left: var(--space-3xs);
+    top: calc(var(--space-3xs) + 0.8em - var(--nav-dot-size) / 2);
+    width: var(--nav-dot-size);
+    height: var(--nav-dot-size);
+    border-radius: 50%;
+    background: var(--color-text-sub);
+    opacity: 0.5;
+    transition: background-color var(--dur-quick) var(--ease-quick), opacity var(--dur-quick) var(--ease-quick), transform var(--dur-quick) var(--ease-quick);
+  }
+  /* width / height で膨らませると点の中心がずれ、字との縦の揃いが崩れる。サイズは scale で変える */
+  .site-nav .nav-panel li a:hover::before { background: var(--color-accent); opacity: 1; transform: scale(calc(4 / 3)); }
   .nav-group-label {
-    margin-bottom: 2px;
+    margin-bottom: var(--space-3xs);
     font-size: var(--text-3xs);
     letter-spacing: var(--tracking-label);
     color: var(--color-text-sub);
@@ -955,8 +974,14 @@
     border-radius: 50%;
     background: var(--color-text-sub);
     opacity: 0.5;
-    transition: background-color var(--dur-quick) var(--ease-quick), opacity var(--dur-quick) var(--ease-quick);
+    transition: background-color var(--dur-quick) var(--ease-quick), opacity var(--dur-quick) var(--ease-quick), transform var(--dur-quick) var(--ease-quick);
   }
+  /* width / height で膨らませると点の中心がずれる。サイズは scale で変える。
+     .rail-toc の overflow で左端の外が切れるので、左端を起点に右へ膨らませる */
+  .rail-toc li::before { transform-origin: left center; }
+  /* いま読んでいる節（JS が li に .is-current）も、乗った時と同じ点にする */
+  .rail-toc li:is(.is-current, :has(> a:hover))::before { background: var(--color-accent); opacity: 1; transform: scale(calc(5 / 4)); }
+  .rail-toc li:is(.h3, .h4, .h5, .h6):is(.is-current, :has(> a:hover))::before { transform: scale(calc(4 / 3)); }
   .rail-toc li.h3 { margin-left: var(--space-xs); }
   .rail-toc li.h3::before { top: calc(0.8em - 1.5px); width: 3px; height: 3px; }
   /* md に目次を書いた記事だけ h4 以下も拾う（js/renewal.js の deepToc） */
@@ -965,8 +990,6 @@
   .rail-toc li:is(.h4, .h5, .h6)::before { top: calc(0.8em - 1.5px); width: 3px; height: 3px; }
   .rail-toc a { color: var(--color-text); transition: color var(--dur-quick) var(--ease-quick); }
   .rail-toc a:hover { color: var(--color-accent); }
-  /* いま読んでいる節（JS が li に .is-current） */
-  .rail-toc li.is-current::before { background: var(--color-accent); opacity: 1; }
   .rail-toc li.is-current > a { color: var(--color-accent); }
   /* 目次を押したら見出しまでなめらかに流す。止まる位置は見出しの scroll-margin-top がサイドバーの高さに揃えている */
   @media (prefers-reduced-motion: no-preference) {
@@ -1582,7 +1605,27 @@
     margin-bottom: var(--space-xs);
   }
   .footer-links ul { list-style: none; }
-  .footer-links li { margin-bottom: var(--space-xs); }
+  .footer-links li {
+    --footer-dot-size: 3px;
+    position: relative;
+    margin-bottom: var(--space-xs);
+    padding-left: calc(var(--footer-dot-size) + var(--space-2xs));
+  }
+  /* 点は a でなく li に付ける（a は inline なので、a に付けると縦の位置が行の高さでなく字の高さから測られる） */
+  .footer-links li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(0.8em - var(--footer-dot-size) / 2);
+    width: var(--footer-dot-size);
+    height: var(--footer-dot-size);
+    border-radius: 50%;
+    background: var(--footer-paper);
+    opacity: 0.5;
+    transition: opacity var(--dur-quick) var(--ease-quick), transform var(--dur-quick) var(--ease-quick);
+  }
+  /* width / height で膨らませると点の中心がずれる。サイズは scale で変える */
+  .footer-links li:has(> a:hover)::before { opacity: 1; transform: scale(calc(4 / 3)); }
   /* share ボタンは外す（詳細度で .share-icon の transition を潰し、記事のサイドバーと動きが揃わなくなる） */
   .footer-links a:not(.share-icon) { transition: opacity var(--dur-quick) var(--ease-quick); }
   .footer-links a:not(.share-icon):hover { opacity: 0.7; }
@@ -1711,9 +1754,7 @@
       left: 0; right: 0; top: -16px;
       border-top: 1px solid var(--color-border);
     }
-    .footer-links { gap: var(--space-lg); }
     .footer-brand .brand-sub { display: none; }
-    .footer-links > div + div { padding-left: var(--space-lg); }
   }
 
   /* ---------- スクロールで入ってくる一枚。js/renewal.js がウィンドウの下にあるものに .is-reveal を付けて伏せ、ウィンドウに入ったら .is-revealed。
@@ -2073,6 +2114,9 @@
   }
   @media (max-width: 480px) {
     .footer-org img { height: 28px; }
+    /* 二列のままだと、リンクの頭の点の分だけ字が折れる */
+    .footer-links { flex-direction: column; gap: var(--space-md); }
+    .footer-links > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--footer-line); padding-top: var(--space-md); }
   }
   /* 波の海。上端の上 120px と下 52px にまたがる。下にはみ出すぶんは、潜っているるびまくんを赤で覆うため
      （footer の上の余白 56px より浅くして、字には掛けない）。サイズを変えたら .footer-air の top と js/renewal.js の SEA_UP / SEA_DOWN も。
