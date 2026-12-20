@@ -1277,7 +1277,7 @@
   .card:nth-child(4n+1)::after { left: 0; }
   /* 押せるカードは、まわりに一段深い紙を敷く。
      ::before / ::after は罫に使っているので、地は box-shadow の広がりで外へ張り出す（中の組みも罫の位置も動かさない）。
-     張り出しは、列の間の罫（隙間の真ん中）まで 16px 残る幅にとどめる。列の間を 64px（狭い幅は 36px）にしているのはそのため */
+     張り出しは、カードの端と罫（隙間の真ん中）とのちょうど中ほどまで（隙間の 4 分の 1）。隙間を変えたら張り出しも合わせる */
   .card {
     --card-hover-spread: 16px;
     --card-hover-bg: var(--color-bg-soft);
@@ -3260,9 +3260,9 @@
     .vol-extra-end-rule { right: -24px; }
     .vol-extras .card:nth-child(2n) .vol-extra-end-rule { display: none; }
   }
-  /* 大きい段は列の間が広い（72px）ので、hover の地も大きく張り出す。罫までの残りは他の段と同じ 16px */
+  /* 大きい段は列の間が広いので、hover の地も隙間の 4 分の 1 まで大きく張り出す */
   @media (min-width: 901px) {
-    .vol-cards-feature .vol-card { --card-hover-spread: calc(var(--space-3xl) / 2 - var(--space-sm)); }
+    .vol-cards-feature .vol-card { --card-hover-spread: calc(var(--space-3xl) / 4); }
   }
   /* 最後の段が半端でも、上の横罫は空き枠を含めた紙面の右端まで */
   @media (min-width: 901px) {
@@ -3279,6 +3279,7 @@
   @media (max-width: 480px) {
     .vol-extra-end-rule { display: none; }
     .vol-cards { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); padding: var(--space-lg) 0; }
+    .vol-cards .vol-card { --card-hover-spread: calc(var(--space-2xl) / 4); }
     .vol-cards .card:nth-child(n)::before { content: none; }
     .vol-cards .card:nth-child(n)::after { content: none; }
     .vol-cards .card:nth-child(n+2)::after {
