@@ -93,7 +93,7 @@ vols.each do |vol|
     (authors + guests).each do |a|
       next if a["role"]
 
-      warns << { "from" => "データ", "level" => "info", "msg" => "GitHub が無い（顔は頭文字の丸）: #{a['name']}" } unless a["github"] || a["name"] =~ /編集部|実行委員|有志/
+      warns << { "from" => "データ", "level" => "info", "msg" => "GitHub が無い（アバターは頭文字の丸）: #{a['name']}" } unless a["github"] || a["name"] =~ /編集部|実行委員|有志/
       warns << { "from" => "データ", "level" => "info", "msg" => "名乗りが ID のまま？: #{a['name']}" } if a["name"].match?(/\A[\x21-\x7e]+\z/) && a["name"] == (a["github"] || a["x"]) && !a["name"].match?(/\A(rubima)\z/)
     end
     warns << { "from" => "データ", "level" => "warn", "msg" => "号の目次に載っていない" } if index && !wip && entry.nil? && !fm["tags"].to_s.include?("ForeWord")

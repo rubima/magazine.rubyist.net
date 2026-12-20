@@ -14,10 +14,10 @@
 // 画面の検査（警告は data.json の warnings に from: "画面" で足す。検査の型が固まったら check_renewal 側へ昇格させる）:
 //   - ページが開けない（HTTP 400 以上）
 //   - 横にはみ出す（ページ幅より広い要素。どの要素かも書く）
-//   - 読めない画像（顔・サムネイル・本文の写真）
+//   - 読めない画像（アバター・サムネイル・本文の写真）
 //   - 書いた人のいる記事なのに、文末の枠やサイドバーの「書いた人」が出ていない
 //   - 本文目次の撤去で、元の目次や直前の見出しへのアンカーを失っている
-//   - 顔の数が authors: の GitHub の人数より少ない
+//   - アバターの数が authors: の GitHub の人数より少ない
 //   - 号のページ: 目次のカードのタイトルが空・紹介文がはみ出す
 
 import { chromium } from "playwright";
@@ -107,7 +107,7 @@ async function inspect(page, kind, label, sourceHtml) {
     // 読めない画像
     const broken = [...document.images].filter((i) => i.complete && i.naturalWidth === 0 && i.getAttribute("src"));
     for (const i of broken.slice(0, 5)) {
-      const where = i.closest(".author-face, .chip-stack, .meta-faces") ? "顔" : i.closest(".card, .vol-reel") ? "サムネイル" : "本文";
+      const where = i.closest(".author-face, .chip-stack, .meta-faces") ? "アバター" : i.closest(".card, .vol-reel") ? "サムネイル" : "本文";
       out.push({ level: where === "本文" ? "warn" : "error", msg: `${label}: 読めない画像（${where}）${i.getAttribute("src").slice(0, 90)}` });
     }
     if (broken.length > 5) out.push({ level: "warn", msg: `${label}: 読めない画像がほかに ${broken.length - 5} 枚` });

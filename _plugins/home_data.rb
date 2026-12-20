@@ -209,7 +209,7 @@ module Rubima
       nil
     end
 
-    # tools/fetch_avatars.rb が焼いた顔（手で置いた png / jpg も）。無ければ nil で、author_face.html が GitHub 直リンク → 頭文字の丸へ倒す
+    # tools/fetch_avatars.rb が焼いたアバター（手で置いた png / jpg も）。無ければ nil で、author_face.html が GitHub 直リンク → 頭文字の丸へ倒す
     FACE_EXTS = %w[webp png jpg jpeg].freeze
     def local_face(stem)
       return nil if stem.to_s.empty?

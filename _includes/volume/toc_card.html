@@ -19,7 +19,7 @@ include.vol: 日付の横に難易度の代わりに号数を添える。
 <p class="card-date"><time datetime="{{ p.published_on }}">{{ p.published_on }}</time>{%- if include.vol -%}{%- if p.volume_num %} · {{ p.volume_num }} 号{% endif -%}{%- elsif p.difficulty %} · 難易度：{{ p.difficulty | escape }}{% endif -%}</p>
 <{{ heading }} class="card-heading"><a class="vol-card-link" href="{{ base }}{{ p.url }}">{{ card_title }}</a></{{ heading }}>
 {%- if show_summary and e_summary -%}<p class="card-summary">{{ e_summary }}</p>{%- endif -%}
-{%- comment -%} 著者: 目次原稿に authors が書いてあればその字のまま（顔は記事の著者から添える）、"" なら出さない、無ければ記事の著者 {%- endcomment -%}
+{%- comment -%} 著者: 目次原稿に authors が書いてあればその字のまま（アバターは記事の著者から添える）、"" なら出さない、無ければ記事の著者 {%- endcomment -%}
 {%- if e.authors_text -%}
 <p class="tile-authors">{%- if p.author_list.size > 0 -%}<span class="chip-stack">{%- for a in p.author_list limit:2 -%}{% include author_face.html a=a %}{%- endfor -%}</span>{%- endif -%}<span class="chip-name">{{ e.authors_text }}</span></p>
 {%- elsif e.no_authors -%}

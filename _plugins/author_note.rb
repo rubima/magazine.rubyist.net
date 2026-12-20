@@ -86,7 +86,7 @@ module Rubima
       text
     end
 
-    # 顔が出る人は、紹介文の頭の本人の画像を外す（著者枠の顔と二重になる）
+    # アバターが出る人は、紹介文の頭の本人の画像を外す（著者枠のアバターと二重になる）
     def drop_leading_face(post)
       (Array(post.data["author_list"]) + Array(post.data["credit_list"]) + Array(post.data["guest_list"])).each do |a|
         next unless a["note"] && (a["icon"] || a["github"])
