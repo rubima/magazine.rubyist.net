@@ -417,7 +417,7 @@
     align-items: center;
     gap: 2px;
     margin-top: var(--space-sm);
-    padding-top: var(--space-xs);
+    padding: var(--space-sm) 0 var(--space-2xs);
     border-top: 1px solid var(--color-border);
     font-size: var(--text-2xs);
     color: var(--color-text-sub);
@@ -1282,12 +1282,15 @@
     border-radius: var(--radius-md);
     transition: background-color var(--dur-quick) var(--ease-quick), box-shadow var(--dur-quick) var(--ease-quick);
   }
+  /* 顔の重なりの輪（.chip-stack）は地の色で抜いているので、地が変わったら輪も同じ色に替える */
   :is(a.card, .vol-card:not(.vol-card-nolink)):focus-within {
+    --chip-ring: var(--card-hover-bg);
     background-color: var(--card-hover-bg);
     box-shadow: 0 0 0 var(--card-hover-spread) var(--card-hover-bg);
   }
   @media (hover: hover) {
     :is(a.card, .vol-card:not(.vol-card-nolink)):hover {
+      --chip-ring: var(--card-hover-bg);
       background-color: var(--card-hover-bg);
       box-shadow: 0 0 0 var(--card-hover-spread) var(--card-hover-bg);
     }
@@ -1348,7 +1351,7 @@
   }
   .chip-stack { display: inline-flex; flex-shrink: 0; }
   .chip-stack .noface,
-  .chip-stack img { box-shadow: 0 0 0 2px var(--color-bg); }
+  .chip-stack img { box-shadow: 0 0 0 2px var(--chip-ring, var(--color-bg)); }
   .chip-stack > * + * { margin-left: -7px; }
 
   /* ---------- 本棚（全バックナンバー） ---------- */
@@ -1814,7 +1817,7 @@
   /* hover では号の目次のカード（.vol-card）と同じく、説明文と著者を地の色に上げ、顔を少し寄せる */
   .series .card-summary,
   .series .author-chip { transition: color var(--dur-quick) var(--ease-quick); }
-  .series .author-chip :is(img, .noface) { transition: scale var(--dur-quick) var(--ease-quick); }
+  .series .author-chip :is(img, .noface) { transition: scale var(--dur-quick) var(--ease-quick), box-shadow var(--dur-quick) var(--ease-quick); }
   .series .card:is(:hover, :focus-visible) :is(.card-summary, .author-chip) { color: var(--color-text); }
   .series .card:is(:hover, :focus-visible) .author-chip :is(img, .noface) { scale: 1.12; }
   /* 最後の段が半端な時は、号の目次（.vol-cards-4）と同じく空き枠との境に縦罫を引き、上の横罫も紙面の右端まで延ばす */
@@ -3070,7 +3073,7 @@
   .series-row-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-md); }
   .series-row-meta { font-size: var(--text-2xs); letter-spacing: 0.04em; color: var(--color-text-sub); }
   @media (max-width: 900px) {
-    .series-row { padding: var(--space-lg) var(--space-md) var(--space-md); }
+    .series-row { padding: var(--space-lg) var(--space-md) var(--space-md); border-radius: var(--radius-card); }   /* 余白が詰まると 32px の角は板の幅に対して丸すぎる */
     .series-row-title { font-size: var(--text-3xl); }
     .series-row-posts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
     .series-row-posts .card::before { left: -24px; }
@@ -3149,7 +3152,7 @@
   .vol-card:focus-within .card-summary { color: var(--color-text); }
   /* 重なりをほどくと名前の字が横にずれて揺れるので、顔は場所を取らない scale だけで大きくする */
   .vol-card .tile-authors { transition: color var(--dur-quick) var(--ease-quick); }
-  .vol-card .tile-authors :is(img, .noface) { transition: scale var(--dur-quick) var(--ease-quick); }
+  .vol-card .tile-authors :is(img, .noface) { transition: scale var(--dur-quick) var(--ease-quick), box-shadow var(--dur-quick) var(--ease-quick); }
   :is(.vol-card:hover, .vol-card:focus-within) .tile-authors { color: var(--color-text); }
   :is(.vol-card:hover, .vol-card:focus-within) .tile-authors :is(img, .noface) { scale: 1.12; }
   /* 大きい段 */
