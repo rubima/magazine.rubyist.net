@@ -14,12 +14,14 @@
   </a>
   {%- endif %}
   <div class="bn-toc">
-    <p class="bn-mast"><span class="bn-mast-name">Rubyist Magazine</span><span class="bn-date">{{ v.date_label }}</span></p>
-    {%- if v.num %}
-    <h3 class="bn-name"><a href="{{ base }}{{ v.url }}" aria-label="{{ v.num }} 号">{% include volume_num.html num=v.num %}</a></h3>
-    {%- else %}
-    <h3 class="bn-name bn-name-special"><a href="{{ base }}{{ v.url }}">{{ vol_name }}</a></h3>
-    {%- endif %}
+    <div class="bn-head{% unless v.num %} bn-head-special{% endunless %}">
+      {%- if v.num %}
+      <h3 class="bn-name"><a href="{{ base }}{{ v.url }}" aria-label="{{ v.num }} 号">{% include volume_num.html num=v.num %}</a></h3>
+      {%- else %}
+      <h3 class="bn-name bn-name-special"><a href="{{ base }}{{ v.url }}">{{ vol_name }}</a></h3>
+      {%- endif %}
+      <p class="bn-date">{{ v.date_label }}</p>
+    </div>
     {%- if v.posts.size > 0 or fw %}
     <ol class="bn-list">
       {%- if fw %}
