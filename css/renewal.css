@@ -401,9 +401,19 @@
     transition: color var(--dur-quick) var(--ease-quick);
   }
   .site-nav .nav-panel a:hover { color: var(--color-accent); }
-  /* 中黒は字の頭の外へ吊るす（組の見出しと字の頭の揃いを崩さない） */
-  .site-nav .nav-panel li a { position: relative; }
-  .site-nav .nav-panel li a::before { content: "・"; position: absolute; right: 100%; color: var(--color-text-sub); }
+  /* 項目の頭にグレーの点（記事の目次 .rail-toc と同じ点）。点の左端を組の見出しの字の頭に揃える */
+  .site-nav .nav-panel li a { position: relative; padding-left: var(--space-xs); }
+  .site-nav .nav-panel li a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(var(--space-3xs) + 0.8em - 2px);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-text-sub);
+    opacity: 0.5;
+  }
   .nav-group-label {
     margin-bottom: 2px;
     font-size: var(--text-3xs);
