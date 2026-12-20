@@ -32,7 +32,6 @@ module Rubima
 
     module_function
 
-    # 番号の並びでなければ nil
     def numbered(cells)
       return nil if cells.size < 2
       return nil unless cells.first.lstrip.start_with?("[") && cells.last.rstrip.end_with?("]")

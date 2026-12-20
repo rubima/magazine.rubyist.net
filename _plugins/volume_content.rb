@@ -78,7 +78,6 @@ module Rubima
         end
         wrap_greeting(body, after, "vol-greeting vol-greeting-after") if after.any? { |n| n.element? && n.name == "p" }
       end
-      # 直書きの案内を「見出し | 本文」に
       body.children.to_a.each do |heading|
         next unless heading.name.match?(/\Ah[2-3]\z/) && %w[次号予告 おねがい レポーター紹介].include?(heading.text.strip)
 
@@ -102,7 +101,6 @@ module Rubima
           content.add_child(node)
         end
       end
-      # 特集号の残りの地の文を section.vol-prose にくるむ
       wrap_prose(body) if special
       body.to_html
     end

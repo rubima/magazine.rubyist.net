@@ -177,7 +177,6 @@ module Rubima
       rest.empty? ? nil : rest
     end
 
-    # 見出しより前の文章は head なしの塊になる
     def split_by_person(note)
       parts = note.split(%r{(?=<h[2-4]\b)})
       parts.map do |part|

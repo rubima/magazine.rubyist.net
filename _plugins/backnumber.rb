@@ -24,7 +24,6 @@ module Rubima
       CGI.unescapeHTML(html.gsub(/<[^>]+>/, "")).gsub(/\s+/, " ").strip
     end
 
-    # リンク一つ（今の回は太字）だけの行でなければ nil
     def item(li)
       inner = li.strip.sub(%r{\A<p>(.*)</p>\z}m, '\1').strip
       if (m = inner.match(%r{\A<a\b[^>]*\bhref="([^"]*)"[^>]*>(.*?)</a>\z}m))
