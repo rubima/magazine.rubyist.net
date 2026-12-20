@@ -296,7 +296,8 @@
   :where(.site-header, .home, .listing, .site-footer, .article-chrome, .vol-hero) :where(h1, h2, h3, h4, p, ul, ol, li, figure, blockquote, details, summary) { margin: 0; padding: 0; }
   :where(.site-header, .home, .listing, .site-footer, .article-chrome, .vol-hero) :where(a) { color: inherit; text-decoration: none; }
   :where(.home, .listing, .site-footer) :where(img) { max-width: 100%; display: block; }
-  .site-header, .home, .site-footer { letter-spacing: var(--tracking-subtle); line-height: var(--leading-body); }
+  /* 中の字は日付・名前・釦・リンクのような一行の物が多いので、既定の行送りは塊の段。文章を読ませる所は自分で段を書く */
+  .site-header, .home, .site-footer { letter-spacing: var(--tracking-subtle); line-height: var(--leading-ui); }
   /* スクリーンリーダー専用テキスト */
   .sr-only {
     position: absolute;
@@ -1238,6 +1239,7 @@
     color: var(--color-on-ruby);
     font-size: var(--text-sm);
     font-weight: 700;
+    line-height: var(--leading-body);   /* 釦の背丈は、この行の高さと上下の余白で組んである */
     padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-lg);
     border-radius: 999px;
     transition: transform var(--dur-quick) var(--ease-quick), background var(--dur-quick) var(--ease-quick);
@@ -1618,6 +1620,7 @@
   .btn-ghost {
     display: inline-block;
     font-size: var(--text-xs);
+    line-height: var(--leading-body);   /* 釦の背丈は、この行の高さと上下の余白で組んである */
     padding: var(--space-2xs) var(--space-md);
     border: 1px solid color-mix(in srgb, var(--color-on-ruby) 65%, transparent);
     border-radius: 999px;
@@ -1634,7 +1637,7 @@
     margin-bottom: var(--space-xs);
   }
   .footer-links ul { list-style: none; }
-  .footer-links li { margin-bottom: var(--space-2xs); }
+  .footer-links li { margin-bottom: var(--space-xs); }
   /* share ボタンは外す（詳細度で .share-icon の transition を潰し、記事の柱と動きが揃わなくなる） */
   .footer-links a:not(.share-icon) { transition: opacity var(--dur-quick) var(--ease-quick); }
   .footer-links a:not(.share-icon):hover { opacity: 0.7; }
@@ -3678,7 +3681,7 @@
     transition: scale var(--dur-fade) var(--ease-fade);
   }
   .card:hover .card-word { scale: 1.015; }
-  .card-date { margin-bottom: var(--space-3xs); font-size: var(--text-2xs); color: var(--color-text-sub); }
+  .card-date { margin-bottom: var(--space-2xs); font-size: var(--text-2xs); color: var(--color-text-sub); }
   .card-heading { margin-bottom: var(--space-2xs); font-size: var(--text-md); font-weight: 700; line-height: var(--leading-heading); transition: color var(--dur-quick) var(--ease-quick); }
   .card:hover .card-heading { color: var(--color-accent); }
   /* 号の目次のカード（volume/toc_card.html）を着回す。段の頭は見出しが受け持つので上の余白と、下の「すべて」の罫と重なる底の罫を外す */
@@ -3728,7 +3731,7 @@
 
   /* ---------- _includes/home/shelf.html ---------- */
   .shelf-head { margin-bottom: var(--space-xl); text-align: center; }
-  .shelf-lead { margin-top: var(--space-2xs); font-size: var(--text-xs); color: var(--color-text-sub); }
+  .shelf-lead { margin-top: var(--space-2xs); font-size: var(--text-xs); line-height: var(--leading-note); color: var(--color-text-sub); }
   .shelf-frame { position: relative; }
   .shelf-more { margin-top: var(--space-md); padding-inline: var(--page-gutter); text-align: right; }
 
