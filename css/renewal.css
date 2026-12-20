@@ -1750,9 +1750,7 @@
       left: 0; right: 0; top: -16px;
       border-top: 1px solid var(--color-border);
     }
-    .footer-links { gap: var(--space-lg); }
     .footer-brand .brand-sub { display: none; }
-    .footer-links > div + div { padding-left: var(--space-lg); }
   }
 
   /* ---------- スクロールで入ってくる一枚。js/renewal.js がウィンドウの下にあるものに .is-reveal を付けて伏せ、ウィンドウに入ったら .is-revealed。
@@ -2112,6 +2110,9 @@
   }
   @media (max-width: 480px) {
     .footer-org img { height: 28px; }
+    /* 二列のままだと、リンクの頭の点の分だけ字が折れる */
+    .footer-links { flex-direction: column; gap: var(--space-md); }
+    .footer-links > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--footer-line); padding-top: var(--space-md); }
   }
   /* 波の海。上端の上 120px と下 52px にまたがる。下にはみ出すぶんは、潜っているるびまくんを赤で覆うため
      （footer の上の余白 56px より浅くして、字には掛けない）。サイズを変えたら .footer-air の top と js/renewal.js の SEA_UP / SEA_DOWN も。
