@@ -976,7 +976,9 @@
     opacity: 0.5;
     transition: background-color var(--dur-quick) var(--ease-quick), opacity var(--dur-quick) var(--ease-quick), transform var(--dur-quick) var(--ease-quick);
   }
-  /* width / height で膨らませると点の中心がずれる。サイズは scale で変える */
+  /* width / height で膨らませると点の中心がずれる。サイズは scale で変える。
+     .rail-toc の overflow で左端の外が切れるので、左端を起点に右へ膨らませる */
+  .rail-toc li::before { transform-origin: left center; }
   .rail-toc li:has(> a:hover)::before { background: var(--color-accent); opacity: 1; transform: scale(calc(5 / 4)); }
   .rail-toc li:is(.h3, .h4, .h5, .h6):has(> a:hover)::before { transform: scale(calc(4 / 3)); }
   .rail-toc li.h3 { margin-left: var(--space-xs); }
