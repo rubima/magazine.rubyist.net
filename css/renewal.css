@@ -644,13 +644,13 @@
      一度きりの見た目は templates 層の post.html / article/*.html の節
      ============================================================ */
 
-  /* 広い画面では「本文 764 + 間 40 + 柱 288 + 右の余白 36」= 1128px を一組にして画面の真ん中へ。
-     本文の字の左端と柱の地の右端が、レコメンド枠・号の表紙と同じ 1080px の幅に揃う */
+  /* 広い画面では「本文 764 + 間 40 + サイドバー 288 + 右の余白 36」= 1128px を一組にして画面の真ん中へ。
+     本文の字の左端とサイドバーの地の右端が、レコメンド枠・号の表紙と同じ 1080px の幅に揃う */
   .article-shell { position: relative; }
-  /* 本文の列: 柱の基準 */
+  /* 本文の列: サイドバーの基準 */
   .article-main { position: relative; }
   @media (min-width: 1121px) {
-    .article-shell { --container-article: 764px; max-width: calc(var(--container-wide) + 48px); margin: 0 auto; padding-right: 364px; }   /* 間 40 + 柱 288 + 右 36。余白のトークンでなく幅の組み */
+    .article-shell { --container-article: 764px; max-width: calc(var(--container-wide) + 48px); margin: 0 auto; padding-right: 364px; }   /* 間 40 + サイドバー 288 + 右 36。余白のトークンでなく幅の組み */
   }
 
   .article-body {
@@ -685,7 +685,7 @@
     font-size: var(--text-2xl);
     line-height: var(--leading-heading);
   }
-  /* 目次から飛んだ見出しを柱の sticky の位置（40px）に揃える */
+  /* 目次から飛んだ見出しをサイドバーの sticky の位置（40px）に揃える */
   .article-body :is(h2, h3) { scroll-margin-top: 40px; }
   .toc-anchor { position: absolute; scroll-margin-top: 40px; }
   .article-body h4 { margin: var(--space-xl) 0 var(--space-sm); font-size: var(--text-lg); line-height: var(--leading-heading); }
@@ -905,12 +905,12 @@
     .meta-row > .meta-author + *::before { content: none; }
   }
 
-  /* ---------- 右サイドバー: 本文の列（.article-main）の右に列と同じ高さの柱を立て、その中で sticky ---------- */
+  /* ---------- 右サイドバー: 本文の列（.article-main）の右に列と同じ高さのサイドバーを立て、その中で sticky ---------- */
   .article-rail-col {
     position: absolute;
     top: 0;
     bottom: 0;
-    right: -328px;      /* 列（764）の右へはみ出す。柱の右端は一組（1128）の右端から 36px 内側（地の負の margin 12px で 24px に届く） */
+    right: -328px;      /* 列（764）の右へはみ出す。サイドバーの右端は一組（1128）の右端から 36px 内側（地の負の margin 12px で 24px に届く） */
     width: 288px;       /* 本文との間の余白 32px + 中身 256px */
     padding-left: var(--space-lg);
   }
@@ -930,12 +930,12 @@
     line-height: var(--leading-ui);
     transition: background-color var(--dur-quick) var(--ease-quick);
   }
-  /* 記事の頭（同じ地の色）が去ったら、柱にその地を敷く */
+  /* 記事の頭（同じ地の色）が去ったら、サイドバーにその地を敷く */
   .article-rail.is-stuck {
     background-color: var(--color-bg-soft);
     transition: background-color var(--dur-fade) var(--ease-fade);
   }
-  /* 書いた人（柱と狭幅の枠で共用）。顔は .article-sign と同じ事情で親から寸法を当てる */
+  /* 書いた人（サイドバーと狭幅の枠で共用）。顔は .article-sign と同じ事情で親から寸法を当てる */
   .rail-author { padding-bottom: var(--space-sm); border-bottom: 1px solid var(--color-border); }
   .rail-author .who { display: flex; gap: var(--space-2xs); align-items: center; margin-bottom: var(--space-2xs); }
   .rail-author .who > img, .rail-author .who > .noface { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: var(--color-bg-soft); }
@@ -968,14 +968,14 @@
   /* いま読んでいる節（JS が li に .is-current） */
   .rail-toc li.is-current::before { background: var(--color-accent); opacity: 1; }
   .rail-toc li.is-current > a { color: var(--color-accent); }
-  /* 目次を押したら見出しまでなめらかに流す。止まる位置は見出しの scroll-margin-top が柱の高さに揃えている */
+  /* 目次を押したら見出しまでなめらかに流す。止まる位置は見出しの scroll-margin-top がサイドバーの高さに揃えている */
   @media (prefers-reduced-motion: no-preference) {
     html:has(.rail-toc) { scroll-behavior: smooth; }
   }
 
   .rail-share { display: flex; gap: var(--space-2xs); align-items: center; padding-top: var(--space-sm); }
 
-  /* 柱の一番上のタイトル: 柱が貼り付いた時（.is-stuck）だけ開く。grid の 0fr → 1fr で高さを滑らかに開く */
+  /* サイドバーの一番上のタイトル: サイドバーが貼り付いた時（.is-stuck）だけ開く。grid の 0fr → 1fr で高さを滑らかに開く */
   .rail-title {
     display: grid;
     grid-template-rows: 0fr;
@@ -995,8 +995,8 @@
     transition: color var(--dur-quick) var(--ease-quick);
   }
   .rail-title > a:hover { color: var(--color-accent); }
-  /* 矢印: タイトルに触れた時だけ、柱の上辺から地と同じ色の半円に乗って顔を出す。
-     containing block は柱（sticky）なので、タイトルの a の overflow: hidden に切られない。
+  /* 矢印: タイトルに触れた時だけ、サイドバーの上辺から地と同じ色の半円に乗って顔を出す。
+     containing block はサイドバー（sticky）なので、タイトルの a の overflow: hidden に切られない。
      見えない間は pointer-events を切る（透明な半円に触れてタイトルが赤くならないように） */
   /* 48 × 24 の半円の真ん中に 20px の矢印を置く寸法 */
   .rail-title svg {
@@ -1049,7 +1049,7 @@
   .reco-col h4 a:hover svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
   .reco-col .m { display: block; margin-top: 2px; font-size: var(--text-3xs); color: var(--color-text-sub); }
 
-  /* 畳む境目: 本文と柱の一組が、左右 24px の余白を残して収まらなくなる幅 */
+  /* 畳む境目: 本文とサイドバーの一組が、左右 24px の余白を残して収まらなくなる幅 */
   @media (max-width: 1120px) {
     .article-rail-col { display: none; }
     .mobile-rail {
@@ -1583,7 +1583,7 @@
   }
   .footer-links ul { list-style: none; }
   .footer-links li { margin-bottom: var(--space-xs); }
-  /* share ボタンは外す（詳細度で .share-icon の transition を潰し、記事の柱と動きが揃わなくなる） */
+  /* share ボタンは外す（詳細度で .share-icon の transition を潰し、記事のサイドバーと動きが揃わなくなる） */
   .footer-links a:not(.share-icon) { transition: opacity var(--dur-quick) var(--ease-quick); }
   .footer-links a:not(.share-icon):hover { opacity: 0.7; }
 
@@ -2435,7 +2435,7 @@
   }
   .article-col { max-width: var(--container-article); margin-inline: auto; padding-inline: var(--space-md); }
   /* 狭い画面では両脇を紙面の両脇に揃え、そのぶん枠を広げて本文の字の幅は変えない。
-     広い画面は柱と組んだ幅（.article-shell）で位置が決まっているので触らない */
+     広い画面はサイドバーと組んだ幅（.article-shell）で位置が決まっているので触らない */
   @media (max-width: 900px) {
     .article-body.post-body, .article-col { max-width: calc(var(--container-article) + (var(--page-gutter) - var(--space-md)) * 2); padding-inline: var(--page-gutter); }
   }
@@ -2465,7 +2465,7 @@
     .page-foot { padding-bottom: var(--space-2xl); }
   }
 
-  /* 貼り付く目次（js/renewal.js が .is-shown / .is-open）。柱の目次がある幅では出さない */
+  /* 貼り付く目次（js/renewal.js が .is-shown / .is-open）。サイドバーの目次がある幅では出さない */
   .toc-bar { display: none; }
   @media (max-width: 1120px) {
     .toc-bar {
@@ -2768,7 +2768,7 @@
   }
 
   /* ---------- backnumbers.md ----------
-     年の目次は HTML では先、広い画面では右の柱へ回す */
+     年の目次は HTML では先、広い画面では右のサイドバーへ回す */
   .bn-layout { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: var(--space-xl); }
   .bn-layout > .bn-years { grid-column: 2; grid-row: 1; }
   .bn-layout > .backnumbers { grid-column: 1; grid-row: 1; }

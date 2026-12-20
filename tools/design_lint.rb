@@ -20,7 +20,7 @@ module DesignLint
   JS = %w[js/renewal.js js/search.js].freeze
   ALLOW = "tools/design_lint_allow.yml"
 
-  # 狭幅の折り目は 900px と 480px の二つ（min-width で書く 901px / 481px はその裏）。1120px / 1121px は本文の幅を柱に揃える折り目（AGENTS.md「設計方針」4）
+  # 狭幅の折り目は 900px と 480px の二つ（min-width で書く 901px / 481px はその裏）。1120px / 1121px は本文の幅をサイドバーに揃える折り目（AGENTS.md「設計方針」4）
   BREAKPOINTS = %w[480px 481px 900px 901px 1120px 1121px].freeze
   # 丸（50%）と錠剤形（999px）は形の指定で、トークンにしなくても意味が読める
   RADIUS_SHAPES = %w[50% 999px 0].freeze

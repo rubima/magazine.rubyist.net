@@ -80,8 +80,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // md の目次が効いている記事（#markdown-toc）も、柱の目次と二度出しになるので本文から外す。
-  // そのぶん柱の目次を md の目次と同じ深さ（h4 以下も）まで拾う
+  // md の目次が効いている記事（#markdown-toc）も、サイドバーの目次と二度出しになるので本文から外す。
+  // そのぶんサイドバーの目次を md の目次と同じ深さ（h4 以下も）まで拾う
   var deepToc = false;
   if (body) {
     var mdToc = body.querySelector('#markdown-toc');
@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // 貼り付く目次: 狭幅の目次の枠（#toc-box）がウィンドウの上へ去ってから、本文の末尾がウィンドウの上へ去るまで出す。
-  // 柱を畳まない幅では CSS が消すので、枠はウィンドウの下にも上にも出ず、ここは働かない。
+  // サイドバーを畳まない幅では CSS が消すので、枠はウィンドウの下にも上にも出ず、ここは働かない。
   // 戻り値は watchCurrent が「いま」の見出しを配る口
   function stickTocBar(tocBox, hs) {
     var bar = document.getElementById('toc-bar');
@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // 画面の上から 120px の線より上に頭が来た最後の見出しを「いま」とする。
-  // 柱の目次が枠の中で転がる時は、いまの項目が枠の外に出ないよう枠だけ転がす（ウィンドウは動かさない）
+  // サイドバーの目次が枠の中で転がる時は、いまの項目が枠の外に出ないよう枠だけ転がす（ウィンドウは動かさない）
   function watchCurrent(hs, tocs, onCurrent) {
     var LINE = 120;
     var items = tocs.map(function (toc) { return toc.querySelectorAll('li'); });
@@ -700,7 +700,7 @@ function springPill(seg, buttons) {
   });
 })();
 
-// 本文の列（#article-main）の頭が柱の sticky の線（40px）より上へ去ったら .is-stuck を付け、タイトルを出す
+// 本文の列（#article-main）の頭がサイドバーの sticky の線（40px）より上へ去ったら .is-stuck を付け、タイトルを出す
 (function () {
   var rail = document.querySelector('.article-rail');
   var main = document.getElementById('article-main');
@@ -769,7 +769,7 @@ function springPill(seg, buttons) {
   sync();
 })();
 
-// 数え方は記事の柱の目次（watchCurrent）と同じ。一番上ではどの段も線を越えないので、最初の年を灯しておく
+// 数え方は記事のサイドバーの目次（watchCurrent）と同じ。一番上ではどの段も線を越えないので、最初の年を灯しておく
 (function () {
   var nav = document.querySelector('.bn-years');
   if (!nav) return;

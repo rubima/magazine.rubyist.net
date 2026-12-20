@@ -15,7 +15,7 @@
 //   - ページが開けない（HTTP 400 以上）
 //   - 横にはみ出す（ページ幅より広い要素。どの要素かも書く）
 //   - 読めない画像（顔・サムネイル・本文の写真）
-//   - 書いた人のいる記事なのに、文末の枠や柱の「書いた人」が出ていない
+//   - 書いた人のいる記事なのに、文末の枠やサイドバーの「書いた人」が出ていない
 //   - 本文目次の撤去で、元の目次や直前の見出しへのアンカーを失っている
 //   - 顔の数が authors: の GitHub の人数より少ない
 //   - 号のページ: 目次のカードのタイトルが空・紹介文がはみ出す
@@ -129,9 +129,9 @@ async function inspect(page, kind, label, sourceHtml) {
         }
       }
       if (!document.querySelector(".article-end .author-entry")) out.push({ level: "error", msg: `${label}: 文末の「書いた人」の枠が無い` });
-      // 柱の「書いた人」は狭い画面用（.mobile-rail）と広い画面用の二つある。どちらかが見えていればよい
+      // サイドバーの「書いた人」は狭い画面用（.mobile-rail）と広い画面用の二つある。どちらかが見えていればよい
       const railShown = [...document.querySelectorAll(".rail-author")].some((el) => el.offsetHeight > 0);
-      if (!railShown) out.push({ level: "warn", msg: `${label}: 柱の「書いた人」が見えない` });
+      if (!railShown) out.push({ level: "warn", msg: `${label}: サイドバーの「書いた人」が見えない` });
       const shared = document.querySelector(".author-note-shared");
       if (shared) out.push({ level: "info", msg: `${label}: 人に割り振れない紹介文の塊が文末に出ている（${shared.textContent.trim().slice(0, 40)}…）` });
     }
