@@ -152,8 +152,8 @@ X のハンドルは `tools/people_merges.yml` の `x:` に置く。ただし紹
    種類ごとの件数が基準（`tools/design_lint_baseline.yml`）より増えると `check_renewal.rb` が落とす。
    どうしても段の外が要る時は、PR に理由を書いて基準を上げる（`--update-baseline`）。減らした時も基準を下げる
    段を増やす時は `:root` に足す（部品の側で新しい生の値を増やさない）
-9. **見出しと題・短い説明文は `word-break: auto-phrase`**（文節で折る）。見出しは base 層でまとめて当ててある。
-   長い地の文には掛けない
+9. **見出しと題は `word-break: auto-phrase`**（文節で折る）。見出しは base 層でまとめて当ててある。
+   説明文と地の文には掛けない（行末まで詰めて流す）。一行ずつ帯や行に組んで見せる飾りの文（ヒーローのコピーの帯・フッタの寄稿の案内）は見出しの側
 10. **明朝（`--font-serif` / `--font-display`）には `letter-spacing: var(--tracking-serif)` と
    `font-feature-settings: var(--feature-serif)` を必ず添える**（書かないと親の字間を継ぐ。仮ロゴ `.brand-logo` の字間だけ別）
 
