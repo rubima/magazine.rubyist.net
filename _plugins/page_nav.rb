@@ -3,7 +3,7 @@
 #
 # 対象は二つの書き方（形が違えば何もしない）:
 #   番号: 「[ [1](…) | 2 | [3](…) ]」の一行。「|」を kramdown が表の区切りと読み、一行の表になる。リンクの無い番号が今のページ
-#   送り: 「[前のページへ](…)」「[目次へ](…)」「[次のページへ](…)」だけの段落
+#   送り: 「[前のページへ](…)」「[目次へ](…)」「[次のページへ](…)」だけの段落。字の揺れは PARA_ROLES にある物だけ拾う
 
 require 'cgi'
 
@@ -13,13 +13,22 @@ module Rubima
     CELL_RE = %r{<td[^>]*>(.*?)</td>}m
     LINK_RE = %r{\A<a\b[^>]*\bhref="([^"]*)"[^>]*>\s*(\d+)\s*</a>\z}m
     NUM_PARA_RE = %r{<p>(\[(?:(?!</p>).)*\])</p>\s*}m
-    PARA_RE = %r{<p>((?:\s*<a\b[^>]*>(?:前のページへ|目次へ|次のページへ)</a>\s*)+)</p>\s*}m
-    PARA_LINK_RE = %r{<a\b[^>]*\bhref="([^"]*)"[^>]*>(前のページへ|目次へ|次のページへ)</a>}
+    # 字を足すのは、段落がそれだけのリンクでできていても本文の普通のリンクと取り違えようがない物に限る。
+    # 「付録ページへ」は付録が最後のページの次に置かれた記事の、次のページへの送り
+    PARA_ROLES = {
+      "前のページへ" => :prev, "前ページへ" => :prev,
+      "目次へ" => :toc, "目次ページへ" => :toc,
+      "次のページへ" => :next, "次ページへ" => :next, "付録ページへ" => :next
+    }.freeze
+    PARA_LABEL = Regexp.union(PARA_ROLES.keys)
+    PARA_RE = %r{<p>((?:\s*<a\b[^>]*>(?:#{PARA_LABEL.source})</a>\s*)+)</p>\s*}m
+    PARA_LINK_RE = %r{<a\b[^>]*\bhref="([^"]*)"[^>]*>(#{PARA_LABEL.source})</a>}
 
     CHEVRON = {
       left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>',
       right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>'
     }.freeze
+    TOC_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>'
 
     module_function
 
@@ -72,10 +81,10 @@ module Rubima
     end
 
     def render_para(links)
-      prev = links["前のページへ"]
-      toc = links["目次へ"]
-      nxt = links["次のページへ"]
-      mid = toc ? %(<a class="page-nav-toc" href="#{CGI.escapeHTML(toc)}">目次</a>) : %(<span class="page-nav-toc" aria-hidden="true"></span>)
+      prev = links[:prev]
+      toc = links[:toc]
+      nxt = links[:next]
+      mid = toc ? %(<a class="page-nav-toc" href="#{CGI.escapeHTML(toc)}">#{TOC_ICON}<span>目次</span></a>) : %(<span class="page-nav-toc" aria-hidden="true"></span>)
       %(<nav class="page-nav" aria-label="ページ送り">) +
         side(prev, "page-nav-prev", "前のページ", :left) + mid +
         side(nxt, "page-nav-next", "次のページ", :right) +
@@ -92,11 +101,11 @@ module Rubima
         pages ? render_numbered(pages) : whole
       end
       out.gsub(PARA_RE) do |whole|
-        found = Regexp.last_match(1).scan(PARA_LINK_RE)
-        labels = found.map(&:last)
-        next whole if labels.uniq.size != labels.size
+        found = Regexp.last_match(1).scan(PARA_LINK_RE).map { |href, label| [PARA_ROLES[label], href] }
+        roles = found.map(&:first)
+        next whole if roles.uniq.size != roles.size
 
-        render_para(found.to_h { |href, label| [label, CGI.unescapeHTML(href)] })
+        render_para(found.to_h { |role, href| [role, CGI.unescapeHTML(href)] })
       end
     end
 
