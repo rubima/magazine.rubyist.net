@@ -2899,10 +2899,10 @@
   .bn-spread:hover .bn-photo img { scale: 1.03; }
   .bn-spread-nophoto { grid-template-columns: minmax(0, 1fr); }
   .bn-toc { display: flex; flex-direction: column; min-width: 0; }
-  .bn-mast { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3xs) var(--space-xs); font-size: var(--text-2xs); color: var(--color-text-sub); }
-  .bn-mast-name { font-size: var(--text-sm); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-text); }
-  .bn-date { letter-spacing: var(--tracking-wide); }
-  .bn-date::before { content: "—"; margin-right: var(--space-xs); color: var(--color-border); }
+  /* 誌名が左、発行年月が右端。収まらない幅では年月が次の行の右へ落ちる */
+  .bn-mast { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3xs) var(--space-2xs); }
+  .bn-mast-name { font-size: var(--text-base); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .bn-date { margin-left: auto; font-size: var(--text-2xs); letter-spacing: var(--tracking-wide); color: var(--color-text-sub); }
   .bn-name {
     margin-top: var(--space-3xs);
     font-family: var(--font-display);
@@ -2933,7 +2933,7 @@
   }
   .bn-list a:hover .bn-item-title { color: var(--color-accent); }
   .bn-item-author { max-width: 40%; font-size: var(--text-3xs); }   /* トップのヒーローの目次の著者欄（.hc-author）と同じ大きさ */
-  .bn-more { align-self: flex-end; margin-top: var(--space-xs); }
+  .bn-more { align-self: flex-end; margin-top: var(--space-sm); }
   @media (prefers-reduced-motion: reduce) {
     .bn-photo img { transition: none; }
   }
@@ -2952,6 +2952,7 @@
     .bn-photos { grid-template-columns: 1fr 1fr; }
     .bn-photos .bn-photo:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
     .bn-photos-2 .bn-photo:nth-child(2) { grid-column: 1 / -1; aspect-ratio: 8 / 3; }
+    .bn-mast-name { font-size: var(--text-sm); }   /* 年月と一行に収まる大きさ */
     .bn-name .vol-num-digits { font-size: calc(64rem / 16); }
     .bn-list a { flex-direction: column; align-items: flex-start; gap: var(--space-3xs); }
     .bn-item-author { max-width: 100%; }
