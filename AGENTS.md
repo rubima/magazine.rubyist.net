@@ -28,7 +28,7 @@ bundle install
 bundle exec jekyll build                  # _site/ に生成
 bundle exec jekyll serve --port 4001      # ローカル確認
 bundle exec ruby tools/check_renewal.rb   # 退行検査（PR の前に手で回す。CI では走らない）
-ruby tools/convention_lint.rb             # 書き方の掟だけを一瞬で見る（check_renewal にも入っている）
+ruby tools/convention_lint.rb             # 書き方の lint だけを一瞬で見る（check_renewal にも入っている）
 ruby tools/design_lint.rb                 # デザインの lint の違反と、許可の一覧に無い生の値（見ておく）の一覧。認めた例外は件数だけ（check_renewal にも入っている）
 ```
 
@@ -81,7 +81,23 @@ ruby tools/design_lint.rb                 # デザインの lint の違反と、
 禁じ手: トリッキーなナビゲーション / 主張しすぎるアニメーション / 時代遅れに見える懐古 / 本文より目立つ装飾。
 具体の決め事（ヒーロー写真・本棚の装丁・るびまくんなど）も `DESIGN.md` にある。新しく決めたらそこを書き換える。
 
-## コメントと文書の掟
+## 用語
+
+コメント・手引き・PR で使う呼び名。旧い呼び名は `tools/convention_lint.rb` が落とす（同じ字で別の意味の言葉は拾わない）。
+新しく呼び名を決めたら、この表に足す。
+
+| 使う | 使わない | 指す物 |
+|---|---|---|
+| トークン | 段 | `:root` の `--text-*` / `--space-*` などの値。段落・二段組・「一段深い紙」の段は別の言葉なのでそのまま |
+| ウィンドウ | 窓 | ブラウザの表示域（「ウィンドウの幅」） |
+| lint | 掟 | 機械で落とす検査（`convention_lint.rb` / `design_lint.rb`）。人が守る決め事は「ルール」 |
+| タイトル | 題・題字 | 記事・号・一覧・節のタイトル。副題はサブタイトル |
+| カード | 札 | 記事の一枚（`.card` / `.vol-card`）・巻頭言の一枚（`.vol-foreword`）・検分帳の一枚 |
+| チップ | 札 | 号の案内の小さな一枚（`.vol-chip`） |
+| ラベル | 札 | 小さな印（`.sign-role`・`.hero-badge` など） |
+| OGP 画像 | 札 | OGP の一枚 |
+
+## コメントと文書のルール
 
 1. **コメントは、書いていないと次の人が困ることだけ**。残すのは三つ:
    - **罠**: 知らずに直すと壊れること（ブラウザの癖・層や詳細度の勝ち負け・読み飛ばされる書き方・計算の都合で動かせない値）
@@ -130,7 +146,7 @@ X のハンドルは `tools/people_merges.yml` の `x:` に置く。ただし紹
 4. 名前を替えたら `tools/people_merges.yml` にも足す
 5. 紹介文（`profile:`）の切れたリンクは張り替えない（当時の本人の文として残す）
 
-## スタイリングの掟
+## スタイリングのルール
 
 `css/renewal.css` 一本を手で書く。
 
@@ -151,14 +167,14 @@ X のハンドルは `tools/people_merges.yml` の `x:` に置く。ただし紹
    部品の側に素の `@media (prefers-color-scheme: dark)` を書かない（OS がダークでスイッチを「ライト」にした人にだけ効く）
 8. **字の大きさは rem、余白・幅・罫は px**。rem はブラウザの文字の大きさの設定に付いていく。
    px の値が読めるよう `calc(13.5rem / 16)` と書く（16px は `1rem`）。
-   px の箱に収める字（顔の頭文字・背表紙など）と、窓の幅で決める `clamp()` の字は px のまま
-11. **字の大きさ・行送り・字間・余白・角丸・影・重なり順は `:root` の段（`--text-*` / `--leading-*` / `--tracking-*` / `--space-*` / `--radius-*` / `--shadow-*` / `--z-*`）から選ぶ**。
+   px の箱に収める字（顔の頭文字・背表紙など）と、ウィンドウの幅で決める `clamp()` の字は px のまま
+11. **字の大きさ・行送り・字間・余白・角丸・影・重なり順は `:root` のトークン（`--text-*` / `--leading-*` / `--tracking-*` / `--space-*` / `--radius-*` / `--shadow-*` / `--z-*`）から選ぶ**。
    トークンの外の値を書く前に、近いトークンで足りないか確かめる。トークンの外の値は `tools/design_lint.rb` が拾い、
    許可の一覧（`tools/design_lint_allow.yml`）に無いものが一つでもあると「見ておく」に並んで `check_renewal.rb` が落とす。
    どうしてもトークンの外が要る時は、一覧の理由の組にその場所（セレクタと値）を足す。合う組が無ければ理由ごと組を足す（理由は一覧が正本。CSS の側には書かない）。
    一覧は値でなく場所で照らす（同じ値の崩れを素通りさせない）。値を直して例外でなくなったら一覧の行も消す（残すと落ちる）
-   段を増やす時は `:root` に足す（部品の側で新しい生の値を増やさない）
-9. **見出しと題は `word-break: auto-phrase`**（文節で折る）。見出しは base 層でまとめて当ててある。
+   トークンを増やす時は `:root` に足す（部品の側で新しい生の値を増やさない）
+9. **見出しとタイトルは `word-break: auto-phrase`**（文節で折る）。見出しは base 層でまとめて当ててある。
    説明文と地の文には掛けない（行末まで詰めて流す）。一行ずつ帯や行に組んで見せる飾りの文（ヒーローのコピーの帯・フッタの寄稿の案内）は見出しの側
 10. **明朝（`--font-serif` / `--font-display`）には `letter-spacing: var(--tracking-serif)` と
    `font-feature-settings: var(--feature-serif)` を必ず添える**（書かないと親の字間を継ぐ。仮ロゴ `.brand-logo` の字間だけ別）
@@ -195,5 +211,5 @@ X のハンドルは `tools/people_merges.yml` の `x:` に置く。ただし紹
 
 **スクリーンショット（Chrome headless）**
 - **OS のダークモードを拾う**。ライトで撮るなら `--blink-settings=preferredColorScheme=1`
-- **窓は 500px より狭くならない**。狭い幅は iframe に入れて撮る（`tools/shot-compare.sh` がそうしている）
+- **ウィンドウは 500px より狭くならない**。狭い幅は iframe に入れて撮る（`tools/shot-compare.sh` がそうしている）
 - ダークの検分は、OS の配色とスイッチが逆向きの組み合わせも見る（Playwright の `emulateMedia({ colorScheme })`）
