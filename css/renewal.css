@@ -979,8 +979,9 @@
   /* width / height で膨らませると点の中心がずれる。サイズは scale で変える。
      .rail-toc の overflow で左端の外が切れるので、左端を起点に右へ膨らませる */
   .rail-toc li::before { transform-origin: left center; }
-  .rail-toc li:has(> a:hover)::before { background: var(--color-accent); opacity: 1; transform: scale(calc(5 / 4)); }
-  .rail-toc li:is(.h3, .h4, .h5, .h6):has(> a:hover)::before { transform: scale(calc(4 / 3)); }
+  /* いま読んでいる節（JS が li に .is-current）も、乗った時と同じ点にする */
+  .rail-toc li:is(.is-current, :has(> a:hover))::before { background: var(--color-accent); opacity: 1; transform: scale(calc(5 / 4)); }
+  .rail-toc li:is(.h3, .h4, .h5, .h6):is(.is-current, :has(> a:hover))::before { transform: scale(calc(4 / 3)); }
   .rail-toc li.h3 { margin-left: var(--space-xs); }
   .rail-toc li.h3::before { top: calc(0.8em - 1.5px); width: 3px; height: 3px; }
   /* md に目次を書いた記事だけ h4 以下も拾う（js/renewal.js の deepToc） */
@@ -989,8 +990,6 @@
   .rail-toc li:is(.h4, .h5, .h6)::before { top: calc(0.8em - 1.5px); width: 3px; height: 3px; }
   .rail-toc a { color: var(--color-text); transition: color var(--dur-quick) var(--ease-quick); }
   .rail-toc a:hover { color: var(--color-accent); }
-  /* いま読んでいる節（JS が li に .is-current） */
-  .rail-toc li.is-current::before { background: var(--color-accent); opacity: 1; }
   .rail-toc li.is-current > a { color: var(--color-accent); }
   /* 目次を押したら見出しまでなめらかに流す。止まる位置は見出しの scroll-margin-top がサイドバーの高さに揃えている */
   @media (prefers-reduced-motion: no-preference) {
