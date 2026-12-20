@@ -294,7 +294,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var pop = document.createElement('div');
   pop.className = 'shelf-pop vol-chip';
   pop.setAttribute('aria-hidden', 'true');
-  // 中身は背ごとに body の方だけ作り直す。覗くるびまくんは札に据え置き（作り直すと動きが頭から始まってちらつく）
+  // 中身は背ごとに body の方だけ作り直す。覗くるびまくんはチップに据え置き（作り直すと動きが頭から始まってちらつく）
   var popBody = el('div', 'shelf-pop-body');
   pop.appendChild(popBody);
   var kun = document.getElementById('shelf-kun');
@@ -351,7 +351,7 @@ document.addEventListener('DOMContentLoaded', function () {
     poyoFrame = requestAnimationFrame(step);
   }
 
-  // 札が開いたままの間に一度だけ顔を出させる。閉じたら引っ込めて、次に開いた時はまた待つ
+  // チップが開いたままの間に一度だけ顔を出させる。閉じたら引っ込めて、次に開いた時はまた待つ
   function close() {
     pop.classList.remove('is-open', 'is-peek');
     clearTimeout(peekTimer);
@@ -387,7 +387,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!d) return;
     clearTimeout(hideTimer);
     popBody.textContent = '';
-    // 写真の無い号は写真の枠ごと出さず、文字を札の幅いっぱいに流す
+    // 写真の無い号は写真の枠ごと出さず、文字をチップの幅いっぱいに流す
     if (d.photo) {
       var photo = el('span', 'pop-photo');
       // 写真はポップを開いた瞬間に src を差す（棚ぜんぶの写真を先読みしない）
@@ -446,7 +446,7 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 
 // ---------- スクロールで入ってくる一枚 ----------
-// 窓の下にあるタイルだけを伏せ（.is-reveal）、窓に入ったら .is-revealed で出す（動きは CSS）。
+// 窓の下にあるカードだけを伏せ（.is-reveal）、窓に入ったら .is-revealed で出す（動きは CSS）。
 // 最初から窓の中にあるものは伏せない。読み込んだ瞬間にちらつかせず、上の方は待たせずに読ませる。
 // 記事の本文には掛けない（読んでいる最中に字や図が遅れて出ると邪魔になる）
 (function () {

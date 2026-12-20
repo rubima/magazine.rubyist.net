@@ -64,7 +64,7 @@ ruby tools/design_lint.rb --update-baseline   # 例外が減った時に基準�
    frontmatter のメタデータは機械で足してよい
 2. **書き手が置いた並びを動かさない**。写真の位置も原稿のうち。JS で組み替えない
 3. **編集部の運用を重くしない**。新機能は「yml に足すだけ」「マージするだけ」に寄せる
-4. **幅は二段構え**: 記事本文 740px（`--container-article`）、タイル面 1080px。柱と並ぶ広い画面（1121px 以上）では本文を 764px にして、本文の字の左端と柱の地の右端をタイル面の 1080px に揃える
+4. **幅は二段構え**: 記事本文 740px（`--container-article`）、カード面 1080px。柱と並ぶ広い画面（1121px 以上）では本文を 764px にして、本文の字の左端と柱の地の右端をカード面の 1080px に揃える
 5. **WIP 号**: 号 index の frontmatter `wip: true` で「編集中」表示 + noindex + 目次の自動収集。
    Ship = 巻頭言と `articles_in_volume` を書いて `wip` を外す
 
