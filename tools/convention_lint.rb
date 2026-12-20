@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# 書き方の掟（AGENTS.md「コメントと文書の掟」）のうち、機械で見分けられるものを落とす。ビルドは要らない。
+# 書き方のルールの lint。AGENTS.md「コメントと文書のルール」と「用語」のうち、機械で見分けられるものを落とす。ビルドは要らない。
 #
 #   ruby tools/convention_lint.rb
 #
@@ -20,12 +20,28 @@ module ConventionLint
   # 日付の書き方を説明しているコメントは違反にしない（記事のファイル名の日付は BANNED の側で外している）
   DATE_EXAMPLE = /例|created_on|date:|YYYY/
 
+  # 使わない呼び名（AGENTS.md「用語」）。同じ字で別の意味の言葉（段落・二段組・問題・話題・名札・写真の窓・顔を出す・るびまの柱・地の文・着地 など）は拾わない
+  OLD_TERMS = {
+    "段 → トークン" => /(?:余白|字の大きさ|行送り|字間|角丸|影|重なり|時間|緩急)の段|段の(?:外|値)|段(?:に|へ)(?:寄せ|乗せ|持たせ)|段から選|段を(?:増や|足)|近い段/,
+    "柱 → サイドバー" => /柱(?:の(?:目次|地|右端|下端|上辺|列|基準|一番上|タイトル|「書いた人」|署名|sticky)|を畳|が貼り付|と並|と組|と狭幅)|(?:記事の|右の)柱/,
+    "顔 → アバター" => /顔の(?:頭文字|寸法|重なり|数|出る)|顔と名|顔ひとつ|著者の(?:小さな)?顔|顔の無い(?:著者|人)|焼いた顔|顔が出る人/,
+    "寸法 → サイズ" => /寸法/,
+    "地 → ベース" => /地の(?:色|板|白|余白|右端)|地色|地を敷|素地|点の地|暗い地|カード地|黒地|の地(?:が|は|も|と|を|で)|地(?:が|は)(?:変わ|外|もう|生成)/,
+    "窓 → ウィンドウ" => /窓の(?:幅|高さ|大きさ)|窓幅/,
+    "掟 → ルール" => /掟/,
+    "題 → タイトル" => /(?<![問話課主宿議出例難])題(?!材)/,
+    "札 → カード・チップ・ラベル" => /(?<!名)札/,
+  }.freeze
+  # 用語を言い換える時に読む文書。AGENTS.md の「用語」の節は旧い呼び名を並べる場所なので見ない
+  DOCS = %w[AGENTS.md DESIGN.md tools/kenbuncho/README.md].freeze
+  GLOSSARY = /^## 用語$/
+
   CODE = %w[_plugins _layouts _includes css/renewal.css js/renewal.js js/search.js tools search.html].freeze
 
   module_function
 
   def scan(root = ROOT)
-    comment_findings(root) + doc_findings(root)
+    comment_findings(root) + doc_findings(root) + term_findings(root)
   end
 
   def tracked(root, *paths)
@@ -74,6 +90,32 @@ module ConventionLint
     end
   end
 
+  def term_findings(root)
+    in_comments = tracked(root, *CODE).flat_map do |path|
+      text = File.read(File.join(root, path), encoding: "UTF-8")
+      next [] unless text.valid_encoding?
+
+      comments(path, text).flat_map { |line, comment| old_terms(comment).map { |label| "#{path}:#{line}: コメントに旧い呼び名（#{label}）: #{comment.strip[0, 80]}" } }
+    end
+    in_docs = DOCS.flat_map do |doc|
+      path = File.join(root, doc)
+      next [] unless File.file?(path)
+
+      glossary = false
+      File.readlines(path, encoding: "UTF-8").each_with_index.flat_map do |line, i|
+        glossary = line.match?(GLOSSARY) if line.start_with?("## ")
+        next [] if glossary
+
+        old_terms(line).map { |label| "#{doc}:#{i + 1}: 旧い呼び名（#{label}）: #{line.strip[0, 80]}" }
+      end
+    end
+    in_comments + in_docs
+  end
+
+  def old_terms(text)
+    OLD_TERMS.filter_map { |label, pattern| label if text.match?(pattern) }
+  end
+
   # 手引きが指すパス。<名前> や NNNN のような穴あきは見ない
   PATH_IN_DOC = %r{`((?:_layouts|_includes|_plugins|_data|css|js|tools|proto|doc|script|\.github)/[^`\s]*)`}
 
@@ -105,5 +147,5 @@ end
 if $PROGRAM_NAME == __FILE__
   findings = ConventionLint.scan
   abort findings.join("\n") unless findings.empty?
-  puts "OK: 書き方の掟"
+  puts "OK: 書き方のルール"
 end

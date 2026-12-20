@@ -1,7 +1,7 @@
 # サイト内検索の索引。ビルド時に JSON を焼いて search.html の JS が引く。
 #
 # 全記事の本文は文字だけで約 15MB あるので二段に分ける:
-#   search.json        … 目録（号と記事の題・URL・書いた人）。Liquid のページ
+#   search.json        … 目録（号と記事のタイトル・URL・書いた人）。Liquid のページ
 #   search/body-N.json … 本文の文字（NFKC 正規化済み）。記事 CHUNK 本ずつ、目録と同じ順の配列
 #
 # site.data.search に配る: posts（目録に載せる記事）/ chunks（本文の束の URL）/ chunk（一束の記事数）

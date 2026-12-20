@@ -4,10 +4,10 @@
 #   first_image  … 本文冒頭の画像（/images/ からの相対パス。実在するものだけ）
 #   volume_num   … 所属号 "0065"（articles/NNNN/ 配下の記事だけ）
 #   volume_url   … その号の目次の URL
-#   volume_label … 特集号（号数の無い号）の記事にだけ。号の題
+#   volume_label … 特集号（号数の無い号）の記事にだけ。号のタイトル
 #   toc_child    … 号の目次に載っていない子ページ（連載の 2 ページ目・添削のソース等）。シリーズの一覧とおすすめに出さない
 #   author_list / credit_list / guest_list … 書いた人・役割つきの人・登場する人。frontmatter の authors: / guests: から
-#   headline     … 巻頭言の題（本文の頭の見出し）。地の文から始まる巻頭言は frontmatter の headline: で与える
+#   headline     … 巻頭言のタイトル（本文の頭の見出し）。地の文から始まる巻頭言は frontmatter の headline: で与える
 #   ogp_image    … OGP 画像のファイル名（拡張子無し）。未生成の間は "default" へフォールバックする
 #
 # 常設ページ（layout: page の page.data）に足すもの: author_list / credit_list / guest_list（記事と同じ形）
@@ -209,7 +209,7 @@ module Rubima
       nil
     end
 
-    # tools/fetch_avatars.rb が焼いた顔（手で置いた png / jpg も）。無ければ nil で、author_face.html が GitHub 直リンク → 頭文字の丸へ倒す
+    # tools/fetch_avatars.rb が焼いたアバター（手で置いた png / jpg も）。無ければ nil で、author_face.html が GitHub 直リンク → 頭文字の丸へ倒す
     FACE_EXTS = %w[webp png jpg jpeg].freeze
     def local_face(stem)
       return nil if stem.to_s.empty?
@@ -267,7 +267,7 @@ module Rubima
         "slides" => (cover_photos = slides_of(covers, photo_order, COVER_PHOTO_MAX)).first(SLIDE_MAX),
         "cover_photos" => cover_photos,
         "lead" => (lead_of(idx) if num),
-        # 地色 = 号数 % 3、節目（創刊号 + 10 号毎）は赤、判型 = 号数 % 4
+        # ベースの色 = 号数 % 3、節目（創刊号 + 10 号毎）は赤、判型 = 号数 % 4
         "bind" => if num.nil? then "wide"
                   elsif n == 1 || (n % 10).zero? then "red"
                   else %w[a b c][n % 3]
@@ -344,7 +344,7 @@ module Rubima
       end
     end
 
-    # gem を足さずに JPEG の寸法を SOF から読む。読めなければ nil（＝拾う側に倒す）
+    # gem を足さずに JPEG のサイズを SOF から読む。読めなければ nil（＝拾う側に倒す）
     def jpeg_size(file)
       File.open(file, "rb") do |f|
         return nil unless f.read(2) == "\xFF\xD8".b
@@ -471,7 +471,7 @@ module Rubima
 
     POP_ITEMS = 3
 
-    # 番号のある号は num を、特集号は name を js/renewal.js が題字に組む
+    # 番号のある号は num を、特集号は name を js/renewal.js がタイトルに組む
     def pop_of(volume)
       posts = volume["posts"]
       {

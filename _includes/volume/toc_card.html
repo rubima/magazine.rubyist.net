@@ -1,8 +1,8 @@
 {%- comment -%}
 号の目次の記事一枚。include.e に page.volume_toc の一件。include.summary / include.mix: 説明文を出す。
-トップでは e の代わりに include.post に記事を渡す。include.title: 題の差し替え。include.heading: 題の見出しの段（既定 h2）。
+トップでは e の代わりに include.post に記事を渡す。include.title: タイトルの差し替え。include.heading: タイトルの見出しの段（既定 h2）。
 include.vol: 日付の横に難易度の代わりに号数を添える。
-写真の無いカードの .card-fill は、写真のあるカードと並んだ時にカードの下に残る空きを埋める地（出す面は css の .card-fill の節が決める）。
+写真の無いカードの .card-fill は、写真のあるカードと並んだ時にカードの下に残る空きを埋めるベース（出す面は css の .card-fill の節が決める）。
 改行を出さない（index_toc.md は Markdown の中に置かれる）
 {%- endcomment -%}
 {%- assign e = include.e -%}
@@ -19,7 +19,7 @@ include.vol: 日付の横に難易度の代わりに号数を添える。
 <p class="card-date"><time datetime="{{ p.published_on }}">{{ p.published_on }}</time>{%- if include.vol -%}{%- if p.volume_num %} · {{ p.volume_num }} 号{% endif -%}{%- elsif p.difficulty %} · 難易度：{{ p.difficulty | escape }}{% endif -%}</p>
 <{{ heading }} class="card-heading"><a class="vol-card-link" href="{{ base }}{{ p.url }}">{{ card_title }}</a></{{ heading }}>
 {%- if show_summary and e_summary -%}<p class="card-summary">{{ e_summary }}</p>{%- endif -%}
-{%- comment -%} 著者: 目次原稿に authors が書いてあればその字のまま（顔は記事の著者から添える）、"" なら出さない、無ければ記事の著者 {%- endcomment -%}
+{%- comment -%} 著者: 目次原稿に authors が書いてあればその字のまま（アバターは記事の著者から添える）、"" なら出さない、無ければ記事の著者 {%- endcomment -%}
 {%- if e.authors_text -%}
 <p class="tile-authors">{%- if p.author_list.size > 0 -%}<span class="chip-stack">{%- for a in p.author_list limit:2 -%}{% include author_face.html a=a %}{%- endfor -%}</span>{%- endif -%}<span class="chip-name">{{ e.authors_text }}</span></p>
 {%- elsif e.no_authors -%}

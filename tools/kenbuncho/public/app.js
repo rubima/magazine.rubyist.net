@@ -1,5 +1,5 @@
 // るびま検分帳（編集部と共有する版）の画面。素の JS 一本・ビルド無し。
-// 左の号の一覧から一号を選ぶと、その号のページの札が並ぶ。札の右がコメント欄。
+// 左の号の一覧から一号を選ぶと、その号のページのカードが並ぶ。カードの右がコメント欄。
 // 行き先は # で持つ: #v0042（号）・#c123（コメント。Issue の本文からここへ来る）
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
@@ -96,7 +96,7 @@
     window.scrollTo(0, 0);
   }
 
-  // ---- 札 ----
+  // ---- カード ----
   function linkify(text) {
     const out = [];
     let last = 0;
@@ -280,13 +280,13 @@
       side(p));
   }
 
-  // 一枚の札と数を描き直す（書きかけのほかの札は触らない）
+  // 一枚のカードと数を描き直す（書きかけのほかのカードは触らない）
   function refresh(p) {
     drawTop();
     drawIndex();
     const old = document.getElementById(`p-${p.id}`);
     if (!old) return;
-    old.replaceWith(card(p));   // 絞り込みから外れても、その場では消さない（押した札が急に消えると迷う）
+    old.replaceWith(card(p));   // 絞り込みから外れても、その場では消さない（押したカードが急に消えると迷う）
   }
 
   function drawList() {

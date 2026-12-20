@@ -1,7 +1,7 @@
 // 検分帳の撮影と画面の検査。pages.rb の一覧のページを全部開き、撮って、崩れを測る。
 //
 //   cd tools/review && npm install                         # 初回だけ（Playwright。手元の Chrome を使うのでブラウザの取得は要らない）
-//   bundle exec jekyll serve --port 4001                    # 別の窓で
+//   bundle exec jekyll serve --port 4001                    # 別のウィンドウで
 //   bundle exec ruby tools/review/pages.rb 0055 … > tmp/review/pages.json
 //   node tools/review/shoot.mjs tmp/review/pages.json tmp/review/out [--base http://localhost:4001] [--only id,id] [--check-only]
 //   --thumb: 編集部と共有する検分帳（tools/kenbuncho）用。画面の検査は同じだけやり、絵は一ページ一枚だけ
@@ -14,11 +14,11 @@
 // 画面の検査（警告は data.json の warnings に from: "画面" で足す。検査の型が固まったら check_renewal 側へ昇格させる）:
 //   - ページが開けない（HTTP 400 以上）
 //   - 横にはみ出す（ページ幅より広い要素。どの要素かも書く）
-//   - 読めない画像（顔・サムネイル・本文の写真）
-//   - 書いた人のいる記事なのに、文末の枠や柱の「書いた人」が出ていない
+//   - 読めない画像（アバター・サムネイル・本文の写真）
+//   - 書いた人のいる記事なのに、文末の枠やサイドバーの「書いた人」が出ていない
 //   - 本文目次の撤去で、元の目次や直前の見出しへのアンカーを失っている
-//   - 顔の数が authors: の GitHub の人数より少ない
-//   - 号のページ: 目次のカードの題が空・紹介文がはみ出す
+//   - アバターの数が authors: の GitHub の人数より少ない
+//   - 号のページ: 目次のカードのタイトルが空・紹介文がはみ出す
 
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -107,7 +107,7 @@ async function inspect(page, kind, label, sourceHtml) {
     // 読めない画像
     const broken = [...document.images].filter((i) => i.complete && i.naturalWidth === 0 && i.getAttribute("src"));
     for (const i of broken.slice(0, 5)) {
-      const where = i.closest(".author-face, .chip-stack, .meta-faces") ? "顔" : i.closest(".card, .vol-reel") ? "サムネイル" : "本文";
+      const where = i.closest(".author-face, .chip-stack, .meta-faces") ? "アバター" : i.closest(".card, .vol-reel") ? "サムネイル" : "本文";
       out.push({ level: where === "本文" ? "warn" : "error", msg: `${label}: 読めない画像（${where}）${i.getAttribute("src").slice(0, 90)}` });
     }
     if (broken.length > 5) out.push({ level: "warn", msg: `${label}: 読めない画像がほかに ${broken.length - 5} 枚` });
@@ -129,16 +129,16 @@ async function inspect(page, kind, label, sourceHtml) {
         }
       }
       if (!document.querySelector(".article-end .author-entry")) out.push({ level: "error", msg: `${label}: 文末の「書いた人」の枠が無い` });
-      // 柱の「書いた人」は狭い画面用（.mobile-rail）と広い画面用の二つある。どちらかが見えていればよい
+      // サイドバーの「書いた人」は狭い画面用（.mobile-rail）と広い画面用の二つある。どちらかが見えていればよい
       const railShown = [...document.querySelectorAll(".rail-author")].some((el) => el.offsetHeight > 0);
-      if (!railShown) out.push({ level: "warn", msg: `${label}: 柱の「書いた人」が見えない` });
+      if (!railShown) out.push({ level: "warn", msg: `${label}: サイドバーの「書いた人」が見えない` });
       const shared = document.querySelector(".author-note-shared");
       if (shared) out.push({ level: "info", msg: `${label}: 人に割り振れない紹介文の塊が文末に出ている（${shared.textContent.trim().slice(0, 40)}…）` });
     }
     if (kind === "volume") {
       for (const c of document.querySelectorAll(".vol-toc .card")) {
         const t = c.querySelector(".card-title, h2, h3");
-        if (!t || !t.textContent.trim()) out.push({ level: "error", msg: `${label}: 目次のカードの題が空（${c.querySelector("a")?.getAttribute("href") ?? "?"}）` });
+        if (!t || !t.textContent.trim()) out.push({ level: "error", msg: `${label}: 目次のカードのタイトルが空（${c.querySelector("a")?.getAttribute("href") ?? "?"}）` });
       }
     }
     return out;

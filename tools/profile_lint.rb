@@ -30,7 +30,7 @@ module ProfileLint
     # 見ておく
     "long"     => [:look, "長い（400 字超）"],
     "blocks"   => [:look, "段落・箇条書きが 4 つ以上"],
-    "img"      => [:look, "画像が残っている（顔の無い人の写真・図）"],
+    "img"      => [:look, "画像が残っている（アバターの無い人の写真・図）"],
     "dl"       => [:look, "定義リスト（Hiki の「:」の名残の組み方）"],
     "bare_url" => [:look, "URL がそのままリンクの字になっている"],
     "interwiki" => [:look, "Hiki の InterWiki（ruby-man: 等）のままで行き先が無い（当時のまま残す）"],
@@ -79,7 +79,7 @@ module ProfileLint
     s.include?("'") ? "concat('#{s.split("'").join("', \"'\", '")}')" : "'#{s}'"
   end
 
-  # [[規則, URL, 題, 名前, 抜粋], ...] と、見た紹介文の数を返す
+  # [[規則, URL, タイトル, 名前, 抜粋], ...] と、見た紹介文の数を返す
   def scan(site)
     rows = []
     notes = 0

@@ -3,7 +3,7 @@
   OGP 画像の雛形。tools/ogp/shoot.mjs が開き、render(card) で一枚ずつ組んで 1200x630 で撮る。
   card の形は tools/generate_ogp.rb の cards が作る（kind: article / volume / generic）。画像のパスはリポジトリの根からの相対。
 
-  X は Twitter Card の左下にページの題の札を被せる。左下（幅 800 x 高さ 110）には読ませたい物を置かない。
+  X は Twitter Card の左下にページのタイトルのラベルを被せる。左下（幅 800 x 高さ 110）には読ませたい物を置かない。
   色と書体は css/renewal.css の :root（ライト）に揃える。号数の組みは _includes/volume_num.html と同じ（頭の 0 を薄く）。
 -->
 <html lang="ja">
@@ -55,7 +55,7 @@ html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--b
 .who .names { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .who .etc { color: var(--sub); font-weight: 500; font-size: 22px; margin-left: 10px; }
 
-/* 記事: 題・掲載日・書いた人を、上の帯の下から左下の札の上までに収める */
+/* 記事: タイトル・掲載日・書いた人を、上の帯の下から左下のラベルの上までに収める */
 .body { position: absolute; left: 64px; top: 140px; height: 370px; display: flex; flex-direction: column; }
 .body .title { margin-top: 8px; }
 .body .pub { font-size: 22px; color: var(--sub); font-weight: 500; letter-spacing: 0.02em; margin-top: 22px; font-variant-numeric: tabular-nums; }
@@ -72,7 +72,7 @@ html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--b
 .vol .mast .vnum .go { font-size: 44px; }
 .vol .mast .vname { display: block; font-size: 72px; line-height: 1.2; white-space: normal; word-break: auto-phrase; margin: 24px 0 8px; }
 .vol .mast .date { font-size: 22px; color: var(--sub); margin-top: 16px; font-weight: 500; }
-/* 本棚の札（js/renewal.js の pop-articles）と同じ概要 */
+/* 本棚のカード（js/renewal.js の pop-articles）と同じ概要 */
 .vol .mast .sum { font-size: 17px; color: var(--sub); margin-top: 18px; line-height: 1.75; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .vol .photos { position: absolute; right: 0; top: 0; width: 615px; height: 630px; display: grid; gap: 4px; background: var(--bg); }
 .vol .photos img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 0; }
@@ -131,7 +131,7 @@ function kunSvg({ cls = "rk", style = "", lx = 0, ly = 0, phase = 0 } = {}) {
   return `<svg class="${cls}" style="${style}" viewBox="-174 -2 348 294" xmlns="http://www.w3.org/2000/svg">` +
     `<path fill="#ae1a2f" d="${rkBody(t)}"/><g transform="translate(${(lx * 22).toFixed(1)} ${(ly * 16).toFixed(1)})">${eyes}</g></svg>`;
 }
-// 汎用の一枚に散らするびまくん: x, y, 幅, 傾き, 目線 x, 目線 y, 角丸の巡りの位置。左下の札の場所は空ける
+// 汎用の一枚に散らするびまくん: x, y, 幅, 傾き, 目線 x, 目線 y, 角丸の巡りの位置。左下のラベルの場所は空ける
 const SCATTER = [
   [-22, 8, 108, -32, 0.9, -0.7, 0.15],
   [92, 82, 96, 22, -1, 0.3, 0.4],
@@ -169,7 +169,7 @@ function whoHtml(c) {
     `<span class="names">${names}</span>${as.length > 2 ? `<span class="etc">ほか</span>` : ""}</div>`;
 }
 
-// 題は箱に収まるいちばん大きい段で組む。短い題（巻頭言の headline など）ほど大きく出る
+// タイトルは箱に収まるいちばん大きい段で組む。短いタイトル（巻頭言の headline など）ほど大きく出る
 function fitTitle(el, sizes, maxHeight) {
   for (const s of sizes) {
     el.style.fontSize = s + "px";
@@ -194,7 +194,7 @@ function article(c) {
       whoHtml(c) +
     `</div>` +
     (c.photo ? `<img class="photo" src="${src(c.photo)}" style="object-position:${esc(c.photo_position || "center")}" alt="">` : "");
-  // 題に使える高さ = 本文の箱から、題以外の段と、その間の空き（題の上 8・掲載日の上 22・書いた人の上に最低 24）を引いた残り。
+  // タイトルに使える高さ = 本文の箱から、タイトル以外の段と、その間の空き（タイトルの上 8・掲載日の上 22・書いた人の上に最低 24）を引いた残り。
   // 字が届いてから測る
   return () => {
     const body = root.querySelector(".body"), title = root.querySelector(".title");
@@ -220,7 +220,7 @@ function volume(c) {
     `<div class="photos n${photos.length}">` +
       (photos.length ? photos.map((p) => `<img src="${src(p)}" alt="">`).join("") : kunSvg()) +
     `</div>`;
-  // 特集号の名前は長さがまちまち。概要まで左下の札の上（y = 500）に収まる段で組む
+  // 特集号の名前は長さがまちまち。概要まで左下のラベルの上（y = 500）に収まる段で組む
   const name = root.querySelector(".vname");
   if (!name) return null;
   return () => {

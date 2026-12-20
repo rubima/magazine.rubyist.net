@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.getElementById('post-body');
 
-  // 文字を伴う見出しの画像だけを話者アイコンにする。画像だけの見出しはスライドや画面写真なので寸法を保つ
+  // 文字を伴う見出しの画像だけを話者アイコンにする。画像だけの見出しはスライドや画面写真なのでサイズを保つ
   if (body) {
     body.querySelectorAll('h2, h3, h4').forEach(function (h) {
       if (!h.textContent.trim()) return;
@@ -80,8 +80,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // md の目次が効いている記事（#markdown-toc）も、柱の目次と二度出しになるので本文から外す。
-  // そのぶん柱の目次を md の目次と同じ深さ（h4 以下も）まで拾う
+  // md の目次が効いている記事（#markdown-toc）も、サイドバーの目次と二度出しになるので本文から外す。
+  // そのぶんサイドバーの目次を md の目次と同じ深さ（h4 以下も）まで拾う
   var deepToc = false;
   if (body) {
     var mdToc = body.querySelector('#markdown-toc');
@@ -163,8 +163,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // 貼り付く目次: 狭幅の目次の枠（#toc-box）が窓の上へ去ってから、本文の末尾が窓の上へ去るまで出す。
-  // 柱を畳まない幅では CSS が消すので、枠は窓の下にも上にも出ず、ここは働かない。
+  // 貼り付く目次: 狭幅の目次の枠（#toc-box）がウィンドウの上へ去ってから、本文の末尾がウィンドウの上へ去るまで出す。
+  // サイドバーを畳まない幅では CSS が消すので、枠はウィンドウの下にも上にも出ず、ここは働かない。
   // 戻り値は watchCurrent が「いま」の見出しを配る口
   function stickTocBar(tocBox, hs) {
     var bar = document.getElementById('toc-bar');
@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // 画面の上から 120px の線より上に頭が来た最後の見出しを「いま」とする。
-  // 柱の目次が枠の中で転がる時は、いまの項目が枠の外に出ないよう枠だけ転がす（窓は動かさない）
+  // サイドバーの目次が枠の中で転がる時は、いまの項目が枠の外に出ないよう枠だけ転がす（ウィンドウは動かさない）
   function watchCurrent(hs, tocs, onCurrent) {
     var LINE = 120;
     var items = tocs.map(function (toc) { return toc.querySelectorAll('li'); });
@@ -442,8 +442,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 })();
 
-// 窓の下にあるカードだけを伏せ（.is-reveal）、窓に入ったら .is-revealed で出す（動きは CSS）。
-// 最初から窓の中にあるものは伏せない。読み込んだ瞬間にちらつかせず、上の方は待たせずに読ませる。
+// ウィンドウの下にあるカードだけを伏せ（.is-reveal）、ウィンドウに入ったら .is-revealed で出す（動きは CSS）。
+// 最初からウィンドウの中にあるものは伏せない。読み込んだ瞬間にちらつかせず、上の方は待たせずに読ませる。
 (function () {
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var items = document.querySelectorAll('.card, .bn-spread, .section-head, .shelf-head, .home-about');
@@ -476,7 +476,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function eligible(img) {
     return !img.closest('table, h1, h2, h3, h4, h5, h6, .img-row') && !/\b(right|left)\b/.test(img.className);
   }
-  // 寸法は読み込むまで分からないので、伏せておいて窓に入った時に決める。読めなかった画像は代わりの字を見せる
+  // サイズは読み込むまで分からないので、伏せておいてウィンドウに入った時に決める。読めなかった画像は代わりの字を見せる
   function settle(img) {
     if (!img.complete) {
       img.addEventListener('load', function () { settle(img); }, { once: true });
@@ -588,7 +588,7 @@ function springPill(seg, buttons) {
     seg.style.setProperty('--pill-h', h + 'px');
     pops.forEach(function (p, i) { buttons[i].firstChild.style.transform = 'scale(' + p.x + ')'; });
   }
-  // 止まったら CSS の位置へ返す。寸法の折り目（900px）や狭幅のメニュー開閉を JS で追わずに済む
+  // 止まったら CSS の位置へ返す。サイズの折り目（900px）や狭幅のメニュー開閉を JS で追わずに済む
   function rest() {
     raf = 0;
     seg.classList.remove('is-springy');
@@ -700,7 +700,7 @@ function springPill(seg, buttons) {
   });
 })();
 
-// 本文の列（#article-main）の頭が柱の sticky の線（40px）より上へ去ったら .is-stuck を付け、題を出す
+// 本文の列（#article-main）の頭がサイドバーの sticky の線（40px）より上へ去ったら .is-stuck を付け、タイトルを出す
 (function () {
   var rail = document.querySelector('.article-rail');
   var main = document.getElementById('article-main');
@@ -769,7 +769,7 @@ function springPill(seg, buttons) {
   sync();
 })();
 
-// 数え方は記事の柱の目次（watchCurrent）と同じ。一番上ではどの段も線を越えないので、最初の年を灯しておく
+// 数え方は記事のサイドバーの目次（watchCurrent）と同じ。一番上ではどの段も線を越えないので、最初の年を灯しておく
 (function () {
   var nav = document.querySelector('.bn-years');
   if (!nav) return;
@@ -826,8 +826,8 @@ function springPill(seg, buttons) {
   if (motion.addEventListener) motion.addEventListener('change', stopOnReduce);
   else if (motion.addListener) motion.addListener(stopOnReduce);
 
-  // 写真の列は「半分」を二つ並べて半分ずつ送るので、半分が窓より狭いとループの終わりに右端が空く。
-  // 半分の幅を測り、窓に届くまで中身を繰り返して足す
+  // 写真の列は「半分」を二つ並べて半分ずつ送るので、半分がウィンドウより狭いとループの終わりに右端が空く。
+  // 半分の幅を測り、ウィンドウに届くまで中身を繰り返して足す
   var track = reel.querySelector('.vol-reel-track');
   var unitN = parseInt(getComputedStyle(reel).getPropertyValue('--reel-n'), 10) || 0;
   var unit = Array.prototype.slice.call(track.children, 0, unitN);
@@ -1081,7 +1081,7 @@ function rkLife(svg, poke) {
   var loop = function (k) {
     timers[k] = setTimeout(function () { acts[k][2](); loop(k); }, rand(acts[k][0], acts[k][1]));
   };
-  // 初めて窓に入った時だけ、ふよふよしながらぱちぱちっと二度瞬いて「動く」と気づかせる。
+  // 初めてウィンドウに入った時だけ、ふよふよしながらぱちぱちっと二度瞬いて「動く」と気づかせる。
   // 途中で止められたら、次に見えた時にやり直す
   var GREET = [700, 260];
   var greeted = false;
@@ -1398,7 +1398,7 @@ rkLife(document.querySelector('.hero-curl .rubimakun'), document.querySelector('
     h = new Float32Array(N); v = new Float32Array(N); f = new Float32Array(N);
     kunH = kun.getBoundingClientRect().height || 44;
     kunW = kunH * 348 / 294;
-    // 右端から測る。窓が狭すぎて左へはみ出す時は、左の端に体ひとつぶん残す
+    // 右端から測る。ウィンドウが狭すぎて左へはみ出す時は、左の端に体ひとつぶん残す
     x0 = Math.max(kunW, W - (parseFloat(getComputedStyle(sea).getPropertyValue('--jumper-right')) || 0) - kunW / 2);
     ix0 = col(x0);
     k = { x: x0, y: -kunH * 0.95, vy: 0, phase: 'wait' };
@@ -1409,7 +1409,7 @@ rkLife(document.querySelector('.hero-curl .rubimakun'), document.querySelector('
   };
   if (reduce.addEventListener) reduce.addEventListener('change', function () { if (reduce.matches && running) finish(); });
 
-  // 窓の下から 120px 入ったら。出きったら次に入る時まで待つ
+  // ウィンドウの下から 120px 入ったら。出きったら次に入る時まで待つ
   if ('IntersectionObserver' in window) {
     var armed = true;
     new IntersectionObserver(function (entries) {

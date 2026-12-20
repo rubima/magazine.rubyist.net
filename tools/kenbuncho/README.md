@@ -3,12 +3,12 @@
 リニューアル版の全ページを編集部で見て回り、気づいたことをコメントで残す帳面（Issue #128）。
 https://rubima-kenbuncho.igiari.workers.dev/ （GitHub でログイン。rubima org のメンバーだけ）
 
-- 左に号の一覧、右に一ページ一枚の札（画面写真・staging と本家へのリンク・リンク切れ・コメント欄）
+- 左に号の一覧、右に一ページ一枚のカード（画面写真・staging と本家へのリンク・リンク切れ・コメント欄）
 - **コメント一件 = Issue 一件**。コメントを書くと rubima-renewal に `検分帳` ラベルの Issue が立つ
 - **Issue が閉じるとコメントが「対応済み」になる**（閉じ方は問わない。手で閉じても、PR の `closes #N` で閉じてもよい。開き直すと「未対応」に戻る）
 - コメントには画面写真を貼れる（貼り付けかドロップ）。本人は編集・削除ができる（削除すると Issue は not planned で閉じる）
 - 絞り込み: 未対応あり / 自分のコメント / リンク切れあり / まだ見ていない
-- 「見た」の印は**編集者ごと**（自分がどこまで見たかが号の一覧に出る。ほかの人の印は札に名前が並ぶだけ）
+- 「見た」の印は**編集者ごと**（自分がどこまで見たかが号の一覧に出る。ほかの人の印はカードに名前が並ぶだけ）
 
 リニューアルが済んだら、このディレクトリごと撤去する（サイトのビルドには関わらない。`tools` は Jekyll の exclude）。
 
@@ -33,7 +33,7 @@ Access の外に出している口は二つだけ:
 
 ```bash
 bundle exec jekyll build
-bundle exec jekyll serve --port 4011 --skip-initial-build --no-watch &     # 別の窓でもよい
+bundle exec jekyll serve --port 4011 --skip-initial-build --no-watch &     # 別のウィンドウでもよい
 bundle exec ruby tools/review/pages.rb --all > tmp/review/pages.json       # 全号（RubyKaja 込み）
 node tools/review/shoot.mjs tmp/review/pages.json tmp/review/kenbun --base http://localhost:4011 --thumb   # 90 分ほど
 node tools/review/links.mjs tmp/review/pages.json tmp/review/links.json    # 外部のリンクを叩くので 1 時間ほど（二度目からは続きだけ）
