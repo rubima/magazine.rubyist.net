@@ -1,14 +1,14 @@
 #!/usr/bin/env ruby
 # デザインの決め事（DESIGN.md・AGENTS.md「スタイリングのルール」）から外れた所を css/renewal.css と JS から洗い出す。ビルドは要らない。
 #
-#   ruby tools/design_lint.rb              # lint 違反・見ておく例外の一覧と、認めた例外の件数
+#   ruby tools/design_lint.rb              # ルール違反・見ておく例外の一覧と、認めた例外の件数
 #   ruby tools/design_lint.rb --summary    # 件数だけ
 #
-# lint 違反（直す） … AGENTS.md に書いてある決め事を破っているもの
+# ルール違反（直す） … AGENTS.md に書いてある決め事を破っているもの
 # 例外              … :root のトークン（色・字の大きさ・行送り・字間・余白・動き・角丸・影・重なり）を通らない生の値
 #   認めた例外      … 許可の一覧（tools/design_lint_allow.yml）に場所（セレクタと値）ごと理由つきで載っているもの。件数だけ出す
 #   見ておく        … 許可の一覧に無いもの。トークンから選び直すか、理由を書いて許可の一覧に載せる
-# lint 違反・見ておく例外・許可の一覧にあるのに CSS / JS に無い行のどれかがあれば終了コード 1（check_renewal.rb も落ちる）。
+# ルール違反・見ておく例外・許可の一覧にあるのに CSS / JS に無い行のどれかがあれば終了コード 1（check_renewal.rb も落ちる）。
 # 値だけでなく場所で照らすのは、同じ値の崩れが別の所に出た時に素通りさせないため
 
 require "set"
@@ -197,11 +197,11 @@ module DesignLint
     x[:at].is_a?(Integer) ? "#{CSS}:#{x[:at]}" : x[:at]
   end
 
-  # check_renewal.rb から呼ぶ。lint 違反・見ておく例外・使われていない許可を一行ずつ返す
+  # check_renewal.rb から呼ぶ。ルール違反・見ておく例外・使われていない許可を一行ずつ返す
   def scan(root = ROOT)
     v, e = inspect_all(root)
     _, unlisted, stale = sort_out(e, allowlist(root))
-    v.map { |kind, at, what| "デザインの lint: #{kind} — #{CSS} #{at} #{what}" } +
+    v.map { |kind, at, what| "デザインのルール: #{kind} — #{CSS} #{at} #{what}" } +
       unlisted.map { |x| "デザインの例外が許可の一覧に無い: #{KINDS[x[:kind]]} — #{where(x)} #{x[:selector]} { #{x[:value]} }（トークンから選ぶか、理由を書いて #{ALLOW} に載せる）" } +
       stale.map { |a| "許可の一覧にあるのに使われていない: #{a[:kind]} #{a[:selector]} { #{a[:value]} }（#{ALLOW} から消す）" }
   end
@@ -211,7 +211,7 @@ module DesignLint
     v, e = inspect_all
     allowed, unlisted, stale = sort_out(e, allowlist)
 
-    puts "== lint 違反（直す）: #{v.size} 件"
+    puts "== ルール違反（直す）: #{v.size} 件"
     v.each { |kind, at, what| puts "  #{kind}  #{at}  #{what}" } unless summary
     puts
     puts "== 見ておく（許可の一覧に無い例外）: #{unlisted.size} 箇所"

@@ -267,7 +267,7 @@ module Rubima
         "slides" => (cover_photos = slides_of(covers, photo_order, COVER_PHOTO_MAX)).first(SLIDE_MAX),
         "cover_photos" => cover_photos,
         "lead" => (lead_of(idx) if num),
-        # 地色 = 号数 % 3、節目（創刊号 + 10 号毎）は赤、判型 = 号数 % 4
+        # ベースの色 = 号数 % 3、節目（創刊号 + 10 号毎）は赤、判型 = 号数 % 4
         "bind" => if num.nil? then "wide"
                   elsif n == 1 || (n % 10).zero? then "red"
                   else %w[a b c][n % 3]
@@ -344,7 +344,7 @@ module Rubima
       end
     end
 
-    # gem を足さずに JPEG の寸法を SOF から読む。読めなければ nil（＝拾う側に倒す）
+    # gem を足さずに JPEG のサイズを SOF から読む。読めなければ nil（＝拾う側に倒す）
     def jpeg_size(file)
       File.open(file, "rb") do |f|
         return nil unless f.read(2) == "\xFF\xD8".b

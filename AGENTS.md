@@ -28,8 +28,8 @@ bundle install
 bundle exec jekyll build                  # _site/ に生成
 bundle exec jekyll serve --port 4001      # ローカル確認
 bundle exec ruby tools/check_renewal.rb   # 退行検査（PR の前に手で回す。CI では走らない）
-ruby tools/convention_lint.rb             # 書き方の lint だけを一瞬で見る（check_renewal にも入っている）
-ruby tools/design_lint.rb                 # デザインの lint の違反と、許可の一覧に無い生の値（見ておく）の一覧。認めた例外は件数だけ（check_renewal にも入っている）
+ruby tools/convention_lint.rb             # 書き方のルールだけを一瞬で見る（check_renewal にも入っている）
+ruby tools/design_lint.rb                 # デザインのルールの違反と、許可の一覧に無い生の値（見ておく）の一覧。認めた例外は件数だけ（check_renewal にも入っている）
 ```
 
 - 記事のリンクを直してマージしたら、renewal の上で `bundle exec ruby tools/kenbuncho/relink.rb --since HEAD~1` を回す（検分帳のリンク切れの欄を、そのページだけ送り直す。`tools/kenbuncho/README.md`）
@@ -51,7 +51,7 @@ ruby tools/design_lint.rb                 # デザインの lint の違反と、
 | `_data/` | `series.yml`（シリーズ台帳。足すと `/series/<tag>/` ができる） |
 | `css/renewal.css` | 全スタイル。素の CSS 一本・ビルド無し |
 | `js/renewal.js` / `js/search.js` | 本文の DOM の後始末・ヘッダ・スライドショー等 / サイト内検索 |
-| `tools/` | `check_renewal.rb`（退行検査）・`convention_lint.rb`（書き方の lint）・`design_lint.rb` と `design_lint_allow.yml`（デザインの lint と例外の棚卸し・理由つきで認めた例外の一覧）・`profile_lint.rb`（著者枠の崩れ）・`kaikan.rb`（WIP 号の index 生成）・`ship.rb`（刊行用の表紙・雛形生成）・`generate_ogp.rb` と `ogp/`（OGP 画像。焼いて `images/ogp/` にコミットする）・`review/` と `kenbuncho/`（検分帳。`tools/kenbuncho/README.md`）・`people_merges.yml`（人の名寄せの正本） |
+| `tools/` | `check_renewal.rb`（退行検査）・`convention_lint.rb`（書き方のルール）・`design_lint.rb` と `design_lint_allow.yml`（デザインのルール と例外の棚卸し・理由つきで認めた例外の一覧）・`profile_lint.rb`（著者枠の崩れ）・`kaikan.rb`（WIP 号の index 生成）・`ship.rb`（刊行用の表紙・雛形生成）・`generate_ogp.rb` と `ogp/`（OGP 画像。焼いて `images/ogp/` にコミットする）・`review/` と `kenbuncho/`（検分帳。`tools/kenbuncho/README.md`）・`people_merges.yml`（人の名寄せの正本） |
 | `proto/` | デザインの試作。サイトには出さない |
 | `DESIGN.md` | デザイン憲法（コンセプト・五箇条・トンマナ・禁じ手） |
 | `articles/NNNN/_posts/` | 記事（`YYYY-MM-DD-名前.md`）と号 index（`*-index.md`） |
@@ -63,7 +63,7 @@ ruby tools/design_lint.rb                 # デザインの lint の違反と、
    frontmatter のメタデータは機械で足してよい
 2. **書き手が置いた並びを動かさない**。写真の位置も原稿のうち。JS で組み替えない
 3. **編集部の運用を重くしない**。新機能は「yml に足すだけ」「マージするだけ」に寄せる
-4. **幅は二段構え**: 記事本文 740px（`--container-article`）、カード面 1080px。サイドバーと並ぶ広い画面（1121px 以上）では本文を 764px にして、本文の字の左端とサイドバーの地の右端をカード面の 1080px に揃える
+4. **幅は二段構え**: 記事本文 740px（`--container-article`）、カード面 1080px。サイドバーと並ぶ広い画面（1121px 以上）では本文を 764px にして、本文の字の左端とサイドバーのベースの右端をカード面の 1080px に揃える
 5. **WIP 号**: 号 index の frontmatter `wip: true` で「編集中」表示 + noindex + 目次の自動収集。
    Ship = 巻頭言と `articles_in_volume` を書いて `wip` を外す
 
@@ -91,8 +91,10 @@ ruby tools/design_lint.rb                 # デザインの lint の違反と、
 | トークン | 段 | `:root` の `--text-*` / `--space-*` などの値。段落・二段組・「一段深い紙」の段は別の言葉なのでそのまま |
 | サイドバー | 柱 | 記事ページの右の列（`.article-rail`）と、バックナンバーの右の年の目次。「るびまの柱」のような別の意味の柱はそのまま |
 | アバター | 顔 | 著者の写真の丸（`author_face.html`・`.noface`）。記事・号のカードの写真はサムネイル。「書き手の顔が見える」「顔を出す」・るびまくんの顔・似顔絵はそのまま |
+| サイズ | 寸法 | 箱・画像・アイコンの大きさ |
+| ベース | 地・素地 | 下に敷く面とその色（ベースの色・ベースを敷く・ベースの板）と、要素の素の状態（`base` 層）。地の文・着地・地域・地図は別の言葉なのでそのまま |
 | ウィンドウ | 窓 | ブラウザの表示域（「ウィンドウの幅」） |
-| lint | 掟 | 機械で落とす検査（`convention_lint.rb` / `design_lint.rb`）。人が守る決め事は「ルール」 |
+| ルール | 掟 | 人が守る決め事も、機械で落とす検査（`convention_lint.rb` / `design_lint.rb`）の中身も「ルール」。道具そのものは lint |
 | タイトル | 題・題字 | 記事・号・一覧・節のタイトル。副題はサブタイトル |
 | カード | 札 | 記事の一枚（`.card` / `.vol-card`）・巻頭言の一枚（`.vol-foreword`）・検分帳の一枚 |
 | チップ | 札 | 号の案内の小さな一枚（`.vol-chip`） |
@@ -153,7 +155,7 @@ X のハンドルは `tools/people_merges.yml` の `x:` に置く。ただし紹
 `css/renewal.css` 一本を手で書く。
 
 1. **層は三つ**（`@layer base, components, templates;`。詳細度より層の順が先に効く）
-   - `base` … 要素の素地
+   - `base` … 要素のベース
    - `components` … 部品・md 語彙・JS が付け外しする状態
    - `templates` … テンプレの一点物。`_layouts` / `_includes` のファイルごとに節を切る。components より常に勝つ
 2. **md（記事本文・号 index）から使う class は components 層**

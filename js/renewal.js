@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', function () {
   var body = document.getElementById('post-body');
 
-  // 文字を伴う見出しの画像だけを話者アイコンにする。画像だけの見出しはスライドや画面写真なので寸法を保つ
+  // 文字を伴う見出しの画像だけを話者アイコンにする。画像だけの見出しはスライドや画面写真なのでサイズを保つ
   if (body) {
     body.querySelectorAll('h2, h3, h4').forEach(function (h) {
       if (!h.textContent.trim()) return;
@@ -476,7 +476,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function eligible(img) {
     return !img.closest('table, h1, h2, h3, h4, h5, h6, .img-row') && !/\b(right|left)\b/.test(img.className);
   }
-  // 寸法は読み込むまで分からないので、伏せておいてウィンドウに入った時に決める。読めなかった画像は代わりの字を見せる
+  // サイズは読み込むまで分からないので、伏せておいてウィンドウに入った時に決める。読めなかった画像は代わりの字を見せる
   function settle(img) {
     if (!img.complete) {
       img.addEventListener('load', function () { settle(img); }, { once: true });
@@ -588,7 +588,7 @@ function springPill(seg, buttons) {
     seg.style.setProperty('--pill-h', h + 'px');
     pops.forEach(function (p, i) { buttons[i].firstChild.style.transform = 'scale(' + p.x + ')'; });
   }
-  // 止まったら CSS の位置へ返す。寸法の折り目（900px）や狭幅のメニュー開閉を JS で追わずに済む
+  // 止まったら CSS の位置へ返す。サイズの折り目（900px）や狭幅のメニュー開閉を JS で追わずに済む
   function rest() {
     raf = 0;
     seg.classList.remove('is-springy');
