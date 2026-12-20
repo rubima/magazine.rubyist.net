@@ -372,14 +372,18 @@
     transition: color var(--dur-quick) var(--ease-quick);
   }
   .site-nav .nav-panel a:hover { color: var(--color-accent); }
-  .site-nav .nav-panel li a { position: relative; padding-left: calc(var(--space-xs) + var(--space-3xs) / 2); }
+  .site-nav .nav-panel li a {
+    --nav-dot-size: 3px;
+    position: relative;
+    padding-left: calc(var(--space-3xs) + var(--nav-dot-size) + var(--space-2xs));
+  }
   .site-nav .nav-panel li a::before {
     content: "";
     position: absolute;
     left: var(--space-3xs);
-    top: calc(var(--space-3xs) + 0.8em - 1.5px);
-    width: 3px;
-    height: 3px;
+    top: calc(var(--space-3xs) + 0.8em - var(--nav-dot-size) / 2);
+    width: var(--nav-dot-size);
+    height: var(--nav-dot-size);
     border-radius: 50%;
     background: var(--color-text-sub);
     opacity: 0.5;
