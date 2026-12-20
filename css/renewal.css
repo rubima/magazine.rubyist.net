@@ -1311,6 +1311,12 @@
   @container (min-height: 120px) {
     .card-fill::before { display: block; }
   }
+  /* 写真の札と横に並ぶ字だけの札は、頭を少し下げる（写真の上端と字の頭が揃うと、字の札が上に詰まって見える）。
+     1 列に畳む幅では隣に写真が無いので下げない */
+  :is(.vol-toc .vol-cards, .listing .vol-cards, .series .cards, .series-row-posts):has(.card-thumb) .card:has(> .card-fill) { padding-top: var(--space-sm); }
+  @media (max-width: 480px) {
+    :is(.vol-toc .vol-cards, .listing .vol-cards, .series .cards, .series-row-posts):has(.card-thumb) .card:has(> .card-fill) { padding-top: 0; }
+  }
 
   /* カードの中身は templates 層（home/card.html の節） */
 
