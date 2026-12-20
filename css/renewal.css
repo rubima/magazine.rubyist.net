@@ -35,22 +35,22 @@
   --color-field: #efede6;         /* ヘッダの検索の口の地 */
   --color-pager-band: #e9e6dc;    /* 号の横移動の帯 */
   --color-field-focus: #ffffff;   /* 検索の口: 打っている間の地 */
-  --color-tint: #eadad1;          /* 桜鼠: 画像なしタイル・頭文字アイコンの地 */
+  --color-tint: #eadad1;          /* 桜鼠: 画像なしカードの色面・頭文字アイコンの地 */
   --color-footer: #ae1a2f;        /* フッタの赤い面 */
-  --radius-panel: 32px;           /* 写真や札を中に抱える地の板。中の写真（--radius-card）より大きくして、内側の方が丸く見えないように */
+  --radius-panel: 32px;           /* 写真やカードを中に抱える地の板。中の写真（--radius-card）より大きくして、内側の方が丸く見えないように */
   --radius-card: 14px;
-  --radius-md: 8px;               /* 札の写真・コードの板・小さな面 */
-  --radius-sm: 4px;               /* 文中の code・役の札 */
+  --radius-md: 8px;               /* カードの写真・コードの板・小さな面 */
+  --radius-sm: 4px;               /* 文中の code・役のラベル */
   /* 影は墨で落とす。ダークでも同じ値のまま（暗い地では沈んで目立たない） */
   /* 影の墨。字の墨（--color-text）と違ってダークでも明るくならない（暗い地に落とす影も墨のまま）。
      影や紙の汚しは、この墨を color-mix で透かして使う */
   --color-shadow: #1f1e1b;
-  --shadow-float: 0 12px 32px color-mix(in srgb, var(--color-shadow) 14%, transparent);   /* 浮いて出る札・パネル */
+  --shadow-float: 0 12px 32px color-mix(in srgb, var(--color-shadow) 14%, transparent);   /* 浮いて出るチップ・パネル */
   /* 重なりの層。部品の中だけで効く 0〜3 は生の数のまま書いてよい */
   --z-float: 20;                  /* 画面の隅に浮かぶ小物 */
   --z-sticky: 30;                 /* 貼り付く帯 */
   --z-header: 40;
-  --z-popover: 50;                /* 本棚の札など、帯やヘッダより前に出す物 */
+  --z-popover: 50;                /* 本棚のチップなど、帯やヘッダより前に出す物 */
   /* 余白の段（margin・padding・gap）。部品の中は 4〜16、部品の間は 24〜48、節の間は 64〜96。
      3px 以下の目の調整と、負の張り出しは段に乗せない。段の外の値は tools/design_lint.rb が拾う */
   --space-3xs: 4px;
@@ -99,8 +99,8 @@
   --leading-none: 1;              /* 一行で収める数字・印 */
   --leading-heading: 1.5;         /* 見出し・題 */
   --leading-display: 1.3;         /* 大きな題: 記事の題・号の題字・一覧とシリーズの題（二行に折れても間延びしない） */
-  --leading-ui: 1.6;              /* ひとかたまりで見せる物: 札・メニュー・題・目次の項目・名前（二行に折れても塊に見えるよう詰める） */
-  --leading-note: 1.7;            /* 文章として読ませる短い説明: 札の説明文（三行ほどを文として読むので、少し開ける） */
+  --leading-ui: 1.6;              /* ひとかたまりで見せる物: ラベル・メニュー・題・目次の項目・名前（二行に折れても塊に見えるよう詰める） */
+  --leading-note: 1.7;            /* 文章として読ませる短い説明: カードの説明文（三行ほどを文として読むので、少し開ける） */
   --leading-code: 1.6;            /* 本文のコードの板 */
   --leading-body: 1.95;           /* 本文（1.9 だと詰まり、2.0 だと間延びする） */
   /* サンセリフの字間の段（明朝は --tracking-serif） */
@@ -281,7 +281,7 @@
   a { color: var(--color-link); }
 
   main { padding: 0 var(--page-gutter); }
-  /* スマホの一覧は、札の幅を少しでも広く取るため両脇を一回り細く（ヘッダも揃える） */
+  /* スマホの一覧は、カードの幅を少しでも広く取るため両脇を一回り細く（ヘッダも揃える） */
   @media (max-width: 480px) {
     main { padding: 0 20px; }
   }
@@ -522,7 +522,7 @@
   :root[data-theme="dark"] .theme-seg [data-theme-set="dark"] {
     color: var(--color-bg);
   }
-  /* 名前の札。絵だけでは三択の意味が伝わらないので、指を置いた・フォーカスしたらすぐ出す。
+  /* 名前のラベル。絵だけでは三択の意味が伝わらないので、指を置いた・フォーカスしたらすぐ出す。
      ::after は押せる高さに使っているので ::before に書く */
   .theme-seg button::before {
     content: attr(aria-label);
@@ -552,7 +552,7 @@
       transform: translate(-50%, 0);
     }
   }
-  /* 狭幅（メニューパネルの中）で横に添える今の状態の名前。札の代わり */
+  /* 狭幅（メニューパネルの中）で横に添える今の状態の名前。ラベルの代わり */
   .theme-name { display: none; }
   @media (prefers-reduced-motion: reduce) {
     .theme-seg::before, .theme-seg button, .theme-seg button::before { transition: none; }
@@ -568,7 +568,7 @@
   .tile-authors .noface { font-size: 10.5px; }
   .tile-authors .chip-name { white-space: normal; }
 
-  /* ---------- 巻頭言の札（_includes/foreword_link.html。号のページの頭） ---------- */
+  /* ---------- 巻頭言のカード（_includes/foreword_link.html。号のページの頭） ---------- */
   .vol-foreword {
     display: flex;
     flex-direction: column;
@@ -792,7 +792,7 @@
   .article-body .rec-note dt:first-child { margin-top: 0; }
   .article-body .rec-note dd { margin: 0; }
 
-  /* 注: kramdown が焼いた sup.a.footnote / div.footnotes をそのまま受ける。番号の札は本文側と注側で同じ形 */
+  /* 注: kramdown が焼いた sup.a.footnote / div.footnotes をそのまま受ける。番号のラベルは本文側と注側で同じ形 */
   .article-body sup[role="doc-noteref"] {
     vertical-align: 0.4em;   /* super だと行が押し広がる */
     line-height: 0;
@@ -885,7 +885,7 @@
   .author-entry:nth-child(odd):nth-child(n+3):last-child::before { content: ""; position: absolute; top: 24px; bottom: 0; right: 0; border-right: 1px solid var(--color-border); }
   .author-note-shared { margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--color-border); }
   .author-grid + .author-note-title { margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--color-border); }
-  /* 聞き手・訳・編集の札 */
+  /* 聞き手・訳・編集のラベル */
   .sign-role { display: inline-block; margin-left: var(--space-2xs); padding: 1px var(--space-2xs); border: 1px solid var(--color-border); border-radius: var(--radius-sm);
     font-size: var(--text-3xs); font-weight: 400; line-height: var(--leading-ui); color: var(--color-text-sub); vertical-align: 0.15em; white-space: nowrap; }
   .sign-name { display: flex; flex-direction: column; align-items: flex-start; row-gap: 2px; }
@@ -1298,15 +1298,15 @@
     }
   }
 
-  /* 写真の札と並んで写真の無い札の下に空きが残る時は、その空きを点の地で埋める（空いたままだと欠けて見える）。
+  /* 写真のカードと並んで写真の無いカードの下に空きが残る時は、その空きを点の地で埋める（空いたままだと欠けて見える）。
      出すのは号の目次・最新記事・シリーズのページ・シリーズ一覧の行。トップは出さない。
-     空きの丈は並びの写真の札が決めるので、埋め草は札の丈を押し広げない（container-type: size で中身の丈を 0 に数える）。
-     札の字との間（--space-md）を引いて、点を打てる丈が --space-4xl に満たない狭い空きは埋めない */
+     空きの丈は並びの写真のカードが決めるので、埋め草はカードの丈を押し広げない（container-type: size で中身の丈を 0 に数える）。
+     カードの字との間（--space-md）を引いて、点を打てる丈が --space-4xl に満たない狭い空きは埋めない */
   .card-fill { display: none; }
   :is(.vol-toc .vol-cards, .listing .vol-cards, .series .cards, .series-row-posts):has(.card-thumb) .card-fill {
     display: block; flex: 1 0 0; position: relative; container-type: size;
   }
-  /* home/card.html の札は素では block なので、埋め草を伸ばせるよう縦の flex にする */
+  /* home/card.html のカードは素では block なので、埋め草を伸ばせるよう縦の flex にする */
   :is(.series .cards, .series-row-posts):has(.card-thumb) .card:has(> .card-fill) { display: flex; flex-direction: column; }
   .card-fill::before {
     content: "";
@@ -1320,7 +1320,7 @@
   @container (min-height: 120px) {
     .card-fill::before { display: block; }
   }
-  /* 写真の札と横に並ぶ字だけの札は、頭を少し下げる（写真の上端と字の頭が揃うと、字の札が上に詰まって見える）。
+  /* 写真のカードと横に並ぶ字だけのカードは、頭を少し下げる（写真の上端と字の頭が揃うと、字のカードが上に詰まって見える）。
      1 列に畳む幅では隣に写真が無いので下げない */
   :is(.vol-toc .vol-cards, .listing .vol-cards, .series .cards, .series-row-posts):has(.card-thumb) .card:has(> .card-fill) { padding-top: var(--space-sm); }
   @media (max-width: 480px) {
@@ -1543,10 +1543,10 @@
     .shelf-pop, .shelf-pop.is-open { transform: none; transition: opacity var(--dur-quick) var(--ease-quick); }
   }
   .shelf-pop-body { display: flow-root; }
-  /* 札の右上の角の向こうから、るびまくんが少し右へ傾いて（25°）、対角線に沿って顔を出してキョロキョロする。
-     窓（.shelf-pop-peek）は角を真ん中に置いた 100px 四方。札の枠の外側の形（角丸 14px = --radius-card）を
-     clip-path でくり抜き、札の裏から覗いて見せる。角丸を変えたら path の 14 も直す。
-     .is-peek は js/renewal.js が札を開き続けて少し経ってから付ける（背を渡り歩く間は出しっぱなしにして、ちらつかせない） */
+  /* チップの右上の角の向こうから、るびまくんが少し右へ傾いて（25°）、対角線に沿って顔を出してキョロキョロする。
+     窓（.shelf-pop-peek）は角を真ん中に置いた 100px 四方。チップの枠の外側の形（角丸 14px = --radius-card）を
+     clip-path でくり抜き、チップの裏から覗いて見せる。角丸を変えたら path の 14 も直す。
+     .is-peek は js/renewal.js がチップを開き続けて少し経ってから付ける（背を渡り歩く間は出しっぱなしにして、ちらつかせない） */
   .shelf-pop-peek {
     position: absolute;
     top: -51px;
@@ -1574,8 +1574,8 @@
   @media (prefers-reduced-motion: reduce) {
     .shelf-pop-peek { display: none; }
   }
-  /* 号の札（.vol-chip）の中身。本棚のポップと検索結果の号の案内（search.html）が同じ札を使う。
-     頭の行・題字は、バックナンバー一覧の見開き（.bn-*）を札の大きさに縮めたもの */
+  /* 号のチップ（.vol-chip）の中身。本棚のポップと検索結果の号の案内（search.html）が同じチップを使う。
+     頭の行・題字は、バックナンバー一覧の見開き（.bn-*）をチップの大きさに縮めたもの */
   .vol-chip .pop-photo { flex: 0 0 104px; width: 104px; height: 104px; border-radius: var(--radius-md); overflow: hidden; }
   .vol-chip .pop-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .vol-chip .pop-body { display: block; flex: 1; min-width: 0; }
@@ -1730,7 +1730,7 @@
     .theme-seg button { width: 36px; height: 36px; }
     .theme-seg svg { width: 18px; height: 18px; }
     .theme-seg::before { width: 36px; height: 36px; }
-    /* 指では札が出ないので、名前を横に常に添える */
+    /* 指ではラベルが出ないので、名前を横に常に添える */
     .theme-seg button::before { content: none; }
     .theme-name { display: inline; margin-left: var(--space-xs); font-size: var(--text-2xs); color: var(--color-text-sub); }
     .theme-name span { display: none; }
@@ -1787,7 +1787,7 @@
     .is-reveal:not(.is-revealed) { opacity: 1; }
     .is-revealed, .is-revealed :is(.card-thumb, .bn-photos) { animation: none; }
   }
-  /* 記事の写真（js/renewal.js の .is-reveal-img）。本文の中なのでフェードだけ、タイルより短く */
+  /* 記事の写真（js/renewal.js の .is-reveal-img）。本文の中なのでフェードだけ、カードより短く */
   .is-reveal-img:not(.is-revealed) { opacity: 0; }
   .is-reveal-img.is-revealed { animation: rv-img-fade var(--dur-fade) var(--ease-fade) backwards; }
   @keyframes rv-img-fade { from { opacity: 0; } }
@@ -1810,7 +1810,7 @@
   /* 中身の幅は両脇の空きに関わらず一定（枠の幅から 20px ずつ引いた幅） */
   .wrap-narrow { max-width: calc(var(--container-narrow) - 40px + var(--page-gutter) * 2); }
   .wrap-wide { max-width: calc(var(--container-wide) - 40px + var(--page-gutter) * 2); }
-  /* シリーズの写真は号の目次の小さいタイル（.vol-cards-3 / -4）と同じ 3:2 に。字だけのカードと並んでも写真が段を引き伸ばしすぎない */
+  /* シリーズの写真は号の目次の小さいカード（.vol-cards-3 / -4）と同じ 3:2 に。字だけのカードと並んでも写真が段を引き伸ばしすぎない */
   .series .card-thumb { aspect-ratio: 3 / 2; margin-bottom: var(--space-xs); }
   /* 字の組みも号の目次の小さい段（.vol-cards-4）に揃える */
   .series .card-heading { margin-bottom: var(--space-xs); font-size: var(--text-lg); line-height: var(--leading-heading); }
@@ -2019,7 +2019,7 @@
   .search-status a { color: var(--color-accent); text-decoration: underline; }
   .search-vol-banner { margin-top: var(--space-sm); max-width: 820px; }
   .search-vol-banner[hidden] { display: none; }
-  /* 札（.vol-chip）を横に開き、載った記事を右の段に出す。狭いと記事の段は下へ回る */
+  /* チップ（.vol-chip）を横に開き、載った記事を右の段に出す。狭いと記事の段は下へ回る */
   .search-vol-banner-link {
     display: flex;
     flex-wrap: wrap;
@@ -2793,7 +2793,7 @@
   }
   .reco-gacha-label::before,
   .reco-gacha-label::after { content: ""; flex: 1; min-width: 8px; border-top: 1px solid var(--color-border); }
-  /* 字間は最後の字の後ろにも付くので、左の罫を同じだけ詰めて札を真ん中に */
+  /* 字間は最後の字の後ろにも付くので、左の罫を同じだけ詰めてラベルを真ん中に */
   .reco-gacha-label::before { margin-right: 0.2em; }
   .reco-gacha-header .vol-num { transition: color var(--dur-quick) var(--ease-quick); }
   .reco-gacha:hover .vol-num,
@@ -3060,7 +3060,7 @@
   /* 矢印は字の下端に揃えると下がって見える */
   .series-row-title .title-link svg { display: inline-block; width: 28px; height: 28px; margin: 0 0 0 2px; vertical-align: -2px; }
   .series-row-desc { margin-top: var(--space-xs); padding-bottom: var(--space-md); border-bottom: 1px solid var(--color-border); font-size: var(--text-sm); line-height: var(--leading-note); color: var(--color-text-sub); }
-  /* タイルはトップの最新記事（.cards の罫線グリッド）と同じあしらい */
+  /* カードはトップの最新記事（.cards の罫線グリッド）と同じあしらい */
   .series-row-posts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md) var(--space-xl); margin-top: var(--space-md); }
   .series-row-posts .card::after { content: none; }
   .series-row-posts .card::before { content: ""; left: -24px; }
@@ -3088,7 +3088,7 @@
   @media (max-width: 480px) {
     .series-row { padding: var(--space-md) var(--space-sm) var(--space-sm); }
     .series-row-title .title-link svg { width: 24px; height: 24px; vertical-align: -2px; }
-    /* スマホは横に流す（次のタイルが少し見切れて、指で送れると分かる） */
+    /* スマホは横に流す（次のカードが少し見切れて、指で送れると分かる） */
     .series-row-posts { display: flex; gap: var(--space-sm); overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--space-sm) * -1); padding-right: var(--space-sm); }
     .series-row-posts::-webkit-scrollbar { display: none; }
     .series-row-posts .card { flex: 0 0 64%; }
@@ -3106,7 +3106,7 @@
     overflow: hidden;
     margin: -2px 0 var(--space-xs);
     font-size: var(--text-2xs);
-    line-height: var(--leading-note);   /* 札の説明文の行間は、どの段・どの面の札も揃える */
+    line-height: var(--leading-note);   /* カードの説明文の行間は、どの段・どの面のカードも揃える */
     color: var(--color-text-sub);
   }
 
@@ -3187,7 +3187,7 @@
   :is(.vol-cards-4, .vol-cards-small) .card-thumb { aspect-ratio: 3 / 2; }
   .vol-card-text .card-summary { -webkit-line-clamp: 8; }
   /* 写真の無い記事は、著者を底へ寄せずに説明文のすぐ下に置く（底へ寄せると写真の丈ぶんの空きが挟まる）。
-     写真の無い札だけの段は底で揃える */
+     写真の無いカードだけの段は底で揃える */
   .vol-cards:has(.card-thumb) .vol-card-text > .tile-authors { margin-top: 0; }
   /* 小さい段 */
   /* 小さい段の組み。.vol-cards-small は列の数の違う格子（トップの二大連載の 2 列）にこの組みを着せる印 */
@@ -3417,7 +3417,7 @@
   /* 題字と号数の字は段の幅で決める */
   .hero-id { container-type: inline-size; }
   .hero-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-xs); margin-bottom: var(--space-sm); }
-  /* 札は墨の面。赤い面は「読む」のボタンに取っておく（DESIGN.md トンマナ） */
+  /* ラベルは墨の面。赤い面は「読む」のボタンに取っておく（DESIGN.md トンマナ） */
   .hero-badge {
     padding: var(--space-3xs) var(--space-xs);
     border-radius: 999px;
@@ -3453,7 +3453,7 @@
   .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-read svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
   /* 「読む」の下の端は号数の字の足（ベースライン）に揃える。号数の箱の下の端は足より字の大きさの 6.3% 下にある（号数の字の大きさ × 0.063） */
   /* 大きな字は字面の左に空きを抱えている（号数の「0」= Zen Old Mincho で 0.056em、誌名の「R」= Plus Jakarta Sans で 0.071em）。
-     その分左へ出して、見た目の左の線を「最新号」の札と揃える */
+     その分左へ出して、見た目の左の線を「最新号」のラベルと揃える */
   .hero-title .vol-num-digits { margin-left: -0.056em; }
   .hero-mast { margin-left: -0.071em; }
   .hero-read { margin-bottom: min(calc(1.26cqi + 1.44px), 8.5px); padding: 0.714em 1.143em 0.714em 1.571em; font-size: clamp(calc(12.5rem / 16), calc(0.824cqi + 9.65px), calc(14rem / 16)); }
@@ -3621,7 +3621,7 @@
     .hero-copy { left: 24px; right: 24px; }
     .hero-body { padding: var(--space-xl) var(--page-gutter) var(--space-4xl); }
     .hero-fw { --fw-size: calc(22rem / 16); }
-    /* 札・誌名・号数の行間を詰めるのは広い画面だけ。狭い画面は元の空きのまま */
+    /* ラベル・誌名・号数の行間を詰めるのは広い画面だけ。狭い画面は元の空きのまま */
     .hero-eyebrow { margin-bottom: var(--space-md); }
     .hero-title-row { margin-top: var(--space-3xs); gap: var(--space-xs) var(--space-md); }
     /* 号数と「読む」の大きさの加減も横並びの組みだけ。積んだ組みは元の割合 */
@@ -3725,7 +3725,7 @@
   @media (max-width: 480px) {
     .vol-cards .card-heading,
     .series .card-heading { font-size: var(--text-xl); }
-    /* シリーズ一覧の横に流すタイルは幅が狭い（64%）ので一段控える */
+    /* シリーズ一覧の横に流すカードは幅が狭い（64%）ので一段控える */
     .series-row-posts .card-heading { font-size: var(--text-base); }
   }
 
