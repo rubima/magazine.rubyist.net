@@ -1,25 +1,31 @@
 # proto/ — デザインの試作
 
-サイトには出さない（`_config.yml` の `exclude` に `proto` がある）。
+サイトには出さない（`_config.yml` の `exclude` に `proto` がある）。部品見本だけは試作サイトに載せる（下）。
 
 ## 部品見本（`parts/`）
 
 DESIGN.md「共通の部品」の表の順に、実物の include と class を実在の号のデータで並べた一枚。
 新しく部品を作る前に「既にあるもので足りないか」を目で確かめる・変種を見比べる・ダークや狭い幅の見え方を確かめる・`/zukai` の撮影の台に使う。
 
-### 組み方
+### 見る
+
+- **試作サイト**: https://rubima-renewal.igiari.workers.dev/proto/parts/ 。枝のプレビューなら `https://<枝名>-rubima-renewal.igiari.workers.dev/proto/parts/`。URL を渡せば誰でも見られる
+- **手元**:
 
 ```bash
 bundle exec ruby proto/parts/build.rb          # tmp/proto-site/ に組む → tmp/proto-site/proto/parts/index.html
-bundle exec ruby proto/parts/build.rb serve    # 同じ設定で jekyll serve → http://127.0.0.1:4002/proto/parts/
+bundle exec ruby proto/parts/build.rb serve    # jekyll serve → http://127.0.0.1:4002/proto/parts/
 ```
 
-`build.rb` は `_config.yml` に設定を一枚重ねて（`tmp/proto/_config.yml`）サイトの本体ごとビルドする。重ねる設定は二つ:
+### 組まれ方
+
+`_plugins/parts_showcase.rb` が、試作サイトのビルド（Cloudflare。環境変数 `WORKERS_CI`）と手元の `RUBIMA_PARTS=1`（`build.rb` が立てる）の時だけ動く:
 
 - `exclude` から `proto` を外す（`proto/parts/index.html` だけを組み、ほかの試作と `build.rb` は写さない）
 - DESIGN.md「共通の部品」の表を読んで `site.parts_groups` に配る（組の名前・部品名・使う所・決め事）
 
-いつもの `bundle exec jekyll build` には出てこないので、本番の `_site` と Cloudflare には載らない。
+本家（magazine.rubyist.net）のビルドと `check_renewal.rb` には出てこない。試作サイトは丸ごと noindex（`_plugins/staging_noindex.rb`）なので、見本も検索には載らない。
+plugin を直したら serve を立て直す（`jekyll serve` は `_plugins` の変更を拾わない）。
 
 ### 部品が増えた・変わった時
 
