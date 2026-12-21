@@ -889,7 +889,8 @@ function springPill(seg, buttons) {
 })();
 
 // 記事末尾のおすすめ欄で、最新号の代わりにランダムな号を見せる（#gacha-data から引く）。JS 無しでは最新号のまま。
-// ウィンドウに入った時に一度だけ、ほかの号の写真と号数をパラパラめくってから当たりの号に止める（.is-spinning → .is-landed。止まり方は CSS）
+// ウィンドウに入った時（読み込んだ時に見えていればその場で）一度だけ、ほかの号の写真と号数をパラパラめくってから当たりの号に止める
+// （.is-spinning → .is-landed。止まり方は CSS）
 (function () {
   var el = document.getElementById('rubima-gacha');
   var src = document.getElementById('gacha-data');
@@ -969,8 +970,6 @@ function springPill(seg, buttons) {
 
   // ---- めくりの演出 ----
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // 最初からウィンドウに見えている時は演出しない（読み込んだ瞬間に動かさない）
-  if (a.getBoundingClientRect().top < window.innerHeight) return;
   // めくる間隔（ms）。だんだん間を空けて止める。足して 0.9 秒ほど
   var TICKS = [60, 60, 70, 80, 100, 130, 170, 230];
   var others = pool.filter(function (x) { return x !== v && (!img || x.p); });
@@ -987,17 +986,27 @@ function springPill(seg, buttons) {
   // 入ってくる途中で当たりが見えないよう、めくり始めるまでは一枚目のはずれを出して伏せておく
   a.classList.add('is-spinning');
   show(reel[0]);
-  // めくる写真と当たりの写真は近づいた時に先に読み、めくる時に読み終えていない写真は飛ばす
+  // めくる写真と当たりの写真は近づいた時に先に読み、めくる時に読み終えていない写真は飛ばす。
+  // 読み込んだ時から見えている時は読み終えるのを待ってからめくる（待つのは WAIT ms まで）
+  var WAIT = 600;
   var loaded = [];
+  var ready = false, wantSpin = false, pending = reel.length;
+  function onReady() {
+    if (ready) return;
+    ready = true;
+    if (wantSpin) spin();
+  }
   function preload() {
     if (img) {
       img.loading = 'eager';
       new Image().src = photoUrl(v);
     }
+    setTimeout(onReady, WAIT);
     reel.forEach(function (x, i) {
-      if (!img) { loaded[i] = true; return; }
+      if (!img) { loaded[i] = true; if (!--pending) onReady(); return; }
       var pre = new Image();
-      pre.onload = function () { loaded[i] = true; };
+      pre.onload = function () { loaded[i] = true; if (!--pending) onReady(); };
+      pre.onerror = function () { if (!--pending) onReady(); };
       pre.src = photoUrl(x);
     });
   }
@@ -1022,7 +1031,8 @@ function springPill(seg, buttons) {
   var seen = new IntersectionObserver(function (entries) {
     if (!entries[0].isIntersecting) return;
     seen.disconnect();
-    spin();
+    wantSpin = true;
+    if (ready) spin();
   }, { threshold: 0.6 });
   near.observe(a);
   seen.observe(a);
