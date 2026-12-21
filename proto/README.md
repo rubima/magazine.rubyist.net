@@ -25,7 +25,7 @@ bundle exec ruby proto/parts/build.rb serve    # jekyll serve → http://127.0.0
 - DESIGN.md「共通の部品」の表を読んで `site.parts_groups` に配る（組の名前・部品名・使う所・決め事）
 
 本家（magazine.rubyist.net）のビルドと `check_renewal.rb` には出てこない。試作サイトは丸ごと noindex（`_plugins/staging_noindex.rb`）なので、見本も検索には載らない。
-plugin を直したら serve を立て直す（`jekyll serve` は `_plugins` の変更を拾わない）。
+plugin か DESIGN.md の表を直したら serve を立て直す（`jekyll serve` は `_plugins` の変更を拾わず、表は立ち上げた時に一度だけ読む）。
 
 ### 部品が増えた・変わった時
 

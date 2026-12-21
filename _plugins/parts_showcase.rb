@@ -5,7 +5,7 @@
 #   - exclude から proto を外し、proto の中は見本の一枚だけを組む（ほかの試作と build.rb は写さない）
 #   - DESIGN.md「共通の部品」の表を読んで site.parts_groups に配る（組の名前・部品名 key・名前・使う所・決め事）。
 #     key は名前の欄の最初の `…`。見本の側（proto/parts/index.html）はこれで case を引く
-# jekyll serve は _plugins の変更を拾わないので、ここを直したら serve を立て直す。
+# jekyll serve は _plugins の変更を拾わず、表も立ち上げた時に一度だけ読むので、ここか DESIGN.md の表を直したら serve を立て直す。
 require "cgi"
 
 module RubimaParts
