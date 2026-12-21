@@ -2778,6 +2778,26 @@
   .reco-gacha-date { margin-bottom: var(--space-3xs); }
   .reco-latest-desc,
   .reco-gacha-desc { line-height: var(--leading-note); }
+  /* めくりの演出（JS が .is-spinning → .is-landed を付ける）。めくる間は当たりの日付と説明を伏せ、
+     止まったら号数をぽんと弾ませ、写真に光を一度だけ走らせる */
+  .reco-gacha.is-spinning .reco-gacha-date,
+  .reco-gacha.is-spinning .reco-gacha-desc { opacity: 0; }
+  .reco-gacha.is-spinning .vol-num { color: var(--color-text-sub); }
+  .reco-gacha.is-landed .reco-gacha-date,
+  .reco-gacha.is-landed .reco-gacha-desc { animation: rv-fade var(--dur-fade) var(--ease-fade); }
+  .reco-gacha.is-landed .reco-gacha-header .vol-num { transform-origin: left bottom; animation: gacha-land var(--dur-pop) var(--ease-pop); }
+  .reco-gacha-img { position: relative; }
+  .reco-gacha.is-landed .reco-gacha-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--color-on-ruby) 55%, transparent) 50%, transparent 65%);
+    translate: 100% 0;
+    pointer-events: none;
+    animation: gacha-shine var(--dur-pop) var(--ease-quick);
+  }
+  @keyframes gacha-land { from { scale: 0.86; } }
+  @keyframes gacha-shine { from { translate: -100% 0; } }
   @media (max-width: 900px) {
     .recommend { padding-block: var(--space-xl) var(--space-2xl); }
     .recommend-grid { grid-template-columns: 1fr; gap: var(--space-xl); }

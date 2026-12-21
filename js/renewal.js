@@ -888,7 +888,8 @@ function springPill(seg, buttons) {
   band.addEventListener('mouseleave', function () { band.removeAttribute('data-pager'); });
 })();
 
-// 記事末尾のおすすめ欄で、最新号の代わりにランダムな号を見せる（#gacha-data から引く）。JS 無しでは最新号のまま
+// 記事末尾のおすすめ欄で、最新号の代わりにランダムな号を見せる（#gacha-data から引く）。JS 無しでは最新号のまま。
+// ウィンドウに入った時に一度だけ、ほかの号の写真と号数をパラパラめくってから当たりの号に止める（.is-spinning → .is-landed。止まり方は CSS）
 (function () {
   var el = document.getElementById('rubima-gacha');
   var src = document.getElementById('gacha-data');
@@ -900,16 +901,18 @@ function springPill(seg, buttons) {
   var pool = volumes.filter(function (v) { return v.n !== current; });
   if (!pool.length) return;
   var v = pool[Math.floor(Math.random() * pool.length)];
+  var photoUrl = function (x) { return base + '/images/' + x.p; };
 
   var a = document.createElement('a');
   a.className = 'reco-gacha';
   a.href = base + v.u;
 
+  var img = null;
   if (v.p) {
     var wrap = document.createElement('div');
     wrap.className = 'reco-gacha-img';
-    var img = document.createElement('img');
-    img.src = base + '/images/' + v.p;
+    img = document.createElement('img');
+    img.src = photoUrl(v);
     if (v.s) img.style.objectPosition = v.s;
     img.alt = '';
     img.loading = 'lazy';
@@ -924,15 +927,19 @@ function springPill(seg, buttons) {
   vn.className = 'vol-num';
   var digits = document.createElement('span');
   digits.className = 'vol-num-digits';
-  var lead = v.n.match(/^0*/)[0];
-  if (lead.length === v.n.length) lead = lead.slice(1);
-  if (lead) {
-    var zero = document.createElement('span');
-    zero.className = 'vol-num-zero';
-    zero.textContent = lead;
-    digits.appendChild(zero);
-  }
-  digits.appendChild(document.createTextNode(v.n.slice(lead.length)));
+  var setNum = function (n) {
+    var lead = n.match(/^0*/)[0];
+    if (lead.length === n.length) lead = lead.slice(1);
+    digits.textContent = '';
+    if (lead) {
+      var zero = document.createElement('span');
+      zero.className = 'vol-num-zero';
+      zero.textContent = lead;
+      digits.appendChild(zero);
+    }
+    digits.appendChild(document.createTextNode(n.slice(lead.length)));
+  };
+  setNum(v.n);
   var go = document.createElement('span');
   go.className = 'vol-num-go';
   go.textContent = '号';
@@ -959,6 +966,66 @@ function springPill(seg, buttons) {
 
   el.textContent = '';
   el.appendChild(a);
+
+  // ---- めくりの演出 ----
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // 最初からウィンドウに見えている時は演出しない（読み込んだ瞬間に動かさない）
+  if (a.getBoundingClientRect().top < window.innerHeight) return;
+  // めくる間隔（ms）。だんだん間を空けて止める。足して 0.9 秒ほど
+  var TICKS = [60, 60, 70, 80, 100, 130, 170, 230];
+  var others = pool.filter(function (x) { return x !== v && (!img || x.p); });
+  if (others.length < 2) return;
+  var reel = [];
+  while (reel.length <= TICKS.length) {
+    var pick = others[Math.floor(Math.random() * others.length)];
+    if (reel[reel.length - 1] !== pick) reel.push(pick);
+  }
+  var show = function (x) {
+    setNum(x.n);
+    if (img) { img.src = photoUrl(x); img.style.objectPosition = x.s || ''; }
+  };
+  // 入ってくる途中で当たりが見えないよう、めくり始めるまでは一枚目のはずれを出して伏せておく
+  a.classList.add('is-spinning');
+  show(reel[0]);
+  // めくる写真と当たりの写真は近づいた時に先に読み、めくる時に読み終えていない写真は飛ばす
+  var loaded = [];
+  function preload() {
+    if (img) {
+      img.loading = 'eager';
+      new Image().src = photoUrl(v);
+    }
+    reel.forEach(function (x, i) {
+      if (!img) { loaded[i] = true; return; }
+      var pre = new Image();
+      pre.onload = function () { loaded[i] = true; };
+      pre.src = photoUrl(x);
+    });
+  }
+  function spin() {
+    var i = 1;
+    (function tick() {
+      if (i < reel.length) {
+        if (loaded[i]) show(reel[i]);
+        setTimeout(tick, TICKS[i++ - 1]);
+        return;
+      }
+      show(v);
+      a.classList.remove('is-spinning');
+      a.classList.add('is-landed');
+    })();
+  }
+  var near = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    near.disconnect();
+    preload();
+  }, { rootMargin: '0px 0px 400px 0px' });
+  var seen = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    seen.disconnect();
+    spin();
+  }, { threshold: 0.6 });
+  near.observe(a);
+  seen.observe(a);
 })();
 
 (function () {
