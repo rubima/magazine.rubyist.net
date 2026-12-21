@@ -34,8 +34,6 @@ DESIGN.md「共通の部品」の見本。組み方は proto/README.md。
 {%- assign series = site.data.series | where: "tag", page.sample_series | first -%}
 <style>
   /* 見本の台紙。サイトの css/renewal.css には入れない（proto の外へ出さない） */
-  /* 見本はリキッド。サイドバーと並べても、カードの格子が本番の幅に近い広さを取れるように */
-  main.wrap-wide { max-width: none; }
   .parts-group { margin-bottom: var(--space-4xl); }
   .parts-group > h2 { padding-bottom: var(--space-xs); margin-bottom: var(--space-xl); border-bottom: 2px solid var(--color-text); font-family: var(--font-display); font-size: var(--text-2xl); letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
   .parts-item { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--space-xl); padding: var(--space-xl) 0; border-bottom: 1px dashed var(--color-border); }
@@ -73,6 +71,8 @@ DESIGN.md「共通の部品」の見本。組み方は proto/README.md。
   .parts-toc a.is-current { color: var(--color-accent); }
   /* 本文がサイドバーと並ぶ幅（AGENTS.md の設計方針 4 と同じ 1121px）からは、目次を左のサイドバーにして sticky で付いてこさせる */
   @media (min-width: 1121px) {
+    /* 中身は本番のカード面と同じ幅のまま、器をサイドバーとその間の分だけ広げる（.wrap-wide の式にサイドバーの列と gap を足したもの） */
+    main.wrap-wide { max-width: calc(var(--container-wide) - 40px + var(--page-gutter) * 2 + 200px + var(--space-2xl)); }
     .parts-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-2xl); align-items: start; }
     .parts-toc { position: sticky; top: var(--space-lg); grid-template-columns: minmax(0, 1fr); gap: var(--space-md); max-height: calc(100vh - var(--space-lg) * 2); overflow-y: auto; margin-bottom: 0; padding: var(--space-md); }
     .parts-top { display: none; }
