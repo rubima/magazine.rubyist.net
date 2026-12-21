@@ -36,12 +36,12 @@
       <div class="hero-foreword">{% include home/hero_foreword.html e=site.data.home.latest_foreword %}</div>
       {%- endif %}
       <ul class="hero-list">
-      {%- for p in latest.posts limit: 6 %}
+      {%- for p in latest.posts limit: 5 %}
         {%- assign who = p.author_list | first %}
         <li><a href="{{ base }}{{ p.url }}"><span class="hero-item-face">{% if who %}{% include author_face.html a=who %}{% endif %}</span><span class="hero-item-title">{{ p.title }}</span><span class="hc-author">{% if who %}<span class="chip-name">{{ who.name }}{% if p.author_list.size > 1 %} ほか{% endif %}</span>{% endif %}</span></a></li>
       {%- endfor %}
       </ul>
-      {%- assign rest = latest.posts.size | minus: 6 %}
+      {%- assign rest = latest.posts.size | minus: 5 %}
       <a class="hero-more" href="{{ base }}{{ latest.url }}">{% if rest > 0 %}<span class="hero-more-rest">ほか {{ rest }} 本</span>{% endif %}{{ label }}を読む{% include icon_chevron.html %}</a>
     </div>
     {%- comment -%} 右下のめくれ。「号を読む」と組で動く（どちらに乗っても、めくれが深くなってるびまくんが浮く）。同じ行き先なのでタブでは止めない {%- endcomment -%}
