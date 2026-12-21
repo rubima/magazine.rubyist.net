@@ -3509,23 +3509,27 @@
   .hero-more {
     display: flex;
     align-items: baseline;
-    justify-content: flex-end;
     gap: 2px;
+    width: fit-content;
     margin-top: var(--space-md);
+    margin-left: auto;
     font-size: var(--text-sm);
     color: var(--color-text-sub);
-    transition: color var(--dur-quick) var(--ease-quick);
+    /* 乗ると太く・少し大きくなる。大きくするのは scale（字の大きさを変えると行が組み直されて周りが動く）。
+       軸は寄せた側の字の底辺あたり（底辺と寄せた端を動かさず、反対の上へ膨らむ）。箱を中身の幅にしてあるのは、軸を字の端に置くため */
+    transform-origin: 100% 80%;
+    transition: color var(--dur-quick) var(--ease-quick), font-weight var(--dur-settle) var(--ease-settle), scale var(--dur-settle) var(--ease-settle);
   }
   .hero-more-rest { margin-right: 1em; font-size: var(--text-2xs); }
   .hero-more svg { align-self: center; width: 18px; height: 18px; fill: currentColor; transition: transform var(--dur-quick) var(--ease-quick); }
   /* 段の右の余白（(帯の幅 − 紙面の幅) / 2）が角のめくれとるびまくん（右端から約 80px）＋ひと息に足りなくなると、
      右寄せの「号を読む」がめくれに食われる（帯 1480px あたりから。ふよふよの揺れの分も見て）。帯 1600px 未満では左に寄せ、目次の続きとして読ませる。900px 以下の積んだ組みもめくれが字の高さまで来るので、そのまま左 */
   @container (max-width: 1599px) {
-    .hero-more { justify-content: flex-start; }
+    .hero-more { margin-left: 0; transform-origin: 0 80%; }
   }
 
   /* 右下のめくれ。帯の角が左上へ折れて、下のページ（次の節のベースの色）が覗く。折れた紙の陰にるびまくんが居る。
-     「号を読む」かめくれに乗ると、字が赤くなり、めくれが深くなって、るびまくんがふよっと浮く */
+     「号を読む」かめくれに乗ると、字が赤く太く少し大きくなり、めくれが深くなって、るびまくんがふよっと浮く */
   .hero-curl { position: absolute; z-index: 3; right: 0; bottom: 0; width: 72px; height: 72px; }
   .hero-curl::before,
   .hero-curl::after,
@@ -3568,7 +3572,7 @@
     30% { translate: 0 -3px; rotate: -3deg; }
     65% { translate: 0 -1px; rotate: 2.5deg; }
   }
-  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-more { color: var(--color-accent); }
+  .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-more { color: var(--color-accent); font-weight: 700; scale: 1.1; }
   .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-more svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
   .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-curl::before,
   .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-curl::after,
