@@ -34,6 +34,8 @@ DESIGN.md「共通の部品」の見本。組み方は proto/README.md。
 {%- assign series = site.data.series | where: "tag", page.sample_series | first -%}
 <style>
   /* 見本の台紙。サイトの css/renewal.css には入れない（proto の外へ出さない） */
+  /* 見本はリキッド。サイドバーと並べても、カードの格子が本番の幅に近い広さを取れるように */
+  main.wrap-wide { max-width: none; }
   .parts-group { margin-bottom: var(--space-4xl); }
   .parts-group > h2 { padding-bottom: var(--space-xs); margin-bottom: var(--space-xl); border-bottom: 2px solid var(--color-text); font-family: var(--font-display); font-size: var(--text-2xl); letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
   .parts-item { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--space-xl); padding: var(--space-xl) 0; border-bottom: 1px dashed var(--color-border); }
@@ -108,7 +110,7 @@ DESIGN.md「共通の部品」の表の順に、実物の include と class を 
 <section class="parts-group" id="group-{{ forloop.index }}">
   <h2>{{ g.title }}<a class="parts-top" href="#parts-toc">目次へ{% include icon_chevron.html dir="up" %}</a></h2>
   {%- for part in g.parts %}
-  {%- assign wide = false -%}{%- if part.key == ".vol-cards" or part.key == "home/card.html" -%}{%- assign wide = true -%}{%- endif %}
+  {%- assign wide = false -%}{%- if part.key == ".vol-cards" or part.key == "home/card.html" or part.key == "volume/toc_card.html" -%}{%- assign wide = true -%}{%- endif %}
   <div class="parts-item{% if wide %} parts-item-wide{% endif %}" id="{{ part.key | slugify }}">
     <div class="parts-note">
       <h3>{{ part.name }}</h3>
