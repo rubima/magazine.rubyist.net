@@ -188,7 +188,7 @@
 ページをまたいで同じ見た目のものは、共通の部品を使い回す。新しく作る前に、ここにあるもので足りないか確かめる。
 足りない時は、変種を足すか（`.vol-cards-feature` のように同じ部品の名前で繋ぐ）、新しい部品を作ってこの表に載せる。
 引数（include に渡すもの）は各ファイルの頭のコメントに書いてある。
-実物は部品見本で見られる: https://rubima-renewal.igiari.workers.dev/proto/parts/ （下の表から組む。見本の足し方は `proto/README.md`）
+実物は部品見本で見られる: https://rubima-renewal.igiari.workers.dev/proto/parts/ （下の表から組む。見本の足し方は `proto/README.md`。ほかの見本は入口 https://rubima-renewal.igiari.workers.dev/proto/ から）
 
 ### 記事と号を並べる
 
