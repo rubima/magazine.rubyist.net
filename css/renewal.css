@@ -3445,7 +3445,7 @@
   .hero-mast { margin-left: -0.071em; }
   .hero-read { margin-bottom: min(calc(1.26cqi + 1.44px), 8.5px); padding: 0.714em 1.143em 0.714em 1.571em; font-size: clamp(calc(12.5rem / 16), calc(0.824cqi + 9.65px), calc(14rem / 16)); }
   /* 巻頭言の一行（home/hero_foreword.html）。下の記事の一行と同じ組み（アバター・タイトル・名前）で、タイトルだけ明朝で大きく。
-     「巻頭言:」はタイトルの頭に小さく、墨のまま添える。タイトルが折れたら二行目からはタイトルの書き出しに揃える（添え字の下に回り込ませない）。顔はタイトルの一行目に揃える */
+     「巻頭言:」はタイトルの頭に小さく添え、hover ではタイトルと一緒に赤くする。タイトルが折れたら二行目からはタイトルの書き出しに揃える（添え字の下に回り込ませない）。顔はタイトルの一行目に揃える */
   .hero-fw {
     /* タイトルは段の幅で縮める。横並びの組みは帯が狭まると段が細りタイトルが 3 行に折れるので、帯 1280px の 24px から帯 916px の 19px へなめらかに */
     --fw-size: clamp(calc(19rem / 16), calc(1.264cqw + 7.7px), calc(24rem / 16));
@@ -3478,10 +3478,11 @@
     color: var(--color-text);
     white-space: nowrap;
     flex-shrink: 0;
+    transition: color var(--dur-quick) var(--ease-quick);
     /* タイトルの一行目の字の縦の真ん中に揃える（和字の字面の中心はベースラインの 0.38em 上。ベースラインで並べたうえで、タイトルと添え字の字の差の分だけ持ち上げる） */
     translate: 0 calc((12rem / 16 - var(--fw-size)) * 0.38);
   }
-  .hero-fw:is(:hover, :focus-visible) .hero-fw-title { color: var(--color-accent); }
+  .hero-fw:is(:hover, :focus-visible) :is(.hero-fw-title, .hero-fw-label) { color: var(--color-accent); }
   .hero-fw .hc-author { max-width: 16em; }
   .hero-list { list-style: none; border-top: 1px solid var(--color-border); }
   .hero-list > li { border-bottom: 1px solid var(--color-border); }
