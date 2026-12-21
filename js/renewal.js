@@ -1019,15 +1019,23 @@ function springPill(seg, buttons) {
     img.addEventListener('error', onReady, { once: true });
     setTimeout(onReady, WAIT);
   }
+  // 回し終えても当たりの写真が届いていなければ、最後の間隔のまま HOLD 回まで粘る（空の枠に止めない）
+  var HOLD = 8;
   function spin() {
-    var i = 1;
+    var i = 1, last = TICKS[TICKS.length - 1];
     (function tick() {
       if (i < reel.length) {
         roll(reel[i], TICKS[i - 1]);
         setTimeout(tick, TICKS[i++ - 1]);
         return;
       }
-      roll(v.n, TICKS[TICKS.length - 1]);
+      if (img && !img.complete && i < reel.length + HOLD) {
+        i++;
+        roll(nums[Math.floor(Math.random() * nums.length)], last);
+        setTimeout(tick, last);
+        return;
+      }
+      roll(v.n, last);
       window.removeEventListener('resize', aim);
       a.classList.remove('is-spinning');
       a.classList.add('is-landed');
