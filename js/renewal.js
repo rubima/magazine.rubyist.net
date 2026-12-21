@@ -985,15 +985,17 @@ function springPill(seg, buttons) {
     if (reel[reel.length - 1] !== n) reel.push(n);
   }
   var frame = img ? img.parentNode : a;
-  // 回す間の号数は、見出しの位置から枠の真ん中へ大きく出しておく。CSS の .is-spinning が --gacha-slot を transform に使う。
-  // 「号」は伏せるので、数字（digits）の真ん中を枠の真ん中に合わせる。拡大の起点は号数（vn）の真ん中（transform-origin: center）
+  // 回す間の号数は、見出しの位置からカードの真ん中へ大きく出しておく。CSS の .is-spinning が --gacha-slot を transform に使う。
+  // 大きさは写真の枠に収まるように決める。「号」は伏せるので、数字（digits）の真ん中をカードの真ん中に合わせる。
+  // 拡大の起点は号数（vn）の真ん中（transform-origin: center）
   function aim() {
     a.style.removeProperty('--gacha-slot');
-    var r = vn.getBoundingClientRect(), d = digits.getBoundingClientRect(), f = frame.getBoundingClientRect();
+    var r = vn.getBoundingClientRect(), d = digits.getBoundingClientRect();
+    var f = frame.getBoundingClientRect(), c = a.getBoundingClientRect();
     var k = Math.min(f.height * 0.75 / d.height, f.width * 0.85 / d.width);
     var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    var dx = f.left + f.width / 2 - cx - k * (d.left + d.width / 2 - cx);
-    var dy = f.top + f.height / 2 - cy - k * (d.top + d.height / 2 - cy);
+    var dx = c.left + c.width / 2 - cx - k * (d.left + d.width / 2 - cx);
+    var dy = c.top + c.height / 2 - cy - k * (d.top + d.height / 2 - cy);
     a.style.setProperty('--gacha-slot', 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + k.toFixed(3) + ')');
   }
   // 数字は替わるたびに少し上から落として、リールが回って見えるように
