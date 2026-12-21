@@ -62,11 +62,21 @@ DESIGN.md「共通の部品」の見本。組み方は proto/README.md。
   .parts-kun .rubimakun { height: 64px; }
   .parts-toc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-4xl); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-bg-soft); }
   .parts-toc-group { margin-bottom: var(--space-xs); word-break: auto-phrase; font-family: var(--font-display); font-size: var(--text-base); font-weight: 700; letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
-  .parts-toc li + li { margin-top: var(--space-3xs); }
+  .parts-toc li { font-size: var(--text-xs); line-height: var(--leading-ui); }
+  .parts-toc li + li { margin-top: var(--space-2xs); }
   .parts-toc li a { font-size: var(--text-xs); line-height: var(--leading-ui); color: var(--color-text-sub); transition: color var(--dur-quick) var(--ease-quick); }
   .parts-toc a:hover { color: var(--color-accent); }
   .parts-toc ul { list-style: none; }
   .parts-group, .parts-item, .parts-toc { scroll-margin-top: var(--space-lg); }
+  .parts-toc a.is-current { color: var(--color-accent); }
+  /* 本文がサイドバーと並ぶ幅（AGENTS.md の設計方針 4 と同じ 1121px）からは、目次を左のサイドバーにして sticky で付いてこさせる */
+  @media (min-width: 1121px) {
+    .parts-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-2xl); align-items: start; }
+    .parts-toc { position: sticky; top: var(--space-lg); grid-template-columns: minmax(0, 1fr); gap: var(--space-md); max-height: calc(100vh - var(--space-lg) * 2); overflow-y: auto; margin-bottom: 0; padding: var(--space-md); }
+    .parts-top { display: none; }
+    .parts-item { grid-template-columns: 240px minmax(0, 1fr); }
+    .parts-item-wide { grid-template-columns: minmax(0, 1fr); }
+  }
   .parts-group > h2 { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); }
   .parts-top { display: inline-flex; align-items: center; gap: var(--space-3xs); font-family: var(--font-sans); font-size: var(--text-3xs); font-weight: 400; letter-spacing: var(--tracking-wide); color: var(--color-text-sub); }
   .parts-top:hover { color: var(--color-accent); }
@@ -80,6 +90,7 @@ DESIGN.md「共通の部品」の見本。組み方は proto/README.md。
 DESIGN.md「共通の部品」の表の順に、実物の include と class を {{ v.num }} 号のデータで並べた見本。新しく部品を作る前に、ここにあるもので足りないかを確かめる。
 {%- endcapture -%}
 {% include listing_head.html eyebrow="Parts" title="部品見本" lead=parts_lead %}
+<div class="parts-layout">
 <nav class="parts-toc" id="parts-toc" aria-label="部品の目次">
   {%- for g in site.parts_groups %}
   <div>
@@ -92,6 +103,7 @@ DESIGN.md「共通の部品」の表の順に、実物の include と class を 
   </div>
   {%- endfor %}
 </nav>
+<div class="parts-main">
 {%- for g in site.parts_groups %}
 <section class="parts-group" id="group-{{ forloop.index }}">
   <h2>{{ g.title }}<a class="parts-top" href="#parts-toc">目次へ{% include icon_chevron.html dir="up" %}</a></h2>
@@ -238,3 +250,22 @@ DESIGN.md「共通の部品」の表の順に、実物の include と class を 
   {%- endfor %}
 </section>
 {%- endfor %}
+</div>
+</div>
+<script>
+  // 目次の中で、いまウィンドウの上の方にある部品に .is-current を付ける
+  (function () {
+    var links = {};
+    document.querySelectorAll('.parts-toc li a').forEach(function (a) { links[a.hash.slice(1)] = a; });
+    var current = null;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting || !links[e.target.id]) return;
+        if (current) current.classList.remove('is-current');
+        current = links[e.target.id];
+        current.classList.add('is-current');
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    document.querySelectorAll('.parts-item').forEach(function (el) { io.observe(el); });
+  })();
+</script>
