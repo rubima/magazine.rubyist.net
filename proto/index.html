@@ -26,13 +26,14 @@ listing: true
   }
 </style>
 {% include proto_nav.html %}
-{% include listing_head.html title="試作サイトの見本" lead="リニューアルの部品とトークンを、実物で並べた見本。試作サイトにだけ載る（本家には出ない）。" %}
+{% include listing_head.html title="試作サイトの見本" lead="リニューアルの部品・トークン・本文の組み・るびまくん・折り目を、実物で並べた見本。試作サイトにだけ載る（本家には出ない）。" %}
 <div class="proto-hub">
   {%- for p in showcases %}
   {%- assign count = 0 -%}
   {%- case p.showcase -%}
   {%- when "parts" -%}{%- for g in site.parts_groups -%}{%- assign count = count | plus: g.parts.size -%}{%- endfor -%}{%- assign unit = "部品" -%}
   {%- when "tokens" -%}{%- for g in site.token_groups -%}{%- assign count = count | plus: g.tokens.size -%}{%- endfor -%}{%- assign unit = "トークン" -%}
+  {%- when "typeset" -%}{%- assign count = site.typeset_count -%}{%- assign unit = "語彙" -%}
   {%- endcase %}
   <a class="proto-hub-card" href="{{ base }}{{ site.baseurl }}{{ p.url }}">
     <p class="proto-hub-eyebrow">{{ p.showcase }}</p>

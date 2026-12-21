@@ -1,6 +1,6 @@
 # proto/ — デザインの試作
 
-サイトには出さない（`_config.yml` の `exclude` に `proto` がある）。部品見本とトークン一覧だけは試作サイトに載せる（下）。
+サイトには出さない（`_config.yml` の `exclude` に `proto` がある）。見本（部品・トークン・本文の組版・るびまくん・折り目）だけは試作サイトに載せる（下）。
 
 ## 見本の入口（`index.html`）
 
@@ -9,6 +9,7 @@
 
 入口と帯に並ぶのは、frontmatter に `showcase`（`parts` / `tokens` …）を持つページ。並びは `showcase_order`、カードの説明は `showcase_lead`。
 見本を足す時は、そのページにこの三つを書いて頭に `{% include proto_nav.html %}` を置き、`_plugins/parts_showcase.rb` の `SHOWCASES` にディレクトリ名を足す（足さないと exclude で組まれない）。
+Jekyll の `exclude` は前方一致で効くので、ディレクトリ名はほかの試作（`a/` `b/` `c/` `shots/` …）の名前で始めない（`body/` は `b/` に弾かれる）。
 
 ## 部品見本（`parts/`）
 
@@ -58,6 +59,25 @@ plugin か DESIGN.md の表を直したら serve を立て直す（`jekyll serve
 - 色は「いま」（`var()` で塗る。ヘッダのスイッチに付いてくる）・「ライト」・「ダーク」（plugin が `var()` を解いた値で塗る）の三つを並べる。ダークで差し替えない色は、ダークの見本の縁が点線
 - 新しい系統の名前（`--foo-*`）を `:root` に足したら、plugin の `RubimaTokens::GROUPS` に組を足す。足さないと最後の「そのほか」に値だけで並ぶ
 - 見本の台紙の CSS（`.tokens-*`）は `tokens/index.html` の `<style>` に置く
+
+## 本文の組版見本（`typeset/`）
+
+記事本文（md）の語彙（見出し・段落・リスト・表・引用・コードの板・写真・書影・脚注・hr・iframe）を、実在の記事から一つずつ抜いて、
+記事ページと同じ `article.article-body#post-body` の中に並べた一枚。本文の CSS や `js/renewal.js` の本文の後始末を直した時に、崩れが無いかを一目で見る。
+
+- 抜く語彙と拾う条件は `_plugins/parts_showcase.rb` の `RubimaTypeset::GROUPS`（Nokogiri の CSS セレクタと条件）。記事を新しい順に見て、最初に当たった一つを使う。ダミーの文は作らない
+- 当たる記事が無い語彙は赤字で「当たる記事が無い」と出る。条件を見直す
+- 記事の HTML は描いた後のものを使う（記事はページより先に描かれる）。相対の `src` / `href` は見本のページから辿れるように付け替える
+
+## るびまくん（`kun/`）
+
+るびまくんの暮らし（ヘッダと同じ `rkLife` で動く一匹）・大きさ・favicon・目線（`--look-x` / `--look-y`）・瞬き（`.is-blinking`）と、住んでいる所の一覧。
+本棚のチップ・Random Pick・フッタの覗き方はページの中の仕掛けと結び付いているので、ここでは再現せず、住んでいる所から実物へ飛ぶ。
+
+## 折り目の見本（`folds/`）
+
+主なページを、組みの変わる幅（1280・1121・1120・900・480・375px）の iframe で組ませて縮めて並べる一枚。上のボタンかパスの欄で映すページを替える（URL の `#/パス` でも開ける）。
+幅と映すページは `folds/index.html` の中だけで決めている。
 
 ## 意匠探索（`a/` `b/` `c/`）
 
