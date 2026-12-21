@@ -18,6 +18,11 @@
 
 [CONTRIBUTING.md](/CONTRIBUTING.md)をお読みいただき、ぜひ可能な形でるびまの運営にご協力ください！
 
+## デザイン（2026-12-25 リニューアル版）
+
+サイトの見た目の拠りどころは [DESIGN.md](/DESIGN.md)（コンセプト・五箇条・共通の部品）です。
+共通の部品は、実物を並べた部品見本で確かめられます: https://rubima-renewal.igiari.workers.dev/proto/parts/ （作り方は [proto/README.md](/proto/README.md)）
+
 ## るびまの進行プロセス
 
 [/doc/editing_process.md](/doc/editing_process.md)

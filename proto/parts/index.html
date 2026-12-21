@@ -1,0 +1,273 @@
+---
+layout: default
+title: 部品見本
+wide: true
+hide_title: true
+listing: true
+sample_volume: "0065"
+sample_series: regionalRubyKaigi
+---
+{%- comment -%}
+DESIGN.md「共通の部品」の見本。組み方は proto/README.md。
+部品の名前・使う所・決め事は _plugins/parts_showcase.rb が DESIGN.md の表から読んで site.parts_groups に配る。
+見本の中身は下の case で表の部品名（最初の `…`）ごとに書く。表に部品が増えて見本が無いと「見本がまだ無い」が出る。
+データは実在の号（page.sample_volume）とシリーズ（page.sample_series）から引く。
+{%- endcomment -%}
+{% include base.html %}
+{%- assign v = site.data.home.volumes | where_exp: "x", "x.num == page.sample_volume" | first -%}
+{%- assign idx = site.posts | where_exp: "p", "p.url == v.url" | first -%}
+{%- assign toc = idx.volume_toc -%}
+{%- assign toc_all = toc.features | concat: toc.middle | concat: toc.rest -%}
+{%- assign e_photo = toc_all | where_exp: "e", "e.post.first_image" | first -%}
+{%- assign e_text = nil -%}{%- for e in toc_all -%}{%- unless e.post.first_image -%}{%- assign e_text = e -%}{%- break -%}{%- endunless -%}{%- endfor -%}
+{%- assign p1 = nil -%}{%- assign p2 = nil -%}{%- assign p3 = nil -%}
+{%- for p in site.data.home.posts -%}
+  {%- if p1 == nil and p.author_list.size == 1 and p.author_list[0].github -%}{%- assign p1 = p -%}{%- endif -%}
+  {%- if p2 == nil and p.author_list.size == 2 -%}{%- assign p2 = p -%}{%- endif -%}
+  {%- if p3 == nil and p.author_list.size >= 3 -%}{%- assign p3 = p -%}{%- endif -%}
+{%- endfor -%}
+{%- assign a_face = p1.author_list[0] -%}
+{%- assign a_noface = nil -%}
+{%- for p in site.data.home.posts -%}{%- for a in p.author_list -%}{%- if a.icon == nil and a.github == nil -%}{%- assign a_noface = a -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- if a_noface -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- assign pos_image = nil -%}{%- for ip in site.data.home.image_positions -%}{%- assign pos_image = ip[0] -%}{%- break -%}{%- endfor -%}
+{%- assign pop = site.data.home.shelf_pop[v.key] -%}
+{%- assign series = site.data.series | where: "tag", page.sample_series | first -%}
+<style>
+  /* 見本の台紙。サイトの css/renewal.css には入れない（proto の外へ出さない） */
+  .parts-group { margin-bottom: var(--space-4xl); }
+  .parts-group > h2 { padding-bottom: var(--space-xs); margin-bottom: var(--space-xl); border-bottom: 2px solid var(--color-text); font-family: var(--font-display); font-size: var(--text-2xl); letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
+  .parts-item { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--space-xl); padding: var(--space-xl) 0; border-bottom: 1px dashed var(--color-border); }
+  .parts-item-wide { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .parts-item-wide .parts-note dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3xs) var(--space-sm); }
+  .parts-item-wide .parts-note dt { margin-top: 0; }
+  .parts-note h3 { margin-bottom: var(--space-xs); font-size: var(--text-sm); line-height: var(--leading-ui); }
+  .parts-note dl { font-size: var(--text-xs); line-height: var(--leading-note); color: var(--color-text-sub); }
+  .parts-note dt { margin-top: var(--space-xs); font-weight: 700; color: var(--color-text); }
+  .parts-note dd { margin: 0; }
+  .parts-note code { font-size: 0.92em; }
+  .parts-specimen { min-width: 0; }
+  .parts-case + .parts-case { margin-top: var(--space-lg); }
+  .parts-case-gap { margin-top: var(--space-xl); }
+  .parts-case-label { margin-bottom: var(--space-xs); font-size: var(--text-3xs); letter-spacing: var(--tracking-wide); color: var(--color-text-sub); }
+  .parts-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); }
+  .parts-missing { color: var(--color-accent); font-size: var(--text-sm); }
+  .parts-red { padding: var(--space-md); border-radius: var(--radius-card); background: var(--color-footer); color: var(--color-on-ruby); --footer-paper: var(--color-on-ruby); }
+  .parts-red .brand-sub { color: color-mix(in srgb, var(--color-on-ruby) 72%, transparent); }   /* .site-footer .brand-sub と同じ色 */
+  .parts-faces img, .parts-faces .noface { width: 40px; height: 40px; border-radius: 50%; }
+  .parts-chevrons svg { width: 24px; height: 24px; fill: currentColor; }
+  .parts-volnum { font-family: var(--font-display); font-size: calc(40rem / 16); letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
+  .parts-narrow { max-width: 180px; }
+  .parts-crop { width: 240px; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius-card); }
+  .parts-crop img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .parts-kun .rubimakun { height: 64px; }
+  .parts-toc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-4xl); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-bg-soft); }
+  .parts-toc-group { margin-bottom: var(--space-xs); word-break: auto-phrase; font-family: var(--font-display); font-size: var(--text-base); font-weight: 700; letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
+  .parts-toc li { font-size: var(--text-xs); line-height: var(--leading-ui); }
+  .parts-toc li + li { margin-top: var(--space-2xs); }
+  .parts-toc li a { font-size: var(--text-xs); line-height: var(--leading-ui); color: var(--color-text-sub); transition: color var(--dur-quick) var(--ease-quick); }
+  .parts-toc a:hover { color: var(--color-accent); }
+  .parts-toc ul { list-style: none; }
+  .parts-group, .parts-item, .parts-toc { scroll-margin-top: var(--space-lg); }
+  .parts-toc a.is-current { color: var(--color-accent); }
+  /* 本文がサイドバーと並ぶ幅（AGENTS.md の設計方針 4 と同じ 1121px）からは、目次を左のサイドバーにして sticky で付いてこさせる */
+  @media (min-width: 1121px) {
+    /* 中身は本番のカード面と同じ幅のまま、器をサイドバーとその間の分だけ広げる（.wrap-wide の式にサイドバーの列と gap を足したもの） */
+    main.wrap-wide { max-width: calc(var(--container-wide) - 40px + var(--page-gutter) * 2 + 200px + var(--space-2xl)); }
+    .parts-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-2xl); align-items: start; }
+    .parts-toc { position: sticky; top: var(--space-lg); grid-template-columns: minmax(0, 1fr); gap: var(--space-md); max-height: calc(100vh - var(--space-lg) * 2); overflow-y: auto; margin-bottom: 0; padding: var(--space-md); }
+    .parts-top { display: none; }
+    .parts-item { grid-template-columns: 240px minmax(0, 1fr); }
+    .parts-item-wide { grid-template-columns: minmax(0, 1fr); }
+  }
+  .parts-group > h2 { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); }
+  .parts-top { display: inline-flex; align-items: center; gap: var(--space-3xs); font-family: var(--font-sans); font-size: var(--text-3xs); font-weight: 400; letter-spacing: var(--tracking-wide); color: var(--color-text-sub); }
+  .parts-top:hover { color: var(--color-accent); }
+  .parts-top svg { width: 14px; height: 14px; fill: currentColor; }
+  @media (max-width: 900px) {
+    .parts-toc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .parts-item { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  }
+</style>
+{%- capture parts_lead -%}
+DESIGN.md「共通の部品」の表の順に、実物の include と class を {{ v.num }} 号のデータで並べた見本。新しく部品を作る前に、ここにあるもので足りないかを確かめる。
+{%- endcapture -%}
+{% include listing_head.html eyebrow="Parts" title="部品見本" lead=parts_lead %}
+<div class="parts-layout">
+<nav class="parts-toc" id="parts-toc" aria-label="部品の目次">
+  {%- for g in site.parts_groups %}
+  <div>
+    <p class="parts-toc-group"><a href="#group-{{ forloop.index }}">{{ g.title }}</a></p>
+    <ul>
+      {%- for part in g.parts %}
+      <li><a href="#{{ part.key | slugify }}"><code>{{ part.key }}</code></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endfor %}
+</nav>
+<div class="parts-main">
+{%- for g in site.parts_groups %}
+<section class="parts-group" id="group-{{ forloop.index }}">
+  <h2>{{ g.title }}<a class="parts-top" href="#parts-toc">目次へ{% include icon_chevron.html dir="up" %}</a></h2>
+  {%- for part in g.parts %}
+  {%- assign wide = false -%}{%- if part.key == ".vol-cards" or part.key == "home/card.html" or part.key == "volume/toc_card.html" -%}{%- assign wide = true -%}{%- endif %}
+  <div class="parts-item{% if wide %} parts-item-wide{% endif %}" id="{{ part.key | slugify }}">
+    <div class="parts-note">
+      <h3>{{ part.name }}</h3>
+      <dl><dt>使う所</dt><dd>{{ part.where }}</dd><dt>決め事</dt><dd>{{ part.rule }}</dd></dl>
+    </div>
+    <div class="parts-specimen">
+    {%- case part.key %}
+
+    {%- when "volume/toc_card.html" %}
+      <div class="vol-toc"><div class="vol-cards vol-cards-3">
+        {% include volume/toc_card.html e=e_photo summary=true %}
+        {% include volume/toc_card.html e=e_text summary=true %}
+      </div></div>
+
+    {%- when "home/card.html" %}
+      {% include series_row.html s=series %}
+
+    {%- when ".vol-cards" %}
+      <div class="vol-toc parts-case">
+        <p class="parts-case-label">.vol-cards-2.vol-cards-feature（号の目次の大きい段）</p>
+        <div class="vol-cards vol-cards-2 vol-cards-feature">
+          {%- for e in toc.features %}{% include volume/toc_card.html e=e summary=true %}{% endfor %}
+        </div>
+        <p class="parts-case-label parts-case-gap">.vol-cards-3（中の段）</p>
+        <div class="vol-cards vol-cards-3">
+          {%- for e in toc.middle %}{% include volume/toc_card.html e=e summary=true mix=true %}{% endfor %}
+        </div>
+        <p class="parts-case-label parts-case-gap">.vol-cards-4（小さい段）</p>
+        <div class="vol-cards vol-cards-4">
+          {%- for e in toc.rest %}{% include volume/toc_card.html e=e mix=true %}{% endfor %}
+        </div>
+      </div>
+      <div class="parts-case">
+        <p class="parts-case-label">.vol-cards-4.vol-cards-mid（トップの最新記事）</p>
+        <div class="vol-cards vol-cards-4 vol-cards-mid home-recent">
+          {%- for p in site.data.home.recent limit: 4 %}{% include volume/toc_card.html post=p summary=true heading="h3" vol=true %}{% endfor %}
+        </div>
+      </div>
+      <div class="parts-case">
+        <p class="parts-case-label">.vol-cards-small（トップの二大連載。列の数は .home-series が決める）</p>
+        <div class="home-series"><div class="vol-cards vol-cards-small">
+          {%- for p in site.data.home.hotlinks %}{% include volume/toc_card.html post=p summary=true heading="h3" vol=true %}{% endfor %}
+        </div></div>
+      </div>
+
+    {%- when ".vol-chip" %}
+      <p class="parts-case-label">検索結果の号の案内の組み（中身は js/search.js が組むのと同じ）</p>
+      <div class="search-vol-banner">
+        <a class="search-vol-banner-link vol-chip" href="{{ base }}{{ v.url }}">
+          {%- if pop.photo %}<span class="pop-photo"><img src="{{ base }}{{ site.baseurl }}/images/{{ pop.photo }}" alt=""></span>{% endif -%}
+          <span class="pop-body"><span class="pop-mast-name">Rubyist Magazine</span><span class="pop-name">{% include volume_num.html num=pop.num %}</span><span class="pop-date">{{ pop.date }}</span></span>
+          <span class="search-vol-side"><span class="pop-articles">{{ pop.items | join: " / " }}{% if pop.rest > 0 %} / ほか…{% endif %}</span><span class="section-more search-vol-more">{{ pop.num }} 号を見る{% include icon_chevron.html %}</span></span>
+        </a>
+      </div>
+
+    {%- when "volume_num.html" %}
+      <div class="parts-row parts-volnum">
+        {% include volume_num.html num=v.num %}
+        {% include volume_num.html num="0001" %}
+      </div>
+
+    {%- when "author_face.html" %}
+      <div class="parts-row parts-faces">
+        {% include author_face.html a=a_face %}
+        {%- if a_noface %}{% include author_face.html a=a_noface %}{% endif %}
+      </div>
+      <p class="parts-case-label">{{ a_face.name }}（アバターあり）／ {{ a_noface.name }}（アバター無し: 頭文字の丸）</p>
+
+    {%- when "author_chip.html" %}
+      <div class="parts-case"><p class="parts-case-label">1 人</p><p class="author-chip">{% include author_chip.html post=p1 wide=true %}</p></div>
+      <div class="parts-case"><p class="parts-case-label">2 人（wide=true）</p><p class="author-chip">{% include author_chip.html post=p2 wide=true %}</p></div>
+      <div class="parts-case"><p class="parts-case-label">3 人以上（wide=true）</p><p class="author-chip">{% include author_chip.html post=p3 wide=true %}</p></div>
+      <div class="parts-case"><p class="parts-case-label">2 人（wide=false）</p><p class="author-chip">{% include author_chip.html post=p2 %}</p></div>
+
+    {%- when "tile_authors.html" %}
+      <div class="vol-toc">
+        <div class="parts-case"><p class="parts-case-label">1 人</p>{% include tile_authors.html authors=p1.author_list %}</div>
+        <div class="parts-case"><p class="parts-case-label">2 人</p>{% include tile_authors.html authors=p2.author_list %}</div>
+        <div class="parts-case"><p class="parts-case-label">3 人以上</p>{% include tile_authors.html authors=p3.author_list %}</div>
+      </div>
+
+    {%- when "author_names.html" %}
+      <p>{% include author_names.html authors=p3.author_list %}</p>
+
+    {%- when "author_links.html" %}
+      <p>{% include author_links.html a=a_face %}</p>
+
+    {%- when "listing_head.html" %}
+      {% include listing_head.html eyebrow="Recent Articles" title="最新記事" lead="一覧ページの頭の導入の文。" meta="最新 32 本" %}
+
+    {%- when ".section-title" %}
+      <div class="section-head"><h2 class="section-title"><a class="title-link" href="{{ base }}{{ site.baseurl }}/recent/">{% include title_tail.html text="最新記事" %}</a></h2></div>
+      <div class="parts-case parts-narrow">
+        <p class="parts-case-label">狭い所で折り返した時</p>
+        <h3 class="section-title"><a class="title-link" href="{{ base }}{{ site.baseurl }}/series/{{ series.tag }}/">{% include title_tail.html text=series.title %}</a></h3>
+      </div>
+
+    {%- when ".section-more" %}
+      <a class="section-more" href="{{ base }}{{ site.baseurl }}/recent/">最新記事をもっと見る{% include icon_chevron.html %}</a>
+
+    {%- when "icon_chevron.html" %}
+      <div class="parts-row parts-chevrons">
+        {% include icon_chevron.html %}
+        {% include icon_chevron.html dir="left" %}
+        {% include icon_chevron.html dir="down" %}
+        {% include icon_chevron.html dir="up" %}
+      </div>
+      <p class="parts-case-label">既定（右）／ dir="left" ／ dir="down" ／ dir="up"</p>
+
+    {%- when ".btn" %}
+      <div class="parts-row">
+        <a class="btn" href="{{ base }}{{ v.url }}">読む{% include icon_chevron.html %}</a>
+        <div class="parts-red"><a class="btn-ghost" href="{{ base }}{{ site.baseurl }}/how_to_write.html">記事の書き方</a></div>
+      </div>
+
+    {%- when "share_links.html" %}
+      <div class="parts-row">{% include share_links.html %}</div>
+
+    {%- when ".brand-sub" %}
+      <div class="parts-row">
+        <span class="brand"><span class="brand-logo">るびま</span><span class="brand-sub">Rubyist Magazine</span></span>
+        <span class="parts-red brand"><span class="brand-logo">るびま</span><span class="brand-sub">Rubyist Magazine</span></span>
+      </div>
+
+    {%- when "img_pos.html" %}
+      <div class="parts-row">
+        <div><div class="parts-crop"><img src="{{ base }}{{ site.baseurl }}/images/{{ pos_image }}"{% include img_pos.html image=pos_image %} alt=""></div><p class="parts-case-label">添えた（{{ site.data.home.image_positions[pos_image] }}）</p></div>
+        <div><div class="parts-crop"><img src="{{ base }}{{ site.baseurl }}/images/{{ pos_image }}" alt=""></div><p class="parts-case-label">添えない（真ん中で切れる）</p></div>
+      </div>
+
+    {%- when "rubimakun.svg" %}
+      <div class="parts-kun">{% include rubimakun.svg %}</div>
+
+    {%- else %}
+      <p class="parts-missing">見本がまだ無い（proto/parts/index.html の case に足す）</p>
+    {%- endcase %}
+    </div>
+  </div>
+  {%- endfor %}
+</section>
+{%- endfor %}
+</div>
+</div>
+<script>
+  // 目次の中で、いまウィンドウの上の方にある部品に .is-current を付ける
+  (function () {
+    var links = {};
+    document.querySelectorAll('.parts-toc li a').forEach(function (a) { links[a.hash.slice(1)] = a; });
+    var current = null;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting || !links[e.target.id]) return;
+        if (current) current.classList.remove('is-current');
+        current = links[e.target.id];
+        current.classList.add('is-current');
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    document.querySelectorAll('.parts-item').forEach(function (el) { io.observe(el); });
+  })();
+</script>

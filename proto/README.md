@@ -1,9 +1,48 @@
-# るびまデザインプロトタイプ Phase 1「意匠探索」
+# proto/ — デザインの試作
 
+サイトには出さない（`_config.yml` の `exclude` に `proto` がある）。部品見本だけは試作サイトに載せる（下）。
+
+## 部品見本（`parts/`）
+
+DESIGN.md「共通の部品」の表の順に、実物の include と class を実在の号のデータで並べた一枚。
+新しく部品を作る前に「既にあるもので足りないか」を目で確かめる・変種を見比べる・ダークや狭い幅の見え方を確かめる・`/zukai` の撮影の台に使う。
+
+### 見る
+
+- **試作サイト**: https://rubima-renewal.igiari.workers.dev/proto/parts/ 。枝のプレビューなら `https://<枝名>-rubima-renewal.igiari.workers.dev/proto/parts/`。URL を渡せば誰でも見られる
+- **手元**:
+
+```bash
+bundle exec ruby proto/parts/build.rb          # tmp/proto-site/ に組む → tmp/proto-site/proto/parts/index.html
+bundle exec ruby proto/parts/build.rb serve    # jekyll serve → http://127.0.0.1:4002/proto/parts/
+```
+
+### 組まれ方
+
+`_plugins/parts_showcase.rb` が、試作サイトのビルド（Cloudflare。環境変数 `WORKERS_CI`）と手元の `RUBIMA_PARTS=1`（`build.rb` が立てる）の時だけ動く:
+
+- `exclude` から `proto` を外す（`proto/parts/index.html` だけを組み、ほかの試作と `build.rb` は写さない）
+- DESIGN.md「共通の部品」の表を読んで `site.parts_groups` に配る（組の名前・部品名・使う所・決め事）
+
+本家（magazine.rubyist.net）のビルドと `check_renewal.rb` には出てこない。試作サイトは丸ごと noindex（`_plugins/staging_noindex.rb`）なので、見本も検索には載らない。
+plugin か DESIGN.md の表を直したら serve を立て直す（`jekyll serve` は `_plugins` の変更を拾わず、表は立ち上げた時に一度だけ読む）。
+
+### 部品が増えた・変わった時
+
+1. **名前・使う所・決め事**は DESIGN.md の表を直すだけ。見本の横の文は組み直すと付いてくる
+2. **見本の中身**は `parts/index.html` の `case` に、表の部品名（最初の `` `…` ``）で `when` を足す。足し忘れると、その部品の所に「見本がまだ無い」と赤字で出る
+3. 部品は本物の器（`.vol-toc` / `.home-series` / `.home-recent` など）に入れて置く。器の外だと templates 層の指定が効かず、本番と違う見た目になる
+4. 見本の台紙の CSS（`.parts-*`）は `parts/index.html` の `<style>` に置く。`css/renewal.css` には入れない
+5. データは frontmatter の `sample_volume`（号）と `sample_series`（シリーズ）から引く。ダミーは作らない。
+   号は大・中・小の三段がそろう号を選ぶ（0064 号は小さい段に記事が無い）
+
+## 意匠探索（`a/` `b/` `c/`）
+
+「るびまデザインプロトタイプ Phase 1」の記録。
 発注書: リポジトリ直下 `HATCHU-design-proto.md`（正本: Issue #16）。
 「あわい」憲法の内側で、方向性の違う意匠 3 案 × トップ+記事ページの一枚絵。
 
-## 見方
+### 見方
 
 ビルド不要。ブラウザで直接開ける（Google Fonts と GitHub アバターだけネットワークを使う）。
 
@@ -17,14 +56,14 @@
   **検収用ヘッダ画像あり/なし切替**（画面左下のスイッチ）が載っている
 - 右サイドバーはブラウザ幅 1180px 以下で本文カラム内の `<details>` に畳まれる
 
-## スクショ（`shots/`）
+### スクショ（`shots/`）
 
 - `{a,b,c}-{top,article}-1280.png` … デスクトップ幅・フルページ
 - `{a,b,c}-{top,article}-390.png` … モバイル幅・フルページ（サイドバーが畳まれた状態）
 - `c-article-390-railopen.png` … 畳んだサイドバーを開いた状態（toggle 挙動）
 - `c-article-1280-nohero.png` … 記事ヘッダ画像「なし」版
 
-## 3案は「選ぶ」ためでなく「混ぜる素材を見つける」ためのもの
+### 3案は「選ぶ」ためでなく「混ぜる素材を見つける」ためのもの
 
 検収は taea の目視。「Aのここ+Cのここ」の混合指示を想定。
 選定・混合ののち Phase 2 = design tokens + コンポーネント台帳化へ（別発注）。
