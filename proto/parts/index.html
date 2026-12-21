@@ -60,7 +60,19 @@ DESIGN.md「共通の部品」の見本。組み方は proto/README.md。
   .parts-crop { width: 240px; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius-card); }
   .parts-crop img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .parts-kun .rubimakun { height: 64px; }
+  .parts-toc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-4xl); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-bg-soft); }
+  .parts-toc-group { margin-bottom: var(--space-xs); word-break: auto-phrase; font-family: var(--font-display); font-size: var(--text-base); font-weight: 700; letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); }
+  .parts-toc li + li { margin-top: var(--space-3xs); }
+  .parts-toc li a { font-size: var(--text-xs); line-height: var(--leading-ui); color: var(--color-text-sub); transition: color var(--dur-quick) var(--ease-quick); }
+  .parts-toc a:hover { color: var(--color-accent); }
+  .parts-toc ul { list-style: none; }
+  .parts-group, .parts-item, .parts-toc { scroll-margin-top: var(--space-lg); }
+  .parts-group > h2 { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); }
+  .parts-top { display: inline-flex; align-items: center; gap: var(--space-3xs); font-family: var(--font-sans); font-size: var(--text-3xs); font-weight: 400; letter-spacing: var(--tracking-wide); color: var(--color-text-sub); }
+  .parts-top:hover { color: var(--color-accent); }
+  .parts-top svg { width: 14px; height: 14px; fill: currentColor; }
   @media (max-width: 900px) {
+    .parts-toc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .parts-item { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
   }
 </style>
@@ -68,9 +80,21 @@ DESIGN.md「共通の部品」の見本。組み方は proto/README.md。
 DESIGN.md「共通の部品」の表の順に、実物の include と class を {{ v.num }} 号のデータで並べた見本。新しく部品を作る前に、ここにあるもので足りないかを確かめる。
 {%- endcapture -%}
 {% include listing_head.html eyebrow="Parts" title="部品見本" lead=parts_lead %}
+<nav class="parts-toc" id="parts-toc" aria-label="部品の目次">
+  {%- for g in site.parts_groups %}
+  <div>
+    <p class="parts-toc-group"><a href="#group-{{ forloop.index }}">{{ g.title }}</a></p>
+    <ul>
+      {%- for part in g.parts %}
+      <li><a href="#{{ part.key | slugify }}"><code>{{ part.key }}</code></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endfor %}
+</nav>
 {%- for g in site.parts_groups %}
-<section class="parts-group">
-  <h2>{{ g.title }}</h2>
+<section class="parts-group" id="group-{{ forloop.index }}">
+  <h2>{{ g.title }}<a class="parts-top" href="#parts-toc">目次へ{% include icon_chevron.html dir="up" %}</a></h2>
   {%- for part in g.parts %}
   {%- assign wide = false -%}{%- if part.key == ".vol-cards" or part.key == "home/card.html" -%}{%- assign wide = true -%}{%- endif %}
   <div class="parts-item{% if wide %} parts-item-wide{% endif %}" id="{{ part.key | slugify }}">
