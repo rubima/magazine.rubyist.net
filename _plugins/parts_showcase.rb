@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-# 試作サイトの見本（部品見本 proto/parts/index.html・トークン一覧 proto/tokens/index.html）を組む。
+# 試作サイトの見本（入口 proto/index.html・部品見本 proto/parts/index.html・トークン一覧 proto/tokens/index.html）を組む。
 # 試作サイト（Cloudflare のビルド。環境変数 WORKERS_CI）と、手元の RUBIMA_PARTS=1（proto/parts/build.rb が立てる）の時だけ動く。
 # 本家のビルドと check_renewal では何もしない。
-#   - exclude から proto を外し、proto の中は見本の index.html だけを組む（ほかの試作と build.rb は写さない）
+#   - exclude から proto を外し、proto の中は入口と見本の index.html だけを組む（ほかの試作と build.rb は写さない）
 #   - DESIGN.md「共通の部品」の表を読んで site.parts_groups に配る（組の名前・部品名 key・名前・使う所・決め事）。
 #     key は名前の欄の最初の `…`。見本の側（proto/parts/index.html）はこれで case を引く
 #   - css/renewal.css の :root を読んで site.token_groups に配る（RubimaTokens.groups の頭のコメント）
@@ -142,7 +142,7 @@ Jekyll::Hooks.register :site, :after_init do |site|
   next unless RubimaParts.enabled?
 
   proto = File.join(site.source, "proto")
-  others = Dir.children(proto).reject { |n| RubimaParts::SHOWCASES.include?(n) }.map { |n| "proto/#{n}" }
+  others = Dir.children(proto).reject { |n| n == "index.html" || RubimaParts::SHOWCASES.include?(n) }.map { |n| "proto/#{n}" }
   RubimaParts::SHOWCASES.each do |dir|
     others += Dir.children(File.join(proto, dir)).reject { |n| n == "index.html" }.map { |n| "proto/#{dir}/#{n}" }
   end

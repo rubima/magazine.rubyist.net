@@ -2,6 +2,14 @@
 
 サイトには出さない（`_config.yml` の `exclude` に `proto` がある）。部品見本とトークン一覧だけは試作サイトに載せる（下）。
 
+## 見本の入口（`index.html`）
+
+試作サイトの https://rubima-renewal.igiari.workers.dev/proto/ 。見本のページを一枚ずつカードで並べる。
+見本のページの頭には、入口と見本どうしを行き来する帯（`_includes/proto_nav.html`）を置く。
+
+入口と帯に並ぶのは、frontmatter に `showcase`（`parts` / `tokens` …）を持つページ。並びは `showcase_order`、カードの説明は `showcase_lead`。
+見本を足す時は、そのページにこの三つを書いて頭に `{% include proto_nav.html %}` を置き、`_plugins/parts_showcase.rb` の `SHOWCASES` にディレクトリ名を足す（足さないと exclude で組まれない）。
+
 ## 部品見本（`parts/`）
 
 DESIGN.md「共通の部品」の表の順に、実物の include と class を実在の号のデータで並べた一枚。
