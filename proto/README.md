@@ -1,6 +1,6 @@
 # proto/ — デザインの試作
 
-サイトには出さない（`_config.yml` の `exclude` に `proto` がある）。部品見本だけは試作サイトに載せる（下）。
+サイトには出さない（`_config.yml` の `exclude` に `proto` がある）。部品見本とトークン一覧だけは試作サイトに載せる（下）。
 
 ## 部品見本（`parts/`）
 
@@ -35,6 +35,21 @@ plugin か DESIGN.md の表を直したら serve を立て直す（`jekyll serve
 4. 見本の台紙の CSS（`.parts-*`）は `parts/index.html` の `<style>` に置く。`css/renewal.css` には入れない
 5. データは frontmatter の `sample_volume`（号）と `sample_series`（シリーズ）から引く。ダミーは作らない。
    号は大・中・小の三段がそろう号を選ぶ（0064 号は小さい段に記事が無い）
+
+## トークン一覧（`tokens/`）
+
+`css/renewal.css` の `:root` のトークン（色・書体・字の大きさ・行送り・字間・余白・幅・角丸・影・重なり順・動き）を、組ごとに実物の値で並べた一枚。
+部品の側に生の値を書く前に、近いトークンが無いかを目で探す・ライトとダークの色を見比べる・バネの緩急を動かして比べるのに使う。
+
+- **試作サイト**: https://rubima-renewal.igiari.workers.dev/proto/tokens/
+- **手元**: 部品見本と同じ `build.rb` で一緒に組まれる（`tmp/proto-site/proto/tokens/index.html`・serve なら http://127.0.0.1:4002/proto/tokens/ ）
+
+`_plugins/parts_showcase.rb` が `:root`（ライト）・`:root[data-theme="dark"]`（ダーク）・`linear()` の `@supports` を読んで `site.token_groups` に配る。
+名前・値・コメントは CSS から付いてくるので、トークンを足しても直しても、組み直せば一覧も替わる。
+
+- 色は「いま」（`var()` で塗る。ヘッダのスイッチに付いてくる）・「ライト」・「ダーク」（plugin が `var()` を解いた値で塗る）の三つを並べる。ダークで差し替えない色は、ダークの見本の縁が点線
+- 新しい系統の名前（`--foo-*`）を `:root` に足したら、plugin の `RubimaTokens::GROUPS` に組を足す。足さないと最後の「そのほか」に値だけで並ぶ
+- 見本の台紙の CSS（`.tokens-*`）は `tokens/index.html` の `<style>` に置く
 
 ## 意匠探索（`a/` `b/` `c/`）
 
