@@ -889,11 +889,12 @@ function springPill(seg, buttons) {
 })();
 
 // 記事末尾のおすすめ欄で、最新号の代わりにランダムな号を見せる（#gacha-data から引く）。JS 無しでは最新号のまま。
-// ウィンドウに入った時（読み込んだ時に見えていればその場で）一度だけ、ほかの号の写真と号数をパラパラめくってから当たりの号に止める
-// （.is-spinning → .is-landed。止まり方は CSS）
+// ウィンドウに入った時（読み込んだ時に見えていればその場で）一度だけ引く: 空の枠の上で号数を大きく回し（.is-spinning）、
+// 止まったら号数が見出しの位置へ戻って写真と字が出（.is-landed。動きは CSS）、最後にるびまくんが右上の角から覗いて引っ込む（.is-peek）
 (function () {
   var el = document.getElementById('rubima-gacha');
   var src = document.getElementById('gacha-data');
+  var kunTpl = document.getElementById('gacha-kun');
   if (!el || !src) return;
   var volumes;
   try { volumes = JSON.parse(src.textContent); } catch (e) { return; }
@@ -902,7 +903,6 @@ function springPill(seg, buttons) {
   var pool = volumes.filter(function (v) { return v.n !== current; });
   if (!pool.length) return;
   var v = pool[Math.floor(Math.random() * pool.length)];
-  var photoUrl = function (x) { return base + '/images/' + x.p; };
 
   var a = document.createElement('a');
   a.className = 'reco-gacha';
@@ -913,7 +913,7 @@ function springPill(seg, buttons) {
     var wrap = document.createElement('div');
     wrap.className = 'reco-gacha-img';
     img = document.createElement('img');
-    img.src = photoUrl(v);
+    img.src = base + '/images/' + v.p;
     if (v.s) img.style.objectPosition = v.s;
     img.alt = '';
     img.loading = 'lazy';
@@ -968,60 +968,88 @@ function springPill(seg, buttons) {
   el.textContent = '';
   el.appendChild(a);
 
-  // ---- めくりの演出 ----
+  // ---- 引く演出 ----
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // めくる間隔（ms）。だんだん間を空けて止める。足して 0.9 秒ほど
-  var TICKS = [60, 60, 70, 80, 100, 130, 170, 230];
-  var others = pool.filter(function (x) { return x !== v && (!img || x.p); });
-  if (others.length < 2) return;
+  var nums = pool.filter(function (x) { return x !== v; }).map(function (x) { return x.n; });
+  if (nums.length < 2) return;
+  // 号数を回す間隔（ms）。だんだん間を空けて止める。足して 1 秒ほど
+  var TICKS = [50, 50, 55, 60, 70, 80, 95, 115, 140, 180, 230];
+  // 着いてからるびまくんが覗くまで（号数が戻り、字が出そろうころ）と、覗いてからの [ms, 目の向き]。最後の行で引っ込む
+  var KUN_AT = 900;
+  var KYORO = [[450, 1], [900, -1], [1350, 0], [1650, null]];
   var reel = [];
   while (reel.length <= TICKS.length) {
-    var pick = others[Math.floor(Math.random() * others.length)];
-    if (reel[reel.length - 1] !== pick) reel.push(pick);
+    var n = nums[Math.floor(Math.random() * nums.length)];
+    if (reel[reel.length - 1] !== n) reel.push(n);
   }
-  var show = function (x) {
-    setNum(x.n);
-    if (img) { img.src = photoUrl(x); img.style.objectPosition = x.s || ''; }
-  };
-  // 入ってくる途中で当たりが見えないよう、めくり始めるまでは一枚目のはずれを出して伏せておく
+  var frame = img ? img.parentNode : a;
+  // 回す間の号数は、見出しの位置から枠の真ん中へ大きく出しておく。CSS の .is-spinning が --gacha-slot を transform に使う
+  function aim() {
+    a.style.removeProperty('--gacha-slot');
+    var r = vn.getBoundingClientRect(), f = frame.getBoundingClientRect();
+    var k = Math.min(2.4, f.height * 0.6 / r.height);
+    var dx = f.left + f.width / 2 - (r.left + r.width / 2);
+    var dy = f.top + f.height / 2 - (r.top + r.height / 2);
+    a.style.setProperty('--gacha-slot', 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + k.toFixed(3) + ')');
+  }
+  // 数字は替わるたびに少し上から落として、リールが回って見えるように
+  function roll(n, d) {
+    setNum(n);
+    if (digits.animate) digits.animate([{ transform: 'translateY(-0.3em)', opacity: 0.3 }, { transform: 'none', opacity: 1 }], { duration: d, easing: 'ease-out' });
+  }
+  // 入ってくる途中で当たりが見えないよう、回し始めるまではずれの号数を出して伏せておく
+  setNum(reel[0]);
   a.classList.add('is-spinning');
-  show(reel[0]);
-  // めくる写真と当たりの写真は近づいた時に先に読み、めくる時に読み終えていない写真は飛ばす。
-  // 読み込んだ時から見えている時は読み終えるのを待ってからめくる（待つのは WAIT ms まで）
+  aim();
+  window.addEventListener('resize', aim);
+
+  // 当たりの写真は近づいた時に先に読む。読み込んだ時から見えている時は、読み終えるか WAIT ms 経つまで待ってから回す
   var WAIT = 600;
-  var loaded = [];
-  var ready = false, wantSpin = false, pending = reel.length;
+  var ready = false, wantSpin = false;
   function onReady() {
     if (ready) return;
     ready = true;
     if (wantSpin) spin();
   }
   function preload() {
-    if (img) {
-      img.loading = 'eager';
-      new Image().src = photoUrl(v);
-    }
+    if (!img) { onReady(); return; }
+    img.loading = 'eager';
+    if (img.complete) { onReady(); return; }
+    img.addEventListener('load', onReady, { once: true });
+    img.addEventListener('error', onReady, { once: true });
     setTimeout(onReady, WAIT);
-    reel.forEach(function (x, i) {
-      if (!img) { loaded[i] = true; if (!--pending) onReady(); return; }
-      var pre = new Image();
-      pre.onload = function () { loaded[i] = true; if (!--pending) onReady(); };
-      pre.onerror = function () { if (!--pending) onReady(); };
-      pre.src = photoUrl(x);
-    });
   }
   function spin() {
     var i = 1;
     (function tick() {
       if (i < reel.length) {
-        if (loaded[i]) show(reel[i]);
+        roll(reel[i], TICKS[i - 1]);
         setTimeout(tick, TICKS[i++ - 1]);
         return;
       }
-      show(v);
+      roll(v.n, TICKS[TICKS.length - 1]);
+      window.removeEventListener('resize', aim);
       a.classList.remove('is-spinning');
       a.classList.add('is-landed');
+      setTimeout(peek, KUN_AT);
     })();
+  }
+  function peek() {
+    if (!kunTpl) return;
+    var win = document.createElement('span');
+    win.className = 'reco-gacha-peek';
+    win.setAttribute('aria-hidden', 'true');
+    win.appendChild(kunTpl.content.cloneNode(true));
+    a.appendChild(win);
+    var kun = win.querySelector('.rubimakun');
+    void win.offsetWidth;   // 置いた直後に .is-peek を付けると、出る transition が走らない
+    a.classList.add('is-peek');
+    KYORO.forEach(function (k) {
+      setTimeout(function () {
+        if (k[1] === null) a.classList.remove('is-peek');
+        else kun.style.setProperty('--look-x', k[1]);
+      }, k[0]);
+    });
   }
   var near = new IntersectionObserver(function (entries) {
     if (!entries[0].isIntersecting) return;
