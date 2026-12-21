@@ -2779,17 +2779,19 @@
   .reco-gacha-date { margin-bottom: var(--space-3xs); }
   .reco-latest-desc,
   .reco-gacha-desc { line-height: var(--leading-note); }
-  /* 引く演出（js/renewal.js が .is-spinning → .is-landed → .is-peek を付ける）。
+  /* 引く演出（js/renewal.js が .is-spinning → .is-decided → .is-landed → .is-peek を付ける）。
      回す間は写真・「号」・ラベル・日付・説明を伏せ、数字を --gacha-slot（JS が測って配る transform）でカードの真ん中に大きく出す。
-     着いたら号数が見出しの位置へ戻り、写真が枠に弾んで入り、字は号数が戻ったころにフェードで出る */
+     止まったら大きいまま濃くして小さく弾ませ（.is-decided）、一拍置いてから号数が見出しの位置へ戻り、写真が枠に弾んで入り、字は号数が戻ったころにフェードで出る */
   .reco-gacha.is-spinning :is(.reco-gacha-img img, .vol-num-go, .reco-gacha-label, .reco-gacha-date, .reco-gacha-desc) { opacity: 0; }
   .reco-gacha.is-spinning .reco-gacha-header .vol-num { color: var(--color-text-sub); transform: var(--gacha-slot); }
+  .reco-gacha.is-decided .reco-gacha-header .vol-num { color: var(--color-text); animation: gacha-decide var(--dur-pop) var(--ease-pop); }
   /* 戻る途中の号数を、弾んで入ってくる写真より手前に */
   .reco-gacha-header .vol-num { position: relative; z-index: 1; transform-origin: center; }
   .reco-gacha.is-landed .reco-gacha-header .vol-num { transition: transform var(--dur-settle) var(--ease-settle), color var(--dur-quick) var(--ease-quick); }
   .reco-gacha.is-landed .reco-gacha-img img { animation: gacha-photo var(--dur-pop) var(--ease-pop) calc(var(--dur-settle) / 2) backwards; }
   .reco-gacha.is-landed .vol-num-go { transition: opacity var(--dur-fade) var(--ease-fade); }
   .reco-gacha.is-landed :is(.reco-gacha-label, .reco-gacha-date, .reco-gacha-desc) { animation: rv-fade var(--dur-fade) var(--ease-fade) var(--dur-settle) backwards; }
+  @keyframes gacha-decide { from { scale: 1.08; } }
   @keyframes gacha-photo { from { opacity: 0; transform: scale(0.9); } }
   /* 引き終えた時とカードに乗せている間、カードの右上の角の裏から、るびまくんが覗いてキョロキョロする（本棚のチップの .shelf-pop-peek と同じ作り）。
      窓は角を真ん中に置いた 100px 四方で、カードの外側の形（角丸 32px = --radius-panel）を clip-path でくり抜く。角丸を変えたら path の 32 も直す。

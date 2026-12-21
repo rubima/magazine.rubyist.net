@@ -889,8 +889,8 @@ function springPill(seg, buttons) {
 })();
 
 // 記事末尾のおすすめ欄で、最新号の代わりにランダムな号を見せる（#gacha-data から引く）。JS 無しでは最新号のまま。
-// ウィンドウに入った時（読み込んだ時に見えていればその場で）一度だけ引く: 空の枠の上で号数を大きく回し（.is-spinning）、
-// 止まったら号数が見出しの位置へ戻って写真と字が出（.is-landed。動きは CSS）、最後にるびまくんが右上の角から覗いて引っ込む（.is-peek）。
+// ウィンドウに入った時（読み込んだ時に見えていればその場で）一度だけ引く: カードの真ん中で号数を大きく回し（.is-spinning）、
+// 止まったら大きいまま濃くして一拍置き（.is-decided）、号数が見出しの位置へ戻って写真と字が出（.is-landed。動きは CSS）、最後にるびまくんが右上の角から覗いて引っ込む（.is-peek）。
 // 引き終えた後は、カードに乗せている間もるびまくんが覗く
 (function () {
   var el = document.getElementById('rubima-gacha');
@@ -978,6 +978,8 @@ function springPill(seg, buttons) {
   // 着いてからるびまくんが覗くまで（号数が戻り、字が出そろうころ）と、覗いてからの [ms, 目の向き]。
   // 引き終えた時は最後の行で引っ込む。乗せている間に覗いた時は、離すまで引っ込まない
   var KUN_AT = 900;
+  // 止まった数字を大きいまま見せておく間（ms）
+  var DECIDE = 500;
   var KYORO = [[450, 1], [900, -1], [1350, 0], [1650, null]];
   var reel = [];
   while (reel.length <= TICKS.length) {
@@ -1042,11 +1044,15 @@ function springPill(seg, buttons) {
         return;
       }
       roll(v.n, last);
-      window.removeEventListener('resize', aim);
-      a.classList.remove('is-spinning');
-      a.classList.add('is-landed');
-      setTimeout(function () { peek(a.matches(':hover, :focus')); }, KUN_AT);
+      a.classList.add('is-decided');
+      setTimeout(land, DECIDE);
     })();
+  }
+  function land() {
+    window.removeEventListener('resize', aim);
+    a.classList.remove('is-spinning', 'is-decided');
+    a.classList.add('is-landed');
+    setTimeout(function () { peek(a.matches(':hover, :focus')); }, KUN_AT);
   }
   var kun = null, kyoro = [];
   function peek(stay) {
