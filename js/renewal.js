@@ -588,7 +588,7 @@ function springPill(seg, buttons) {
     seg.style.setProperty('--pill-h', h + 'px');
     pops.forEach(function (p, i) { buttons[i].firstChild.style.transform = 'scale(' + p.x + ')'; });
   }
-  // 止まったら CSS の位置へ返す。サイズの折り目（900px）や狭幅のメニュー開閉を JS で追わずに済む
+  // 止まったら CSS の位置へ返す。ブレークポイント（900px）や狭幅のメニュー開閉を JS で追わずに済む
   function rest() {
     raf = 0;
     seg.classList.remove('is-springy');

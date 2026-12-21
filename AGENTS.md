@@ -100,6 +100,7 @@ ruby tools/design_lint.rb                 # デザインのルールの違反と
 | チップ | 札 | 号の案内の小さな一枚（`.vol-chip`） |
 | ラベル | 札 | 小さな印（`.sign-role`・`.hero-badge` など） |
 | OGP 画像 | 札 | OGP の一枚 |
+| ブレークポイント | 折り目 | `@media` の幅の境目（900px・480px・1121px など）。ヒーローのめくれの紙の折り目・コピーの一行目の折り目は別の言葉なのでそのまま |
 
 ## コメントと文書のルール
 
@@ -164,7 +165,7 @@ X のハンドルは `tools/people_merges.yml` の `x:` に置く。ただし紹
    形は「部品-部分」のケバブケース（`.vol-hero-head`）。変種も同じ `-` で繋ぎ（`.vol-cards-feature` / `.shelf-btn-prev`）、
    JS が付け外しする状態は `.is-*`（`.is-open`）。BEM の `__` / `--` は使わない。
    局所の custom property も略さない（`--footer-paper`。`--fp` にしない）
-5. **狭幅の折り目は 900px と 480px の二つ**。`max-width` で書き、同じ要素なら 480px を後に置く
+5. **狭幅のブレークポイントは 900px と 480px の二つ**。`max-width` で書き、同じ要素なら 480px を後に置く
 6. **CSS の入れ子（`&`・ルールの中の `@media`）は使わない**。Safari / iOS 17.2 未満・Chrome 120 未満が丸ごと読み飛ばす
 7. **ダークは `:root` のトークンを差し替えるだけ**。ダークの `:root` は `[data-theme="dark"]` と
    `@media (prefers-color-scheme: dark)` の `:not([data-theme="light"])` の**二か所に同じ中身**がある。両方直すこと。
