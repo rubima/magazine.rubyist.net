@@ -890,7 +890,8 @@ function springPill(seg, buttons) {
 
 // 記事末尾のおすすめ欄で、最新号の代わりにランダムな号を見せる（#gacha-data から引く）。JS 無しでは最新号のまま。
 // ウィンドウに入った時（読み込んだ時に見えていればその場で）一度だけ引く: 空の枠の上で号数を大きく回し（.is-spinning）、
-// 止まったら号数が見出しの位置へ戻って写真と字が出（.is-landed。動きは CSS）、最後にるびまくんが右上の角から覗いて引っ込む（.is-peek）
+// 止まったら号数が見出しの位置へ戻って写真と字が出（.is-landed。動きは CSS）、最後にるびまくんが右上の角から覗いて引っ込む（.is-peek）。
+// 引き終えた後は、カードに乗せている間もるびまくんが覗く
 (function () {
   var el = document.getElementById('rubima-gacha');
   var src = document.getElementById('gacha-data');
@@ -974,7 +975,8 @@ function springPill(seg, buttons) {
   if (nums.length < 2) return;
   // 号数を回す間隔（ms）。だんだん間を空けて止める。足して 1 秒ほど
   var TICKS = [50, 50, 55, 60, 70, 80, 95, 115, 140, 180, 230];
-  // 着いてからるびまくんが覗くまで（号数が戻り、字が出そろうころ）と、覗いてからの [ms, 目の向き]。最後の行で引っ込む
+  // 着いてからるびまくんが覗くまで（号数が戻り、字が出そろうころ）と、覗いてからの [ms, 目の向き]。
+  // 引き終えた時は最後の行で引っ込む。乗せている間に覗いた時は、離すまで引っ込まない
   var KUN_AT = 900;
   var KYORO = [[450, 1], [900, -1], [1350, 0], [1650, null]];
   var reel = [];
@@ -983,13 +985,15 @@ function springPill(seg, buttons) {
     if (reel[reel.length - 1] !== n) reel.push(n);
   }
   var frame = img ? img.parentNode : a;
-  // 回す間の号数は、見出しの位置から枠の真ん中へ大きく出しておく。CSS の .is-spinning が --gacha-slot を transform に使う
+  // 回す間の号数は、見出しの位置から枠の真ん中へ大きく出しておく。CSS の .is-spinning が --gacha-slot を transform に使う。
+  // 「号」は伏せるので、数字（digits）の真ん中を枠の真ん中に合わせる。拡大の起点は号数（vn）の真ん中（transform-origin: center）
   function aim() {
     a.style.removeProperty('--gacha-slot');
-    var r = vn.getBoundingClientRect(), f = frame.getBoundingClientRect();
-    var k = Math.min(2.4, f.height * 0.6 / r.height);
-    var dx = f.left + f.width / 2 - (r.left + r.width / 2);
-    var dy = f.top + f.height / 2 - (r.top + r.height / 2);
+    var r = vn.getBoundingClientRect(), d = digits.getBoundingClientRect(), f = frame.getBoundingClientRect();
+    var k = Math.min(f.height * 0.75 / d.height, f.width * 0.85 / d.width);
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var dx = f.left + f.width / 2 - cx - k * (d.left + d.width / 2 - cx);
+    var dy = f.top + f.height / 2 - cy - k * (d.top + d.height / 2 - cy);
     a.style.setProperty('--gacha-slot', 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + k.toFixed(3) + ')');
   }
   // 数字は替わるたびに少し上から落として、リールが回って見えるように
@@ -1039,26 +1043,39 @@ function springPill(seg, buttons) {
       window.removeEventListener('resize', aim);
       a.classList.remove('is-spinning');
       a.classList.add('is-landed');
-      setTimeout(peek, KUN_AT);
+      setTimeout(function () { peek(a.matches(':hover, :focus')); }, KUN_AT);
     })();
   }
-  function peek() {
+  var kun = null, kyoro = [];
+  function peek(stay) {
     if (!kunTpl) return;
-    var win = document.createElement('span');
-    win.className = 'reco-gacha-peek';
-    win.setAttribute('aria-hidden', 'true');
-    win.appendChild(kunTpl.content.cloneNode(true));
-    a.appendChild(win);
-    var kun = win.querySelector('.rubimakun');
-    void win.offsetWidth;   // 置いた直後に .is-peek を付けると、出る transition が走らない
+    if (!kun) {
+      var win = document.createElement('span');
+      win.className = 'reco-gacha-peek';
+      win.setAttribute('aria-hidden', 'true');
+      win.appendChild(kunTpl.content.cloneNode(true));
+      a.appendChild(win);
+      kun = win.querySelector('.rubimakun');
+      void win.offsetWidth;   // 置いた直後に .is-peek を付けると、出る transition が走らない
+    }
+    kyoro.forEach(clearTimeout);
     a.classList.add('is-peek');
-    KYORO.forEach(function (k) {
-      setTimeout(function () {
-        if (k[1] === null) a.classList.remove('is-peek');
-        else kun.style.setProperty('--look-x', k[1]);
+    kyoro = KYORO.map(function (k) {
+      return setTimeout(function () {
+        if (k[1] !== null) kun.style.setProperty('--look-x', k[1]);
+        else if (!stay) a.classList.remove('is-peek');
       }, k[0]);
     });
   }
+  function unpeek() {
+    kyoro.forEach(clearTimeout);
+    a.classList.remove('is-peek');
+    if (kun) kun.style.setProperty('--look-x', 0);
+  }
+  ['mouseenter', 'focus'].forEach(function (ev) {
+    a.addEventListener(ev, function () { if (a.classList.contains('is-landed')) peek(true); });
+  });
+  ['mouseleave', 'blur'].forEach(function (ev) { a.addEventListener(ev, unpeek); });
   var near = new IntersectionObserver(function (entries) {
     if (!entries[0].isIntersecting) return;
     near.disconnect();
