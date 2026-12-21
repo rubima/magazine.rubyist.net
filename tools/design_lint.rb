@@ -20,14 +20,14 @@ module DesignLint
   JS = %w[js/renewal.js js/search.js].freeze
   ALLOW = "tools/design_lint_allow.yml"
 
-  # 狭幅の折り目は 900px と 480px の二つ（min-width で書く 901px / 481px はその裏）。1120px / 1121px は本文の幅をサイドバーに揃える折り目（AGENTS.md「設計方針」4）
+  # 狭幅のブレークポイントは 900px と 480px の二つ（min-width で書く 901px / 481px はその裏）。1120px / 1121px は本文の幅をサイドバーに揃えるブレークポイント（AGENTS.md「設計方針」4）
   BREAKPOINTS = %w[480px 481px 900px 901px 1120px 1121px].freeze
   # 丸（50%）と錠剤形（999px）は形の指定で、トークンにしなくても意味が読める
   RADIUS_SHAPES = %w[50% 999px 0].freeze
   # 余白のトークンに乗せる性質。3px 以下の目の調整・負の張り出し・関数（calc() / clamp() / max() 等）の中はトークンの外に数えない。
   # var() と並べて書いた生の値（`13px var(--space-md)`）は数える
   SPACING = /\A(margin|padding)(-(top|right|bottom|left|block|inline|block-start|block-end|inline-start|inline-end))?\z|\A(row-|column-)?gap\z/
-  # 折り目と JS の例外は宣言のセレクタを持たないので、許可の一覧ではこの名で場所を指す
+  # ブレークポイントと JS の例外は宣言のセレクタを持たないので、許可の一覧ではこの名で場所を指す
   MEDIA = "@media"
 
   # 例外の種類。許可の一覧（ALLOW）の鍵にもなるので、鍵を変えたら一覧も書き直す
@@ -44,7 +44,7 @@ module DesignLint
     shadow: "影が生の色で落ちている",
     z_index: "重なり順が層の外（--z-* を通らない 4 以上）",
     space: "余白がトークンの外（--space-* を通らない 4px 以上）",
-    breakpoint: "折り目が決め事の外",
+    breakpoint: "ブレークポイントが決め事の外",
     js_state: "JS が付け外しする class が .is-* でない（状態なら .is-* に。目印の class なら構わない）",
   }.freeze
 
