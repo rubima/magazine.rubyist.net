@@ -1292,11 +1292,12 @@
   .card:nth-child(4n+1)::after { left: 0; }
   /* 押せるカードは、まわりに一段深い紙を敷く。
      ::before / ::after は罫に使っているので、ベースは box-shadow の広がりで外へ張り出す（中の組みも罫の位置も動かさない）。
-     張り出しは、カードの端と罫（隙間の真ん中）とのちょうど中ほどまで（隙間の 4 分の 1）。隙間を変えたら張り出しも合わせる */
+     張り出しは、カードの端と罫（隙間の真ん中）とのちょうど中ほどまで（隙間の 4 分の 1）。隙間を変えたら張り出しも合わせる。
+     見える角丸は、ここの角丸に張り出しを足した大きさになる。写真と同じトークンにしておくと、写真の角と同心になる */
   .card {
     --card-hover-spread: 16px;
     --card-hover-bg: var(--color-bg-soft);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-card);
     transition: background-color var(--dur-quick) var(--ease-quick), box-shadow var(--dur-quick) var(--ease-quick);
   }
   /* アバターの重なりの輪（.chip-stack）はベースの色で抜いているので、ベースが変わったら輪も同じ色に替える */
@@ -3104,15 +3105,19 @@
   .series-row-posts .card:first-child::before { content: none; }
   /* 行のベースがもう一段深い紙なので、hover では逆に明るい紙を敷く */
   .series-row-posts .card { --card-hover-bg: var(--color-bg); }
-  @media (min-width: 901px) {
-    .series-row-posts { column-gap: var(--space-2xl); }
-    .series-row-posts .card::before { left: -32px; }
-  }
   .series-row-posts .card-thumb { margin-bottom: var(--space-xs); aspect-ratio: 3 / 2; }
   .series-row-posts .card-heading { margin-bottom: 0; font-size: var(--text-sm); }
   .series-row-posts .card-summary { margin-top: var(--space-2xs); }
   .series-row-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-md); }
   .series-row-meta { font-size: var(--text-2xs); letter-spacing: var(--tracking-subtle); color: var(--color-text-sub); }
+  @media (min-width: 901px) {
+    /* 上の罫・下の行と hover のベースの間が、ベースの張り出し（16px）と同じになる空き。狭い幅は張り出しが 12px なので --space-md のままで揃う */
+    .series-row-posts { column-gap: var(--space-2xl); margin-top: var(--space-lg); }
+    .series-row-posts .card::before { left: -32px; }
+    .series-row-foot { margin-top: var(--space-lg); }
+    /* 4 枚に足りない時は、空き枠との境に縦罫を引く（シリーズのページと同じ） */
+    .series-row-posts .card:not(:nth-child(4n)) .card-end-rule { display: block; position: absolute; top: 0; bottom: 0; right: -32px; border-right: 1px solid var(--color-border); pointer-events: none; }
+  }
   @media (max-width: 900px) {
     .series-row { padding: var(--space-lg) var(--space-md) var(--space-md); border-radius: var(--radius-card); }
     .series-row-title { font-size: var(--text-3xl); }
@@ -3121,6 +3126,11 @@
     .series-row-posts .card:nth-child(2n+1)::before { content: none; }
     .series-row-posts .card:nth-child(n+3)::after { content: ""; position: absolute; left: -48px; right: 0; top: -24px; border-top: 1px solid var(--color-border); }
     .series-row-posts .card:nth-child(2n+1)::after { left: 0; }
+  }
+  @media (min-width: 481px) and (max-width: 900px) {
+    /* 最後の段が半端な時は、空き枠との境に縦罫を引き、横罫も空き枠の上まで伸ばす（シリーズのページと同じ） */
+    .series-row-posts .card:nth-child(2n+1) .card-end-rule { display: block; position: absolute; top: 0; bottom: 0; right: -24px; border-right: 1px solid var(--color-border); pointer-events: none; }
+    .series-row-posts .card:last-child:nth-child(2n+3)::after { right: calc(-100% - 48px); }
   }
   @media (max-width: 480px) {
     .series-row { padding: var(--space-md) var(--space-sm) var(--space-sm); }
