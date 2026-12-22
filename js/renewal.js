@@ -889,8 +889,8 @@ function springPill(seg, buttons) {
 })();
 
 // 記事末尾のおすすめ欄で、最新号の代わりにランダムな号を見せる（#gacha-data から引く）。JS 無しでは最新号のまま。
-// ウィンドウに入った時（読み込んだ時に見えていればその場で）一度だけ引く: カードの真ん中で号数を大きく回し（.is-spinning）、
-// 止まったら大きいまま濃くして一拍置き（.is-decided）、号数が見出しの位置へ戻って写真と字が出（.is-landed。動きは CSS）、最後にるびまくんが右上の角から覗いて引っ込む（.is-peek）。
+// ウィンドウに入った時（読み込んだ時に見えていればその場で）一度だけ引く: カードを数字の高さの窓に切って桁ごとのリールを回し（.is-spinning）、
+// 左の桁から順に止めて一拍置き（.is-decided）、カードが広がりながら号数が見出しの位置へ戻って写真と字が出（.is-landed。動きは CSS）、最後にるびまくんが右上の角から覗いて引っ込む（.is-peek）。
 // 引き終えた後は、カードに乗せている間もるびまくんが覗く
 (function () {
   var el = document.getElementById('rubima-gacha');
@@ -971,82 +971,94 @@ function springPill(seg, buttons) {
 
   // ---- 引く演出 ----
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var nums = pool.filter(function (x) { return x !== v; }).map(function (x) { return x.n; });
-  if (nums.length < 2) return;
-  // 号数を回す間隔（ms）。だんだん間を空けて止める。足して 1 秒ほど
-  var TICKS = [50, 50, 55, 60, 70, 80, 95, 115, 140, 180, 230];
+  // リール: 一コマ CELL ms の速さで回し、左の桁から STAGGER コマずつ遅らせて、最後の BRAKE コマで止める
+  var CELL = 45, CRUISE = 12, STAGGER = 4, BRAKE = 3;
+  // 止まり際に行き過ぎて戻る強さ（easeOutBack の係数）。回る速さと継ぎ目なく繋がるよう、止まるまでの時間は出だしの傾き（BACK + 3）から決める
+  var BACK = 0.8;
+  var BRAKE_MS = (BACK + 3) * BRAKE * CELL;
+  // 回し終えるころに当たりの写真が届いていなければ、HOLD 周まで余分に回して粘る（空の枠を開けない）
+  var HOLD = 5;
   // 着いてからるびまくんが覗くまで（号数が戻り、字が出そろうころ）と、覗いてからの [ms, 目の向き]。
   // 引き終えた時は最後の行で引っ込む。乗せている間に覗いた時は、離すまで引っ込まない
-  var KUN_AT = 900;
+  var KUN_AT = 1000;
   // 止まった数字を大きいまま見せておく間（ms）
   var DECIDE = 500;
   var KYORO = [[450, 1], [900, -1], [1350, 0], [1650, null]];
-  var reel = [];
-  while (reel.length <= TICKS.length) {
-    var n = nums[Math.floor(Math.random() * nums.length)];
-    if (reel[reel.length - 1] !== n) reel.push(n);
+  // 当たりの号数の桁を、コマを送れる列に組む。幅は当たりの字（.reco-gacha-cell）で決め、見せる字は上に重ねる
+  digits.textContent = '';
+  var columns = v.n.split('').map(function (ch, j) {
+    var col = document.createElement('span');
+    col.className = 'reco-gacha-column';
+    var cell = document.createElement('span');
+    cell.className = 'reco-gacha-cell';
+    cell.textContent = ch;
+    var now = document.createElement('span');
+    var next = document.createElement('span');
+    now.setAttribute('aria-hidden', 'true');
+    next.setAttribute('aria-hidden', 'true');
+    col.appendChild(cell);
+    col.appendChild(now);
+    col.appendChild(next);
+    digits.appendChild(col);
+    return { el: col, now: now, next: next, digit: +ch, cruise: CRUISE + STAGGER * j, pos: 0 };
+  });
+  // pos は送ったコマの数（小数は途中）。cruise + BRAKE コマ送ったところが当たりの字
+  function draw(c) {
+    var i = Math.floor(c.pos);
+    var d = c.digit - c.cruise - BRAKE + i;
+    c.now.textContent = ((d % 10) + 10) % 10;
+    c.next.textContent = (((d + 1) % 10) + 10) % 10;
+    c.el.style.transform = 'translateY(calc(var(--gacha-pitch) * ' + (c.pos - i).toFixed(3) + '))';
   }
-  var frame = img ? img.parentNode : a;
-  // 回す間の号数は、見出しの位置からカードの真ん中へ大きく出しておく。CSS の .is-spinning が --gacha-slot を transform に使う。
-  // 大きさは写真の枠に収まるように決める。「号」は伏せるので、数字（digits）の真ん中をカードの真ん中に合わせる。
-  // 拡大の起点は号数（vn）の真ん中（transform-origin: center）
+  // 回す間の号数は、見出しの位置から窓（カードの上端から --gacha-window の高さ）の真ん中へ大きく出しておく。CSS の .is-spinning が --gacha-slot を transform に使う。
+  // 「号」は伏せるので、数字（digits）の真ん中を窓の真ん中に合わせる。拡大の起点は号数（vn）の真ん中（transform-origin: center）。
+  // 縦の 0.56 は字面の真ん中（この書体の数字は、行の箱の真ん中より 0.06em 下に座る。実測）。
+  // --gacha-pitch は一コマの送り。拡大の中で効くので、--gacha-window を倍率で割って渡す
   function aim() {
     a.style.removeProperty('--gacha-slot');
-    var r = vn.getBoundingClientRect(), d = digits.getBoundingClientRect();
-    var f = frame.getBoundingClientRect(), c = a.getBoundingClientRect();
-    var k = Math.min(f.height * 0.75 / d.height, f.width * 0.85 / d.width);
+    var r = vn.getBoundingClientRect(), d = digits.getBoundingClientRect(), c = a.getBoundingClientRect();
+    var k = Math.min(96 / d.height, c.width * 0.7 / d.width);
+    var h = d.height * k * 1.1;
     var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     var dx = c.left + c.width / 2 - cx - k * (d.left + d.width / 2 - cx);
-    var dy = c.top + c.height / 2 - cy - k * (d.top + d.height / 2 - cy);
+    var dy = c.top + h / 2 - cy - k * (d.top + d.height * 0.56 - cy);
     a.style.setProperty('--gacha-slot', 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + k.toFixed(3) + ')');
+    a.style.setProperty('--gacha-window', h.toFixed(1) + 'px');
+    a.style.setProperty('--gacha-pitch', (h / k).toFixed(2) + 'px');
   }
-  // 数字は替わるたびに少し上から落として、リールが回って見えるように
-  function roll(n, d) {
-    setNum(n);
-    if (digits.animate) digits.animate([{ transform: 'translateY(-0.3em)', opacity: 0.3 }, { transform: 'none', opacity: 1 }], { duration: d, easing: 'ease-out' });
-  }
-  // 入ってくる途中で当たりが見えないよう、回し始めるまではずれの号数を出して伏せておく
-  setNum(reel[0]);
+  columns.forEach(draw);
   a.classList.add('is-spinning');
   aim();
   window.addEventListener('resize', aim);
 
-  // 当たりの写真は近づいた時に先に読む。読み込んだ時から見えている時は、読み終えるか WAIT ms 経つまで待ってから回す
-  var WAIT = 600;
-  var ready = false, wantSpin = false;
-  function onReady() {
-    if (ready) return;
-    ready = true;
-    if (wantSpin) spin();
-  }
+  // 当たりの写真は近づいた時に先に読む
   function preload() {
-    if (!img) { onReady(); return; }
-    img.loading = 'eager';
-    if (img.complete) { onReady(); return; }
-    img.addEventListener('load', onReady, { once: true });
-    img.addEventListener('error', onReady, { once: true });
-    setTimeout(onReady, WAIT);
+    if (img) img.loading = 'eager';
   }
-  // 回し終えても当たりの写真が届いていなければ、最後の間隔のまま HOLD 回まで粘る（空の枠に止めない）
-  var HOLD = 8;
   function spin() {
-    var i = 1, last = TICKS[TICKS.length - 1];
-    (function tick() {
-      if (i < reel.length) {
-        roll(reel[i], TICKS[i - 1]);
-        setTimeout(tick, TICKS[i++ - 1]);
-        return;
+    var start = null, held = 0;
+    requestAnimationFrame(function frame(now) {
+      if (start === null) start = now;
+      var t = now - start;
+      // 足すのは一周（10 コマ）ずつ。字の並びが途中で飛ばない
+      if (img && !img.complete && held < HOLD && t > (columns[0].cruise - 1) * CELL) {
+        held++;
+        columns.forEach(function (c) { c.cruise += 10; });
       }
-      if (img && !img.complete && i < reel.length + HOLD) {
-        i++;
-        roll(nums[Math.floor(Math.random() * nums.length)], last);
-        setTimeout(tick, last);
-        return;
-      }
-      roll(v.n, last);
+      var moving = false;
+      columns.forEach(function (c) {
+        var u = (t - c.cruise * CELL) / BRAKE_MS;
+        if (u < 0) c.pos = t / CELL;
+        else if (u < 1) c.pos = c.cruise + BRAKE * (1 + (BACK + 1) * Math.pow(u - 1, 3) + BACK * Math.pow(u - 1, 2));
+        else c.pos = c.cruise + BRAKE;
+        if (u < 1) moving = true;
+        draw(c);
+      });
+      if (moving) { requestAnimationFrame(frame); return; }
+      setNum(v.n);
       a.classList.add('is-decided');
       setTimeout(land, DECIDE);
-    })();
+    });
   }
   function land() {
     window.removeEventListener('resize', aim);
@@ -1092,11 +1104,11 @@ function springPill(seg, buttons) {
   var seen = new IntersectionObserver(function (entries) {
     if (!entries[0].isIntersecting) return;
     seen.disconnect();
-    wantSpin = true;
-    if (ready) spin();
+    spin();
   }, { threshold: 0.6 });
-  near.observe(a);
-  seen.observe(a);
+  // 見張るのは切り抜かれない外枠の方（広がった後の高さで数える）
+  near.observe(el);
+  seen.observe(el);
 })();
 
 (function () {

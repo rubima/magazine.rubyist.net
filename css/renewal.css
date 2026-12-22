@@ -2820,14 +2820,29 @@
   .reco-latest-desc,
   .reco-gacha-desc { line-height: var(--leading-note); }
   /* 引く演出（js/renewal.js が .is-spinning → .is-decided → .is-landed → .is-peek を付ける）。
-     回す間は写真・「号」・ラベル・日付・説明を伏せ、数字を --gacha-slot（JS が測って配る transform）でカードの真ん中に大きく出す。
-     止まったら大きいまま濃くして小さく弾ませ（.is-decided）、一拍置いてから号数が見出しの位置へ戻り、写真が枠に弾んで入り、字は号数が戻ったころにフェードで出る */
+     --gacha-window（回す間に見せる高さ）・--gacha-slot（号数を窓の真ん中へ大きく出す transform）・--gacha-pitch（リール一コマの送り）は JS が測って配る。
+     カードは高さを変えずに clip-path で切る（高さを動かすと下のフッタまで揺れる）。広がり切ったら clip-path は none に戻る。残すと角の外のるびまくんが切れる。
+     動かすのは clip-path でなく、登録した --gacha-cut（下から切る長さ）。clip-path をじかに動かすと、Chrome は linear() の緩急を無視して一定の速さで描く（計算値には出ない） */
+  @property --gacha-cut { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
+  .reco-gacha.is-spinning { clip-path: inset(0 0 calc(100% - var(--gacha-window)) 0 round var(--radius-panel)); }
+  .reco-gacha.is-landed { --gacha-open: calc(var(--dur-pop) * 1.3); animation: gacha-open var(--gacha-open) var(--ease-fade), gacha-clip var(--gacha-open); }
+  @keyframes gacha-open {
+    from { --gacha-cut: calc(100% - var(--gacha-window)); }
+    to { --gacha-cut: 0px; }
+  }
+  @keyframes gacha-clip { from, to { clip-path: inset(0 0 var(--gacha-cut) 0 round var(--radius-panel)); } }
+  .reco-gacha-column { position: relative; display: inline-block; }
+  .reco-gacha-cell { visibility: hidden; }
+  .reco-gacha-cell ~ span { position: absolute; inset: 0; text-align: center; }
+  .reco-gacha-cell ~ span:last-child { top: calc(var(--gacha-pitch) * -1); bottom: auto; }
   .reco-gacha.is-spinning :is(.reco-gacha-img img, .vol-num-go, .reco-gacha-label, .reco-gacha-date, .reco-gacha-desc) { opacity: 0; }
   .reco-gacha.is-spinning .reco-gacha-header .vol-num { color: var(--color-text-sub); transform: var(--gacha-slot); }
-  .reco-gacha.is-decided .reco-gacha-header .vol-num { color: var(--color-text); animation: gacha-decide var(--dur-pop) var(--ease-pop); }
-  /* 戻る途中の号数を、弾んで入ってくる写真より手前に */
+  .reco-gacha.is-decided .reco-gacha-header .vol-num { color: var(--color-text); }
+  /* 弾みは数字の側に。.vol-num に掛けると --gacha-slot の移動量まで伸び縮みして位置がずれる */
+  .reco-gacha.is-decided .vol-num-digits { animation: gacha-decide var(--dur-pop) var(--ease-pop); }
+  /* 戻る途中の号数を、弾んで入ってくる写真より手前に。戻る速さは広がる速さ（--gacha-open）と揃え、出だしを少し遅らせる（先に動くと、広がる途中の下の縁で切れる） */
   .reco-gacha-header .vol-num { position: relative; z-index: 1; transform-origin: center; }
-  .reco-gacha.is-landed .reco-gacha-header .vol-num { transition: transform var(--dur-settle) var(--ease-settle), color var(--dur-quick) var(--ease-quick); }
+  .reco-gacha.is-landed .reco-gacha-header .vol-num { transition: transform var(--gacha-open) var(--ease-fade) calc(var(--dur-fade) / 4), color var(--dur-quick) var(--ease-quick); }
   .reco-gacha.is-landed .reco-gacha-img img { animation: gacha-photo var(--dur-pop) var(--ease-pop) calc(var(--dur-settle) / 2) backwards; }
   .reco-gacha.is-landed .vol-num-go { transition: opacity var(--dur-fade) var(--ease-fade); }
   .reco-gacha.is-landed :is(.reco-gacha-label, .reco-gacha-date, .reco-gacha-desc) { animation: rv-fade var(--dur-fade) var(--ease-fade) var(--dur-settle) backwards; }
