@@ -2947,7 +2947,7 @@
     content: "";
     position: absolute;
     left: calc(var(--timeline-x) - var(--timeline-dot) / 2 + 0.5px);
-    top: 50%;
+    top: calc(50% + 0.5px); /* 0.5px は横線（1px）の半分。線の側を動かすと等倍の画面でぼやける */
     width: var(--timeline-dot);
     height: var(--timeline-dot);
     box-sizing: border-box;
@@ -2957,9 +2957,9 @@
     transform: translateY(-50%);
     transition: background-color var(--dur-quick) var(--ease-quick), border-color var(--dur-quick) var(--ease-quick), transform var(--dur-quick) var(--ease-quick);
   }
-  .bn-years a:hover { color: var(--color-accent); }
-  .bn-years a:hover::before { border-color: var(--color-accent); }
-  .bn-years li.is-current a { color: var(--color-text); }
+  .bn-years a:hover { color: var(--color-text); }
+  .bn-years a:hover::before { border-color: var(--color-text); }
+  .bn-years li.is-current a { color: var(--color-accent); }
   .bn-years li.is-current a::before {
     border-color: var(--color-accent);
     background: var(--color-accent);
@@ -2968,10 +2968,10 @@
   .bn-years a::after {
     content: "";
     position: absolute;
-    left: calc(var(--timeline-x) + var(--timeline-dot) * 0.65 + 1px);
+    left: calc(var(--timeline-x) + var(--timeline-dot) / 2);
     right: calc(100% - 20px);
     top: 50%;
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--color-accent);
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform var(--dur-quick) var(--ease-quick);
@@ -3005,7 +3005,7 @@
     .bn-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
     .bn-layout > .bn-years, .bn-layout > .backnumbers { grid-column: auto; grid-row: auto; }
     .bn-years { position: static; max-height: none; overflow: visible; }
-    .bn-years ol { display: flex; flex-wrap: wrap; gap: var(--space-3xs) var(--space-sm); padding: 0; }
+    .bn-years ol { display: grid; grid-template-columns: repeat(auto-fill, calc(52rem / 16)); gap: var(--space-3xs) var(--space-sm); padding: 0; }
     .bn-years ol::before { content: none; }
     .bn-years li.bn-gap { margin-top: 0; }
     .bn-years a { padding: 2px 0 2px var(--space-sm); font-size: var(--text-sm); }
