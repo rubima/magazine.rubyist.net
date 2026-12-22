@@ -22,6 +22,7 @@
   --color-field-focus: #ffffff;   /* 検索の口: 打っている間のベース */
   --color-tint: #eadad1;          /* 桜鼠: 画像なしカードの色面・頭文字アイコンのベース */
   --color-shelf-dots: color-mix(in srgb, var(--color-shadow) 8%, transparent);   /* 本棚の棚板の網点。墨はダークのベースに溶けるので、ダークでは薄墨の明るい点にする */
+  --color-dots: color-mix(in srgb, var(--color-text-sub) 20%, transparent);   /* 水玉のベースの点 */
   --color-footer: #ae1a2f;        /* フッタの赤い面 */
   --radius-panel: 32px;           /* 写真やカードを中に抱えるベースの板。中の写真（--radius-card）より大きくして、内側の方が丸く見えないように */
   --radius-card: 14px;
@@ -176,6 +177,7 @@
   --color-field-focus: #2f2d27;
   --color-tint: #4a3b37;
   --color-shelf-dots: color-mix(in srgb, var(--color-text-sub) 16%, transparent);
+  --color-dots: color-mix(in srgb, var(--color-text-sub) 30%, transparent);
   --color-footer: #7c1424;
   --spine-a: #3a372f;
   --spine-b: #2f2c26;
@@ -218,6 +220,7 @@
     --color-field-focus: #2f2d27;
     --color-tint: #4a3b37;
     --color-shelf-dots: color-mix(in srgb, var(--color-text-sub) 16%, transparent);
+    --color-dots: color-mix(in srgb, var(--color-text-sub) 30%, transparent);
     --color-footer: #7c1424;
     --spine-a: #3a372f;
     --spine-b: #2f2c26;
@@ -1228,6 +1231,38 @@
   .btn svg { width: 18px; height: 18px; fill: currentColor; transition: transform var(--dur-quick) var(--ease-quick); }
   .btn:hover { background: var(--color-ruby-deep); transform: translateY(-1px); }
   .btn:hover svg { transform: translateX(3px); transition: transform var(--dur-pop) var(--ease-pop); }
+
+  /* ---------- 水玉のベース: トップのヒーロー・号のページの頭・記事の頭 ----------
+     点が字や罫に重ならないよう、mask で中身のまわりを抜く。::before は号の横移動の帯が使うので ::after に描く */
+  :is(.hero-band, .vol-hero-band, .article-head) { position: relative; isolation: isolate; }
+  :is(.hero-band, .vol-hero-band, .article-head)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    --dots-to: bottom;     /* 抜く向き。bottom は上下の縁に、right は両脇に水玉が残る */
+    --dots-edge: 110px;    /* 縁から水玉が消えきるまで */
+    --dots-fade: 64px;     /* そのうち、薄れていく幅 */
+    --dots-mask: linear-gradient(to var(--dots-to), #000 calc(var(--dots-edge) - var(--dots-fade)), transparent var(--dots-edge), transparent calc(100% - var(--dots-edge)), #000 calc(100% - var(--dots-edge) + var(--dots-fade)));
+    background-image: radial-gradient(circle, var(--color-dots) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+    background-repeat: space;
+    -webkit-mask-image: var(--dots-mask);
+            mask-image: var(--dots-mask);
+  }
+  /* 号と記事は、紙面（--container-wide）の外の両脇にだけ出す */
+  :is(.vol-hero-band, .article-head)::after {
+    --dots-to: right;
+    --dots-edge: calc((100% - var(--container-wide)) / 2);
+  }
+  /* 両脇が足りない幅では敷かない */
+  @media (max-width: 1320px) {
+    :is(.vol-hero-band, .article-head)::after { content: none; }
+  }
+  @media (max-width: 900px) {
+    .hero-band::after { --dots-edge: 48px; --dots-fade: 24px; }
+  }
 
   /* ---------- 号数の組み（_includes/volume_num.html） ----------
      数字と「号」の大きさは置き場所が決める */
