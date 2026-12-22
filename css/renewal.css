@@ -3350,13 +3350,12 @@
   .hero-tile:nth-child(5) { grid-area: 1 / 1; }
   .hero-tile:nth-child(6) { grid-area: 2 / 1; }
   .hero-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  /* 紹介文は上下の段の継ぎ目を真ん中に置く（写真の真ん中＝顔の多い所にかからない）。
-     字の頭を紙面の左端に揃え、ベースの白は字の余白ぶん外へ張り出す（写真の場は帯の左半分なので、帯の幅 = 200cqw） */
+  /* 紹介文は上下の段の継ぎ目を真ん中に置く（写真の真ん中＝顔の多い所にかからない）。 */
   .hero-copy {
     position: absolute;
     z-index: 2;
     top: 50%;
-    left: calc(max(48px, calc((200cqw - var(--container-home)) / 2)) - 22px);
+    left: 26px;
     right: 16px;
     display: flex;
     flex-direction: column;
@@ -3375,6 +3374,12 @@
     letter-spacing: var(--tracking-serif);
     font-feature-settings: var(--feature-serif);
     word-break: auto-phrase;
+  }
+  /* 裁ち落としの列の右端が画面に入ってくる幅（写真の場は帯の左半分なので、帯 1420px から）では、白の端が写真の端と重ならないよう左へ逃がす。
+     写真の端は紙面の左端から 20px 外に来るので、白の端は 44px 外（帯の幅 = 200cqw）。
+     写真の場が 710px 以上になるのは 900px 以下の積んだ組みにもあるが、そちらは後ろの @media の left が勝つ */
+  @container (min-width: 710px) {
+    .hero-copy { left: max(var(--space-xs), calc((200cqw - var(--container-home)) / 2 - 44px)); }
   }
   .hero-copy-fold { display: none; }   /* 一行目の折り目。スマホだけで効かせる */
   /* 一時停止は右下の写真（4 枚目）の右下の角に収める */
