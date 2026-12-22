@@ -1027,7 +1027,7 @@ function springPill(seg, buttons) {
   function aim() {
     a.style.removeProperty('--gacha-slot');
     var r = vn.getBoundingClientRect(), d = digits.getBoundingClientRect(), c = a.getBoundingClientRect();
-    var k = 64 / d.height;
+    var k = 80 / d.height;
     var h = d.height * k * 1.1;
     var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     var dx = c.left + c.width / 2 - cx - k * (d.left + d.width / 2 - cx);
