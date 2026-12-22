@@ -889,8 +889,8 @@ function springPill(seg, buttons) {
 })();
 
 // 記事末尾のおすすめ欄で、最新号の代わりにランダムな号を見せる（#gacha-data から引く）。JS 無しでは最新号のまま。
-// ウィンドウに入った時（読み込んだ時に見えていればその場で）一度だけ引く: カードを数字の高さの窓に切って桁ごとのリールを回し（.is-spinning）、
-// 左の桁から順に止めて一拍置き（.is-decided）、カードが広がりながら号数が見出しの位置へ戻って写真と字が出（.is-landed。動きは CSS）、最後にるびまくんが右上の角から覗いて引っ込む（.is-peek）。
+// ウィンドウに入った時（読み込んだ時に見えていればその場で）一度だけ引く: カードを数字の高さの窓に切って号数の下二桁だけをリールで回し（.is-spinning）、
+// 止めて一拍置き（.is-decided）、カードが広がりながら号数が見出しの位置へ戻って写真と字が出（.is-landed。動きは CSS）、最後にるびまくんが右上の角から覗いて引っ込む（.is-peek）。
 // 引き終えた後は、カードに乗せている間もるびまくんが覗く
 (function () {
   var el = document.getElementById('rubima-gacha');
@@ -971,44 +971,54 @@ function springPill(seg, buttons) {
 
   // ---- 引く演出 ----
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // リール: 一コマ CELL ms の速さで回し、左の桁から STAGGER コマずつ遅らせて、最後の BRAKE コマで止める
-  var CELL = 45, CRUISE = 12, STAGGER = 4, BRAKE = 3;
+  var nums = pool.filter(function (x) { return x !== v; }).map(function (x) { return x.n; });
+  if (nums.length < 2) return;
+  // リール: 一コマ CELL ms の速さで CRUISE コマ回し、続く BRAKE コマで止める
+  var CELL = 45, CRUISE = 8, BRAKE = 3;
   // 止まり際に行き過ぎて戻る強さ（easeOutBack の係数）。回る速さと継ぎ目なく繋がるよう、止まるまでの時間は出だしの傾き（BACK + 3）から決める
   var BACK = 0.8;
   var BRAKE_MS = (BACK + 3) * BRAKE * CELL;
-  // 回し終えるころに当たりの写真が届いていなければ、HOLD 周まで余分に回して粘る（空の枠を開けない）
-  var HOLD = 5;
+  // 回し終えるころに当たりの写真が届いていなければ、HOLD コマまで余分に回して粘る（空の枠を開けない）
+  var HOLD = 50;
   // 着いてからるびまくんが覗くまで（号数が戻り、字が出そろうころ）と、覗いてからの [ms, 目の向き]。
   // 引き終えた時は最後の行で引っ込む。乗せている間に覗いた時は、離すまで引っ込まない
   var KUN_AT = 1000;
   // 止まった数字を大きいまま見せておく間（ms）
-  var DECIDE = 500;
+  var DECIDE = 300;
   var KYORO = [[450, 1], [900, -1], [1350, 0], [1650, null]];
-  // 当たりの号数の桁を、コマを送れる列に組む。幅は当たりの字（.reco-gacha-cell）で決め、見せる字は上に重ねる
+  // 頭の桁は止めたまま、下二桁だけを一本のリールにする。幅は当たりの字（.reco-gacha-cell）で決め、見せる字は上に重ねる
+  var column = document.createElement('span');
+  column.className = 'reco-gacha-column';
+  var cell = document.createElement('span');
+  cell.className = 'reco-gacha-cell';
+  cell.textContent = v.n.slice(-2);
+  var now = document.createElement('span');
+  var next = document.createElement('span');
+  now.setAttribute('aria-hidden', 'true');
+  next.setAttribute('aria-hidden', 'true');
+  [cell, now, next].forEach(function (x) { column.appendChild(x); });
+  var head = document.createElement('span');
+  head.className = 'vol-num-zero';
+  head.textContent = v.n.slice(0, -2);
   digits.textContent = '';
-  var columns = v.n.split('').map(function (ch, j) {
-    var col = document.createElement('span');
-    col.className = 'reco-gacha-column';
-    var cell = document.createElement('span');
-    cell.className = 'reco-gacha-cell';
-    cell.textContent = ch;
-    var now = document.createElement('span');
-    var next = document.createElement('span');
-    now.setAttribute('aria-hidden', 'true');
-    next.setAttribute('aria-hidden', 'true');
-    col.appendChild(cell);
-    col.appendChild(now);
-    col.appendChild(next);
-    digits.appendChild(col);
-    return { el: col, now: now, next: next, digit: +ch, cruise: CRUISE + STAGGER * j, pos: 0 };
-  });
-  // pos は送ったコマの数（小数は途中）。cruise + BRAKE コマ送ったところが当たりの字
-  function draw(c) {
-    var i = Math.floor(c.pos);
-    var d = c.digit - c.cruise - BRAKE + i;
-    c.now.textContent = ((d % 10) + 10) % 10;
-    c.next.textContent = (((d + 1) % 10) + 10) % 10;
-    c.el.style.transform = 'translateY(calc(var(--gacha-pitch) * ' + (c.pos - i).toFixed(3) + '))';
+  digits.appendChild(head);
+  digits.appendChild(column);
+  // reel は回す順の号数（実在する号だけ）。cruise + BRAKE コマ送ったところが当たりで、その次は行き過ぎた時に覗く字
+  function miss(prev) {
+    var n;
+    do { n = nums[Math.floor(Math.random() * nums.length)]; } while (n === prev);
+    return n;
+  }
+  var cruise = CRUISE;
+  var reel = [];
+  while (reel.length < CRUISE + BRAKE) reel.push(miss(reel[reel.length - 1]));
+  reel.push(v.n, miss());
+  // pos は送ったコマの数（小数は途中）
+  function draw(pos) {
+    var i = Math.floor(pos);
+    now.textContent = reel[i].slice(-2);
+    next.textContent = reel[i + 1].slice(-2);
+    column.style.transform = 'translateY(calc(var(--gacha-pitch) * ' + (pos - i).toFixed(3) + '))';
   }
   // 回す間の号数は、見出しの位置から窓（カードの上端から --gacha-window の高さ）の真ん中へ大きく出しておく。CSS の .is-spinning が --gacha-slot を transform に使う。
   // 「号」は伏せるので、数字（digits）の真ん中を窓の真ん中に合わせる。拡大の起点は号数（vn）の真ん中（transform-origin: center）。
@@ -1017,7 +1027,7 @@ function springPill(seg, buttons) {
   function aim() {
     a.style.removeProperty('--gacha-slot');
     var r = vn.getBoundingClientRect(), d = digits.getBoundingClientRect(), c = a.getBoundingClientRect();
-    var k = Math.min(96 / d.height, c.width * 0.7 / d.width);
+    var k = 64 / d.height;
     var h = d.height * k * 1.1;
     var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     var dx = c.left + c.width / 2 - cx - k * (d.left + d.width / 2 - cx);
@@ -1026,7 +1036,7 @@ function springPill(seg, buttons) {
     a.style.setProperty('--gacha-window', h.toFixed(1) + 'px');
     a.style.setProperty('--gacha-pitch', (h / k).toFixed(2) + 'px');
   }
-  columns.forEach(draw);
+  draw(0);
   a.classList.add('is-spinning');
   aim();
   window.addEventListener('resize', aim);
@@ -1037,24 +1047,21 @@ function springPill(seg, buttons) {
   }
   function spin() {
     var start = null, held = 0;
-    requestAnimationFrame(function frame(now) {
-      if (start === null) start = now;
-      var t = now - start;
-      // 足すのは一周（10 コマ）ずつ。字の並びが途中で飛ばない
-      if (img && !img.complete && held < HOLD && t > (columns[0].cruise - 1) * CELL) {
+    requestAnimationFrame(function frame(time) {
+      if (start === null) start = time;
+      var t = time - start;
+      // 足すコマは、もう見えている字（cruise 番目まで）の後ろに挟む
+      if (img && !img.complete && held < HOLD && t > (cruise - 1) * CELL) {
         held++;
-        columns.forEach(function (c) { c.cruise += 10; });
+        reel.splice(cruise + 1, 0, miss(reel[cruise]));
+        cruise++;
       }
-      var moving = false;
-      columns.forEach(function (c) {
-        var u = (t - c.cruise * CELL) / BRAKE_MS;
-        if (u < 0) c.pos = t / CELL;
-        else if (u < 1) c.pos = c.cruise + BRAKE * (1 + (BACK + 1) * Math.pow(u - 1, 3) + BACK * Math.pow(u - 1, 2));
-        else c.pos = c.cruise + BRAKE;
-        if (u < 1) moving = true;
-        draw(c);
-      });
-      if (moving) { requestAnimationFrame(frame); return; }
+      var u = (t - cruise * CELL) / BRAKE_MS;
+      if (u < 1) {
+        draw(u < 0 ? t / CELL : cruise + BRAKE * (1 + (BACK + 1) * Math.pow(u - 1, 3) + BACK * Math.pow(u - 1, 2)));
+        requestAnimationFrame(frame);
+        return;
+      }
       setNum(v.n);
       a.classList.add('is-decided');
       setTimeout(land, DECIDE);
