@@ -34,7 +34,7 @@ module ConventionLint
     "折り目 → ブレークポイント" => /(?<!一行目の|紙の)折り目(?!の(?:際|真ん中))/,
   }.freeze
   # 用語を言い換える時に読む文書。AGENTS.md の「用語」の節は旧い呼び名を並べる場所なので見ない
-  DOCS = %w[AGENTS.md DESIGN.md tools/kenbuncho/README.md].freeze
+  DOCS = %w[AGENTS.md DESIGN.md].freeze
   GLOSSARY = /^## 用語$/
 
   CODE = %w[_plugins _layouts _includes css/renewal.css js/renewal.js js/search.js tools search.html].freeze

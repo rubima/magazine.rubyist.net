@@ -18,16 +18,9 @@
 
 [CONTRIBUTING.md](/CONTRIBUTING.md)をお読みいただき、ぜひ可能な形でるびまの運営にご協力ください！
 
-## デザイン（2026-12-25 リニューアル版）
+## デザイン
 
 サイトの見た目の拠りどころは [DESIGN.md](/DESIGN.md)（コンセプト・五箇条・共通の部品）です。
-部品・トークン・本文の組み・るびまくん・ブレークポイントは、実物を並べた試作サイトの見本で確かめられます: https://rubima-renewal.igiari.workers.dev/proto/ （作り方は [proto/README.md](/proto/README.md)）
-
-- 部品見本: https://rubima-renewal.igiari.workers.dev/proto/parts/
-- トークン一覧: https://rubima-renewal.igiari.workers.dev/proto/tokens/
-- 本文の組版見本: https://rubima-renewal.igiari.workers.dev/proto/typeset/
-- るびまくん: https://rubima-renewal.igiari.workers.dev/proto/kun/
-- ブレークポイントの見本: https://rubima-renewal.igiari.workers.dev/proto/folds/
 
 ## るびまの進行プロセス
 

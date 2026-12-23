@@ -1,25 +1,11 @@
-# るびまリニューアル — エージェント向けの手引き
+# るびま — エージェント向けの手引き
 
-Rubyist Magazine（るびま、magazine.rubyist.net）のデザインリニューアルのリポジトリ。
-本家 `rubima/magazine.rubyist.net` の private ミラー（`rubima/rubima-renewal`）。
+Rubyist Magazine（るびま、magazine.rubyist.net）のリポジトリ（`rubima/magazine.rubyist.net`）。
 
 ## ブランチ
 
-| ブランチ | 役割 |
-|---|---|
-| `master` | 本家の写し。直接コミットしない（上流同期だけ） |
-| `renewal` | リニューアルの幹（default branch）。作業ブランチはここから切り、PR でここへ戻す |
-
-- 上流同期: `git fetch upstream && git checkout master && git merge --ff-only upstream/master && git checkout renewal && git merge master`
-- 本家に提案する時は `master..renewal` の差分が全貌になる
-
-## 進行表
-
-https://github.com/orgs/rubima/projects/1 （Backlog → Todo → In Progress → Review → Done）
-
-- PR 本文に `closes #N` / `refs #N` を書いて Issue と紐づける（カンバンの自動化がこれで動く）
-- PR は列なしで入ってくるので、出したら Review に置く
-  （`gh project item-list 1 --owner rubima --format json` で item id を引いて `gh project item-edit`）
+- `master` が本番の幹（default branch）。作業ブランチはここから切り、PR でここへ戻す
+- `master` へマージすると GitHub Actions（`.github/workflows/jekyll.yml`）で GitHub Pages（`https://magazine.rubyist.net/`）へ自動デプロイされる
 
 ## ビルドと確認
 
@@ -32,11 +18,8 @@ ruby tools/convention_lint.rb             # 書き方のルールだけを一瞬
 ruby tools/design_lint.rb                 # デザインのルールの違反と、許可の一覧に無い生の値（見ておく）の一覧。認めた例外は件数だけ（check_renewal にも入っている）
 ```
 
-- 記事のリンクを直してマージしたら、renewal の上で `bundle exec ruby tools/kenbuncho/relink.rb --since HEAD~1` を回す（検分帳のリンク切れの欄を、そのページだけ送り直す。`tools/kenbuncho/README.md`）
-
-- デプロイ: Cloudflare Workers Builds（push で自動）。`bundle exec jekyll build` → `npx wrangler deploy`（`wrangler.jsonc` が `_site` を静的配信）
-- 本番: https://rubima-renewal.igiari.workers.dev/ （production branch は `renewal`）
-- ブランチプレビュー: `https://<ブランチ名>-rubima-renewal.igiari.workers.dev/`
+- 本番デプロイ: GitHub Pages（`.github/workflows/jekyll.yml`、`JEKYLL_ENV=production bundle exec jekyll build`）
+- プレビュー配信（任意）: Cloudflare Workers（`wrangler.jsonc` が `_site` を静的配信。`WORKERS_CI` 環境変数がある時だけ `_plugins/staging_noindex.rb` が `noindex` を付ける）
 - 見た目を変えないリファクタの検収は `tools/shot-compare.sh`（before / after の画素比較。使い方はスクリプト冒頭）
 
 ## 構成
@@ -51,8 +34,7 @@ ruby tools/design_lint.rb                 # デザインのルールの違反と
 | `_data/` | `series.yml`（シリーズ台帳。足すと `/series/<tag>/` ができる） |
 | `css/renewal.css` | 全スタイル。素の CSS 一本・ビルド無し |
 | `js/renewal.js` / `js/search.js` | 本文の DOM の後始末・ヘッダ・スライドショー等 / サイト内検索 |
-| `tools/` | `check_renewal.rb`（退行検査）・`convention_lint.rb`（書き方のルール）・`design_lint.rb` と `design_lint_allow.yml`（デザインのルール と例外の棚卸し・理由つきで認めた例外の一覧）・`profile_lint.rb`（著者枠の崩れ）・`kaikan.rb`（WIP 号の index 生成）・`ship.rb`（刊行用の表紙・雛形生成）・`generate_ogp.rb` と `ogp/`（OGP 画像。焼いて `images/ogp/` にコミットする）・`review/` と `kenbuncho/`（検分帳。`tools/kenbuncho/README.md`）・`people_merges.yml`（人の名寄せの正本） |
-| `proto/` | デザインの試作。サイトには出さない。`proto/index.html` は見本の入口、`proto/parts/`（部品）・`proto/tokens/`（トークン）・`proto/typeset/`（本文の組版）・`proto/kun/`（るびまくん）・`proto/folds/`（ブレークポイント）は見本（どれも試作サイトにだけ載る。手元は `bundle exec ruby proto/build.rb`。`proto/README.md`） |
+| `tools/` | `check_renewal.rb`（退行検査）・`convention_lint.rb`（書き方のルール）・`design_lint.rb` と `design_lint_allow.yml`（デザインのルール と例外の棚卸し・理由つきで認めた例外の一覧）・`profile_lint.rb`（著者枠の崩れ）・`kaikan.rb`（WIP 号の index 生成）・`ship.rb`（刊行用の表紙・雛形生成）・`generate_ogp.rb` と `ogp/`（OGP 画像。焼いて `images/ogp/` にコミットする）・`review/`（画面検査・撮影）・`people_merges.yml`（人の名寄せの正本） |
 | `DESIGN.md` | デザイン憲法（コンセプト・五箇条・トンマナ・禁じ手） |
 | `articles/NNNN/_posts/` | 記事（`YYYY-MM-DD-名前.md`）と号 index（`*-index.md`） |
 
@@ -211,8 +193,7 @@ X のハンドルは `tools/people_merges.yml` の `x:` に置く。ただし紹
 - **Gemfile.lock の PLATFORMS** は `ruby` / `x86_64-linux` / `arm64-darwin` の 3 つが要る。
   `bundle lock --add-platform` は既存のものを落とすことがあるので、実行後に確かめる
 - **CF の「Retry deployment」は同じコミットを焼き直すだけ**。直したのに同じエラーが出る時はビルド対象のコミットを疑う
-- **CF の production branch は `renewal`**（Settings → Build → Branch control）。ここが違うと `wrangler versions upload` だけが走り、
-  ビルドが緑でもサイトが更新されない
+- **CF Workers Builds の production branch が `master` とズレていると `wrangler versions upload` だけが走り**、ビルドが緑でもプレビューの本体が更新されない
 
 **スクリーンショット（Chrome headless）**
 - **OS のダークモードを拾う**。ライトで撮るなら `--blink-settings=preferredColorScheme=1`

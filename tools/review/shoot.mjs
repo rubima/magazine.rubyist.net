@@ -4,7 +4,7 @@
 //   bundle exec jekyll serve --port 4001                    # 別のウィンドウで
 //   bundle exec ruby tools/review/pages.rb 0055 … > tmp/review/pages.json
 //   node tools/review/shoot.mjs tmp/review/pages.json tmp/review/out [--base http://localhost:4001] [--only id,id] [--check-only]
-//   --thumb: 編集部と共有する検分帳（tools/kenbuncho）用。画面の検査は同じだけやり、絵は一ページ一枚だけ
+//   --thumb: 編集部と共有する検分用。画面の検査は同じだけやり、絵は一ページ一枚だけ
 //            （1440px の頭を幅 720px で。記事も号も同じ。見分けが付けば足りる）。絵の名前は thumbs/<id>.jpg、data.json の shots.thumb
 //   --check-only: 撮らずに画面の検査だけ（崩れの検査として回す時。error があれば終了コード 1。外部の写真を待つので 98 ページで 10 分ほど）
 //
