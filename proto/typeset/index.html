@@ -1,0 +1,52 @@
+---
+layout: default
+title: 本文の組版見本
+wide: true
+hide_title: true
+listing: true
+showcase: typeset
+showcase_order: 3
+showcase_lead: 記事本文（md）の語彙を、実在の記事から一つずつ抜いて本文と同じ組みで並べた見本。本文の CSS を直した時に、崩れた所が無いかを一目で見る。
+---
+{%- comment -%}
+記事本文の語彙の見本。組み方は proto/README.md。
+抜く語彙と拾う条件は _plugins/proto_showcase.rb の RubimaTypeset::GROUPS。plugin が記事を新しい順に見て、当たった一つの HTML を page.typeset_groups に配る。
+本物の記事ページと同じく article.article-body#post-body の中に置くので、js/renewal.js の本文の後始末（.img-row など）も効く。
+見本の横のラベル（.body-label）は本文の外の物だが、間に挟まないと出どころが分からないので本文の中に置いている
+{%- endcomment -%}
+{% include base.html %}
+<style>
+  /* 見本の台紙。サイトの css/renewal.css には入れない */
+  .body-col { max-width: var(--container-article); margin-inline: auto; }
+  .body-toc { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin-bottom: var(--space-2xl); }
+  .body-toc a { padding: var(--space-3xs) var(--space-xs); border-radius: var(--radius-sm); background: var(--color-bg-soft); font-size: var(--text-xs); line-height: var(--leading-ui); color: var(--color-text-sub); transition: color var(--dur-quick) var(--ease-quick); }
+  .body-toc a:hover { color: var(--color-accent); }
+  .article-body .body-group { margin: var(--space-4xl) 0 var(--space-md); padding-bottom: var(--space-xs); border-bottom: 2px solid var(--color-text); font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; line-height: var(--leading-heading); letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); scroll-margin-top: var(--space-lg); }
+  .article-body .body-group:first-child { margin-top: 0; }
+  .article-body .body-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3xs) var(--space-sm); margin: var(--space-2xl) 0 var(--space-sm); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-md); background: var(--color-bg-soft); font-family: var(--font-sans); font-size: var(--text-2xs); line-height: var(--leading-ui); color: var(--color-text-sub); }
+  .article-body .body-label b { font-size: var(--text-xs); color: var(--color-text); }
+  .article-body .body-label a { color: var(--color-text-sub); }
+  .article-body .body-missing { color: var(--color-accent); font-size: var(--text-sm); }
+</style>
+{% include proto_nav.html %}
+{% include listing_head.html title="本文の組版見本" lead=page.showcase_lead %}
+<div class="body-col">
+<nav class="body-toc" aria-label="語彙の組">
+  {%- for g in page.typeset_groups %}
+  <a href="#body-{{ forloop.index }}">{{ g.title }}</a>
+  {%- endfor %}
+</nav>
+<article class="article-body post-body" id="post-body">
+{%- for g in page.typeset_groups %}
+<div class="body-group" id="body-{{ forloop.index }}">{{ g.title }}</div>
+{%- for item in g.items %}
+<div class="body-label" id="body-{{ item.key }}"><b>{{ item.label }}</b>{% if item.url %}<a href="{{ base }}{{ site.baseurl }}{{ item.url }}">{{ item.title }}</a>{% endif %}</div>
+{%- if item.html %}
+{{ item.html }}
+{%- else %}
+<p class="body-missing">当たる記事が無い（_plugins/proto_showcase.rb の拾う条件を見直す）</p>
+{%- endif %}
+{%- endfor %}
+{%- endfor %}
+</article>
+</div>

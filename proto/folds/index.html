@@ -1,0 +1,105 @@
+---
+layout: default
+title: ブレークポイントの見本
+wide: true
+hide_title: true
+listing: true
+showcase: folds
+showcase_order: 5
+showcase_lead: 主なページを、組みの変わる幅ごとに並べて縮めて映す見本。ブレークポイント（1121px・900px・480px）の両側で崩れが無いかを一度に見る。/zukai の撮影の台にも使う。
+---
+{%- comment -%}
+ブレークポイントの見本。組み方は proto/README.md。
+ページは iframe に入れて、そのウィンドウの幅で組ませてから縮めて見せる（ブラウザのウィンドウより狭い幅も撮れる）。
+幅の並び（WIDTHS）と映すページ（pages）はこのファイルの中だけ。ブレークポイントの値は AGENTS.md「スタイリングのルール」5 と設計方針 4
+{%- endcomment -%}
+{% include base.html %}
+{%- assign v = site.data.home.volumes | first -%}
+{%- assign latest_post = site.data.home.posts | first -%}
+{%- assign series = site.data.series | first -%}
+<style>
+  /* 見本の台紙。サイトの css/renewal.css には入れない */
+  .folds-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-md); margin-bottom: var(--space-xl); font-size: var(--text-xs); line-height: var(--leading-ui); }
+  .folds-pages { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+  .folds-bar button { padding: var(--space-3xs) var(--space-xs); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-text-sub); font: inherit; cursor: pointer; transition: color var(--dur-quick) var(--ease-quick); }
+  .folds-bar button:hover { color: var(--color-accent); }
+  .folds-bar button[aria-pressed="true"] { background: var(--color-bg-soft); color: var(--color-text); font-weight: 700; }
+  .folds-path { display: flex; gap: var(--space-2xs); align-items: center; }
+  .folds-path input { width: min(18em, 60vw); padding: var(--space-3xs) var(--space-xs); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-field); color: var(--color-text); font-family: var(--font-mono); font-size: var(--text-xs); }
+  .folds-strip { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-lg); }
+  .folds-frame { flex: none; max-width: 100%; margin: 0; }
+  .folds-frame-head { margin-bottom: var(--space-2xs); font-size: var(--text-2xs); line-height: var(--leading-ui); color: var(--color-text-sub); }
+  .folds-frame-head b { font-size: var(--text-sm); color: var(--color-text); }
+  /* 縮める前のウィンドウの幅 --w と高さ --h、縮め方 --scale を JS が配る。箱は縮めた後のサイズで取る */
+  .folds-window { width: calc(var(--w) * var(--scale) * 1px); height: calc(var(--h) * var(--scale) * 1px); overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); }
+  .folds-window iframe { display: block; width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); border: 0; transform: scale(var(--scale)); transform-origin: 0 0; }
+</style>
+{% include proto_nav.html %}
+{% include listing_head.html title="ブレークポイントの見本" lead=page.showcase_lead %}
+<div class="folds-bar">
+  <div class="folds-pages" role="group" aria-label="映すページ">
+    <button type="button" data-path="/">トップ</button>
+    {%- if v %}<button type="button" data-path="{{ v.url }}">号（{{ v.num }}）</button>{% endif %}
+    {%- if latest_post %}<button type="button" data-path="{{ latest_post.url }}">記事</button>{% endif %}
+    <button type="button" data-path="/backnumbers.html">バックナンバー</button>
+    <button type="button" data-path="/recent/">最新記事</button>
+    <button type="button" data-path="/series/">シリーズ一覧</button>
+    {%- if series %}<button type="button" data-path="/series/{{ series.tag }}/">シリーズ（{{ series.title }}）</button>{% endif %}
+  </div>
+  <form class="folds-path" id="folds-form">
+    <input type="text" id="folds-input" aria-label="映すページのパス" placeholder="/articles/…">
+    <button type="submit">映す</button>
+  </form>
+</div>
+<div class="folds-strip" id="folds-strip"></div>
+<script>
+  (function () {
+    // 幅と、その幅で何が変わるか。縮め方は幅ごとに変えず一律（並べた時に字の大きさを比べられるように）。
+    // ただし見本のウィンドウより広い枠は、はみ出さないようその枠だけ縮める
+    var WIDTHS = [
+      [1280, '広い画面'],
+      [1121, '記事ページの本文がサイドバーと並ぶ一番狭い幅（本文 764px）'],
+      [1120, '記事ページのサイドバーが本文の中に畳まれる'],
+      [900, '2 列に畳む'],
+      [480, 'スマホ'],
+      [375, 'スマホ（小）']
+    ];
+    var H = 900, SCALE = 0.4;
+    var root = '{{ base }}{{ site.baseurl }}';
+    var strip = document.getElementById('folds-strip');
+    var input = document.getElementById('folds-input');
+    var buttons = document.querySelectorAll('.folds-pages button');
+
+    WIDTHS.forEach(function (w) {
+      var frame = document.createElement('figure');
+      frame.className = 'folds-frame';
+      frame.innerHTML = '<figcaption class="folds-frame-head"><b>' + w[0] + 'px</b> ' + w[1] + '</figcaption><div class="folds-window"><iframe loading="lazy" title="' + w[0] + 'px"></iframe></div>';
+      var win = frame.querySelector('.folds-window');
+      win.style.setProperty('--w', w[0]);
+      win.style.setProperty('--h', H);
+      strip.appendChild(frame);
+    });
+    function fit() {
+      var room = strip.clientWidth;
+      strip.querySelectorAll('.folds-window').forEach(function (win, i) {
+        win.style.setProperty('--scale', Math.min(SCALE, (room - 2) / WIDTHS[i][0]));
+      });
+    }
+    fit();
+    window.addEventListener('resize', fit);
+
+    function show(path) {
+      input.value = path;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.path === path)); });
+      strip.querySelectorAll('iframe').forEach(function (f) { f.src = root + path; });
+      try { history.replaceState(null, '', '#' + path); } catch (e) {}
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.path); }); });
+    document.getElementById('folds-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var p = input.value.trim();
+      if (p) show(p.charAt(0) === '/' ? p : '/' + p);
+    });
+    show(location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : '/');
+  })();
+</script>
