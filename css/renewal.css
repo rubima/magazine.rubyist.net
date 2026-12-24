@@ -2732,9 +2732,9 @@
   .reco-latest-title { margin-bottom: var(--space-2xs); font-family: var(--font-serif); font-size: var(--text-xl); font-weight: 600; letter-spacing: var(--tracking-serif); font-feature-settings: var(--feature-serif); word-break: auto-phrase; }
   .reco-latest-desc { font-size: var(--text-xs); line-height: var(--leading-body); color: var(--color-text-sub); }
   .reco-more { margin-top: var(--space-sm); text-align: right; }
-  /* ボタンはリンク（カード）の中に置けないので、タイトルの行ごと外に出して足元に重ねる。カードの下は --gacha-bar のぶん空けておく */
-  .reco-gacha-frame { --gacha-bar: 64px; position: relative; }
-  .reco-gacha { display: block; padding-bottom: calc(var(--gacha-bar) + var(--space-2xs)); }
+  /* ボタンはリンク（カード）の中に置けないので、外に出して足元に重ねる。カードの下は --gacha-bar のぶん空けておく */
+  .reco-gacha-frame { --gacha-bar: 76px; position: relative; }
+  .reco-gacha { display: block; padding-bottom: var(--gacha-bar); }
   .reco-gacha-bar {
     position: absolute;
     inset: auto 0 0;
@@ -2742,32 +2742,35 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-2xs);
     height: var(--gacha-bar);
     pointer-events: none;
   }
-  .reco-gacha-label { font-size: var(--text-sm); line-height: var(--leading-none); letter-spacing: var(--tracking-wide); white-space: nowrap; color: var(--color-accent); }
-  .reco-gacha-label b { font-weight: 700; }
   .reco-gacha-again {
     position: relative;
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: var(--color-ruby);
-    color: var(--color-on-ruby);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    height: 36px;
+    padding: 0 var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-bg);
+    font-family: inherit;
+    font-size: var(--text-2xs);
+    line-height: var(--leading-none);
+    letter-spacing: var(--tracking-wide);
+    white-space: nowrap;
+    color: var(--color-text-sub);
     cursor: pointer;
     pointer-events: auto;
-    transition: background-color var(--dur-quick) var(--ease-quick);
+    transition: border-color var(--dur-quick) var(--ease-quick), color var(--dur-quick) var(--ease-quick);
   }
   .reco-gacha-again[hidden] { display: none; }
-  .reco-gacha-again::after { content: ""; position: absolute; inset: -10px; }
+  .reco-gacha-again::after { content: ""; position: absolute; inset: -5px; }
+  .reco-gacha-again b { font-weight: 700; }
   .reco-gacha-again svg { width: 16px; height: 16px; fill: currentColor; transition: rotate var(--dur-quick) var(--ease-quick); }
   @media (hover: hover) {
-    .reco-gacha-again:hover { background: var(--color-ruby-deep); }
+    .reco-gacha-again:hover { border-color: currentColor; color: var(--color-accent); }
     .reco-gacha-again:hover svg { rotate: 60deg; transition: rotate var(--dur-pop) var(--ease-pop); }
   }
   .reco-gacha-again:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
@@ -2799,6 +2802,8 @@
   .reco-gacha:hover .reco-gacha-img img { scale: 1.03; }
   .reco-gacha-date,
   .reco-gacha-desc { font-size: var(--text-xs); line-height: var(--leading-body); color: var(--color-text-sub); transition: color var(--dur-quick) var(--ease-quick); }
+  .reco-gacha-date { display: inline-flex; align-items: center; gap: var(--space-2xs); }
+  .reco-gacha-date::before { content: ""; width: 2em; border-top: 1px solid currentColor; opacity: 0.45; }
   .reco-latest-desc,
   .reco-gacha-desc { line-height: var(--leading-note); }
   /* 引く演出（js/renewal.js が .is-spinning → .is-decided → .is-landed と .is-opening → .is-peek、引き直す時に .is-closing を付ける）。

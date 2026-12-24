@@ -891,7 +891,7 @@ function springPill(seg, buttons) {
 // 記事末尾のおすすめ欄で、最新号の代わりにランダムな号を見せる（#gacha-data から引く）。JS 無しでは最新号のまま。
 // ウィンドウに入った時（読み込んだ時に見えていればその場で）一度だけ引く: カードを数字の大きさの窓に切って号数の下二桁だけをリールで回し（.is-spinning）、
 // 止めて一拍置き（.is-decided）、カードが広がりながら号数が見出しの位置に入れ替わり、写真と字が出（.is-landed。広がる間だけ .is-opening。動きは CSS）、最後にるびまくんが右上の角から覗いて引っ込む（.is-peek）。
-// タイトルの行（#gacha-bar）はカードの足元に重ね、回す間は伏せる。その中のボタンで、カードを窓まで縮めて（.is-closing）引き直す。
+// タイトルは引き直しのボタン（#gacha-bar）にしてカードの足元に重ね、回す間は伏せる。押すとカードを窓まで縮めて（.is-closing）引き直す。
 // 引き終えた後は、カードに乗せている間もるびまくんが覗く
 (function () {
   var el = document.getElementById('rubima-gacha');
@@ -1156,7 +1156,7 @@ function springPill(seg, buttons) {
     frame.insertBefore(card.a, bar);
     round = moves() ? reelOf(card, onland) : null;
   }
-  // el は隣の列や minHeight でカードより高くなるので、タイトルの行はカードの丈ちょうどの枠の足元に置く
+  // el は隣の列や minHeight でカードより高くなるので、ボタンはカードの丈ちょうどの枠の足元に置く
   var frame = document.createElement('div');
   frame.className = 'reco-gacha-frame';
   frame.appendChild(bar);
