@@ -1,7 +1,6 @@
 # proto/ — デザイン見本
 
-本番サイト（`magazine.rubyist.net`）には出さない（`_config.yml` の `exclude` に `proto` がある）。
-部品・トークン・本文の組版・るびまくん・ブレークポイントの見本を、Cloudflare Workers のプレビュー配信（`WORKERS_CI`）と手元のビルドでだけ組む。
+部品・トークン・本文の組版・るびまくん・ブレークポイントの見本。本番サイト（`https://magazine.rubyist.net/proto/`）にも、プレビュー配信と手元のビルドにも出る。
 
 ## 見本
 
@@ -16,7 +15,8 @@
 
 ### 見る
 
-- **プレビューサイト**: Cloudflare Workers のプレビュー配信では `/proto/` が自動で組まれる（全体に `noindex` が付く）
+- **本番**: https://magazine.rubyist.net/proto/
+- **プレビューサイト**: Cloudflare Workers のプレビュー配信でも `/proto/` が自動で組まれる（全体に `noindex` が付く）
 - **手元**:
 
 ```bash
@@ -26,19 +26,19 @@ bundle exec ruby proto/build.rb serve    # jekyll serve → http://127.0.0.1:400
 
 ### 組まれ方
 
-`_plugins/proto_showcase.rb` が、プレビュー配信のビルド（Cloudflare。環境変数 `WORKERS_CI`）と手元の `RUBIMA_PROTO=1`（`build.rb` が立てる）の時だけ動く:
+`_plugins/proto_showcase.rb` が、どのビルドでも同じに動く:
 
-- `exclude` から `proto` を外す（入口と、`SHOWCASES` に並べたディレクトリの `index.html` だけを組み、`README.md` や `build.rb` などの他ファイルは写さない）
+- 入口と、`SHOWCASES` に並べたディレクトリの `index.html` だけを組む（`README.md` や `build.rb` などの他ファイルは `exclude` に足して写さない）
 - 見本ごとの材料を配る: 部品見本には DESIGN.md の表（`site.parts_groups`）、トークン一覧には `:root`（`site.token_groups`）、本文の組版見本には記事から抜いた HTML（`page.typeset_groups`）
 
-本番（magazine.rubyist.net）のビルドと `check_renewal.rb` には出てこない。プレビュー配信は丸ごと noindex（`_plugins/staging_noindex.rb`）なので、見本も検索には載らない。
+DESIGN.md の「共通の部品」の節か `css/renewal.css` の `:root` が読めないと、本番のビルドも落ちる。`check_renewal.rb` が見本のページが出ているかを見る。
 plugin か DESIGN.md の表か `:root` を直したら serve を立て直す（`jekyll serve` は `_plugins` の変更を拾わず、表と CSS は立ち上げた時に一度だけ読む）。
 
 ### 見本を足す時
 
 1. `proto/<名前>/index.html` を作り、frontmatter に `showcase`（名前）・`showcase_order`（入口と帯の並び）・`showcase_lead`（カードの説明）を書く
 2. 頭に `{% include proto_nav.html %}` を置く（入口と見本どうしを行き来する帯。`_includes/proto_nav.html`）
-3. `_plugins/proto_showcase.rb` の `SHOWCASES` にディレクトリ名を足す（足さないと exclude で組まれない）
+3. `_plugins/proto_showcase.rb` の `SHOWCASES` にディレクトリ名を足す（足さないと `exclude` に入って組まれない）
 4. 台紙の CSS はそのページの `<style>` に置く。`css/renewal.css` には入れない
 5. この README の表と節、AGENTS.md の構成の表に足す
 
