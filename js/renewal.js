@@ -891,7 +891,7 @@ function springPill(seg, buttons) {
 // 記事末尾のおすすめ欄で、最新号の代わりにランダムな号を見せる（#gacha-data から引く）。JS 無しでは最新号のまま。
 // ウィンドウに入った時（読み込んだ時に見えていればその場で）一度だけ引く: カードを数字の大きさの窓に切って号数の下二桁だけをリールで回し（.is-spinning）、
 // 止めて一拍置き（.is-decided）、カードが広がりながら号数が見出しの位置に入れ替わり、写真と字が出（.is-landed。広がる間だけ .is-opening。動きは CSS）、最後にるびまくんが右上の角から覗いて引っ込む（.is-peek）。
-// タイトルの行（#gacha-bar）はカードの外に重ねて、回す間も切らずに見せておく。その中のボタンで、カードを窓まで縮めて（.is-closing）引き直す。
+// タイトルの行（#gacha-bar）はカードの足元に重ね、回す間は伏せる。その中のボタンで、カードを窓まで縮めて（.is-closing）引き直す。
 // 引き終えた後は、カードに乗せている間もるびまくんが覗く
 (function () {
   var el = document.getElementById('rubima-gacha');
@@ -1023,7 +1023,7 @@ function springPill(seg, buttons) {
       next.textContent = reel[i + 1].slice(-2);
       column.style.transform = 'translateY(calc(var(--gacha-pitch) * ' + (pos - i).toFixed(3) + '))';
     }
-    // 回す間の号数は、見出しの位置から窓（タイトルの行のすぐ下から --gacha-window の高さ、左右を --gacha-side ずつ切った幅）の真ん中へ大きく出しておく。CSS の .is-spinning が --gacha-slot を transform に使う。
+    // 回す間の号数は、見出しの位置から窓（カードの上端から --gacha-window の高さ、左右を --gacha-side ずつ切った幅）の真ん中へ大きく出しておく。CSS の .is-spinning が --gacha-slot を transform に使う。
     // 「号」は伏せるので、数字（digits）の真ん中を窓の真ん中に合わせる。拡大の起点は号数（vn）の真ん中（transform-origin: center）。
     // 縦の 0.56 は字面の真ん中（この書体の数字は、行の箱の真ん中より 0.06em 下に座る。実測）。
     // --gacha-pitch は一コマの送り。拡大の中で効くので、--gacha-window を倍率で割って渡す。
@@ -1040,7 +1040,7 @@ function springPill(seg, buttons) {
       var side = Math.max(0, (c.width - d.width * k) / 2 - 24);
       var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       var dx = c.left + c.width / 2 - cx - k * (d.left + d.width / 2 - cx);
-      var dy = c.top + bar.offsetHeight + h / 2 - cy - k * (d.top + d.height * 0.56 - cy);
+      var dy = c.top + h / 2 - cy - k * (d.top + d.height * 0.56 - cy);
       a.style.setProperty('--gacha-slot', 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + k.toFixed(3) + ')');
       a.style.setProperty('--gacha-window', h.toFixed(1) + 'px');
       a.style.setProperty('--gacha-side', side.toFixed(1) + 'px');
@@ -1069,7 +1069,6 @@ function springPill(seg, buttons) {
       preload();
       var start = null, held = 0;
       requestAnimationFrame(function frame(time) {
-        if (stopped) return;
         if (start === null) start = time;
         var t = time - start;
         // 足すコマは、もう見えている字（cruise 番目まで）の後ろに挟む
@@ -1095,7 +1094,6 @@ function springPill(seg, buttons) {
       if (ro) ro.disconnect();
     }
     function land() {
-      if (stopped) return;
       unwatch();
       a.classList.remove('is-spinning', 'is-decided');
       a.classList.add('is-landed', 'is-opening');
@@ -1155,14 +1153,17 @@ function springPill(seg, buttons) {
     var rest = pool.filter(function (x) { return !card || x !== card.v; });
     if (card) card.a.remove();
     card = build(rest[Math.floor(Math.random() * rest.length)]);
-    el.appendChild(card.a);
+    frame.insertBefore(card.a, bar);
     round = moves() ? reelOf(card, onland) : null;
   }
+  // el は隣の列や minHeight でカードより高くなるので、タイトルの行はカードの丈ちょうどの枠の足元に置く
+  var frame = document.createElement('div');
+  frame.className = 'reco-gacha-frame';
+  frame.appendChild(bar);
   el.textContent = '';
-  el.appendChild(bar);
+  el.appendChild(frame);
   deal();
 
-  var near = null, seen = null;
   function redeal() {
     closing = false;
     // 説明文の行数は号ごとに違う。前より低い号でも下のフッタを引き上げない
@@ -1175,13 +1176,11 @@ function springPill(seg, buttons) {
   window.addEventListener('resize', function () { el.style.minHeight = ''; });
   if (pool.length < 2) again.hidden = true;
   again.addEventListener('click', function () {
-    if (closing) return;
-    if (near) near.disconnect();
-    if (seen) seen.disconnect();
+    // 回す間は伏せてあるだけで、キーボードからは押せる
+    if (closing || card.a.classList.contains('is-spinning')) return;
     status.textContent = '';
-    var landed = round && card.a.classList.contains('is-landed');
     if (round) round.stop();
-    if (!landed || !moves()) return redeal();
+    if (!round || !moves()) return redeal();
     closing = true;
     card.a.classList.remove('is-landed', 'is-opening');
     card.a.classList.add('is-closing');
@@ -1189,12 +1188,12 @@ function springPill(seg, buttons) {
   });
 
   if (!round) return;
-  near = new IntersectionObserver(function (entries) {
+  var near = new IntersectionObserver(function (entries) {
     if (!entries[0].isIntersecting) return;
     near.disconnect();
     round.preload();
   }, { rootMargin: '0px 0px 400px 0px' });
-  seen = new IntersectionObserver(function (entries) {
+  var seen = new IntersectionObserver(function (entries) {
     if (!entries[0].isIntersecting) return;
     seen.disconnect();
     round.spin();
