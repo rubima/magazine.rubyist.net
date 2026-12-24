@@ -22,6 +22,8 @@
   --color-field-focus: #ffffff;   /* 検索の口: 打っている間のベース */
   --color-tint: #eadad1;          /* 桜鼠: 画像なしカードの色面・頭文字アイコンのベース */
   --color-shelf-dots: color-mix(in srgb, var(--color-shadow) 8%, transparent);   /* 本棚の棚板の網点。墨はダークのベースに溶けるので、ダークでは薄墨の明るい点にする */
+  --color-curl: #faf9f5;          /* ヒーローの角のめくれた紙の裏: 光の当たる所。ダークでは帯より明るくして、紙を暗がりから浮かせる */
+  --color-curl-shade: #d6d3c8;    /* 同じ紙の、折れ線の際の陰 */
   --color-footer: #ae1a2f;        /* フッタの赤い面 */
   --radius-panel: 32px;           /* 写真やカードを中に抱えるベースの板。中の写真（--radius-card）より大きくして、内側の方が丸く見えないように */
   --radius-card: 14px;
@@ -176,6 +178,8 @@
   --color-field-focus: #2f2d27;
   --color-tint: #4a3b37;
   --color-shelf-dots: color-mix(in srgb, var(--color-text-sub) 16%, transparent);
+  --color-curl: #45413a;
+  --color-curl-shade: #2b2924;
   --spine-a: #3a372f;
   --spine-b: #2f2c26;
   --spine-c: #45413a;
@@ -217,6 +221,8 @@
     --color-field-focus: #2f2d27;
     --color-tint: #4a3b37;
     --color-shelf-dots: color-mix(in srgb, var(--color-text-sub) 16%, transparent);
+    --color-curl: #45413a;
+    --color-curl-shade: #2b2924;
     --spine-a: #3a372f;
     --spine-b: #2f2c26;
     --spine-c: #45413a;
@@ -3601,8 +3607,9 @@
   }
 
   /* 右下のめくれ。帯の角が左上へ折れて、下のページ（次の節のベースの色）が覗く。折れた紙の陰にるびまくんが居る。
+     折れ線は箱の対角線。箱の縦横の比を変えたら、折れた紙（hero.html の .hero-curl-flap の path）も作り直す。
      「号を読む」かめくれに乗ると、字が赤く太く少し大きくなり、めくれが深くなって、るびまくんがふよっと浮く */
-  .hero-curl { position: absolute; z-index: 3; right: 0; bottom: 0; width: 72px; height: 72px; }
+  .hero-curl { position: absolute; z-index: 3; right: 0; bottom: 0; width: 60px; height: 84px; }
   .hero-curl::before,
   .hero-curl::after,
   .hero-curl-flap { position: absolute; inset: 0; transform-origin: 100% 100%; transition: scale var(--dur-settle) var(--ease-settle); }
@@ -3616,23 +3623,21 @@
   .hero-curl::after {
     content: "";
     z-index: 0;   /* 後ろの擬似要素だが、るびまくんと紙（z-index: 1）の下に敷く */
-    background: linear-gradient(135deg, transparent 50%, color-mix(in srgb, var(--color-shadow) 12%, transparent) 50%, transparent 70%);
+    background: linear-gradient(to bottom right, transparent 50%, color-mix(in srgb, var(--color-shadow) 18%, transparent) 50%, transparent 72%);
     clip-path: polygon(100% 0, 100% 100%, 0 100%);
     -webkit-mask-image: radial-gradient(closest-side at 50% 50%, #000 15%, transparent 100%);
     mask-image: radial-gradient(closest-side at 50% 50%, #000 15%, transparent 100%);
   }
-  .hero-curl-flap { z-index: 1; filter: drop-shadow(-2px -2px 4px color-mix(in srgb, var(--color-shadow) 12%, transparent)); }
-  .hero-curl-flap::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, var(--color-bg) 0%, color-mix(in srgb, var(--color-border) 35%, var(--color-bg)) 32%, color-mix(in srgb, var(--color-border) 100%, var(--color-text-sub) 12%) 50%, transparent 50%);
-    clip-path: polygon(0 0, 100% 0, 0 100%);
-  }
+  /* 折れた紙は箱の左へ、箱の幅の 1/3 だけはみ出す（svg の viewBox 80 × 84 のうち右の 60 が箱） */
+  .hero-curl-flap { z-index: 1; filter: drop-shadow(-2px -2px 4px color-mix(in srgb, var(--color-shadow) 16%, transparent)); }
+  .hero-curl-flap svg { position: absolute; top: 0; right: 0; width: calc(400% / 3); height: 100%; overflow: visible; }
+  .hero-curl-lit { stop-color: var(--color-curl); }
+  .hero-curl-hollow { stop-color: color-mix(in srgb, var(--color-curl-shade) 35%, var(--color-curl)); }
+  .hero-curl-crease { stop-color: var(--color-curl-shade); }
   .hero-curl-kun {
     position: absolute;
     z-index: 1;
-    left: -8px;
+    left: -20px;
     bottom: 46px;
     rotate: -14deg;
     transition: translate var(--dur-pop) var(--ease-pop);
@@ -3714,9 +3719,11 @@
     .hero-fw { grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--space-2xs); }
     .hero-list .hc-author,
     .hero-fw .hc-author { display: none; }
-    .hero-curl { width: 60px; height: 60px; }
-    .hero-curl-kun { left: -6px; bottom: 38px; }
+    .hero-curl { width: 50px; height: 70px; }
+    .hero-curl-kun { left: -16px; bottom: 38px; }
     .hero-curl-kun .rubimakun { height: 38px; }
+    /* 小さいめくれでも、浮いた時に足先が紙の陰から抜けない高さ */
+    .hero-cover:has(.hero-title a:is(:hover, :focus-visible), .hero-read:is(:hover, :focus-visible), .hero-more:is(:hover, :focus-visible), .hero-curl:hover) .hero-curl-kun { translate: -10px -26px; }
   }
 
   /* ---------- _includes/home/recent.html + card.html ---------- */
