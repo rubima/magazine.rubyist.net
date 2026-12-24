@@ -1023,10 +1023,14 @@ function springPill(seg, buttons) {
   // 回す間の号数は、見出しの位置から窓（カードの上端から --gacha-window の高さ）の真ん中へ大きく出しておく。CSS の .is-spinning が --gacha-slot を transform に使う。
   // 「号」は伏せるので、数字（digits）の真ん中を窓の真ん中に合わせる。拡大の起点は号数（vn）の真ん中（transform-origin: center）。
   // 縦の 0.56 は字面の真ん中（この書体の数字は、行の箱の真ん中より 0.06em 下に座る。実測）。
-  // --gacha-pitch は一コマの送り。拡大の中で効くので、--gacha-window を倍率で割って渡す
+  // --gacha-pitch は一コマの送り。拡大の中で効くので、--gacha-window を倍率で割って渡す。
+  // Safari（WebKit）では defer スクリプトが外部 CSS 適用前に走ることがあり、その時点で測ると未適用時の高さから過大な倍率が掛かる。
+  // CSS・Web フォントの適用や見出しの折り返し変化に追従するよう、ResizeObserver・load・fonts.ready と spin 直前に測り直す
   function aim() {
+    if (!a.classList.contains('is-spinning')) return;
     a.style.removeProperty('--gacha-slot');
     var r = vn.getBoundingClientRect(), d = digits.getBoundingClientRect(), c = a.getBoundingClientRect();
+    if (!(d.height > 0 && c.width > 0)) return;
     var k = 80 / d.height;
     var h = d.height * k * 1.35;
     var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
@@ -1040,12 +1044,22 @@ function springPill(seg, buttons) {
   a.classList.add('is-spinning');
   aim();
   window.addEventListener('resize', aim);
+  window.addEventListener('load', aim);
+  var ro = null;
+  if ('ResizeObserver' in window) {
+    ro = new ResizeObserver(aim);
+    ro.observe(a);
+    ro.observe(digits);
+    ro.observe(hd);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(aim);
 
   // 当たりの写真は近づいた時に先に読む
   function preload() {
     if (img) img.loading = 'eager';
   }
   function spin() {
+    aim();
     var start = null, held = 0;
     requestAnimationFrame(function frame(time) {
       if (start === null) start = time;
@@ -1069,6 +1083,8 @@ function springPill(seg, buttons) {
   }
   function land() {
     window.removeEventListener('resize', aim);
+    window.removeEventListener('load', aim);
+    if (ro) ro.disconnect();
     a.classList.remove('is-spinning', 'is-decided');
     a.classList.add('is-landed');
     setTimeout(function () { peek(a.matches(':hover, :focus')); }, KUN_AT);
