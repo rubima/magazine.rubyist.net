@@ -889,8 +889,8 @@ function springPill(seg, buttons) {
 })();
 
 // 記事末尾のおすすめ欄で、最新号の代わりにランダムな号を見せる（#gacha-data から引く）。JS 無しでは最新号のまま。
-// ウィンドウに入った時（読み込んだ時に見えていればその場で）一度だけ引く: カードを数字の高さの窓に切って号数の下二桁だけをリールで回し（.is-spinning）、
-// 止めて一拍置き（.is-decided）、カードが広がりながら号数が見出しの位置に入れ替わり、写真と字が出（.is-landed。動きは CSS）、最後にるびまくんが右上の角から覗いて引っ込む（.is-peek）。
+// ウィンドウに入った時（読み込んだ時に見えていればその場で）一度だけ引く: カードを数字の大きさの窓に切って号数の下二桁だけをリールで回し（.is-spinning）、
+// 止めて一拍置き（.is-decided）、カードが広がりながら号数が見出しの位置に入れ替わり、写真と字が出（.is-landed。広がる間だけ .is-opening。動きは CSS）、最後にるびまくんが右上の角から覗いて引っ込む（.is-peek）。
 // 引き終えた後は、カードに乗せている間もるびまくんが覗く
 (function () {
   var el = document.getElementById('rubima-gacha');
@@ -980,7 +980,7 @@ function springPill(seg, buttons) {
   var BRAKE_MS = (BACK + 3) * BRAKE * CELL;
   // 回し終えるころに当たりの写真が届いていなければ、HOLD コマまで余分に回して粘る（空の枠を開けない）
   var HOLD = 50;
-  // 着いてからるびまくんが覗くまで（カードが広がり切ったころ。早いと clip-path で切れる）と、覗いてからの [ms, 目の向き]。
+  // 着いてからるびまくんが覗くまで（.is-opening もここで外す。CSS の広がる時間 --dur-pop * 1.3 より長くする）と、覗いてからの [ms, 目の向き]。
   // 引き終えた時は最後の行で引っ込む。乗せている間に覗いた時は、離すまで引っ込まない
   var KUN_AT = 1000;
   // 止まった数字を大きいまま見せておく間（ms）
@@ -1020,7 +1020,7 @@ function springPill(seg, buttons) {
     next.textContent = reel[i + 1].slice(-2);
     column.style.transform = 'translateY(calc(var(--gacha-pitch) * ' + (pos - i).toFixed(3) + '))';
   }
-  // 回す間の号数は、見出しの位置から窓（カードの上端から --gacha-window の高さ）の真ん中へ大きく出しておく。CSS の .is-spinning が --gacha-slot を transform に使う。
+  // 回す間の号数は、見出しの位置から窓（カードの上端から --gacha-window の高さ、左右を --gacha-side ずつ切った幅）の真ん中へ大きく出しておく。CSS の .is-spinning が --gacha-slot を transform に使う。
   // 「号」は伏せるので、数字（digits）の真ん中を窓の真ん中に合わせる。拡大の起点は号数（vn）の真ん中（transform-origin: center）。
   // 縦の 0.56 は字面の真ん中（この書体の数字は、行の箱の真ん中より 0.06em 下に座る。実測）。
   // --gacha-pitch は一コマの送り。拡大の中で効くので、--gacha-window を倍率で割って渡す。
@@ -1033,11 +1033,14 @@ function springPill(seg, buttons) {
     if (!(d.height > 0 && c.width > 0)) return;
     var k = 80 / d.height;
     var h = d.height * k * 1.35;
+    // 数字の両脇は 24px ずつ空ける（字面の上下の空きとほぼ揃う）
+    var side = Math.max(0, (c.width - d.width * k) / 2 - 24);
     var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     var dx = c.left + c.width / 2 - cx - k * (d.left + d.width / 2 - cx);
     var dy = c.top + h / 2 - cy - k * (d.top + d.height * 0.56 - cy);
     a.style.setProperty('--gacha-slot', 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + k.toFixed(3) + ')');
     a.style.setProperty('--gacha-window', h.toFixed(1) + 'px');
+    a.style.setProperty('--gacha-side', side.toFixed(1) + 'px');
     a.style.setProperty('--gacha-pitch', (h / k).toFixed(2) + 'px');
   }
   draw(0);
@@ -1086,8 +1089,8 @@ function springPill(seg, buttons) {
     window.removeEventListener('load', aim);
     if (ro) ro.disconnect();
     a.classList.remove('is-spinning', 'is-decided');
-    a.classList.add('is-landed');
-    setTimeout(function () { peek(a.matches(':hover, :focus')); }, KUN_AT);
+    a.classList.add('is-landed', 'is-opening');
+    setTimeout(function () { a.classList.remove('is-opening'); peek(a.matches(':hover, :focus')); }, KUN_AT);
   }
   var kun = null, kyoro = [];
   function peek(stay) {
