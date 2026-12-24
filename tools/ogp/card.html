@@ -85,12 +85,12 @@ html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--b
 .vol .photos.n0 .rk { width: 220px; height: auto; }
 
 /* 汎用（サイトのトップ・号に属さないページ） */
-.gen .lockup { position: absolute; left: 168px; top: 168px; display: flex; align-items: center; gap: 26px; }
+.gen .lockup { position: absolute; left: 0; right: 0; top: 168px; display: flex; align-items: center; justify-content: center; gap: 26px; }
 .gen .lockup .rk { width: 222px; height: auto; }
 .gen .lockup .logo { font-size: 150px; line-height: 1; margin-left: -4px; }
 .gen .lockup .sub { font-size: 31px; font-weight: 700; letter-spacing: 0.36em; color: var(--ink); margin-top: 20px; white-space: nowrap; }
-.gen .desc { position: absolute; left: 222px; top: 440px; font-family: var(--display); font-weight: 600; font-feature-settings: "palt"; font-size: 24px; line-height: 1.6; color: var(--ink); }
-.gen .kun { position: absolute; height: auto; overflow: visible; }
+.gen .desc { position: absolute; left: 0; right: 0; top: 440px; text-align: center; font-family: var(--display); font-weight: 600; font-feature-settings: "palt"; font-size: 24px; line-height: 1.6; color: var(--ink); }
+.gen .kun { position: absolute; width: 112px; height: auto; overflow: visible; }
 </style>
 </head>
 <body>
@@ -131,34 +131,12 @@ function kunSvg({ cls = "rk", style = "", lx = 0, ly = 0, phase = 0 } = {}) {
   return `<svg class="${cls}" style="${style}" viewBox="-174 -2 348 294" xmlns="http://www.w3.org/2000/svg">` +
     `<path fill="#ae1a2f" d="${rkBody(t)}"/><g transform="translate(${(lx * 22).toFixed(1)} ${(ly * 16).toFixed(1)})">${eyes}</g></svg>`;
 }
-// 汎用の一枚に並べるるびまくん。同じ大きさで、一行おきに半分ずらした格子に置く（列は半分刻みで数える）。
-// 列, 行, 傾き, 目線 x, 目線 y, 角丸の巡りの位置。ロゴ・説明文・左下のラベルに掛かる場所は抜く。
-// 両端（列 0 と 16）は半分で切れるので、目が残るよう内側を向かせる
-const KUN_W = 88, KUN_H = KUN_W * 294 / 348;
-const kunX = (col) => col * 75 - KUN_W / 2, kunY = (row) => 53 + row * 105 - KUN_H / 2;
-const PATTERN = [
-  [1, 0, -32, 0.9, -0.7, 0.15],
-  [3, 0, 22, -1, 0.3, 0.4],
-  [5, 0, -12, -0.3, 1, 0.55],
-  [7, 0, 24, 0.8, 0.8, 0.62],
-  [9, 0, -20, -0.9, 0.4, 0.3],
-  [11, 0, 0, 0, 0, 0],
-  [13, 0, 20, 0.9, 0.5, 0.7],
-  [15, 0, -14, -1, -0.2, 0.85],
-  [0, 1, 16, 1, -0.4, 0.3],
-  [14, 1, -26, 0.6, -0.8, 0.15],
-  [16, 1, 12, -1, 0.3, 0.55],
-  [1, 2, -10, -1, -0.8, 0.1],
-  [13, 2, 16, -0.9, -0.6, 0.3],
-  [15, 2, -24, 0.3, 0.9, 0.62],
-  [0, 3, -18, 1, 0.5, 0.7],
-  [14, 3, 24, 0.8, 0.8, 0.4],
-  [16, 3, -12, -1, -0.5, 0.85],
-  [1, 4, 20, 0.9, 0.5, 0.7],
-  [15, 4, 0, -0.8, 0.2, 0],
-  [12, 5, -14, 1, -0.2, 0.85],
-  [14, 5, 22, -0.6, -0.8, 0.4],
-  [16, 5, -20, -1, 0.2, 0.1],
+// 汎用の一枚で、右下から顔を出してロゴを見上げるるびまくん: x, y, 傾き, 目線 x, 目線 y, 角丸の巡りの位置。
+// 左下のラベルの場所（x < 800）には掛けない
+const PEEK = [
+  [828, 548, -8, -0.6, -0.8, 0.3],
+  [948, 556, 10, -0.9, -0.5, 0.6],
+  [1068, 546, -6, -1, -0.7, 0.15],
 ];
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -253,8 +231,8 @@ function generic(c) {
   const root = document.getElementById("card");
   root.className = "card gen";
   root.innerHTML =
-    PATTERN.map(([col, row, rot, lx, ly, phase]) =>
-      kunSvg({ cls: "kun", style: `left:${kunX(col)}px;top:${kunY(row)}px;width:${KUN_W}px;transform:rotate(${rot}deg)`, lx, ly, phase })).join("") +
+    PEEK.map(([x, y, rot, lx, ly, phase]) =>
+      kunSvg({ cls: "kun", style: `left:${x}px;top:${y}px;transform:rotate(${rot}deg)`, lx, ly, phase })).join("") +
     `<div class="lockup">${kunSvg()}<div><div class="logo mincho">るびま</div><div class="sub">RUBYIST MAGAZINE</div></div></div>` +
     `<p class="desc">${esc(c.description).replace(/\n/g, "<br>")}</p>`;
 }
