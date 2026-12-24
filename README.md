@@ -1,6 +1,5 @@
 # rubima
 
-test
 > 『Rubyist Magazine』、略して『るびま』は、Rubyist の Rubyist による、Rubyist とそうでない人のためのウェブ雑誌です。
 
 <div style="text-align: right;">
