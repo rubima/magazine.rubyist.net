@@ -1,10 +1,15 @@
 ---
 layout: post
 title: RegionalRubyKaigi レポート (NUM) TokyuRuby 会議 17 レポート
-short_title: RegionalRubyKaigi レポート (NUM) TokyuRuby 会議 17 レポート
-tags: 0066 tqrk regionalRubyKaigi
-post_author: garammasala29
-created_on: 2026-12-03
+tags: "0067 tqrk regionalRubyKaigi"
+authors:
+  - name: ガラムマサラ
+    github: garammasala29
+    profile: |
+      [@garammasala29](https://x.com/garammasala29)
+
+      TokyuRuby 会議 17 るびま担当。フィヨルドブートキャンプを経て、看護師から Web エンジニアにキャリアチェンジ。
+      UI/UX に興味があり、今回は投票アプリのデザインも触りました。
 ---
 {% include base.html %}
 
@@ -55,7 +60,7 @@ TokyuRuby 会議は Ruby に興味のあるエンジニアが集う Tokyu.rb が
 
 実行委員長のなおさんの挨拶で TokyuRuby 会議 17 が開会しました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/opening.webp" alt="開会の様子" width="500" height="281" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/opening.webp" alt="開会の様子" width="500" height="281" style="height: auto;" loading="lazy">
 
 実行委員長挨拶のあと、スポンサーのみなさんによるスポンサートークが行われました。
 
@@ -68,8 +73,8 @@ TokyuRuby 会議は Ruby に興味のあるエンジニアが集う Tokyu.rb が
 * **株式会社リブセンス 転職ドラフト 様**<br>
   美味しいビールの提供とともに乾杯の音頭をとってくださいました
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/andpad_sign.webp" alt="会場入口の TokyuRuby 会議 17 の案内看板" width="250" height="333" style="height: auto;" loading="lazy">
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/kanpai.webp" alt="会場のみんなで乾杯する様子" width="450" height="338" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/andpad_sign.webp" alt="会場入口の TokyuRuby 会議 17 の案内看板" width="250" height="333" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/kanpai.webp" alt="会場のみんなで乾杯する様子" width="450" height="338" style="height: auto;" loading="lazy">
 
 ## LT の様子
 
@@ -81,7 +86,7 @@ TokyuRuby 会議は Ruby に興味のあるエンジニアが集う Tokyu.rb が
 AI に書かせた Rails のコードをレビューする中で気づいた、サービスクラスを作りすぎる傾向や jbuilder を採用する際のトレードオフなど、AI の出力に人間がどうフィードバックするかを話してくださいました。<br>
 初めてのトップバッターだったそうですが、さすがの安定感で、会の幕開けにふさわしい発表でした。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/igaiga.webp" alt="発表する igaiga さん" width="500" height="281" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/igaiga.webp" alt="発表する igaiga さん" width="500" height="281" style="height: auto;" loading="lazy">
 
 ### 戻るボタンで閉じる設定 1 行のモーダルダイアログ
 
@@ -92,7 +97,7 @@ X の投稿画面のように、開くと URL が変わり、ブラウザの戻�
 Turbo Frame を使う従来の方法では難しかった点を、宣言的なリンクの設定で解決するアプローチで、別タブで普通のページとしても開けるのが利点とのことでした。<br>
 「モーダルの細かい便利なところに気づけた」という感想も寄せられていました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/tkawa.webp" alt="発表する tkawa さん" width="500" height="282" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/tkawa.webp" alt="発表する tkawa さん" width="500" height="282" style="height: auto;" loading="lazy">
 
 ### 情報収集の 10 年をふりかえる
 
@@ -102,7 +107,7 @@ Turbo Frame を使う従来の方法では難しかった点を、宣言的な�
 Twitter のリストや RSS リーダーなど、10 年間の情報収集のやり方の変遷を振り返り、AI で RSS の記事を絞り込んで Slack に流す自作アプリ「RabbitYard」をご紹介いただきました。<br>
 脆弱性情報の収集に苦労している参加者からは、選択肢の一つとしてありがたいという声もありました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/expajp.webp" alt="発表する Shu Oogawara さん" width="500" height="282" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/expajp.webp" alt="発表する Shu Oogawara さん" width="500" height="282" style="height: auto;" loading="lazy">
 
 ### OSS のプレゼンテーションツール「QuickPresenter」開発秘話
 
@@ -112,7 +117,7 @@ Rust で作ったクロスプラットフォームのプレゼンテーション
 アプリの中に WebSocket サーバーを持たせ、クラウドを通さずローカルネットワークだけで聴衆のリアクションを表示できる仕組みです。<br>
 発表中は会場からのリアクションがリアルタイムにスクリーンへ流れ、「使ってみたい」という声が多く寄せられました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/ko16.webp" alt="発表する ko16 さん" width="500" height="281" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/ko16.webp" alt="発表する ko16 さん" width="500" height="281" style="height: auto;" loading="lazy">
 
 ### RubyConf Africa で基調講演をした話
 
@@ -121,7 +126,7 @@ Rust で作ったクロスプラットフォームのプレゼンテーション
 ケニアで開かれた RubyConf Africa で、初心者向けの基調講演をした話です。<br>
 現地での体験やサファリの写真が紹介され、ナイロビの街並みが二子玉川に似ている!? という話題で会場が盛り上がりました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/okuramasafumi.webp" alt="発表する おおくらまさふみ さん" width="500" height="282" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/okuramasafumi.webp" alt="発表する おおくらまさふみ さん" width="500" height="282" style="height: auto;" loading="lazy">
 
 ### 長い式を食べさせて ruby 他 を落とす
 
@@ -132,7 +137,7 @@ Ruby にとても長い式を食べさせて異常終了させる検証の発表
 物騒な言葉が並ぶスライドに、会場からは笑いが起きていました。<br>
 発想の面白さに加えて、バグも見つかるのが素晴らしいという感想もありました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/nabeya.webp" alt="発表する 鍋谷武典 さん" width="500" height="281" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/nabeya.webp" alt="発表する 鍋谷武典 さん" width="500" height="281" style="height: auto;" loading="lazy">
 
 ### AI が難しいコードを提示してきたときどうする？
 
@@ -143,7 +148,7 @@ AI が理解しづらいコードを出してくる原因を、読み手の知�
 対策として、メソッド名を尋ねる、小さなステップに分けさせる、といった質問の仕方を提案していました。<br>
 AI あるあるなコードに悩んでいるのは自分だけじゃないと分かり、私自身も紹介された質問の仕方を試してみようと思いました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/murakami.webp" alt="発表する 村上 佳久 さん" width="500" height="281" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/murakami.webp" alt="発表する 村上 佳久 さん" width="500" height="281" style="height: auto;" loading="lazy">
 
 ### TokyuRubyKaigi がきっかけで PicoRuby を始めて、気づいたら人に喜んで貰えるソフトウェアが作れる様になってた
 
@@ -153,7 +158,7 @@ AI あるあるなコードに悩んでいるのは自分だけじゃないと�
 GitHub のスターや海外からのプルリクエストが集まるようになった経緯や、「心の中の kishima さん」に助けられた話に、会場は温かい空気に包まれました。<br>
 投票アプリには「いい話」「エモい」という感想が並び、LT 王の投票では 1 票差の 2 位でした。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/hamachang.webp" alt="発表する hamachang さん" width="500" height="281" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/hamachang.webp" alt="発表する hamachang さん" width="500" height="281" style="height: auto;" loading="lazy">
 
 ### ruby.wasm tree shaking
 
@@ -163,7 +168,7 @@ GitHub のスターや海外からのプルリクエストが集まるように�
 ruby.wasm のアプリのバイナリサイズを、段階的な最適化で小さくしていく検証の発表です。<br>
 不要な部分を少しずつ削っていく過程が紹介され、最終的には Brotli 圧縮の効果が大きかったとのことでした。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/ledsun.webp" alt="発表する ledsun さん" width="500" height="281" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/ledsun.webp" alt="発表する ledsun さん" width="500" height="281" style="height: auto;" loading="lazy">
 
 ### PicoRuby.wasm と Funicular で cfp-review-app をつくった話
 
@@ -173,29 +178,29 @@ ruby.wasm のアプリのバイナリサイズを、段階的な最適化で小�
 カンファレンスのプロポーザルを読む負担を減らすため、Google スプレッドシートをデータソースにしたサーバーレスなレビューアプリを作った話です。<br>
 PicoRuby.wasm と Funicular でフロントエンドを作り、1 タブを 1 テーブルとして扱う設計で、スプレッドシートをバックエンドにしたい人たちから共感の声が上がっていました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/makicamel.webp" alt="発表する makicamel さん" width="500" height="281" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/makicamel.webp" alt="発表する makicamel さん" width="500" height="281" style="height: auto;" loading="lazy">
 
 ### 抽選 LT
 
 発表者とスポンサー以外の参加者から抽選で 3 名が選ばれ、準備なしの 3 分間 LT を行いました。<br>
 抽選には、kishima さんが PicoBC で作った抽選アプリが使われました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/lottery_app.webp" alt="kishima さんの抽選アプリ" width="500" height="282" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/lottery_app.webp" alt="kishima さんの抽選アプリ" width="500" height="282" style="height: auto;" loading="lazy">
 
 **yuki3738 さん**<br>
 当選した kaiba さんの代打として、海外の楽器サイトで自分の生まれ年のジャズベースを手に入れた話
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/lottery_1.webp" alt="kaiba さんの代打で発表する yuki3738 さん" width="500" height="281" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/lottery_1.webp" alt="kaiba さんの代打で発表する yuki3738 さん" width="500" height="281" style="height: auto;" loading="lazy">
 
 **kawakubox さん**<br>
 年末恒例のクエ鍋会の告知
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/lottery_2.webp" alt="クエ鍋会を告知する kawakubox さん" width="500" height="282" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/lottery_2.webp" alt="クエ鍋会を告知する kawakubox さん" width="500" height="282" style="height: auto;" loading="lazy">
 
 **gaku さん**<br>
 New Relic のエラー通知から AI で修正までつなげる仕組みの紹介
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/lottery_3.webp" alt="発表する gaku さん" width="500" height="282" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/lottery_3.webp" alt="発表する gaku さん" width="500" height="282" style="height: auto;" loading="lazy">
 
 ### 作戦名：ROMA 復興大作戦
 
@@ -205,7 +210,7 @@ New Relic のエラー通知から AI で修正までつなげる仕組みの紹
 Kaigi on Rails 2026 での a_matsuda さんのトークを受けて、長年休眠状態にあった Ruby 製の分散 Key-Value ストア「ROMA」の復興に挑んだ話です。<br>
 TokyuRuby 会議 17 を「作戦決行日」と定める「イベント駆動開発」で、LT に応募した 2 時間後に最初のプルリクエストを出し、Claude Code を相棒に約 3 週間で 159 本のプルリクエストをマージ、今も復興に取り組み続けているそうです。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/satoryu.webp" alt="発表する satoryu さん" width="500" height="281" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/satoryu.webp" alt="発表する satoryu さん" width="500" height="281" style="height: auto;" loading="lazy">
 
 ### Roppongi.rb を支える技術
 
@@ -216,7 +221,7 @@ TokyuRuby 会議 17 を「作戦決行日」と定める「イベント駆動開
 後半では、Raspberry Pi 5 とスマートフォンだけで、HDMI でつないだスライドとカメラ映像、音声を合成して YouTube Live に配信できる開発中のツール「Stephania」が紹介され、会場から驚きの声が上がっていました。<br>
 コミュニティを立ち上げたばかりの参加者からは、続けていくモチベーションになったという感想も寄せられました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/ryosk7.webp" alt="発表する ryosk7 さん" width="500" height="281" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/ryosk7.webp" alt="発表する ryosk7 さん" width="500" height="281" style="height: auto;" loading="lazy">
 
 ### 秘密鍵のはなし
 
@@ -234,7 +239,7 @@ TokyuRuby 会議 17 を「作戦決行日」と定める「イベント駆動開
 デモでは、両手に付けたセンサーを傾けたり振ったりするたびに、画面のキャラクターが動き、音の高さや音色が変わったりドラムが鳴ったりする様子が披露されました。<br>
 センサーのデータがリアルタイムにグラフで流れる画面とあわせて、キャラクターのかわいさも話題になっていました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/kishima.webp" alt="発表する kishima さん" width="500" height="281" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/kishima.webp" alt="発表する kishima さん" width="500" height="281" style="height: auto;" loading="lazy">
 
 ### おまえは今まで食ったタピオカの数をおぼえているのか?
 
@@ -244,7 +249,7 @@ TokyuRuby 会議 17 を「作戦決行日」と定める「イベント駆動開
 光のセンサーでタピオカの通過を検知しようとするものの、タピオカの透明さや吸い込む速さに苦戦する様子に会場は大爆笑でした。<br>
 「タピオカの数を数えたいという執念を感じた」という感想も寄せられていました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/yokomaru.webp" alt="発表する yokomaru さん" width="500" height="282" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/yokomaru.webp" alt="発表する yokomaru さん" width="500" height="282" style="height: auto;" loading="lazy">
 
 ### AI と麻雀アプリを作ったら、Ruby の設計で悩んだ話
 
@@ -254,7 +259,7 @@ TokyuRuby 会議 17 を「作戦決行日」と定める「イベント駆動開
 牌や役のデータを Ruby のクラスでどう表現するかに悩んだ過程が紹介されました。<br>
 AI がコードを書いてくれる時代だからこそ、人がしっかり考えて設計することの大切さを改めて感じました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/kunieda.webp" alt="発表する くにえだ さん" width="500" height="281" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/kunieda.webp" alt="発表する くにえだ さん" width="500" height="281" style="height: auto;" loading="lazy">
 
 ### Machine Live on PicoRuby
 
@@ -265,13 +270,13 @@ LT の大トリは PicoRuby で動く音楽デバイスでのライブです。<
 C++ のコンポーネントを使いつつ、操作はすべて Ruby で制御する仕組みで、ボタンで音を変えながら演奏する姿に、会場もノリノリでした。<br>
 会場も参加するライブは銅鑼の音で締めくくられ、LT 王の投票でも 3 位に入りました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/kirika_k2.webp" alt="発表する Toshio Maki さん" width="500" height="281" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/kirika_k2.webp" alt="発表する Toshio Maki さん" width="500" height="281" style="height: auto;" loading="lazy">
 
 ## 料理・お酒の様子
 
 食べ物と飲み物は持ち込み形式で、ビールはビールスポンサーの転職ドラフト様にご提供いただきました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/beer.webp" alt="転職ドラフト様のビール" width="500" height="375" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/beer.webp" alt="転職ドラフト様のビール" width="500" height="375" style="height: auto;" loading="lazy">
 
 今年も手作りの料理がたくさん並びました。
 
@@ -282,19 +287,19 @@ kaiba さんの島寿司は青唐がほのかに香る漬けで、早々に売�
 a_matsuda さんの熟成日本酒の熱燗も人気でした。<br>
 ノンアルコールビールやソフトドリンク、コーヒーなども用意されていました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/food_shimazushi.webp" alt="島寿司などの料理が並ぶテーブル" width="350" height="262" style="height: auto;" loading="lazy">
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/food_table.webp" alt="持ち寄りの料理が並ぶテーブル" width="350" height="262" style="height: auto;" loading="lazy">
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/food_line.webp" alt="料理を取り分ける参加者" width="350" height="262" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/food_shimazushi.webp" alt="島寿司などの料理が並ぶテーブル" width="350" height="262" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/food_table.webp" alt="持ち寄りの料理が並ぶテーブル" width="350" height="262" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/food_line.webp" alt="料理を取り分ける参加者" width="350" height="262" style="height: auto;" loading="lazy">
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/app_pulledpork.webp" alt="u1tnk さんのプルドポーク" width="200" height="200" style="height: auto;" loading="lazy">
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/app_quiche.webp" alt="youchan さんのひとくちキッシュ" width="200" height="200" style="height: auto;" loading="lazy">
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/app_onigiri.webp" alt="shokola さんのおにぎり" width="200" height="200" style="height: auto;" loading="lazy">
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/app_yogurtsake.webp" alt="ginkouno さんの超濃厚ヨーグルト酒" width="200" height="200" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/app_pulledpork.webp" alt="u1tnk さんのプルドポーク" width="200" height="200" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/app_quiche.webp" alt="youchan さんのひとくちキッシュ" width="200" height="200" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/app_onigiri.webp" alt="shokola さんのおにぎり" width="200" height="200" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/app_yogurtsake.webp" alt="ginkouno さんの超濃厚ヨーグルト酒" width="200" height="200" style="height: auto;" loading="lazy">
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/app_rubyjam.webp" alt="kishima さんの手作り Ruby ジャムとクラッカー" width="200" height="200" style="height: auto;" loading="lazy">
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/app_carpaccio.webp" alt="gaku さんのサーモンのカルパッチョ" width="200" height="200" style="height: auto;" loading="lazy">
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/app_megane.webp" alt="もとひろさんの日本酒「メガネ専用」" width="200" height="200" style="height: auto;" loading="lazy">
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/app_prosecco.webp" alt="expajp さんのプロセッコ" width="200" height="200" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/app_rubyjam.webp" alt="kishima さんの手作り Ruby ジャムとクラッカー" width="200" height="200" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/app_carpaccio.webp" alt="gaku さんのサーモンのカルパッチョ" width="200" height="200" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/app_megane.webp" alt="もとひろさんの日本酒「メガネ専用」" width="200" height="200" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/app_prosecco.webp" alt="expajp さんのプロセッコ" width="200" height="200" style="height: auto;" loading="lazy">
 
 ## 投票アプリ
 
@@ -305,9 +310,9 @@ GitHub アカウントでログインし、持ち寄った料理やお酒を写�
 イベントの最中には、u1tnk さん・もとひろさんがその場でアプリを改修し、エントリーした内容や写真をあとから編集できる機能などを追加してくれました。<br>
 イベントを楽しみながら、その場でアプリがどんどん良くなっていく様子は、さすがの一言でした！
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/app_top.webp" alt="投票アプリのトップ画面" width="200" height="433" style="height: auto;" loading="lazy">
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/app_entry.webp" alt="投票アプリの酒王の登録画面" width="200" height="433" style="height: auto;" loading="lazy">
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/app_result.webp" alt="投票アプリの飯王の結果画面" width="200" height="433" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/app_top.webp" alt="投票アプリのトップ画面" width="200" height="433" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/app_entry.webp" alt="投票アプリの酒王の登録画面" width="200" height="433" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/app_result.webp" alt="投票アプリの飯王の結果画面" width="200" height="433" style="height: auto;" loading="lazy">
 
 ## 飯王・酒王・ LT 王決定
 
@@ -315,7 +320,7 @@ GitHub アカウントでログインし、持ち寄った料理やお酒を写�
 王に選ばれたみなさんには、アクリルブロックの賞品と、時間制限なしで話せる基調講演の枠が贈られました。<br>
 結果発表は、実行委員長のなおさんと司会の小川さんが行いました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/kings.webp" alt="LT 王を発表する司会の小川さんと実行委員長のなおさん" width="500" height="282" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/kings.webp" alt="LT 王を発表する司会の小川さんと実行委員長のなおさん" width="500" height="282" style="height: auto;" loading="lazy">
 
 ### 飯王
 
@@ -323,14 +328,14 @@ GitHub アカウントでログインし、持ち寄った料理やお酒を写�
 抽選 LT に当たっても代打を立てて飯王での登壇に備えるほどの気合いの入りようでした。<br>
 基調講演では、ホルモンや静岡おでん、そして今回の島寿司のための寿司修行まで、飯王を目指して挑戦を重ねてきた日々を振り返り、ついに悲願を達成した喜びを語ってくれました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/king_kaiba.webp" alt="賞品を受け取った kaiba さん" width="500" height="375" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/king_kaiba.webp" alt="賞品を受け取った kaiba さん" width="500" height="375" style="height: auto;" loading="lazy">
 
 合算飯王はプルドポークとチーズケーキを持ってきてくれた u1tnk さんです。<br>
 ここ 2 年は続けて 2 位だったそうで、念願の受賞となりました。<br>
 基調講演で語られたのは、今回のプルドポークができるまでの試作の話です。<br>
 レシピ通りにいかない肉や鍋の大きさとの格闘を聞いて、あのとろとろの仕上がりの裏側が見えました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/king_u1tnk.webp" alt="賞品を受け取った u1tnk さん" width="500" height="375" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/king_u1tnk.webp" alt="賞品を受け取った u1tnk さん" width="500" height="375" style="height: auto;" loading="lazy">
 
 ### 酒王
 
@@ -339,7 +344,7 @@ TokyuRuby 会議 15 でもヨーグルトのお酒で酒王に選ばれていて
 基調講演は一般参加の楽しさに始まり、お客さんの体格を見てご飯の量を決める定食屋や「奇跡のラーメン屋」など、おすすめのお店の紹介へと続きます。<br>
 まるで寄席の持ちネタのような軽妙な語り口に、会場からは何度も笑いが起きていました。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/king_ginkouno.webp" alt="賞品を受け取った ginkouno さん" width="500" height="380" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/king_ginkouno.webp" alt="賞品を受け取った ginkouno さん" width="500" height="380" style="height: auto;" loading="lazy">
 
 ### LT 王
 
@@ -347,7 +352,7 @@ LT 王は yokomaru さんです。<br>
 基調講演では、開発中の街でしりとりをしながら散歩するサービスを紹介してくれました。<br>
 写真や位置情報を扱うためのセキュリティの工夫も考えられていて、リリースが今から楽しみです。
 
-<img src="{{base}}{{site.baseurl}}/images/0066-TokyuRubyKaigi17Report/king_yokomaru.webp" alt="賞品を受け取った yokomaru さん" width="500" height="375" style="height: auto;" loading="lazy">
+<img src="{{base}}{{site.baseurl}}/images/0067-TokyuRubyKaigi17Report/king_yokomaru.webp" alt="賞品を受け取った yokomaru さん" width="500" height="375" style="height: auto;" loading="lazy">
 
 受賞されたみなさん、本当におめでとうございます！
 
@@ -385,9 +390,3 @@ esa スポンサー：esa LLC 様
 Tokyu 沿線を軸に (沿線外の参加も大歓迎)、Rubyist を中心とした技術者がオフラインで集まるコミュニティです。<br>
 食事やお酒を楽しみつつ、Ruby の話題で盛り上がったり、新しい仲間との出会いを楽しんだりしています。<br>
 まずは [Facebook](https://www.facebook.com/groups/928069233888488/) グループからお気軽にご参加ください。
-
-## 著者について
-
-ガラムマサラ ([@garammasala29](https://x.com/garammasala29))<br>
-TokyuRuby 会議 17 るびま担当。フィヨルドブートキャンプを経て、看護師から Web エンジニアにキャリアチェンジ。<br>
-UI/UX に興味があり、今回は投票アプリのデザインも触りました。
