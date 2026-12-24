@@ -22,7 +22,7 @@ test
 ## デザイン
 
 サイトの見た目の拠りどころは [DESIGN.md](/DESIGN.md)（コンセプト・五箇条・共通の部品）です。
-部品・トークン・本文の組み・るびまくん・ブレークポイントのデザイン見本は、プレビュー配信の `/proto/` や手元ビルド（`bundle exec ruby proto/build.rb serve`）で確かめられます（詳細は [proto/README.md](/proto/README.md)）。
+部品・トークン・本文の組み・るびまくん・ブレークポイントのデザイン見本は、<https://magazine.rubyist.net/proto/> や手元ビルド（`bundle exec ruby proto/build.rb serve`）で確かめられます（詳細は [proto/README.md](/proto/README.md)）。
 
 ## るびまの進行プロセス
 

@@ -39,8 +39,11 @@ Dir.mktmpdir('rubima-renewal-check-') do |dest|
   site = Jekyll::Site.new(Jekyll.configuration('source' => ROOT, 'destination' => dest, 'quiet' => true))
   site.process
 
-  %w[AGENTS.md CLAUDE.md DESIGN.md CODE_OF_CONDUCT.md CONTRIBUTING.md license.md doc proto tools].each do |name|
+  %w[AGENTS.md CLAUDE.md DESIGN.md CODE_OF_CONDUCT.md CONTRIBUTING.md license.md doc proto/README.md proto/build.rb tools].each do |name|
     check.call(!File.exist?(File.join(dest, name)), "サイトに #{name} が出ている（_config.yml の exclude に足す）")
+  end
+  ['', *RubimaParts::SHOWCASES.map { |name| "#{name}/" }].each do |name|
+    check.call(File.exist?(File.join(dest, 'proto', name, 'index.html')), "サイトに /proto/#{name} が出ていない（_plugins/proto_showcase.rb）")
   end
 
   document = lambda do |url|

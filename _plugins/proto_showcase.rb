@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
-# 試作サイトの見本（入口 proto/index.html と、proto/<SHOWCASES>/index.html）を組む。
-# 試作サイト（Cloudflare のビルド。環境変数 WORKERS_CI）と、手元の RUBIMA_PROTO=1（proto/build.rb が立てる）の時だけ動く。
-# 本家のビルドと check_renewal では何もしない。
-#   - exclude から proto を外し、proto の中は入口と見本の index.html だけを組む（ほかの試作と build.rb は写さない）
+# デザイン見本（入口 proto/index.html と、proto/<SHOWCASES>/index.html）を組む。本番でもプレビュー配信でも手元でも同じに動く。
+#   - proto の中は入口と見本の index.html だけを組む（README.md や build.rb などのほかのファイルは exclude に足して写さない）
 #   - DESIGN.md「共通の部品」の表を読んで site.parts_groups に配る（組の名前・部品名 key・名前・使う所・決め事）。
 #     key は名前の欄の最初の `…`。見本の側（proto/parts/index.html）はこれで case を引く
 #   - css/renewal.css の :root を読んで site.token_groups に配る（RubimaTokens.groups の頭のコメント）
@@ -16,10 +14,6 @@ require "uri"
 module RubimaParts
   # exclude は前方一致で効くので、見本のディレクトリ名をほかの試作（a/ b/ c/ …）の名前で始めない（body は b に弾かれる）
   SHOWCASES = %w[parts tokens typeset kun folds].freeze
-
-  def self.enabled?
-    !ENV["WORKERS_CI"].to_s.empty? || !ENV["RUBIMA_PROTO"].to_s.empty?
-  end
 
   def self.inline_md(text)
     CGI.escapeHTML(text.strip).gsub(/`([^`]+)`/) { "<code>#{Regexp.last_match(1)}</code>" }
@@ -236,14 +230,12 @@ module RubimaTypeset
 end
 
 Jekyll::Hooks.register :site, :after_init do |site|
-  next unless RubimaParts.enabled?
-
   proto = File.join(site.source, "proto")
   others = Dir.children(proto).reject { |n| n == "index.html" || RubimaParts::SHOWCASES.include?(n) }.map { |n| "proto/#{n}" }
   RubimaParts::SHOWCASES.each do |dir|
     others += Dir.children(File.join(proto, dir)).reject { |n| n == "index.html" }.map { |n| "proto/#{dir}/#{n}" }
   end
-  site.exclude = site.exclude - ["proto"] + others
+  site.exclude += others
   site.config["parts_groups"] = RubimaParts.groups(File.read(File.join(site.source, "DESIGN.md"), encoding: "UTF-8"))
   site.config["token_groups"] = RubimaTokens.groups(File.read(File.join(site.source, "css", "renewal.css"), encoding: "UTF-8"))
   site.config["typeset_count"] = RubimaTypeset::GROUPS.sum { |g| g["items"].size }
@@ -251,7 +243,7 @@ end
 
 # 記事はページより先に描かれるので、見本のページを描く直前には記事の本文の HTML が揃っている
 Jekyll::Hooks.register :pages, :pre_render do |page, payload|
-  next unless RubimaParts.enabled? && page.data["showcase"] == "typeset"
+  next unless page.data["showcase"] == "typeset"
 
   groups = RubimaTypeset.groups(page.site, page)
   page.data["typeset_groups"] = groups
