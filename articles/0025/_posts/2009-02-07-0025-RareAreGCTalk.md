@@ -4,6 +4,19 @@ title: レアでアレなGCの話
 short_title: レアでアレなGCの話
 created_on: 2009-02-07
 tags: 0025 RareAreGCTalk
+authors:
+  - name: nari
+    github: authorNari
+    profile: |
+      ![profile_kao.png]({{base}}{{site.baseurl}}/images/0025-RareAreGCTalk/profile_kao.png)
+
+      [nari](http://d.hatena.ne.jp/authorNari/)
+
+      [ネットワーク応用通信研究所](http://www.netlab.jp/)に所属。GC好き。
+
+      リアルGC（掃除）はそれ程得意ではない。
+
+      ご意見等は authorNari at gmail.com まで
 ---
 {% include base.html %}
 
@@ -145,8 +158,6 @@ GC が初めて実装されたのは1960年代だそうです。
 
 この作業を「 Mark 」（印付け）と言います。
 
-　
-
 さて次は「不要な本」をゴミ箱に捨てる作業です。
 
 これは以下の手順で行おうと思います。
@@ -208,8 +219,6 @@ GC が初めて実装されたのは1960年代だそうです。
 
 Mark&amp;Sweep では印付けをする事で「不要な本」を区別しましたが、この方法は置き場所によってそれを区別します。
 
-　
-
 さて、次に「不要な本」をゴミ箱に捨てる作業です。
 
 そうです。これはもう簡単ですね。
@@ -261,8 +270,6 @@ Mark&amp;Sweepでは｢不要な本｣を捨てる際に、一度本棚の本を
 
 日頃から本棚を整理しておけば年末にバタバタする必要はないのですから。
 
-　
-
 なのでそういう方法を考えてみました。
 
 それは「捨てないでねカード」を作る方法です。
@@ -286,8 +293,6 @@ Mark&amp;Sweepでは｢不要な本｣を捨てる際に、一度本棚の本を
 ![bookshelf_rf_02.jpg]({{base}}{{site.baseurl}}/images/0025-RareAreGCTalk/bookshelf_rf_02.jpg)
 
 こうして、どんどんA君が買ってきた本の「捨てないでねカード」には名前が増えていきます。
-
-　
 
 では、この本が「不要な本」と見なされるどんな時でしょうか。
 
@@ -412,7 +417,6 @@ CRuby 内部では RObject という構造体でヒープ領域に確保され�
 先ほどと同じくルートに RArray のポインタが入り、RArray 構造体がヒープ領域に確保されます。
 ![crubygc_ms_04.jpg]({{base}}{{site.baseurl}}/images/0025-RareAreGCTalk/crubygc_ms_04.jpg)
 
-　
 ![crubygc_ms_05.jpg]({{base}}{{site.baseurl}}/images/0025-RareAreGCTalk/crubygc_ms_05.jpg)
 
 ここも先ほど説明した内容と同じです。
@@ -694,17 +698,6 @@ MostlyCopyingGC とは保守的な GC で何とか Copying しようというア
 この記事を通じて少しでもGCに興味を持ってもらえたならば嬉しい限りです。
 
 まさかと思いますが、皆さんの頭のGCはこの記事をゴミ判定してたりしないですよね？ :-)
-
-## 著者について
-![profile_kao.png]({{base}}{{site.baseurl}}/images/0025-RareAreGCTalk/profile_kao.png)
-
-[nari](http://d.hatena.ne.jp/authorNari/)
-
-[ネットワーク応用通信研究所](http://www.netlab.jp/)に所属。GC好き。
-
-リアルGC（掃除）はそれ程得意ではない。
-
-ご意見等は authorNari at gmail.com まで
 
 ----
 

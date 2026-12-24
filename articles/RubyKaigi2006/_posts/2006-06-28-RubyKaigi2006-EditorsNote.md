@@ -3,6 +3,9 @@ layout: post
 title: 編集後記
 short_title: 編集後記
 tags: RubyKaigi2006 EditorsNote
+authors:
+  - name: るびま編集部
+    github: rubima
 ---
 {% include base.html %}
 

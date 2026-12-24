@@ -3,8 +3,23 @@ layout: post
 title: RegionalRubyKaigi レポート (70) 沖縄 Ruby 会議 02
 short_title: RegionalRubyKaigi レポート (70) 沖縄 Ruby 会議 02
 tags: 0059 OkinawaRubyKaigi02Report regionalRubyKaigi
-post_author: kousy, 仲座 李香, 島袋 雄太
 created_on: 2019-01-27
+authors:
+  - name: kousy
+    profile: |
+      [@kou_sy](https://twitter.com/kou_sy)
+
+      琉球大学理学部4年次のWebエンジニア
+  - name: 仲座 李香
+    profile: |
+      [@The_Na_Ka](https://twitter.com/The_Na_Ka)
+
+      沖縄の女性エンジニアを増やして仲間を作りたい人
+  - name: 島袋 雄太
+    profile: |
+      [@shima_beee](https://twitter.com/shima_beee)
+
+      駆け出しエンジニア
 ---
 {% include base.html %}
 
@@ -185,16 +200,3 @@ enPiTという人材育成プログラムにて学生6人で10週間で開発し
 
 [株式会社Speee](https://speee.jp/), [YassLab株式会社](https://yasslab.jp/ja), [株式会社ミノタケ](https://www.facebook.com/pages/category/Company/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E3%83%9F%E3%83%8E%E3%82%BF%E3%82%B1-161795527346669/), [Sansan株式会社](https://jp.corp-sansan.com/)
 
-## 著者について
-
-### 島袋 雄太 ([@shima_beee](https://twitter.com/shima_beee))
-
-駆け出しエンジニア
-
-### 仲座 李香 ([@The_Na_Ka](https://twitter.com/The_Na_Ka))
-
-沖縄の女性エンジニアを増やして仲間を作りたい人
-
-### kousy ([@kou_sy](https://twitter.com/kou_sy))
-
-琉球大学理学部4年次のWebエンジニア

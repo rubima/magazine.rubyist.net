@@ -4,6 +4,11 @@ title: 標準添付ライブラリ紹介 【第 2 回】 Logger
 short_title: 標準添付ライブラリ紹介 【第 2 回】 Logger
 created_on: 2005-07-19
 tags: 0008 BundledLibraries
+authors:
+  - name: 西山
+    github: znz
+    profile: |
+      西山和広。前号に続いて、標準添付ライブラリ紹介を書きました。
 ---
 {% include base.html %}
 
@@ -640,10 +645,6 @@ Log4r を使ったりすると良いのではないかと思います。
 * [RAA:log4r](http://raa.ruby-lang.org/project/log4r)
 * [RAA:win32-eventlog](http://raa.ruby-lang.org/project/win32-eventlog)
 
-
-## 著者について
-
-西山和広。前号に続いて、標準添付ライブラリ紹介を書きました。
 
 ## 標準添付ライブラリ紹介 連載一覧
 

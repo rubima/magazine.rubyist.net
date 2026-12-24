@@ -3,9 +3,16 @@ layout: post
 title: RubyとRailsの学習ガイド2019年版
 short_title: RubyとRailsの学習ガイド2019年版
 tags: 0059
-post_author: igaiga
-created_on: 2019/01/27
+created_on: 2019-01-27
 updated_on: 2019/09/02
+authors:
+  - name: igaiga
+    github: igaiga
+    profile: |
+      - 五十嵐邦明
+      - twitter: [@igaiga555](https://twitter.com/igaiga555)
+
+      フリーランスでRailsアプリ開発を行っている。大学の非常勤講師、企業の新人研修、また島根県Ruby合宿、Rails寺子屋、RailsGirlsなどで講師を務める。著書に [ゼロからわかるRuby超入門](https://gihyo.jp/book/2018/978-4-297-10123-7) 、 [Railsの教科書](https://tatsu-zine.com/books/rails-textbook)。
 ---
 {% include base.html %}
 
@@ -199,10 +206,3 @@ binding.irb
 - [未経験からRuby on Railsを学んで仕事につなげるまでの1000時間メニュー](https://qiita.com/saboyutaka/items/1a8c40e105e93ac6856a)
 
 また、上記の記事を書いている、「ゼロからわかるRuby超入門」共著者の松岡さん、プログラマー学習・就職支援  [フィヨルドブートキャンプ](https://bootcamp.fjord.jp/) を運営している駒形さんそして町田さん、沖縄でプログラミング教室 [CODE BASE](https://www.protosolution.co.jp/codebase/program-school/index.html) の講師をされているsaboyutakaさんには本記事のレビューもしていただきました。ありがとうございました。
-
-## 筆者紹介
-
-- 五十嵐邦明
-- twitter: [@igaiga555](https://twitter.com/igaiga555)
-
-フリーランスでRailsアプリ開発を行っている。大学の非常勤講師、企業の新人研修、また島根県Ruby合宿、Rails寺子屋、RailsGirlsなどで講師を務める。著書に [ゼロからわかるRuby超入門](https://gihyo.jp/book/2018/978-4-297-10123-7) 、 [Railsの教科書](https://tatsu-zine.com/books/rails-textbook)。

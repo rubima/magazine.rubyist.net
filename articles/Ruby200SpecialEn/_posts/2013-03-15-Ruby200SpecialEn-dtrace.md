@@ -3,6 +3,9 @@ layout: post
 title: Ruby 2.0.0： DTrace support
 short_title: Ruby 2.0.0： DTrace support
 tags: Ruby200SpecialEn dtrace
+authors:
+  - name: Aaron Patterson
+    github: tenderlove
 ---
 {% include base.html %}
 

@@ -4,6 +4,15 @@ title: Ruby ではじめるプログラミング 【第 2 回】
 short_title: Ruby ではじめるプログラミング 【第 2 回】
 created_on: 2004-11-15
 tags: 0003 FirstProgramming
+authors:
+  - name: だん
+    profile: |
+      dan at dgames dot jp
+
+      ゲームメーカーに勤めるゲームクリエイター。
+
+      最近までずっとコンシューマーゲームソフトの開発という閉じた世界にいた。
+      Ruby 歴は 2 年と短く、まだまだ勉強中の初心者。
 ---
 {% include base.html %}
 
@@ -13,7 +22,8 @@ tags: 0003 FirstProgramming
 ## はじめに
 
 前回 ([Ruby ではじめるプログラミング 【第 1 回】]({{base}}{% post_url articles/0002/2004-10-16-0002-FirstProgramming %})) は次のこのようなプログラムの基本的な部分を紹介しました。
-: ![mage2_s.png]({{base}}{{site.baseurl}}/images/0003-FirstProgramming/mage2_s.png)
+
+![mage2_s.png]({{base}}{{site.baseurl}}/images/0003-FirstProgramming/mage2_s.png)
 
 * Ruby を実行するまでの手順
 * 変数やメソッド（命令）呼び出し
@@ -915,15 +925,6 @@ scene = next_scene
 プロジェクトが大きくなればなるほど、このような工夫が開発効率を高めることにつながります。そして、開発効率がよくなれば同じ労力でより優れたアプリケーションが作ることができます。
 
 次回は今回紹介したデータテーブルをより使いやすくする方法を紹介します。
-
-## 著者について
-
-だん (dan at dgames dot jp)
-
-ゲームメーカーに勤めるゲームクリエイター。
-
-最近までずっとコンシューマーゲームソフトの開発という閉じた世界にいた。
-Ruby 歴は 2 年と短く、まだまだ勉強中の初心者。
 
 ## Ruby ではじめるプログラミング 連載一覧
 

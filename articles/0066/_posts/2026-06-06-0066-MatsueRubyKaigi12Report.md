@@ -2,8 +2,15 @@
 layout: post
 title: RegionalRubyKaigi レポート (NUM) 松江 Ruby 会議 12
 short_title: RegionalRubyKaigi レポート (NUM) 松江 Ruby 会議 12
-tags: MatsueRubyKaigi12Report regionalRubyKaigi
-post_author: 野坂 秀和, 田中 健, 原 悠, 佐田 明弘
+tags: 0066 MatsueRubyKaigi12Report regionalRubyKaigi
+authors:
+  - name: 野坂 秀和
+    github: hnozaka
+  - name: 田中 健
+  - name: 原 悠
+    github: yhara
+  - name: 佐田 明弘
+    github: sada
 created_on: 2026-06-06
 ---
 {% include base.html %}

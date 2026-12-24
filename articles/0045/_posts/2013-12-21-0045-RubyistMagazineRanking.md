@@ -4,6 +4,9 @@ title: 0045 号 アクセスランキング
 short_title: 0045 号 アクセスランキング
 created_on: 2013-12-21
 tags: 0045 RubyistMagazineRanking
+authors:
+  - name: hsbt
+    github: hsbt
 ---
 {% include base.html %}
 

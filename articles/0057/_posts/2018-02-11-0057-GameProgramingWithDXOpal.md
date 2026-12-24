@@ -4,6 +4,15 @@ title: Rubyで始めるゲームプログラミング - DXOpal編 -
 short_title: Rubyでゲーム
 created_on: 2018-02-11
 tags: 0057 GameProgramingWithDXOpal
+thumbnail_image: 0057-GameProgramingWithDXOpal/22.43.11.png
+authors:
+  - name: yhara
+    github: yhara
+    profile: |
+      島根県在住のRubyプログラマ。滋賀から松江に引っ越してそろそろ10年になります。
+
+      * Website: [http://yhara.jp](http://yhara.jp)
+      * Twitter: [https://twitter.com/yhara](https://twitter.com/yhara)
 ---
 {% include base.html %}
 
@@ -891,13 +900,3 @@ p_ x: self.x, y: self.y
 
 * [Rubyist Magazine \- Ruby/SDLで始めるゲームプログラミング【前編】](http://magazine.rubyist.net/?0018-GameProgramingForRubySDL)
 * [Rubyist Magazine \- Ruby/SDLで始めるゲームプログラミング【後編】](http://magazine.rubyist.net/?0019-GameProgramingForRubySDL)
-
-
-yhara(原 悠)
-: 島根県在住のRubyプログラマ。滋賀から松江に引っ越してそろそろ10年になります。
-
-* Website: [http://yhara.jp](http://yhara.jp)
-* Twitter: [https://twitter.com/yhara](https://twitter.com/yhara)
-
-
-

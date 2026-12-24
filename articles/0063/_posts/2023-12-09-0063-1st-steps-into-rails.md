@@ -2,9 +2,27 @@
 layout: post
 title: 著者による『はじめてつくる Web アプリケーション〜 Ruby on Rails でプログラミングへの第一歩を踏み出そう』の紹介
 short_title: 著者による『はじめてつくる Web アプリケーション』の紹介
-tags: 0063
-post_author: emorima, yadaita, cobachie
+tags: "0063"
 created_on: 2023-12-09
+authors:
+  - name: emorima
+    github: emorima
+    profile: |
+      [emorima](https://twitter.com/emorima) (江森真由美)
+
+      株式会社ケーシーエスキャロット 執行役員。 Rails Girls Tokyo オーガナイザー。 Rails Girls Japan メンバー。Asakusa.rb メンバー。酒と Ruby と時々 (福山) 雅治。
+  - name: yadaita
+    profile: |
+      [yadaita](https://twitter.com/yadaita) (やだけいこ)
+
+      くまモン好きの Rubyist。 Rails Girls Nagoya オーガナイザー。 Rails Girls Japan メンバー。各地の Rails Girls にコーチとしてときどき出没することも。
+  - name: cobachie
+    github: cobachie
+    profile: |
+      [cobachie](https://twitter.com/co_bachie) (小林智恵)
+
+      長野県松本市在住の Web アプリケーションエンジニア。 Rails Girls Nagano オーガナイザー。
+      RubyKaigi 2023 ローカルオーガナイザー、Kaigi on Rails 2023 オーガナイザーでもある。
 ---
 {% include base.html %}
 
@@ -127,19 +145,4 @@ Ruby でおみくじプログラムをつくっていきます。「おみくじ
 わたしも最初はプログラミング初心者でした。何からはじめればいいのかわからなかったし、何かやったときに出るエラーをこわいと思っていました。
 本書には自分がプログラミングをはじめたときにあったらよかったなと思える内容が詰まっています。
 これからプログラミングと仲良くなりたいと感じている方に本書を手にとっていただけるとうれしいです。(cobachie)
-
-## 著者について
-
-### [emorima](https://twitter.com/emorima) (江森真由美)
-
-株式会社ケーシーエスキャロット 執行役員。 Rails Girls Tokyo オーガナイザー。 Rails Girls Japan メンバー。Asakusa.rb メンバー。酒と Ruby と時々 (福山) 雅治。
-
-### [yadaita](https://twitter.com/yadaita) (やだけいこ)
-
-くまモン好きの Rubyist。 Rails Girls Nagoya オーガナイザー。 Rails Girls Japan メンバー。各地の Rails Girls にコーチとしてときどき出没することも。
-
-### [cobachie](https://twitter.com/co_bachie) (小林智恵)
-
-長野県松本市在住の Web アプリケーションエンジニア。 Rails Girls Nagano オーガナイザー。
-RubyKaigi 2023 ローカルオーガナイザー、Kaigi on Rails 2023 オーガナイザーでもある。
 

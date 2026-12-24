@@ -1,0 +1,189 @@
+# tools/design_lint.rb の許可の一覧。:root のトークンを通らない生の値のうち、理由があって残すものを場所ごとに載せる。
+# ここにある例外は「認めた例外」として件数だけ出る。無いものは「見ておく」に並び、check_renewal.rb が落ちる。
+#
+# 形: 理由（why）ごとに組を作り、at の下に 種類 → [セレクタ, 値] の並びを書く
+#   - 種類は design_lint.rb の KINDS の鍵（space / font_size / font_px / leading / tracking / radius / duration / easing / color / z_index / breakpoint / js_state …）
+#   - セレクタは CSS に書いたとおり（改行と字下げは空白一つに畳んで照らす）。ブレークポイントは "@media" とメディア条件、JS は "js/renewal.js" と class 名
+#   - 値だけでは許さない。同じ値でも別の場所に出たら「見ておく」に並ぶ
+# 理由はここが正本（CSS / JS の側には書かない）。値を直して例外でなくなったら、その行を消す（残すと check_renewal.rb が落ちる）
+
+- why: アバターの頭文字・丸い番号・共有の印は px の箱（丸）に収める字。箱のサイズと一緒に px で当てる
+  at:
+    font_px:
+      - [".noface", "12px"]
+      - [".tile-authors .noface", "10.5px"]
+      - [".article-sign > .noface", "20px"]
+      - [".meta-faces > .noface", "10px"]
+      - [".rail-author .who > .noface", "16px"]
+      - [".hc-author .noface", "9.5px"]
+      - [".rail-more .noface", "12px"]
+      - [".rail-guests .noface", "12px"]
+      - [".hero-item-face .noface", "11px"]
+      - [".share-icon", "12px"]
+      - [".page-nav-nums a, .page-nav-nums .is-current", "14px"]
+
+- why: 本棚の背表紙と刊行年ゲージは px のサイズの絵。中の字・行送り・余白・角・装丁の色は絵のうちで、トークンにしない
+  at:
+    font_px:
+      - [".spine", "10px"]
+      - [".spine-wide", "9px"]
+      - [".year-mark::before", "10px"]
+    tracking:
+      - [".spine", "0.12em"]
+      - [".spine-wide", "0.06em"]
+    leading:
+      - [".spine", "25px"]
+      - [".year-mark::before", "1.95"]
+    space:
+      - [".spine", "10px"]
+      - [".spine-wide", "10px"]
+    radius:
+      - [".spine", "3px 3px 0 0"]
+    color:
+      - [".spine-red", "#a31d30"]
+      - [".spine-red", "#8a1727"]
+      - [".spine-red", "#f3e3dc"]
+      - [".year-mark", "rgba(140, 135, 120, 0.4)"]
+      - [".year-mark::before", "rgba(140, 135, 120, 0.85)"]
+
+- why: iOS Safari は 16px 未満の入力欄に入ると画面を拡大する。検索の口は 16px を保つ
+  at:
+    font_px:
+      - [".site-search input, .site-search input:focus", "16px"]
+      - [".search-form input", "16px"]
+
+- why: タイトル・号数の飾り。字の大きさのトークンの一番上（34px）より大きな字は置き場ごとに目で決める。大きな数字の行送りと詰めも字面に合わせる
+  at:
+    font_size:
+      - [".vol-title", "calc(46rem / 16)"]
+      - [".vol-title", "calc(29rem / 16)"]
+      - [".vol-title .vol-num-digits", "calc(136rem / 16)"]
+      - [".vol-title .vol-num-digits", "calc(104rem / 16)"]
+      - [".vol-title .vol-num-digits", "calc(84rem / 16)"]
+      - [".vol-title .vol-num-go", "calc(24rem / 16)"]
+      - [".hero-title", "calc(46rem / 16)"]
+      - [".article-title", "calc(40rem / 16)"]
+      - [".listing-title", "calc(42rem / 16)"]
+      - [".bn-name .vol-num-digits", "calc(84rem / 16)"]
+      - [".bn-name .vol-num-digits", "calc(64rem / 16)"]
+      - [".reco-gacha-header .vol-num-digits", "calc(48rem / 16)"]
+      - [".reco-gacha-header .vol-num-digits", "calc(72rem / 16)"]
+      - [".reco-gacha-header .vol-num-digits", "calc(40rem / 16)"]
+      - [".vol-chip .pop-name .vol-num-digits", "calc(68rem / 16)"]
+      - [".vol-chip .pop-name .vol-num-digits", "calc(52rem / 16)"]
+    leading:
+      - [".vol-chip .pop-name .vol-num-digits", "0.86"]
+      - [".hero-title", "1.1"]
+    tracking:
+      - [".hero-title .vol-num-digits", "-0.02em"]
+
+- why: 誌名（RUBYIST MAGAZINE）の飾りの字間は、字の大きさごとに目で合わせてある。一つのトークンにすると大きい所ほど締まりが崩れる
+  at:
+    tracking:
+      - [".brand-sub", "0.22em"]
+      - [".site-header .brand-sub", "0.12em"]
+      - [".vol-mast-name", "0.38em"]
+      - [".hero-mast", "0.24em"]
+      - [".vol-chip .pop-mast-name", "0.34em"]
+      - [".vol-chip .pop-mast-name", "0.27em"]
+    font_size:
+      - [".vol-chip .pop-mast-name", "calc(9rem / 16)"]
+
+- why: ロゴ。大きさと行送りはヘッダの組み（320px でぎりぎり一列）に合わせた値
+  at:
+    font_size:
+      - [".brand-logo", "calc(26rem / 16)"]
+    leading:
+      - [".site-header .brand-logo", "1.2"]
+
+- why: 号の送り。「号」の字の幅だけ号数の左を空けて数字を矢印の真下に置く。タイトルの列の外に矢印の置き場がある幅だけ横に出す
+  at:
+    space:
+      - [".vol-pager-num .vol-num", "14px"]
+    font_size:
+      - [".vol-pager-num .vol-num-go", "calc(10rem / 16)"]
+    breakpoint:
+      - ["@media", "(hover: hover) and (pointer: fine) and (min-width: 1321px)"]
+      - ["@media", "(max-width: 1320px)"]
+
+- why: サイドバーのタイトルの矢印は 48 × 24 の半円に 20px の矢印を置くサイズ
+  at:
+    space:
+      - [".rail-title svg", "14px"]
+    radius:
+      - [".rail-title svg", "24px 24px 0 0"]
+
+- why: 紙面の組みのサイズ。余白のトークンではなく幅の足し算や計算に組み込まれた値
+  at:
+    space:
+      - [".article-shell", "364px"]
+      - ["main", "20px"]
+      - [".site-header, .site-header .site-nav", "20px"]
+      - [".hero-title-row", "14px"]
+
+- why: 振り付け。一つの場面のための拍子で、他へ使い回さない（DESIGN.md「動きの語彙」）
+  at:
+    duration:
+      - [".hero-tile img", "1s"]
+      - [".hero-tile img.is-active", "0.9s"]
+      - [".hero-tile:nth-child(2)", "150ms"]
+      - [".hero-tile:nth-child(3)", "210ms"]
+      - [".hero-tile:nth-child(4)", "80ms"]
+      - [".hero-tile:nth-child(5)", "290ms"]
+      - [".hero-tile:nth-child(6)", "340ms"]
+      - [".hero-copy", "260ms"]
+      - [".hero-body > :nth-child(1)", "60ms"]
+      - [".hero-body > :nth-child(2)", "130ms"]
+      - [".hero-body > :nth-child(3)", "190ms"]
+      - [".hero-body > :nth-child(4)", "240ms"]
+      - [".hero-curl::before, .hero-curl::after, .hero-curl-flap", "420ms"]
+      - [".hero-curl-kun", "620ms"]
+      - [".hero-curl-kun .rubimakun", "3.6s"]
+      - [".hero-curl-kun .rubimakun", "1.2s"]
+      - [".vol-reel-track", "9s"]
+      - [".rubimakun.is-blinking .rk-eye", "0.2s"]
+      - [".shelf-pop.is-peek .shelf-pop-peek .rubimakun", "0.55s"]
+    easing:
+      - [".hero-tile img.is-active", "ease"]
+      - [".hero-curl-kun .rubimakun", "ease-in-out"]
+      - [".rubimakun.is-blinking .rk-eye", "ease-in-out"]
+      - [".shelf-pop.is-peek .shelf-pop-peek .rubimakun", "cubic-bezier(0.5, 0, 0.25, 1)"]
+    radius:
+      - ["from", "30%"]
+
+- why: 角丸の目合わせ。字に敷くベース・小さな升・枠の中の写真は、中身の大きさに合わせてトークンより小さく（升は大きく）丸める
+  at:
+    radius:
+      - [".search-hit mark", "2px"]
+      - [".search-volume-list a", "6px"]
+      - [".reco-latest-img, .reco-gacha-img", "10px"]
+      - [".hero-tile", "20px"]
+
+- why: 数字だけの一行で折れない字。二行に折れるタイトルのための行送りのトークンを当てず、箱の丈を字に合わせて詰める
+  at:
+    leading:
+      - [".search-volume-list a", "1.2"]
+      - [".bn-year-label", "1.2"]
+
+- why: スマホのヒーローのコピーの帯。帯と帯の間の白を行送りで作っている
+  at:
+    leading:
+      - [".hero-copy > span", "2.2"]
+
+- why: ヘッダの中だけの重なり（虫眼鏡 2・口 1 の上に開いた枠を出す）。ヘッダが重なりの文脈を作るので、ページ全体の層（--z-*）は使わない
+  at:
+    z_index:
+      - [".site-search-bar:focus-within", "10"]
+
+- why: 検索の口を開いたままナビが一列に収まるのは約 1040px から。それより狭いタブレットの幅だけ口を虫眼鏡に畳む
+  at:
+    breakpoint:
+      - ["@media", "(min-width: 901px) and (max-width: 1039px)"]
+
+- why: JS が本文に付ける目印。付けたり外したりする状態ではないので .is-* にしない
+  at:
+    js_state:
+      - ["js/renewal.js", "heading-icon"]
+      - ["js/renewal.js", "img-row"]
+      - ["js/renewal.js", "photo-row"]
+      - ["js/renewal.js", "rec-note"]

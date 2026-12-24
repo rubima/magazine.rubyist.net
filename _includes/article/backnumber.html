@@ -1,0 +1,22 @@
+{%- comment -%} 連載の一覧（_plugins/backnumber.rb が本文の末尾から切り出したもの）。見出しの id は元の本文のもの（古いリンクの行き先）。
+    include.series = 記事の属するシリーズ（_data/series.yml の 1 件。任意） {%- endcomment -%}
+{%- assign bk = page.backnumber -%}
+<nav class="backnumber"{% if bk.id %} aria-labelledby="{{ bk.id | escape }}"{% endif %}>
+  <p class="backnumber-kicker">連載一覧<span class="backnumber-count">全 {{ bk.items.size }} 回</span></p>
+  <h2 class="backnumber-title"{% if bk.id %} id="{{ bk.id | escape }}"{% endif %}>{{ bk.title | escape }}</h2>
+  <ol class="backnumber-list{% if bk.items.size >= 8 %} is-long{% endif %}" role="list">
+    {%- for i in bk.items %}
+    {%- capture row %}<span class="backnumber-label">{% if i.ord %}<span class="backnumber-ord">{{ i.ord }}</span>{% endif %}{{ i.label | escape }}</span>{% endcapture %}
+    {%- if i.parent_of_here %}
+    <li><a class="is-current" aria-current="true" href="{{ i.href | escape }}"><span class="backnumber-here" aria-hidden="true"></span>{{ row }}</a></li>
+    {%- elsif i.current %}
+    <li class="is-current" aria-current="page"><span class="backnumber-here" aria-hidden="true"></span>{{ row }}</li>
+    {%- else %}
+    <li><a href="{{ i.href | escape }}">{{ row }}</a></li>
+    {%- endif %}
+    {%- endfor %}
+  </ol>
+  {%- if include.series %}
+  <p class="backnumber-more"><a class="section-more" href="{{ base }}{{ site.baseurl }}/series/{{ include.series.tag }}/">{{ include.series.title }} 一覧{% include icon_chevron.html %}</a></p>
+  {%- endif %}
+</nav>

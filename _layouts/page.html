@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+  {%- comment -%} 常設ページ（号に紐づかない読み物: FAQ・記事の書き方など）。記事ページ（post.html）と同じ組みで、号・シリーズ・おすすめは持たない。
+      目次は記事と同じく js/renewal.js が本文の h2 / h3 から組む（二つ未満なら出さない）。
+      書いた人は記事と同じ authors: から（_plugins/home_data.rb）、本文の「著者について」は文末の箱へ移る（_plugins/author_note.rb）。
+      任意の frontmatter: authors / created_on（頭に「〜 掲載」）/ updated_on（「〜 更新」） {%- endcomment %}
+  {% include base.html %}
+  {% include renewal_head.html %}
+  <body>
+    {% include renewal_header.html %}
+    {%- assign byline = page.author_list | concat: page.credit_list %}
+    <main class="article-page">
+    <header class="article-chrome article-head">
+      <div>
+        <h1 class="article-title">{{ page.title }}</h1>
+        {%- if page.author_list.size > 0 or page.created_on or page.updated_on %}
+        <ul class="meta-row article-meta" role="list">
+          {%- if page.author_list.size > 0 %}<li class="meta-author"><span class="meta-faces">{% for a in page.author_list limit:3 %}{% include author_face.html a=a %}{% endfor %}</span>{% include author_names.html authors=page.author_list %}</li>{% endif %}
+          {%- if page.created_on %}<li><time datetime="{{ page.created_on | date: '%Y-%m-%d' }}">{{ page.created_on | date: '%Y-%m-%d' }}</time> 掲載</li>{% endif %}
+          {%- if page.updated_on %}<li>{{ page.updated_on }} 更新</li>{% endif %}
+        </ul>
+        {%- endif %}
+      </div>
+    </header>
+      <div class="article-shell">
+        <div class="article-main" id="article-main">
+        {% include article/toc_bar.html %}
+        <div class="mobile-rail article-chrome">
+          {%- if byline.size > 0 %}
+          <div class="mr-box">{% include article/rail_author.html %}</div>
+          {%- endif %}
+          <details class="mr-box mr-toc" id="toc-box" hidden>
+            <summary>目次</summary>
+            <nav class="rail-toc" id="toc"></nav>
+          </details>
+          <div class="mr-box rail-share" id="share-bar"><span class="rail-share-label">SHARE</span>{% include share_links.html %}</div>
+        </div>
+
+        <div class="article-rail-col article-chrome">
+          <aside class="article-rail">
+            <div class="rail-title"><a href="#" tabindex="-1">{{ page.title }}{% include icon_chevron.html dir="up" %}</a></div>
+            {%- if byline.size > 0 %}
+            {% include article/rail_author.html %}
+            {%- endif %}
+            <nav class="rail-toc" id="side-toc" hidden><h4>目次</h4></nav>
+            <div class="rail-share"><span class="rail-share-label">SHARE</span>{% include share_links.html %}</div>
+          </aside>
+        </div>
+
+        <article class="article-body post-body" id="post-body">
+          {% if page.article_content != nil %}{{ page.article_content | lazy_images: true }}{% else %}{{ content | lazy_images: true }}{% endif %}
+        </article>
+
+        <div class="article-chrome article-col article-end">
+          {% include article/end_box.html %}
+        </div>
+        </div>
+        <div class="article-chrome article-col page-foot">
+          {% include article/source_link.html what="ページ" %}
+        </div>
+      </div>
+    </main>
+    {% include renewal_footer.html %}
+  </body>
+</html>

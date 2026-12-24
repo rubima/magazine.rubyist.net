@@ -4,13 +4,41 @@ title: RegionalRubyKaigi レポート (51) 松江 Ruby 会議 06
 short_title: RegionalRubyKaigi レポート (51) 松江 Ruby 会議 06
 created_on: 2015-09-06
 tags: 0051 MatsueRubyKaigi06Report regionalRubyKaigi
+authors:
+  - name: 西田 雄也
+    github: nishidayuya
+    profile: |
+      [@nishidayuya](https://twitter.com/nishidayuya)
+
+      もうすぐ「プログラマー 35 歳定年説」の該当プログラマ。
+  - name: 佐田 明弘
+    github: sada
+    profile: |
+      [@sada4](https://twitter.com/sada4)
+
+      Matsue.rb にひっそりといるプログラマ。
+  - name: 井上 裕之
+    profile: |
+      [@ino_h](https://twitter.com/ino_h)
+
+      Ruby といろんなものをまぜるが好き。
+  - name: 本多 展幸
+    github: nobyuki
+    profile: |
+      [@nobyuki](https://twitter.com/nobyuki)
+
+      プログラミング教育おじさん
+  - name: 橋本 将
+    github: sho-h
+    profile: |
+      [@sho_hashimoto](https://twitter.com/sho_hashimoto)
+
+      Matsue.rb の雑用係。[定例会](https://matsue.rubyist.net/schedule/)にはだいたい出席してます
 ---
 {% include base.html %}
 
 
-## {% post_title articles/0051/2015-09-06-0051-MatsueRubyKaigi06Report %}
-
-### はじめに
+## はじめに
 
 2014 年 12 月 20 日 (土) に松江 Ruby 会議 06 が開催されました。今年のテーマは松江 Ruby 会議の発表を通して、一人でも多くの人に Ruby の楽しさを知ってもらいながら、Matsue.rb をよりにぎやかにするというものでした。57 名の方々に参加いただきました。また、Ustream の合計視聴数は 159 名 (2014 年 12 月 31 日現在) でした。
 
@@ -24,7 +52,7 @@ tags: 0051 MatsueRubyKaigi06Report regionalRubyKaigi
 
 ![07_closing.jpg]({{base}}{{site.baseurl}}/images/0051-MatsueRubyKaigi06Report/07_closing.jpg)
 
-### オープンソースの力 (基調講演)
+## オープンソースの力 (基調講演)
 
 * 発表者
   * まつもとゆきひろ氏 ([@yukihiro_matz](https://twitter.com/yukihiro_matz))
@@ -42,7 +70,7 @@ tags: 0051 MatsueRubyKaigi06Report regionalRubyKaigi
 
 最後に継続するためには面白がる事、面白がり続ける事も重要という事で「Happy Hacking!」という言葉とともに話を締めくくられました。2015 年は Matsue.rb でも何か公開できるといいですね。
 
-### フルタイムの Ruby コミッターとして働くこと (ショートセッション)
+## フルタイムの Ruby コミッターとして働くこと (ショートセッション)
 
 * 発表者
   * 笹田耕一氏 ([@_ko1](https://twitter.com/_ko1))
@@ -64,7 +92,7 @@ tags: 0051 MatsueRubyKaigi06Report regionalRubyKaigi
 
 最後に「全てが自由で自分でなにをするかは選ぶことができる。代わりに自分の価値を外へ出していかないといけなくて、雇用主とのコミュニケーションも大事にしている。その結果が Ruby 2.2 に入っていて、いろいろ良くなっているのでぜひ見てください。」ということでした。2.2 が楽しみですね (2014 年末当時)。
 
-### ライブコーディング大喜利
+## ライブコーディング大喜利
 
 ライブコーディング大喜利では配列をランダムに並べ替えたり、トランプを引いた結果に関する確率を求める問題などを 2 session に分かれて 3 人ずつで回答の出来を競い合いました。
 
@@ -87,7 +115,7 @@ session2 については、残念ながら必要なファイルがインター�
 表彰では会場を盛り上げるコードを書いた岩石嶺氏と前田修吾氏がそれぞれ表彰されて景品が渡されました。
 ![03_livecoding.jpg]({{base}}{{site.baseurl}}/images/0051-MatsueRubyKaigi06Report/03_livecoding.jpg)
 
-### 「納品のない受託開発」と、エンジニアの働きかたのこれから (ゲスト講演)
+## 「納品のない受託開発」と、エンジニアの働きかたのこれから (ゲスト講演)
 
 * 発表者
   * 倉貫義人氏 ([@kuranuki](https://twitter.com/kuranuki))
@@ -123,7 +151,7 @@ session2 については、残念ながら必要なファイルがインター�
 最後に、その取り組みとして[ギルド](http://www.sonicgarden.jp/guild)とアカデミーについてご紹介いただきました。
 ![04_guest.jpg]({{base}}{{site.baseurl}}/images/0051-MatsueRubyKaigi06Report/04_guest.jpg)
 
-### Matsue.rb のふりかえり - 2014 -
+## Matsue.rb のふりかえり - 2014 -
 
 * 発表者
   * 吉岡隆行氏 ([@murateku](https://twitter.com/murateku))
@@ -146,7 +174,7 @@ session2 については、残念ながら必要なファイルがインター�
 他にも Matsue.rb のメンバのプログラミングについて触れながら和やかに発表を終えられました。
 ![05_matsuerb.jpg]({{base}}{{site.baseurl}}/images/0051-MatsueRubyKaigi06Report/05_matsuerb.jpg)
 
-### スモウルビーでライブコーディング
+## スモウルビーでライブコーディング
 
 * 発表者
   * 本多展幸氏 ([@nobyuki](https://twitter.com/nobyuki))
@@ -182,7 +210,7 @@ session2 については、残念ながら必要なファイルがインター�
 
 プログラミング少年団やコーダー道場松江をきっかけとして、将来ハッカーが出てくることに期待ですね。
 
-### 来て、見て、感じた、日本、松江、Ruby、NaCl (パネルディスカッション)
+## 来て、見て、感じた、日本、松江、Ruby、NaCl (パネルディスカッション)
 
 * 発表者
   * レナト正氏
@@ -205,7 +233,7 @@ session2 については、残念ながら必要なファイルがインター�
 
 もうすぐインターン生活も終わります (2014 年末当時)。地球の裏側から何か Ruby に関連したリリースを正座して待ちながらも、こちらからも何か届くような事をしたいものです。
 
-### LT
+## LT
 
 本編で行われたスポンサートーク、懇親会での LT と合計 6 件の発表が行われました。
 
@@ -235,33 +263,10 @@ session2 については、残念ながら必要なファイルがインター�
     * [http://www.slideshare.net/gototgz/ruby-20141220](http://www.slideshare.net/gototgz/ruby-20141220)
 
 
-### ジャンケン大会
+## ジャンケン大会
 
 懇親会では[@KatoAtsue](https://github.com/KatoAtsue/)さんデザインの宍道湖モチーフにした Matsue.rb T シャツを競ってジャンケン大会が行われました。
 (T シャツは[株式会社 spice life さんのオリジナル T シャツ作成サービス tmix](http://tmix.jp)からご提供いただきました！)
 
 ![08_party01.jpg]({{base}}{{site.baseurl}}/images/0051-MatsueRubyKaigi06Report/08_party01.jpg) ![08_party02.jpg]({{base}}{{site.baseurl}}/images/0051-MatsueRubyKaigi06Report/08_party02.jpg)
-
-## 著者について
-
-### 西田 雄也 ([@nishidayuya](https://twitter.com/nishidayuya))
-
-もうすぐ「プログラマー 35 歳定年説」の該当プログラマ。
-
-### 佐田 明弘 ([@sada4](https://twitter.com/sada4))
-
-Matsue.rb にひっそりといるプログラマ。
-
-### 井上 裕之 ([@ino_h](https://twitter.com/ino_h))
-
-Ruby といろんなものをまぜるが好き。
-
-### 本多 展幸 ([@nobyuki](https://twitter.com/nobyuki))
-
-プログラミング教育おじさん
-
-### 橋本 将 ([@sho_hashimoto](https://twitter.com/sho_hashimoto))
-
-Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます
-
 

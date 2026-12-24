@@ -3,8 +3,13 @@ layout: post
 title: RegionalRubyKaigi レポート (78) 富山Ruby会議01 レポート
 short_title: RegionalRubyKaigi レポート (78) 富山Ruby会議01 レポート
 tags: 0061 regionalRubyKaigi
-post_author: noboru-i
 created_on: 2020-02-02
+authors:
+  - name: noboru-i
+    github: noboru-i
+    profile: |
+      石倉 昇 ([@noboru_i](https://twitter.com/noboru_i)) 富山Ruby会議01 写真係 兼 レポート係。
+      フルリモート会社員。
 ---
 {% include base.html %}
 
@@ -402,7 +407,3 @@ Toyama.rbをなぜ作ったのか？
 そこにコミュニティがなかったからさ！  
 富山では決して多くないRuby案件。 でもRubyが好きでもいいよね！
 
-## 著者について
-
-石倉 昇 ([@noboru_i](https://twitter.com/noboru_i)) 富山Ruby会議01 写真係 兼 レポート係。  
-フルリモート会社員。

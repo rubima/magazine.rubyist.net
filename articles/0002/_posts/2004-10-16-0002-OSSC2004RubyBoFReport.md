@@ -4,6 +4,12 @@ title: OSSC2004　Ruby BoF レポート
 short_title: OSSC2004　Ruby BoF レポート
 created_on: 2004-10-16
 tags: 0002 OSSC2004RubyBoFReport
+authors:
+  - name: 日本 Ruby の会 助田雅紀
+    profile: |
+      Ruby には、名前が ruby であった頃、BEGIN と END が無かった頃から、お世話
+      になってます。原稿を一つ書きました。これで安心して、自分のサイトでラ
+      ノベや猫やごはん……じゃなくて、ミステリの感想を書くことができます。
 ---
 {% include base.html %}
 
@@ -34,7 +40,7 @@ BoF 開始直前に日本 Ruby の会会長の高橋さんと話す機会があ�
 は残念です)。 
 
 ## BoF
-: ![0002-OSSC2004BoF.png]({{base}}{{site.baseurl}}/images/0002-OSSC2004RubyBoFReport/0002-OSSC2004BoF.png)
+![0002-OSSC2004BoF.png]({{base}}{{site.baseurl}}/images/0002-OSSC2004RubyBoFReport/0002-OSSC2004BoF.png)
 
 BoF は、高橋さんの [「日本 Ruby の会」](http://jp.rubyist.net/) 発足の
 挨拶、そして、 (高橋さんが気にしていた) Ruby を知っている人、使っている
@@ -165,13 +171,4 @@ Ruby のサンプルコード、初心者にも優しい解説が書かれてい
 るものが何かを考えるためのヒントも得られたのではないかと思います。 
 そういう意味で、日本 Ruby の会が企画した今回の BoF は、意義のあるものだっ
 たと言えるでしょう。
-
-## 著者について
-
-日本 Ruby の会 助田雅紀
-
-Ruby には、名前が ruby であった頃、BEGIN と END が無かった頃から、お世話
-になってます。原稿を一つ書きました。これで安心して、自分のサイトでラ
-ノベや猫やごはん……じゃなくて、ミステリの感想を書くことができます。
-
 

@@ -2,11 +2,16 @@
 layout: post
 title: RubyKaigi 2024 のトーク "Adding Security to Microcontroller Ruby" の日本語解説記事
 short_title: Adding Security to Microcontroller Ruby Ja
-tags: 0064
-post_author: 梶原 龍
-created_on: 2024-05-25
----
+tags: "0064"
+created_on: 2024-05-30
+authors:
+  - name: 梶原 龍
+    github: sylph01
+    profile: |
+      梶原 龍 (かじわら-りょう) といいます。インターネットでは sylph01 (しるふ-ぜろいち; だいたい数字の部分が省略して呼ばれがち) と名乗っています。デジタルアイデンティティとセキュリティにフォーカスしたフリーランスの Web プログラマをしております。また、W3C や IETF などの標準化団体にてインターネット標準の編集や実装に携わっていました/います。
 
+      趣味では音楽ゲーム (特に DDR) をしたり、オーケストラでファゴットを吹いたり、鉄道に乗ったり、キーボードを作ったりしています。
+---
 {% include base.html %}
 
 ## はじめに

@@ -4,6 +4,14 @@ title: Ruby ではじめるプログラミング 【第 1 回】
 short_title: Ruby ではじめるプログラミング 【第 1 回】
 created_on: 2004-10-16
 tags: 0002 FirstProgramming
+authors:
+  - name: だん
+    profile: |
+      dan at dgames dot jp
+
+      ゲームメーカーに勤めるゲームクリエイター。
+
+      最近までずっとコンシューマーゲームソフトの開発という閉じた世界にいた。この春からこっち、オープンソースというものに興味を持ちはじめオープンソースで面白いゲームが作れないかと[開発日記](http://www.dgames.jp/dan/)にて試行錯誤している。
 ---
 {% include base.html %}
 
@@ -25,7 +33,7 @@ __「今までプログラムには興味があったけど難しそうでなか
 プログラミングははじめてだけど HTML くらいなら知っているというような、ある程度コンピュータを使い慣れている方が対象です。
 
 ### プログラムは魔法！？
-: ![mage_s.png]({{base}}{{site.baseurl}}/images/0002-FirstProgramming/mage_s.png)
+![mage_s.png]({{base}}{{site.baseurl}}/images/0002-FirstProgramming/mage_s.png)
 
 プログラムはコンピュータを使う人にとって魔法です。その魔法は__○○○の血を引いた者にしか使うことのできない摩訶不思議な超能力__ではありません。決められたルールを覚えれば誰にでも唱えることのできる呪文です。
 
@@ -444,7 +452,7 @@ sleep(60) # 60秒間停止
 
 
 ### 演算
-: ![hebi_s.gif]({{base}}{{site.baseurl}}/images/0002-FirstProgramming/hebi_s.gif)
+![hebi_s.gif]({{base}}{{site.baseurl}}/images/0002-FirstProgramming/hebi_s.gif)
 
 プログラムの中では簡単に四則演算を行うことができます。次のプログラムを実行するとそれぞれの演算結果が表示されます。
 
@@ -548,7 +556,7 @@ puts num * 2
 {% endraw %}
 {% endhighlight %}
 
-: ![fat_s.png]({{base}}{{site.baseurl}}/images/0002-FirstProgramming/fat_s.png)
+![fat_s.png]({{base}}{{site.baseurl}}/images/0002-FirstProgramming/fat_s.png)
 
 プログラムを実行したら、数字を入力して Enter キーを押してください。例え
 ば 100 と入力すれば 200 という数字が表示されると思います。
@@ -832,7 +840,8 @@ end
 ```
 
 _※プログラムの各行の頭にある数字と縦棒は説明しやすくするための行番号なので、プログラムには書き込まないでくださいね。_
-: ![robo_s.png]({{base}}{{site.baseurl}}/images/0002-FirstProgramming/robo_s.png)
+
+![robo_s.png]({{base}}{{site.baseurl}}/images/0002-FirstProgramming/robo_s.png)
 
 3 行目で変数 r に 1 か 2 か 3 のどれかの数字が代入されます。6 行目と 8 行目ではじめてみる elsif というコードがあります。これは 4 行目の if に対応していて 4 行目の if の条件が成立しなかった場合に elsif までプログラムの処理がジャンプしてきます。 elsif の行までくると if 文と同じようにここで条件判定が行われます。つまりこの if から end までの処理はこういう意味です。 
 
@@ -1018,14 +1027,6 @@ exit 以外はこれまでに紹介した機能しか使っていないのでじ
 一行ずつ理解しながら読んでいけば頭の中でプログラムの流れをイメージすることができると思います。
 
 読者のみなさんもこのプログラムを参考にゲームブックプログラムを是非作ってみてください[^11]。乱数の機能を使えば新たなゲーム性をプラスすることもできるでしょう。
-
-## 著者について
-
-だん (dan at dgames dot jp)
-
-ゲームメーカーに勤めるゲームクリエイター。
-
-最近までずっとコンシューマーゲームソフトの開発という閉じた世界にいた。この春からこっち、オープンソースというものに興味を持ちはじめオープンソースで面白いゲームが作れないかと[開発日記](http://www.dgames.jp/dan/)にて試行錯誤している。
 
 ## Ruby ではじめるプログラミング 連載一覧
 

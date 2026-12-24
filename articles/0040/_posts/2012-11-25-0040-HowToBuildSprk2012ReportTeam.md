@@ -4,6 +4,13 @@ title: レポートチーム史上最大の作戦
 short_title: レポートチーム史上最大の作戦
 created_on: 2012-11-25
 tags: 0040 HowToBuildSprk2012ReportTeam
+authors:
+  - name: 前鼻 毅
+    github: sandinist
+    profile: |
+      @sandinist
+
+      [Ruby 札幌](http://ruby-sapporo.org/)、アジャイル札幌、[CLR/H](http://clr-h.jp/) で活動中。Ruby を使って開発するお仕事をしていたが、最近は Objective-C での開発が中心。Ruby Ruined My Life と感じる日々を過ごしている。
 ---
 {% include base.html %}
 
@@ -176,12 +183,6 @@ KaigiFreaks の配信班とレポート班の大きな目的は、会場に来�
 
 @hokkai7go
 : レポート班経験者をここまで量産できたなんて (しかも札幌で！) すごいと思います。レポートの質とスピードという相反する価値観にぶつかりながらも、よいチームとしてまとまっていく過程がとてもおもしろかったです。経験させてもらってありがとうございました。
-
-## 著者について
-
-前鼻毅 (@sandinist)
-
-[Ruby 札幌](http://ruby-sapporo.org/)、アジャイル札幌、[CLR/H](http://clr-h.jp/) で活動中。Ruby を使って開発するお仕事をしていたが、最近は Objective-C での開発が中心。Ruby Ruined My Life と感じる日々を過ごしている。
 
 ----
 

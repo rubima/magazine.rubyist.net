@@ -4,12 +4,23 @@ title: RegionalRubyKaigi レポート (12) Tokyu Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (12) Tokyu Ruby 会議 01
 created_on: 2010-03-16
 tags: 0029 TokyuRubyKaigi01Report regionalRubyKaigi
+authors:
+  - name: Rust/OGAWA
+    github: rust
+    profile: |
+      @conceal_rs
+
+      300 万人規模の携帯向けメーリングリストサービスを Ruby on Rails で構築・運用している人。
+
+      Tokyu.rb 所属と言うか主催
+
+      jpmobile / termtter のコミッターでもある。
 ---
 {% include base.html %}
 
 
 ## はじめに
-: ![01title.jpg]({{base}}{{site.baseurl}}/images/0029-TokyuRubyKaigi01Report/01title.jpg)
+![01title.jpg]({{base}}{{site.baseurl}}/images/0029-TokyuRubyKaigi01Report/01title.jpg)
 
 2009 年 11 月 29 日 (日)、「良い肉の日」に、Tokyu Ruby 会議 01 が開催されました。予想より多くの方に来ていただき、また多くの方に喋っていただけた、楽しい RegionalRubyKaigi となりました。
 
@@ -30,7 +41,7 @@ tags: 0029 TokyuRubyKaigi01Report regionalRubyKaigi
 :  35 人
 
 ### 開催の経緯と趣旨
-: ![02sake-and-foods.jpg]({{base}}{{site.baseurl}}/images/0029-TokyuRubyKaigi01Report/02sake-and-foods.jpg)
+![02sake-and-foods.jpg]({{base}}{{site.baseurl}}/images/0029-TokyuRubyKaigi01Report/02sake-and-foods.jpg)
 
 Tokyu Ruby 会議 01 は Tokyu.rb のスタッフによって企画立案され、RegionalRubyKaigi として開催されました。
 
@@ -48,7 +59,7 @@ Tokyu.rb と肉は切っても切り離せない関係だったので、この�
 * 酒の勢いでなるべく多くの方に発表していただくために、抽選 LT をおこなう。
 * サブ会場を用意して、LT らしく現地で資料作成やメイン会場の様子をまったりと楽しむことが出来るようにする。
 
-: ![03sub.jpg]({{base}}{{site.baseurl}}/images/0029-TokyuRubyKaigi01Report/03sub.jpg)
+![03sub.jpg]({{base}}{{site.baseurl}}/images/0029-TokyuRubyKaigi01Report/03sub.jpg)
 
 LT 大会はともかく、花見大会の様相を呈するなど、RegionalRubyKaigi に新たな風を巻き起こしたのではないかと少し思っています。
 またずっとサブ会場にいらした方もいて、それはそれで別の楽しみ方だったのではと思っています。
@@ -70,7 +81,7 @@ Tokyu Ruby 会議 01 は LT 大会ですが、普通に LT 大会を開催した
 : LT の中で一番良かったと思えるものに投票していただいて、その 1 位に選ばれた方に残り時間をすべて差し上げるので、喋りたいことを喋れと言う企画です。
 
 ### Accept LT の追加
-: ![04manzai.jpg]({{base}}{{site.baseurl}}/images/0029-TokyuRubyKaigi01Report/04manzai.jpg)
+![04manzai.jpg]({{base}}{{site.baseurl}}/images/0029-TokyuRubyKaigi01Report/04manzai.jpg)
 
 ところが Rubyist にあるまじき進行の良さにより、かなり時間に余裕ができてしまいました。
 そこでと言うわけではありませんが、抽選 LT のために準備してきた方がいらっしゃったようなので、Reject LT ならぬ Accept LT として、「喋りたいやつは紙に書いとけ！」というノリで当日募集を開始しました。すると総勢 12 名の方が応募すると言う事態に。
@@ -134,7 +145,7 @@ Ruby についてや、Ruby から飛び抜けた内容、また Rubyist に向�
 総勢 12 名の方が発表しました。なぜか資料が作りこまれている方や、LT の時に時間切れで喋りきれなかった内容を話す方、新プレゼン手法を披露する方までいらっしゃいました。
 
 ## まとめ
-: ![10sake.jpg]({{base}}{{site.baseurl}}/images/0029-TokyuRubyKaigi01Report/10sake.jpg)
+![10sake.jpg]({{base}}{{site.baseurl}}/images/0029-TokyuRubyKaigi01Report/10sake.jpg)
 
 どちらかと言えば思いつきで始まった Tokyu.rb と Tokyu Ruby 会議 01 ですが、終わってみれば会場に来ていた方のほとんどが前で話すかスタッフだったと言う、非常に珍しい RegionalRubyKaigi となりました。やはり酒と肉の力は偉大だと、スタッフ一同、思いを強くした次第です。
 
@@ -147,16 +158,5 @@ Tokyu.rb は東急沿線に住まう Rubyist の憩いの場として 1.5 ヶ月
 東急沿線でなくとも乗り入れ線沿線や、職場が沿線だったりする方も、もっと言えば誰でも参加可能です。お気軽にお越しください。
 
 * [Tokyu.rb](http://qwik.jp/tokyurb)
-
-
-## 著者について
-
-### Rust/OGAWA (@conceal_rs)
-
-300 万人規模の携帯向けメーリングリストサービスを Ruby on Rails で構築・運用している人。
-
-Tokyu.rb 所属と言うか主催
-
-jpmobile / termtter のコミッターでもある。
 
 

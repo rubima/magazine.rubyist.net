@@ -1,0 +1,13 @@
+{%- comment -%} 著者表記。include.authors（author_list）か include.post を渡す。
+    wide=true: 1 名「A」/ 2 名「A・B」/ 3 名以上「A ほか」。wide=false: 2 名以上は「A ほか」。
+    改行を出さない（号の目次は Markdown の中に置かれるので、空行が入ると段落が割れる） {%- endcomment -%}
+{%- assign authors = include.authors | default: include.post.author_list -%}
+{%- assign first = authors | first -%}
+{%- if first -%}
+{%- if include.wide and authors.size >= 2 -%}
+<span class="chip-stack">{%- for a in authors limit:2 -%}{% include author_face.html a=a %}{%- endfor -%}</span>
+{%- if authors.size == 2 -%}<span class="chip-name">{%- include author_names.html authors=authors -%}</span>{%- else -%}<span class="chip-name">{{ first.name }} ほか</span>{%- endif -%}
+{%- else -%}
+{%- include author_face.html a=first -%}<span class="chip-name">{{ first.name }}{% if authors.size > 1 %} ほか{% endif %}</span>
+{%- endif -%}
+{%- endif -%}

@@ -3,8 +3,15 @@ layout: post
 title: RegionalRubyKaigi レポート (93) ながらRuby会議01
 short_title: RegionalRubyKaigi レポート (93) ながらRuby会議01
 tags: 0066 regionalRubyKaigi NagaraRubyKaigi01Report
-post_author: ながらRuby会議 実行委員会
 created_on: 2026-05-13
+authors:
+  - name: 湊
+    github: ueferi
+    profile: |
+      [@ueferi](https://github.com/ueferi)
+
+      - ながらRuby会議01実行委員。nagara.rbメンバー。
+      - X: [@ueferi](https://x.com/ueferi)
 ---
 {% include base.html %}
 
@@ -115,7 +122,7 @@ luccafortさんは[関西Ruby会議 08](https://regional.rubykaigi.org/kansai08/
 
 この問題を解決するために登場したのが[CocoaPods](https://cocoapods.org/)です。依存関係の解決からダウンロード、Xcodeプロジェクトへの統合までを自動化してくれるパッケージマネージャーで、RubyGemsやBundlerを手本に設計されました。実装言語もRubyです。
 
-[nomad-cli](https://nomad-cli.com/)や[fastlane](https://fastlane.tools/)など、その後に登場したツールも Rubyの影響を強く受けています。当時のiOS ツール開発者にはRubyやRailsの経験者が多かったことが背景にあるようです。
+[nomad-cli](https://github.com/nomad-cli)や[fastlane](https://fastlane.tools/)など、その後に登場したツールも Rubyの影響を強く受けています。当時のiOS ツール開発者にはRubyやRailsの経験者が多かったことが背景にあるようです。
 
 ### Rubyへの恩返し
 
@@ -259,8 +266,3 @@ RuboCopコミッターとして毎日OSSに関わり続けているKoichi ITOさ
 
 ご参加いただいた皆さま、スポンサーの皆さま、そして日本Rubyの会の皆さま、本当にありがとうございました！
 
-## 著者紹介
-
-- **湊（[@ueferi](https://github.com/ueferi)）**
-  - ながらRuby会議01実行委員。nagara.rbメンバー。
-  - X: [@ueferi](https://x.com/ueferi)

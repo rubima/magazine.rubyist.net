@@ -4,6 +4,16 @@ title: 詳解! test-all 並列化
 short_title: 詳解! test-all 並列化
 created_on: 2011-04-05
 tags: 0033 ParallelizeTestAll
+authors:
+  - name: Shota Fukumori
+    github: sorah
+    profile: |
+      Shota Fukumori (sora_h)。
+      小学六年から Rubyist、中二で最年少 Ruby コミッタ、この記事が公開されるころには中三の予定。
+      また「Ruby の C 実装を一番知らないコミッタ」3 代目を襲名。
+      iOS アプリなどを作っているのでよければ買ってください ([http://itunes.apple.com/jp/app/bm-wifi-info/id410107488](http://itunes.apple.com/jp/app/bm-wifi-info/id410107488) とか)。
+
+      Twitter: [@sora_h](http://twitter.com/sora_h)、Profile: [http://sorah.cosmio.net/](http://sorah.cosmio.net/)、Blog: [http://codnote.net/](http://codnote.net/)
 ---
 {% include base.html %}
 
@@ -970,15 +980,6 @@ mrkn 氏には、アドバイスやデータ計測などでご協力いただき
 では。
 
 2011年3月 こたつにて
-
-## 著者について
-
-Shota Fukumori (sora_h)。
-小学六年から Rubyist、中二で最年少 Ruby コミッタ、この記事が公開されるころには中三の予定。
-また「Ruby の C 実装を一番知らないコミッタ」3 代目を襲名。
-iOS アプリなどを作っているのでよければ買ってください ([http://itunes.apple.com/jp/app/bm-wifi-info/id410107488](http://itunes.apple.com/jp/app/bm-wifi-info/id410107488) とか)。
-
-Twitter: [@sora_h](http://twitter.com/sora_h)、Profile: [http://sorah.cosmio.net/](http://sorah.cosmio.net/)、Blog: [http://codnote.net/](http://codnote.net/)
 
 ----
 

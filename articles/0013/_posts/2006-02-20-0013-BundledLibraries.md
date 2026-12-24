@@ -4,6 +4,12 @@ title: 標準添付ライブラリ紹介 【第 7 回】 net/http
 short_title: 標準添付ライブラリ紹介 【第 7 回】 net/http
 created_on: 2006-02-20
 tags: 0013 BundledLibraries
+authors:
+  - name: cuzic
+    github: cuzic
+    profile: |
+      cuzic は ここ Rubyist Magazine で Win32OLE 活用法を書いていました。
+      Ruby 関西というコミュニティで、Ruby 勉強会＠関西という活動をやっています。
 ---
 {% include base.html %}
 
@@ -650,11 +656,6 @@ robots.txt や &lt;meta name="robots"...&gt; を尊重することなど、マ�
 * [Ruby リファレンスマニュアル - open-uri](http://www.ruby-lang.org/ja/man/?cmd=view;name=open-uri)
 * {% isbn('4873111870', 'Spidering Hacks') %}
 
-
-## 著者について
-
-cuzic は ここ Rubyist Magazine で Win32OLE 活用法を書いていました。
-Ruby 関西というコミュニティで、Ruby 勉強会＠関西という活動をやっています。
 
 ## 標準添付ライブラリ紹介 連載一覧
 

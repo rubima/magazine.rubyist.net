@@ -4,6 +4,13 @@ title: 海外記事翻訳シリーズ 【第 1 回】 RSpec ベストプラク�
 short_title: 海外記事翻訳シリーズ 【第 1 回】 RSpec ベストプラクティス
 created_on: 2011-01-31
 tags: 0032 TranslationArticle
+authors:
+  - name: Jared Carroll
+  - name: 桑田誠
+    github: kwatch
+    role: 訳
+    profile: |
+      桑田誠。RSpecより「alias eq assert_equal」のほうが好き。
 ---
 {% include base.html %}
 
@@ -378,9 +385,3 @@ end
 ### まとめ
 
 本記事では、誰にとっても読みやすくて分かりやすい仕様を書くことに関するプラクティスを紹介しました。目標は、実行してパスするだけでなく、その出力結果がアプリケーションを完全に定義しているようなスペックを書くことです。ひとつひとつの小さなステップの積み重ねが、ゴールに向かうことを助けてくれます。私たちはもっと良い方法を引き続き学んでいるところです。あなたの RSpec ベストプラクティスはどのようなものでしょうか？
-
-### 訳者について
-
-桑田誠。RSpecより「alias eq assert_equal」のほうが好き。
-
-

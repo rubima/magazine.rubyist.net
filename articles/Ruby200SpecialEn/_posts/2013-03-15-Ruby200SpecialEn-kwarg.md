@@ -3,6 +3,11 @@ layout: post
 title: Ruby 2.0.0： Keyword arguments
 short_title: Ruby 2.0.0： Keyword arguments
 tags: Ruby200SpecialEn kwarg
+authors:
+  - name: Yusuke Endoh
+    github: mame
+  - name: Leonard Chin
+    role: 訳
 ---
 {% include base.html %}
 

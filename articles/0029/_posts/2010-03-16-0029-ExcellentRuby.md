@@ -4,6 +4,16 @@ title: VBA より便利で手軽 Excel 操作スクリプト言語「Ruby」へ�
 short_title: VBA より便利で手軽 Excel 操作スクリプト言語「Ruby」へのお誘い (後編)
 created_on: 2010-03-16
 tags: 0029 ExcellentRuby
+authors:
+  - name: こしばとしあき
+    github: bash0C7
+    profile: |
+      ![bash0C7.jpg]({{base}}{{site.baseurl}}/images/0029-ExcellentRuby/bash0C7.jpg)
+
+      * 計画管理と設計が好きなソフトウェア技術者。Ruby &amp; Excel 使い。
+      * ブログ : [http://d.hatena.ne.jp/bash0C7/](http://d.hatena.ne.jp/bash0C7/)
+      * twitter : [http://twitter.com/bash0C7](http://twitter.com/bash0C7)
+      * github : [http://github.com/bash0C7/](http://github.com/bash0C7/)
 ---
 {% include base.html %}
 
@@ -156,19 +166,13 @@ target_row = (key).Row
 
 Excel を使うクラスは1つに集中するとビジネスロジックと Excel そのものは直接関わらなくなります。しかし (当然ながら) Excel を使っているクラスとビジネスロジックとは密接に関連した状態です。
 
-<br /><br />
 ![tight_coupling.png]({{base}}{{site.baseurl}}/images/0029-ExcellentRuby/tight_coupling.png)
-
-<br /><br />
 
 そこで、ビジネスロジックを実装したクラスと、Excel を使っているクラスとの関連を切り離してしまいましょう。
 
 具体的には、Excel 利用を担当するプログラムと、ビジネスロジックを担当するプログラムを別に作ります。この 2 プログラム間のインターフェイスとして、YAML や XML など Ruby の標準添付クラスで扱えるファイルを用います。
 
-<br /><br />
 ![loose_coupling.png]({{base}}{{site.baseurl}}/images/0029-ExcellentRuby/loose_coupling.png)
-
-<br /><br />
 
 このようにすると、プログラムレベルで再利用できるため、様々なバッチファイルやシェルスクリプトからユーティリティとして扱う事ができ、大変便利です。
 
@@ -189,17 +193,6 @@ Excel を使うクラスは1つに集中するとビジネスロジックと Exc
 同様の考え方やテクニックは、Excel の他に Word や PowerPoint など、他のソフトウェアに対して適用が可能です。是非、自分なり活用方法を編み出して、可能であればその成果を公開して下さい。
 
 __Happy Exceling!__
-
-## 著者について
-
-### こしば としあき
-![bash0C7.jpg]({{base}}{{site.baseurl}}/images/0029-ExcellentRuby/bash0C7.jpg)
-
-* 計画管理と設計が好きなソフトウェア技術者。Ruby &amp; Excel 使い。
-* ブログ : [http://d.hatena.ne.jp/bash0C7/](http://d.hatena.ne.jp/bash0C7/)
-* twitter : [http://twitter.com/bash0C7](http://twitter.com/bash0C7)
-* github : [http://github.com/bash0C7/](http://github.com/bash0C7/)
-
 
 ## 参考資料
 

@@ -1,0 +1,59 @@
+# 開巻(kaikan): 新しい号の最初の記事が push されたら、WIP index の PR を自動で出す
+#
+# 仕組み:
+#   1. articles/NNNN/_posts/ に記事はあるが *-index.md が無い号を tools/kaikan.rb が検出
+#   2. WIP index（編集中の号ページ）を生成して PR を作成
+#   3. 編集部はマージするだけ（= 開巻の儀式がマージボタン1個になる）
+#
+# ※ 直接 push（PR なし全自動）にしたい場合は create-pull-request ステップを
+#    `git commit && git push` に置き換えるだけでよい。
+
+name: kaikan (auto WIP index)
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "articles/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# 同じベースの保留中 PR を更新する。push が重なっても同じ枝を同時に書き換えない
+concurrency:
+  group: kaikan-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  kaikan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 開巻すべき号を探して WIP index を生成
+        id: kaikan
+        run: |
+          MISSING=$(ruby tools/kaikan.rb --check)
+          echo "missing=${MISSING}" >> "$GITHUB_OUTPUT"
+          if [ -n "${MISSING}" ]; then
+            ruby tools/kaikan.rb
+          fi
+
+      - name: WIP index の PR を作成
+        if: steps.kaikan.outputs.missing != ''
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: kaikan/${{ github.ref_name }}-wip-indexes
+          title: "🚧 開巻: ${{ steps.kaikan.outputs.missing }} 号の WIP index を追加"
+          commit-message: "🚧 開巻: ${{ steps.kaikan.outputs.missing }} 号の WIP index を追加"
+          body: |
+            新しい号の最初の記事が公開されたので、編集中の号ページ（WIP index）を用意しました。
+
+            - 対象号: ${{ steps.kaikan.outputs.missing }}
+            - マージすると対象号ごとの `articles/<号数>/index.html` が「🚧 編集中」の号ページとして公開されます
+            - 公開済みの記事は自動で目次に並びます（著者の追加作業はありません)
+            - 記事が揃ったら、巻頭言と `articles_in_volume`（紹介文）を書いて `wip: true` を外せば正式リリースです
+
+            :crab: この PR は kaikan workflow が自動で作成しました

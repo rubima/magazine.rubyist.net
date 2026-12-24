@@ -4,11 +4,11 @@ title: RegionalRubyKaigi レポート (03) 関西 Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (03) 関西 Ruby 会議 01
 created_on: 2009-02-07
 tags: 0025 KansaiRubyKaigi01Report regionalRubyKaigi
+authors:
+  - name: こなみ
 ---
 {% include base.html %}
 
-
-## {% post_title articles/0025/2009-02-07-0025-KansaiRubyKaigi01Report %}
 
 書いた人：こなみ (各プログラムのログおよび KOF 関連の記事を参考にして再構成しています)
 

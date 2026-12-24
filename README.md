@@ -18,16 +18,21 @@
 
 [CONTRIBUTING.md](/CONTRIBUTING.md)をお読みいただき、ぜひ可能な形でるびまの運営にご協力ください！
 
+## デザイン
+
+サイトの見た目の拠りどころは [DESIGN.md](/DESIGN.md)（コンセプト・五箇条・共通の部品）です。
+部品・トークン・本文の組み・るびまくん・ブレークポイントのデザイン見本は、プレビュー配信の `/proto/` や手元ビルド（`bundle exec ruby proto/build.rb serve`）で確かめられます（詳細は [proto/README.md](/proto/README.md)）。
+
 ## るびまの進行プロセス
 
-[/doc/editing_process.md](/doc/editing_process.md) ⚠️ 整備中
+[/doc/editing_process.md](/doc/editing_process.md)
 
 ### リリース方法
 
 次の手順で行います。
 
-1. 受け付けたリリース対象の記事の Pull Request を merge します。
-2. 号数に相当する表紙を作成し、Pull Request を master 向けに作成したのち merge します。
+1. 受け付けたリリース対象の記事の Pull Request を merge します（新しい号の最初の記事を merge すると、編集中（WIP）の号ページの Pull Request が自動で作成されます）。
+2. 号の記事が揃ったら、表紙と編集後記を整えて刊行（Ship）の Pull Request を master 向けに作成したのち merge します。
 
 GitHub Actions を利用して master にマージされたものから github pages にて公開されます。
 

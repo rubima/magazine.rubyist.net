@@ -4,6 +4,15 @@ title: 式と文、評価と実行、そして副作用 ―― プログラム�
 short_title: 式と文、評価と実行、そして副作用 ―― プログラムはいかにして動くのか【前編】
 created_on: 2012-09-05
 tags: 0039 ExpressionAndStatement
+authors:
+  - name: 郡司啓
+    github: gunjisatoshi
+    profile: |
+      [@gunjisatoshi](http://twitter.com/gunjisatoshi/)
+
+      <span id="郡司啓-gunjisatoshi"></span>
+
+      [Asakusa.rb](http://asakusa.rubyist.net/) の花火担当（と言いつつ告知が遅れて今年の花火大会は人が集まりませんでした。すみません）。Asakusa.rb は毎週火曜日 19:30 頃から東京下町のどこかで開催されていますので、お近くをお通りの方は是非お立ち寄りを。
 ---
 {% include base.html %}
 
@@ -454,12 +463,6 @@ Python では式と文は明確に分かれていて、式を書かないとい�
 
 
 後編ではそのあたりを中心に説明したいと思います。お楽しみに。
-
-## 著者について
-
-### 郡司啓 ([@gunjisatoshi](http://twitter.com/gunjisatoshi/))
-
-[Asakusa.rb](http://asakusa.rubyist.net/) の花火担当（と言いつつ告知が遅れて今年の花火大会は人が集まりませんでした。すみません）。Asakusa.rb は毎週火曜日 19:30 頃から東京下町のどこかで開催されていますので、お近くをお通りの方は是非お立ち寄りを。
 
 ## 式と文、評価と実行、そして副作用 ―― プログラムはいかにして動くのか 連載一覧
 

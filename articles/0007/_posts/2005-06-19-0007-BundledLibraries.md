@@ -4,6 +4,15 @@ title: 標準添付ライブラリ紹介 【第 1 回】 XMLRPC4R
 short_title: 標準添付ライブラリ紹介 【第 1 回】 XMLRPC4R
 created_on: 2005-06-19
 tags: 0007 BundledLibraries
+authors:
+  - name: 西山
+    github: znz
+    profile: |
+      西山和広。
+      [Ruby hotlinks 五月雨版](http://www.rubyist.net/~kazu/samidare/)
+      や
+      [Ruby リファレンスマニュアル](http://www.ruby-lang.org/ja/man/)
+      のメンテナをやっています。
 ---
 {% include base.html %}
 
@@ -541,14 +550,6 @@ XMLRPC4R 以外のライブラリについては本当に簡単に紹介する�
 * [dRuby](http://www.druby.org/ilikeruby/druby.html)
 * [soap4r - Trac](http://dev.ctor.org/soap4r) (英語)
 
-
-## 著者について
-
-西山和広。
-[Ruby hotlinks 五月雨版](http://www.rubyist.net/~kazu/samidare/)
-や
-[Ruby リファレンスマニュアル](http://www.ruby-lang.org/ja/man/)
-のメンテナをやっています。
 
 ## 標準添付ライブラリ紹介 連載一覧
 

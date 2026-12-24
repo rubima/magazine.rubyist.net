@@ -4,6 +4,9 @@ title: 東京 Ruby 会議 11 運営記録
 short_title: 東京 Ruby 会議 11 運営記録
 created_on: 2016-08-21
 tags: 0054 TokyoRubyKaigi11OrganizeReport
+authors:
+  - name: 笹田耕一
+    github: ko1
 ---
 {% include base.html %}
 

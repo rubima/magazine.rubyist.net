@@ -3,6 +3,11 @@ layout: post
 title: Ruby 2.0.0： GC improvements
 short_title: Ruby 2.0.0： GC improvements
 tags: Ruby200SpecialEn gc
+authors:
+  - name: nari
+    github: authorNari
+  - name: Makoto
+    role: 訳
 ---
 {% include base.html %}
 

@@ -4,6 +4,44 @@ title: RegionalRubyKaigi レポート (61) 松江 Ruby 会議 08
 short_title: RegionalRubyKaigi レポート (61) 松江 Ruby 会議 08
 created_on: 2017-08-27
 tags: 0056 MatsueRubyKaigi08Report regionalRubyKaigi
+authors:
+  - name: sada4
+    github: sada
+    profile: |
+      佐田 明弘 ([@sada4](https://twitter.com/sada4))
+
+      Matsue.rbにひっそりといるプログラマ。
+  - name: nishidayuya
+    github: nishidayuya
+    profile: |
+      西田 雄也 ([@nishidayuya](https://twitter.com/nishidayuya))
+
+      プログラマ。
+      Redmineは職場ではもちろん、結婚式のタスク管理以降、家族でも使っている。
+      2014-12に [redmine_text_format_converter](https://github.com/nishidayuya/redmine_text_format_converter) というプラグインを開発し、Redmineの書式をTextileからMarkdownに変換して管理下の全てのプロジェクトをMarkdownへ移行させました。
+  - name: sho_hashimoto
+    github: sho-h
+    profile: |
+      橋本 将 ([@sho_hashimoto](https://twitter.com/sho_hashimoto))
+
+      Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます。
+  - name: nobyuki
+    github: nobyuki
+    profile: |
+      本多 展幸 ([@nobyuki](https://twitter.com/nobyuki))
+
+      プログラミング教育おじさん。
+  - name: tomo-k
+    github: tomo-k
+    profile: |
+      木村 友哉([@tomo-k](https://github.com/tomo-k))
+
+      Apple 信者な Rubyist。
+  - name: ino_h
+    profile: |
+      井上 裕之 ([@ino_h](https://twitter.com/ino_h))
+
+      Rubyといろんなものをまぜるが好き。
 ---
 {% include base.html %}
 
@@ -472,33 +510,4 @@ p result
 ### その他、ご協力いただいた企業様
 
 [株式会社 ティーエム21](http://www.tm-21.co.jp/), [株式会社ネットワーク応用通信研究所](http://www.netlab.jp/), [フェンリル株式会社](http://www.fenrir-inc.com/), [株式会社Misoca](https://www.misoca.jp), [株式会社島根情報処理センター](http://www.sjc-inc.co.jp), [ファーエンドテクノロジー株式会社](https://www.farend.co.jp), [株式会社八雲ソフトウェア](http://8clouds.co.jp/), [株式会社日本ハイソフト](http://www.jhsc.co.jp/)
-
-## 著者について
-
-### 西田 雄也 ([@nishidayuya](https://twitter.com/nishidayuya))
-
-プログラマ。
-Redmineは職場ではもちろん、結婚式のタスク管理以降、家族でも使っている。
-2014-12に [redmine_text_format_converter](https://github.com/nishidayuya/redmine_text_format_converter) というプラグインを開発し、Redmineの書式をTextileからMarkdownに変換して管理下の全てのプロジェクトをMarkdownへ移行させました。
-
-### 佐田 明弘 ([@sada4](https://twitter.com/sada4))
-
-Matsue.rbにひっそりといるプログラマ。
-
-### 井上 裕之 ([@ino_h](https://twitter.com/ino_h))
-
-Rubyといろんなものをまぜるが好き。
-
-### 本多 展幸 ([@nobyuki](https://twitter.com/nobyuki))
-
-プログラミング教育おじさん。
-
-### 木村 友哉([@tomo-k](https://github.com/tomo-k))
-
-Apple 信者な Rubyist。
-
-### 橋本 将 ([@sho_hashimoto](https://twitter.com/sho_hashimoto))
-
-Matsue.rb の雑用係。[定例会](http://matsue.rubyist.net/about_us/#matsuerb)にはだいたい出席してます。
-
 

@@ -3,6 +3,12 @@ layout: post
 title: Ruby 2.0.0： Release Progress
 short_title: Ruby 2.0.0： Release Progress
 tags: Ruby200SpecialEn release
+authors:
+  - name: Yusuke Endoh
+    github: mame
+  - name: Shota Fukumori
+    github: sorah
+    role: 訳
 ---
 {% include base.html %}
 
@@ -64,8 +70,8 @@ Finally we started 2.0.0 development. People seem to not work until a deadline a
 I didn't see any problems with setting deadlines loosely. This lesson will take effect later.
 
 ## Spring and Summer 2012: Reviewing feature requests
-: ![dm1.jpg]({{base}}{{site.baseurl}}/images/Ruby200SpecialEn-release/dm1.jpg)
-: ![dm2.jpg]({{base}}{{site.baseurl}}/images/Ruby200SpecialEn-release/dm2.jpg)
+![dm1.jpg]({{base}}{{site.baseurl}}/images/0041-200Special-release/dm1.jpg)
+![dm2.jpg]({{base}}{{site.baseurl}}/images/0041-200Special-release/dm2.jpg)
 
 As the deadline approached I organized an offline meeting to discuss feature requests for 2.0.0. ([[ruby-dev:45708]](http://blade.nagaokaut.ac.jp/cgi-bin/scat.rb/ruby/ruby-dev/45708))
 I requested an 1 page slide to introduce each feature request and we discussed the feature requests as we viewed the slides.

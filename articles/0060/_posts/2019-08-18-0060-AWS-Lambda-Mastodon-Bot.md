@@ -2,9 +2,16 @@
 layout: post
 title: AWS Lambdaで作るサーバーレス Mastodon Bot
 short_title: AWS Lambdaで作るサーバーレス Mastodon Bot
-tags: 0060
-post_author: S.H.
-created_on: 2019年8月18日
+tags: "0060"
+created_on: 2019-08-18
+authors:
+  - name: S.H.
+    github: S-H-GAMELINKS
+    profile: |
+      S.H. (平岡 瞬) Mastodon: [@S_H_](https://gamelinks007.net/@S_H_) blog: [ゲームリンクスの徒然なる日常](https://gamelinks007.hatenablog.com/) GitHub: [S-H-GAMELINKS](https://github.com/S-H-GAMELINKS)
+
+      RubyとC++が好きな人。株式会社侍にてRailsとか教えています。
+      趣味でMastodonの周辺サービスとか色々やってます。
 ---
 {% include base.html %}
 
@@ -306,9 +313,3 @@ AWS Lamndaの先ほど作成したbot関数の画面を開きます。**関数�
 
 意外と簡単に定期実行のBotは作成できますので、皆さんも是非Botを作成してみてください。
 
-## 著者について
-
-S.H. (平岡 瞬) Mastodon: [@S_H_](https://gamelinks007.net/@S_H_) blog: [ゲームリンクスの徒然なる日常](https://gamelinks007.hatenablog.com/) GitHub: [S-H-GAMELINKS](https://github.com/S-H-GAMELINKS)
-
-RubyとC++が好きな人。株式会社侍にてRailsとか教えています。
-趣味でMastodonの周辺サービスとか色々やってます。

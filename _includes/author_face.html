@@ -1,0 +1,13 @@
+{%- comment -%} 著者のアバターひとつ。a = author_list の要素。アバターが無い・読めない時は頭文字の丸 {%- endcomment -%}
+{%- assign a = include.a -%}
+{%- capture face_src -%}
+  {%- if a.icon -%}{{ base }}{{ site.baseurl }}{{ a.icon }}
+  {%- elsif a.github -%}https://github.com/{{ a.github }}.png?size=48
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign face_src = face_src | strip -%}
+{%- if face_src != '' -%}
+<img src="{{ face_src }}" alt="" loading="lazy" data-initial="{{ a.initial | escape }}" onerror="var s=document.createElement('span');s.className='noface';s.textContent=this.dataset.initial;this.replaceWith(s)">
+{%- else -%}
+<span class="noface">{{ a.initial | escape }}</span>
+{%- endif -%}

@@ -1,0 +1,19 @@
+{%- comment -%} シリーズ一覧の一枚。include.s に _data/series.yml の 1 エントリ {%- endcomment -%}
+{%- assign sr_posts = site.data.home.series_posts[include.s.tag] -%}
+{%- assign sr_new = sr_posts | first -%}
+{%- assign sr_shown = sr_posts | slice: 0, 4 -%}
+{%- capture sr_href %}{{ base }}{{ site.baseurl }}/series/{{ include.s.tag }}/{% endcapture -%}
+<section class="series-row">
+  <h3 class="series-row-title"><a class="title-link" href="{{ sr_href }}">{% include title_tail.html text=include.s.title %}</a></h3>
+  <p class="series-row-desc">{{ include.s.description }}</p>
+  <div class="series-row-posts">
+  {%- for p in sr_shown %}
+    {%- if p.first_image %}{% assign sr_text = false %}{% else %}{% assign sr_text = true %}{% endif %}
+    {% include home/card.html post=p trim=include.s.title nothumb=sr_text summary=sr_text noauthor=true end_rule=forloop.last %}
+  {%- endfor %}
+  </div>
+  <div class="series-row-foot">
+    <p class="series-row-meta">{{ sr_posts | size }} 本{% if sr_new %} · 最新 {{ sr_new.published_on | slice: 0, 7 }}{% endif %}</p>
+    <a class="section-more" href="{{ sr_href }}">すべて読む{% include icon_chevron.html %}</a>
+  </div>
+</section>

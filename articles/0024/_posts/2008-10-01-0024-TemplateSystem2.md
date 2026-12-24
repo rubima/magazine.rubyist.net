@@ -4,6 +4,9 @@ title: テンプレートシステム入門 (2) 基礎編
 short_title: テンプレートシステム入門 (2) 基礎編
 created_on: 2008-10-01
 tags: 0024 TemplateSystem2
+authors:
+  - name: 桑田誠
+    github: kwatch
 ---
 {% include base.html %}
 
@@ -414,8 +417,6 @@ print eruby.result(create_binding(list))
 |  独立した別ファイル          |  [Kwartz](http://www.kuwata-lab.com/kwartz/)           |  [CGIKit](http://cgikit.sourceforge.jp/cgi-bin/ja/index.cgi?FrontPage), [Tapestry](http://tapestry.apache.org/)[^6], [Mayaa](http://mayaa.seasar.org/)|
 |---|---|---|
 
-
-　
 
 ## デザイナーとプログラマーが協業するために必要なこと
 

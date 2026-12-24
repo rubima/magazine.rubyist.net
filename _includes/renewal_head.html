@@ -1,0 +1,46 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- comment -%} 計測は本番のビルド（GitHub Pages の JEKYLL_ENV=production）だけ。手元と試作（site.staging）の閲覧を本番の数字に混ぜない {%- endcomment %}
+  {%- if jekyll.environment == "production" and site.staging != true %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FLTF5ZZGHM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FLTF5ZZGHM');
+  </script>
+  {%- endif %}
+  {%- capture page_full_title %}{{ page.title }}{% if page.headline %}：{{ page.headline }}{% endif %}{% endcapture %}
+  <title>{% if page.title %}{{ page_full_title | escape }} - {{ site.title }}{% else %}{{ site.title | escape }}{% endif %}</title>
+  {%- comment -%} 本文の抜粋（excerpt）は 1 行目の base.html の include だけで空になるので使わない {%- endcomment -%}
+  {%- assign meta_desc = page.summary | default: site.description | strip_newlines | strip %}
+  <meta name="description" content="{{ meta_desc | escape }}">
+  <meta property="og:description" content="{{ meta_desc | escape }}">
+  <meta property="og:title" content="{% if page.title %}{{ page_full_title | escape }}{% else %}{{ site.title | escape }}{% endif %}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  {% if page.wip or site.staging %}<meta name="robots" content="noindex">
+  {% endif %}<meta property="og:type" content="{% if page.id %}article{% else %}website{% endif %}">
+  {%- comment -%} 記事と号の目次は一枚ずつ、それ以外のページと未生成の間は default.jpg。どれも tools/generate_ogp.rb が焼く {%- endcomment %}
+  {% assign ogp_slug = page.ogp_image | default: 'default' -%}
+  <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/images/ogp/{{ ogp_slug }}.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url }}">
+  {%- comment -%} 選んだ配色を CSS より先に当てる（後からだと一瞬 OS の色で光る）。キーと値は js/renewal.js と揃える {%- endcomment %}
+  {%- comment %} JS が動く時だけ隠す飾りを最初の描画から隠すため、描画前に <html> へ js の印を付ける {%- endcomment %}
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('rubima-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&family=Zen+Old+Mincho:wght@600;700&family=Noto+Serif:ital,wght@0,400..700;1,400..700&family=Noto+Serif+JP:wght@400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+  <link href="{{base}}{{ site.baseurl }}/css/renewal.css" rel="stylesheet" type="text/css">
+  <link rel="canonical" href="{{ page.url | prepend: site.baseurl | prepend: site.url }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | prepend: site.baseurl | prepend: site.url }}">
+  {%- comment -%} ico の 16px だけは目を大きく焼き直してある（原寸だと白目と黒目が灰色に潰れる）。ico を sizes="any" にすると Chrome が SVG より ico を選ぶので 32x32 と宣言する {%- endcomment %}
+  <link rel="icon" href="{{base}}{{ site.baseurl }}/favicon.ico" sizes="32x32">
+  <link rel="icon" href="{{base}}{{ site.baseurl }}/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{base}}{{ site.baseurl }}/apple-touch-icon.png">
+  <link rel="manifest" href="{{base}}{{ site.baseurl }}/site.webmanifest">
+  <script src="{{base}}{{ site.baseurl }}/js/renewal.js" defer></script>
+</head>

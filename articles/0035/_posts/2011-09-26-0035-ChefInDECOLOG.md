@@ -4,6 +4,10 @@ title: Chef でサーバ管理を楽チンにしよう！ (第 1 回)
 short_title: Chef でサーバ管理を楽チンにしよう！ (第 1 回)
 created_on: 2011-09-26
 tags: 0035 ChefInDECOLOG
+authors:
+  - name: 諸富洋
+    profile: |
+      諸富　洋。モバイル向けブログサイト「DECOLOG ( [http://dclog.jp/](http://dclog.jp/) ) 」を運営するミツバチワークス株式会社 ( [http://www.328w.co.jp/](http://www.328w.co.jp/) ) の中の人。@164c。DECOLOG TECH BLOG ( [http://tech.dclog.jp/](http://tech.dclog.jp/) ) 。
 ---
 {% include base.html %}
 
@@ -354,9 +358,4 @@ sudo chef-solo -c /path/to/solo.rb -j /path/to/chef.json
 
 今回は非常にかんたんな内容でしたが、chef の有用さが想像できましたでしょうか。
 といっても、やはりツールにしかすぎませんので、肝心なのは使いようだと思います。現状の人的リソースや抱えているタスク、そして今後の展開などを踏まえた上で「使えそう」と思うことがあれば、chef は是非オススメのツールです。
-
-## 著者について
-
-諸富　洋。モバイル向けブログサイト「DECOLOG ( [http://dclog.jp/](http://dclog.jp/) ) 」を運営するミツバチワークス株式会社 ( [http://www.328w.co.jp/](http://www.328w.co.jp/) ) の中の人。@164c。DECOLOG TECH BLOG ( [http://tech.dclog.jp/](http://tech.dclog.jp/) ) 。
-
 

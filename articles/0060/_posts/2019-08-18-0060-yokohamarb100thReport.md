@@ -2,13 +2,20 @@
 layout: post
 title: Yokohama.rbの紹介と第100回レポート
 short_title: Yokohama.rb第100回
-tags: 0060
-post_author: publichtml 
+tags: "0060"
 created_on: 2019-08-18
+authors:
+  - name: publichtml
+    github: publichtml
+    profile: |
+      [@publichtml](https://twitter.com/publichtml)
+
+      Railsエンジニア。Yokohama.rb初参加はたぶん第7回。
+      Yokohama.rbでの1番の思い出は、Yokohama.rbに誘ってくれた人とペアプロした時に相手が1人夢中になって置いてけぼりにされてしまい、怒り心頭で「あなたとはもう二度とペアプロしません」と言い渡したこと。その相手が人生のパートナーとなった今でもその言葉は忠実に守られていますが、最近になって「またペアプロしてみようか」という話も出ています。
+
+      さて、今度こそまともに和やかなペアプロができるのでしょうか？その結果が気になる人は、ぜひYokohama.rbにお越しください。
 ---
 {% include base.html %}
-
-# Yokohama.rbの紹介と第100回レポート
 
 横浜で行われる老舗の地域.rb  "[Yokohama.rb](https://yokohamarb.doorkeeper.jp/)" がついに  [第100回](https://yokohamarb.doorkeeper.jp/events/87100) を迎えました。本記事ではYokohama.rbの紹介と第100回の様子をお伝えします。
 
@@ -112,10 +119,3 @@ Yokohama.rbが始まった当時はRubyは全くの初心者で、いつかはRu
 
 横浜近辺にお住まいの方もそうでない方も、ぜひお越しください！
 
-## 著者について
-[@publichtml](https://twitter.com/publichtml)
-
-Railsエンジニア。Yokohama.rb初参加はたぶん第7回。
-Yokohama.rbでの1番の思い出は、Yokohama.rbに誘ってくれた人とペアプロした時に相手が1人夢中になって置いてけぼりにされてしまい、怒り心頭で「あなたとはもう二度とペアプロしません」と言い渡したこと。その相手が人生のパートナーとなった今でもその言葉は忠実に守られていますが、最近になって「またペアプロしてみようか」という話も出ています。
-
-さて、今度こそまともに和やかなペアプロができるのでしょうか？その結果が気になる人は、ぜひYokohama.rbにお越しください。

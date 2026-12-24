@@ -4,6 +4,13 @@ title: 標準添付ライブラリ紹介 【第 3 回】 Kconv/NKF/Iconv
 short_title: 標準添付ライブラリ紹介 【第 3 回】 Kconv/NKF/Iconv
 created_on: 2005-09-06
 tags: 0009 BundledLibraries
+authors:
+  - name: 成瀬
+    github: nurse
+    profile: |
+      [成瀬ゆい](http://airemix.com/)
+
+      様々な界隈に首を突っ込む多趣味な子。最近は文字コード関連に興味を持っているが、なんとも難しくて、わからないことだらけ。
 ---
 {% include base.html %}
 
@@ -529,12 +536,6 @@ str_utf32le  = Uconv.u4swap(str_utf32be)  # UTF-32LE に変換
 
 [Windows-31J 情報](http://www2d.biglobe.ne.jp/~msyk/charcode/cp932/index.html)
 : Windows-31J (CP932) と eucJP-ms についての情報
-
-## 著者について
-
-[成瀬ゆい](http://airemix.com/)
-
-様々な界隈に首を突っ込む多趣味な子。最近は文字コード関連に興味を持っているが、なんとも難しくて、わからないことだらけ。
 
 ## 標準添付ライブラリ紹介 連載一覧
 

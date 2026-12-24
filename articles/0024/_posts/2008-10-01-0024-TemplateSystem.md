@@ -4,6 +4,9 @@ title: テンプレートシステム入門 (1) 歴史編
 short_title: テンプレートシステム入門 (1) 歴史編
 created_on: 2008-10-01
 tags: 0024 TemplateSystem
+authors:
+  - name: 桑田誠
+    github: kwatch
 ---
 {% include base.html %}
 

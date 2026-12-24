@@ -4,14 +4,20 @@ title: RegionalRubyKaigi レポート (28) 関西 Ruby 会議 04
 short_title: RegionalRubyKaigi レポート (28) 関西 Ruby 会議 04
 created_on: 2012-05-22
 tags: 0038 KansaiRubyKaigi04Report regionalRubyKaigi
+authors:
+  - name: muryoimpl
+    github: muryoimpl
+  - name: shizuto_a
+  - name: spring_aki
+    github: springaki
+  - name: 深谷淳
+    github: fukajun
 ---
 {% include base.html %}
 
 
-## {% post_title articles/0038/2012-05-22-0038-KansaiRubyKaigi04Report %}
-
-### 開催概要
-: ![top.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/top.jpg)
+## 開催概要
+![top.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/top.jpg)
 
 開催日
 :  2011 年 11 月 11 日 (金) 13:00 〜 18:00 <br /> 2011 年 11 月 12 日 (土) 10:00 〜 18:00
@@ -34,7 +40,7 @@ tags: 0038 KansaiRubyKaigi04Report regionalRubyKaigi
 公式タグ
 :  kansairubykaigi04
 
-### はじめに
+## はじめに
 
 ついに 4 回目の開催となった関西 Ruby 会議。
 
@@ -43,7 +49,7 @@ tags: 0038 KansaiRubyKaigi04Report regionalRubyKaigi
 開催されたセッションには、 Ruby を用いた事例紹介あり、初級者レッスンあり、音楽あり、過去〜未来のお話あり。特に「原点」についてのお話が多かった、そんな印象のある会議でした。
 逆にコアな技術の話は少なめで、他の地域 Ruby 会議とはひと味違った仕上がりになっていました。
 
-### 様子
+## 様子
 
 関西 Ruby 会議 04 は、[関西オープンソース 2011](http://k-of.jp/2011/) 、[関西コミュニティ大決戦](http://k-of.jp/2011/kessen.html) との同時開催でした。
 
@@ -55,10 +61,10 @@ tags: 0038 KansaiRubyKaigi04Report regionalRubyKaigi
 
 ![scene04.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/scene04.jpg) ![scene05.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/scene05.jpg) ![scene06.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/scene06.jpg)
 
-### days.first
+## days.first
 
-#### アジャイル川端さんのお話 by アジャイルかわばたさん (書いた人：fukajun)
-: ![kawabata.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/kawabata.jpg)
+### アジャイル川端さんのお話 by アジャイルかわばたさん (書いた人：fukajun)
+![kawabata.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/kawabata.jpg)
 
 川端さんの携わってきた Java での開発プロジェクトをとりあげてお話をされていました。
 
@@ -78,8 +84,8 @@ tags: 0038 KansaiRubyKaigi04Report regionalRubyKaigi
 現場の担当者はアジャイル開発に理解がなくても、その上司、さらにそのまた上司は非常に理解があることが多い、アジャイル開発を実践するときはそうした人を味方につけることがコツであると話されていました。
 Ruby on Rails の開発 DEMO も行われ、説明をしながらあっという間にアプリケーションを作ってしまったことに会場の注目も非常に熱かったです。
 
-#### Ruby イメージソング (書いた人：shizuto_a)
-: ![ouchi_cafe.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/ouchi_cafe.jpg)
+### Ruby イメージソング (書いた人：shizuto_a)
+![ouchi_cafe.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/ouchi_cafe.jpg)
 
 音楽コンテストコミュニティ クレオフーガさんで行われた[Ruby イメージソングコンテスト](http://creofuga.net/contests/30) のイメージソング部門(歌もの)グランプリ曲、準グランプリ曲を、Ruby 関西 おうちカフェ部 (Ruby 関西／ Minami.rb )の 4 名によるバンドで演奏していただきました。
 
@@ -91,10 +97,10 @@ Ruby on Rails の開発 DEMO も行われ、説明をしながらあっという
 演奏が終わったあとのアンコールの声に応え、急遽 2 曲目をもう一度。
 バンドの後ろに空と海が見えるすてきなステージで、すてきな時間でした。
 
-#### クックパッドのものづくりについて by クックパッド株式会社 (書いた人：shizuto_a)
+### クックパッドのものづくりについて by クックパッド株式会社 (書いた人：shizuto_a)
 
-##### クックパッドのものづくりを支える日々のこと by 高田悟史さん
-: ![cookpad.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/cookpad.jpg)
+#### クックパッドのものづくりを支える日々のこと by 高田悟史さん
+![cookpad.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/cookpad.jpg)
 
 PC/携帯/スマートフォンなどで、レシピを探したり、自分のレシピをアップロードするサービスを提供しているクックパッドの裏方、インフラグループのお話をしていただだきました。
 
@@ -117,7 +123,7 @@ PC/携帯/スマートフォンなどで、レシピを探したり、自分の�
 
 エンジニアの開発を支えるのも大事な仕事で、そこでもいろんな技術や方法があるのですね。
 
-##### クックパッドの新規事業 by ささたつ(@sasata299) さん
+#### クックパッドの新規事業 by ささたつ(@sasata299) さん
 
 「Good はやらない。Best に集中する。」というポリシーがあるそうですが、その中で新規事業を立ち上げる部署のお話をしていただきました。
 
@@ -135,10 +141,10 @@ PC/携帯/スマートフォンなどで、レシピを探したり、自分の�
 人気サイトのクックパッドで、その中のインフラや新規事業立ち上げなど普段あまり見えないところのお話ということで、
 使っているツールなどの技術的な質問から、コミュニケーションをどううまくやっているか、ポリシーをどうやって根付かせているかなど、多くの質問が飛び交いました。
 
-### days.last
+## days.last
 
-#### Social Coding with JRuby by 大場光一郎さん (書いた人：muryoimpl)
-: ![koichiroo.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/koichiroo.jpg)
+### Social Coding with JRuby by 大場光一郎さん (書いた人：muryoimpl)
+![koichiroo.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/koichiroo.jpg)
 
 JRuby に貢献されている大場さんによる JRuby の機能と歴史の紹介、大場さんがどのように Social Coding に関わって、恩恵を受けたかを Jobs コスプレで楽しくお話いただきました。
 
@@ -151,18 +157,18 @@ OSS に Contribute したことで人間関係がつながり JRuby 会議を開
 
 尚、質問した Rubyist には 素敵な JRuby ステッカーがプレゼントされていました。
 
-#### 「 TDD と RubyKaigi 運営技術」 by 角谷信太郎さん (書いた人：fukajun)
-: ![kakutani.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/kakutani.jpg)
+### 「 TDD と RubyKaigi 運営技術」 by 角谷信太郎さん (書いた人：fukajun)
+![kakutani.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/kakutani.jpg)
 
 角谷さんの近況から始まり、 TDD の魅力と RubyKaigi、コミュニティの面白さについて話されました。
 
 最近の活動としてアジャイルサムライの翻訳を担当されたことを話され、WEB＋DB 総集編にトップエンジニアとして記事が載っているので、「トップエンジニア」と呼んでくださいと楽しそうに話す角谷さんに会場も盛り上がりました。
 
-##### テスト駆動開発について
+#### テスト駆動開発について
 
 テストを作ってプログラム本体を書いていく過程の中でプログラム本体に対する知識も高まり、その高まった知識によって書いたテストを振り返り、より良いテストに書きなおすことができます。双方を高めることができるのが非常に良い点である、とテストの魅力について話されました。
 
-##### RubyKaigi について
+#### RubyKaigi について
 
 RubyKaigi の非常に重要なことは、会期中に「スタッフ」、「一般の参加者」、「スポンサーの人」が同じ場所に集合するということです、人と人が話すことが非常に楽しいことであると感じました。知らない人と関わることが怖かったこともありました、でも 6 年間開催してきて人と接することは怖いことではないと知りました。※ただし Rubyist に限る
 
@@ -171,7 +177,7 @@ RubyKaigi の非常に重要なことは、会期中に「スタッフ」、「�
 ただ要望を聞くだけではダメで、要望を開催側も納得して実行できるか、ということが大切であると思いました。
 RubyKaigi では参加者がみんな Rubyist なので、自分がやりたいと思ったことがだいたいみんなで楽しめることになるからです。
 
-##### KOF について
+#### KOF について
 
 RubyKaigi やコミュニティー活動の面白さは、別の人と関わることで別の考えが生まれることです。
 
@@ -179,11 +185,11 @@ RubyKaigi やコミュニティー活動の面白さは、別の人と関わる�
 すごい人に声をかけるのは勇気のいることですが、みんな人間なので気後れすることはない、やってみればきっと良いことあるはずなのでやってみてください。
 と非常に心強いお言葉をいただきました。
 
-##### まとめ
+#### まとめ
 
 関西の Ruby コミュニティー、関西 Ruby 勉強会、Minami.rb は非常に楽しい人も多いので、今回のイベントを機会にコミュニティーに積極的に参加してはどうか？と締めくくりました。
 
-#### 初心者レッスン by ひがきさん (書いた人：shizuto_a)
+### 初心者レッスン by ひがきさん (書いた人：shizuto_a)
 
 Ruby 関西名物、ひがきさんによる初心者レッスンの出張版です。
 約 40 台 PC のあるコンピュータルームで、2 回に分けて行われました。
@@ -198,7 +204,8 @@ FizzBuzz とは、もともとプログラマの入社面接の際に志望者�
 
 
 というものです。
-: ![higaki.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/higaki.jpg)
+
+![higaki.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/higaki.jpg)
 
 参加されたみなさんは、ひとくくりに Ruby 初心者とは言ってもプログラミング歴は様々で、プログラミング自体も初心者という方もいれば、Java 歴は長いという人までいらっしゃいました。課題のほうも、早々に書き上げてしまう方もいれば、ひとつひとつに悪戦苦闘される方も。
 
@@ -206,8 +213,8 @@ FizzBuzz とは、もともとプログラマの入社面接の際に志望者�
 
 Ruby 関西ではこれからも Rubyist コミュニティを盛り上げていけるよう、がんばります。
 
-#### 一般社団法人日本 Ruby の会のほうから来ました (書いた人：spring_aki)
-: ![nihon_ruby_no_kai.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/nihon_ruby_no_kai.jpg)
+### 一般社団法人日本 Ruby の会のほうから来ました (書いた人：spring_aki)
+![nihon_ruby_no_kai.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/nihon_ruby_no_kai.jpg)
 
 一般社団法人日本 Ruby の会 角谷理事、島田理事から法人化の経緯と今後の活動についてご報告いただきました。
 
@@ -218,8 +225,8 @@ Ruby 関西ではこれからも Rubyist コミュニティを盛り上げてい
 
 Ruby に関する問い合わせがあった時の問い合わせ先のルーティングや初めて Ruby を触る人の支援や初級者が中級者になる為の支援などを模索していくと共に、 Ruby に関する様々な相談に応じていくそうです。
 
-#### 私はいかにして Ruby によるオープンソース活動を楽しくやってきたか (書いた人：spring_aki)
-: ![jugyo.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/jugyo.jpg)
+### 私はいかにして Ruby によるオープンソース活動を楽しくやってきたか (書いた人：spring_aki)
+![jugyo.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/jugyo.jpg)
 
 みなさんはコンプレックスとどのように付き合っているでしょうか。
 
@@ -231,8 +238,8 @@ Ruby に関する問い合わせがあった時の問い合わせ先のルーテ
 また @jugyo さんは数々の gem を開発・公開して様々な問題解決のソリューションを提供しています。セッション内では ir_b を中心にそれらの gem の解説や gem を作った後のプロモーションの重要性などをお話いただきした。
 また「プログラマとしての能力アップのコツとして適当 (！？) なプロダクトを作って、小さなモノから初めてみるとやりやすいよ。」や「ひらめいたら作り始める。そしてそれはたいてい似たようなものが他にあります。たまたま誰も手を出していない分野を発見できるとラッキーなんです。」などスキルアップや楽しい開発を続けるアドバイスなども含めてお話頂きました。
 
-#### Ruby から教わったものづくり by 大和田 純さん (書いた人：muryoimpl)
-: ![june29.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/june29.jpg)
+### Ruby から教わったものづくり by 大和田 純さん (書いた人：muryoimpl)
+![june29.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/june29.jpg)
 
 「弱肉強食」の世界で自分の立ち位置を再確認すると自分は「強」ではない、生存のためには自分の能力が発揮できる領域を見つけてその領域で生きていく必要がある、それを「適者生存」という言葉を使ってお話されていました。
 
@@ -241,13 +248,13 @@ Ruby に関する問い合わせがあった時の問い合わせ先のルーテ
 
 講演の中で、事業をコードというかたちにしたときに人間にわかりやすい API は事業自体をもリファクタリングしてしまう、という事例を聴いたとき、コードの力はすごいんだなと感じました。
 
-### 懇親会
+## 懇親会
 
 ![get-togetther01.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/get-togetther01.jpg) ![get-togetther02.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/get-togetther02.jpg) ![get-togetther03.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/get-togetther03.jpg)
 
 ![get-togetther04.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/get-togetther04.jpg) ![get-togetther05.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/get-togetther05.jpg) ![get-togetther06.jpg]({{base}}{{site.baseurl}}/images/0038-KansaiRubyKaigi04Report/get-togetther06.jpg)
 
-#### 謝辞
+### 謝辞
 
 お忙しい中セッションの担当を快諾いただき初日にご登壇いただきました川端光義さん、Ruby 関西 おうちカフェ部のみなさん、クックパッド株式会社の
 高田悟史さん、佐々木達也さんありがとうございました。
@@ -261,13 +268,13 @@ Ruby に関する問い合わせがあった時の問い合わせ先のルーテ
 
 当日ご来場いただいた皆さんのお陰で無事会議を納めることができました。ありがとうございました。
 
-### 最後に
+## 最後に
 
 私たちが開催するきっかけをつくった関西 Ruby 会議 04 で、Ruby に限らず、何かのきっかけをつかんでいだけたのであれば嬉しい限りです。
 
 それではまた次回の関西 Ruby 会議でお会いしましょう。
 
-### 写真の提供
+## 写真の提供
 
 @koichiroo さん撮影: [http://www.flickr.com/photos/koichiroo/sets/72157628046867355/with/6361843043/](http://www.flickr.com/photos/koichiroo/sets/72157628046867355/with/6361843043/)
 
@@ -277,9 +284,9 @@ Ruby に関する問い合わせがあった時の問い合わせ先のルーテ
 
 @spring_aki さん撮影: [https://plus.google.com/photos/107634078215251334427/albums/5674528924717309601?hl=ja](https://plus.google.com/photos/107634078215251334427/albums/5674528924717309601?hl=ja)
 
-### スタッフロール
+## スタッフロール
 
-#### 主に運営に関連する作業を担当した皆さん
+### 主に運営に関連する作業を担当した皆さん
 
 * 実行委員長
   * @no6v
@@ -302,7 +309,7 @@ Ruby に関する問い合わせがあった時の問い合わせ先のルーテ
   * @fukajun
 
 
-#### 主に広報に関連する作業を担当した皆さん
+### 主に広報に関連する作業を担当した皆さん
 
 * 第四回 関西 Ruby 会議 公式サイト &amp; バッジデザイン
   * Yuna Design 様
@@ -317,7 +324,7 @@ Ruby に関する問い合わせがあった時の問い合わせ先のルーテ
   * @fukajun
 
 
-#### 盛り上げた皆さん
+### 盛り上げた皆さん
 
 * 当日ご参加いただいた皆さん      and ... You !!
 

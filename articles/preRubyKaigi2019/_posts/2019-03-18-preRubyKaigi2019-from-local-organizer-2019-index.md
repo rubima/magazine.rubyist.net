@@ -3,9 +3,15 @@ layout: post
 title: 福岡のRubyコミュニティ、Rubyでないコミュニティ、そしてRubyistの私
 short_title: RubyKaigi 2019 ローカルオーガナイザーより寄稿
 tags: preRubyKaigi2019
-post_author: udzura
 created_on: 2019/03/26
 updated_on: 2019/03/28
+authors:
+  - name: udzura
+    github: udzura
+    profile: |
+      udzura (近藤 うちお): [@udzura](https://twitter.com/udzura/) && [@udzura](https://github.com/udzura/) && [udzura.hatenablog.jp](https://udzura.hatenablog.jp/)
+
+      Fukuoka.rbの人で、RubyKaigi 2019 スピーカー兼ローカルオーガナイザー。最近作ってるものは [Haconiwa](https://haconiwa.mruby.org/) と [Grenadine](https://udzura.hatenablog.jp/entry/2019/03/07/202615) 。
 ---
 {% include base.html %}
 
@@ -106,8 +112,3 @@ RubyKaigiの直前の[RejectKaigi 2019 福岡会場](https://fukuokarb.connpass.
 
 本記事の内容について、[@nagachikaさん](https://twitter.com/nagachika)、[@minimum2scpさん](https://twitter.com/minimum2scp)のアドバイスをいただいています。ありがとうございました。
 
-## 著者について
-
-udzura (近藤 うちお): [@udzura](https://twitter.com/udzura/) && [@udzura](https://github.com/udzura/) && [udzura.hatenablog.jp](https://udzura.hatenablog.jp/)
-
-Fukuoka.rbの人で、RubyKaigi 2019 スピーカー兼ローカルオーガナイザー。最近作ってるものは [Haconiwa](https://haconiwa.mruby.org/) と [Grenadine](https://udzura.hatenablog.jp/entry/2019/03/07/202615) 。

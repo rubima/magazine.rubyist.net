@@ -1,0 +1,30 @@
+{%- comment -%}
+号の目次の記事一枚。include.e に page.volume_toc の一件。include.summary / include.mix: 説明文を出す。
+トップでは e の代わりに include.post に記事を渡す。include.title: タイトルの差し替え。include.heading: タイトルの見出しの段（既定 h2）。
+include.vol: 日付の横に難易度の代わりに号数を添える。
+写真の無いカードの .card-fill は、写真のあるカードと並んだ時にカードの下に残る空きを埋めるベース（出す面は css の .card-fill の節が決める）。
+改行を出さない（index_toc.md は Markdown の中に置かれる）
+{%- endcomment -%}
+{%- assign e = include.e -%}
+{%- assign p = e.post | default: include.post -%}
+{%- assign card_title = include.title | default: e.title | default: p.title -%}
+{%- assign heading = include.heading | default: "h2" -%}
+{%- assign e_summary = e.summary_html -%}{%- if e_summary -%}{%- assign e_summary = e_summary | replace: "__RUBIMA_TOC_BASE__", base -%}{%- endif -%}
+{%- if e_summary == nil and p.summary -%}{%- assign e_summary = p.summary | escape -%}{%- endif -%}
+{%- assign show_summary = include.summary -%}
+{%- if include.mix -%}{%- assign show_summary = true -%}{%- endif -%}
+{%- assign text_only = true -%}{%- if p.first_image -%}{%- assign text_only = false -%}{%- endif -%}
+<div class="card vol-card{% if text_only %} vol-card-text{% endif %}">
+{%- if p.first_image -%}<div class="card-thumb"><img src="{{ base }}{{ site.baseurl }}/images/{{ p.first_image }}"{% include img_pos.html image=p.first_image %} alt="" loading="lazy"></div>{%- endif -%}
+<p class="card-date"><time datetime="{{ p.published_on }}">{{ p.published_on }}</time>{%- if include.vol -%}{%- if p.volume_num %} · {{ p.volume_num }} 号{% endif -%}{%- elsif p.difficulty %} · 難易度：{{ p.difficulty | escape }}{% endif -%}</p>
+<{{ heading }} class="card-heading"><a class="vol-card-link" href="{{ base }}{{ p.url }}">{{ card_title }}</a></{{ heading }}>
+{%- if show_summary and e_summary -%}<p class="card-summary">{{ e_summary }}</p>{%- endif -%}
+{%- comment -%} 著者: 目次原稿に authors が書いてあればその字のまま（アバターは記事の著者から添える）、"" なら出さない、無ければ記事の著者 {%- endcomment -%}
+{%- if e.authors_text -%}
+<p class="tile-authors">{%- if p.author_list.size > 0 -%}<span class="chip-stack">{%- for a in p.author_list limit:2 -%}{% include author_face.html a=a %}{%- endfor -%}</span>{%- endif -%}<span class="chip-name">{{ e.authors_text }}</span></p>
+{%- elsif e.no_authors -%}
+{%- else -%}
+{%- include tile_authors.html authors=p.author_list -%}
+{%- endif -%}
+{%- if text_only %}<span class="card-fill" aria-hidden="true"></span>{% endif -%}
+</div>

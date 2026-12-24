@@ -4,6 +4,13 @@ title: RegionalRubyKaigi レポート (13) 札幌 Ruby 会議 02
 short_title: RegionalRubyKaigi レポート (13) 札幌 Ruby 会議 02
 created_on: 2010-06-15
 tags: 0030 SapporoRubyKaigi02Report regionalRubyKaigi
+authors:
+  - name: 小笠原
+    profile: |
+      札幌の時計台のすぐそばの会社に勤務。普段のお仕事は、Mac のお仕事 8 割、Ruby が 2 割くらいな感じです。
+  - name: 小野寺大地
+    profile: |
+      LOCAL 学生部で学生に IT 勉強会を広げよう！な人。Rubyist。nequal の中の人。高専クラスタ。
 ---
 {% include base.html %}
 
@@ -393,15 +400,4 @@ Rails のブームが一段落した現在、Rails から Ruby の世界に入�
 ぜひ 札幌 Ruby 会議 03 もたくさんの方に起こし頂ければと思います。
 
 また、すばらしいお話をしていただいたスピーカーの方々、それをバックアップしてくださった後援団体の方々、この日のために着々と準備してくれたスタッフのみなさん、そして忙しい中足を運んでくれた参加者のみなさん &amp; IRC に集まってくれたみなさん、本当にありがとうございました。
-
-## 著者について
-
-### 小笠原
-
-札幌の時計台のすぐそばの会社に勤務。普段のお仕事は、Mac のお仕事 8 割、Ruby が 2 割くらいな感じです。
-
-### 小野寺大地
-
-LOCAL 学生部で学生に IT 勉強会を広げよう！な人。Rubyist。nequal の中の人。高専クラスタ。
-
 

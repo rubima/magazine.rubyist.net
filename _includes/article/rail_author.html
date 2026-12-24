@@ -1,0 +1,16 @@
+{%- comment -%} 記事の書き手（サイドバー / 狭幅の枠で共用） {%- endcomment -%}
+<div class="rail-author">
+  <p class="rail-author-label">書いた人</p>
+  {%- assign byline = page.author_list | concat: page.credit_list -%}
+  {%- for a in byline limit:2 %}
+  <div class="who">{% include author_face.html a=a %}<span class="who-name">{% include author_byline.html a=a %}</span></div>
+  {%- endfor %}
+  {%- if byline.size > 2 %}
+  {%- assign more = byline.size | minus: 2 %}
+  <a class="rail-more" href="#written-by"><span class="chip-stack">{%- for a in byline offset:2 limit:5 -%}{% include author_face.html a=a %}{%- endfor -%}</span><span class="rail-more-label">ほか {{ more }} 人</span></a>
+  {%- endif %}
+  {%- if page.guest_list.size > 0 %}
+  <p class="rail-author-label">登場する人</p>
+  <a class="rail-guests" href="#guests"><span class="chip-stack">{%- for a in page.guest_list limit:6 -%}{% include author_face.html a=a %}{%- endfor -%}</span><span class="rail-guests-names">{%- include author_names.html authors=page.guest_list -%}</span></a>
+  {%- endif %}
+</div>

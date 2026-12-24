@@ -62,9 +62,21 @@ New pages:
 http://localhost:4000/articles/1234/1234-NewArticle.html
 ```
 
-## `created_on`を確認する
+## 公開日について
 
-フロントマターの`created_on`がリリース予定日になっていることを確認します。更新が必要で編集者がプルリクエスト元のレポジトリに書き込み権限を持っていない場合は、著者に更新を依頼する必要があります。
+2026年リニューアル以降 (0067号〜) の記事は、`master`にマージした日がそのまま公開日として記事に表示されます (ビルド時に`_plugins/published_on.rb`がgitの履歴から自動取得します)。編集者が`created_on`を書き換える必要はありません。書き手が`created_on`を書いてきても、0067号以降は公開日に使われないので、そのままで構いません。
+
+公開日は記事ページの「掲載」の日付、トップの新しい順、地域Ruby会議レポートの番号 (公開日順の自動採番) に使われます。0066号までの記事の公開日は`created_on`です。
+
+## `authors:`と`guests:`を確認する
+
+フロントマターの`authors:` (対談・インタビュー記事の語り手がいれば`guests:`も) が正しく書かれていることを確認します。記載が不足していれば著者に追記を依頼してください ([doc/writing_process.md](./writing_process.md)の「書式」を案内してください)。
+
+- 記載できる項目は `name`・`github`・`role`・`profile` の 4 つです。
+- 聞き手・訳・撮影などの役割がある場合は、`role:` を付けて `authors:` に含められます (どこまで載せるかは書き手の判断に委ねて構いません)。
+- 編集後記や寄せ書きなど多数がひとことずつ書く記事は、`るびま編集部` (`github: rubima`) などの団体名義でまとめます。
+- `profile:` の中に脚注の参照 (`[^1]` 等) が含まれていないこと、手元でビルドして記事ページの「書いた人」欄に名前・顔・紹介文が意図どおり表示されることを確認します。
+- ヘッダの形式はプルリクエストの CI (`script/checker.rb`) でも検査されます。
 
 ## るびまlintをかける
 
@@ -93,38 +105,77 @@ $ bundle exec jekyll serve -I --future
 
 個別の記事や新しい号数で公開する記事が公開可能になったらリリースします。下記の手順で `master` ブランチに merge/push された記事は、GitHub Actions が[ワークフロー](/.github/workflows/jekyll.yml)を実行することでビルド・デプロイされ、GitHub Pages として https://magazine.rubyist.net/ 以下に公開されます。
 
-## 個別の記事としてリリースする場合
+## 個別の記事としてリリースする場合 — 開巻と編集中（WIP）
 
 1. 受け付けたリリース対象の記事の Pull Request を merge します
+1. 新しい号の最初の記事を merge すると、GitHub Actions ([`.github/workflows/kaikan.yml`](/.github/workflows/kaikan.yml)) がその号の編集中（WIP）の表紙 (`wip: true` の `*-index.md`) を追加する Pull Request を自動で作成します (**開巻**)
+   - この Pull Request を merge すると、対象号のページが「編集中」として公開され、以降その号のディレクトリに追加された記事は新しい順に自動で目次に並びます (号の表紙を手動で更新する必要はありません)
+   - 編集中（WIP）の号の目次カードの紹介文は、各記事の `summary:` または本文冒頭から自動で表示されます ([紹介文のルール](./article_summaries.md))
+   - 著者の顔アイコンは `authors:` の `github:` から自動で表示されるため、画像の事前取得は不要です
+   - 記事を merge すると、GitHub Actions ([`.github/workflows/ogp.yml`](/.github/workflows/ogp.yml)) が差分のある OGP 画像だけを自動生成してコミット・反映します（編集部の作業は不要です。反映までの間も自動で `default.jpg` にフォールバックするためリンク切れにはなりません）
 1. 下記の「リリース時に新しい記事のURLを確認する」手順で対象の記事の URL を取得して表示内容を確認します
 
-## 新しい号数としてリリースする場合
-### 表紙と編集後記の準備
-
-1. 編集に参加した人から編集後記を集めておきます
-
-TODO: 編集後記を集める方法を考える。Git に慣れている人が多ければ早めに新規号数用のブランチと Pull Request を作っておいて、記事の公開後に `master` ブランチから merge しなおすのが良いかもしれない。
+## 新しい号数としてリリースする場合 — 刊行（Ship）
 
 ### 記事のリリース
 
 1. リリース対象の記事のうち個別の記事としてリリースされていないものの Pull Request を merge します
 1. 下記の「リリース時に新しい記事のURLを確認する」手順で対象の記事の URL を取得して表示内容を確認します
 
-### 表紙と編集後記のリリース
+### 刊行用 Draft PR の作成と仕上げ
 
-1. 上記の記事の公開作業を反映した最新の `master` ブランチから号数に対応したブランチ (0066 号なら `0066`) を作成します。ブランチ内で:
-1. 表紙の原稿を作成します
-   1. `articles/<号数>/_posts/<発行日のyyyy>-<mm>-<dd>-index.md` というファイル名のファイルを作ります。前の号からコピーしてもよいでしょう
-   1. フロントマターの `tags` キーを `<号数> index` とします。`index` タグはサイドバーの各号目次の表示を抑制します
-   1. フロントマターの `articles_in_volume` キー内に今号に含める記事を列挙します
-      - `id` として、上記の手順で推定した記事のパス (`/articles/…`) を記入します
-      - それぞれの記事に必要な情報については、[`_includes/index_toc.md` ファイル](../_includes/index_toc.md?plain=1)の冒頭を参照してください
-   1. 目次を表示したい場所に、`{% include index_toc.md %}` という行を挿入します
-   1. 目次以外の内容を記入します
-1. 編集後記を作成します
-1. 「0066号の表紙・編集後記」として Pull Request を作成します
-1. Pull Request を merge します
+刊行の 1〜2 週間前に Draft PR を立てて、PR 上で巻頭言・編集後記・紹介文を持ち寄る運用にも対応しています。
+
+1. GitHub Actions ([`.github/workflows/ship.yml`](/.github/workflows/ship.yml)) の `workflow_dispatch`（Actions タブ → `ship (prepare volume release)` → `Run workflow`）で号数（例: `0066`）と発行日（空欄なら当日）を指定して実行します
+   - 対象号の表紙（`*-index.md`）から `wip: true` を外して発行日のファイル名・`short_title` へ更新し、`articles_in_volume` の初期値（並び順と仮の `comment`）を自動生成した Draft PR が作成されます
+   - 巻頭言 (`*-<号数>-ForeWord.md`) と編集後記 (`*-<号数>-EditorsNote.md`) は未作成の場合のみ雛形が生成されます
+   - 手元で同じ処理を実行したい場合は `ruby tools/ship.rb <号数> [発行日]` を実行します
+   - 刊行前に新しい記事が追加された場合は、同じ号数で再実行すると、手書き済みの巻頭言・編集後記・`comment`・並び順・表紙本文などを壊さずに新記事だけを追記できます（再実行すると Pull Request 本文のチェックボックスのチェックはリセットされます）
+   - 自動作成された直後の Draft Pull Request では GitHub の仕様上 CI が自動起動しません。ブランチに編集コミットを push するとチェックが走り出します
+1. 自動作成された Draft PR のチェックリストに沿って中身を整えます
+   - 巻頭言を準備・記載します
+   - 表紙のフロントマター `articles_in_volume` の並び順と各記事の `comment`（初期値として `summary:` または本文冒頭の抜粋が入っています）を確認・調整します
+     - 並び順の初期値は公開日の新しい順です。この順は号のページの目次（上にある記事ほど大きいカードで表示され、上位 2 本が大カードになります）だけでなく、トップページの「最新号」やバックナンバー一覧の記事の並びにも使われます。号の中で特に読んでほしい記事 (久しぶりの技術記事など) があれば、その行を上へ動かしてください (写真のスライドショーの順は変わりません)
+     - 詳しい書式は下の「表紙の目次（`articles_in_volume`）の書き方」を、紹介文の優先順位・自動抜粋・文字数の目安は [doc/article_summaries.md](./article_summaries.md) を参照してください
+   - 号の表紙写真を明示したい場合は、任意で `hero_image` (`/images/` からの相対パス。複数指定する場合は YAML の配列) を指定します
+   - 編集後記 (`articles/<号数>/_posts/<発行日>-<号数>-EditorsNote.md`、`authors:` は `るびま編集部` / `github: rubima`) を記入します
+   - 発行日（表紙ファイル名の日付・`short_title`）が月をまたいでズレていないか確認します（ズレていた場合は、新しい発行日を指定して `ship` ワークフローを再実行すると、手書き内容を保ったまま表紙・巻頭言・編集後記の日付が揃います）
+1. Draft PR を Ready for review にして merge します
+1. merge 後に GitHub Actions ([`.github/workflows/ogp.yml`](/.github/workflows/ogp.yml)) が巻頭言・編集後記・表紙の OGP 画像を自動で生成・反映します（編集部の作業は不要です）
 1. 下記の「リリース時に新しい記事のURLを確認する」手順で表紙と編集後記の URL を取得して表示内容を確認します
+
+#### 表紙の目次（`articles_in_volume`）の書き方
+
+号の表紙のフロントマターに `articles_in_volume` の配列で目次を書きます（通常は `ship` が初期値を自動生成します）。
+
+```yaml
+articles_in_volume:
+- id: /articles/0066/0066-ForeWord
+  title: 巻頭言
+  comment: るびま編集長 高橋征義からの 0066 号発行の挨拶です。
+- id: /articles/first_step_ruby/FirstStepRuby
+  comment: Ruby をはじめるにあたって必要な情報をご紹介します。本稿は Rubyist Magazine 常設記事です。
+- id: /articles/0066/0066-NagaraRubyKaigi01Report
+  comment: 2025 年 9 月に開催されたながら Ruby 会議 01 のレポートです。
+- url: https://cosen.se/ruby-no-kai/RubyEventCheck
+  title: RubyEventCheck
+  comment: Ruby 関連、または Rubyist が興味を持ちそうなイベントをご紹介します。本稿は [日本 Ruby の会 公式 Wiki](https://cosen.se/ruby-no-kai/) にて常時更新されている同名ページへのリンクとなります。
+- id: /articles/0066/0066-EditorsNote
+  comment: 0066 号の刊行にあたって、編集部からのご挨拶をお届けします。
+```
+
+- **このリポジトリ内の記事**:
+  - `id`（必須）: 記事の ID（原稿ファイルパスから日付部分を除いたもの）
+  - `title`（任意）: 目次に表示するタイトル。省略時は記事フロントマターの `title` を使用
+  - `comment`（任意）: 目次カード・トップ・シリーズ・OGP に表示する紹介文
+- **外部サイトへのリンク**:
+  - `url`（必須）・`title`（必須）・`comment`（任意）を指定します
+- **行き先の無いお知らせ**（連載の休載など）:
+  - `id` も `url` も書かず、`title`（必須）と `comment` だけを指定します（リンク無しのカードとして表示されます）
+- **著者（`authors`）**: 各記事のフロントマターの `authors:` から自動取得するため、目次に `authors` は書きません
+- **難易度**: 0066 号から廃止しました。新しい号の `comment` に `(難易度：低)` 等は書きません（過去号に付いているものは表示時に外して日付の隣に出します）
+- **`comment` 内のリンク**: 外部リンク `[表示名](https://...)` に加え、過去記事へのリンク `[表示名]({{base}}{% post_url articles/号数/日付-記事名 %})` も使えます（号の表紙ではクリックできるリンクとして表示し、トップ・シリーズ・OGP では表示文字だけを取り込みます）
+- 紹介文の優先順位・自動抜粋・編集後記の扱い・文字数や行数上限の詳細は [doc/article_summaries.md](./article_summaries.md) を参照してください（テンプレートの実装仕様は [`_includes/index_toc.md`](../_includes/index_toc.md?plain=1) 冒頭にあります）
 
 ### リリース時に新しい記事のURLを確認する
 

@@ -4,6 +4,13 @@ title: 標準添付ライブラリ紹介 【第 14 回】 正規表現 (3)
 short_title: 標準添付ライブラリ紹介 【第 14 回】 正規表現 (3)
 created_on: 2007-09-29
 tags: 0021 BundledLibraries
+authors:
+  - name: 西山
+    github: znz
+    profile: |
+      西山和広。
+
+      base64 のバグは[第 17 回 Ruby 勉強会＠関西](http://jp.rubyist.net/?KansaiWorkshop17)の Q&amp;A セッションのときに気付いて、その場で報告メールを ruby-dev に投げました。そのときの話が今回の記事のきっかけになりました。
 ---
 {% include base.html %}
 
@@ -223,12 +230,6 @@ puts Base64.decode64(enc) #=> some string
 今回は正規表現のオプションについてと base64 の紹介を書きました。
 
 kcode まわりの挙動は m17n が入って 1.9 では今後変わっていくはずなので、[The RWiki の m17nQuestions](http://pub.cozmixng.org/~the-rwiki/rw-cgi.rb?cmd=view;name=m17nQuestions) などをチェックしておくといいかもしれません。
-
-## 著者について
-
-西山和広。
-
-base64 のバグは[第 17 回 Ruby 勉強会＠関西](http://jp.rubyist.net/?KansaiWorkshop17)の Q&amp;A セッションのときに気付いて、その場で報告メールを ruby-dev に投げました。そのときの話が今回の記事のきっかけになりました。
 
 ## 標準添付ライブラリ紹介 連載一覧
 

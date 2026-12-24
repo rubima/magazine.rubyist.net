@@ -4,6 +4,15 @@ title: 標準添付ライブラリ紹介 【第 13 回】 正規表現 (2)
 short_title: 標準添付ライブラリ紹介 【第 13 回】 正規表現 (2)
 created_on: 2007-08-15
 tags: 0020 BundledLibraries
+authors:
+  - name: 西山
+    github: znz
+    profile: |
+      西山和広。
+      最近は自己紹介でこの連載を書いてます、と言っています。
+      [Ruby hotlinks 五月雨版](http://www.rubyist.net/~kazu/samidare/)のメンテナンスもたまにやってます。
+
+      Ruby リファレンスマニュアル刷新計画は一番人手が必要そうな第 3 段階が進行中なので、[るりま Wiki](http://doc.loveruby.net/wiki/) を参考にしてお手伝いをお願いします。
 ---
 {% include base.html %}
 
@@ -334,14 +343,6 @@ end
 
 今回は前回載せられなかった部分と $KCODE について書きました。
 $KCODE と -K オプションの話は、わかっていないと間違いやすい部分だと思ったので、例を多めにしてしっかり説明してみたつもりです。
-
-## 著者について
-
-西山和広。
-最近は自己紹介でこの連載を書いてます、と言っています。
-[Ruby hotlinks 五月雨版](http://www.rubyist.net/~kazu/samidare/)のメンテナンスもたまにやってます。
-
-Ruby リファレンスマニュアル刷新計画は一番人手が必要そうな第 3 段階が進行中なので、[るりま Wiki](http://doc.loveruby.net/wiki/) を参考にしてお手伝いをお願いします。
 
 ## 標準添付ライブラリ紹介 連載一覧
 

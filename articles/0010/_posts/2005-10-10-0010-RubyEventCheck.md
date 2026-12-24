@@ -4,6 +4,9 @@ title: 0010-RubyEventCheck
 short_title: 0010-RubyEventCheck
 created_on: 2005-10-10
 tags: 0010 RubyEventCheck
+authors:
+  - name: るびま編集部
+    github: rubima
 ---
 {% include base.html %}
 

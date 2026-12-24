@@ -4,6 +4,14 @@ title: C# と Ruby を連携させる
 short_title: C# と Ruby を連携させる
 created_on: 2007-09-29
 tags: 0021 RubyWithCSharp
+authors:
+  - name: 星一
+    github: hajimehoshi
+    profile: |
+      星一。大学院生。色々と面倒くさがり屋。好きなアーティストは Michael Jackson です。
+
+      * [http://d.hatena.ne.jp/hajimehoshi/](http://d.hatena.ne.jp/hajimehoshi/)
+      * [http://twitter.com/hajimehoshi](http://twitter.com/hajimehoshi)
 ---
 {% include base.html %}
 
@@ -736,14 +744,6 @@ C# で書くことによって、 .NET の恩恵をそのまま受けること�
 ## 謝辞
 
 本稿を書くにあたって、 NyaRuRu さん、 arton さん、ささださん (順不同) にアドバイスをいただきました。この場を借りて厚く御礼申し上げます。
-
-## 書いた人
-
-星一。大学院生。色々と面倒くさがり屋。好きなアーティストは Michael Jackson です。
-
-* [http://d.hatena.ne.jp/hajimehoshi/](http://d.hatena.ne.jp/hajimehoshi/)
-* [http://twitter.com/hajimehoshi](http://twitter.com/hajimehoshi)
-
 
 ----
 

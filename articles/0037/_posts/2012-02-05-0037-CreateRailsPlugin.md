@@ -4,6 +4,17 @@ title: Jeweler で作る Rails 用 RubyGems パッケージとそのテストに
 short_title: Jeweler で作る Rails 用 RubyGems パッケージとそのテストについて
 created_on: 2012-02-05
 tags: 0037 CreateRailsPlugin
+authors:
+  - name: 山本 和久
+    github: kazuhisa
+    profile: |
+      [@kazuhisa1976](http://twitter.com/kazuhisa1976)
+
+      <span id="35-歳にして最近バイクの免許を取りたいと思ってる"></span>
+
+      岡山 Ruby / Ruby on Rails 勉強会のスタッフの一人。仕事は Ruby on Rails を使用した Web サービスの作成。
+
+      35 歳にして最近バイクの免許を取りたいと思ってる。
 ---
 {% include base.html %}
 
@@ -423,23 +434,18 @@ Jeweler を使用すると容易に RubyGems パッケージが作成できる�
 困ったときは自分が作ろうとしているパッケージの機能に似ているものを探して、積極的にテスト手法を参考にするのが良いと思います。
 そのためには Ruby をとりまくパッケージの情報にアンテナを張って積極的に情報収集していきましょう。
 
-## 著者について
-
-山本 和久([@kazuhisa1976](http://twitter.com/kazuhisa1976))
-
-岡山 Ruby / Ruby on Rails 勉強会のスタッフの一人。仕事は Ruby on Rails を使用した Web サービスの作成。
-
-35 歳にして最近バイクの免許を取りたいと思ってる。
 ----
 
 [^1]: Jewelerを使用せずBundlerを使用してパッケージを作成し、gem pushコマンドでRubyGemsへパッケージを公開することもできます。
-https://github.com/carlhuda/bundler
-http://guides.rubygems.org/command-reference/#gem_push
+    https://github.com/carlhuda/bundler
+    http://guides.rubygems.org/command-reference/#gem_push
+
 [^2]: 特に命名規約は無いようですが単語の区切りは_(アンダーバー)で行い、◯◯の Ruby 版などの場合は最後に -ruby を付けるのが良いようです。http://kyow.cocolog-nifty.com/blog/2010/12/rubygems-d629.html
 [^3]: 誤って公開してしまったgemはgemcutterを使用して削除しましょう。使い方は次のFAQに記述されています。http://help.rubygems.org/kb/gemcutter/removing-a-published-rubygem
-$ gem update --system
-$ gem install gemcutter
-$ gem yank hoge -v 0.1.0 #必ずバージョンを指定すること
+    $ gem update --system
+    $ gem install gemcutter
+    $ gem yank hoge -v 0.1.0 #必ずバージョンを指定すること
+
 [^4]: Railsで古くから使用されているページネーション。https://github.com/mislav/will_paginate
 
 [^5]: 今号のインタビュー記事 [[0037-Hotlinks]] に出ておられます

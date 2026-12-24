@@ -2,14 +2,20 @@
 layout: post
 title: Red Dot Ruby Conference 2024 参加レポート
 short_title: Red Dot Ruby Conference 2024
-post_author: えりりん
+tags: "0066"
 created_on: 2026-09-21
+authors:
+  - name: えりりん
+    github: ericgpks
+    profile: |
+      えりりん。 X: [@suuuuengch](https://x.com/suuuuengch), GitHub: [@ericgpks](https://github.com/ericgpks)。
+      パン作りエンジニア。Ruby や Ruby on Rails が大好き。Ruby が好きな人とつながりたい。趣味はパン作り・読書・海外旅行です。
 ---
 {% include base.html %}
 
 ## はじめに
 
-この記事は、2024 年 7 月 25 日 (金)、26 日 (土) にシンガポールにて開催された [Red Dot Ruby Conference 2024](https://reddotrubyconf.com/) 
+この記事は、2024 年 7 月 25 日 (金)、26 日 (土) にシンガポールにて開催された [Red Dot Ruby Conference 2024](https://www.rubyevents.org/events/red-dot-ruby-conference-2024) 
 の参加レポートです。  
 記事の内容は、日本からの参加者の一人であるえりりんが参加してきた感想などをまとめた記事となります。  
 写真は私と柴田さんが撮影したものです。
@@ -127,7 +133,3 @@ Matz もキーノート登壇があったのですが、録画での参加だっ
 
 この記事が少しでもそういう方の後押しになっていたら嬉しいです。
 
-## 書いた人
-
-えりりん。 X: [@suuuuengch](https://x.com/suuuuengch), GitHub: [@ericgpks](https://github.com/ericgpks)。
-パン作りエンジニア。Ruby や Ruby on Rails が大好き。Ruby が好きな人とつながりたい。趣味はパン作り・読書・海外旅行です。

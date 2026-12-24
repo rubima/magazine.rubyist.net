@@ -2,11 +2,12 @@
 layout: post
 title: Ruby でプログラミングを教えた経験談
 short_title: My Experience on Teaching Programming with Ruby
-tags: 0064
-post_author: ホアンクアン
-created_on: 2024 年 6 月 11 日
+tags: "0064"
+created_on: 2024-09-28
+authors:
+  - name: ホアンクアン
+    github: BlazingRockStorm
 ---
-
 {% include base.html %}
 
 # 日本語バージョン：

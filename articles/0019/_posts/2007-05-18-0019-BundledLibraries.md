@@ -4,6 +4,15 @@ title: 標準添付ライブラリ紹介 【第 12 回】 正規表現 (1)
 short_title: 標準添付ライブラリ紹介 【第 12 回】 正規表現 (1)
 created_on: 2007-05-18
 tags: 0019 BundledLibraries
+authors:
+  - name: 西山
+    github: znz
+    profile: |
+      西山和広。
+      最近は自己紹介でこの連載を書いてます、と言っています。
+      [Ruby hotlinks 五月雨版](http://www.rubyist.net/~kazu/samidare/)のメンテナンスもたまにやってます。
+
+      Ruby リファレンスマニュアル刷新計画は一番人手が必要そうな第 3 段階が進行中なので、[るりま Wiki](http://doc.loveruby.net/wiki/) を参考にしてお手伝いをお願いします。
 ---
 {% include base.html %}
 
@@ -503,14 +512,6 @@ Regexp.union は正規表現ならそのまま、文字列なら Regexp.quote �
 正規表現は言語ごとに細かい違いがあり、日本語での用語の統一もされてないようで、
 「後方参照」といえば「back reference」の訳語として使われることが多い (Ruby のリファレンスマニュアルでもそうなっている) のですが、「lookbehind」の訳語として使われることもあるようです。
 この記事の草稿の段階では lookbehind の訳語として後方参照と書いていたのを、途中で気付いて直したりしました。
-
-## 著者について
-
-西山和広。
-最近は自己紹介でこの連載を書いてます、と言っています。
-[Ruby hotlinks 五月雨版](http://www.rubyist.net/~kazu/samidare/)のメンテナンスもたまにやってます。
-
-Ruby リファレンスマニュアル刷新計画は一番人手が必要そうな第 3 段階が進行中なので、[るりま Wiki](http://doc.loveruby.net/wiki/) を参考にしてお手伝いをお願いします。
 
 ## 標準添付ライブラリ紹介 連載一覧
 

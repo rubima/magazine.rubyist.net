@@ -1,0 +1,38 @@
+---
+layout: default
+title: 号数・キーワード検索
+permalink: /search.html
+wide: true
+hide_title: true
+listing: true
+---
+
+{% include base.html %}
+
+{%- comment -%} JS が無い時は、お断りと下の号数の一覧（静的）だけが残る {%- endcomment -%}
+
+{% include listing_head.html eyebrow="Search" title="号数・キーワード検索" %}
+
+<div class="search-page" id="search-page" data-base="{{ base }}{{ site.baseurl }}">
+  <form class="search-form" action="{{ base }}{{ site.baseurl }}/search.html" method="get" role="search" aria-label="号数・キーワード検索">
+    <input type="search" name="q" id="search-q" placeholder="号数（例: 0042, 42号） または キーワード" aria-label="号数またはキーワード" autocomplete="off" enterkeyhint="search">
+    <button type="submit">検索</button>
+  </form>
+  <noscript><p class="search-status">キーワード検索には JavaScript が必要です。号数からは下の一覧で引けます。</p></noscript>
+  <p class="search-status" id="search-status"></p>
+  <p class="sr-only" id="search-announce" aria-live="polite" aria-atomic="true"></p>
+  <div class="search-vol-banner" id="search-vol-banner" hidden></div>
+  <ol class="search-results" id="search-results"></ol>
+  <p class="search-more-wrap"><button type="button" class="search-more" id="search-more" hidden>さらに表示</button></p>
+
+  <section class="search-volumes" id="search-volumes" aria-labelledby="search-volumes-title">
+    <h2 class="search-volumes-title" id="search-volumes-title">号数から探す</h2>
+    <ul class="search-volume-list">
+      {%- for v in site.data.home.volumes -%}{%- if v.num %}
+      <li><a href="{{ base }}{{ site.baseurl }}{{ v.url }}" title="{{ v.date_label }}">{% include volume_num.html num=v.num %}</a></li>
+      {%- endif -%}{%- endfor %}
+    </ul>
+    <p class="search-volumes-more"><a class="section-more" href="{{ base }}{{ site.baseurl }}/backnumbers.html">バックナンバー一覧へ{% include icon_chevron.html %}</a></p>
+  </section>
+</div>
+<script src="{{ base }}{{ site.baseurl }}/js/search.js" defer></script>

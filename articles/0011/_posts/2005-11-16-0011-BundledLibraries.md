@@ -4,6 +4,18 @@ title: 標準添付ライブラリ紹介 【第 5 回】 enumerator
 short_title: 標準添付ライブラリ紹介 【第 5 回】 enumerator
 created_on: 2005-11-16
 tags: 0011 BundledLibraries
+authors:
+  - name: 西山
+    github: znz
+    profile: |
+      西山和広。
+      [Ruby hotlinks 五月雨版](http://www.rubyist.net/~kazu/samidare/)
+      や
+      [Ruby リファレンスマニュアル](http://www.ruby-lang.org/ja/man/)
+      のメンテナをやっています。
+      [Ruby リファレンスマニュアル](http://www.ruby-lang.org/ja/man/)
+      はいつでも[執筆者募集中](ruby-man:執筆者募集)です。
+      何かあれば、マニュアル執筆編集に関する議論をするためのメーリングリスト rubyist@freeml.com（[参加方法](http://www.freeml.com/ctrl/html/MLInfoForm/rubyist)）へどうぞ。
 ---
 {% include base.html %}
 
@@ -323,17 +335,6 @@ each_slice と each_cons は、どちらも n 要素ずつ繰り返すメソッ�
 * [ruby-man:Enumerable::Enumerator](ruby-man:Enumerable::Enumerator)
 * [ruby-man:Enumerable](ruby-man:Enumerable)
 
-
-## 著者について
-
-西山和広。
-[Ruby hotlinks 五月雨版](http://www.rubyist.net/~kazu/samidare/)
-や
-[Ruby リファレンスマニュアル](http://www.ruby-lang.org/ja/man/)
-のメンテナをやっています。
-[Ruby リファレンスマニュアル](http://www.ruby-lang.org/ja/man/)
-はいつでも[執筆者募集中](ruby-man:執筆者募集)です。
-何かあれば、マニュアル執筆編集に関する議論をするためのメーリングリスト rubyist@freeml.com（[参加方法](http://www.freeml.com/ctrl/html/MLInfoForm/rubyist)）へどうぞ。
 
 ## 標準添付ライブラリ紹介 連載一覧
 

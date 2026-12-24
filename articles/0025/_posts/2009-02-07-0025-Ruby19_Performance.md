@@ -4,6 +4,9 @@ title: Ruby 1.9 で Web アプリを想定したベンチマークをとって�
 short_title: Ruby 1.9 で Web アプリを想定したベンチマークをとってみた
 created_on: 2009-02-07
 tags: 0025 Ruby19_Performance
+authors:
+  - name: 桑田誠
+    github: kwatch
 ---
 {% include base.html %}
 
@@ -471,10 +474,6 @@ END
 
 答えは 30 秒後、CM のあとで!
 
-　
-
-　
-
 ----
 
 ◇◆◇ CM中 ◇◆◇
@@ -494,10 +493,6 @@ Ruby の父が 10 年ぶりに書いた待望の書籍、絶賛発売中！
 
 
 ----
-
-　
-
-　
 
 みなさん、わかりましたでしょうか。
 筆者はデータベースが得意ではないのですが、調べた限りでは blog_entries テーブルにつけたインデックス (blog_entries_user_id) が原因でした。

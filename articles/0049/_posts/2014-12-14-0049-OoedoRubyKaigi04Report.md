@@ -4,14 +4,20 @@ title: RegionalRubyKaigi レポート (45) 大江戸 Ruby 会議 04
 short_title: RegionalRubyKaigi レポート (45) 大江戸 Ruby 会議 04
 created_on: 2014-12-14
 tags: 0049 OoedoRubyKaigi04Report regionalRubyKaigi
+authors:
+  - name: ヨシオリ
+    github: yoshiori
+    profile: |
+      [@yoshiori](https://twitter.com/yoshiori/)
+
+      Asakusa.rb の中では結構古参だけど、幽霊部員。すいません＞＜
 ---
 {% include base.html %}
 
 
 書いた人 : ヨシオリ ([@yoshiori](https://twitter.com/yoshiori/))
 
-## [WIP]{% post_title articles/0049/2014-12-14-0049-OoedoRubyKaigi04Report %}
-: ![13924209506_a54612d9b8.jpg](http://farm8.staticflickr.com/7395/13924209506_a54612d9b8.jpg)
+![13924209506_a54612d9b8.jpg](http://farm8.staticflickr.com/7395/13924209506_a54612d9b8.jpg)
 
 開催日
 : 2014-04-19(土) 9:30 - 19:00
@@ -46,7 +52,7 @@ tags: 0049 OoedoRubyKaigi04Report regionalRubyKaigi
 そのため、時間も 10 時開催から終了時間は少し伸びて 19 時半終了、発表も 16 件と盛りだくさんな内容でした。
 
 ## From ‘Legacy’ to ‘Edge’ 2014 edition, @hsbt
-: ![13942732175_7f4147df4f.jpg](http://farm8.staticflickr.com/7361/13942732175_7f4147df4f.jpg)
+![13942732175_7f4147df4f.jpg](http://farm8.staticflickr.com/7361/13942732175_7f4147df4f.jpg)
 
 [資料](https://speakerdeck.com/hsbt/from-legacy-to-edge-2014-edition)
 
@@ -78,15 +84,15 @@ tags: 0049 OoedoRubyKaigi04Report regionalRubyKaigi
 RSpec で記述でき、MySQL にクエリを投げたりも出来るため簡単で色々なテストが出来るようです。
 
 ## Winston Teo "Random Ruby Tips, @winstonyw
-: ![13919636806_e1fd484eb7.jpg](https://farm4.staticflickr.com/3807/13919636806_e1fd484eb7.jpg)
+![13919636806_e1fd484eb7.jpg](https://farm4.staticflickr.com/3807/13919636806_e1fd484eb7.jpg)
 
 [資料](https://speakerdeck.com/winston/random-ruby-and-rails-tips)
 
-次はシンガポールから来日した [RedDotRubyConf](http://www.reddotrubyconf.com/) のオーガナイザー @winstonyw こと Winston Teo さんの発表です。
+次はシンガポールから来日した [RedDotRubyConf](https://www.rubyevents.org/events/series/red-dot-ruby-conference) のオーガナイザー @winstonyw こと Winston Teo さんの発表です。
 
 最初に日本語で挨拶をされていました。日本大好きだそうです。
 
-まずは自己紹介を兼ねて [RedDotRubyConf](http://www.reddotrubyconf.com/) にみんなも来てほしいというということと、[Singapore Ruby Group](http://www.meetup.com/Singapore-Ruby-Group/) の紹介をされていました。
+まずは自己紹介を兼ねて [RedDotRubyConf](https://www.rubyevents.org/events/series/red-dot-ruby-conference) にみんなも来てほしいというということと、[Singapore Ruby Group](http://www.meetup.com/Singapore-Ruby-Group/) の紹介をされていました。
 
 Singapore Ruby Group は小さいけど活動は活発に行っているようで、今回はそこで発表された Ruby と Rails の tips の中から 30 個の tips を発表されていました。どれも知っていれば RubyLife が更に良くなるような tips ばかりですので是非資料をみていただければと思います。
 
@@ -106,7 +112,7 @@ Singapore Ruby Group は小さいけど活動は活発に行っているよう�
 中田さんはお酒とバグ修正の話をしつつ、先ほど @winstonyw さんの発表で出てきた OpenURI の tips をもっと気軽に扱えるパッチを書いていたという手の早さで会場を沸かせていました。
 
 ## 私は如何にして異国でエンジニアとして生き抜いてきたか, @lchin
-: ![13919635761_ffb4f6acb8.jpg](http://farm3.staticflickr.com/2905/13919635761_ffb4f6acb8.jpg)
+![13919635761_ffb4f6acb8.jpg](http://farm3.staticflickr.com/2905/13919635761_ffb4f6acb8.jpg)
 
 [資料](https://speakerdeck.com/lchin/how-to-survive-and-thrive-as-an-engineer-in-a-foreign-land)
 
@@ -163,7 +169,7 @@ Ebi ちゃんは日本人であり、プログラマではなく「プログラ�
 簡単に言うと ActiveRecord の SQL 生成部分をキャッシュし使いまわすことによって find 系の処理が 2 倍早くなるということでした。
 
 ## 1 年かけて 1 つの Gem を作りました, @kunitoo
-: ![13919610006_b61efdaed8.jpg](http://farm8.staticflickr.com/7272/13919610006_b61efdaed8.jpg)
+![13919610006_b61efdaed8.jpg](http://farm8.staticflickr.com/7272/13919610006_b61efdaed8.jpg)
 
 [資料](https://speakerdeck.com/kunitoo/1nian-kaketegemwo1tuzuo-rimasita)
 
@@ -187,7 +193,7 @@ Ebi ちゃんは日本人であり、プログラマではなく「プログラ�
 ただ、遅い原因は["\uD800"]のようなバックスラッシュシーケンスの文字表現が原因なのでそういう文字が存在する前提で動いてしまうと世の中が不幸になるのでみなさんはそういった JSON を吐かないようにしましょうねというお話でした。
 
 ## A History of Fetching Specs, @hone02
-: ![13919655501_8ae3a99126.jpg](http://farm4.staticflickr.com/3790/13919655501_8ae3a99126.jpg)
+![13919655501_8ae3a99126.jpg](http://farm4.staticflickr.com/3790/13919655501_8ae3a99126.jpg)
 
 [資料](https://speakerdeck.com/hone/a-history-of-fetching-specs)
 
@@ -211,7 +217,7 @@ Ebi ちゃんは日本人であり、プログラマではなく「プログラ�
 ちなみに Object-Bouquet まだリリースされてないような気がします……。
 
 ## Another language you should learn, @knsmr
-: ![13919618082_5b6b9401c0.jpg](http://farm8.staticflickr.com/7313/13919618082_5b6b9401c0.jpg)
+![13919618082_5b6b9401c0.jpg](http://farm8.staticflickr.com/7313/13919618082_5b6b9401c0.jpg)
 
 TechCrunch Japan の編集長であり、今では TOEIC 990点満点の男、 @knsmr が 30 から英語を学んだ話をしました。
 
@@ -226,6 +232,7 @@ TechCrunch Japan の編集長であり、今では TOEIC 990点満点の男、 @
 ## mruby hacking guide, @_ksss_
 
 ![13919602771_be66915056.jpg](http://farm8.staticflickr.com/7426/13919602771_be66915056.jpg)
+
 [資料](https://speakerdeck.com/ksss/mruby-hacking-guide)
 @_ksss_ はイベント全体でも何度も名前の出てきた RHG(Ruby Hacking Guide) をもじって mruby hacking guide というタイトルで発表しました。
 
@@ -236,7 +243,7 @@ TechCrunch Japan の編集長であり、今では TOEIC 990点満点の男、 @
 やはりデータ構造が大事なのでそこを読み進めつつ、CRuby のコードも参考にしつつドンドン取り込んでいっているお話でした。
 
 ## Hacking Home, @a_matsuda
-: ![13919613646_b66fe01455.jpg](http://farm8.staticflickr.com/7012/13919613646_b66fe01455.jpg)
+![13919613646_b66fe01455.jpg](http://farm8.staticflickr.com/7012/13919613646_b66fe01455.jpg)
 
 [資料](https://speakerdeck.com/a_matsuda/hacking-home)
 
@@ -262,7 +269,7 @@ TechCrunch Japan の編集長であり、今では TOEIC 990点満点の男、 @
 また、特に並列 RDB などはまだまだエンタープライズよりに偏っていますが、良いものは良いのでどんどん取り入れていこうと話を締めくくりました。
 
 ## まとめ
-: ![13947376093_2e910b8015.jpg](http://farm4.staticflickr.com/3801/13947376093_2e910b8015.jpg)
+![13947376093_2e910b8015.jpg](http://farm4.staticflickr.com/3801/13947376093_2e910b8015.jpg)
 
 一日の中に豪華な発表者のそれぞれ濃い話が集中しており、どれも貴重な話でした。
 
@@ -275,11 +282,4 @@ TechCrunch Japan の編集長であり、今では TOEIC 990点満点の男、 @
 @igaiga さん 撮影 [https://www.flickr.com/photos/igaiga/sets/72157644163563563/](https://www.flickr.com/photos/igaiga/sets/72157644163563563/)
 
 @hsbt さん 撮影 [https://www.flickr.com/photos/hsbt/sets/72157644118433822/](https://www.flickr.com/photos/hsbt/sets/72157644118433822/)
-
-## 著者について
-
-### ヨシオリ ([@yoshiori](https://twitter.com/yoshiori/))
-
-Asakusa.rb の中では結構古参だけど、幽霊部員。すいません＞＜
-
 

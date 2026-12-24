@@ -1,0 +1,404 @@
+<title>るびま検分帳</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Old+Mincho:wght@700&display=swap">
+<style>
+/* 検分帳: 左に号の索引、右に一ページ一枚のカード（画面写真・データ・判定）。るびまの紙と Ruby 赤をそのまま借りる */
+:root {
+  --bg: #faf9f5; --paper: #ffffff; --soft: #f1efe7; --ink: #1f1e1b; --sub: #726e64; --line: #e4e1d6;
+  --ruby: #ae1a2f; --ruby-soft: #f8e9ec; --ok: #2f6b45; --ok-soft: #e3efe6; --warn: #8a5a00; --warn-soft: #f6ecd5;
+  --err: #ae1a2f; --err-soft: #f8e9ec; --info: #4c5a6b; --info-soft: #e8ecf1; --shade: rgba(20, 18, 15, .78);
+  --sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+  --display: "Zen Old Mincho", "Hiragino Mincho ProN", serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1b1a17; --paper: #24221e; --soft: #2b2924; --ink: #e8e5dc; --sub: #a29d90; --line: #3a372f;
+  --ruby: #ef8396; --ruby-soft: #3a2429; --ok: #8fd0a4; --ok-soft: #1f3327; --warn: #e6bf6a; --warn-soft: #3a3020;
+  --err: #ef8396; --err-soft: #3a2429; --info: #a9b8c9; --info-soft: #262c33; --shade: rgba(0, 0, 0, .85); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #1b1a17; --paper: #24221e; --soft: #2b2924; --ink: #e8e5dc; --sub: #a29d90; --line: #3a372f;
+  --ruby: #ef8396; --ruby-soft: #3a2429; --ok: #8fd0a4; --ok-soft: #1f3327; --warn: #e6bf6a; --warn-soft: #3a3020;
+  --err: #ef8396; --err-soft: #3a2429; --info: #a9b8c9; --info-soft: #262c33; --shade: rgba(0, 0, 0, .85); color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.65 var(--sans); }
+* { box-sizing: border-box; }
+a { color: var(--ruby); }
+button, select, textarea { font: inherit; color: inherit; }
+button:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid var(--ruby); outline-offset: 2px; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+  padding-block: 12px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.top-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; max-width: 1400px; margin: 0 auto; }
+.top h1 { font: 700 22px/1.2 var(--display); margin: 0; letter-spacing: .02em; }
+.top h1 small { font: 500 13px var(--sans); color: var(--sub); margin-left: 8px; letter-spacing: 0; }
+.tally { display: flex; gap: 14px; font-variant-numeric: tabular-nums; color: var(--sub); }
+.tally b { color: var(--ink); font-weight: 700; }
+.bar { flex-basis: 100%; height: 4px; background: var(--soft); border-radius: 2px; overflow: hidden; display: flex; }
+.bar i { display: block; height: 100%; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
+.chip { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 3px 12px; cursor: pointer; font-size: 13px; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.note { flex-basis: 100%; font-size: 12px; color: var(--sub); }
+
+.layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; max-width: 1400px; margin: 0 auto;
+  padding-block: 20px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.index { position: sticky; top: 150px; align-self: start; display: grid; gap: 2px; max-height: calc(100vh - 166px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }   /* 号が増えて画面に収まらないので、索引だけ縦にスクロールする */
+.index a { display: flex; justify-content: space-between; gap: 8px; padding: 5px 10px; border-radius: 6px; text-decoration: none; color: var(--ink); font-variant-numeric: tabular-nums; }
+.index a:hover { background: var(--soft); }
+.index a span { color: var(--sub); font-size: 12px; }
+.index a.done span { color: var(--ok); }
+
+.vol { scroll-margin-top: 150px; display: grid; gap: 14px; margin-bottom: 36px; }
+.vol h2 { font: 700 26px/1 var(--display); margin: 8px 0 0; display: flex; align-items: baseline; gap: 10px; }
+.vol h2 small { font: 400 13px var(--sans); color: var(--sub); }
+
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; overflow: hidden; }
+.card.is-ok { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
+.card.is-fix { border-color: var(--ruby); box-shadow: 0 0 0 1px var(--ruby); }
+.main { padding: 16px 18px; min-width: 0; display: grid; gap: 12px; align-content: start; }
+.side { border-left: 1px solid var(--line); background: var(--soft); padding: 16px; display: grid; gap: 10px; align-content: start; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.kind { font-size: 11px; letter-spacing: .08em; border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; color: var(--sub); }
+.kind.volume { color: var(--ruby); border-color: var(--ruby); }
+.head h3 { font-size: 16px; margin: 0; line-height: 1.4; text-wrap: balance; }
+.head .links { display: flex; gap: 12px; font-size: 12px; margin-left: auto; }
+.shots { display: grid; grid-template-columns: 2.2fr 1.4fr 0.7fr; gap: 10px; align-items: start; }
+.shots.volume { grid-template-columns: 2fr 0.7fr; }
+.shot { margin: 0; display: grid; gap: 4px; min-width: 0; }
+.shot button { padding: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--soft); cursor: zoom-in; display: block; width: 100%; }
+.shot img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; object-position: top; }
+.shot figcaption { font-size: 11px; color: var(--sub); }
+.warns { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; }
+.warns li { padding: 3px 8px; border-radius: 4px; overflow-wrap: anywhere; }
+.warns .error { background: var(--err-soft); color: var(--err); }
+.warns .warn { background: var(--warn-soft); color: var(--warn); }
+.warns .info { background: var(--info-soft); color: var(--info); }
+.warns .from { font-weight: 700; margin-right: 6px; }
+.people { display: grid; gap: 6px; font-size: 13px; }
+.people .label { font-size: 11px; color: var(--sub); letter-spacing: .06em; }
+.person { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; }
+.person b { font-weight: 700; }
+.person .ids { color: var(--sub); font-size: 12px; }
+.person .prof { grid-column: 2; color: var(--sub); font-size: 12px; overflow-wrap: anywhere; }
+.role { font-size: 11px; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; margin-left: 4px; color: var(--sub); }
+.toc { font-size: 12.5px; color: var(--sub); border-left: 2px solid var(--line); padding-left: 8px; overflow-wrap: anywhere; }
+
+.verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.verdict button { border: 1px solid var(--line); background: var(--paper); border-radius: 6px; padding: 8px; cursor: pointer; font-weight: 700; }
+.verdict .ok[aria-pressed="true"] { background: var(--ok); color: var(--paper); border-color: var(--ok); }
+.verdict .fix[aria-pressed="true"] { background: var(--ruby); color: var(--paper); border-color: var(--ruby); }
+.side textarea { width: 100%; min-height: 84px; resize: vertical; border: 1px solid var(--line); border-radius: 6px; padding: 8px; background: var(--paper); }
+.side .state { font-size: 12px; color: var(--sub); min-height: 1.4em; }
+.side .stale { font-size: 12px; color: var(--warn); background: var(--warn-soft); border-radius: 4px; padding: 4px 8px; }
+.side .readonly { font-size: 12px; color: var(--sub); }
+/* メモに貼った画面写真（assets に置き、id を verdicts の images に持つ） */
+.pics { display: flex; flex-wrap: wrap; gap: 6px; }
+.pics:empty { display: none; }
+.pic { position: relative; }
+.pic > button.thumb { padding: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--paper); cursor: zoom-in; display: block; }
+.pic img { display: block; width: 84px; height: 56px; object-fit: cover; object-position: top; }
+.pic .del { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--sub); font-size: 12px; line-height: 1; cursor: pointer; }
+.pic .del:hover { color: var(--ruby); border-color: var(--ruby); }
+.pics-hint { font-size: 11px; color: var(--sub); margin: -4px 0 0; }
+.side.is-drop { outline: 2px dashed var(--ruby); outline-offset: -6px; }
+
+.empty { padding: 40px; text-align: center; color: var(--sub); border: 1px dashed var(--line); border-radius: 10px; }
+.lightbox { position: fixed; inset: 0; z-index: 20; background: var(--shade); display: grid; place-items: start center; overflow: auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 48px) max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.lightbox img { max-width: min(1440px, 100%); height: auto; border-radius: 6px; background: var(--paper); }
+.lightbox .close { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); right: max(16px, env(safe-area-inset-right, 0px)); border: 0; border-radius: 999px; padding: 6px 14px; background: var(--paper); cursor: pointer; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .index { position: static; display: flex; flex-wrap: wrap; max-height: none; overflow: visible; }
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .side { border-left: 0; border-top: 1px solid var(--line); }
+  .shots { grid-template-columns: 1fr 1fr; }
+  .shots .phone { grid-column: span 1; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<header class="top">
+  <div class="top-row">
+    <h1>るびま検分帳<small id="batch">読み込み中…</small></h1>
+    <div class="tally" id="tally"></div>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <div class="filters" role="group" aria-label="絞り込み">
+      <button class="chip" data-filter="all" aria-pressed="true" id="f-all">すべて</button>
+      <button class="chip" data-filter="todo" aria-pressed="false" id="f-todo">未検分</button>
+      <button class="chip" data-filter="fix" aria-pressed="false" id="f-fix">直す</button>
+      <button class="chip" data-filter="stale" aria-pressed="false" id="f-stale">撮り直し後に未確認</button>
+      <button class="chip" data-filter="warn" aria-pressed="false" id="f-warn">警告あり</button>
+      <button class="chip" data-hideinfo aria-pressed="false" id="f-info">お知らせ（info）を隠す</button>
+    </div>
+    <p class="note" id="note">各カードで「OK」か「直す」を押し、直すところはメモに書いてください。判定は Claude が読み戻して直し、変わったページだけ撮り直します。</p>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="index" id="index" aria-label="号の索引"></nav>
+  <main id="list"><p class="empty">画面写真とデータを読み込んでいます…</p></main>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="close" id="lb-close">閉じる（Esc）</button>
+  <img id="lb-img" alt="">
+</div>
+
+<script>
+(() => {
+  // プレビューは data.json のページの preview。無ければローカルのプレビュー
+  const PREVIEW = "http://localhost:4001";
+  const LIVE = "https://magazine.rubyist.net";   // 本家（今の姿）。同じ URL で開ける。見比べ用
+  const $ = (s, el = document) => el.querySelector(s);
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v; else if (k.startsWith("on")) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+    return el;
+  };
+  const volLabel = (v) => (/^\d+$/.test(v) ? `${v} 号` : v);   // 特集号（RubyKaigi2006 等）は「号」を付けない
+
+  let pages = [];
+  let verdicts = {};      // id -> {verdict, memo, shotAt}
+  let filter = "all";
+  let hideInfo = false;
+  let db = null;
+  let canWrite = true;
+  const drafts = {};
+  let assets = null;            // 画面写真を貼る先（編集できる人だけ。null なら貼れない）
+  const pendingImages = {};     // 判定より先に貼った画像の id（判定を押した時に一緒に保存）
+
+  const keyOf = (p) => p.id.replace(/[^A-Za-z0-9_.-]/g, "_");
+  const stateOf = (p) => {
+    const v = verdicts[keyOf(p)];
+    if (!v || !v.verdict) return "todo";
+    if (v.shotAt && p.shotAt && v.shotAt !== p.shotAt) return "stale";
+    return v.verdict;
+  };
+  const warnsOf = (p) => (p.warnings || []).filter((w) => !(hideInfo && w.level === "info"));
+
+  function tally() {
+    const c = { ok: 0, fix: 0, stale: 0, todo: 0 };
+    for (const p of pages) c[stateOf(p)]++;
+    $("#tally").replaceChildren(
+      h("span", {}, "OK ", h("b", {}, c.ok)), h("span", {}, "直す ", h("b", {}, c.fix)),
+      h("span", {}, "撮り直し後 ", h("b", {}, c.stale)), h("span", {}, "未検分 ", h("b", {}, c.todo)), h("span", {}, "／ ", pages.length, " ページ"));
+    const pct = (n) => `${(n / Math.max(pages.length, 1)) * 100}%`;
+    $("#bar").replaceChildren(h("i", { style: `width:${pct(c.ok)};background:var(--ok)` }), h("i", { style: `width:${pct(c.fix)};background:var(--ruby)` }), h("i", { style: `width:${pct(c.stale)};background:var(--warn)` }));
+    const vols = [...new Set(pages.map((p) => p.vol))];
+    $("#index").replaceChildren(...vols.map((v) => {
+      const ps = pages.filter((p) => p.vol === v);
+      const done = ps.filter((p) => ["ok", "fix"].includes(stateOf(p))).length;
+      return h("a", { href: `#v${v}`, class: done === ps.length ? "done" : null }, volLabel(v), h("span", {}, `${done}/${ps.length}`));
+    }));
+  }
+
+  function shot(src, caption, cls) {
+    if (!src) return h("figure", { class: `shot ${cls}` }, h("figcaption", {}, `${caption}: 撮れていません`));
+    return h("figure", { class: `shot ${cls}` },
+      h("button", { type: "button", "aria-label": `${caption} を大きく見る`, onclick: () => openLightbox(src) }, h("img", { src, alt: "", loading: "lazy" })),
+      h("figcaption", {}, caption));
+  }
+
+  function person(a) {
+    return h("div", { class: "person" },
+      h("b", {}, a.name || "（名前なし）"),
+      h("span", { class: "ids" }, a.role ? h("span", { class: "role" }, a.role) : null, a.github ? ` GitHub ${a.github}` : " GitHub なし", a.x ? ` ／ X ${a.x}` : ""),
+      a.profile ? h("span", { class: "prof" }, a.profile) : h("span", { class: "prof" }, "紹介文なし"));
+  }
+
+  function side(p) {
+    const k = keyOf(p);
+    const v = verdicts[k] || {};
+    const st = stateOf(p);
+    const memo = h("textarea", { id: `memo-${k}`, placeholder: "直すところ（例: 名乗りは〇〇に／紹介文の 2 行目が崩れている）", disabled: !canWrite });
+    memo.value = drafts[k] ?? v.memo ?? "";
+    memo.addEventListener("input", () => { drafts[k] = memo.value; });
+    const status = h("p", { class: "state", "aria-live": "polite" }, v.verdict ? `判定: ${v.verdict === "ok" ? "OK" : "直す"}` : "");
+    const save = async (verdict) => {
+      if (!db) return;
+      const body = { verdict, memo: memo.value.trim(), images: imagesOf(), shotAt: p.shotAt || null, url: p.url, decidedAt: new Date().toISOString() };
+      status.textContent = "保存中…";
+      try {
+        await db.collection("verdicts").doc(k).set(body);
+        delete drafts[k];
+        delete pendingImages[k];
+        status.textContent = "保存しました";
+      } catch (e) {
+        status.textContent = e?.code === "not_granted" ? "この表示では保存できません（閲覧のみ）" : `保存できませんでした（${e?.code || "error"}）。もう一度押してください`;
+      }
+    };
+    // メモに貼った画面写真。assets に上げて id を verdicts の images に持つ。
+    // 判定が付いていればすぐ書き、まだなら判定を押した時に一緒に保存する
+    const pics = h("div", { class: "pics" });
+    function imagesOf() { return [...(verdicts[k]?.images || []), ...(pendingImages[k] || [])]; }
+    function drawPics() {
+      pics.replaceChildren(...imagesOf().map((id) => h("div", { class: "pic" },
+        h("button", { type: "button", class: "thumb", "aria-label": "貼った画面写真を大きく見る", onclick: () => openLightbox("/_blob/" + id) },
+          h("img", { src: "/_blob/" + id, alt: "", loading: "lazy" })),
+        assets && canWrite ? h("button", { type: "button", class: "del", "aria-label": "この画面写真を外す", onclick: () => removeImage(id) }, "×") : null)));
+    }
+    async function writeImages(list) {
+      if (verdicts[k]?.verdict) await db.collection("verdicts").doc(k).update({ images: list });
+    }
+    async function addFiles(files) {
+      const imgs = [...files].filter((f) => /^image\//.test(f.type));
+      if (!imgs.length) return false;
+      if (!assets || !db) { status.textContent = "この表示では画像を貼れません（編集できる人だけ）"; return true; }
+      for (const f of imgs) {
+        status.textContent = "画像を上げています…";
+        try {
+          const r = await assets.upload(f);
+          if (verdicts[k]?.verdict) await writeImages([...(verdicts[k].images || []), r.id]);
+          else (pendingImages[k] ||= []).push(r.id);
+          drawPics();
+          status.textContent = verdicts[k]?.verdict ? "画像を保存しました" : "画像は判定を押すと保存します";
+        } catch (e) {
+          status.textContent = e?.code === "too_large" ? "画像が大きすぎます（20 MB まで）" : `画像を上げられませんでした（${e?.code || "error"}）`;
+        }
+      }
+      return true;
+    }
+    async function removeImage(id) {
+      try {
+        if ((pendingImages[k] || []).includes(id)) pendingImages[k] = pendingImages[k].filter((x) => x !== id);
+        else await writeImages((verdicts[k]?.images || []).filter((x) => x !== id));
+        await assets.delete(id).catch(() => {});
+        drawPics();
+      } catch (e) { status.textContent = `外せませんでした（${e?.code || "error"}）`; }
+    }
+    drawPics();
+    memo.addEventListener("paste", (e) => {
+      const files = e.clipboardData?.files;
+      if (files && [...files].some((f) => /^image\//.test(f.type))) { e.preventDefault(); addFiles(files); }
+    });
+
+    // 判定を押した後でメモを書いた時も保存する（押した瞬間のメモしか届かず、後から書いた字が消えていた）。
+    // 打っている最中に保存すると、db の更新でカードが描き直されて手元の字が飛ぶので、枠から出た時に保存する
+    memo.addEventListener("input", () => { if (verdicts[k]?.verdict) status.textContent = "メモは枠から出ると保存します"; });
+    memo.addEventListener("blur", () => {
+      const cur = verdicts[k];
+      if (cur?.verdict && k in drafts && memo.value.trim() !== (cur.memo || "")) save(cur.verdict);
+    });
+    const sideEl = h("div", { class: "side" },
+      st === "stale" ? h("p", { class: "stale" }, "前の判定のあとで撮り直しました。もう一度見てください") : null,
+      h("div", { class: "verdict" },
+        h("button", { type: "button", class: "ok", "aria-pressed": String(v.verdict === "ok"), disabled: !canWrite, onclick: () => save("ok") }, "OK"),
+        h("button", { type: "button", class: "fix", "aria-pressed": String(v.verdict === "fix"), disabled: !canWrite, onclick: () => save("fix") }, "直す")),
+      h("label", { for: `memo-${k}`, class: "people label" }, "メモ"),
+      memo,
+      pics,
+      assets && canWrite ? h("p", { class: "pics-hint" }, "画面写真はメモ欄に貼り付け（⌘V）か、この枠へドロップ") : null,
+      canWrite ? null : h("p", { class: "readonly" }, "閲覧のみの表示です（判定は保存されません）"),
+      status);
+    if (assets && canWrite) {
+      sideEl.addEventListener("dragover", (e) => { if ([...(e.dataTransfer?.items || [])].some((i) => i.kind === "file")) { e.preventDefault(); sideEl.classList.add("is-drop"); } });
+      sideEl.addEventListener("dragleave", (e) => { if (!sideEl.contains(e.relatedTarget)) sideEl.classList.remove("is-drop"); });
+      sideEl.addEventListener("drop", (e) => { sideEl.classList.remove("is-drop"); if (e.dataTransfer?.files?.length) { e.preventDefault(); addFiles(e.dataTransfer.files); } });
+    }
+    return sideEl;
+  }
+
+  function card(p) {
+    const k = keyOf(p);
+    const st = stateOf(p);
+    const ws = warnsOf(p);
+    const s = p.shots || {};
+    const shots = p.kind === "volume"
+      ? h("div", { class: "shots volume" }, shot(s.desk, "1440px（ページ全体）", "desk"), shot(s.phone, "390px（ページ全体）", "phone"))
+      : h("div", { class: "shots" }, shot(s.desk, "1440px の頭", "desk"), shot(s.end, "文末の書いた人", "end"), shot(s.phone, "390px の頭", "phone"));
+    const people = p.kind === "article" ? h("div", { class: "people" },
+      h("span", { class: "label" }, "書いた人（authors:）"), ...(p.authors || []).map(person),
+      (p.guests || []).length ? h("span", { class: "label" }, "登場する人（guests:）") : null, ...(p.guests || []).map(person)) : null;
+    return h("article", { class: `card is-${st}`, id: `p-${k}` },
+      h("div", { class: "main" },
+        h("div", { class: "head" },
+          h("span", { class: `kind ${p.kind}` }, p.kind === "volume" ? "号のページ" : "記事"),
+          h("h3", {}, p.title || p.id),
+          h("span", { class: "links" },
+            h("a", { href: (p.preview || PREVIEW) + p.url, target: "_blank", rel: "noopener" }, "プレビューで開く ↗"),
+            h("a", { href: LIVE + p.url, target: "_blank", rel: "noopener" }, "本家で開く ↗"))),
+        ws.length ? h("ul", { class: "warns" }, ...ws.map((w) => h("li", { class: w.level }, h("span", { class: "from" }, w.from), w.msg))) : null,
+        shots,
+        p.toc_comment ? h("p", { class: "toc" }, "目次の紹介文: ", p.toc_comment) : null,
+        people),
+      side(p));
+  }
+
+  function render() {
+    tally();
+    const shown = pages.filter((p) => {
+      const st = stateOf(p);
+      if (filter === "todo") return st === "todo";
+      if (filter === "fix") return st === "fix";
+      if (filter === "stale") return st === "stale";
+      if (filter === "warn") return warnsOf(p).some((w) => w.level !== "info");
+      return true;
+    });
+    if (!shown.length) { $("#list").replaceChildren(h("p", { class: "empty" }, "この絞り込みに当てはまるページはありません")); return; }
+    const vols = [...new Set(shown.map((p) => p.vol))];
+    const y = window.scrollY;
+    $("#list").replaceChildren(...vols.map((v) => {
+      const ps = shown.filter((p) => p.vol === v);
+      return h("section", { class: "vol", id: `v${v}` }, h("h2", {}, volLabel(v), h("small", {}, `${ps.length} ページ`)), ...ps.map(card));
+    }));
+    window.scrollTo(0, y);
+  }
+
+  function openLightbox(src) {
+    $("#lb-img").src = src;
+    $("#lightbox").hidden = false;
+    $("#lb-close").focus();
+  }
+  const closeLightbox = () => { $("#lightbox").hidden = true; };
+  $("#lb-close").addEventListener("click", closeLightbox);
+  $("#lightbox").addEventListener("click", (e) => { if (e.target.id === "lightbox") closeLightbox(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+  for (const b of document.querySelectorAll("[data-filter]")) {
+    b.addEventListener("click", () => {
+      filter = b.dataset.filter;
+      for (const o of document.querySelectorAll("[data-filter]")) o.setAttribute("aria-pressed", String(o === b));
+      render();
+    });
+  }
+  $("#f-info").addEventListener("click", (e) => {
+    hideInfo = !hideInfo;
+    e.currentTarget.setAttribute("aria-pressed", String(hideInfo));
+    try { localStorage.setItem("kenbun-hide-info", hideInfo ? "1" : "0"); } catch {}
+    render();
+  });
+  try { hideInfo = localStorage.getItem("kenbun-hide-info") === "1"; $("#f-info").setAttribute("aria-pressed", String(hideInfo)); } catch {}
+
+  fetch("data.json").then((r) => r.json()).then((data) => {
+    pages = data.pages || [];
+    const vols = [...new Set(pages.map((p) => p.vol))];
+    $("#batch").textContent = `${volLabel(vols[0])}〜${volLabel(vols[vols.length - 1])} ・ ${pages.length} ページ ・ 撮影 ${new Date(data.generatedAt).toLocaleString("ja-JP")}`;
+    render();
+  }).catch(() => { $("#list").replaceChildren(h("p", { class: "empty" }, "data.json を読めませんでした。Claude に撮り直しを頼んでください")); });
+
+  // 判定は artifact の db（verdicts）に置く。Claude が読み戻して直す
+  if (window.claude?.use) {
+    const timer = setTimeout(() => { $("#note").textContent = "判定の保存先にまだつながっていません。しばらくしても変わらなければ、開き直してください。"; }, 10000);
+    // 画面写真の置き場。編集できる人にだけ届く（ほかの人は null で、貼る口を出さない）
+    window.claude.use("assets").then((a) => { if (a) { assets = a; render(); } });
+    window.claude.use("db").then((d) => {
+      if (!d) { clearTimeout(timer); canWrite = false; $("#note").textContent = "この表示では判定を保存できません（閲覧のみ）。"; render(); return; }
+      db = d;
+      d.collection("verdicts").onSnapshot((snap) => {
+        if (!snap.metadata.fromCache) clearTimeout(timer);
+        const next = {};
+        for (const doc of snap.docs) next[doc.id] = doc.data();
+        verdicts = next;
+        render();
+      }, (e) => { clearTimeout(timer); $("#note").textContent = `判定を読めませんでした（${e?.code || "error"}）。`; });
+    });
+  } else {
+    canWrite = false;
+  }
+})();
+</script>

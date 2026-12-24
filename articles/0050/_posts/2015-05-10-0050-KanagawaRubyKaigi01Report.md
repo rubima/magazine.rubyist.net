@@ -4,13 +4,24 @@ title: RegionalRubyKaigi レポート (49) 神奈川 Ruby 会議 01
 short_title: RegionalRubyKaigi レポート (49) 神奈川 Ruby 会議 01
 created_on: 2015-05-10
 tags: 0050 KanagawaRubyKaigi01Report regionalRubyKaigi
+authors:
+  - name: snowcrush
+    github: minoritea
+    profile: |
+      とくだ ( [@snowcrush](https://twitter.com/snowcrush) )
+
+      Web 系企業で生存戦略に悩む Rubyist 。最近はボードゲームにハマっている。
+  - name: miyohide
+    github: miyohide
+    profile: |
+      みよひで ( [@miyohide](https://twitter.com/miyohide) )
+
+      とある SIer にて働く Rubyist 。趣味はマラソン。トークセッションでは喋るたびに笑いを起こす。
 ---
 {% include base.html %}
 
 
 書いた人 : [@snowcrush](https://twitter.com/snowcrush)  , [@miyohide](https://twitter.com/miyohide)
-
-## {% post_title articles/0050/2015-05-10-0050-KanagawaRubyKaigi01Report %}
 
 開催日時
 : 2015 年 1 月 17 日 (土) 13:00 - 18:35
@@ -121,15 +132,4 @@ yokohama.rb は「横浜周辺の Ruby 技術者が集まって Ruby に関し�
 ## まとめ
 
 神奈川 Ruby 会議 01 では、ペアプロにより参加者同士が打ち解けたあと、 Ruby との接し方について各登壇者が自らの思いをそれぞれ発表されてました。なお、ほとんどのセッションでは動画撮影が行われていますので、ぜひともそちらも合わせて見ていただければと思います。
-
-## 著者について
-
-### みよひで ( [@miyohide](https://twitter.com/miyohide) )
-
-とある SIer にて働く Rubyist 。趣味はマラソン。トークセッションでは喋るたびに笑いを起こす。
-
-### とくだ ( [@snowcrush](https://twitter.com/snowcrush) )
-
-Web 系企業で生存戦略に悩む Rubyist 。最近はボードゲームにハマっている。
-
 

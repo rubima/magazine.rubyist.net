@@ -3,6 +3,11 @@ name: Deploy Jekyll site to Pages
 on:
   push:
     branches: ["master"]
+  # GITHUB_TOKEN による ogp.yml の自動 push は on: push を起動しないため、workflow_run で連動する
+  workflow_run:
+    workflows: ["ogp (auto update OGP images)"]
+    branches: ["master"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -16,26 +21,52 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.guard.outputs.should_deploy }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.sha }}
+          # 0067 号からの記事は、公開日を git のマージ日から引く（_plugins/published_on.rb）。履歴が要る
+          fetch-depth: 0
+      - name: デプロイ要否を判定
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" != "workflow_run" ]; then
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # ogp.yml が実際に新しいコミットを push した時だけ再デプロイする（差分 0 枚の時はスキップ）
+          if [ "$(git rev-parse HEAD)" != "${{ github.event.workflow_run.head_sha }}" ]; then
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "OGP 更新コミットが無いため再デプロイをスキップします"
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Setup Ruby
+        if: steps.guard.outputs.should_deploy == 'true'
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "4.0"
           bundler-cache: true
       - name: Setup Pages
+        if: steps.guard.outputs.should_deploy == 'true'
         id: pages
         uses: actions/configure-pages@v6
       - name: Build with Jekyll
+        if: steps.guard.outputs.should_deploy == 'true'
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
       - name: Show new pages since previous deploy
+        if: steps.guard.outputs.should_deploy == 'true'
         run: bundle exec ruby script/show_new_pages.rb
       - name: Upload artifact
+        if: steps.guard.outputs.should_deploy == 'true'
         uses: actions/upload-pages-artifact@v5
 
   deploy:
@@ -44,6 +75,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
+    if: needs.build.outputs.should_deploy == 'true'
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

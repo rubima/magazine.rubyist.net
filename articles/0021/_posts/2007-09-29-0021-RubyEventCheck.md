@@ -4,6 +4,10 @@ title: 0021-RubyEventCheck
 short_title: 0021-RubyEventCheck
 created_on: 2007-09-29
 tags: 0021 RubyEventCheck
+authors:
+  - name: しまだ
+    github: snoozer05
+    role: 編集
 ---
 {% include base.html %}
 

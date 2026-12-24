@@ -4,6 +4,14 @@ title: RegionalRubyKaigi レポート (56) TokyuRuby 会議 09
 short_title: RegionalRubyKaigi レポート (56) TokyuRuby 会議 09
 created_on: 2016-04-03
 tags: 0053 TokyuRubyKaigi09Report regionalRubyKaigi
+authors:
+  - name: 五十嵐 邦明
+    github: igaiga
+    profile: |
+      @igaiga555
+
+      ![igaiga.png]({{base}}{{site.baseurl}}/images/0053-TokyuRubyKaigi09Report/igaiga.png) TokyuRuby 会議 09 撮影&amp;レポート係。<br />
+      株式会社spice life CTO。 [自作のTシャツが作れるサービスTMIX](http://tmix.jp/) を開発しています。全国の Ruby イベントのスタッフ T シャツを TMIX でスポンサーすべくく活動しています。
 ---
 {% include base.html %}
 
@@ -171,13 +179,6 @@ TokyuRuby 会議 09 は、開始時間がまた午後からに変更になり、
 [https://www.flickr.com/photos/igaiga/albums/72157658813489091](https://www.flickr.com/photos/igaiga/albums/72157658813489091)<br />
 他にもたくさんの TokyuRuby 会議 09 の写真が掲載されています。よろしかったらご覧下さい。<br />
 ※公開に問題があるようでしたらご連絡下さい。
-
-## 著者について
-
-### 五十嵐 邦明 (@igaiga555)
-
-![igaiga.png]({{base}}{{site.baseurl}}/images/0053-TokyuRubyKaigi09Report/igaiga.png) TokyuRuby 会議 09 撮影&amp;レポート係。<br />
-株式会社spice life CTO。 [自作のTシャツが作れるサービスTMIX](http://tmix.jp/) を開発しています。全国の Ruby イベントのスタッフ T シャツを TMIX でスポンサーすべくく活動しています。
 
 ----
 

@@ -1,0 +1,65 @@
+{%- comment -%}
+号のページの頭。include.v に page.volume（_plugins/home_data.rb）。
+写真の帯は飾り（リンクも添え書きも付けず、読み上げない）。流れを途切れさせないよう写真の列を二回並べる。
+JS が動くまでは静止・ボタンは隠す。
+{%- endcomment -%}
+{%- assign v = include.v -%}
+{%- assign shots = v.slides -%}
+{%- assign n = shots.size -%}
+{%- comment -%} 写真が 3 枚に満たない号は帯を出さず、タイトルの段だけにする（同じ写真が繰り返し流れるだけになるので） {%- endcomment -%}
+{%- if n < 3 -%}{%- assign n = 0 -%}{%- endif -%}
+<header class="vol-hero{% if n == 0 %} vol-hero-nophoto{% endif %}{% unless v.num %} vol-hero-stack{% endunless %}">
+  {%- if n == 1 %}
+  {% assign still = shots[0].image %}<div class="vol-reel vol-reel-still" aria-hidden="true"><img src="{{ base }}{{ site.baseurl }}/images/{{ still }}"{% include img_pos.html image=still %} alt="" decoding="async"></div>
+  {%- elsif n > 1 %}
+  {%- assign reps = 6 | plus: n | minus: 1 | divided_by: n -%}
+  {%- assign per_half = n | times: reps -%}
+  {%- assign laps = reps | times: 2 -%}
+  <div class="vol-reel" style="--reel-n: {{ per_half }}">
+    <div class="vol-reel-track" aria-hidden="true">
+      {%- for lap in (1..laps) %}{% for s in shots %}<img src="{{ base }}{{ site.baseurl }}/images/{{ s.image }}" alt="" decoding="async">{% endfor %}{% endfor -%}
+    </div>
+    <button class="vol-reel-toggle" type="button" aria-label="写真の動きを再生" title="写真の動きを再生" hidden>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+  </div>
+  {%- endif %}
+  <div class="vol-hero-band{% if v.prev or v.next %} is-paged{% endif %}">
+  <div class="vol-hero-head">
+    <div class="vol-hero-id">
+      <p class="vol-mast">
+        <span class="vol-mast-name">Rubyist Magazine</span>
+        {%- if v.wip %}<span class="vol-mast-date">編集中</span>{% else %}<span class="vol-mast-date">{{ v.date_label }}</span>{% endif -%}
+      </p>
+      {%- if v.num %}
+      <h1 class="vol-title" aria-label="Rubyist Magazine {{ v.num }} 号">{% include volume_num.html num=v.num %}</h1>
+      {%- else %}
+      <h1 class="vol-title vol-title-special">{{ v.title | remove: 'Rubyist Magazine ' }}</h1>
+      {%- endif %}
+    </div>
+    <div class="vol-hero-side">
+      <p class="vol-hero-copy">『るびま』は、Ruby に関する技術記事はもちろんのこと、Rubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。</p>
+      {%- if v.lead %}<div class="vol-hero-copy vol-hero-lead">{{ v.lead }}</div>{% endif %}
+      {%- for e in page.volume_toc.forewords %}
+      {% include foreword_link.html e=e %}
+      {%- endfor %}
+      {%- if v.wip %}{% include volume/wip_note.html at="top" %}{% endif %}
+    </div>
+  </div>
+  {%- comment -%} 号の横移動。マウスの時は普段隠し、段の左右に載ると出す（js/renewal.js が data-pager を付ける。JS 無し・タッチ・キーボードでは出したまま）。
+      特集号には v.prev / v.next が無いので出ない {%- endcomment -%}
+  {%- if v.prev %}
+  <a class="vol-pager vol-pager-prev" href="{{ base }}{{ v.prev.url }}" rel="prev" aria-label="前の号（{{ v.prev.num }} 号）">
+    <span class="vol-pager-arrow">{% include icon_chevron.html dir="left" %}</span>
+    <span class="vol-pager-num">{% include volume_num.html num=v.prev.num %}</span>
+  </a>
+  {%- endif %}
+  {%- if v.next %}
+  <a class="vol-pager vol-pager-next" href="{{ base }}{{ v.next.url }}" rel="next" aria-label="次の号（{{ v.next.num }} 号）">
+    <span class="vol-pager-arrow">{% include icon_chevron.html %}</span>
+    <span class="vol-pager-num">{% include volume_num.html num=v.next.num %}</span>
+  </a>
+  {%- endif %}
+  </div>
+</header>

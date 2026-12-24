@@ -4,6 +4,13 @@ title: Ruby on Rails： The Bad Parts
 short_title: Ruby on Rails： The Bad Parts
 created_on: 2013-02-24
 tags: 0041 RailsTheBadParts
+authors:
+  - name: 浦嶌 啓太
+    github: ursm
+    profile: |
+      [ursm](http://coderwall.com/ursm)
+
+      (株)永和システムマネジメント サービスプロバイディング事業部チーフプログラマ。好きな Linux ディストリビューションは [Funtoo Linux](http://www.funtoo.org/)。
 ---
 {% include base.html %}
 
@@ -339,12 +346,6 @@ end
 Rails のレールがまだ及んでいない real world problem に対して、私たちがどのように立ち向かってきたかをご紹介しました。
 
 本稿で挙げた解決案はまだまだ不十分なものですし、他にも問題はいくらでもあると思います。本稿が問題を考えるきっかけとなれば幸いです。
-
-## 著者について
-
-浦嶌 啓太 ([ursm](http://coderwall.com/ursm))
-
-(株)永和システムマネジメント サービスプロバイディング事業部チーフプログラマ。好きな Linux ディストリビューションは [Funtoo Linux](http://www.funtoo.org/)。
 
 ----
 

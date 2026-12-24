@@ -1,33 +1,98 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   {% include base.html %}
-  {% include head.html %}
+  {% include renewal_head.html %}
   <body>
-    <div class="container-fluid">
-        <div class="row full">
-            <div class="col-md-2 hidden-xs sidebar">
-                {% include sidebar.html %}
-            </div>
-            <div class="col-md-10 main">
-                <div class="row">
-                    <div class="col-md-12">
-                        <img src="{{base}}{{ site.baseurl }}/images/rubima_logo_l.png">
-                        <h1>{{page.title}}</h1>
-                        <div class="social-buttons">
-                            {% include social-buttons.html %}
-                        </div>
-                        <div class="post_info">
-                            {% include post_info.html %}
-                        </div>
-                        {{ content }}
-                    </div>
-                </div>
-            </div>
+    {% include renewal_header.html %}
+    {% if page.tags contains 'index' %}
+    {%- comment -%} 号のページ。目次は本文の中で include される index_toc.md が組む。
+        誌の紹介と号の添え書き（page.volume.lead）は頭のタイトルの段に出すので、本文からは外す {%- endcomment %}
+    {%- capture vol_copy %}<p>『るびま』は、Ruby に関する技術記事はもちろんのこと、Rubyist へのインタビューやエッセイ、その他をお届けするウェブ雑誌です。</p>{% endcapture %}
+    <main class="volume">
+      {% include volume/hero.html v=page.volume %}
+      {%- assign vol_special = false %}{% unless page.volume.num %}{% assign vol_special = true %}{% endunless %}
+      {%- comment -%} 目次の無い特集号（本文が一枚の記事になっている号）は .is-single {%- endcomment %}
+      <div class="volume-main{% if vol_special and page.articles_in_volume == nil %} is-single{% endif %}">
+        <div class="post-body">
+          {{ content | remove: vol_copy | remove: page.volume.lead | volume_content: vol_special | lazy_images }}
         </div>
-        <hr>
-        <footer class="footer">
-            {% include footer.html %}
-        </footer>
-    </div>
+        {%- if page.wip %}{% include volume/wip_note.html at="bottom" %}{% endif %}
+      </div>
+    </main>
+    {% else %}
+    {%- assign my_series = nil -%}
+    {%- for s in site.data.series -%}
+      {%- if page.tags contains s.tag -%}{%- assign my_series = s -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    <main class="article-page">
+    <header class="article-chrome article-head">
+      <div>
+        {%- if my_series or page.volume_num or page.volume_label %}
+        <p class="meta-row article-kicker">
+          {%- if page.volume_num and page.volume_url %}<a class="kicker-vol" href="{{ base }}{{ site.baseurl }}{{ page.volume_url }}"><span class="kicker-num">{{ page.volume_num }}</span><span class="kicker-go">号</span></a>
+          {%- elsif page.volume_num %}<span class="kicker-vol"><span class="kicker-num">{{ page.volume_num }}</span><span class="kicker-go">号</span></span>
+          {%- elsif page.volume_label and page.volume_url %}<a class="kicker-vol kicker-special" href="{{ base }}{{ site.baseurl }}{{ page.volume_url }}">{{ page.volume_label | escape }}</a>{% endif -%}
+          {%- if my_series %}<a class="kicker-series" href="{{ base }}{{ site.baseurl }}/series/{{ my_series.tag }}/">{{ my_series.title }}</a>{% endif -%}
+        </p>
+        {%- endif %}
+        {%- comment -%} 巻頭言はタイトル（headline）だけを出す。本文の頭の見出しは _plugins/foreword_title.rb が外してある {%- endcomment %}
+        <h1 class="article-title"{% if page.headline_id %} id="{{ page.headline_id | escape }}"{% endif %}>{% if page.headline %}{{ page.headline | escape }}{% else %}{{ page.title }}{% endif %}</h1>
+        {%- comment -%} 縦罫は飾りなので、読み上げでも項目の切れ目が伝わるよう ul / li で組む
+            （list-style: none の ul は Safari が一覧扱いをやめるので role="list" を明示） {%- endcomment %}
+        <ul class="meta-row article-meta" role="list">
+          {%- if page.author_list.size > 0 %}<li class="meta-author"><span class="meta-faces">{% for a in page.author_list limit:3 %}{% include author_face.html a=a %}{% endfor %}</span>{% include author_names.html authors=page.author_list %}</li>{% endif %}
+          <li><time datetime="{{ page.published_on }}">{{ page.published_on }}</time> 掲載</li>
+          {%- if page.updated_on %}<li>{{ page.updated_on }} 更新</li>{% endif %}
+          {%- comment -%} 訳の記事（frontmatter の translation: { id, label }） {%- endcomment %}
+          {%- if page.translation.id %}{% assign tr = site.posts | where_exp: "p", "p.id == page.translation.id" | first %}{% if tr %}<li><a class="meta-translation" href="{{ base }}{{ site.baseurl }}{{ tr.url }}" hreflang="{% if page.translation.label == 'English' %}en{% else %}ja{% endif %}">{{ page.translation.label | escape }}</a></li>{% endif %}{% endif %}
+          {%- if page.difficulty %}<li>難易度：{{ page.difficulty | escape }}</li>{% endif %}
+        </ul>
+      </div>
+    </header>
+      <div class="article-shell">
+        <div class="article-main" id="article-main">
+        {% include article/toc_bar.html %}
+        <div class="mobile-rail article-chrome">
+          {%- if page.author_list.size > 0 or page.credit_list.size > 0 %}
+          <div class="mr-box">{% include article/rail_author.html %}</div>
+          {%- endif %}
+          <details class="mr-box mr-toc" id="toc-box" hidden>
+            <summary>目次</summary>
+            <nav class="rail-toc" id="toc"></nav>
+          </details>
+          <div class="mr-box rail-share" id="share-bar"><span class="rail-share-label">SHARE</span>{% include share_links.html %}</div>
+        </div>
+
+        <div class="article-rail-col article-chrome">
+          <aside class="article-rail">
+            {%- comment -%} サイドバーが貼り付いたら一番上にタイトルを出す（js/renewal.js） {%- endcomment %}
+            <div class="rail-title"><a href="#" tabindex="-1">{{ page.title }}{% if page.headline %}：{{ page.headline | escape }}{% endif %}{% include icon_chevron.html dir="up" %}</a></div>
+            {%- if page.author_list.size > 0 or page.credit_list.size > 0 %}
+            {% include article/rail_author.html %}
+            {%- endif %}
+            <nav class="rail-toc" id="side-toc" hidden><h4>目次</h4></nav>
+            <div class="rail-share"><span class="rail-share-label">SHARE</span>{% include share_links.html %}</div>
+          </aside>
+        </div>
+
+        <article class="article-body post-body" id="post-body"{% if page.message_list %} data-message-list{% endif %}>
+          {% if page.article_content != nil %}{{ page.article_content | lazy_images: true }}{% else %}{{ content | lazy_images: true }}{% endif %}
+        </article>
+
+        <div class="article-chrome article-col article-end">
+          {% include article/end_box.html %}
+          {%- if page.backnumber %}{% include article/backnumber.html series=my_series %}{% endif %}
+        </div>
+        </div>
+        {%- comment -%} 本文の列（.article-main）の外に置く。サイドバーの下端を文末の箱に揃えるため {%- endcomment %}
+        <div class="article-chrome article-col">
+          {% include article/source_link.html %}
+        </div>
+      </div>
+
+      {% include article/recommend.html series=my_series %}
+    </main>
+    {% endif %}
+    {% include renewal_footer.html %}
   </body>
 </html>
