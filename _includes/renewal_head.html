@@ -13,12 +13,23 @@
   {%- endif %}
   {%- capture page_full_title %}{{ page.title }}{% if page.headline %}：{{ page.headline }}{% endif %}{% endcapture %}
   {%- assign page_full_title = page_full_title | normalize_whitespace | strip %}
-  {%- comment -%} 号のタイトルは「Rubyist Magazine 0063 号」とサイト名で始まるので、後ろにサイト名を重ねない。トップは og:title にもサイト名まで載せる {%- endcomment %}
-  {%- if page.title == nil %}{% assign doc_title = site.title %}{% elsif page.tags contains "index" and page_full_title contains site.title %}{% assign doc_title = page_full_title %}{% else %}{% assign doc_title = page_full_title | append: " - " | append: site.title %}{% endif %}
+  {%- comment -%} 号のタイトルは「Rubyist Magazine 0063 号」とサイト名で始まるので、後ろは呼び名だけ。トップは og:title にもサイト名まで載せる {%- endcomment %}
+  {%- capture title_tail %}{{ site.short_title }}（{{ site.title }}）{% endcapture %}
+  {%- if page.layout == "home" %}{% assign doc_title = page_full_title | append: " - " | append: site.title %}{% elsif page.title == nil %}{% assign doc_title = title_tail %}{% elsif page.tags contains "index" and page_full_title contains site.title %}{% assign doc_title = page_full_title | append: " - " | append: site.short_title %}{% else %}{% assign doc_title = page_full_title | append: " - " | append: title_tail %}{% endif %}
   {%- if page.layout == "home" or page.title == nil %}{% assign og_title = doc_title %}{% else %}{% assign og_title = page_full_title %}{% endif %}
   <title>{{ doc_title | escape }}</title>
   {%- comment -%} 本文の抜粋（excerpt）は 1 行目の base.html の include だけで空になるので使わない {%- endcomment -%}
-  {%- assign meta_desc = page.summary | default: site.description | strip_newlines | strip %}
+  {%- comment -%} 号は summary を持たないので、目次の頭（巻頭言と記事を合わせて三つまで）から組む。目次の無い特集号はサイトの説明 {%- endcomment %}
+  {%- assign vol_desc = nil %}
+  {%- if page.tags contains "index" and page.volume_toc %}
+    {%- assign vol_items = "" | split: "" %}
+    {%- for e in page.volume_toc.forewords limit: 1 %}{% if e.headline %}{% capture fw %}巻頭言「{{ e.headline }}」{% endcapture %}{% else %}{% assign fw = "巻頭言" %}{% endif %}{% assign vol_items = vol_items | push: fw %}{% endfor %}
+    {%- assign vol_articles = page.volume_toc.features | concat: page.volume_toc.middle | concat: page.volume_toc.rest %}
+    {%- assign vol_room = 3 | minus: vol_items.size %}
+    {%- for e in vol_articles limit: vol_room %}{% assign vol_items = vol_items | push: e.title %}{% endfor %}
+    {%- if vol_items.size > 0 %}{% assign vol_desc = vol_items | join: "、" | normalize_whitespace %}{% if vol_articles.size > vol_room %}{% assign vol_desc = vol_desc | append: " ほか" %}{% endif %}{% endif %}
+  {%- endif %}
+  {%- assign meta_desc = page.summary | default: vol_desc | default: page.series.description | default: site.description | strip_newlines | strip %}
   <meta name="description" content="{{ meta_desc | escape }}">
   <meta property="og:description" content="{{ meta_desc | escape }}">
   <meta property="og:title" content="{{ og_title | escape }}">
