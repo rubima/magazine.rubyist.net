@@ -101,6 +101,13 @@ $ bundle install
 $ bundle exec jekyll serve -I --future
 ```
 
+## プルリクエストのプレビューを確認する
+るびまのGitHub組織にはCloudflare Workers and PagesというGitHub Appsがインストールされていて、適宜プレビューを生成してくれます。プレビューの生成状況やURLについてはプルリクエストに追加されるコメントを参照してください。
+
+プルリクエストに、「1 workflow awaiting approval」というコメントが表示されている場合には、GitHubによるマニュアル[Approving workflow runs from forks](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/approve-runs-from-forks#approving-workflow-runs-on-a-pull-request-from-a-public-fork)に従って、特に、`/.github/workflows/`の内容に不明瞭な変更点が無いことを確かめた上で、「Approce workflows to run」ボタンをクリックします。
+
+このGitHub Appで連携されているCloudflareのアカウントの詳細については、TODO
+
 # リリース
 
 個別の記事や新しい号数で公開する記事が公開可能になったらリリースします。下記の手順で `master` ブランチに merge/push された記事は、GitHub Actions が[ワークフロー](/.github/workflows/jekyll.yml)を実行することでビルド・デプロイされ、GitHub Pages として https://magazine.rubyist.net/ 以下に公開されます。
