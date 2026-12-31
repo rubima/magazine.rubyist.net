@@ -32,7 +32,7 @@ jobs:
   ship:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # 0067 号以降の公開日を git のマージ日から引くため（_plugins/published_on.rb）
 
@@ -64,7 +64,7 @@ jobs:
           echo "volume=${VOLUME}" >> "$GITHUB_OUTPUT"
 
       - name: 刊行用 Draft PR を作成
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
         with:
           branch: ship/${{ steps.ship.outputs.volume }}
           draft: true

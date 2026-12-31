@@ -27,7 +27,7 @@ jobs:
       should_deploy: ${{ steps.guard.outputs.should_deploy }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.sha }}
           # 0067 号からの記事は、公開日を git のマージ日から引く（_plugins/published_on.rb）。履歴が要る
@@ -48,14 +48,14 @@ jobs:
           fi
       - name: Setup Ruby
         if: steps.guard.outputs.should_deploy == 'true'
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version: "4.0"
           bundler-cache: true
       - name: Setup Pages
         if: steps.guard.outputs.should_deploy == 'true'
         id: pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Build with Jekyll
         if: steps.guard.outputs.should_deploy == 'true'
         # Outputs to the './_site' directory by default
@@ -67,7 +67,7 @@ jobs:
         run: bundle exec ruby script/show_new_pages.rb
       - name: Upload artifact
         if: steps.guard.outputs.should_deploy == 'true'
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
 
   deploy:
     environment:
@@ -79,4 +79,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
